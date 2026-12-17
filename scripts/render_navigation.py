@@ -6,7 +6,7 @@ import re
 from translations import LANGUAGES, TOKEN, catalog
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC_VERSION = (ROOT / "design/SPEC.md").read_text(encoding="utf-8").splitlines()[0].split()[-1]
+SPEC_VERSION = (ROOT / "SPEC.md").read_text(encoding="utf-8").splitlines()[0].split()[-1]
 
 
 def release_version(changelog):

@@ -28,7 +28,7 @@ class ReleaseTests(unittest.TestCase):
             return (ROOT / name).read_text(encoding="utf-8")
 
         schema = json.loads(read("schema/kimjang.schema.json"))
-        title = re.search(r"^# Kimjang Specification v(\d+\.\d+)$", read("design/SPEC.md"), re.M)
+        title = re.search(r"^# Kimjang Specification v(\d+\.\d+)$", read("SPEC.md"), re.M)
         self.assertIsNotNone(title)
         spec = title[1]
         self.assertEqual(schema["title"], "Kimjang Project v" + spec)
@@ -36,10 +36,15 @@ class ReleaseTests(unittest.TestCase):
         release = render_navigation.release_version(read("CHANGELOG.md"))
         self.assertIn(f'badge/Kimjang-{release}-', read("README.md"))
         self.assertIn(f">{release}</a>", read("docs/index.html"))
+        for spec_path in (ROOT / "SPEC.md", ROOT / "docs/SPEC.md"):
+            for link in re.findall(r"\]\(([^)#]+)", read(spec_path)):
+                if "://" not in link:
+                    self.assertTrue((spec_path.parent / link).is_file(), (spec_path, link))
         for page in (ROOT / "docs").rglob("spec.html"):
             article = read(page).split("<article", 1)[1].split("</article>", 1)[0]
             self.assertIn(f'v{spec} ↗</a>', article)
             self.assertNotIn("{specversion}", article)
+            self.assertIn('href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md"', article)
 
         package = json.loads(read("cli/node/package.json"))
         lock = json.loads(read("cli/node/package-lock.json"))

@@ -93,7 +93,7 @@ We recommend GPT 6 Sol (low) or higher for Codex and Sonnet 5.5 (low) or higher 
 | **[Selective Merge](https://kuimoani.github.io/Kimjang/en/guides.html#selective-merge)** | “Add B’s shortcuts to A” edits A. “Combine A’s layout and B’s shortcuts” creates a new Output and keeps both originals. Ask for a Merge Preview to see the plan without edits. |
 | **Capture** | Records confirmed requirements in the owning feature. “Always save as I type” becomes a rule for future builds. |
 
-**[Specification Refactoring](skills/kimjang/references/specification.md#specification-refactoring)** keeps a growing spec readable. Start with one file. Ask “Move the editor feature into its own file and preserve the behavior.” The Skill checks that the resolved spec stays the same. A file such as `specs/editor.yml` owns the features in `specs/editor/`. See [feature files and migration](design/SPEC.md#feature-files).
+**[Specification Refactoring](skills/kimjang/references/specification.md#specification-refactoring)** keeps a growing spec readable. Start with one file. Ask “Move the editor feature into its own file and preserve the behavior.” The Skill checks that the resolved spec stays the same. A file such as `specs/editor.yml` owns the features in `specs/editor/`. See [feature files and migration](SPEC.md#feature-files).
 
 **[Reverse Capture](skills/kimjang/references/specification.md#reverse-capture)** works with existing projects, even without a spec. Ask “Start using Kimjang here” for a small feature outline, or “Check how Undo works and compare it with the spec. Don't edit files” for a read-only review. Confirm the behavior you want future builds to preserve. Current behavior alone does not establish intent.
 
@@ -119,11 +119,11 @@ For a read-only review, ask *“Verify this build against project.yml without ch
 
 [English](https://kuimoani.github.io/Kimjang/en/) · [한국어](https://kuimoani.github.io/Kimjang/ko/) · [简体中文](https://kuimoani.github.io/Kimjang/zh-CN/) · [日本語](https://kuimoani.github.io/Kimjang/ja/) · [Português (Brasil)](https://kuimoani.github.io/Kimjang/pt-BR/) · [Español](https://kuimoani.github.io/Kimjang/es/) · [Русский](https://kuimoani.github.io/Kimjang/ru/) · [Français](https://kuimoani.github.io/Kimjang/fr/) · [Deutsch](https://kuimoani.github.io/Kimjang/de/)
 
-Read the [YAML specification](design/SPEC.md), see how to [compare versions in `outputs/`](https://kuimoani.github.io/Kimjang/en/outputs.html), or browse the [changelog](CHANGELOG.md). To explore offline, open `docs/index.html` from a local checkout.
+Read the [YAML specification](SPEC.md), see how to [compare versions in `outputs/`](https://kuimoani.github.io/Kimjang/en/outputs.html), or browse the [changelog](CHANGELOG.md). To explore offline, open `docs/index.html` from a local checkout.
 
 ## For contributors
 
-Kimjang’s own requirements start in [project.yml](project.yml). See [design/](design/) for the specification and [schema/](schema/) for the JSON Schema. Install both runtimes’ dependencies from the repository root to test [Python](cli/python/kjlint.py) and [Node.js](cli/node/kjlint.js) together.
+Kimjang’s own requirements start in [project.yml](project.yml). Feature files live in [specs/](specs/). See [SPEC.md](SPEC.md) for the format and [schema/](schema/) for the JSON Schema. Install both runtimes’ dependencies from the repository root to test [Python](cli/python/kjlint.py) and [Node.js](cli/node/kjlint.js) together.
 
 ```sh
 python -m pip install -r cli/python/requirements.txt

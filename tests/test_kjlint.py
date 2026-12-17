@@ -25,7 +25,7 @@ class LintTests(unittest.TestCase):
 
     def test_examples_in_spec(self):
         Draft202012Validator.check_schema(json.loads(kjlint.SCHEMA.read_text(encoding="utf-8")))
-        spec = (ROOT / "design/SPEC.md").read_text(encoding="utf-8")
+        spec = (ROOT / "SPEC.md").read_text(encoding="utf-8")
         examples = re.findall(r'\x60{3}yaml\n(.*?)\x60{3}', spec, re.S)
         self.assertTrue(examples)
         for example in examples:

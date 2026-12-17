@@ -37,7 +37,7 @@ def generate(site, refresh=False):
     render(site)
     (site / ".nojekyll").touch()
     sources = {
-        "SPEC.md": ROOT / "design/SPEC.md",
+        "SPEC.md": ROOT / "SPEC.md",
         "assets/LICENSE.txt": ROOT / "LICENSE",
         "assets/kimjang.schema.json": ROOT / "schema/kimjang.schema.json",
     }
@@ -57,7 +57,13 @@ def generate(site, refresh=False):
         if dest.exists() or not src.resolve().is_relative_to(ROOT) or not dest.resolve().is_relative_to(site):
             raise ValueError(f"Invalid or conflicting site asset: {name}")
         dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(src, dest)
+        if name == "SPEC.md":
+            # The published Markdown lives beside the offline CLI guide and assets.
+            spec = src.read_text(encoding="utf-8")
+            spec = spec.replace("](schema/kimjang.schema.json)", "](assets/kimjang.schema.json)")
+            dest.write_text(spec.replace("](README.md)", "](kjlint.html)"), encoding="utf-8", newline="\n")
+        else:
+            shutil.copyfile(src, dest)
 
 
 def sync(source, destination, check=False):

@@ -1,6 +1,6 @@
 # Kimjang Specification v0.2
 
-[JSON Schema](../schema/kimjang.schema.json) checks the parsed document. See [CLI usage](../README.md) for options. The specification uses major.minor versions. During 0.x, document breaking changes and increment the minor version. Tools version independently and report their supported specification. YAML files need no version field.
+[JSON Schema](assets/kimjang.schema.json) checks the parsed document. See [CLI usage](kjlint.html) for options. The specification uses major.minor versions. During 0.x, document breaking changes and increment the minor version. Tools version independently and report their supported specification. YAML files need no version field.
 
 ## Start small
 

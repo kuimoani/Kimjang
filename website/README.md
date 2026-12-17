@@ -11,7 +11,7 @@ The website is a set of static HTML pages. Readers need no translation API, netw
 
 ## Release labels
 
-The header shows the first dated release in `CHANGELOG.md` (for example, `## v0.2 · 2026-12-18 (KST)`). Keep the README badge in sync with that heading. The installation page takes its Skill version from `skills/kimjang/SKILL.md`. The Specification page fills `{specversion}` from `design/SPEC.md`. Changing the Kimjang release requires no translation edits.
+The header shows the first dated release in `CHANGELOG.md` (for example, `## v0.2 · 2026-12-18 (KST)`). Keep the README badge in sync with that heading. The installation page takes its Skill version from `skills/kimjang/SKILL.md`. The Specification page fills `{specversion}` from `SPEC.md`. Changing the Kimjang release requires no translation edits.
 
 ## Update one language
 
