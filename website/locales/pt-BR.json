@@ -3006,5 +3006,37 @@
   "reverseEnd": {
     "source": "b9b18d0b33612e39",
     "text": "Depois de refazer a tela, repita os cliques e confira se só A e C continuam selecionadas. Usamos três fotos para o teste. O limite de seleção continua em aberto."
+  },
+  "mergeIntro": {
+    "source": "30bc965cb5b3ac22",
+    "text": "Depois de ampliar as fotos em B, você prefere a grade compacta de A para ver várias de uma vez. Mas selecionar é mais fácil em B, onde basta clicar em qualquer ponto da foto. Dá para combinar as duas vantagens."
+  },
+  "mergeRequest": {
+    "source": "70748abb1b42c586",
+    "text": "Combine a grade compacta de A com a seleção de B, que permite clicar em qualquer ponto da foto."
+  },
+  "mergeOutcome": {
+    "source": "69dd69e1f2dcef12",
+    "text": "<strong>Nova versão C</strong> A e B ficam intactas. C reúne a disposição de A e a seleção de B."
+  },
+  "mergeCheck": {
+    "source": "6712107f3fbc62f8",
+    "text": "<strong>Teste em conjunto</strong> Clique na borda de uma foto pequena. Só ela deve ficar selecionada. Clique de novo para desmarcá-la."
+  },
+  "mergeTarget": {
+    "source": "b35cbd601a952289",
+    "text": "“Adicione a seleção de B em A” modifica A diretamente. Nos dois casos, experimentar a combinação mantém <code>project.yml</code> intacto. Diga quais comportamentos quer manter nas próximas versões."
+  },
+  "mergeReason": {
+    "source": "183d7ffd3ceae9dd",
+    "text": "Se clicar numa foto em A já abre a prévia, o mesmo clique tem duas funções. A IA pergunta qual delas você prefere. Você também pode pedir só o plano."
+  },
+  "mergePlan": {
+    "source": "9856aed8f985b0ad",
+    "text": "Quero a prévia de A e a seleção de B. Mostre como combiná-las sem editar os arquivos."
+  },
+  "mergeReply": {
+    "source": "cbc48dcae2066c9e",
+    "text": "Uma opção é usar o clique para selecionar e criar um botão para a prévia. Se pedir apenas o plano, a IA não cria outra versão nem altera os apps."
   }
 }

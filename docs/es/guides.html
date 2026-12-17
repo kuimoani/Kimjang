@@ -82,6 +82,20 @@
 <div class="agent-prompt"><blockquote>Crea dos selectores de fotos para el navegador. Permite elegir varias fotos. En A, solo se puede seleccionar una foto con su casilla. En B, basta con pulsar en cualquier parte de la foto. Otro clic la desmarca. Mantén el mismo tamaño y orden en ambas versiones.</blockquote></div>
 <p>Selecciona las mismas tres fotos en ambas versiones. Desmarca solo la del medio. Compara la facilidad para elegir las fotos correctas y la frecuencia con que pulsas por error en otra.</p>
 <p>Ahora, mantengan el método de selección y cambien únicamente el tamaño de las miniaturas. ¿Es posible distinguir con más facilidad las fotos similares? ¿Cuántas fotos caben en una sola pantalla?</p>
+<div id="selective-merge">
+<h3>Selective Merge</h3>
+<p>Al ampliar las fotos de B descubres que prefieres la cuadrícula compacta de A para ver varias a la vez. Para seleccionarlas, resulta más cómodo pulsar en cualquier parte como en B. Puedes combinar ambas ventajas.</p>
+<div class="agent-prompt"><blockquote>Combina la cuadrícula compacta de A con la selección de B, que permite pulsar en cualquier punto de la foto.</blockquote></div>
+<div class="capture-reply">
+<p><strong>Nueva versión C</strong> A y B se conservan. C reúne la distribución de A y la selección de B.</p>
+<p><strong>Prueba conjunta</strong> Pulsa el borde de una foto pequeña. Solo debe seleccionarse esa foto. Vuelve a pulsarla para desmarcarla.</p>
+</div>
+<p>«Añade a A la selección de B» modifica A directamente. En ambos casos, probar la combinación deja <code>project.yml</code> intacto. Indica qué comportamientos quieres conservar en futuras versiones.</p>
+<h4>Merge Preview</h4>
+<p>Si al pulsar en una foto de A ya se abre una vista previa, un mismo gesto tiene dos funciones. La IA te preguntará cuál prefieres. También puedes pedir solo el plan.</p>
+<div class="agent-prompt"><blockquote>Quiero usar la vista previa de A y la selección de B. Muéstrame cómo las combinarías sin editar archivos.</blockquote></div>
+<p>Una opción es reservar el clic para seleccionar y añadir un botón de vista previa. Si solo pides el plan, la IA no crea otra versión ni modifica las aplicaciones.</p>
+</div>
 <h3>Indique al agente en qué área se aplica su decisión.</h3>
 <p>«Amplía las fotos de B» modifica una versión. «Quiero poder seleccionar siempre una foto al hacer clic en cualquier parte de ella» establece una regla para futuras versiones. En Kimjang estas acciones se llaman <a href="concepts.html#workflow">Evolve y Capture</a>.</p>
 <h3 id="capture-review">Capture Review</h3>

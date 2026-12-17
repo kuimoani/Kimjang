@@ -3006,5 +3006,37 @@
   "reverseEnd": {
     "source": "b9b18d0b33612e39",
     "text": "Tras el rediseño, repite los pasos y comprueba que solo queden A y C. Usamos tres fotos para la prueba. El límite de selección sigue pendiente."
+  },
+  "mergeIntro": {
+    "source": "30bc965cb5b3ac22",
+    "text": "Al ampliar las fotos de B descubres que prefieres la cuadrícula compacta de A para ver varias a la vez. Para seleccionarlas, resulta más cómodo pulsar en cualquier parte como en B. Puedes combinar ambas ventajas."
+  },
+  "mergeRequest": {
+    "source": "70748abb1b42c586",
+    "text": "Combina la cuadrícula compacta de A con la selección de B, que permite pulsar en cualquier punto de la foto."
+  },
+  "mergeOutcome": {
+    "source": "69dd69e1f2dcef12",
+    "text": "<strong>Nueva versión C</strong> A y B se conservan. C reúne la distribución de A y la selección de B."
+  },
+  "mergeCheck": {
+    "source": "6712107f3fbc62f8",
+    "text": "<strong>Prueba conjunta</strong> Pulsa el borde de una foto pequeña. Solo debe seleccionarse esa foto. Vuelve a pulsarla para desmarcarla."
+  },
+  "mergeTarget": {
+    "source": "b35cbd601a952289",
+    "text": "«Añade a A la selección de B» modifica A directamente. En ambos casos, probar la combinación deja <code>project.yml</code> intacto. Indica qué comportamientos quieres conservar en futuras versiones."
+  },
+  "mergeReason": {
+    "source": "183d7ffd3ceae9dd",
+    "text": "Si al pulsar en una foto de A ya se abre una vista previa, un mismo gesto tiene dos funciones. La IA te preguntará cuál prefieres. También puedes pedir solo el plan."
+  },
+  "mergePlan": {
+    "source": "9856aed8f985b0ad",
+    "text": "Quiero usar la vista previa de A y la selección de B. Muéstrame cómo las combinarías sin editar archivos."
+  },
+  "mergeReply": {
+    "source": "cbc48dcae2066c9e",
+    "text": "Una opción es reservar el clic para seleccionar y añadir un botón de vista previa. Si solo pides el plan, la IA no crea otra versión ni modifica las aplicaciones."
   }
 }

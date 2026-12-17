@@ -82,6 +82,20 @@
 <div class="agent-prompt"><blockquote>Crée deux versions d’un sélecteur de photos dans le navigateur. On doit pouvoir choisir plusieurs photos. Dans A, seule la case à cocher sélectionne une photo. Dans B, un clic n’importe où sur la photo suffit. Un deuxième clic la désélectionne. Garde la taille et l’ordre des photos identiques.</blockquote></div>
 <p>Sur les deux écrans, sélectionnez les mêmes trois photos, puis désélectionnez celle du milieu. Comparez la facilité de sélection et le nombre de clics sur la mauvaise photo.</p>
 <p>Gardez ensuite le même mode de sélection et modifiez uniquement la taille des vignettes. Distinguez-vous plus facilement les photos similaires ? Combien de photos tiennent à l’écran ?</p>
+<div id="selective-merge">
+<h3>Selective Merge</h3>
+<p>Après avoir agrandi les photos dans B, vous préférez la grille compacte de A pour parcourir les images. Pour les sélectionner, B est plus pratique, car on peut cliquer partout sur la photo. Gardez les deux avantages.</p>
+<div class="agent-prompt"><blockquote>Combine la grille compacte de A et la sélection de B, où je peux cliquer n’importe où sur une photo pour la sélectionner.</blockquote></div>
+<div class="capture-reply">
+<p><strong>Nouvelle version C</strong> A et B restent intactes. C associe la disposition de A au mode de sélection de B.</p>
+<p><strong>Test commun</strong> Cliquez au bord d’une petite photo. Elle seule doit être sélectionnée. Cliquez à nouveau pour la désélectionner.</p>
+</div>
+<p>« Ajoute la sélection de B à A » modifie directement A. Dans les deux cas, l’essai laisse <code>project.yml</code> intact. Précisez les comportements à conserver dans les prochaines versions.</p>
+<h4>Merge Preview</h4>
+<p>Si cliquer sur une photo dans A ouvre déjà un aperçu, le même clic a deux fonctions. L’IA vous demande laquelle privilégier. Vous pouvez aussi demander un plan avant de commencer.</p>
+<div class="agent-prompt"><blockquote>Je veux l’aperçu de A et la sélection de B. Montre-moi comment les combiner sans modifier les fichiers.</blockquote></div>
+<p>Une possibilité consiste à réserver le clic à la sélection et à ajouter un bouton d’aperçu. Si vous demandez seulement le plan, l’IA ne crée aucune version et laisse les applications intactes.</p>
+</div>
 <h3>Dites à l’agent où votre décision s’applique.</h3>
 <p>« Agrandis les photos dans B » modifie une version. « Je veux toujours pouvoir sélectionner une photo en cliquant n’importe où dessus » définit une règle pour les versions suivantes. Kimjang appelle ces opérations <a href="concepts.html#workflow">Evolve et Capture</a>.</p>
 <h3 id="capture-review">Capture Review</h3>

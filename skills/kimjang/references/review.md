@@ -1,5 +1,7 @@
 # Review
 
+For a [Merge Preview](generate.md#selective-merge), inspect the sources and report the proposed combination without writing. For a built merge, include the user's selected behaviors and their interactions in the checks even when the shared YAML is unchanged.
+
 For an inventory of existing behavior or gaps in the spec, follow [Reverse Capture](specification.md#reverse-capture) in read-only mode. Keep new candidates separate from checks of agreed requirements.
 
 If the user only wants to review proposed requirements, follow [Capture Review](specification.md#capture-review) without editing files. For an implementation review, continue below.

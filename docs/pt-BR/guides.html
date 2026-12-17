@@ -82,6 +82,20 @@
 <div class="agent-prompt"><blockquote>Crie dois seletores de fotos para o navegador com seleção múltipla. Em A, só a caixa de seleção marca a foto. Em B, um clique em qualquer ponto da foto a seleciona. Outro clique desmarca a foto. Mantenha o mesmo tamanho e a mesma ordem nas duas versões.</blockquote></div>
 <p>Selecione as mesmas três fotos em ambas as telas. Deselecione apenas a foto que está no meio. Compare se é fácil escolher as fotos certas e com que frequência você clica na foto errada.</p>
 <p>Agora, mantenha o método de seleção e alterne apenas o tamanho das miniaturas. É possível distinguir fotos semelhantes de maneira mais fácil? Quantas fotos cabem em uma única tela?</p>
+<div id="selective-merge">
+<h3>Selective Merge</h3>
+<p>Depois de ampliar as fotos em B, você prefere a grade compacta de A para ver várias de uma vez. Mas selecionar é mais fácil em B, onde basta clicar em qualquer ponto da foto. Dá para combinar as duas vantagens.</p>
+<div class="agent-prompt"><blockquote>Combine a grade compacta de A com a seleção de B, que permite clicar em qualquer ponto da foto.</blockquote></div>
+<div class="capture-reply">
+<p><strong>Nova versão C</strong> A e B ficam intactas. C reúne a disposição de A e a seleção de B.</p>
+<p><strong>Teste em conjunto</strong> Clique na borda de uma foto pequena. Só ela deve ficar selecionada. Clique de novo para desmarcá-la.</p>
+</div>
+<p>“Adicione a seleção de B em A” modifica A diretamente. Nos dois casos, experimentar a combinação mantém <code>project.yml</code> intacto. Diga quais comportamentos quer manter nas próximas versões.</p>
+<h4>Merge Preview</h4>
+<p>Se clicar numa foto em A já abre a prévia, o mesmo clique tem duas funções. A IA pergunta qual delas você prefere. Você também pode pedir só o plano.</p>
+<div class="agent-prompt"><blockquote>Quero a prévia de A e a seleção de B. Mostre como combiná-las sem editar os arquivos.</blockquote></div>
+<p>Uma opção é usar o clique para selecionar e criar um botão para a prévia. Se pedir apenas o plano, a IA não cria outra versão nem altera os apps.</p>
+</div>
 <h3>Diga ao agente onde a sua decisão se aplica.</h3>
 <p>“Aumente as fotos da versão B” altera uma versão. “Quero sempre poder clicar em qualquer ponto da foto para selecioná-la” define uma regra para as próximas versões. O Kimjang chama essas ações de <a href="concepts.html#workflow">Evolve e Capture</a>.</p>
 <h3 id="capture-review">Capture Review</h3>

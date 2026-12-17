@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Combine selected behaviors across versions with Selective Merge. Review conflicts before editing, preserve unrelated versions and verify the combined behavior. Only explicit lasting decisions change the shared spec.
 - Add Reverse Capture to the shared Skill. Start from an existing app, inspect selected behavior and capture decisions without turning defaults or suspected bugs into requirements.
 
 ## v0.2 · 2026-12-18 (KST)

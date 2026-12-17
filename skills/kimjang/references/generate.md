@@ -10,10 +10,24 @@ Read the current specification using [Specification](specification.md). Respect 
 
 ## Choose the operation
 
+- **Selective Merge** combines selected parts of existing versions. Use the [merge procedure](#selective-merge) to choose the destination before using Generate or Evolve.
+
 - **Generate** creates a new Output per requested alternative. Keep inputs and unrelated conditions stable.
 - **Evolve** edits the chosen Output's `app/` in place. Use the request or clear context. Ask when unsure. Never assume the newest folder is selected. Only branch when asked to compare alternatives or preserve the original.
 - When improving an existing feature with incomplete requirements, use [Reverse Capture](specification.md#reverse-capture) on the affected behavior first. A code change alone does not authorize documenting the whole app.
 - For an existing project outside this layout, respect its structure. Never move it into an Output without a request.
+
+## Selective Merge
+
+1. **Identify the destination.** “Add B’s shortcuts to A” or “Make A behave like B” edits A in place. “Combine A’s layout and B’s shortcuts” creates a new Output, even if you use A as the base. A request to preserve, compare or make another version also creates a new Output. Never overwrite a peer just because you chose it as the implementation base. Ask if the target or sources cannot be identified.
+2. **Check each source.** Resolve the current spec. Compare each available creation Snapshot to it using [Spec Diff](specification.md#spec-diff). Use [Reverse Capture](specification.md#reverse-capture) to check the selected behaviors in the actual apps, including the target before editing. Note a representative input and result per part. For “B feels easier”, distinguish plausible reasons with a concrete example. Do not guess which difference matters.
+3. **Resolve scope before editing.** For a new combined product, use current shared requirements for unselected behavior. For an in-place edit or a preserved copy of a named target, follow [Evolve](#before-every-evolve) for unrelated differences. Never import unrelated settings from a donor. If a selected behavior conflicts with the current spec or another selection, respect explicit instructions, including local exceptions. Otherwise show the alternatives for the same action and wait for the unresolved decision before writing affected files.
+4. **Merge Preview**. On request or for a consequential conflict, briefly show the destination, what comes from each source, which current rules apply and the open choice. Ask one focused question only if needed. For a preview alone, stop without edits. For a clear build, proceed without a separate approval or a routine preview.
+5. **Keep Merge separate from Capture.** A combination is local by default. Apply [Capture Review](specification.md#capture-review) to explicit lasting decisions before taking a new Snapshot. Recheck affected comparisons after Capture. Keep provenance and previews in chat. Never add merge metadata to YAML.
+6. **Build.** Prefer a suitable base app. Preserve selected details, reuse compatible code and recreate incompatible parts from the observed behavior. Respect an explicit rebuild request. Keep the result runnable independently of donors. Follow [Create an Output](#create-an-output) for a new destination. Otherwise edit only the target app. Leave other apps and all existing Snapshots intact.
+7. **Verify.** Follow [implementation checks](../SKILL.md#verify-each-implementation). Check each part and how they work together. After the trial, ask only about consequential choices still open.
+
+For example, if the root says 50 minutes and A uses 25, a new timer combining A’s layout and B’s chart uses 50. If the user asks for A’s timer behavior, ask which duration they mean unless they already specified it. When adding B’s chart to A in place, leave an unrelated 25-minute setting alone and mention it.
 
 ## Before every Evolve
 
@@ -28,7 +42,7 @@ Read the current specification using [Specification](specification.md). Respect 
 
 ## Create an Output
 
-For Generate and requested branches only:
+For Generate, requested branches and merges with a new destination:
 
 1. Use a fresh directory directly under `outputs/`. Default to the next unused number and a short label, such as `001-piano`. Never overwrite or merge into an existing destination.
 2. Copy the root `project.yml` and **only** its reachable detail files beside `app/`. Keep their exact contents and relative paths. Use the validated `files` list from [Lint](specification.md#lint). If unavailable, follow explicit links from each containing file. Check for missing files, cycles, paths escaping the root, symlinks and collisions with `app/` before writing. Resolve problems with the user instead of skipping files.

@@ -186,6 +186,17 @@ class PagesTests(unittest.TestCase):
             self.assertIn('class="takeaway"', last)
             self.assertEqual(last.count("<dt>"), 2)
 
+    def test_selective_merge_guide(self):
+        site = Path(__file__).resolve().parents[1] / "docs"
+        for page in site.rglob("guides.html"):
+            with self.subTest(guide=page):
+                html = page.read_text(encoding="utf-8")
+                self.assertEqual(html.count('id="selective-merge"'), 1)
+                section = html.split('id="selective-merge"', 1)[1].split('id="capture-review"', 1)[0]
+                self.assertEqual(section.count('class="agent-prompt"'), 2)
+                self.assertIn("Merge Preview", section)
+                self.assertIn("project.yml", section)
+
     def test_reverse_capture_guide(self):
         import yaml
         site = Path(__file__).resolve().parents[1] / "docs"

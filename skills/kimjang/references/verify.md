@@ -2,6 +2,8 @@
 
 Use only the current YAML, requested outputs and user constraints as the basis for this check. Do not delegate further. Leave the builds and specification intact. Respect any limit on writing tests.
 
+For a [Selective Merge](generate.md#selective-merge), test the result against the applicable current requirements and the requested combination. Replay each source example on the result and exercise at least one path across the combined parts. Check retained target behavior, exclusions, untouched donors and Snapshots, and independence from donor files. For example, use a keyboard shortcut to pause the timer and check that the imported progress display also stops. Report any unavailable baseline separately.
+
 1. Read the current project and feature rules, cases and examples including nested features. Resolve file references relative to each YAML file and stop cycles. Split compound rules into observable checks. Derive expectations from the specification before examining outputs.
 2. **Run a test on real application logic first.** Load every Example input and expected value from YAML at test time. Run each Case with the stated conditions and action. Check additional inputs and boundaries derived from rules. Start from a clean state for independent cases. Check repeated use separately where relevant.
 3. Exercise each version. Use the actual entry point or import the real module. If the UI is unavailable, use a runtime with minimal substitutes for unavailable dependencies. Do not reimplement the application as the test subject. Assert expected results, exit nonzero on failure and confirm the test detects a wrong result using an isolated control.

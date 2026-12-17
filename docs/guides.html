@@ -82,6 +82,20 @@
 <div class="agent-prompt"><blockquote>Build two browser photo pickers with multiple selection. In A, only the checkbox selects a photo. In B, clicking anywhere on a photo selects it. Click again to deselect. Keep photo size and order identical.</blockquote></div>
 <p>Select the same three photos on both screens. Deselect just the middle one. Compare how easily you select the right photos and how often you click the wrong one.</p>
 <p>Now keep the selection method and vary only thumbnail size. Can you distinguish similar photos more easily? How many still fit on one screen?</p>
+<div id="selective-merge">
+<h3>Selective Merge</h3>
+<p>After enlarging the photos in B, you prefer A’s compact grid for browsing. But selecting a photo is easier in B, where you can click anywhere on it. You can keep both advantages.</p>
+<div class="agent-prompt"><blockquote>Combine A’s compact grid with B’s ability to click anywhere on a photo to select it.</blockquote></div>
+<div class="capture-reply">
+<p><strong>New version C</strong> A and B stay intact. C combines A’s layout with B’s selection behavior.</p>
+<p><strong>Check them together</strong> Click the edge of a small photo. Only that photo should be selected. Click again to deselect it.</p>
+</div>
+<p>“Add B’s selection behavior to A” edits A in place. In either case, trying the combination leaves <code>project.yml</code> unchanged. Tell the AI which behaviors to keep in future versions.</p>
+<h4>Merge Preview</h4>
+<p>Suppose clicking a photo in A already opens a preview. The same click now has two jobs, so the AI asks which should take precedence. You can also request a plan first.</p>
+<div class="agent-prompt"><blockquote>I want A’s preview and B’s selection behavior. Show me how you’d combine them without editing files.</blockquote></div>
+<p>One option is to use the click for selection and provide a separate preview button. Asking for a plan alone leaves existing apps intact and creates no new version.</p>
+</div>
 <h3>Tell the agent where your decision applies</h3>
 <p>“Enlarge the photos in B” changes one version. “Always let me click anywhere on a photo to select it” sets a rule for future builds. Kimjang calls these actions <a href="concepts.html#workflow">Evolve and Capture</a>.</p>
 <h3 id="capture-review">Capture Review</h3>

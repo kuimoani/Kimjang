@@ -3006,5 +3006,37 @@
   "reverseEnd": {
     "source": "b9b18d0b33612e39",
     "text": "Après la refonte, répétez les clics et vérifiez que seules A et C restent sélectionnées. Nous avons testé trois photos. La limite de sélection reste à définir."
+  },
+  "mergeIntro": {
+    "source": "30bc965cb5b3ac22",
+    "text": "Après avoir agrandi les photos dans B, vous préférez la grille compacte de A pour parcourir les images. Pour les sélectionner, B est plus pratique, car on peut cliquer partout sur la photo. Gardez les deux avantages."
+  },
+  "mergeRequest": {
+    "source": "70748abb1b42c586",
+    "text": "Combine la grille compacte de A et la sélection de B, où je peux cliquer n’importe où sur une photo pour la sélectionner."
+  },
+  "mergeOutcome": {
+    "source": "69dd69e1f2dcef12",
+    "text": "<strong>Nouvelle version C</strong> A et B restent intactes. C associe la disposition de A au mode de sélection de B."
+  },
+  "mergeCheck": {
+    "source": "6712107f3fbc62f8",
+    "text": "<strong>Test commun</strong> Cliquez au bord d’une petite photo. Elle seule doit être sélectionnée. Cliquez à nouveau pour la désélectionner."
+  },
+  "mergeTarget": {
+    "source": "b35cbd601a952289",
+    "text": "« Ajoute la sélection de B à A » modifie directement A. Dans les deux cas, l’essai laisse <code>project.yml</code> intact. Précisez les comportements à conserver dans les prochaines versions."
+  },
+  "mergeReason": {
+    "source": "183d7ffd3ceae9dd",
+    "text": "Si cliquer sur une photo dans A ouvre déjà un aperçu, le même clic a deux fonctions. L’IA vous demande laquelle privilégier. Vous pouvez aussi demander un plan avant de commencer."
+  },
+  "mergePlan": {
+    "source": "9856aed8f985b0ad",
+    "text": "Je veux l’aperçu de A et la sélection de B. Montre-moi comment les combiner sans modifier les fichiers."
+  },
+  "mergeReply": {
+    "source": "cbc48dcae2066c9e",
+    "text": "Une possibilité consiste à réserver le clic à la sélection et à ajouter un bouton d’aperçu. Si vous demandez seulement le plan, l’IA ne crée aucune version et laisse les applications intactes."
   }
 }

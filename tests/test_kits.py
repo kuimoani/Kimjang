@@ -71,6 +71,16 @@ class PortableTests(unittest.TestCase):
                 instructions = kit.read("kimjang/references/specification.md").decode()
                 self.assertEqual(instructions.count("## Reverse Capture\n"), 1)
 
+    def test_selective_merge_routes_in_both_skills(self):
+        for agent in AGENTS:
+            with self.subTest(agent=agent), ZipFile(ROOT / f"kits/kimjang-{agent}.zip") as kit:
+                build = kit.read("kimjang/references/generate.md").decode()
+                self.assertEqual(build.count("## Selective Merge\n"), 1)
+                for name in ("SKILL.md", "references/review.md", "references/specification.md", "references/verify.md"):
+                    self.assertIn(b"generate.md#selective-merge)", kit.read("kimjang/" + name))
+                for link in ("specification.md#reverse-capture", "specification.md#spec-diff", "specification.md#capture-review", "../SKILL.md#verify-each-implementation"):
+                    self.assertIn(link + ")", build.split("## Selective Merge", 1)[1].split("## Before every Evolve", 1)[0])
+
     def test_skill_archives(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

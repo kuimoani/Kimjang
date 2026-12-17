@@ -66,11 +66,19 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
           }else if(name==='installation.html'){
             await click('a[href*="guides.html"][href$="#capture-review"]');
             await page.waitForURL(u=>u.pathname.endsWith('/'+lang+'/guides.html')&&u.hash==='#capture-review');
+            const merge='#selective-merge';
+            const prompts=page.locator(merge+' .agent-prompt');
+            assert.equal(await prompts.count(),2);
+            for(const [i,key] of ['mergeRequest','mergePlan'].entries()){
+              assert.equal(await prompts.nth(i).locator('blockquote').textContent(),msg(key));
+            }
             const sample='#capture-review ~ .agent-prompt';
-            assert.equal(await page.locator('.capture-reply p').count(),3);
+            assert.equal(await page.locator('#capture-review ~ .capture-reply p').count(),3);
+            assert.equal(await page.locator('#selective-merge .capture-reply p').count(),2);
             for(const [agent,call] of [['codex','$kimjang'],['claude-code','/kimjang']]){
               await click(sample+' [data-agent="'+agent+'"]');
               assert.equal(await text(sample+' .prompt-call'),call);
+              for(const prompt of await prompts.all())assert.equal(await prompt.locator('.prompt-call').textContent(),call);
               assert.equal(await text(sample+' blockquote'),msg('captureRequest'));
             }
             await go(pfx+name);

@@ -90,6 +90,7 @@ We recommend GPT 6 Sol (low) or higher for Codex and Sonnet 5.5 (low) or higher 
 | --- | --- |
 | **Generate** | Builds alternatives from the same requirements. The agent tries defaults in the app, leaves them out of YAML and asks about important open choices after you try the result. |
 | **Evolve** | “Add a save indicator to B” edits B in place. Ask to preserve B or compare alternatives to create a separate version. |
+| **[Selective Merge](https://kuimoani.github.io/Kimjang/en/guides.html#selective-merge)** | “Add B’s shortcuts to A” edits A. “Combine A’s layout and B’s shortcuts” creates a new Output and keeps both originals. Ask for a Merge Preview to see the plan without edits. |
 | **Capture** | Records confirmed requirements in `project.yml`. “Always save as I type” becomes a rule for future builds. |
 
 **[Reverse Capture](skills/kimjang/references/specification.md#reverse-capture)** works with existing projects, even without a spec. Ask “Start using Kimjang here” for a small feature outline, or “Check how Undo works and compare it with the spec. Don't edit files” for a read-only review. Confirm the behavior you want future builds to preserve. Current behavior alone does not establish intent.

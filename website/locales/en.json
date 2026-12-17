@@ -3006,5 +3006,37 @@
   "reverseEnd": {
     "source": "b9b18d0b33612e39",
     "text": "Repeat the clicks after the redesign to check that only A and C remain selected. We used three photos for the test. The selection limit is still undecided."
+  },
+  "mergeIntro": {
+    "source": "30bc965cb5b3ac22",
+    "text": "After enlarging the photos in B, you prefer A’s compact grid for browsing. But selecting a photo is easier in B, where you can click anywhere on it. You can keep both advantages."
+  },
+  "mergeRequest": {
+    "source": "70748abb1b42c586",
+    "text": "Combine A’s compact grid with B’s ability to click anywhere on a photo to select it."
+  },
+  "mergeOutcome": {
+    "source": "69dd69e1f2dcef12",
+    "text": "<strong>New version C</strong> A and B stay intact. C combines A’s layout with B’s selection behavior."
+  },
+  "mergeCheck": {
+    "source": "6712107f3fbc62f8",
+    "text": "<strong>Check them together</strong> Click the edge of a small photo. Only that photo should be selected. Click again to deselect it."
+  },
+  "mergeTarget": {
+    "source": "b35cbd601a952289",
+    "text": "“Add B’s selection behavior to A” edits A in place. In either case, trying the combination leaves <code>project.yml</code> unchanged. Tell the AI which behaviors to keep in future versions."
+  },
+  "mergeReason": {
+    "source": "183d7ffd3ceae9dd",
+    "text": "Suppose clicking a photo in A already opens a preview. The same click now has two jobs, so the AI asks which should take precedence. You can also request a plan first."
+  },
+  "mergePlan": {
+    "source": "9856aed8f985b0ad",
+    "text": "I want A’s preview and B’s selection behavior. Show me how you’d combine them without editing files."
+  },
+  "mergeReply": {
+    "source": "cbc48dcae2066c9e",
+    "text": "One option is to use the click for selection and provide a separate preview button. Asking for a plan alone leaves existing apps intact and creates no new version."
   }
 }

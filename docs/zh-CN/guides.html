@@ -82,6 +82,20 @@
 <div class="agent-prompt"><blockquote>构建两个具有多选功能的浏览器照片选择工具。在A选项中，只有选中复选框才能选择照片。在B选项中，点击照片上的任意位置都可以选择该照片。再次点击则可以取消选择。保持照片的大小和顺序不变。</blockquote></div>
 <p>在两个版本中依次选择相同的三张照片，再只取消选择中间一张。比较哪种方式更容易选中想要的照片，是否容易误点其他照片。</p>
 <p>现在，只需改变缩略图的大小即可。这样，我们可以更轻松地区分出相似的照片了。那么，有多少张照片可以容纳在一个屏幕上呢？</p>
+<div id="selective-merge">
+<h3>Selective Merge</h3>
+<p>把 B 的照片放大后，你发现浏览时还是 A 的紧凑布局更方便。但选照片时，像 B 那样点照片任意位置就能选中更顺手。可以把两者的优点结合起来。</p>
+<div class="agent-prompt"><blockquote>把 A 的紧凑布局和 B 点照片任意位置就能选中的方式结合起来。</blockquote></div>
+<div class="capture-reply">
+<p><strong>新版本 C</strong> 保留 A 和 B，在 C 中采用 A 的布局和 B 的选择方式。</p>
+<p><strong>一起验证</strong> 点击小照片的边缘，应该只选中这张照片。再点一次，应该取消选择。</p>
+</div>
+<p>如果说“把 B 的选择方式加到 A 里”，AI 会直接修改 A。两种情况下，试用这个组合都不会改动 <code>project.yml</code>。希望以后的版本也保留哪些行为，请另行说明。</p>
+<h4>Merge Preview</h4>
+<p>假如在 A 中点击照片会打开预览，同一个操作就有了两个用途。AI 会先询问你的偏好。你也可以先只看方案。</p>
+<div class="agent-prompt"><blockquote>我想同时用 A 的预览和 B 的照片选择。先给我看看怎么合并，不要改文件。</blockquote></div>
+<p>一种方案是点击照片进行选择，另设预览按钮。只要求看方案时，AI 不会创建新版本或修改已有应用。</p>
+</div>
 <h3>请告知代理，您的决定适用于哪些情况。</h3>
 <p>“把 B 版的照片放大”只涉及一个版本。“今后点击照片的任意位置都能选中它”则为后续版本确定了一条规则。在 Kimjang 中，这两种操作分别称为 <a href="concepts.html#workflow">Evolve 和 Capture</a>。</p>
 <h3 id="capture-review">Capture Review</h3>

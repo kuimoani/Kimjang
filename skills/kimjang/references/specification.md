@@ -48,7 +48,7 @@ For example, if Reset shows 25:00 and a test expects 25:00 but the root requires
 
 ## Spec Diff
 
-Always compare before an edit or branch. Follow [Before every Evolve](generate.md#before-every-evolve) to decide whether a question is needed.
+Compare before editing or branching. For multiple sources, follow [Selective Merge](generate.md#selective-merge) for each source and the destination. For a single version, use [Before every Evolve](generate.md#before-every-evolve).
 
 Use the available [CLI](#lint) with the current root first and the creation Snapshot as baseline:
 

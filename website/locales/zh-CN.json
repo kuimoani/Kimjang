@@ -3006,5 +3006,37 @@
   "reverseEnd": {
     "source": "b9b18d0b33612e39",
     "text": "改版后按同样的顺序点击，就能确认是否只剩 A 和 C 被选中。测试时用了三张照片，最多能选几张仍未决定。"
+  },
+  "mergeIntro": {
+    "source": "30bc965cb5b3ac22",
+    "text": "把 B 的照片放大后，你发现浏览时还是 A 的紧凑布局更方便。但选照片时，像 B 那样点照片任意位置就能选中更顺手。可以把两者的优点结合起来。"
+  },
+  "mergeRequest": {
+    "source": "70748abb1b42c586",
+    "text": "把 A 的紧凑布局和 B 点照片任意位置就能选中的方式结合起来。"
+  },
+  "mergeOutcome": {
+    "source": "69dd69e1f2dcef12",
+    "text": "<strong>新版本 C</strong> 保留 A 和 B，在 C 中采用 A 的布局和 B 的选择方式。"
+  },
+  "mergeCheck": {
+    "source": "6712107f3fbc62f8",
+    "text": "<strong>一起验证</strong> 点击小照片的边缘，应该只选中这张照片。再点一次，应该取消选择。"
+  },
+  "mergeTarget": {
+    "source": "b35cbd601a952289",
+    "text": "如果说“把 B 的选择方式加到 A 里”，AI 会直接修改 A。两种情况下，试用这个组合都不会改动 <code>project.yml</code>。希望以后的版本也保留哪些行为，请另行说明。"
+  },
+  "mergeReason": {
+    "source": "183d7ffd3ceae9dd",
+    "text": "假如在 A 中点击照片会打开预览，同一个操作就有了两个用途。AI 会先询问你的偏好。你也可以先只看方案。"
+  },
+  "mergePlan": {
+    "source": "9856aed8f985b0ad",
+    "text": "我想同时用 A 的预览和 B 的照片选择。先给我看看怎么合并，不要改文件。"
+  },
+  "mergeReply": {
+    "source": "cbc48dcae2066c9e",
+    "text": "一种方案是点击照片进行选择，另设预览按钮。只要求看方案时，AI 不会创建新版本或修改已有应用。"
   }
 }

@@ -3006,5 +3006,37 @@
   "reverseEnd": {
     "source": "b9b18d0b33612e39",
     "text": "Nach dem Umbau kannst du dieselbe Klickfolge wiederholen und prüfen, ob nur A und C ausgewählt bleiben. Für den Test reichen drei Fotos. Die Obergrenze ist noch offen."
+  },
+  "mergeIntro": {
+    "source": "30bc965cb5b3ac22",
+    "text": "Nachdem du die Fotos in B vergrößert hast, findest du das kompakte Raster von A übersichtlicher. Die Auswahl ist in B bequemer, weil ein Klick an einer beliebigen Stelle des Fotos genügt. Beides lässt sich kombinieren."
+  },
+  "mergeRequest": {
+    "source": "70748abb1b42c586",
+    "text": "Kombiniere das kompakte Raster von A mit der Auswahl aus B, bei der ein Klick irgendwo auf dem Foto genügt."
+  },
+  "mergeOutcome": {
+    "source": "69dd69e1f2dcef12",
+    "text": "<strong>Neue Version C</strong> A und B bleiben erhalten. C verbindet die Anordnung aus A mit der Auswahl aus B."
+  },
+  "mergeCheck": {
+    "source": "6712107f3fbc62f8",
+    "text": "<strong>Gemeinsam testen</strong> Klicke auf den Rand eines kleinen Fotos. Nur dieses Foto sollte ausgewählt sein. Ein weiterer Klick hebt die Auswahl auf."
+  },
+  "mergeTarget": {
+    "source": "b35cbd601a952289",
+    "text": "„Ergänze A um die Auswahl aus B“ ändert A direkt. In beiden Fällen bleibt <code>project.yml</code> beim Ausprobieren unverändert. Gib an, was auch für künftige Versionen gelten soll."
+  },
+  "mergeReason": {
+    "source": "183d7ffd3ceae9dd",
+    "text": "Öffnet ein Klick auf ein Foto in A schon die Vorschau, hat derselbe Klick zwei Aufgaben. Die KI fragt, welche Vorrang hat. Du kannst auch erst einen Plan anfordern."
+  },
+  "mergePlan": {
+    "source": "9856aed8f985b0ad",
+    "text": "Ich möchte die Vorschau aus A und die Auswahl aus B. Zeig mir, wie du beides kombinieren würdest, ohne Dateien zu ändern."
+  },
+  "mergeReply": {
+    "source": "cbc48dcae2066c9e",
+    "text": "Eine Möglichkeit wäre, per Klick auszuwählen und für die Vorschau eine eigene Schaltfläche anzubieten. Ein reiner Plan lässt die Apps unverändert und erzeugt keine neue Version."
   }
 }

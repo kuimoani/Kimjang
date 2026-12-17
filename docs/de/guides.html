@@ -82,6 +82,20 @@
 <div class="agent-prompt"><blockquote>Erstelle zwei Varianten einer Fotoauswahl im Browser mit Mehrfachauswahl. In A kann ich Fotos nur per Kontrollkästchen auswählen, in B per Klick auf eine beliebige Stelle des Fotos. Ein weiterer Klick hebt die Auswahl auf. Lass Größe und Reihenfolge der Fotos gleich.</blockquote></div>
 <p>Wählen Sie in beiden Ansichten dieselben drei Fotos aus und heben Sie die Auswahl des mittleren wieder auf. Wie leicht treffen Sie das gewünschte Foto? Wie oft klicken Sie daneben?</p>
 <p>Verändern Sie nur die Größe der Thumbnails. Können Sie ähnliche Fotos nun besser unterscheiden? Wie viele Bilder passen auf einen Bildschirm?</p>
+<div id="selective-merge">
+<h3>Selective Merge</h3>
+<p>Nachdem du die Fotos in B vergrößert hast, findest du das kompakte Raster von A übersichtlicher. Die Auswahl ist in B bequemer, weil ein Klick an einer beliebigen Stelle des Fotos genügt. Beides lässt sich kombinieren.</p>
+<div class="agent-prompt"><blockquote>Kombiniere das kompakte Raster von A mit der Auswahl aus B, bei der ein Klick irgendwo auf dem Foto genügt.</blockquote></div>
+<div class="capture-reply">
+<p><strong>Neue Version C</strong> A und B bleiben erhalten. C verbindet die Anordnung aus A mit der Auswahl aus B.</p>
+<p><strong>Gemeinsam testen</strong> Klicke auf den Rand eines kleinen Fotos. Nur dieses Foto sollte ausgewählt sein. Ein weiterer Klick hebt die Auswahl auf.</p>
+</div>
+<p>„Ergänze A um die Auswahl aus B“ ändert A direkt. In beiden Fällen bleibt <code>project.yml</code> beim Ausprobieren unverändert. Gib an, was auch für künftige Versionen gelten soll.</p>
+<h4>Merge Preview</h4>
+<p>Öffnet ein Klick auf ein Foto in A schon die Vorschau, hat derselbe Klick zwei Aufgaben. Die KI fragt, welche Vorrang hat. Du kannst auch erst einen Plan anfordern.</p>
+<div class="agent-prompt"><blockquote>Ich möchte die Vorschau aus A und die Auswahl aus B. Zeig mir, wie du beides kombinieren würdest, ohne Dateien zu ändern.</blockquote></div>
+<p>Eine Möglichkeit wäre, per Klick auszuwählen und für die Vorschau eine eigene Schaltfläche anzubieten. Ein reiner Plan lässt die Apps unverändert und erzeugt keine neue Version.</p>
+</div>
 <h3>Sagen Sie dem Agent an, wo sich Ihre Entscheidung bezieht.</h3>
 <p>„Vergrößere die Fotos in B“ ändert eine Version. „Ich möchte ein Foto immer mit einem Klick an einer beliebigen Stelle im Bild auswählen können“ legt eine Regel für künftige Versionen fest. Kimjang nennt diese Schritte <a href="concepts.html#workflow">Evolve und Capture</a>.</p>
 <h3 id="capture-review">Capture Review</h3>
