@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Flappy Cat · Kimjang</title>
-<meta name="description" content="猫を操作して障害物を抜けながら、2通りの上昇速度を比べて好みの操作感を選びます。">
+<meta name="description" content="既存のゲームから得点と飛行のルールを読み取り、仕様に記録して新しいバージョンで確認します。">
 <link rel="icon" href="../assets/mark.svg">
 <link rel="stylesheet" href="../assets/examples.css">
 <link rel="stylesheet" href="../assets/book.css">
@@ -30,7 +30,7 @@
 <body>
 <a href="#article" class="skip">本文に移動</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.2 · Changelog">v0.2</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/sky.html">English</option><option value="ko" lang="ko" data-page="../ko/sky.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/sky.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/sky.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/sky.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/sky.html">Español</option><option value="ru" lang="ru" data-page="../ru/sky.html">Русский</option><option value="fr" lang="fr" data-page="../fr/sky.html">Français</option><option value="de" lang="de" data-page="../de/sky.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/sky.html">English</option><option value="ko" lang="ko" data-page="../ko/sky.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/sky.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/sky.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/sky.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/sky.html">Español</option><option value="ru" lang="ru" data-page="../ru/sky.html">Русский</option><option value="fr" lang="fr" data-page="../fr/sky.html">Français</option><option value="de" lang="de" data-page="../de/sky.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -49,10 +49,11 @@
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">すべての例</a>
 <a href="tasks.html">今日のタスク</a>
-<a href="sky.html" aria-current="page">Flappy Cat</a>
-<a href="pixel.html">ピクセルペイント</a>
-<a href="grove.html">新芽のサバイバル</a>
 <a href="pomodoro.html">Pomodoro Timer</a>
+<a href="pixel.html">ピクセルペイント</a>
+<a href="sky.html" aria-current="page">Flappy Cat</a>
+<a href="bricks.html">ブロック崩し</a>
+<a href="grove.html">新芽のサバイバル</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">outputs/ でのバージョン管理</a>
@@ -77,19 +78,23 @@
 </aside>
 <!-- /menu -->
 <div id="article" class="doc-body">
-<article class="focus essay" id="sky"><div class="intro"><div class="tag">02　基礎</div><h1>Flappy Cat</h1><p>クリックで猫を飛ばし、障害物のすき間を抜けるブラウザゲームを作ります。「もう少し高く」だけで、AI に好みの操作感が伝わるでしょうか。2つの版で遊んで、違いを数値にしてみましょう。</p>
+<article class="focus essay" id="sky"><div class="intro"><div class="tag">04　応用</div><h1>Flappy Cat</h1><p>仕様書なしで作ってきたブラウザゲームの背景を変えたいとします。クリックで猫を操り、障害物の間をすり抜けるときの感覚は残したいですよね。まず今のゲームを調べて、新しいバージョンでも守りたい動作を選んで記録しましょう。</p>
 </div>
 <section id="requirements" class="requirements">
 <div class="tag" lang="en">Requirements</div>
 <h2>Kimjang Skill のインストール</h2>
-<p>自分で作る場合は Codex または Claude Code に <a href="installation.html#skills">Kimjang Skill を導入</a>し、仕様の検査用に <a href="installation.html#runtime">Node.js または Python</a> を用意します。空のプロジェクトで新しいチャットを開き、順に依頼してください。</p>
-<p>このページの例を、何もインストールせずに試すことができます。</p>
+<p>エディターで試すには、既存のゲームのソースフォルダーで <a href="installation.html#skills">Kimjang Skill</a> を呼び出します。仕様のチェックには <a href="installation.html#runtime">Node.js または Python</a> を使います。下のゲームでも同じ手順を試せます。</p>
+
 </section>
-<section data-index="0"><div class="tag">01　/　Generate · 最初の実装</div><h2>同じ高さの空白で始める</h2><p>まずは1回のクリックで猫がどれだけ上がるか試しましょう。通り道の高さが一定なら、同じ高さを保つリズムをつかみやすくなります。</p><div class="agent-prompt">
-<blockquote>クリックかスペースキーで猫が上昇するブラウザゲームを作って。通り道はすべて同じ高さにして、1つ抜けると1点。ぶつかったら0点からやり直せるようにして。</blockquote>
+<section data-index="0"><div class="tag">01　/　Reverse Capture · Review</div><h2>まずは元のゲームを遊んでみましょう</h2><p>通り道を1つ抜けると何点入りますか？ ぶつかってからやり直すとどうなりますか？ AI にも同じ場面を確認してもらいましょう。</p><div class="agent-prompt">
+<blockquote>今のゲームで得点とリスタートがどう動くか確認して。ファイルはまだ変更しないで。</blockquote>
 </div>
-<p>ゲームをクリックするか、[Play]ボタンを押してください。その後、Spaceキーを使って飛行します。次の試みがゼロから始まることを確認してください。</p><div class="studio"><div class="build surface" data-variant="0"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。クリックかスペースキーで飛びます。"></canvas><div class="controls between"><button data-part="start" class="button">スタート</button><button data-part="pause" class="clear">一時停止</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>私たちが学んだこと</b><br>通り道が同じ高さなら一定のリズムで進めます。高さが変わっても操作しやすいでしょうか。</div></div>
-<p><code>Score</code>の下には、スコアやリスタートのルールが記載されています。<code>Lift</code>については、操作方法のみを説明しました。実際にコースを試してみて、速度を決定します。</p><div class="code" id="first-spec"><div>project.yml · 初期仕様<button data-copy>コピー</button></div><pre id="base">project: Flappy Cat
+<p>ゲームをクリックするか、[Play]ボタンを押してください。その後、Spaceキーを使って飛行します。次の試みがゼロから始まることを確認してください。</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。クリックかスペースキーで飛びます。"></canvas><div class="controls between"><button data-part="start" class="button">スタート</button><button data-part="pause" class="clear">一時停止</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>私たちが学んだこと</b><br>通り道を抜けるたびに1点入り、やり直すと0点に戻ります。まだ仕様ファイルはありません。</div></div>
+<p>観察した動作のうち、次のバージョンにも必要なものを選びます。まず得点とリスタートのルールを決めて、操作感はもう一度確認します。</p></section><section data-index="1"><div class="tag">02　/　Reverse Capture · Score</div><h2>落下中にクリックするとどうなる？</h2><p>既存の実装を調べ、必要な動作を仕様に移す作業を Reverse Capture と呼びます。AI が見つけた数値をすべてルールにする必要はありません。</p><div class="agent-prompt">
+<blockquote>インストールやログインなしで遊べて、ぶつかるとゲームが終了し、すぐにやり直せることを仕様に書いて。通り道を1つ抜けるごとに1点、やり直すと0点になると仕様に書いて。落下中にクリックすると速度がどう変わるかも調べて。速度はまだ仕様に書かないで。</blockquote>
+</div>
+
+<div class="code" id="first-spec"><div>project.yml · 初期仕様<button data-copy>コピー</button></div><pre id="base">project: Flappy Cat
 desc: &gt;
   A single-player game for short sessions in a desktop
   browser. Guide a flying cat through gaps and pass
@@ -107,12 +112,8 @@ features:
         expected: 3
   - name: Lift
     desc: Click the game or press Space to lift the cat.</pre></div>
-</section><section data-index="1"><div class="tag">02　/　Evolve · 既存の実装を改良</div><h2>ギャップの高さが変わったとき、何が起こるでしょうか？</h2><p>通り道が高くなったり低くなったりしても、同じ操作で通れるでしょうか。上昇速度は変えず、高さだけを変えてみます。</p><div class="agent-prompt">
-<blockquote>最初のバージョンをそのまま保持し、異なる高さを持つギャップがあるコースを追加してください。重力、持ち上がる速度、ギャップの幅は同じに保ちます。</blockquote>
-</div>
-
-<p>今度は高い通り道を抜けるのに何回連続でクリックするか、見てみましょう。</p><div class="studio"><div class="build surface" data-variant="0"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。クリックかスペースキーで飛びます。"></canvas><div class="controls between"><button data-part="start" class="button">スタート</button><button data-part="pause" class="clear">一時停止</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>私たちが学んだこと</b><br>より強力なリフトは、より少ないタップで実現できますが、低いギャップに到達するのが難しくなります。選ぶ前に、どちらかを試してみましょう。</div></div></section><section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>同じコースで上昇速度だけを変更する</h2><p>コースも変えると、先に進めたのが配置のおかげか速度のおかげか分かりません。今回はクリック直後の上昇速度だけを変えます。</p><div class="agent-prompt">
-<blockquote>2つ目のコースを2通り作って。画面の高さを380単位として、クリック直後の上昇速度だけを A は毎秒165単位、B は224単位にして。最高得点は別々に記録して。</blockquote>
+<p>元のゲームでは、毎秒100単位で落下中にクリックしても、猫はすぐに毎秒224単位で上昇します。画面の高さは380単位です。</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。クリックかスペースキーで飛びます。"></canvas><div class="controls between"><button data-part="start" class="button">スタート</button><button data-part="pause" class="clear">一時停止</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>私たちが学んだこと</b><br>より強力なリフトは、より少ないタップで実現できますが、低いギャップに到達するのが難しくなります。選ぶ前に、どちらかを試してみましょう。</div></div></section><section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>元の操作感と別の案を比べましょう</h2><p>元の224を残すべきでしょうか。上昇速度だけを下げたバージョンを用意して、同じコースで交互に遊んでみましょう。</p><div class="agent-prompt">
+<blockquote>元のゲームはそのまま残して。同じコースで、クリック直後の上昇速度だけを変えて比べたい。A は毎秒165単位、B は元と同じ224単位にして。</blockquote>
 </div>
 
 <p>どちらも画面の高さは380単位です。高い通り道まで何回クリックしましたか？ 低いところではどちらが操作しやすいでしょうか。片方を始めると、もう片方は一時停止します。</p><div class="studio pair"><div class="build surface" data-variant="0"><h4>A · 165 単位/秒</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。クリックかスペースキーで飛びます。"></canvas><div class="controls between"><button data-part="start" class="button">スタート</button><button data-part="pause" class="clear">一時停止</button><b data-part="score" aria-live="polite"></b></div></div><div class="build surface" data-variant="1"><h4>B · 224 単位/秒</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。クリックかスペースキーで飛びます。"></canvas><div class="controls between"><button data-part="start" class="button">スタート</button><button data-part="pause" class="clear">一時停止</button><b data-part="score" aria-live="polite"></b></div></div></div><div class="review"><b>私たちが学んだこと</b><br>どちらのバージョンにおいても、急激な落下がタップによって即座に逆転することがあります。そのような現象を再現するのに、単一の数字だけで十分でしょうか？</div></section><section data-index="3"><div class="tag">04　/　Capture · 仕様を更新</div><h2>タップが行われた直後に、その速度を記録してください。</h2>
@@ -146,19 +147,20 @@ features:
 <section class="finish" id="result">
 <div class="tag">05　/　完成版</div>
 <h2>いくつの通路を通り抜けられるでしょうか？</h2>
+<div class="agent-prompt"><blockquote>元のゲームを残し、夕焼けを背景にした新しいバージョンを作って。仕様に書いた得点とリスタートのルール、選んだ飛行ルールをもう一度テストして。</blockquote></div>
 <div class="result-app cat-console" id="final-flight">
 <div class="result-bar"><strong>Flappy Cat</strong><output class="result-setting" id="result-setting" data-a="A · 165 単位/秒" data-b="B · 224 単位/秒" data-trial="お試し設定"></output></div>
 <canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。クリックかスペースキーで飛びます。"></canvas><div class="controls between"><button data-part="start" class="button">スタート</button><button data-part="pause" class="clear">一時停止</button><b data-part="score" aria-live="polite"></b></div></div>
 
 <dl class="recap">
-<div><dt>最初の依頼</dt><dd>クリックかスペースキーで猫が上昇するブラウザゲームを作って。通り道はすべて同じ高さにして、1つ抜けると1点。ぶつかったら0点からやり直せるようにして。</dd></div>
+<div><dt>最初の依頼</dt><dd>今のゲームで得点とリスタートがどう動くか確認して。ファイルはまだ変更しないで。</dd></div>
 <div><dt>現在の動作</dt><dd><span id="flight-now" data-done="通路の高さは変わります。どれほど速く落下していても、クリック直後の上昇速度は毎秒{speed}単位です。" data-later="まだ決めていないので、この設定でもう少し試せます。仕様には両方に共通する要件だけが残っています。"></span></dd></div>
 </dl>
-<p class="takeaway">落下中にクリックしたときの速度が、好みの操作感を表す目安になりました。仕様に残せば、重力を調整した後も同じ条件で確認できます。</p>
+<p class="takeaway">元のゲームから必要な動作を選んで仕様に記録しました。別の AI と作業するときも、同じ落下条件で操作感を確認できます。夕焼けの背景は今回のバージョンだけです。</p>
 </section>
 </article>
 <!-- pager -->
-<div class="next"><a href="tasks.html">← 今日のタスク</a><a href="pixel.html">ピクセルペイント →</a></div>
+<div class="next"><a href="pixel.html">← ピクセルペイント</a><a href="bricks.html">ブロック崩し →</a></div>
 <!-- /pager -->
 </div>
 </main>

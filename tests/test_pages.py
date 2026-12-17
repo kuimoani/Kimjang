@@ -161,14 +161,29 @@ class PagesTests(unittest.TestCase):
         first = re.search(r'<div class="agent-prompt"><blockquote>.+?</blockquote>', installation)[0]
         self.assertIn("메모장", first)
         self.assertEqual(first, re.search(r'<div class="agent-prompt"><blockquote>.+?</blockquote>', quickstart)[0])
-        for name in ["quickstart", "tasks", "sky", "pixel", "grove", "pomodoro", "spec", "kjlint"]:
+        for name in ["quickstart", "tasks", "sky", "pixel", "grove", "bricks", "pomodoro", "spec", "kjlint"]:
             html = (site / f"{name}.html").read_text(encoding="utf-8")
             self.assertIn('href="installation.html#skills"', html)
             self.assertIn('class="agent-prompt"', html)
 
+    def test_course_order_and_pager(self):
+        site = Path(__file__).resolve().parents[1] / "docs"
+        order = ["tasks", "pomodoro", "pixel", "sky", "bricks", "grove"]
+        for hub in site.rglob("examples.html"):
+            html = hub.read_text(encoding="utf-8")
+            self.assertEqual(re.findall(r'<a class="card[^"]*" href="(\w+).html"', html), order)
+            self.assertEqual(re.findall(r'<th scope="row"><a href="(\w+).html"', html), order)
+            for i, slug in enumerate(order):
+                article = (hub.parent / (slug + ".html")).read_text(encoding="utf-8")
+                expected = (order + ["outputs"])[i+1]
+                pager = article.split("<!-- pager -->", 1)[1].split("<!-- /pager -->", 1)[0]
+                self.assertIn(f'href="{expected}.html"', pager)
+                tag = re.search(r'<article.*?<div class="tag">(.*?)</div>', article, re.S)[1]
+                self.assertIn(f"{i+1:02}", tag)
+
     def test_examples_start_with_requirements(self):
         site = Path(__file__).resolve().parents[1] / "docs"
-        for name in ("quickstart", "tasks", "sky", "pixel", "grove", "pomodoro"):
+        for name in ("quickstart", "tasks", "sky", "pixel", "grove", "bricks", "pomodoro"):
             html = (site / f"{name}.html").read_text(encoding="utf-8")
             first = re.search(r"<section\b.*?</section>", html, re.S)[0]
             self.assertIn("Requirements", first)
@@ -178,7 +193,7 @@ class PagesTests(unittest.TestCase):
 
     def test_tutorials_close_with_a_usable_result_and_recap(self):
         site = Path(__file__).resolve().parents[1] / "docs"
-        for name in ("tasks", "sky", "pixel", "grove", "pomodoro"):
+        for name in ("tasks", "sky", "pixel", "grove", "bricks", "pomodoro"):
             html = (site / f"{name}.html").read_text(encoding="utf-8")
             last = html.split("</article>")[0].rsplit("<section", 1)[1]
             self.assertIn('class="finish"', last)

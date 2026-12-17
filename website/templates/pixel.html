@@ -74,8 +74,16 @@
 <p>{{pixel26}}</p></section>
 
 
+<section id="repair">
+<div class="tag">04　/　Lint · Test · Repair</div>
+<h2>{{fixTitle}}</h2><p>{{fixIntro}}</p>
+<div class="agent-prompt"><blockquote>{{fixPrompt}}</blockquote></div>
+<div class="diagnosis">
+<div class="actions"><button class="button" id="repair-run">{{fixRun}}</button><button class="clear" id="repair-reset">{{fixReset}}</button></div>
+<output id="repair-output" aria-live="polite"></output>
+</div></section>
 <section class="finish" id="result">
-<div class="tag">04　/　{{endResult}}</div>
+<div class="tag">05　/　{{endResult}}</div>
 <h2>{{endPaintTitle}}</h2>
 <div class="result-app paint-desk">
 <div class="result-bar"><strong>{{nav07}}</strong><output class="result-setting" id="result-setting" data-a="{{pixel18}}" data-b="{{pixel19}}" data-trial="{{endTrial}}"></output></div>

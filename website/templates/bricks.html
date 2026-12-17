@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>{{brickName}}</title>
+<meta name="description" content="{{brickDesc}}">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/book.css">
+<link rel="stylesheet" href="assets/edition.css">
+<link rel="stylesheet" href="assets/lessons.css">
+<script defer src="assets/common.js"></script>
+<script defer src="assets/bricks.js"></script>
+<link rel="stylesheet" href="assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="assets/documentation.css">
+<link rel="stylesheet" href="assets/finish.css">
+<link rel="stylesheet" href="assets/bricks.css">
+</head>
+<body>
+<a href="#article" class="skip">{{nav17}}</a>
+<!-- header --><!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu --><!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay lesson" id="bricks">
+<div class="intro"><div class="tag">{{brickTag}}</div><h1>{{brickName}}</h1><p>{{brickIntro}}</p></div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>{{installation02}}</h2>
+<p>{{tasks03}}</p>
+<p>{{tasks04}}</p>
+</section>
+<section><div class="tag">01　/　Generate</div>
+<h2>{{brickFirst}}</h2>
+<div class="agent-prompt"><blockquote>{{brickAsk}}</blockquote></div>
+<p>{{brickControls}}</p>
+<div class="courts">
+<div class="court" id="court-A">
+<div class="court-label"><strong>A</strong><span class="ball-count" title="{{brickLives}}"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>{{brickScore}} <b data-score>0</b></span></div>
+<canvas tabindex="0" width="720" height="600" aria-label="{{brickName}} A"></canvas>
+<div class="court-controls"><button class="button" data-go>{{sky26}}</button><button class="clear" data-reset aria-label="{{quickstart51}}">↺</button></div>
+<p>{{brickA}}</p></div>
+<div class="court" id="court-B">
+<div class="court-label"><strong>B</strong><span class="ball-count" title="{{brickLives}}"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>{{brickScore}} <b data-score>0</b></span></div>
+<canvas tabindex="0" width="720" height="600" aria-label="{{brickName}} B"></canvas>
+<div class="court-controls"><button class="button" data-go>{{sky26}}</button><button class="clear" data-reset aria-label="{{quickstart51}}">↺</button></div>
+<p>{{brickB}}</p></div>
+<div class="court" id="court-C">
+<div class="court-label"><strong>C</strong><span class="ball-count" title="{{brickLives}}"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>{{brickScore}} <b data-score>0</b></span></div>
+<canvas tabindex="0" width="720" height="600" aria-label="{{brickName}} C"></canvas>
+<div class="court-controls"><button class="button" data-go>{{sky26}}</button><button class="clear" data-reset aria-label="{{quickstart51}}">↺</button></div>
+<p>{{brickC}}</p></div>
+</div>
+<div class="code"><div>{{tasks31}}</div><pre id="base"><!-- example:bricks --></pre></div>
+</section>
+<section><div class="tag">02　/　Selective Merge</div>
+<h2>{{brickMerge}}</h2>
+<div class="agent-prompt"><blockquote>{{brickCombine}}</blockquote></div>
+<div class="merge-preview">
+<strong>Merge Preview</strong>
+<div class="merge-source"><span>A　↗</span><span>B　● ●</span><span>C　×3</span><b>→　D</b></div>
+<p>{{brickPreview}}</p></div>
+<p>{{brickQuestion}}</p>
+<div class="actions">
+<button class="capture" data-policy="shared" aria-pressed="true">{{brickShared}}</button>
+<button class="capture" data-policy="separate" aria-pressed="false">{{brickSeparate}}</button>
+</div>
+<div class="hit-trace" id="trace" aria-live="polite"></div>
+<div class="agent-prompt"><blockquote id="policy-prompt">{{brickSharedAsk}}</blockquote></div>
+</section>
+<section><div class="tag">03　/　Test</div>
+<h2>{{brickTest}}</h2><p>{{brickDetail}}</p>
+<div class="diagnosis"><strong>{{brickNext}}</strong>
+<output id="next-hit" aria-live="polite"></output></div>
+</section>
+<section class="finish" id="result"><div class="tag">04　/　{{endResult}}</div>
+<h2>{{brickPlay}}</h2>
+<p>{{brickChoice}}</p>
+<div class="brick-final"><div class="result-bar"><strong>{{brickName}} · D</strong><span id="game-policy"></span></div>
+<div class="court" id="court-D">
+<div class="court-label"><strong>D</strong><span class="ball-count" title="{{brickLives}}"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>{{brickScore}} <b data-score>0</b></span></div>
+<canvas tabindex="0" width="720" height="600" aria-label="{{brickName}} D"></canvas>
+<div class="court-controls"><button class="button" data-go>{{sky26}}</button><button class="clear" data-reset aria-label="{{quickstart51}}">↺</button></div>
+</div>
+</div>
+<div class="actions"><button class="capture" id="keep" aria-pressed="false">{{brickCapture}}</button>
+<button class="capture" id="local" aria-pressed="true">{{brickLocal}}</button></div>
+<div class="code"><div>project.yml</div><pre id="updated"></pre></div>
+<dl class="recap">
+<div><dt>{{endBefore}}</dt><dd>{{brickAsk}}</dd></div>
+<div><dt>{{endNow}}</dt><dd id="decision" aria-live="polite"></dd></div>
+</dl>
+<p class="takeaway">{{brickLesson}}</p>
+</section>
+</article>
+<!-- pager --><!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="assets/LICENSE.txt">MIT License</a><a href="#main">{{nav18}}</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Разбей кирпичи</title>
+<meta name="description" content="Объединим управление углом отскока из A, два мяча из B и серии попаданий из C. Нужна ли каждому мячу своя серия?">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/lessons.css">
+<script defer src="assets/common.js"></script>
+<script defer src="assets/bricks.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
+<link rel="stylesheet" href="../assets/bricks.css">
+<link rel="alternate" hreflang="en" href="../en/bricks.html">
+<link rel="alternate" hreflang="ko" href="../ko/bricks.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/bricks.html">
+<link rel="alternate" hreflang="ja" href="../ja/bricks.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/bricks.html">
+<link rel="alternate" hreflang="es" href="../es/bricks.html">
+<link rel="alternate" hreflang="ru" href="../ru/bricks.html">
+<link rel="alternate" hreflang="fr" href="../fr/bricks.html">
+<link rel="alternate" hreflang="de" href="../de/bricks.html">
+<link rel="alternate" hreflang="x-default" href="../en/bricks.html">
+</head>
+<body>
+<a href="#article" class="skip">Перейти к содержанию</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/bricks.html">English</option><option value="ko" lang="ko" data-page="../ko/bricks.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/bricks.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/bricks.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/bricks.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/bricks.html">Español</option><option value="ru" lang="ru" data-page="../ru/bricks.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/bricks.html">Français</option><option value="de" lang="de" data-page="../de/bricks.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Содержание">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">ИИ и роль спецификации</a>
+<a href="concepts.html#iteration">Разработка и обратная связь</a>
+<a href="concepts.html#markdown-and-yaml">Markdown и YAML</a>
+<a href="concepts.html#maturity">Зрелость и проверка</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">Все примеры</a>
+<a href="tasks.html">Задачи на сегодня</a>
+<a href="pomodoro.html">Pomodoro Timer</a>
+<a href="pixel.html">Пиксельный редактор</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="bricks.html" aria-current="page">Разбей кирпичи</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Версии в outputs/</a>
+<a href="guides.html#compare">Сравнение версий</a>
+<a href="guides.html#existing">В существующем проекте</a>
+<a href="guides.html#handoff">Продолжить в новом чате</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Структура project.yml</a>
+<a href="spec.html#maturity">Зрелость по функциям</a>
+<a href="spec.html#yaml-fields">Поля YAML</a>
+<a href="spec.html#files">Разделение по файлам</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay lesson" id="bricks">
+<div class="intro"><div class="tag">05　Углублённый курс</div><h1>Разбей кирпичи</h1><p>В этой игре нужно отбивать мяч платформой и разбить все кирпичи. Мы сделали три версии, и в каждой есть интересная механика. С помощью Selective Merge выберем по одной из каждой версии и объединим их в новой игре.</p></div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Установка Kimjang Skill</h2>
+<p>Для разработки <a href="installation.html#skills">установите Kimjang Skill</a> в Codex или Claude Code и подготовьте <a href="installation.html#runtime">Node.js или Python</a> для проверки спецификации. Начните чат в пустом проекте и отправляйте запросы по порядку.</p>
+<p>Вы можете протестировать примеры на этой странице, не устанавливая ничего.</p>
+</section>
+<section><div class="tag">01　/　Generate</div>
+<h2>Выберите по одной функции из каждой версии</h2>
+<div class="agent-prompt"><blockquote>Сделай три версии браузерной игры «Разбей кирпичи». В A угол отскока зависит от места удара по платформе. В B после поимки бонуса мячей становится два. В C за каждый следующий разбитый кирпич начисляй 10, 20, 30 очков и так далее, пока мяч не коснётся платформы.</blockquote></div>
+<p>Щёлкните по полю или нажмите пробел, чтобы запустить мяч. Двигайте платформу мышью или стрелками. При запуске другой игры предыдущая встанет на паузу.</p>
+<div class="courts">
+<div class="court" id="court-A">
+<div class="court-label"><strong>A</strong><span class="ball-count" title="Мячей в игре"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>Счёт <b data-score>0</b></span></div>
+<canvas tabindex="0" width="720" height="600" aria-label="Разбей кирпичи A"></canvas>
+<div class="court-controls"><button class="button" data-go>Играть</button><button class="clear" data-reset aria-label="↺ Сбросить">↺</button></div>
+<p>От края платформы мяч отскакивает под большим углом.</p></div>
+<div class="court" id="court-B">
+<div class="court-label"><strong>B</strong><span class="ball-count" title="Мячей в игре"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>Счёт <b data-score>0</b></span></div>
+<canvas tabindex="0" width="720" height="600" aria-label="Разбей кирпичи B"></canvas>
+<div class="court-controls"><button class="button" data-go>Играть</button><button class="clear" data-reset aria-label="↺ Сбросить">↺</button></div>
+<p>Поймайте платформой зелёный плюс.</p></div>
+<div class="court" id="court-C">
+<div class="court-label"><strong>C</strong><span class="ball-count" title="Мячей в игре"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>Счёт <b data-score>0</b></span></div>
+<canvas tabindex="0" width="720" height="600" aria-label="Разбей кирпичи C"></canvas>
+<div class="court-controls"><button class="button" data-go>Играть</button><button class="clear" data-reset aria-label="↺ Сбросить">↺</button></div>
+<p>Разбейте несколько кирпичей до возвращения мяча.</p></div>
+</div>
+<div class="code"><div>project.yml · Первоначальные спецификации</div><pre id="base">project: Brick Breaker
+desc: Clear a wall of bricks by bouncing balls off a paddle.
+features:
+  - name: Play
+    rules:
+      - Clear all the bricks to win.
+      - Lose only when no balls remain and bricks are still standing.
+  - name: Combo</pre></div>
+</section>
+<section><div class="tag">02　/　Selective Merge</div>
+<h2>Вопрос, который возникает при объединении</h2>
+<div class="agent-prompt"><blockquote>Хочу объединить в D угол отскока из A, два мяча из B и серии из C. Сохрани исходные версии. Сначала покажи только план.</blockquote></div>
+<div class="merge-preview">
+<strong>Merge Preview</strong>
+<div class="merge-source"><span>A　↗</span><span>B　● ●</span><span>C　×3</span><b>→　D</b></div>
+<p>Сохраним все три версии и создадим D отдельно. В C был только один мяч, поэтому пока неясно, как считать очки, когда два мяча разбивают кирпичи по очереди.</p></div>
+<p>Сначала первый мяч разбил кирпич, потом второй, затем снова первый. Ни один мяч ещё не коснулся платформы. Общая серия даёт 60 очков, раздельные серии дают 40. Как интереснее играть?</p>
+<div class="actions">
+<button class="capture" data-policy="shared" aria-pressed="true">Общая серия</button>
+<button class="capture" data-policy="separate" aria-pressed="false">У каждого своя</button>
+</div>
+<div class="hit-trace" id="trace" aria-live="polite"></div>
+<div class="agent-prompt"><blockquote id="policy-prompt">Сделай общую серию для двух мячей. Сбрасывай её при касании платформы любым мячом. Пока попробуем только в D.</blockquote></div>
+</section>
+<section><div class="tag">03　/　Test</div>
+<h2>Проверьте, как механики работают вместе в D</h2><p>После трёх попаданий по очереди только первый мяч касается платформы. Сколько очков добавит второй мяч за следующий кирпич? Ниже показан результат расчёта по правилам D для этой последовательности.</p>
+<div class="diagnosis"><strong>Следующий удар мяча 2</strong>
+<output id="next-hit" aria-live="polite"></output></div>
+</section>
+<section class="finish" id="result"><div class="tag">04　/　Готовая версия</div>
+<h2>Сыграйте в объединённую версию</h2>
+<p>Если изменить выбор выше, заново начнётся только игра D. После пробной партии запишите правило в спецификацию, только если оно понадобится и в следующих версиях.</p>
+<div class="brick-final"><div class="result-bar"><strong>Разбей кирпичи · D</strong><span id="game-policy"></span></div>
+<div class="court" id="court-D">
+<div class="court-label"><strong>D</strong><span class="ball-count" title="Мячей в игре"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>Счёт <b data-score>0</b></span></div>
+<canvas tabindex="0" width="720" height="600" aria-label="Разбей кирпичи D"></canvas>
+<div class="court-controls"><button class="button" data-go>Играть</button><button class="clear" data-reset aria-label="↺ Сбросить">↺</button></div>
+</div>
+</div>
+<div class="actions"><button class="capture" id="keep" aria-pressed="false">Сохранить правило для следующих версий</button>
+<button class="capture" id="local" aria-pressed="true">Попробовать только в D</button></div>
+<div class="code"><div>project.yml</div><pre id="updated"></pre></div>
+<dl class="recap">
+<div><dt>Первый запрос</dt><dd>Сделай три версии браузерной игры «Разбей кирпичи». В A угол отскока зависит от места удара по платформе. В B после поимки бонуса мячей становится два. В C за каждый следующий разбитый кирпич начисляй 10, 20, 30 очков и так далее, пока мяч не коснётся платформы.</dd></div>
+<div><dt>Результат</dt><dd id="decision" aria-live="polite"></dd></div>
+</dl>
+<p class="takeaway">Можно взять лучшие части нескольких версий. Правила, которые понадобятся при объединении, можно выбрать уже после пробной партии.</p>
+</section>
+</article>
+<!-- pager -->
+<div class="next"><a href="sky.html">← Flappy Cat</a><a href="grove.html">Sprout Guard →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Наверх ↑</a></div></footer>
+</body>
+</html>

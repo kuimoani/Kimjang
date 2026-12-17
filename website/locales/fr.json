@@ -796,28 +796,28 @@
     "text": "Apprendre Kimjang par l’exemple"
   },
   "examples08": {
-    "source": "553aacd602f806ae",
-    "text": "Comment choisir entre deux versions qui fonctionnent bien ? Si vous reprenez l’une d’elles plus tard, quelles nouvelles exigences faut-il appliquer ?"
+    "source": "be33f6eef41f7806",
+    "text": "Commencez par décrire la fonctionnalité que vous souhaitez. Une fois la première version en main, vous verrez mieux ce que vous voulez changer ou conserver. Chacun de ces six projets aborde une question qui se pose au fil du développement."
   },
   "examples09": {
-    "source": "9826001b2d57abb4",
-    "text": "Commencez par les tâches du jour. Tous les exemples fonctionnent sans installation. Pour les développer, utilisez <a href=\"installation.html#skills\">Kimjang Skill</a>."
+    "source": "b235d2256103e4d9",
+    "text": "Si vous débutez, commencez par le projet 01. Sinon, choisissez le problème qui vous occupe. Les numéros suggèrent un ordre d’apprentissage. Le Level indique la maturité de la spécification de chaque fonctionnalité."
   },
   "examples10": {
     "source": "fce8e4d3ee345198",
     "text": "Les tâches terminées doivent-elles rester à leur place ou passer en bas de la liste ? Une seule règle de tri détermine quelle version réussit le test."
   },
   "examples11": {
-    "source": "ef5151ffddd06b76",
-    "text": "Comment tester « un peu plus haut » ? Comparez deux commandes de vol et choisissez à quelle vitesse le chat doit remonter après un clic en pleine chute."
+    "source": "d9602536a50b1fd7",
+    "text": "Comment la vitesse du chat change-t-elle si vous cliquez en plein vol ? Observez le jeu et consignez les commandes à conserver pour la prochaine version."
   },
   "examples12": {
     "source": "3aa55c8925eb6cbd",
     "text": "Tracez une ligne et cliquez sur Annuler. Combien de cases doivent retrouver leur couleur d’origine ? Consignez les gestes et le résultat attendu dans un scénario."
   },
   "examples13": {
-    "source": "b96dbb857f1a4933",
-    "text": "Attaquer plus vite ou toucher plusieurs ennemis à la fois ? Faites varier uniquement le nombre d’ennemis pour comparer les améliorations."
+    "source": "456865dc96fe373c",
+    "text": "Quand les règles se multiplient, séparez la survie et les améliorations en deux fichiers. Vérifiez que le jeu se met toujours en pause dans les mêmes conditions."
   },
   "examples14": {
     "source": "63336f1f3f5afdd7",
@@ -832,15 +832,15 @@
     "text": "Choisir l’ordre des tâches →"
   },
   "examples17": {
-    "source": "2b021df020e0e30c",
-    "text": "02　Bases"
+    "source": "1ef714fbc0d18266",
+    "text": "04　Mise en pratique"
   },
   "examples18": {
-    "source": "377552fad15c3550",
-    "text": "Comparer les vitesses de montée →"
+    "source": "bce4c8d136979b8d",
+    "text": "Examiner le jeu →"
   },
   "examples19": {
-    "source": "b750a541170474a4",
+    "source": "35fc66f005a691bd",
     "text": "03　Intermédiaire"
   },
   "examples20": {
@@ -848,12 +848,12 @@
     "text": "Dessiner en pixels →"
   },
   "examples21": {
-    "source": "c08f227fa9799eca",
-    "text": "04　Avancé"
+    "source": "138b6285c5d26d0f",
+    "text": "06　Projet de synthèse"
   },
   "examples22": {
-    "source": "316528acc42e85d8",
-    "text": "Survivre 30 secondes →"
+    "source": "e2253d706c934422",
+    "text": "Scinder la spécification du jeu →"
   },
   "tasks01": {
     "source": "cfe84352bac844b3",
@@ -1008,64 +1008,64 @@
     "text": "B · Placer en bas"
   },
   "sky01": {
-    "source": "a9e2fa15a55b9b84",
-    "text": "Guidez un chat volant entre les obstacles. Comparez deux vitesses de montée, puis testez les commandes que vous préférez."
+    "source": "b0f358b44a771ec4",
+    "text": "Retrouvez les règles de score et de vol d’un jeu existant et vérifiez-les dans une nouvelle version."
   },
   "sky02": {
     "source": "ab3c3f8430335dd6",
     "text": "Flappy Cat. Cliquez ou appuyez sur la barre d’espace pour voler."
   },
   "sky03": {
-    "source": "1b10805f25039282",
-    "text": "Créons un jeu dans lequel on clique pour faire voler un chat entre des obstacles. Comment expliquer « un peu plus haut » à un agent ? Essayez deux versions et chiffrez la différence."
+    "source": "2b067054ffb6268e",
+    "text": "Vous voulez changer le décor d’un jeu par navigateur développé sans spécification. Les joueurs tiennent à la façon dont chaque clic fait voler le chat entre les obstacles. Examinez d’abord le jeu et choisissez les comportements à conserver."
   },
   "sky04": {
-    "source": "8efe9df6837d37b2",
-    "text": "Commencez par des espaces de la même hauteur."
+    "source": "e9fba00f30a0403b",
+    "text": "Essayez d’abord le jeu original"
   },
   "sky05": {
-    "source": "646e637bfe033ec9",
-    "text": "Observez d’abord jusqu’où le chat monte après un clic. Des passages à la même hauteur permettent de trouver le rythme pour maintenir son altitude."
+    "source": "eb9718ab1dd020a7",
+    "text": "Combien de points rapporte chaque passage ? Que se passe-t-il quand vous recommencez après une collision ? Demandez à l’agent de vérifier ces deux situations."
   },
   "sky06": {
-    "source": "5922b1dcc7c43171",
-    "text": "Crée un jeu dans le navigateur où un clic ou la barre d’espace fait monter un chat. Place tous les passages à la même hauteur. Donne-moi un point par passage franchi et laisse-moi recommencer à zéro après une collision."
+    "source": "02acdf459bad258d",
+    "text": "Vérifie comment fonctionnent le score et le redémarrage dans ce jeu. Ne modifie aucun fichier pour le moment."
   },
   "sky07": {
     "source": "3240448629284e4a",
     "text": "Cliquez sur le jeu ou appuyez sur Play. Utilisez ensuite la touche Espace pour voler. Assurez-vous que votre prochain essai commence à zéro."
   },
   "sky08": {
-    "source": "dc52cfcd709db8d1",
-    "text": "Les règles de score et de redémarrage figurent dans <code>Score</code>. Pour <code>Lift</code>, nous n’avons défini que les commandes. Nous choisirons la vitesse après avoir essayé un autre parcours."
+    "source": "fc579d8fa4089ec3",
+    "text": "Choisissez les comportements à conserver. Commençons par le score et le redémarrage. Nous examinerons ensuite les commandes de plus près."
   },
   "sky09": {
-    "source": "123a130d90051cfb",
-    "text": "Que se passe-t-il lorsque la hauteur des espaces change ?"
+    "source": "ab34d4034103b7eb",
+    "text": "Que se passe-t-il si vous cliquez pendant la chute ?"
   },
   "sky10": {
-    "source": "8e4de95554d67bd9",
-    "text": "Peut-on franchir les passages hauts et bas avec les mêmes commandes ? Modifions uniquement les hauteurs, sans toucher à la vitesse de montée."
+    "source": "9d58c0c47fc46dc7",
+    "text": "Le Reverse Capture consiste à observer un programme existant et à choisir les comportements à inscrire dans la spécification. Vous pouvez laisser de côté les valeurs qui vous importent peu."
   },
   "sky11": {
-    "source": "62ec1afbc0d71fe4",
-    "text": "Garde la première version. Ajoute un parcours avec des passages à différentes hauteurs. Conserve la gravité, la vitesse de montée et la largeur des passages."
+    "source": "e031007e6a6e7f79",
+    "text": "Note qu’on peut jouer sans installation ni connexion et relancer la partie dès qu’une collision y met fin. Consigne un point par passage et la remise à zéro du score au redémarrage. Vérifie comment un clic modifie la vitesse du chat en pleine chute. Ne consigne pas encore la vitesse."
   },
   "sky12": {
-    "source": "f5beba10a55482db",
-    "text": "Remarquez combien de simples appels suffisent pour atteindre une haute distance."
+    "source": "352ff3760723108d",
+    "text": "Dans le jeu original, même si le chat descend à 100 unités par seconde, un clic le fait aussitôt remonter à 224 unités par seconde. L’écran mesure 380 unités de haut."
   },
   "sky13": {
-    "source": "c10b00dd1fb6b303",
-    "text": "Changer uniquement la vitesse de levage sur le même parcours."
+    "source": "f6cb58e9d69ab83f",
+    "text": "Comparez les commandes d’origine à une autre variante"
   },
   "sky14": {
-    "source": "b50c298d59ecc975",
-    "text": "Si nous modifions aussi le parcours, comment savoir ce qui nous a permis d’aller plus loin ? Cette fois, seule la vitesse de montée juste après un clic change."
+    "source": "44e4cc5f323e5cb6",
+    "text": "Faut-il garder la valeur de 224 ? Essayez tour à tour le même parcours avec la vitesse de montée d’origine et une vitesse plus faible."
   },
   "sky15": {
-    "source": "6e0a6aab872dbbc0",
-    "text": "Crée deux versions du deuxième parcours sur un écran de 380 unités de haut. Change uniquement la vitesse de montée juste après un clic. Fixe-la à 165 unités par seconde dans A et à 224 dans B. Sépare les records des deux versions."
+    "source": "6f86380de6e1fcdc",
+    "text": "Garde l’original intact. Sur le même parcours, fais varier uniquement la vitesse de montée juste après un clic. Je veux comparer A à 165 unités par seconde et B à la vitesse d’origine de 224 unités par seconde."
   },
   "sky16": {
     "source": "dc4f6646384b57d9",
@@ -1120,8 +1120,8 @@
     "text": "Ce que nous avons appris"
   },
   "sky29": {
-    "source": "fef99991299d49df",
-    "text": "Avec des écarts de niveau, un rythme constant est nécessaire. Les contrôles fonctionneront-ils toujours correctement, même lorsque les écarts de niveau changent ?"
+    "source": "ae353912cd181a4b",
+    "text": "Chaque passage rapporte un point. Le score revient à zéro au redémarrage. Il n’y a pas encore de fichier de spécification."
   },
   "sky30": {
     "source": "7695f2f2c02f674c",
@@ -2784,8 +2784,8 @@
     "text": "Au départ, seul un clic faisait monter le chat. Avec <code>--compare</code>, repérez l’ajout de la touche Espace. L’option <code>--advice</code> signale les règles en double et les exemples dont les résultats attendus divergent pour une même entrée dans une fonctionnalité. Les écarts et suggestions ne font pas échouer le contrôle à eux seuls."
   },
   "pomoTag": {
-    "source": "6d006d36abdcf291",
-    "text": "05　En pratique"
+    "source": "2b021df020e0e30c",
+    "text": "02　Bases"
   },
   "pomoSummary": {
     "source": "4e0188da2bad9104",
@@ -2940,8 +2940,8 @@
     "text": "La hauteur des passages varie. Quelle que soit la vitesse de chute, un clic fait remonter le chat à {speed} unités par seconde."
   },
   "endSky": {
-    "source": "83a86065762d3df5",
-    "text": "La vitesse juste après un clic en pleine chute traduit la sensation que vous avez préférée. Avec cette valeur dans la spécification, vous pouvez refaire le test après avoir ajusté la gravité."
+    "source": "b7c2b4ca78398799",
+    "text": "Vous avez consigné les comportements à conserver. Un autre agent pourra maintenant vérifier les commandes dans les mêmes conditions de chute. Le coucher de soleil reste propre à cette version."
   },
   "endPaintTitle": {
     "source": "963f2de8ce273b7d",
@@ -2972,8 +2972,8 @@
     "text": "Visez plusieurs ennemis en groupe ou attaquez plus vite quand ils arrivent un par un. Les ennemis et le chrono s’arrêtent pendant le choix."
   },
   "endGrove": {
-    "source": "4f6c3b0b3918c3ef",
-    "text": "Les deux améliorations ont leur utilité. Vous pouvez encore ajuster la cadence. La pause reste dans la spécification pour que le temps de réflexion ne décide pas du résultat."
+    "source": "1285fb2f24f85034",
+    "text": "Le jeu se met toujours en pause pendant le choix d’une amélioration. Même si vous poursuivez le projet avec un autre agent, vous savez où trouver cette règle et comment la tester."
   },
   "endTimeBefore": {
     "source": "b34fc05c93020310",
@@ -3038,5 +3038,265 @@
   "mergeReply": {
     "source": "cbc48dcae2066c9e",
     "text": "Une possibilité consiste à réserver le clic à la sélection et à ajouter un bouton d’aperçu. Si vous demandez seulement le plan, l’IA ne crée aucune version et laisse les applications intactes."
+  },
+  "courseApp": {
+    "source": "f05481bea1ddf15b",
+    "text": "Projet"
+  },
+  "courseQuestion": {
+    "source": "84656038b52df7a8",
+    "text": "Question de développement"
+  },
+  "courseLearn": {
+    "source": "db16e0df49bd94f3",
+    "text": "Ce que vous allez pratiquer"
+  },
+  "cq1": {
+    "source": "93cc9bc1aa79891d",
+    "text": "Et si je devais essayer avant de choisir ?"
+  },
+  "cq2": {
+    "source": "1c3df6828801c5db",
+    "text": "Comment reprendre une ancienne version dans une nouvelle conversation ?"
+  },
+  "cq3": {
+    "source": "f8dfdefb47c65db0",
+    "text": "Pourquoi la commande Annuler échoue-t-elle alors que la spécification passe le contrôle ?"
+  },
+  "cq4": {
+    "source": "3d574e2a16e3ac67",
+    "text": "Comment retrouver les règles d’un jeu sans spécification ?"
+  },
+  "cq5": {
+    "source": "6bd84f26b2d6e208",
+    "text": "Puis-je retenir une fonctionnalité de chacune des trois versions ?"
+  },
+  "cq6": {
+    "source": "1aa81f4d66bc01e1",
+    "text": "Quand faut-il répartir la spécification sur plusieurs fichiers ?"
+  },
+  "skySetup": {
+    "source": "196daf334cd130fc",
+    "text": "Pour suivre ces étapes dans votre éditeur, lancez le <a href=\"installation.html#skills\">Skill Kimjang</a> dans le dossier source du jeu. Utilisez <a href=\"installation.html#runtime\">Node.js ou Python</a> pour vérifier la spécification. Vous pouvez aussi essayer les jeux ci-dessous."
+  },
+  "skyRebuild": {
+    "source": "a98ff5eaf093570b",
+    "text": "Garde l’original et crée une version avec un coucher de soleil en arrière-plan. Vérifie de nouveau le score, le redémarrage et les règles de vol que j’ai retenues dans la spécification."
+  },
+  "fixTitle": {
+    "source": "0d75438096aee0ad",
+    "text": "Une spécification valide ne garantit pas un programme sans erreur"
+  },
+  "fixIntro": {
+    "source": "a4436d183607bf50",
+    "text": "Le Level indique la précision de la spécification d’une fonctionnalité. Choisissez ci-dessus ce qu’annule un clic. Avec une règle et un cas complet, History atteint le Level 2. Même si kjlint valide la spécification, il reste à vérifier ce cas dans le programme."
+  },
+  "fixPrompt": {
+    "source": "f75ffa88d8d643ec",
+    "text": "Copie la version où la commande Annuler fait l’inverse de mon choix et teste la copie. Confirme l’échec, corrige uniquement la copie et relance le même test."
+  },
+  "fixRun": {
+    "source": "3ae3dd58257775db",
+    "text": "Corriger la copie et retester"
+  },
+  "fixReset": {
+    "source": "68ab2670f5709122",
+    "text": "Reproduire l’erreur"
+  },
+  "fixWait": {
+    "source": "6efac728f6121ef3",
+    "text": "Choisissez ci-dessus ce que la commande Annuler doit rétablir pour reproduire l’erreur."
+  },
+  "fixCount": {
+    "source": "68a9b593786b6ac1",
+    "text": "Cases rétablies"
+  },
+  "fixGoal": {
+    "source": "d8f0a8a8e082ac3d",
+    "text": "Résultat attendu"
+  },
+  "fixBefore": {
+    "source": "81b13d3564cbe0ce",
+    "text": "Avant correction"
+  },
+  "fixAfter": {
+    "source": "3a49fd84fbd7875b",
+    "text": "Après correction"
+  },
+  "taskFresh": {
+    "source": "d402e93f7f9d5f9e",
+    "text": "Une fois la règle de tri choisie, demandez une nouvelle version. Cochez la première tâche de la liste ci-dessous pour vérifier que votre choix a été respecté."
+  },
+  "taskBuild": {
+    "source": "b2afa5e92d9d7d4a",
+    "text": "Crée une nouvelle version qui respecte les règles convenues. Permets-moi aussi d’ajouter et de supprimer des tâches."
+  },
+  "brickName": {
+    "source": "770a46b201c77cfe",
+    "text": "Casse-briques"
+  },
+  "brickTag": {
+    "source": "284e8c65ac3195fd",
+    "text": "05　Avancé"
+  },
+  "brickDesc": {
+    "source": "7f782798b4ff1ae8",
+    "text": "Combinez l’angle de rebond de A, le mode multiballe de B et les combos de C. Faut-il un combo par balle ?"
+  },
+  "brickLink": {
+    "source": "940ab708fe0c0d26",
+    "text": "Réunir trois versions →"
+  },
+  "brickIntro": {
+    "source": "1bef8022702a2bf2",
+    "text": "Renvoyez la balle avec une raquette pour casser toutes les briques. Chacun des trois prototypes a un atout. Avec Selective Merge, choisissez une fonctionnalité par version et essayez les trois ensemble dans une quatrième."
+  },
+  "brickFirst": {
+    "source": "2373915b2e2deff2",
+    "text": "Choisissez une fonctionnalité par version"
+  },
+  "brickAsk": {
+    "source": "78950620e6841682",
+    "text": "Crée trois versions du casse-briques pour navigateur. Dans A, fais varier l’angle de rebond selon le point d’impact sur la raquette. Dans B, donne-moi deux balles quand j’attrape un bonus. Dans C, accorde 10, 20, 30 points et ainsi de suite pour les briques cassées à la suite, jusqu’à ce que la balle touche la raquette."
+  },
+  "brickControls": {
+    "source": "16ca1202ef394ae3",
+    "text": "Cliquez sur le terrain ou appuyez sur la barre d’espace pour lancer la balle. Déplacez la raquette avec la souris ou les flèches. Lancer une autre partie met la précédente en pause."
+  },
+  "brickA": {
+    "source": "f581a6d1838b2267",
+    "text": "Près du bord de la raquette, la balle repart plus en biais."
+  },
+  "brickB": {
+    "source": "7b0cd6a6713c8053",
+    "text": "Attrapez le + vert avec la raquette."
+  },
+  "brickC": {
+    "source": "172b8229677419be",
+    "text": "Cassez plusieurs briques avant le retour de la balle."
+  },
+  "brickMerge": {
+    "source": "d9235500e9977ed5",
+    "text": "Une question surgit au moment de la fusion"
+  },
+  "brickCombine": {
+    "source": "6fcb579d10a824d0",
+    "text": "Je veux réunir dans D l’angle de rebond de A, le mode multiballe de B et les combos de C. Garde les originaux intacts et montre-moi d’abord seulement le plan."
+  },
+  "brickPreview": {
+    "source": "6fb9cdf29e436f88",
+    "text": "Gardons les trois versions originales et créons D à part. C n’avait qu’une balle. Comment compter les points si deux balles cassent des briques à tour de rôle ?"
+  },
+  "brickQuestion": {
+    "source": "b205f0bf7b6bf739",
+    "text": "La balle 1 casse une brique, puis la balle 2 en casse une, puis la balle 1 en casse une autre. Aucune n’a touché la raquette entre-temps. Un combo partagé rapporte 60 points, des combos séparés en rapportent 40. Que préférez-vous ?"
+  },
+  "brickShared": {
+    "source": "9dbc747e48119fc8",
+    "text": "Combo partagé"
+  },
+  "brickSeparate": {
+    "source": "1792fca6a76af6bd",
+    "text": "Par balle"
+  },
+  "brickBall": {
+    "source": "396159745e203d0d",
+    "text": "Balle"
+  },
+  "brickScore": {
+    "source": "276516218c1cd127",
+    "text": "Score"
+  },
+  "brickSharedAsk": {
+    "source": "adfeae30ee579404",
+    "text": "Partage le combo entre les deux balles. Remets-le à zéro dès que l’une d’elles touche la raquette. Pour l’instant, je veux essayer cette règle uniquement dans D."
+  },
+  "brickSeparateAsk": {
+    "source": "53fee46cad930c9c",
+    "text": "Compte un combo par balle. Réinitialise uniquement celui de la balle qui touche la raquette. Pour l’instant, je veux essayer cette règle uniquement dans D."
+  },
+  "brickTest": {
+    "source": "120deaf1e02bbc20",
+    "text": "Testez les interactions dans D"
+  },
+  "brickDetail": {
+    "source": "36f22cb1298c7b35",
+    "text": "Après ces trois impacts, seule la balle 1 touche la raquette. Combien de points la balle 2 doit-elle rapporter pour la brique suivante ? Le test ci-dessous applique le calcul des points de D à cette séquence."
+  },
+  "brickNext": {
+    "source": "f3ccb79f0757983e",
+    "text": "Prochain impact de la balle 2"
+  },
+  "brickPlay": {
+    "source": "28830264a0241d72",
+    "text": "Jouez à votre version combinée"
+  },
+  "brickChoice": {
+    "source": "7eb8f917b9db8e72",
+    "text": "Si vous changez le choix ci-dessus, seule la partie D redémarre. Après avoir joué, consignez la règle uniquement si les versions suivantes doivent aussi la respecter."
+  },
+  "brickCapture": {
+    "source": "3c08e759b29ad88e",
+    "text": "Garder cette règle pour les prochaines versions"
+  },
+  "brickLocal": {
+    "source": "20ff0db501f338ed",
+    "text": "Essayer uniquement dans D"
+  },
+  "brickDone": {
+    "source": "bbb93ab0fd70057f",
+    "text": "La spécification contient maintenant la règle de combo choisie et un exemple de score à deux balles. A, B et C restent intacts."
+  },
+  "brickTrial": {
+    "source": "4dd34e03f42bff75",
+    "text": "Seule la version D applique ce calcul des points. La spécification commune laisse encore les combos ouverts."
+  },
+  "brickLesson": {
+    "source": "6a7c51b3914d52a9",
+    "text": "Vous pouvez retenir une partie de chaque version. Essayez le résultat avant de fixer les règles qui découlent de la fusion."
+  },
+  "brickClear": {
+    "source": "92792cb16ac4ae5b",
+    "text": "Toutes les briques sont cassées !"
+  },
+  "brickOver": {
+    "source": "caf106777d9a87bf",
+    "text": "Plus de balles"
+  },
+  "brickLives": {
+    "source": "80b2ad964de4f96f",
+    "text": "Balles en jeu"
+  },
+  "groveSplit": {
+    "source": "cd62b8dd0fa886e2",
+    "text": "Où chercher pour modifier les améliorations ?"
+  },
+  "groveWhy": {
+    "source": "9f33939d750fd798",
+    "text": "Au départ, il suffisait de survivre 30 secondes. Nous avons depuis précisé comment récolter les gemmes et ce qui s’arrête pendant le choix d’une amélioration. Un fichier distinct permet de modifier les améliorations sans toucher à la durée de survie."
+  },
+  "groveRequest": {
+    "source": "28fc206571dc996f",
+    "text": "Sépare la survie, les améliorations, les gemmes et la pause en quatre fichiers sans changer le comportement. Compare les spécifications et vérifie la pause pendant le choix."
+  },
+  "groveExplain": {
+    "source": "3f52fb6248df28fc",
+    "text": "Chaque fonctionnalité a désormais son fichier. Seuls le nom et la description du projet restent à la racine. L’agent repère automatiquement les fichiers de <code>specs/</code>. Inutile d’en indiquer les chemins."
+  },
+  "groveCheck": {
+    "source": "5783a814878224de",
+    "text": "Si la comparaison ne montre aucune différence, les exigences sont restées intactes. Utilisez le bouton ci-dessous pour laisser passer deux secondes dans le jeu avec le menu des améliorations ouvert."
+  },
+  "groveRetest": {
+    "source": "49b7b86bb8709d9e",
+    "text": "Revérifier la pause de deux secondes"
+  },
+  "groveResume": {
+    "source": "0b9ec59e16e55222",
+    "text": "Dans une nouvelle conversation, demandez à l’agent « J’aimerais ajouter une troisième amélioration. Quelles règles dois-je respecter ? » S’il retrouve les conditions de pause et de reprise dans <code>specs/pause.yml</code>, vous pouvez poursuivre le développement."
+  },
+  "groveDiff": {
+    "source": "091495c701351eeb",
+    "text": "Comparaison des spécifications"
   }
 }

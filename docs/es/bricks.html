@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Rompebloques</title>
+<meta name="description" content="Combina la puntería de A, las dos bolas de B y los combos de C. ¿Necesita cada bola su propio combo?">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/lessons.css">
+<script defer src="assets/common.js"></script>
+<script defer src="assets/bricks.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
+<link rel="stylesheet" href="../assets/bricks.css">
+<link rel="alternate" hreflang="en" href="../en/bricks.html">
+<link rel="alternate" hreflang="ko" href="../ko/bricks.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/bricks.html">
+<link rel="alternate" hreflang="ja" href="../ja/bricks.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/bricks.html">
+<link rel="alternate" hreflang="es" href="../es/bricks.html">
+<link rel="alternate" hreflang="ru" href="../ru/bricks.html">
+<link rel="alternate" hreflang="fr" href="../fr/bricks.html">
+<link rel="alternate" hreflang="de" href="../de/bricks.html">
+<link rel="alternate" hreflang="x-default" href="../en/bricks.html">
+</head>
+<body>
+<a href="#article" class="skip">Saltar al contenido</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="Menú principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Elegir idioma"><option value="en" lang="en" data-page="../en/bricks.html">English</option><option value="ko" lang="ko" data-page="../ko/bricks.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/bricks.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/bricks.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/bricks.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/bricks.html" selected>Español</option><option value="ru" lang="ru" data-page="../ru/bricks.html">Русский</option><option value="fr" lang="fr" data-page="../fr/bricks.html">Français</option><option value="de" lang="de" data-page="../de/bricks.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Índice">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">IA y especificaciones</a>
+<a href="concepts.html#iteration">Desarrollo incremental</a>
+<a href="concepts.html#markdown-and-yaml">Markdown y YAML</a>
+<a href="concepts.html#maturity">Madurez y verificación</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">Todos los ejemplos</a>
+<a href="tasks.html">Tareas de hoy</a>
+<a href="pomodoro.html">Pomodoro Timer</a>
+<a href="pixel.html">Editor de píxeles</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="bricks.html" aria-current="page">Rompebloques</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Versiones en outputs/</a>
+<a href="guides.html#compare">Comparar versiones</a>
+<a href="guides.html#existing">Usar en un proyecto existente</a>
+<a href="guides.html#handoff">Continuar en otro chat</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Estructura de project.yml</a>
+<a href="spec.html#maturity">Madurez por función</a>
+<a href="spec.html#yaml-fields">Campos de YAML</a>
+<a href="spec.html#files">Separar funciones en archivos</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay lesson" id="bricks">
+<div class="intro"><div class="tag">05　Avanzado</div><h1>Rompebloques</h1><p>Haz rebotar la bola en la paleta para romper los bloques. Cada prototipo tiene algo que merece la pena conservar. Usa Selective Merge para elegir un comportamiento de cada uno y probar los tres juntos en una cuarta versión.</p></div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Instalar Kimjang Skill</h2>
+<p>Para desarrollar el ejemplo, <a href="installation.html#skills">instala Kimjang Skill</a> en Codex o Claude Code y prepara <a href="installation.html#runtime">Node.js o Python</a> para validar la especificación. Abre un chat en un proyecto vacío y envía los mensajes en orden.</p>
+<p>Puede probar los ejemplos de esta página sin necesidad de instalar nada.</p>
+</section>
+<section><div class="tag">01　/　Generate</div>
+<h2>Elige una función de cada versión</h2>
+<div class="agent-prompt"><blockquote>Crea tres versiones de Rompebloques para el navegador. En A, quiero controlar el ángulo de rebote según dónde toque la bola la paleta. En B, quiero atrapar un potenciador para tener dos bolas. En C, cada bloque consecutivo debe dar 10, 20, 30 puntos y así sucesivamente hasta que la bola toque la paleta.</blockquote></div>
+<p>Haz clic en el área de juego o pulsa la barra espaciadora para lanzar la bola. Mueve la paleta con el ratón o las flechas. Al empezar otra partida, la anterior se pausa.</p>
+<div class="courts">
+<div class="court" id="court-A">
+<div class="court-label"><strong>A</strong><span class="ball-count" title="Bolas en juego"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>Puntuación <b data-score>0</b></span></div>
+<canvas tabindex="0" width="720" height="600" aria-label="Rompebloques A"></canvas>
+<div class="court-controls"><button class="button" data-go>Jugar</button><button class="clear" data-reset aria-label="↺ Reiniciar">↺</button></div>
+<p>Golpea la bola cerca de un borde para abrir el ángulo.</p></div>
+<div class="court" id="court-B">
+<div class="court-label"><strong>B</strong><span class="ball-count" title="Bolas en juego"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>Puntuación <b data-score>0</b></span></div>
+<canvas tabindex="0" width="720" height="600" aria-label="Rompebloques B"></canvas>
+<div class="court-controls"><button class="button" data-go>Jugar</button><button class="clear" data-reset aria-label="↺ Reiniciar">↺</button></div>
+<p>Atrapa el signo + verde con la paleta.</p></div>
+<div class="court" id="court-C">
+<div class="court-label"><strong>C</strong><span class="ball-count" title="Bolas en juego"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>Puntuación <b data-score>0</b></span></div>
+<canvas tabindex="0" width="720" height="600" aria-label="Rompebloques C"></canvas>
+<div class="court-controls"><button class="button" data-go>Jugar</button><button class="clear" data-reset aria-label="↺ Reiniciar">↺</button></div>
+<p>Rompe varios bloques antes de que vuelva la bola.</p></div>
+</div>
+<div class="code"><div>project.yml · Especificaciones iniciales</div><pre id="base">project: Brick Breaker
+desc: Clear a wall of bricks by bouncing balls off a paddle.
+features:
+  - name: Play
+    rules:
+      - Clear all the bricks to win.
+      - Lose only when no balls remain and bricks are still standing.
+  - name: Combo</pre></div>
+</section>
+<section><div class="tag">02　/　Selective Merge</div>
+<h2>Una pregunta que solo surge al combinar las versiones</h2>
+<div class="agent-prompt"><blockquote>Quiero que D combine la puntería de A, las dos bolas de B y los combos de C. Mantén los originales intactos. Muéstrame primero el plan.</blockquote></div>
+<div class="merge-preview">
+<strong>Merge Preview</strong>
+<div class="merge-source"><span>A　↗</span><span>B　● ●</span><span>C　×3</span><b>→　D</b></div>
+<p>Conservaremos los tres originales y crearemos D por separado. C solo tenía una bola, así que queda una duda. ¿Cómo sumamos los puntos cuando las dos bolas se alternan?</p></div>
+<p>La bola 1 rompe un bloque, la bola 2 rompe otro y la bola 1 rompe un tercero. Ninguna ha vuelto a la paleta. Con un combo compartido ganas 60 puntos. Con combos separados ganas 40. ¿Qué te parece más divertido?</p>
+<div class="actions">
+<button class="capture" data-policy="shared" aria-pressed="true">Combo compartido</button>
+<button class="capture" data-policy="separate" aria-pressed="false">Uno por bola</button>
+</div>
+<div class="hit-trace" id="trace" aria-live="polite"></div>
+<div class="agent-prompt"><blockquote id="policy-prompt">Usa un combo compartido. Reinícialo cuando cualquiera de las dos bolas toque la paleta. Por ahora, pruébalo solo en D.</blockquote></div>
+</section>
+<section><div class="tag">03　/　Test</div>
+<h2>Prueba cómo interactúan las reglas en D</h2><p>Tras esos tres golpes, solo la bola 1 toca la paleta. ¿Cuántos puntos debe ganar la bola 2 al romper el siguiente bloque? La prueba ejecuta esta secuencia con la lógica de puntuación de D.</p>
+<div class="diagnosis"><strong>Siguiente golpe de la bola 2</strong>
+<output id="next-hit" aria-live="polite"></output></div>
+</section>
+<section class="finish" id="result"><div class="tag">04　/　Versión final</div>
+<h2>Juega a tu versión combinada</h2>
+<p>Si cambias la opción de arriba, solo se reinicia D. Después de jugar, registra la regla solo si quieres mantenerla en futuras versiones.</p>
+<div class="brick-final"><div class="result-bar"><strong>Rompebloques · D</strong><span id="game-policy"></span></div>
+<div class="court" id="court-D">
+<div class="court-label"><strong>D</strong><span class="ball-count" title="Bolas en juego"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>Puntuación <b data-score>0</b></span></div>
+<canvas tabindex="0" width="720" height="600" aria-label="Rompebloques D"></canvas>
+<div class="court-controls"><button class="button" data-go>Jugar</button><button class="clear" data-reset aria-label="↺ Reiniciar">↺</button></div>
+</div>
+</div>
+<div class="actions"><button class="capture" id="keep" aria-pressed="false">Conservar la regla en futuras versiones</button>
+<button class="capture" id="local" aria-pressed="true">Probar solo en D</button></div>
+<div class="code"><div>project.yml</div><pre id="updated"></pre></div>
+<dl class="recap">
+<div><dt>Petición inicial</dt><dd>Crea tres versiones de Rompebloques para el navegador. En A, quiero controlar el ángulo de rebote según dónde toque la bola la paleta. En B, quiero atrapar un potenciador para tener dos bolas. En C, cada bloque consecutivo debe dar 10, 20, 30 puntos y así sucesivamente hasta que la bola toque la paleta.</dd></div>
+<div><dt>Resultado actual</dt><dd id="decision" aria-live="polite"></dd></div>
+</dl>
+<p class="takeaway">Puedes conservar partes de varias versiones y jugar con el resultado antes de decidir las reglas que surgen al combinarlas.</p>
+</section>
+</article>
+<!-- pager -->
+<div class="next"><a href="sky.html">← Flappy Cat</a><a href="grove.html">Sprout Guard →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Volver arriba ↑</a></div></footer>
+</body>
+</html>

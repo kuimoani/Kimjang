@@ -10,7 +10,7 @@ import sys
 import yaml
 from jsonschema import Draft202012Validator
 
-VERSION = "0.3.0-alpha.3"
+VERSION = "0.3.0"
 SPEC = "0.2"
 LEVELS = ("feature", "rule", "case")
 HERE = Path(__file__).resolve().parent

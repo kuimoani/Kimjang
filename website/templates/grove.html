@@ -101,8 +101,32 @@
 <p>{{grove29}}</p></section>
 
 
+<section id="refactor">
+<div class="tag">05　/　Specification Refactoring</div>
+<h2>{{groveSplit}}</h2><p>{{groveWhy}}</p>
+<div class="agent-prompt"><blockquote>{{groveRequest}}</blockquote></div>
+<p>{{groveExplain}}</p>
+<div class="code"><div>specs/</div><pre>project.yml
+specs/
+├── survival.yml
+├── upgrades.yml
+├── gems.yml
+└── pause.yml</pre></div>
+<!-- split:grove -->
+<div class="code"><div>{{groveDiff}} · kjlint --compare</div><pre>Level 2 case    Gems           rules=2 examples+cases=1 incomplete=0
+Level 2 case    Upgrade pause  rules=2 examples+cases=2 incomplete=0
+Level 2 case    Survival       rules=2 examples+cases=3 incomplete=0
+Level 2 case    Upgrades       rules=2 examples+cases=3 incomplete=0
+Spec Diff: 0 changes
+PASS (4 features)</pre></div>
+<p>{{groveCheck}}</p>
+<div class="diagnosis">
+<div class="actions"><button class="button" id="grove-retest">{{groveRetest}}</button></div>
+<output id="pause-proof" aria-live="polite"></output>
+</div>
+<p>{{groveResume}}</p></section>
 <section class="finish" id="result">
-<div class="tag">05　/　{{endResult}}</div>
+<div class="tag">06　/　{{endResult}}</div>
 <h2>{{endGroveTitle}}</h2>
 <div class="grove result-app forest" id="final-grove">
 <div class="labhead"><b>{{nav08}}</b><span class="score"></span></div>

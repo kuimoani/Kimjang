@@ -3,12 +3,15 @@ rules:
   - Choose several familiar applications for public examples. Exclude internal experiments.
   - Show each example as an interactive sequence with its own development process.
   - End every tutorial with a usable result that reflects the reader's choices. Compare the initial request with the outcome and explain what carries forward. Keep deferred decisions out of the shared spec.
-  - Teach Kimjang through a to-do list, Flappy Cat, a small pixel painting tool, a short survival game and a Pomodoro timer, in that order.
+  - Order the course by implementation and learning difficulty. Use today's tasks for Generate and Capture, Pomodoro Timer for Evolve and Snapshot comparison, Pixel Paint for a failing test and repair, Flappy Cat for Reverse Capture, Brick Breaker for Selective Merge and Sprout Guard for Specification Refactoring.
+  - Start Flappy Cat with a playable existing game without a specification. Separate observed behavior from confirmed rules before rebuilding it.
+  - Combine paddle control, multiball and combos in a fourth Brick Breaker build. Let the reader resolve shared versus individual streaks and choose separately whether to capture the rule.
+  - Split the final survival game specification into feature files. Compare against the inline specification and rerun the pause test.
   - In the survival game, let players move while attacks fire automatically. Collecting enough gems pauses combat and the survival clock until the player chooses faster attacks or more simultaneous targets.
   - Compare both upgrades with the same time window and enemy availability in the advanced tutorial.
   - Add one learning objective per tutorial. Distinguish tutorial difficulty from the maturity of a specification. Keep each tutorial playable independently.
   - Start each walkthrough with a product goal, target environment and a usable first build.
-  - Use the Examples page only as a gallery. Each card opens a dedicated page with every stage and result visible in order. Never use tabs or disclosure controls to navigate the stages.
+  - Use the Examples page as a course map and gallery. Each card opens a dedicated page with every stage and result visible in order. Never use tabs or disclosure controls to navigate the stages.
   - Before step one in each example, give Skill installation its own Requirements section. Distinguish developing locally from trying the embedded demo.
   - Keep tutorial numbers and difficulty labels without app or game categories. Omit redundant page and section labels.
 cases:
@@ -20,3 +23,11 @@ cases:
     given: Both timers were created for 25 minutes. The shared requirement is now 50 minutes and only one timer has been updated.
     when: A reader chooses which duration to use when changing the older timer's reset behavior.
     then: Show the effect on that timer without changing the other app, the shared requirement or either creation Snapshot.
+  - name: Compare multiball streaks
+    given: Two balls break three bricks in the order one, two, one without a paddle return.
+    when: The reader compares shared and individual streaks before deciding what to capture.
+    then: Show 60 versus 40 points. Only build D changes. Keep the shared spec unchanged until the reader explicitly captures a rule.
+  - name: Split a working game specification
+    given: The survival game has separate requirements for survival, gems, upgrades and pausing.
+    when: The agent moves each feature to its own file.
+    then: Both CLIs report an empty comparison. Combat and the timer still freeze during a choice and resume on selection.

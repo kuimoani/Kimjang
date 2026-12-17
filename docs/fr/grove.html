@@ -29,7 +29,7 @@
 <body>
 <a href="#article" class="skip">Aller au contenu</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.2 · Changelog">v0.2</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choisir la langue"><option value="en" lang="en" data-page="../en/grove.html">English</option><option value="ko" lang="ko" data-page="../ko/grove.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/grove.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/grove.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/grove.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/grove.html">Español</option><option value="ru" lang="ru" data-page="../ru/grove.html">Русский</option><option value="fr" lang="fr" data-page="../fr/grove.html" selected>Français</option><option value="de" lang="de" data-page="../de/grove.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choisir la langue"><option value="en" lang="en" data-page="../en/grove.html">English</option><option value="ko" lang="ko" data-page="../ko/grove.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/grove.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/grove.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/grove.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/grove.html">Español</option><option value="ru" lang="ru" data-page="../ru/grove.html">Русский</option><option value="fr" lang="fr" data-page="../fr/grove.html" selected>Français</option><option value="de" lang="de" data-page="../de/grove.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -48,10 +48,11 @@
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Tous les exemples</a>
 <a href="tasks.html">Tâches du jour</a>
-<a href="sky.html">Flappy Cat</a>
-<a href="pixel.html">Dessin en pixels</a>
-<a href="grove.html" aria-current="page">Sprout Guard</a>
 <a href="pomodoro.html">Pomodoro Timer</a>
+<a href="pixel.html">Dessin en pixels</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="bricks.html">Casse-briques</a>
+<a href="grove.html" aria-current="page">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">Versions dans outputs/</a>
@@ -78,7 +79,7 @@
 <div id="article" class="doc-body">
 <article class="focus essay lesson">
 <div class="intro">
-<div class="tag">04　Avancé</div>
+<div class="tag">06　Projet de synthèse</div>
 <h1>Sprout Guard</h1><p>Guide le sprout à travers les ombres pendant 30 secondes. Si vous pouvez tenir plus longtemps lors de votre deuxième tentative, avez-vous choisi une attaque plus efficace, ou simplement vous êtes-vous mieux entraîné pour éviter les attaques ? Jouez d’abord, puis observez l’effet de chaque attaque.</p>
 </div>
 <section id="requirements" class="requirements">
@@ -156,15 +157,155 @@ features:
 <div class="agent-prompt">
 <blockquote>Garde les deux améliorations. Une attaque ne doit jamais toucher deux fois le même ennemi. Vérifie que les déplacements du joueur et des ennemis, les attaques automatiques et le chronomètre s’arrêtent pendant mon choix et reprennent aussitôt après.</blockquote>
 </div>
-<div class="code"><div>project.yml · Progrès et comportement de pause<button data-copy>Copier</button></div><pre id="updated"></pre></div>
+<div class="code"><div>project.yml · Progrès et comportement de pause<button data-copy>Copier</button></div><pre id="updated">project: Sprout Guard
+desc: Survive a swarm of shadows in a single-screen browser game.
+features:
+  - name: Survival
+    rules:
+      - Let the player move while the sprout automatically attacks nearby enemies.
+      - Survive for 30 seconds without losing all health.
+    cases:
+      - name: Moving while attacking
+        given: Two enemies are nearby and the sprout has no upgrades.
+        when: The player moves right until the first automatic attack.
+        then: The sprout moves right and defeats the closer enemy.
+      - name: Surviving the last hit
+        given: The sprout has two health points just before the time limit.
+        when: It takes one point of damage as the clock reaches 30 seconds.
+        then: The player wins with one health point.
+      - name: Losing the last health point
+        given: The sprout has one health point just before the time limit.
+        when: It takes one point of damage as the clock reaches 30 seconds.
+        then: The player loses.
+  - name: Upgrades
+    desc: Collect gems dropped by defeated enemies to improve attacks.
+    rules:
+      - Offer a shorter attack interval or one extra target per attack when enough gems are collected.
+      - Never hit the same enemy twice in one attack.
+    cases:
+      - name: Faster attacks
+        given: The first upgrade is available.
+        when: The player chooses faster attacks.
+        then: The attack interval decreases and the target limit stays at one.
+      - name: Extra target
+        given: The first upgrade is available.
+        when: The player chooses an extra target.
+        then: Each attack can hit two different enemies at the original interval.
+      - name: One enemy
+        given: The sprout can attack two targets.
+        when: An attack starts with only one enemy present.
+        then: Only one hit occurs.
+  - name: Gems
+    rules:
+      - Defeated enemies drop gems.
+      - Collect each gem once when the sprout approaches it.
+    cases:
+      - name: A single pickup
+        given: The sprout has no gems and an enemy drops one gem.
+        when: The player moves into pickup range.
+        then: The gem disappears and the sprout has one gem.
+  - name: Upgrade pause
+    rules:
+      - Pause the survival clock and combat while the player chooses an upgrade.
+      - Resume play immediately after either choice.
+    cases:
+      - name: Waiting for a choice
+        given: The player collects the last required gem.
+        when: Two seconds pass with movement input but no selection.
+        then: The clock, player, enemies and attacks stay frozen.
+      - name: Resuming play
+        given: The upgrade menu is open.
+        when: The player selects either upgrade and moves right.
+        then: The clock advances and the sprout moves right on the next step.</pre></div>
 <h3>Distinguez les règles durables des résultats de ce réglage</h3>
 <p>Le test utilise le code du jeu pour ramasser la dernière gemme et tenter de se déplacer pendant deux secondes. Les deux premières lignes vérifient la pause et la reprise du jeu. Les deux dernières comptent les ennemis vaincus avec les intervalles actuels.</p>
 <div class="checklist" id="checks"></div>
 <p>Si les intervalles changent, recalculez le nombre attendu d’ennemis vaincus. La règle de pause et son scénario restent valables.</p></section>
 
 
+<section id="refactor">
+<div class="tag">05　/　Specification Refactoring</div>
+<h2>Où chercher pour modifier les améliorations ?</h2><p>Au départ, il suffisait de survivre 30 secondes. Nous avons depuis précisé comment récolter les gemmes et ce qui s’arrête pendant le choix d’une amélioration. Un fichier distinct permet de modifier les améliorations sans toucher à la durée de survie.</p>
+<div class="agent-prompt"><blockquote>Sépare la survie, les améliorations, les gemmes et la pause en quatre fichiers sans changer le comportement. Compare les spécifications et vérifie la pause pendant le choix.</blockquote></div>
+<p>Chaque fonctionnalité a désormais son fichier. Seuls le nom et la description du projet restent à la racine. L’agent repère automatiquement les fichiers de <code>specs/</code>. Inutile d’en indiquer les chemins.</p>
+<div class="code"><div>specs/</div><pre>project.yml
+specs/
+├── survival.yml
+├── upgrades.yml
+├── gems.yml
+└── pause.yml</pre></div>
+<div class="code"><div>project.yml</div><pre data-yaml>project: Sprout Guard
+desc: Survive a swarm of shadows in a single-screen browser game.</pre></div><div class="code"><div>specs/survival.yml</div><pre data-yaml>name: Survival
+rules:
+  - Let the player move while the sprout automatically attacks nearby enemies.
+  - Survive for 30 seconds without losing all health.
+cases:
+  - name: Moving while attacking
+    given: Two enemies are nearby and the sprout has no upgrades.
+    when: The player moves right until the first automatic attack.
+    then: The sprout moves right and defeats the closer enemy.
+  - name: Surviving the last hit
+    given: The sprout has two health points just before the time limit.
+    when: It takes one point of damage as the clock reaches 30 seconds.
+    then: The player wins with one health point.
+  - name: Losing the last health point
+    given: The sprout has one health point just before the time limit.
+    when: It takes one point of damage as the clock reaches 30 seconds.
+    then: The player loses.</pre></div>
+<div class="code"><div>specs/upgrades.yml</div><pre data-yaml>name: Upgrades
+desc: Collect gems dropped by defeated enemies to improve attacks.
+rules:
+  - Offer a shorter attack interval or one extra target per attack when enough gems are collected.
+  - Never hit the same enemy twice in one attack.
+cases:
+  - name: Faster attacks
+    given: The first upgrade is available.
+    when: The player chooses faster attacks.
+    then: The attack interval decreases and the target limit stays at one.
+  - name: Extra target
+    given: The first upgrade is available.
+    when: The player chooses an extra target.
+    then: Each attack can hit two different enemies at the original interval.
+  - name: One enemy
+    given: The sprout can attack two targets.
+    when: An attack starts with only one enemy present.
+    then: Only one hit occurs.</pre></div>
+<div class="code"><div>specs/gems.yml</div><pre data-yaml>name: Gems
+rules:
+  - Defeated enemies drop gems.
+  - Collect each gem once when the sprout approaches it.
+cases:
+  - name: A single pickup
+    given: The sprout has no gems and an enemy drops one gem.
+    when: The player moves into pickup range.
+    then: The gem disappears and the sprout has one gem.</pre></div>
+<div class="code"><div>specs/pause.yml</div><pre data-yaml>name: Upgrade pause
+rules:
+  - Pause the survival clock and combat while the player chooses an upgrade.
+  - Resume play immediately after either choice.
+cases:
+  - name: Waiting for a choice
+    given: The player collects the last required gem.
+    when: Two seconds pass with movement input but no selection.
+    then: The clock, player, enemies and attacks stay frozen.
+  - name: Resuming play
+    given: The upgrade menu is open.
+    when: The player selects either upgrade and moves right.
+    then: The clock advances and the sprout moves right on the next step.</pre></div>
+<div class="code"><div>Comparaison des spécifications · kjlint --compare</div><pre>Level 2 case    Gems           rules=2 examples+cases=1 incomplete=0
+Level 2 case    Upgrade pause  rules=2 examples+cases=2 incomplete=0
+Level 2 case    Survival       rules=2 examples+cases=3 incomplete=0
+Level 2 case    Upgrades       rules=2 examples+cases=3 incomplete=0
+Spec Diff: 0 changes
+PASS (4 features)</pre></div>
+<p>Si la comparaison ne montre aucune différence, les exigences sont restées intactes. Utilisez le bouton ci-dessous pour laisser passer deux secondes dans le jeu avec le menu des améliorations ouvert.</p>
+<div class="diagnosis">
+<div class="actions"><button class="button" id="grove-retest">Revérifier la pause de deux secondes</button></div>
+<output id="pause-proof" aria-live="polite"></output>
+</div>
+<p>Dans une nouvelle conversation, demandez à l’agent « J’aimerais ajouter une troisième amélioration. Quelles règles dois-je respecter ? » S’il retrouve les conditions de pause et de reprise dans <code>specs/pause.yml</code>, vous pouvez poursuivre le développement.</p></section>
 <section class="finish" id="result">
-<div class="tag">05　/　Version finale</div>
+<div class="tag">06　/　Version finale</div>
 <h2>Tenez 30 secondes en choisissant entre les deux améliorations</h2>
 <div class="grove result-app forest" id="final-grove">
 <div class="labhead"><b>Sprout Guard</b><span class="score"></span></div>
@@ -181,11 +322,11 @@ features:
 <div><dt>Demande initiale</dt><dd>Crée un jeu dans le navigateur où je déplace une pousse pour éviter des ombres pendant 30 secondes. Je veux juste la diriger. Fais-la attaquer automatiquement l’ennemi le plus proche.</dd></div>
 <div><dt>Résultat</dt><dd>Visez plusieurs ennemis en groupe ou attaquez plus vite quand ils arrivent un par un. Les ennemis et le chrono s’arrêtent pendant le choix.</dd></div>
 </dl>
-<p class="takeaway">Les deux améliorations ont leur utilité. Vous pouvez encore ajuster la cadence. La pause reste dans la spécification pour que le temps de réflexion ne décide pas du résultat.</p>
+<p class="takeaway">Le jeu se met toujours en pause pendant le choix d’une amélioration. Même si vous poursuivez le projet avec un autre agent, vous savez où trouver cette règle et comment la tester.</p>
 </section>
 </article>
 <!-- pager -->
-<div class="next"><a href="pixel.html">← Dessin en pixels</a><a href="pomodoro.html">Pomodoro Timer →</a></div>
+<div class="next"><a href="bricks.html">← Casse-briques</a><a href="outputs.html">Versions dans outputs/ →</a></div>
 <!-- /pager -->
 </div>
 </main>

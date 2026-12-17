@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="Kimjang v0.2" src="https://img.shields.io/badge/Kimjang-v0.2-276749?labelColor=183E33"></a>
+  <a href="CHANGELOG.md"><img alt="Kimjang v0.3" src="https://img.shields.io/badge/Kimjang-v0.3-276749?labelColor=183E33"></a>
   <a href="#documentation"><img alt="Documentation in 9 languages" src="https://img.shields.io/badge/docs-9_languages-B4472B?labelColor=183E33"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-276749?labelColor=183E33"></a>
 </p>
@@ -109,11 +109,12 @@ For a read-only review, ask *“Verify this build against project.yml without ch
 
 | Tutorial | Decision to explore |
 | --- | --- |
-| [Today’s tasks](https://kuimoani.github.io/Kimjang/en/tasks.html) | Should completed tasks move to the bottom or stay in place? |
-| [Flappy Cat](https://kuimoani.github.io/Kimjang/en/sky.html) | How fast should the cat rise after a tap during a fall? |
-| [Pixel Paint](https://kuimoani.github.io/Kimjang/en/pixel.html) | Should Undo erase one pixel or the entire stroke? |
-| [Sprout Guard](https://kuimoani.github.io/Kimjang/en/grove.html) | When does hitting several enemies beat attacking faster? |
-| [Pomodoro Timer](https://kuimoani.github.io/Kimjang/en/pomodoro.html) | When you resume an older version, should Reset use the original 25 minutes or the current 50? |
+| [Today’s tasks](https://kuimoani.github.io/Kimjang/en/tasks.html) | Try two task orders and capture the one to keep. |
+| [Pomodoro Timer](https://kuimoani.github.io/Kimjang/en/pomodoro.html) | Compare a Snapshot with today’s requirements before editing an older timer. |
+| [Pixel Paint](https://kuimoani.github.io/Kimjang/en/pixel.html) | Reproduce an Undo failure, fix the copy and rerun the test. |
+| [Flappy Cat](https://kuimoani.github.io/Kimjang/en/sky.html) | Use Reverse Capture to preserve the feel of an existing game. |
+| [Brick Breaker](https://kuimoani.github.io/Kimjang/en/bricks.html) | Merge three builds and decide whether two balls share a combo. |
+| [Sprout Guard](https://kuimoani.github.io/Kimjang/en/grove.html) | Split a growing specification and verify behavior across files. |
 
 ## Documentation
 

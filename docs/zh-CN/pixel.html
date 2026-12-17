@@ -29,7 +29,7 @@
 <body>
 <a href="#article" class="skip">跳到正文</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.2 · Changelog">v0.2</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/pixel.html">English</option><option value="ko" lang="ko" data-page="../ko/pixel.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pixel.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/pixel.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pixel.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pixel.html">Español</option><option value="ru" lang="ru" data-page="../ru/pixel.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pixel.html">Français</option><option value="de" lang="de" data-page="../de/pixel.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/pixel.html">English</option><option value="ko" lang="ko" data-page="../ko/pixel.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pixel.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/pixel.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pixel.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pixel.html">Español</option><option value="ru" lang="ru" data-page="../ru/pixel.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pixel.html">Français</option><option value="de" lang="de" data-page="../de/pixel.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -48,10 +48,11 @@
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">全部示例</a>
 <a href="tasks.html">今日待办</a>
-<a href="sky.html">Flappy Cat</a>
-<a href="pixel.html" aria-current="page">像素画板</a>
-<a href="grove.html">幼苗生存战</a>
 <a href="pomodoro.html">Pomodoro Timer</a>
+<a href="pixel.html" aria-current="page">像素画板</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="bricks.html">打砖块</a>
+<a href="grove.html">幼苗生存战</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">在 outputs/ 中管理版本</a>
@@ -78,7 +79,7 @@
 <div id="article" class="doc-body">
 <article class="focus essay lesson">
 <div class="intro">
-<div class="tag">03　应用</div>
+<div class="tag">03　中级</div>
 <h1>像素画板</h1><p>您在一个小图标上画了一条线。应该取消最后一个单元格，还是整个线条呢？为了重现这种差异，我们需要明确您是如何绘制这条线的。</p>
 </div>
 <section id="requirements" class="requirements">
@@ -135,8 +136,16 @@ features:
 <p>“支持撤销操作”描述了这两种版本的功能。通过指定笔画长度和恢复的颜色，即使重新编写历史逻辑，你也可以重复进行相同的测试。</p></section>
 
 
+<section id="repair">
+<div class="tag">04　/　Lint · Test · Repair</div>
+<h2>规范通过检查，实现仍然可能出错</h2><p>Level 表示每项功能的规范有多具体。在上方选定撤销单位后，History 就有了规则和完整的案例，达到 Level 2。即使通过了 kjlint 检查，也要运行程序，看看结果是否符合案例。</p>
+<div class="agent-prompt"><blockquote>复制使用另一种撤销单位的版本，测试它是否符合我选的 Undo 规则。确认测试失败后，只修复副本，再跑一次同样的测试。</blockquote></div>
+<div class="diagnosis">
+<div class="actions"><button class="button" id="repair-run">修复副本并重新测试</button><button class="clear" id="repair-reset">复现错误</button></div>
+<output id="repair-output" aria-live="polite"></output>
+</div></section>
 <section class="finish" id="result">
-<div class="tag">04　/　完成版</div>
+<div class="tag">05　/　完成版</div>
 <h2>画一个自己的图标并保存</h2>
 <div class="result-app paint-desk">
 <div class="result-bar"><strong>像素画板</strong><output class="result-setting" id="result-setting" data-a="A · 一格" data-b="B · 一笔" data-trial="试用设置"></output></div>
@@ -156,7 +165,7 @@ features:
 </section>
 </article>
 <!-- pager -->
-<div class="next"><a href="sky.html">← Flappy Cat</a><a href="grove.html">幼苗生存战 →</a></div>
+<div class="next"><a href="pomodoro.html">← Pomodoro Timer</a><a href="sky.html">Flappy Cat →</a></div>
 <!-- /pager -->
 </div>
 </main>

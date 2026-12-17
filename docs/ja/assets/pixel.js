@@ -220,6 +220,24 @@ function startEditor(){
     ];
     el('updated').textContent=el('base').textContent.trimEnd()+(pick?'\n'+spec.join('\n'):'');
     document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pick===pick)));
+    // Replay the same input against an isolated copy. Never change the canvas or history.
+    const wrong=each?'stroke':'cell';
+    const output=el('repair-output');
+    function replay(fixed){
+      const before=assess(wrong)[0];
+      const after=assess(pick)[0];
+      const result=n=>n+' · '+(n===expected[0]?'PASS':'FAIL');
+      const lines=['復元されたマスの数 · 期待値 '+expected[0],
+        '修正前  '+result(before)];
+      if(fixed)lines.push('修正後  '+result(after));
+      output.textContent=pick?lines.join('\n'):'上で Undo の単位を選ぶと、不具合を再現できます。';
+      output.className=pick?(fixed&&after===expected[0]?'pass':'fail'):'';
+      el('repair-run').disabled=!pick||fixed;
+      el('repair-reset').disabled=!pick||!fixed;
+    }
+    el('repair-run').onclick=()=>replay(true);
+    el('repair-reset').onclick=()=>replay(false);
+    replay(false);
     const values=['cell','stroke'].map(assess);
     el('checks').replaceChildren();
     ['Undo で赤に戻ったマスの数','Redo 後に5マスすべて青くなりましたか？','新しく塗ると Redo の履歴は消えましたか？'].forEach((label,i)=>{

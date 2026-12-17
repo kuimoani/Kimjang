@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Flappy Cat · Kimjang</title>
-<meta name="description" content="고양이가 장애물을 통과하는 게임에서 두 가지 상승 속도를 비교하고, 선택한 조작감을 검증하는 방법을 살펴봅니다.">
+<meta name="description" content="기존 게임에서 득점과 비행 규칙을 찾아 명세로 남기고 새 버전에서 다시 확인합니다.">
 <link rel="icon" href="../assets/mark.svg">
 <link rel="stylesheet" href="../assets/examples.css">
 <link rel="stylesheet" href="../assets/book.css">
@@ -30,7 +30,7 @@
 <body>
 <a href="#article" class="skip">본문으로 건너뛰기</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.2 · Changelog">v0.2</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/sky.html">English</option><option value="ko" lang="ko" data-page="../ko/sky.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/sky.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/sky.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/sky.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/sky.html">Español</option><option value="ru" lang="ru" data-page="../ru/sky.html">Русский</option><option value="fr" lang="fr" data-page="../fr/sky.html">Français</option><option value="de" lang="de" data-page="../de/sky.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/sky.html">English</option><option value="ko" lang="ko" data-page="../ko/sky.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/sky.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/sky.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/sky.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/sky.html">Español</option><option value="ru" lang="ru" data-page="../ru/sky.html">Русский</option><option value="fr" lang="fr" data-page="../fr/sky.html">Français</option><option value="de" lang="de" data-page="../de/sky.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -49,10 +49,11 @@
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">전체 예제</a>
 <a href="tasks.html">오늘 할 일</a>
-<a href="sky.html" aria-current="page">Flappy Cat</a>
-<a href="pixel.html">픽셀 그림판</a>
-<a href="grove.html">새싹 서바이벌</a>
 <a href="pomodoro.html">Pomodoro Timer</a>
+<a href="pixel.html">픽셀 그림판</a>
+<a href="sky.html" aria-current="page">Flappy Cat</a>
+<a href="bricks.html">벽돌 깨기</a>
+<a href="grove.html">새싹 서바이벌</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">outputs 폴더와 버전 관리</a>
@@ -77,19 +78,23 @@
 </aside>
 <!-- /menu -->
 <div id="article" class="doc-body">
-<article class="focus essay" id="sky"><div class="intro"><div class="tag">02　기초</div><h1>Flappy Cat</h1><p>클릭해서 고양이를 날리고 장애물 사이를 통과하는 브라우저 게임을 만듭니다. “조금 더 높이 날았으면 좋겠어”라는 말만 듣고 AI가 조작감을 그대로 재현할 수 있을까요? 두 버전을 플레이해 보고 그 차이를 수치로 표현해 봅니다.</p>
+<article class="focus essay" id="sky"><div class="intro"><div class="tag">04　응용</div><h1>Flappy Cat</h1><p>명세 없이 개발해 온 브라우저 게임의 배경을 바꾸려고 합니다. 고양이를 클릭해 장애물 사이로 날리는 손맛까지 달라지면 곤란하겠죠. 기존 게임을 먼저 살펴보고, 새 버전에서도 지킬 동작을 골라 기록해 봅시다.</p>
 </div>
 <section id="requirements" class="requirements">
 <div class="tag" lang="en">Requirements</div>
 <h2>Kimjang Skill 설치하기</h2>
-<p>직접 개발하려면 Codex나 Claude Code에 <a href="installation.html#skills">Kimjang Skill을 설치</a>하고 명세 검사용 <a href="installation.html#runtime">Node.js 또는 Python</a>을 준비하세요. 빈 프로젝트에서 새 대화를 열고 아래 요청을 순서대로 보내면 됩니다.</p>
-<p>이 페이지에서 예제를 실행하고 비교할 때는 설치가 필요 없습니다.</p>
+<p>직접 따라 하려면 기존 게임의 소스 폴더에서 <a href="installation.html#skills">Kimjang Skill</a>을 호출하세요. 명세 검사는 <a href="installation.html#runtime">Node.js 또는 Python</a>으로 실행합니다. 아래 게임으로도 같은 과정을 체험할 수 있습니다.</p>
+
 </section>
-<section data-index="0"><div class="tag">01　/　Generate · 첫 구현</div><h2>통로 높이가 일정한 코스부터 만듭니다</h2><p>처음에는 클릭 한 번에 고양이가 얼마나 올라가는지 감을 잡아야 합니다. 통로를 같은 높이에 두면 어떤 간격으로 클릭해야 고양이가 그 높이를 유지하는지 파악하기 쉽습니다.</p><div class="agent-prompt">
-<blockquote>클릭하거나 Space를 누르면 고양이가 날아오르는 브라우저 게임을 만들어 줘. 통로는 전부 같은 높이에 두고, 하나 지날 때마다 1점씩 줘. 부딪히면 바로 0점부터 다시 시작할 수 있게 해 줘.</blockquote>
+<section data-index="0"><div class="tag">01　/　Reverse Capture · Review</div><h2>먼저 원본을 플레이해 봅시다</h2><p>장애물 하나를 지나면 점수가 몇 점 오르나요? 부딪힌 뒤 다시 시작하면 어떻게 되나요? AI에게도 같은 상황을 확인해 달라고 합니다.</p><div class="agent-prompt">
+<blockquote>기존 게임에서 득점과 재시작이 어떻게 동작하는지 확인해 줘. 아직 파일은 수정하지 마.</blockquote>
 </div>
-<p>화면을 클릭하거나 시작 버튼을 누른 뒤 Space로 조작하세요. 한 번 더 도전할 때 점수가 0으로 돌아가는지도 확인해 보세요.</p><div class="studio"><div class="build surface" data-variant="0"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat 게임 화면. 클릭하거나 Space를 누르면 날아오릅니다."></canvas><div class="controls between"><button data-part="start" class="button">시작</button><button data-part="pause" class="clear">일시 정지</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>써 보고 발견한 점</b><br>통로가 모두 같은 높이에 있어 일정한 간격으로 클릭하면 통과할 수 있습니다. 높낮이가 다른 코스에서도 이 조작감이 괜찮을까요?</div></div>
-<p>점수(<code>Score</code>)에는 득점과 재시작 규칙을 기록했습니다. 상승 동작(<code>Lift</code>)에는 조작 방법만 적었습니다. 상승 속도는 다른 코스에서도 플레이해 본 뒤 정하겠습니다.</p><div class="code" id="first-spec"><div>project.yml · 첫 명세<button data-copy>복사</button></div><pre id="base">project: Flappy Cat
+<p>화면을 클릭하거나 시작 버튼을 누른 뒤 Space로 조작하세요. 한 번 더 도전할 때 점수가 0으로 돌아가는지도 확인해 보세요.</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat 게임 화면. 클릭하거나 Space를 누르면 날아오릅니다."></canvas><div class="controls between"><button data-part="start" class="button">시작</button><button data-part="pause" class="clear">일시 정지</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>써 보고 발견한 점</b><br>통로를 지날 때마다 1점이 오르고 다시 시작하면 0점이 됩니다. 아직 명세 파일은 없습니다.</div></div>
+<p>관찰한 동작 중 다음 버전에도 필요한 것만 고릅니다. 점수와 재시작부터 확정하고, 조작감은 한 번 더 확인하기로 했습니다.</p></section><section data-index="1"><div class="tag">02　/　Reverse Capture · Score</div><h2>떨어지는 도중에 클릭하면 어떻게 될까요?</h2><p>기존 구현을 살펴보고 필요한 동작을 명세로 옮기는 과정을 Reverse Capture라고 합니다. 이때 AI가 찾아낸 숫자를 전부 규칙으로 정할 필요는 없습니다.</p><div class="agent-prompt">
+<blockquote>설치나 로그인 없이 바로 플레이하고, 충돌하면 게임이 끝나고 바로 다시 시작할 수 있게 명세에 적어 줘. 통로 하나에 1점, 재시작은 0점으로 명세에 남겨 줘. 하강 중에 클릭하면 속도가 어떻게 바뀌는지도 확인해 줘. 속도는 아직 기록하지 마.</blockquote>
+</div>
+
+<div class="code" id="first-spec"><div>project.yml · 첫 명세<button data-copy>복사</button></div><pre id="base">project: Flappy Cat
 desc: &gt;
   A single-player game for short sessions in a desktop
   browser. Guide a flying cat through gaps and pass
@@ -107,12 +112,8 @@ features:
         expected: 3
   - name: Lift
     desc: Click the game or press Space to lift the cat.</pre></div>
-</section><section data-index="1"><div class="tag">02　/　Evolve · 기존 버전 개선</div><h2>통로의 높이가 달라지면 어떻게 될까요?</h2><p>같은 조작감으로 높은 통로와 낮은 통로를 오갈 수 있는지 확인하겠습니다. 아직 상승 속도는 바꾸지 않고 통로 높이만 달리합니다.</p><div class="agent-prompt">
-<blockquote>기존 버전은 남겨 두고, 통로 높이가 제각각인 코스를 추가해 줘. 중력과 상승 속도, 통로의 폭은 그대로 둬.</blockquote>
-</div>
-
-<p>이번에는 높은 통로를 지날 때 몇 번이나 연달아 클릭하는지 살펴보세요.</p><div class="studio"><div class="build surface" data-variant="0"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat 게임 화면. 클릭하거나 Space를 누르면 날아오릅니다."></canvas><div class="controls between"><button data-part="start" class="button">시작</button><button data-part="pause" class="clear">일시 정지</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>써 보고 발견한 점</b><br>한 번에 더 높이 올라가면 클릭 횟수는 줄겠지만 낮은 통로에 맞추기는 어려워질 수 있습니다. 어느 쪽이 편한지 확인한 뒤 속도를 정하겠습니다.</div></div></section><section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>같은 코스에서 상승 속도만 바꿔 봅니다</h2><p>코스까지 바꾸면 통로 배치 덕분에 더 멀리 갔는지, 상승 속도 덕분인지 구분하기 어렵습니다. 이번에는 같은 코스에서 클릭 직후의 속도만 바꿉니다.</p><div class="agent-prompt">
-<blockquote>두 번째 코스를 두 버전으로 만들어 줘. 화면 높이를 380단위로 잡고 클릭 직후의 상승 속도만 다르게 해 줘. A는 초당 165단위, B는 초당 224단위로 맞춰 줘. 최고 점수는 따로 보여 줘.</blockquote>
+<p>원본은 초당 100단위로 떨어지는 순간에 클릭해도 곧바로 초당 224단위로 올라갑니다. 화면 높이는 380단위입니다.</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat 게임 화면. 클릭하거나 Space를 누르면 날아오릅니다."></canvas><div class="controls between"><button data-part="start" class="button">시작</button><button data-part="pause" class="clear">일시 정지</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>써 보고 발견한 점</b><br>한 번에 더 높이 올라가면 클릭 횟수는 줄겠지만 낮은 통로에 맞추기는 어려워질 수 있습니다. 어느 쪽이 편한지 확인한 뒤 속도를 정하겠습니다.</div></div></section><section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>원래 조작감과 대안을 비교합니다</h2><p>원본에서 확인한 224를 그대로 유지할까요? 같은 코스에 상승 속도만 낮춘 대안을 놓고 번갈아 플레이해 봅시다.</p><div class="agent-prompt">
+<blockquote>원본은 그대로 둬. 같은 코스에서 클릭 직후의 상승 속도만 A는 초당 165단위, B는 원래대로 224단위로 해서 비교하게 해 줘.</blockquote>
 </div>
 
 <p>두 버전 모두 게임 화면의 높이를 380단위로 봅니다. 높은 통로까지 몇 번 클릭해야 하나요? 낮은 통로에서는 어느 쪽이 조절하기 편한가요? 다른 버전을 시작하면 이전 게임은 잠시 멈춥니다.</p><div class="studio pair"><div class="build surface" data-variant="0"><h4>A · 초당 165단위</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat 게임 화면. 클릭하거나 Space를 누르면 날아오릅니다."></canvas><div class="controls between"><button data-part="start" class="button">시작</button><button data-part="pause" class="clear">일시 정지</button><b data-part="score" aria-live="polite"></b></div></div><div class="build surface" data-variant="1"><h4>B · 초당 224단위</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat 게임 화면. 클릭하거나 Space를 누르면 날아오릅니다."></canvas><div class="controls between"><button data-part="start" class="button">시작</button><button data-part="pause" class="clear">일시 정지</button><b data-part="score" aria-live="polite"></b></div></div></div><div class="review"><b>써 보고 발견한 점</b><br>두 버전 모두 빠르게 떨어지다가 클릭해도 즉시 위로 올라갑니다. 이 동작을 재현하려면 숫자 하나만 정해도 될까요?</div></section><section data-index="3"><div class="tag">04　/　Capture · 명세에 반영</div><h2>클릭 직후의 속도를 규칙으로 남깁니다</h2>
@@ -146,19 +147,20 @@ features:
 <section class="finish" id="result">
 <div class="tag">05　/　완성된 버전</div>
 <h2>통로를 몇 개까지 통과할 수 있을까요?</h2>
+<div class="agent-prompt"><blockquote>원본은 남기고 노을 지는 배경으로 새 버전을 만들어 줘. 명세에 적은 득점과 재시작, 선택한 비행 규칙을 다시 검사해 줘.</blockquote></div>
 <div class="result-app cat-console" id="final-flight">
 <div class="result-bar"><strong>Flappy Cat</strong><output class="result-setting" id="result-setting" data-a="A · 초당 165단위" data-b="B · 초당 224단위" data-trial="임시 설정"></output></div>
 <canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat 게임 화면. 클릭하거나 Space를 누르면 날아오릅니다."></canvas><div class="controls between"><button data-part="start" class="button">시작</button><button data-part="pause" class="clear">일시 정지</button><b data-part="score" aria-live="polite"></b></div></div>
 
 <dl class="recap">
-<div><dt>처음 요청</dt><dd>클릭하거나 Space를 누르면 고양이가 날아오르는 브라우저 게임을 만들어 줘. 통로는 전부 같은 높이에 두고, 하나 지날 때마다 1점씩 줘. 부딪히면 바로 0점부터 다시 시작할 수 있게 해 줘.</dd></div>
+<div><dt>처음 요청</dt><dd>기존 게임에서 득점과 재시작이 어떻게 동작하는지 확인해 줘. 아직 파일은 수정하지 마.</dd></div>
 <div><dt>지금은</dt><dd><span id="flight-now" data-done="통로마다 높이가 달라집니다. 고양이가 아무리 빠르게 떨어지고 있어도 한 번 클릭하면 초당 {speed}단위로 올라갑니다." data-later="아직 어느 쪽을 쓸지 정하지 않았습니다. 지금 설정으로 더 써 보셔도 됩니다. 명세에는 두 버전이 함께 지킬 내용만 남아 있습니다."></span></dd></div>
 </dl>
-<p class="takeaway">처음에는 직접 날아 보며 두 가지 조작감을 비교했습니다. 마음에 드는 쪽의 상승 속도를 명세에 남겨 두면 나중에 중력을 조정한 뒤에도 하강 중에 한 번 클릭해 같은 속도로 날아오르는지 확인할 수 있습니다.</p>
+<p class="takeaway">원본에서 필요한 동작을 골라 명세에 남겼습니다. 이제 다른 AI와 작업하더라도 같은 하강 조건에서 조작감을 확인할 수 있습니다. 배경색은 이번 버전에서만 바꿨습니다.</p>
 </section>
 </article>
 <!-- pager -->
-<div class="next"><a href="tasks.html">← 오늘 할 일</a><a href="pixel.html">픽셀 그림판 →</a></div>
+<div class="next"><a href="pixel.html">← 픽셀 그림판</a><a href="bricks.html">벽돌 깨기 →</a></div>
 <!-- /pager -->
 </div>
 </main>

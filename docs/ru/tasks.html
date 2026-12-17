@@ -30,7 +30,7 @@
 <body>
 <a href="#article" class="skip">Перейти к содержанию</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.2 · Changelog">v0.2</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/tasks.html">English</option><option value="ko" lang="ko" data-page="../ko/tasks.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/tasks.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/tasks.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/tasks.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/tasks.html">Español</option><option value="ru" lang="ru" data-page="../ru/tasks.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/tasks.html">Français</option><option value="de" lang="de" data-page="../de/tasks.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/tasks.html">English</option><option value="ko" lang="ko" data-page="../ko/tasks.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/tasks.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/tasks.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/tasks.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/tasks.html">Español</option><option value="ru" lang="ru" data-page="../ru/tasks.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/tasks.html">Français</option><option value="de" lang="de" data-page="../de/tasks.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -49,10 +49,11 @@
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Все примеры</a>
 <a href="tasks.html" aria-current="page">Задачи на сегодня</a>
-<a href="sky.html">Flappy Cat</a>
-<a href="pixel.html">Пиксельный редактор</a>
-<a href="grove.html">Sprout Guard</a>
 <a href="pomodoro.html">Pomodoro Timer</a>
+<a href="pixel.html">Пиксельный редактор</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="bricks.html">Разбей кирпичи</a>
+<a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">Версии в outputs/</a>
@@ -141,6 +142,8 @@ features:
 <section class="finish" id="result">
 <div class="tag">04　/　Готовая версия</div>
 <h2>Запишите дела на сегодня</h2>
+<p>Выберите правило сортировки и попросите создать по нему новую версию. Отметьте первую задачу в списке ниже и проверьте, сохранился ли выбранный порядок.</p>
+<div class="agent-prompt"><blockquote>Сделай новую версию по согласованным правилам. Добавь возможность создавать и удалять задачи.</blockquote></div>
 <div class="result-app task-sheet">
 <div class="result-bar"><strong>Задачи на сегодня</strong><output id="task-count"></output></div>
 <div class="task-progress"><div></div></div>
@@ -156,7 +159,7 @@ features:
 </section>
 </article>
 <!-- pager -->
-<div class="next"><a href="examples.html">← Все примеры</a><a href="sky.html">Flappy Cat →</a></div>
+<div class="next"><a href="examples.html">← Все примеры</a><a href="pomodoro.html">Pomodoro Timer →</a></div>
 <!-- /pager -->
 </div>
 </main>

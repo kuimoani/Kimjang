@@ -26,8 +26,8 @@ GROUPS = [
     ]),
     ("Concepts", []),  # Populated from chapter headings in reading order.
     ("Examples", [
-        ("examples", "nav05"), ("tasks", "nav06"), ("sky", "Flappy Cat"),
-        ("pixel", "nav07"), ("grove", "nav08"), ("pomodoro", "Pomodoro Timer"),
+        ("examples", "nav05"), ("tasks", "nav06"), ("pomodoro", "Pomodoro Timer"),
+        ("pixel", "nav07"), ("sky", "Flappy Cat"), ("bricks", "brickName"), ("grove", "nav08"),
     ]),
     ("Guides", [
         ("outputs", "nav09"),
@@ -163,6 +163,26 @@ def example(name):
     return escape(spec.read_text(encoding="utf-8").rstrip(), quote=False)
 
 
+def split_example(templates):
+    """Use the final game spec for both the inline and the file previews."""
+    folder = ROOT / "examples/grove/refactored"
+    root = (folder / "project.yml").read_text(encoding="utf-8").rstrip()
+    inline = [root, "features:"]
+    blocks = []
+    for name in ("survival", "upgrades", "gems", "pause"):
+        filename = f"specs/{name}.yml"
+        content = (folder / filename).read_text(encoding="utf-8").rstrip()
+        lines = content.splitlines()
+        inline.append("  - " + lines[0])
+        inline.extend("    " + line for line in lines[1:])
+        blocks.append(f'<div class="code"><div>{filename}</div><pre data-yaml>{escape(content)}</pre></div>')
+    page = Path("grove.html")
+    templates[page] = templates[page].replace('<pre id="updated"></pre>',
+        '<pre id="updated">' + escape("\n".join(inline)) + '</pre>').replace(
+        "<!-- split:grove -->", f'<div class="code"><div>project.yml</div><pre data-yaml>{escape(root)}</pre></div>'
+        + "\n".join(blocks))
+
+
 def render(site, check=False):
     catalogs = {lang: catalog(lang) for lang in LANGUAGES}
     write(site / "assets/return-language.js",
@@ -179,6 +199,7 @@ def render(site, check=False):
     skill_title = re.search(r"^# (Kimjang Skill v\S+)$", skill, re.M)[1]
     install = Path("installation.html")
     templates[install] = templates[install].replace("<!-- skill-title -->", escape(skill_title))
+    split_example(templates)
     # Inject the public example once, before locale substitution. A literal
     # slot in the HTML keeps generated YAML out of the editable templates.
     for path, text in templates.items():

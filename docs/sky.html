@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Flappy Cat · Kimjang</title>
-<meta name="description" content="Compare two lift speeds in a game about guiding a flying cat through obstacles, then verify the controls you prefer.">
+<meta name="description" content="Recover the scoring and flight rules of an existing game and check them in a new version.">
 <link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="assets/examples.css">
 <link rel="stylesheet" href="assets/book.css">
@@ -30,7 +30,7 @@
 <body>
 <a href="#article" class="skip">Skip to content</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.2 · Changelog">v0.2</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="en/sky.html" selected>English</option><option value="ko" lang="ko" data-page="ko/sky.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="zh-CN/sky.html">简体中文</option><option value="ja" lang="ja" data-page="ja/sky.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="pt-BR/sky.html">Português (Brasil)</option><option value="es" lang="es" data-page="es/sky.html">Español</option><option value="ru" lang="ru" data-page="ru/sky.html">Русский</option><option value="fr" lang="fr" data-page="fr/sky.html">Français</option><option value="de" lang="de" data-page="de/sky.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="en/sky.html" selected>English</option><option value="ko" lang="ko" data-page="ko/sky.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="zh-CN/sky.html">简体中文</option><option value="ja" lang="ja" data-page="ja/sky.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="pt-BR/sky.html">Português (Brasil)</option><option value="es" lang="es" data-page="es/sky.html">Español</option><option value="ru" lang="ru" data-page="ru/sky.html">Русский</option><option value="fr" lang="fr" data-page="fr/sky.html">Français</option><option value="de" lang="de" data-page="de/sky.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -49,10 +49,11 @@
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">All examples</a>
 <a href="tasks.html">Today&#x27;s tasks</a>
-<a href="sky.html" aria-current="page">Flappy Cat</a>
-<a href="pixel.html">Pixel Paint</a>
-<a href="grove.html">Sprout Guard</a>
 <a href="pomodoro.html">Pomodoro Timer</a>
+<a href="pixel.html">Pixel Paint</a>
+<a href="sky.html" aria-current="page">Flappy Cat</a>
+<a href="bricks.html">Brick Breaker</a>
+<a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">Managing versions in outputs/</a>
@@ -77,19 +78,23 @@
 </aside>
 <!-- /menu -->
 <div id="article" class="doc-body">
-<article class="focus essay" id="sky"><div class="intro"><div class="tag">02　Basic</div><h1>Flappy Cat</h1><p>Let’s build a browser game where you click to fly a cat through gaps. Can an agent reproduce the feel you want from “a little higher”? Play two versions and describe the difference in numbers.</p>
+<article class="focus essay" id="sky"><div class="intro"><div class="tag">04　Applied</div><h1>Flappy Cat</h1><p>You’ve inherited a browser game without a spec. A new backdrop would be nice, but players love the way the cat flies through the gates. Inspect the existing game and decide which behaviors the new version should keep.</p>
 </div>
 <section id="requirements" class="requirements">
 <div class="tag" lang="en">Requirements</div>
 <h2>Install the Kimjang Skill</h2>
-<p>To build along, <a href="installation.html#skills">install the Kimjang Skill</a> for Codex or Claude Code and set up <a href="installation.html#runtime">Node.js or Python</a> for validation. Start a new chat in an empty project and send the prompts in order.</p>
-<p>You can try the examples on this page without installing anything.</p>
+<p>To follow along in your editor, use the <a href="installation.html#skills">Kimjang Skill</a> in your existing game’s source folder. Install <a href="installation.html#runtime">Node.js or Python</a> to check the spec. You can also try the steps in the games below.</p>
+
 </section>
-<section data-index="0"><div class="tag">01　/　Generate · First build</div><h2>Start with gaps at the same height</h2><p>First, get a feel for how far one tap lifts the cat. Level gaps make it easier to find a rhythm that keeps the cat at that height.</p><div class="agent-prompt">
-<blockquote>Build a browser game where clicking or pressing Space lifts a cat. Put all the gaps at the same height. Give me one point per gap and let me restart from zero after a collision.</blockquote>
+<section data-index="0"><div class="tag">01　/　Reverse Capture · Review</div><h2>Play the original first</h2><p>How many points do you earn per gate? What happens on retry after a crash? Ask the agent to check those same two events.</p><div class="agent-prompt">
+<blockquote>Check how scoring and retries work in this game. Leave all files unchanged for now.</blockquote>
 </div>
-<p>Click the game or press Play, then use Space to fly. Check that your next attempt starts at zero.</p><div class="studio"><div class="build surface" data-variant="0"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Click or press Space to fly."></canvas><div class="controls between"><button data-part="start" class="button">Play</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>What we learned</b><br>With level gaps, a steady rhythm works. Will the controls still feel right when the gaps change height?</div></div>
-<p>We’ve recorded scoring and restart rules under <code>Score</code>. For <code>Lift</code>, we’ve only described the controls. We’ll decide on a speed after trying another course.</p><div class="code" id="first-spec"><div>project.yml · Initial specification<button data-copy>Copy</button></div><pre id="base">project: Flappy Cat
+<p>Click the game or press Play, then use Space to fly. Check that your next attempt starts at zero.</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Click or press Space to fly."></canvas><div class="controls between"><button data-part="start" class="button">Play</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>What we learned</b><br>Each gate earns one point and a retry resets the score. There’s no specification file yet.</div></div>
+<p>Choose what should carry forward. Keep scoring and retries for now, then look more closely at the controls.</p></section><section data-index="1"><div class="tag">02　/　Reverse Capture · Score</div><h2>What happens if you tap during a fall?</h2><p>Reverse Capture starts with a working program. You inspect its behavior and choose what belongs in the spec. You can leave incidental values out.</p><div class="agent-prompt">
+<blockquote>Record that you can play without installing anything or signing in, and retry immediately after a collision ends the run. Capture one point per gate and a reset to zero on retry. Check what a tap does to the falling cat’s speed. Leave the speed out of the spec for now.</blockquote>
+</div>
+
+<div class="code" id="first-spec"><div>project.yml · Initial specification<button data-copy>Copy</button></div><pre id="base">project: Flappy Cat
 desc: &gt;
   A single-player game for short sessions in a desktop
   browser. Guide a flying cat through gaps and pass
@@ -107,12 +112,8 @@ features:
         expected: 3
   - name: Lift
     desc: Click the game or press Space to lift the cat.</pre></div>
-</section><section data-index="1"><div class="tag">02　/　Evolve · Refine a version</div><h2>What happens when the gaps change height?</h2><p>Can we reach both high and low gaps with the same controls? Let’s change only the heights and keep the lift speed.</p><div class="agent-prompt">
-<blockquote>Keep the first version and add a course with gaps at different heights. Keep gravity, lift speed and gap width the same.</blockquote>
-</div>
-
-<p>Notice how many quick taps it takes to reach a high gap.</p><div class="studio"><div class="build surface" data-variant="0"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Click or press Space to fly."></canvas><div class="controls between"><button data-part="start" class="button">Play</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>What we learned</b><br>A stronger lift may take fewer taps but make it harder to reach a low gap. Let’s try both before choosing.</div></div></section><section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>Change only the lift speed on the same course</h2><p>If we change the course too, we won’t know whether the layout or the speed helped us get farther. This time we’ll vary only the speed immediately after a tap.</p><div class="agent-prompt">
-<blockquote>Build two versions of the second course. Use a screen height of 380 units. Change only the upward speed after a tap. Set A to 165 units per second and B to 224. Track high scores separately.</blockquote>
+<p>Even when the cat is falling at 100 units per second, a tap in the original sets its upward speed to 224. The screen is 380 units tall.</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Click or press Space to fly."></canvas><div class="controls between"><button data-part="start" class="button">Play</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>What we learned</b><br>A stronger lift may take fewer taps but make it harder to reach a low gap. Let’s try both before choosing.</div></div></section><section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>Compare the original with one alternative</h2><p>Should we keep 224? Play the same course twice, changing only the upward speed.</p><div class="agent-prompt">
+<blockquote>Keep the original intact. On the same course, let me compare A at 165 units per second with B at the original 224. Change only the speed immediately after a tap.</blockquote>
 </div>
 
 <p>Both games use a height of 380 units. How many taps does a high gap take? Which version is easier to steer through a low one? Starting one game pauses the other.</p><div class="studio pair"><div class="build surface" data-variant="0"><h4>A · 165 units/s</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Click or press Space to fly."></canvas><div class="controls between"><button data-part="start" class="button">Play</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="build surface" data-variant="1"><h4>B · 224 units/s</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Click or press Space to fly."></canvas><div class="controls between"><button data-part="start" class="button">Play</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div></div><div class="review"><b>What we learned</b><br>In both versions, even a steep fall reverses instantly on a tap. Is a single number enough to reproduce that?</div></section><section data-index="3"><div class="tag">04　/　Capture · Update the specification</div><h2>Record the speed immediately after a tap</h2>
@@ -146,19 +147,20 @@ features:
 <section class="finish" id="result">
 <div class="tag">05　/　Finished build</div>
 <h2>How many gates can you clear?</h2>
+<div class="agent-prompt"><blockquote>Keep the original and build a new version with a sunset background. Retest scoring, retries and any flight rule I chose.</blockquote></div>
 <div class="result-app cat-console" id="final-flight">
 <div class="result-bar"><strong>Flappy Cat</strong><output class="result-setting" id="result-setting" data-a="A · 165 units/s" data-b="B · 224 units/s" data-trial="Trial setting"></output></div>
 <canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Click or press Space to fly."></canvas><div class="controls between"><button data-part="start" class="button">Play</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div>
 
 <dl class="recap">
-<div><dt>First request</dt><dd>Build a browser game where clicking or pressing Space lifts a cat. Put all the gaps at the same height. Give me one point per gap and let me restart from zero after a collision.</dd></div>
+<div><dt>First request</dt><dd>Check how scoring and retries work in this game. Leave all files unchanged for now.</dd></div>
 <div><dt>What changed</dt><dd><span id="flight-now" data-done="The gates vary in height. However fast the cat is falling, a tap sets its upward speed to {speed} units per second." data-later="The choice is still open. Keep using this setting for now. Only shared requirements are in the spec."></span></dd></div>
 </dl>
-<p class="takeaway">A click during a fall captures how the controls feel. With that speed in the spec, you can check the same maneuver after adjusting gravity.</p>
+<p class="takeaway">The sunset belongs to this build. The scoring rules and any flight behavior you chose now live in the spec, so another agent can check the same descent.</p>
 </section>
 </article>
 <!-- pager -->
-<div class="next"><a href="tasks.html">← Today&#x27;s tasks</a><a href="pixel.html">Pixel Paint →</a></div>
+<div class="next"><a href="pixel.html">← Pixel Paint</a><a href="bricks.html">Brick Breaker →</a></div>
 <!-- /pager -->
 </div>
 </main>

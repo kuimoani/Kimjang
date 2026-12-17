@@ -796,28 +796,28 @@
     "text": "Learn Kimjang by example"
   },
   "examples08": {
-    "source": "553aacd602f806ae",
-    "text": "How do you choose between two working versions? When you revisit one later, which new requirements should you apply?"
+    "source": "be33f6eef41f7806",
+    "text": "Start with a feature you want. Once you can try it, it gets easier to decide what to change and what to keep. Each of these six projects introduces a new decision you’ll face as your software grows."
   },
   "examples09": {
-    "source": "9826001b2d57abb4",
-    "text": "Start with Today’s tasks. All demos run without installation. Use the <a href=\"installation.html#skills\">Kimjang Skill</a> to build them yourself."
+    "source": "b235d2256103e4d9",
+    "text": "Start at 01 or jump to a problem you’re facing. The numbers suggest a learning order. A feature’s Level measures the maturity of its specification separately."
   },
   "examples10": {
     "source": "fce8e4d3ee345198",
     "text": "Should completed tasks stay put or move to the bottom? See how a single ordering rule changes which version passes."
   },
   "examples11": {
-    "source": "ef5151ffddd06b76",
-    "text": "How do you test “a bit higher”? Compare two flight controls and decide how fast the cat should rise after a tap during a fall."
+    "source": "d9602536a50b1fd7",
+    "text": "Tap while the cat is falling. Inspect the existing game and capture the controls you want to preserve in a new version."
   },
   "examples12": {
     "source": "3aa55c8925eb6cbd",
     "text": "Draw a line and press Undo. How many cells should return to their original color? Record the editing sequence and expected result as a case."
   },
   "examples13": {
-    "source": "b96dbb857f1a4933",
-    "text": "Attack faster or hit multiple enemies at once? Vary only the number of enemies to compare the upgrades."
+    "source": "456865dc96fe373c",
+    "text": "As survival and upgrade rules grow, move them into separate files. Check that the game still pauses under the same conditions."
   },
   "examples14": {
     "source": "63336f1f3f5afdd7",
@@ -832,15 +832,15 @@
     "text": "Choose the task order →"
   },
   "examples17": {
-    "source": "2b021df020e0e30c",
-    "text": "02　Basic"
+    "source": "1ef714fbc0d18266",
+    "text": "04　Applied"
   },
   "examples18": {
-    "source": "377552fad15c3550",
-    "text": "Compare lift speeds →"
+    "source": "bce4c8d136979b8d",
+    "text": "Inspect the game →"
   },
   "examples19": {
-    "source": "b750a541170474a4",
+    "source": "35fc66f005a691bd",
     "text": "03　Intermediate"
   },
   "examples20": {
@@ -848,12 +848,12 @@
     "text": "Paint with pixels →"
   },
   "examples21": {
-    "source": "c08f227fa9799eca",
-    "text": "04　Advanced"
+    "source": "138b6285c5d26d0f",
+    "text": "06　Capstone"
   },
   "examples22": {
-    "source": "316528acc42e85d8",
-    "text": "Survive for 30 seconds →"
+    "source": "e2253d706c934422",
+    "text": "Split the game specification →"
   },
   "tasks01": {
     "source": "cfe84352bac844b3",
@@ -1008,64 +1008,64 @@
     "text": "B · Move to bottom"
   },
   "sky01": {
-    "source": "a9e2fa15a55b9b84",
-    "text": "Compare two lift speeds in a game about guiding a flying cat through obstacles, then verify the controls you prefer."
+    "source": "b0f358b44a771ec4",
+    "text": "Recover the scoring and flight rules of an existing game and check them in a new version."
   },
   "sky02": {
     "source": "ab3c3f8430335dd6",
     "text": "Flappy Cat. Click or press Space to fly."
   },
   "sky03": {
-    "source": "1b10805f25039282",
-    "text": "Let’s build a browser game where you click to fly a cat through gaps. Can an agent reproduce the feel you want from “a little higher”? Play two versions and describe the difference in numbers."
+    "source": "2b067054ffb6268e",
+    "text": "You’ve inherited a browser game without a spec. A new backdrop would be nice, but players love the way the cat flies through the gates. Inspect the existing game and decide which behaviors the new version should keep."
   },
   "sky04": {
-    "source": "8efe9df6837d37b2",
-    "text": "Start with gaps at the same height"
+    "source": "e9fba00f30a0403b",
+    "text": "Play the original first"
   },
   "sky05": {
-    "source": "646e637bfe033ec9",
-    "text": "First, get a feel for how far one tap lifts the cat. Level gaps make it easier to find a rhythm that keeps the cat at that height."
+    "source": "eb9718ab1dd020a7",
+    "text": "How many points do you earn per gate? What happens on retry after a crash? Ask the agent to check those same two events."
   },
   "sky06": {
-    "source": "5922b1dcc7c43171",
-    "text": "Build a browser game where clicking or pressing Space lifts a cat. Put all the gaps at the same height. Give me one point per gap and let me restart from zero after a collision."
+    "source": "02acdf459bad258d",
+    "text": "Check how scoring and retries work in this game. Leave all files unchanged for now."
   },
   "sky07": {
     "source": "3240448629284e4a",
     "text": "Click the game or press Play, then use Space to fly. Check that your next attempt starts at zero."
   },
   "sky08": {
-    "source": "dc52cfcd709db8d1",
-    "text": "We’ve recorded scoring and restart rules under <code>Score</code>. For <code>Lift</code>, we’ve only described the controls. We’ll decide on a speed after trying another course."
+    "source": "fc579d8fa4089ec3",
+    "text": "Choose what should carry forward. Keep scoring and retries for now, then look more closely at the controls."
   },
   "sky09": {
-    "source": "123a130d90051cfb",
-    "text": "What happens when the gaps change height?"
+    "source": "ab34d4034103b7eb",
+    "text": "What happens if you tap during a fall?"
   },
   "sky10": {
-    "source": "8e4de95554d67bd9",
-    "text": "Can we reach both high and low gaps with the same controls? Let’s change only the heights and keep the lift speed."
+    "source": "9d58c0c47fc46dc7",
+    "text": "Reverse Capture starts with a working program. You inspect its behavior and choose what belongs in the spec. You can leave incidental values out."
   },
   "sky11": {
-    "source": "62ec1afbc0d71fe4",
-    "text": "Keep the first version and add a course with gaps at different heights. Keep gravity, lift speed and gap width the same."
+    "source": "e031007e6a6e7f79",
+    "text": "Record that you can play without installing anything or signing in, and retry immediately after a collision ends the run. Capture one point per gate and a reset to zero on retry. Check what a tap does to the falling cat’s speed. Leave the speed out of the spec for now."
   },
   "sky12": {
-    "source": "f5beba10a55482db",
-    "text": "Notice how many quick taps it takes to reach a high gap."
+    "source": "352ff3760723108d",
+    "text": "Even when the cat is falling at 100 units per second, a tap in the original sets its upward speed to 224. The screen is 380 units tall."
   },
   "sky13": {
-    "source": "c10b00dd1fb6b303",
-    "text": "Change only the lift speed on the same course"
+    "source": "f6cb58e9d69ab83f",
+    "text": "Compare the original with one alternative"
   },
   "sky14": {
-    "source": "b50c298d59ecc975",
-    "text": "If we change the course too, we won’t know whether the layout or the speed helped us get farther. This time we’ll vary only the speed immediately after a tap."
+    "source": "44e4cc5f323e5cb6",
+    "text": "Should we keep 224? Play the same course twice, changing only the upward speed."
   },
   "sky15": {
-    "source": "6e0a6aab872dbbc0",
-    "text": "Build two versions of the second course. Use a screen height of 380 units. Change only the upward speed after a tap. Set A to 165 units per second and B to 224. Track high scores separately."
+    "source": "6f86380de6e1fcdc",
+    "text": "Keep the original intact. On the same course, let me compare A at 165 units per second with B at the original 224. Change only the speed immediately after a tap."
   },
   "sky16": {
     "source": "dc4f6646384b57d9",
@@ -1120,8 +1120,8 @@
     "text": "What we learned"
   },
   "sky29": {
-    "source": "fef99991299d49df",
-    "text": "With level gaps, a steady rhythm works. Will the controls still feel right when the gaps change height?"
+    "source": "ae353912cd181a4b",
+    "text": "Each gate earns one point and a retry resets the score. There’s no specification file yet."
   },
   "sky30": {
     "source": "7695f2f2c02f674c",
@@ -2784,8 +2784,8 @@
     "text": "Originally, only a click lifted the cat. Use <code>--compare</code> to see where Space was added. Use <code>--advice</code> to flag duplicate rules or examples with conflicting expectations for the same input within a feature. Neither differences nor suggestions cause a failure."
   },
   "pomoTag": {
-    "source": "6d006d36abdcf291",
-    "text": "05　In practice"
+    "source": "2b021df020e0e30c",
+    "text": "02　Foundations"
   },
   "pomoSummary": {
     "source": "4e0188da2bad9104",
@@ -2940,8 +2940,8 @@
     "text": "The gates vary in height. However fast the cat is falling, a tap sets its upward speed to {speed} units per second."
   },
   "endSky": {
-    "source": "83a86065762d3df5",
-    "text": "A click during a fall captures how the controls feel. With that speed in the spec, you can check the same maneuver after adjusting gravity."
+    "source": "b7c2b4ca78398799",
+    "text": "The sunset belongs to this build. The scoring rules and any flight behavior you chose now live in the spec, so another agent can check the same descent."
   },
   "endPaintTitle": {
     "source": "963f2de8ce273b7d",
@@ -2972,8 +2972,8 @@
     "text": "Hit more targets in a crowd or attack faster when enemies arrive one by one. Enemies and the survival clock pause while you choose."
   },
   "endGrove": {
-    "source": "4f6c3b0b3918c3ef",
-    "text": "Both upgrades earned a place in the game. You can still tune attack intervals. The pause rule stays in the spec so taking time to choose never wins or costs you the round."
+    "source": "1285fb2f24f85034",
+    "text": "The game still pauses while you choose. When you continue with another agent, you know where to find that rule and how to test it."
   },
   "endTimeBefore": {
     "source": "b34fc05c93020310",
@@ -3038,5 +3038,265 @@
   "mergeReply": {
     "source": "cbc48dcae2066c9e",
     "text": "One option is to use the click for selection and provide a separate preview button. Asking for a plan alone leaves existing apps intact and creates no new version."
+  },
+  "courseApp": {
+    "source": "f05481bea1ddf15b",
+    "text": "Project"
+  },
+  "courseQuestion": {
+    "source": "84656038b52df7a8",
+    "text": "Development question"
+  },
+  "courseLearn": {
+    "source": "db16e0df49bd94f3",
+    "text": "What you’ll practice"
+  },
+  "cq1": {
+    "source": "93cc9bc1aa79891d",
+    "text": "What if I need to try it before I can decide?"
+  },
+  "cq2": {
+    "source": "1c3df6828801c5db",
+    "text": "How do I resume an older build in a new chat?"
+  },
+  "cq3": {
+    "source": "f8dfdefb47c65db0",
+    "text": "Why does Undo fail when the spec passes lint?"
+  },
+  "cq4": {
+    "source": "3d574e2a16e3ac67",
+    "text": "How do I recover the rules of an existing game?"
+  },
+  "cq5": {
+    "source": "6bd84f26b2d6e208",
+    "text": "Can I keep one feature from each build?"
+  },
+  "cq6": {
+    "source": "1aa81f4d66bc01e1",
+    "text": "When should I split a growing specification?"
+  },
+  "skySetup": {
+    "source": "196daf334cd130fc",
+    "text": "To follow along in your editor, use the <a href=\"installation.html#skills\">Kimjang Skill</a> in your existing game’s source folder. Install <a href=\"installation.html#runtime\">Node.js or Python</a> to check the spec. You can also try the steps in the games below."
+  },
+  "skyRebuild": {
+    "source": "a98ff5eaf093570b",
+    "text": "Keep the original and build a new version with a sunset background. Retest scoring, retries and any flight rule I chose."
+  },
+  "fixTitle": {
+    "source": "0d75438096aee0ad",
+    "text": "A valid spec can still have a broken implementation"
+  },
+  "fixIntro": {
+    "source": "a4436d183607bf50",
+    "text": "A Level tells you how precisely a feature is specified. Pick a unit above and History reaches Level 2 with a rule and a complete case. Even when kjlint passes, you still need to run the implementation against that case."
+  },
+  "fixPrompt": {
+    "source": "f75ffa88d8d643ec",
+    "text": "Test a copy of the version that uses the opposite Undo unit. Confirm the failure, fix only the copy and rerun the same test."
+  },
+  "fixRun": {
+    "source": "3ae3dd58257775db",
+    "text": "Fix the copy and retest"
+  },
+  "fixReset": {
+    "source": "68ab2670f5709122",
+    "text": "Reproduce failure"
+  },
+  "fixWait": {
+    "source": "6efac728f6121ef3",
+    "text": "Choose an Undo unit above to reproduce the bug."
+  },
+  "fixCount": {
+    "source": "68a9b593786b6ac1",
+    "text": "Cells restored"
+  },
+  "fixGoal": {
+    "source": "d8f0a8a8e082ac3d",
+    "text": "Expected"
+  },
+  "fixBefore": {
+    "source": "81b13d3564cbe0ce",
+    "text": "Before"
+  },
+  "fixAfter": {
+    "source": "3a49fd84fbd7875b",
+    "text": "After"
+  },
+  "taskFresh": {
+    "source": "d402e93f7f9d5f9e",
+    "text": "Once you choose an ordering rule, ask for a fresh build. Check the first task in the list below to see whether your choice carried over."
+  },
+  "taskBuild": {
+    "source": "b2afa5e92d9d7d4a",
+    "text": "Build a new version from the rules we’ve agreed on. Let me add and remove tasks too."
+  },
+  "brickName": {
+    "source": "770a46b201c77cfe",
+    "text": "Brick Breaker"
+  },
+  "brickTag": {
+    "source": "284e8c65ac3195fd",
+    "text": "05　Advanced"
+  },
+  "brickDesc": {
+    "source": "7f782798b4ff1ae8",
+    "text": "Combine A’s aim, B’s multiball and C’s combos. Do two balls need two separate streaks?"
+  },
+  "brickLink": {
+    "source": "940ab708fe0c0d26",
+    "text": "Combine three builds →"
+  },
+  "brickIntro": {
+    "source": "1bef8022702a2bf2",
+    "text": "Bounce a ball off a paddle to clear the bricks. Each of three prototypes has something worth keeping. Use Selective Merge to pick one behavior from each and play them together in a fourth build."
+  },
+  "brickFirst": {
+    "source": "2373915b2e2deff2",
+    "text": "Pick one feature from each version"
+  },
+  "brickAsk": {
+    "source": "78950620e6841682",
+    "text": "Make three browser versions of Brick Breaker. In A, aim by hitting different parts of the paddle. In B, catch a power-up to get two balls. In C, award 10, 20, 30 points and so on for consecutive bricks until the ball touches the paddle."
+  },
+  "brickControls": {
+    "source": "16ca1202ef394ae3",
+    "text": "Click a court or press Space to launch. Move the paddle with the mouse or arrow keys. Starting another game pauses the previous one."
+  },
+  "brickA": {
+    "source": "f581a6d1838b2267",
+    "text": "Hit near an edge for a wider angle."
+  },
+  "brickB": {
+    "source": "7b0cd6a6713c8053",
+    "text": "Catch the green + on the paddle."
+  },
+  "brickC": {
+    "source": "172b8229677419be",
+    "text": "Break several bricks before the ball returns."
+  },
+  "brickMerge": {
+    "source": "d9235500e9977ed5",
+    "text": "A question that only comes up in the merge"
+  },
+  "brickCombine": {
+    "source": "6fcb579d10a824d0",
+    "text": "I’d like D to combine A’s aim, B’s multiball and C’s combos. Keep the originals intact. Show me the plan first."
+  },
+  "brickPreview": {
+    "source": "6fb9cdf29e436f88",
+    "text": "Keep all three originals and create D separately. C had just one ball, so its rules leave one question open. How should we score hits when two balls alternate?"
+  },
+  "brickQuestion": {
+    "source": "b205f0bf7b6bf739",
+    "text": "Ball 1 hits a brick, then ball 2 hits one, then ball 1 hits another. Neither has returned to the paddle. Sharing a streak earns 60 points. Counting separately earns 40. Which feels more fun?"
+  },
+  "brickShared": {
+    "source": "9dbc747e48119fc8",
+    "text": "Shared streak"
+  },
+  "brickSeparate": {
+    "source": "1792fca6a76af6bd",
+    "text": "Per ball"
+  },
+  "brickBall": {
+    "source": "396159745e203d0d",
+    "text": "Ball"
+  },
+  "brickScore": {
+    "source": "276516218c1cd127",
+    "text": "Score"
+  },
+  "brickSharedAsk": {
+    "source": "adfeae30ee579404",
+    "text": "Share the streak. Reset it when either ball touches the paddle. Try this in D only for now."
+  },
+  "brickSeparateAsk": {
+    "source": "53fee46cad930c9c",
+    "text": "Count a streak per ball. Reset only the one that touches the paddle. Try this in D only for now."
+  },
+  "brickTest": {
+    "source": "120deaf1e02bbc20",
+    "text": "Test the interaction in D"
+  },
+  "brickDetail": {
+    "source": "36f22cb1298c7b35",
+    "text": "After those three hits, only ball 1 touches the paddle. How many points should ball 2 earn for the next brick? The check runs this sequence through D’s scoring logic."
+  },
+  "brickNext": {
+    "source": "f3ccb79f0757983e",
+    "text": "Next hit by ball 2"
+  },
+  "brickPlay": {
+    "source": "28830264a0241d72",
+    "text": "Play your combined version"
+  },
+  "brickChoice": {
+    "source": "7eb8f917b9db8e72",
+    "text": "Changing the choice above restarts D alone. After playing, capture the rule only if future builds should follow it."
+  },
+  "brickCapture": {
+    "source": "3c08e759b29ad88e",
+    "text": "Keep this rule in future builds"
+  },
+  "brickLocal": {
+    "source": "20ff0db501f338ed",
+    "text": "Try in D only"
+  },
+  "brickDone": {
+    "source": "bbb93ab0fd70057f",
+    "text": "The spec now records the chosen streak rule and a two-ball example. A, B and C are intact."
+  },
+  "brickTrial": {
+    "source": "4dd34e03f42bff75",
+    "text": "Only D uses this scoring choice. The shared spec still leaves combos open."
+  },
+  "brickLesson": {
+    "source": "6a7c51b3914d52a9",
+    "text": "You can keep parts of several builds and wait until you play the result to settle the rules that emerge from combining them."
+  },
+  "brickClear": {
+    "source": "92792cb16ac4ae5b",
+    "text": "All clear!"
+  },
+  "brickOver": {
+    "source": "caf106777d9a87bf",
+    "text": "No balls left"
+  },
+  "brickLives": {
+    "source": "80b2ad964de4f96f",
+    "text": "Balls in play"
+  },
+  "groveSplit": {
+    "source": "cd62b8dd0fa886e2",
+    "text": "Where should we look to change upgrades?"
+  },
+  "groveWhy": {
+    "source": "9f33939d750fd798",
+    "text": "We started with a 30-second survival game. Now we also have rules for collecting gems and pausing during a choice. Give upgrades their own file so you can work on them without editing the survival timer."
+  },
+  "groveRequest": {
+    "source": "28fc206571dc996f",
+    "text": "Split survival, upgrades, gem collection and pausing into separate files. Keep behavior unchanged, compare the two specs and recheck the pause during upgrade selection."
+  },
+  "groveExplain": {
+    "source": "3f52fb6248df28fc",
+    "text": "Each feature now has its own file. The project name and description stay in the root. The agent discovers files in <code>specs/</code> automatically."
+  },
+  "groveCheck": {
+    "source": "5783a814878224de",
+    "text": "An empty diff means the split preserved the requirements. Now run the game logic for two seconds with the upgrade menu open."
+  },
+  "groveRetest": {
+    "source": "49b7b86bb8709d9e",
+    "text": "Recheck the two-second pause"
+  },
+  "groveResume": {
+    "source": "0b9ec59e16e55222",
+    "text": "Start a fresh chat and ask “I’d like a third upgrade. Which rules do I need to keep?” If the agent finds the pause and resume conditions in <code>specs/pause.yml</code>, you’re ready to continue."
+  },
+  "groveDiff": {
+    "source": "091495c701351eeb",
+    "text": "Specification comparison"
   }
 }

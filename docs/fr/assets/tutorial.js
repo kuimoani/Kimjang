@@ -68,5 +68,5 @@
     }
   }
 
-  document.querySelectorAll('pre#base, pre#chosen, pre#updated').forEach(annotate);
+  document.querySelectorAll('pre#base, pre#chosen, pre#updated, pre[data-yaml]').forEach(annotate);
 }

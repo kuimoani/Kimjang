@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>벽돌 깨기</title>
+<meta name="description" content="A의 반사각, B의 멀티볼, C의 콤보를 한 게임에 모읍니다. 공이 두 개라면 콤보도 두 개여야 할까요?">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/lessons.css">
+<script defer src="assets/common.js"></script>
+<script defer src="assets/bricks.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
+<link rel="stylesheet" href="../assets/bricks.css">
+<link rel="alternate" hreflang="en" href="../en/bricks.html">
+<link rel="alternate" hreflang="ko" href="../ko/bricks.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/bricks.html">
+<link rel="alternate" hreflang="ja" href="../ja/bricks.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/bricks.html">
+<link rel="alternate" hreflang="es" href="../es/bricks.html">
+<link rel="alternate" hreflang="ru" href="../ru/bricks.html">
+<link rel="alternate" hreflang="fr" href="../fr/bricks.html">
+<link rel="alternate" hreflang="de" href="../de/bricks.html">
+<link rel="alternate" hreflang="x-default" href="../en/bricks.html">
+</head>
+<body>
+<a href="#article" class="skip">본문으로 건너뛰기</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/bricks.html">English</option><option value="ko" lang="ko" data-page="../ko/bricks.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/bricks.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/bricks.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/bricks.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/bricks.html">Español</option><option value="ru" lang="ru" data-page="../ru/bricks.html">Русский</option><option value="fr" lang="fr" data-page="../fr/bricks.html">Français</option><option value="de" lang="de" data-page="../de/bricks.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="문서 목차">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI 코딩과 명세의 역할</a>
+<a href="concepts.html#iteration">점진적 개발과 피드백</a>
+<a href="concepts.html#markdown-and-yaml">Markdown과 YAML</a>
+<a href="concepts.html#maturity">명세 성숙도와 구현 검증</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">전체 예제</a>
+<a href="tasks.html">오늘 할 일</a>
+<a href="pomodoro.html">Pomodoro Timer</a>
+<a href="pixel.html">픽셀 그림판</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="bricks.html" aria-current="page">벽돌 깨기</a>
+<a href="grove.html">새싹 서바이벌</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">outputs 폴더와 버전 관리</a>
+<a href="guides.html#compare">여러 버전 비교하기</a>
+<a href="guides.html#existing">기존 프로젝트에 적용하기</a>
+<a href="guides.html#handoff">새 대화에서 이어서 개발하기</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">project.yml 구조</a>
+<a href="spec.html#maturity">기능별 명세 성숙도</a>
+<a href="spec.html#yaml-fields">YAML 필드별 작성 방법</a>
+<a href="spec.html#files">기능별로 파일 나누기</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay lesson" id="bricks">
+<div class="intro"><div class="tag">05　심화</div><h1>벽돌 깨기</h1><p>패들로 공을 받아 벽돌을 모두 깨는 게임을 세 가지로 만들어 봤습니다. 하나를 고르기엔 다른 두 버전의 기능도 아깝습니다. 각 버전에서 원하는 동작을 골라 새 게임을 만드는 Selective Merge를 해 봅시다.</p></div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Kimjang Skill 설치하기</h2>
+<p>직접 개발하려면 Codex나 Claude Code에 <a href="installation.html#skills">Kimjang Skill을 설치</a>하고 명세 검사용 <a href="installation.html#runtime">Node.js 또는 Python</a>을 준비하세요. 빈 프로젝트에서 새 대화를 열고 아래 요청을 순서대로 보내면 됩니다.</p>
+<p>이 페이지에서 예제를 실행하고 비교할 때는 설치가 필요 없습니다.</p>
+</section>
+<section><div class="tag">01　/　Generate</div>
+<h2>세 버전에서 하나씩 고릅니다</h2>
+<div class="agent-prompt"><blockquote>브라우저에서 할 수 있는 벽돌 깨기 게임을 세 가지로 만들어 줘. A는 공이 패들에 닿는 위치로 반사각을 조절하고, B는 아이템을 받으면 공이 두 개가 되게 해 줘. C는 패들에 닿기 전까지 연속으로 깬 벽돌에 10점, 20점, 30점씩 줘.</blockquote></div>
+<p>화면을 클릭하거나 Space를 눌러 시작하세요. 마우스나 방향키로 패들을 움직입니다. 다른 게임을 시작하면 이전 게임은 멈춥니다.</p>
+<div class="courts">
+<div class="court" id="court-A">
+<div class="court-label"><strong>A</strong><span class="ball-count" title="남은 공"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>점수 <b data-score>0</b></span></div>
+<canvas tabindex="0" width="720" height="600" aria-label="벽돌 깨기 A"></canvas>
+<div class="court-controls"><button class="button" data-go>시작</button><button class="clear" data-reset aria-label="↺ 초기화">↺</button></div>
+<p>패들 끝으로 받으면 더 멀리 비껴갑니다.</p></div>
+<div class="court" id="court-B">
+<div class="court-label"><strong>B</strong><span class="ball-count" title="남은 공"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>점수 <b data-score>0</b></span></div>
+<canvas tabindex="0" width="720" height="600" aria-label="벽돌 깨기 B"></canvas>
+<div class="court-controls"><button class="button" data-go>시작</button><button class="clear" data-reset aria-label="↺ 초기화">↺</button></div>
+<p>초록색 + 아이템을 패들로 받아 보세요.</p></div>
+<div class="court" id="court-C">
+<div class="court-label"><strong>C</strong><span class="ball-count" title="남은 공"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>점수 <b data-score>0</b></span></div>
+<canvas tabindex="0" width="720" height="600" aria-label="벽돌 깨기 C"></canvas>
+<div class="court-controls"><button class="button" data-go>시작</button><button class="clear" data-reset aria-label="↺ 초기화">↺</button></div>
+<p>공이 돌아오기 전에 여러 개를 깨 보세요.</p></div>
+</div>
+<div class="code"><div>project.yml · 첫 명세</div><pre id="base">project: Brick Breaker
+desc: Clear a wall of bricks by bouncing balls off a paddle.
+features:
+  - name: Play
+    rules:
+      - Clear all the bricks to win.
+      - Lose only when no balls remain and bricks are still standing.
+  - name: Combo</pre></div>
+</section>
+<section><div class="tag">02　/　Selective Merge</div>
+<h2>세 기능이 만나면 새 질문이 생깁니다</h2>
+<div class="agent-prompt"><blockquote>A의 반사각, B의 멀티볼, C의 콤보를 합쳐서 D를 만들고 싶어. 원본은 그대로 두고 먼저 계획만 보여 줘.</blockquote></div>
+<div class="merge-preview">
+<strong>Merge Preview</strong>
+<div class="merge-source"><span>A　↗</span><span>B　● ●</span><span>C　×3</span><b>→　D</b></div>
+<p>세 원본은 보존하고 D를 따로 만듭니다. C에는 공이 하나뿐이라 두 공이 번갈아 벽돌을 깼을 때의 점수는 아직 정해지지 않았습니다.</p></div>
+<p>첫 번째 공, 두 번째 공, 다시 첫 번째 공 순으로 벽돌을 하나씩 깼습니다. 그동안 패들에 닿은 공은 없습니다. 콤보를 공유하면 60점, 따로 세면 40점입니다. 어느 쪽이 더 재미있을까요?</p>
+<div class="actions">
+<button class="capture" data-policy="shared" aria-pressed="true">콤보 공유</button>
+<button class="capture" data-policy="separate" aria-pressed="false">공마다 따로</button>
+</div>
+<div class="hit-trace" id="trace" aria-live="polite"></div>
+<div class="agent-prompt"><blockquote id="policy-prompt">두 공이 콤보를 공유하게 해 줘. 어느 공이든 패들에 닿으면 콤보를 초기화해. 이번 D에서만 먼저 써 볼게.</blockquote></div>
+</section>
+<section><div class="tag">03　/　Test</div>
+<h2>합친 뒤에만 생기는 동작을 검사합니다</h2><p>두 공이 번갈아 세 번 맞힌 뒤 첫 번째 공만 패들에 닿습니다. 다음에 두 번째 공이 벽돌 하나를 더 깨면 몇 점이 추가될까요? 아래 결과는 D의 점수 계산을 같은 순서로 실행한 값입니다.</p>
+<div class="diagnosis"><strong>두 번째 공의 다음 득점</strong>
+<output id="next-hit" aria-live="polite"></output></div>
+</section>
+<section class="finish" id="result"><div class="tag">04　/　완성된 버전</div>
+<h2>직접 합친 버전으로 한 판 해 봅시다</h2>
+<p>위에서 방식을 바꾸면 D만 처음부터 다시 시작합니다. 플레이한 뒤 다음 버전에도 같은 규칙이 필요할 때만 명세에 반영하세요.</p>
+<div class="brick-final"><div class="result-bar"><strong>벽돌 깨기 · D</strong><span id="game-policy"></span></div>
+<div class="court" id="court-D">
+<div class="court-label"><strong>D</strong><span class="ball-count" title="남은 공"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>점수 <b data-score>0</b></span></div>
+<canvas tabindex="0" width="720" height="600" aria-label="벽돌 깨기 D"></canvas>
+<div class="court-controls"><button class="button" data-go>시작</button><button class="clear" data-reset aria-label="↺ 초기화">↺</button></div>
+</div>
+</div>
+<div class="actions"><button class="capture" id="keep" aria-pressed="false">다음 버전에도 이 규칙 유지</button>
+<button class="capture" id="local" aria-pressed="true">D에서만 시험</button></div>
+<div class="code"><div>project.yml</div><pre id="updated"></pre></div>
+<dl class="recap">
+<div><dt>처음 요청</dt><dd>브라우저에서 할 수 있는 벽돌 깨기 게임을 세 가지로 만들어 줘. A는 공이 패들에 닿는 위치로 반사각을 조절하고, B는 아이템을 받으면 공이 두 개가 되게 해 줘. C는 패들에 닿기 전까지 연속으로 깬 벽돌에 10점, 20점, 30점씩 줘.</dd></div>
+<div><dt>지금은</dt><dd id="decision" aria-live="polite"></dd></div>
+</dl>
+<p class="takeaway">세 버전 중 하나를 통째로 선택할 필요는 없습니다. 합친 뒤 새로 생긴 규칙도 직접 플레이한 다음에 결정할 수 있습니다.</p>
+</section>
+</article>
+<!-- pager -->
+<div class="next"><a href="sky.html">← Flappy Cat</a><a href="grove.html">새싹 서바이벌 →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">맨 위로 ↑</a></div></footer>
+</body>
+</html>

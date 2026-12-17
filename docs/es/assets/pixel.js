@@ -220,6 +220,24 @@ function startEditor(){
     ];
     el('updated').textContent=el('base').textContent.trimEnd()+(pick?'\n'+spec.join('\n'):'');
     document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pick===pick)));
+    // Replay the same input against an isolated copy. Never change the canvas or history.
+    const wrong=each?'stroke':'cell';
+    const output=el('repair-output');
+    function replay(fixed){
+      const before=assess(wrong)[0];
+      const after=assess(pick)[0];
+      const result=n=>n+' · '+(n===expected[0]?'PASS':'FAIL');
+      const lines=['Celdas restauradas · Resultado esperado '+expected[0],
+        'Antes  '+result(before)];
+      if(fixed)lines.push('Después  '+result(after));
+      output.textContent=pick?lines.join('\n'):'Elige arriba qué debe deshacer cada pulsación para reproducir el fallo.';
+      output.className=pick?(fixed&&after===expected[0]?'pass':'fail'):'';
+      el('repair-run').disabled=!pick||fixed;
+      el('repair-reset').disabled=!pick||!fixed;
+    }
+    el('repair-run').onclick=()=>replay(true);
+    el('repair-reset').onclick=()=>replay(false);
+    replay(false);
     const values=['cell','stroke'].map(assess);
     el('checks').replaceChildren();
     ['Celdas que volvieron a ser rojas con Undo','¿Todas las cinco celdas son de color azul después de Redo?','¿El nuevo cambio borró el historial de Redo?'].forEach((label,i)=>{

@@ -51,7 +51,7 @@ features:
       - When a request and an existing rule conflict and the intended change is unclear, show both outcomes for the same input and defer only the disputed choice.
       - Start with a desired feature, build it, use it and improve it repeatedly. Capture decisions as they become clear through use.
       - Use the Kimjang Skill for user-wide and project-scoped installations. Let the agent run kjlint after specification changes.
-      - Ship Kimjang Skill v0.3.0-alpha.3 as kimjang with one shared SKILL.md and five references for Codex and Claude Code. Keep installation paths and invocation syntax specific to each agent.
+      - Ship Kimjang Skill v0.3.0 as kimjang with one shared SKILL.md and five references for Codex and Claude Code. Keep installation paths and invocation syntax specific to each agent.
       - Delegate verification to one independent subagent when supported and allowed. If delegation is unavailable or incomplete, run the remaining checks in the current agent.
       - Use reversible defaults for an initial trial. Ask before changing an established workflow when the user has not resolved the trade-off.
       - After users try the result, ask only about consequential choices that remain open for future versions. Respect explicit deferrals. Apply the Capture rules regardless of lint status.

@@ -104,6 +104,31 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
           }else if(name==='kjlint.html'){
             await click('#commands + button, [aria-controls=commands]:nth-of-type(2)');
             assert.ok((await text('#commands')).includes('node --version'));
+          }else if(name==='bricks.html'){
+            const initial=await text('#base');
+            assert.equal(await text('#updated'),initial);
+            assert.match(await text('#trace strong b'),/^60$/);
+            await click('#court-A [data-go]');
+            await page.waitForFunction(()=>Number(document.querySelector('#court-A [data-score]').textContent)>0);
+            await click('#court-B [data-go]');
+            assert.equal(await page.locator('#court-A').getAttribute('data-mode'),'paused');
+            await click('#court-D [data-go]');
+            await click('[data-policy=separate]');
+            assert.equal(await text('#trace strong b'),'40');
+            assert.match(await text('#next-hit'),/20.*PASS/);
+            assert.equal(await page.locator('#court-D').getAttribute('data-mode'),'ready');
+            assert.ok(Number(await text('#court-A [data-score]'))>0);
+            await click('#keep');
+            assert.match(await text('#updated'),/10, 10, 20, 20/);
+            await click('[data-policy=shared]');
+            assert.equal(await text('#updated'),initial);
+            await click('#keep');
+            assert.match(await text('#updated'),/10, 20, 30, 10/);
+            await click('#local');
+            assert.equal(await text('#updated'),initial);
+            await click('#court-D [data-go]');
+            await page.keyboard.press('Space');
+            assert.equal(await page.locator('#court-D').getAttribute('data-mode'),'paused');
           }else if(name==='sky.html'){
             await click('[data-choice="0"]');assert.ok((await text('[data-part=testResult]')).includes('165'));
             assert.ok((await text('#flight-now')).includes('165'));
@@ -131,6 +156,11 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
             assert.equal(await text('#task-count'),'0 / 3');
             assert.ok((await text('#task-list')).includes('Design review'));
           }else if(name==='pixel.html'){
+            assert.match(await text('#repair-output'),/FAIL/);
+            await click('#repair-run');
+            assert.match(await text('#repair-output'),/5 · PASS/);
+            await click('#repair-reset');
+            assert.ok(!(await text('#repair-output')).includes('PASS'));
             await click('[data-pick=cell]');assert.ok((await text('#checks')).includes('PASS'));await click('[data-pick=stroke]');assert.ok((await text('#checks')).includes('FAIL'));
             const art=page.locator('#artwork');
             const paint=async()=>{
@@ -186,6 +216,8 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
               assert.equal(await text('pre#base'),spec);
             }
           }else if(name==='grove.html'){
+            await click('#grove-retest');
+            assert.equal((await text('#pause-proof')).split('PASS').length,3);
             await click('[data-count="1"]');assert.equal(await text('#fast b'),'4');assert.equal(await text('#extra b'),'3');
             await click('[data-count="2"]');assert.equal(await text('#extra b'),'6');
             await click('#final-grove .toggle');

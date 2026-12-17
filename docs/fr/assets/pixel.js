@@ -220,6 +220,24 @@ function startEditor(){
     ];
     el('updated').textContent=el('base').textContent.trimEnd()+(pick?'\n'+spec.join('\n'):'');
     document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pick===pick)));
+    // Replay the same input against an isolated copy. Never change the canvas or history.
+    const wrong=each?'stroke':'cell';
+    const output=el('repair-output');
+    function replay(fixed){
+      const before=assess(wrong)[0];
+      const after=assess(pick)[0];
+      const result=n=>n+' · '+(n===expected[0]?'PASS':'FAIL');
+      const lines=['Cases rétablies · Résultat attendu '+expected[0],
+        'Avant correction  '+result(before)];
+      if(fixed)lines.push('Après correction  '+result(after));
+      output.textContent=pick?lines.join('\n'):'Choisissez ci-dessus ce que la commande Annuler doit rétablir pour reproduire l’erreur.';
+      output.className=pick?(fixed&&after===expected[0]?'pass':'fail'):'';
+      el('repair-run').disabled=!pick||fixed;
+      el('repair-reset').disabled=!pick||!fixed;
+    }
+    el('repair-run').onclick=()=>replay(true);
+    el('repair-reset').onclick=()=>replay(false);
+    replay(false);
     const values=['cell','stroke'].map(assess);
     el('checks').replaceChildren();
     ['Cases redevenues rouges après Undo','Les cinq cellules sont-elles toutes bleues après Redo ?','La nouvelle modification a-t-elle vidé l’historique de Redo ?'].forEach((label,i)=>{

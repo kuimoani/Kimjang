@@ -220,6 +220,24 @@ function startEditor(){
     ];
     el('updated').textContent=el('base').textContent.trimEnd()+(pick?'\n'+spec.join('\n'):'');
     document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pick===pick)));
+    // Replay the same input against an isolated copy. Never change the canvas or history.
+    const wrong=each?'stroke':'cell';
+    const output=el('repair-output');
+    function replay(fixed){
+      const before=assess(wrong)[0];
+      const after=assess(pick)[0];
+      const result=n=>n+' · '+(n===expected[0]?'PASS':'FAIL');
+      const lines=['복원된 칸 수 · 기대값 '+expected[0],
+        '수정 전  '+result(before)];
+      if(fixed)lines.push('수정 후  '+result(after));
+      output.textContent=pick?lines.join('\n'):'위에서 Undo 단위를 고르면 틀린 구현을 재현할 수 있습니다.';
+      output.className=pick?(fixed&&after===expected[0]?'pass':'fail'):'';
+      el('repair-run').disabled=!pick||fixed;
+      el('repair-reset').disabled=!pick||!fixed;
+    }
+    el('repair-run').onclick=()=>replay(true);
+    el('repair-reset').onclick=()=>replay(false);
+    replay(false);
     const values=['cell','stroke'].map(assess);
     el('checks').replaceChildren();
     ['Undo로 복원된 빨간 칸','Redo 후 다섯 칸이 모두 파란색인가요?','새로 칠한 뒤 이전 Redo가 취소됐나요?'].forEach((label,i)=>{

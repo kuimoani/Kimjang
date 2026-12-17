@@ -27,13 +27,14 @@ function mount(el,iteration,variant){
     g.fillStyle=color;g.font='bold '+size+'px "Segoe UI",Arial';g.textAlign='center';g.fillText(str,x,y,240);
   }
   function gate(i){
-    return {left:380+i*220-distance, mid:iteration===0?190:heights[i%heights.length]};
+    return {left:380+i*220-distance, mid:heights[i%heights.length]};
   }
   function landscape(){
     const sky=g.createLinearGradient(0,0,0,H);
-    sky.addColorStop(0,'#85cbe7');sky.addColorStop(.87,'#fff0c8');
+    const sunset=iteration===3;
+    sky.addColorStop(0,sunset?'#755da7':'#85cbe7');sky.addColorStop(.87,sunset?'#ffae72':'#fff0c8');
     g.fillStyle=sky;g.fillRect(0,0,W,H);
-    oval(421,85,44,44,'#ffea99');
+    oval(421,sunset?221:85,44,44,'#ffea99');
     for(let i=0;i<4;i++){
       const cx=(i*188+130+(distance*.12%752)*-1+752)%752-94, cy=59+i%3*38;
       rect(cx-46,cy,94,17,'#fff9e7',10); oval(cx-7,cy,20,20,'#fff9e7');oval(cx+14,cy,15,12,'#fff9e7');

@@ -335,14 +335,13 @@ if(typeof document!=='undefined'){
     }
   }
   verify();
-  el('updated').textContent=el('base').textContent.trimEnd()+`
-    rules:
-      - Pause combat and the survival clock when enough gems are collected.
-      - Resume after choosing a shorter attack interval or an extra target per attack.
-      - Never hit the same enemy twice in one attack.
-    cases:
-      - name: Waiting for a choice
-        given: The player collects the last required gem.
-        when: Two seconds pass without an upgrade selection.
-        then: The clock, player, enemies and attacks stay frozen.`;
+  el('grove-retest').onclick=()=>{
+    const results=['fast','extra'].map(pauseTrial);
+    const passed=results.every(result=>result.frozen&&result.resumed);
+    const proof=el('pause-proof');
+    proof.className=passed?'pass':'fail';
+    proof.textContent=results.map((r,i)=>(i?'Cibles multiples':'Attaque rapide')+' · 2 s · '+
+      (r.frozen&&r.resumed?'PASS':'FAIL')).join('\n');
+    verify();
+  };
 }

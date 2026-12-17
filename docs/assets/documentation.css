@@ -145,3 +145,21 @@ header .edition {font-family:var(--mono)}
 .velocity-plot figcaption {margin:2px 0 14px;display:flex;justify-content:center;gap:20px;font-size:14px;font-weight:700;color:var(--ink)}
 .velocity-plot span::before {content:"";display:inline-block;width:24px;border-top:3px solid #157050;margin:0 7px 4px 0}
 .velocity-plot .add-speed::before {border-top:3px dashed #bd4d22}
+
+.course-map {border-collapse:collapse;width:100%;text-align:left;line-height:1.5;font-size:15px}
+.course-map th,.course-map td {padding:13px 14px;border-bottom:1px solid #d2dfd7}
+.course-map thead th {background:#e5efe6;color:#295442}
+.course-map thead th:first-child {border-radius:12px 0 0 0}
+.course-map thead th:last-child {border-radius:0 12px 0 0}
+.course-map small {margin-right:9px;font:600 13px var(--mono);color:#af4627}
+.course-map td:last-child {font-size:14px;color:var(--green);font-weight:650}
+.course-map th:first-child {width:26%}
+.course-map td:last-child {width:27%}
+.course-map tbody tr:hover {background:#f1f6eb}
+.course .bricks-art {background:#142544}
+.course .bricks-art img {height:100%;width:100%;object-fit:contain}
+.doc-body .diagnosis {padding:20px 24px;border:1px solid #cfddcd;border-radius:16px;background:#f7faf3}
+.diagnosis output {display:block;white-space:pre-line;line-height:1.8;font-weight:600;margin:10px 0 0}
+.diagnosis .actions {margin:0}
+.diagnosis .fail {color:#aa3729}
+.diagnosis .pass {color:#126348}

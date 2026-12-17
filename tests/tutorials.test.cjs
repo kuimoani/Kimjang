@@ -211,3 +211,54 @@ test('Both builds can win and the basic build can lose without upgrades', () => 
   assert.equal(idle.health,0);
   assert.equal(idle.drops.length,0);
 });
+
+const brick = require('../docs/assets/bricks.js');
+
+test('Multiball inputs distinguish the two merge decisions including a paddle return',()=>{
+  assert.deepEqual(brick.sequence('shared'), {hits:[10,20,30],total:60,next:10});
+  assert.deepEqual(brick.sequence('separate'), {hits:[10,10,20],total:40,next:20});
+  for (const policy of ['shared','separate']){
+    const game=brick.board('D',policy);
+    brick.split(game);
+    game.score.hit(0);game.score.hit(1);game.score.hit(0);
+    brick.paddle(game,game.balls[0]);
+    assert.equal(game.score.hit(1),policy==='shared'?10:20);
+  }
+});
+
+test('A aims by offset, B catches a second ball, C scores a streak and only D does all three',()=>{
+  for (const version of 'ABCD'){
+    const state=brick.board(version,'shared'),ball=state.balls[0];
+    state.mode='run';
+    ball.x=state.x-27;ball.y=266;ball.dy=190;
+    brick.step(state,.006);
+    assert.ok(ball.dy<0);
+    assert.equal(ball.dx<0,'AD'.includes(version));
+    for(let i=0;i<400&&state.hits===0;i++)brick.step(state,.005);
+    assert.equal(state.hits,1);
+    assert.equal(state.score.total,10);
+    assert.equal(state.score.hit(0),'CD'.includes(version)?20:10);
+    assert.equal(!!state.drop,'BD'.includes(version));
+    if(state.drop){
+      brick.move(state,state.drop.x);
+      state.drop.y=265;
+      brick.step(state,.005);
+      assert.equal(state.balls.length,2);
+      brick.split(state);
+      assert.equal(state.balls.length,2);
+      state.balls[0].y=320;brick.step(state,.005);
+      assert.equal(state.mode,'run');
+    }
+    state.balls[0].y=320;brick.step(state,.005);
+    assert.equal(state.mode,'over');
+  }
+});
+
+test('The last brick ends a round exactly once',()=>{
+  const state=brick.board('D');
+  state.bricks=[{x:165,y:240,w:39,h:16,row:1}];
+  state.mode='run';
+  for(let i=0;i<20;i++)brick.step(state,.005);
+  assert.equal(state.mode,'clear');
+  assert.equal(state.score.total,10);
+});

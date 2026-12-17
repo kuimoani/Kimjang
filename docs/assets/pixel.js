@@ -220,6 +220,24 @@ function startEditor(){
     ];
     el('updated').textContent=el('base').textContent.trimEnd()+(pick?'\n'+spec.join('\n'):'');
     document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pick===pick)));
+    // Replay the same input against an isolated copy. Never change the canvas or history.
+    const wrong=each?'stroke':'cell';
+    const output=el('repair-output');
+    function replay(fixed){
+      const before=assess(wrong)[0];
+      const after=assess(pick)[0];
+      const result=n=>n+' · '+(n===expected[0]?'PASS':'FAIL');
+      const lines=['Cells restored · Expected '+expected[0],
+        'Before  '+result(before)];
+      if(fixed)lines.push('After  '+result(after));
+      output.textContent=pick?lines.join('\n'):'Choose an Undo unit above to reproduce the bug.';
+      output.className=pick?(fixed&&after===expected[0]?'pass':'fail'):'';
+      el('repair-run').disabled=!pick||fixed;
+      el('repair-reset').disabled=!pick||!fixed;
+    }
+    el('repair-run').onclick=()=>replay(true);
+    el('repair-reset').onclick=()=>replay(false);
+    replay(false);
     const values=['cell','stroke'].map(assess);
     el('checks').replaceChildren();
     ['Red cells restored by Undo','Are all five cells blue after Redo?','Did a new edit clear Redo?'].forEach((label,i)=>{

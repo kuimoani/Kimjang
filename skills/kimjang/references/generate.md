@@ -32,7 +32,7 @@ For example, if the root says 50 minutes and A uses 25, a new timer combining A�
 ## Before every Evolve
 
 1. Compare the chosen creation Snapshot to the current root after any agreed Capture. Use [Spec Diff](specification.md#spec-diff) before writing to any Output, even when branching.
-2. Check the relevant behavior in the selected app. A Snapshot records the spec at creation. The app can have changed since then. If comparison is unavailable, disclose the gap, never invent a Snapshot and ask if you cannot establish impact.
+2. Check the relevant behavior in the selected app. A Snapshot records the spec at creation. The app can have changed since then. If the reason for a difference is unknown, describe what you observed without assuming a deliberate exception or a regression. If comparison is unavailable, disclose the gap, never invent a Snapshot and ask if you cannot establish impact.
 3. Decide separately for each difference, including when branching:
    - **Explicit scope** — Follow the user's instruction to include or exclude a change. Do not ask again.
    - **Already applied** — If the app meets the current requirement, continue without asking.

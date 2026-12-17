@@ -29,7 +29,7 @@
 <body>
 <a href="#article" class="skip">본문으로 건너뛰기</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.2 · Changelog">v0.2</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/grove.html">English</option><option value="ko" lang="ko" data-page="../ko/grove.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/grove.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/grove.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/grove.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/grove.html">Español</option><option value="ru" lang="ru" data-page="../ru/grove.html">Русский</option><option value="fr" lang="fr" data-page="../fr/grove.html">Français</option><option value="de" lang="de" data-page="../de/grove.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/grove.html">English</option><option value="ko" lang="ko" data-page="../ko/grove.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/grove.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/grove.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/grove.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/grove.html">Español</option><option value="ru" lang="ru" data-page="../ru/grove.html">Русский</option><option value="fr" lang="fr" data-page="../fr/grove.html">Français</option><option value="de" lang="de" data-page="../de/grove.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -48,10 +48,11 @@
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">전체 예제</a>
 <a href="tasks.html">오늘 할 일</a>
-<a href="sky.html">Flappy Cat</a>
-<a href="pixel.html">픽셀 그림판</a>
-<a href="grove.html" aria-current="page">새싹 서바이벌</a>
 <a href="pomodoro.html">Pomodoro Timer</a>
+<a href="pixel.html">픽셀 그림판</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="bricks.html">벽돌 깨기</a>
+<a href="grove.html" aria-current="page">새싹 서바이벌</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">outputs 폴더와 버전 관리</a>
@@ -78,7 +79,7 @@
 <div id="article" class="doc-body">
 <article class="focus essay lesson">
 <div class="intro">
-<div class="tag">04　심화</div>
+<div class="tag">06　종합</div>
 <h1>새싹 서바이벌</h1><p>새싹을 움직여 몰려오는 그림자를 피해 30초를 버티는 브라우저 게임을 만듭니다. 두 번째 판에서 더 오래 버텼다면 공격을 잘 골랐기 때문일까요, 조작에 익숙해졌기 때문일까요? 직접 플레이한 뒤 공격 효과만 따로 비교해 보겠습니다.</p>
 </div>
 <section id="requirements" class="requirements">
@@ -156,15 +157,155 @@ features:
 <div class="agent-prompt">
 <blockquote>두 강화 모두 남겨 줘. 동시 공격 한 번에 같은 적을 두 번 맞히면 안 돼. 강화를 고르는 동안 새싹과 적의 이동, 자동 공격, 생존 타이머가 모두 멈추는지, 고른 직후에 다시 시작하는지도 확인해 줘.</blockquote>
 </div>
-<div class="code"><div>project.yml · 강화 규칙과 선택 대기 사례<button data-copy>복사</button></div><pre id="updated"></pre></div>
+<div class="code"><div>project.yml · 강화 규칙과 선택 대기 사례<button data-copy>복사</button></div><pre id="updated">project: Sprout Guard
+desc: Survive a swarm of shadows in a single-screen browser game.
+features:
+  - name: Survival
+    rules:
+      - Let the player move while the sprout automatically attacks nearby enemies.
+      - Survive for 30 seconds without losing all health.
+    cases:
+      - name: Moving while attacking
+        given: Two enemies are nearby and the sprout has no upgrades.
+        when: The player moves right until the first automatic attack.
+        then: The sprout moves right and defeats the closer enemy.
+      - name: Surviving the last hit
+        given: The sprout has two health points just before the time limit.
+        when: It takes one point of damage as the clock reaches 30 seconds.
+        then: The player wins with one health point.
+      - name: Losing the last health point
+        given: The sprout has one health point just before the time limit.
+        when: It takes one point of damage as the clock reaches 30 seconds.
+        then: The player loses.
+  - name: Upgrades
+    desc: Collect gems dropped by defeated enemies to improve attacks.
+    rules:
+      - Offer a shorter attack interval or one extra target per attack when enough gems are collected.
+      - Never hit the same enemy twice in one attack.
+    cases:
+      - name: Faster attacks
+        given: The first upgrade is available.
+        when: The player chooses faster attacks.
+        then: The attack interval decreases and the target limit stays at one.
+      - name: Extra target
+        given: The first upgrade is available.
+        when: The player chooses an extra target.
+        then: Each attack can hit two different enemies at the original interval.
+      - name: One enemy
+        given: The sprout can attack two targets.
+        when: An attack starts with only one enemy present.
+        then: Only one hit occurs.
+  - name: Gems
+    rules:
+      - Defeated enemies drop gems.
+      - Collect each gem once when the sprout approaches it.
+    cases:
+      - name: A single pickup
+        given: The sprout has no gems and an enemy drops one gem.
+        when: The player moves into pickup range.
+        then: The gem disappears and the sprout has one gem.
+  - name: Upgrade pause
+    rules:
+      - Pause the survival clock and combat while the player chooses an upgrade.
+      - Resume play immediately after either choice.
+    cases:
+      - name: Waiting for a choice
+        given: The player collects the last required gem.
+        when: Two seconds pass with movement input but no selection.
+        then: The clock, player, enemies and attacks stay frozen.
+      - name: Resuming play
+        given: The upgrade menu is open.
+        when: The player selects either upgrade and moves right.
+        then: The clock advances and the sprout moves right on the next step.</pre></div>
 <h3>계속 지킬 규칙과 이번 설정의 결과를 구분합니다</h3>
 <p>게임 코드로 마지막 보석을 주운 뒤 2초간 이동을 시도합니다. 위 두 행은 선택 전후의 정지와 재개를, 아래 두 행은 현재 공격 간격에서의 처치 수를 검사합니다.</p>
 <div class="checklist" id="checks"></div>
 <p>공격 간격을 바꾸면 예상 처치 수도 다시 계산해야 합니다. 그때도 강화를 고르는 동안 게임이 멈춰야 한다는 규칙과 사례는 그대로 쓸 수 있습니다.</p></section>
 
 
+<section id="refactor">
+<div class="tag">05　/　Specification Refactoring</div>
+<h2>강화 규칙만 고치려면 어디를 읽어야 할까요?</h2><p>처음엔 30초 동안 살아남는 게임이었습니다. 이제는 보석을 모으고 강화를 고를 때 무엇이 멈춰야 하는지도 기록했습니다. 생존 시간은 그대로 두고 강화 방식만 손보려면 두 기능을 따로 읽을 수 있는 편이 좋습니다.</p>
+<div class="agent-prompt"><blockquote>동작은 그대로 두고 생존, 강화, 보석 수집, 일시 정지 규칙을 기능별로 나눠 줘. 분리 전후의 명세를 비교하고 강화 선택 중에 게임이 멈추는지도 다시 확인해 줘.</blockquote></div>
+<p>네 기능을 각각 파일로 옮기고 프로젝트 이름과 설명만 남겼습니다. <code>specs/</code>의 파일은 자동으로 읽어 오므로 경로를 등록할 필요가 없습니다.</p>
+<div class="code"><div>specs/</div><pre>project.yml
+specs/
+├── survival.yml
+├── upgrades.yml
+├── gems.yml
+└── pause.yml</pre></div>
+<div class="code"><div>project.yml</div><pre data-yaml>project: Sprout Guard
+desc: Survive a swarm of shadows in a single-screen browser game.</pre></div><div class="code"><div>specs/survival.yml</div><pre data-yaml>name: Survival
+rules:
+  - Let the player move while the sprout automatically attacks nearby enemies.
+  - Survive for 30 seconds without losing all health.
+cases:
+  - name: Moving while attacking
+    given: Two enemies are nearby and the sprout has no upgrades.
+    when: The player moves right until the first automatic attack.
+    then: The sprout moves right and defeats the closer enemy.
+  - name: Surviving the last hit
+    given: The sprout has two health points just before the time limit.
+    when: It takes one point of damage as the clock reaches 30 seconds.
+    then: The player wins with one health point.
+  - name: Losing the last health point
+    given: The sprout has one health point just before the time limit.
+    when: It takes one point of damage as the clock reaches 30 seconds.
+    then: The player loses.</pre></div>
+<div class="code"><div>specs/upgrades.yml</div><pre data-yaml>name: Upgrades
+desc: Collect gems dropped by defeated enemies to improve attacks.
+rules:
+  - Offer a shorter attack interval or one extra target per attack when enough gems are collected.
+  - Never hit the same enemy twice in one attack.
+cases:
+  - name: Faster attacks
+    given: The first upgrade is available.
+    when: The player chooses faster attacks.
+    then: The attack interval decreases and the target limit stays at one.
+  - name: Extra target
+    given: The first upgrade is available.
+    when: The player chooses an extra target.
+    then: Each attack can hit two different enemies at the original interval.
+  - name: One enemy
+    given: The sprout can attack two targets.
+    when: An attack starts with only one enemy present.
+    then: Only one hit occurs.</pre></div>
+<div class="code"><div>specs/gems.yml</div><pre data-yaml>name: Gems
+rules:
+  - Defeated enemies drop gems.
+  - Collect each gem once when the sprout approaches it.
+cases:
+  - name: A single pickup
+    given: The sprout has no gems and an enemy drops one gem.
+    when: The player moves into pickup range.
+    then: The gem disappears and the sprout has one gem.</pre></div>
+<div class="code"><div>specs/pause.yml</div><pre data-yaml>name: Upgrade pause
+rules:
+  - Pause the survival clock and combat while the player chooses an upgrade.
+  - Resume play immediately after either choice.
+cases:
+  - name: Waiting for a choice
+    given: The player collects the last required gem.
+    when: Two seconds pass with movement input but no selection.
+    then: The clock, player, enemies and attacks stay frozen.
+  - name: Resuming play
+    given: The upgrade menu is open.
+    when: The player selects either upgrade and moves right.
+    then: The clock advances and the sprout moves right on the next step.</pre></div>
+<div class="code"><div>분리 전후 명세 비교 · kjlint --compare</div><pre>Level 2 case    Gems           rules=2 examples+cases=1 incomplete=0
+Level 2 case    Upgrade pause  rules=2 examples+cases=2 incomplete=0
+Level 2 case    Survival       rules=2 examples+cases=3 incomplete=0
+Level 2 case    Upgrades       rules=2 examples+cases=3 incomplete=0
+Spec Diff: 0 changes
+PASS (4 features)</pre></div>
+<p>명세 비교 결과가 0건이면 분리하면서 바뀐 요구사항이 없다는 뜻입니다. 아래 버튼으로 실제 게임에서도 강화 창을 띄운 채 2초가 지나도록 해 봅시다.</p>
+<div class="diagnosis">
+<div class="actions"><button class="button" id="grove-retest">2초 동안 정지하는지 다시 검사</button></div>
+<output id="pause-proof" aria-live="polite"></output>
+</div>
+<p>새 대화에서 “강화 선택지를 하나 더 넣고 싶어. 먼저 지금 지켜야 하는 규칙을 알려 줘”라고 요청해 보세요. AI가 <code>specs/pause.yml</code>에서 정지와 재개 조건을 찾으면 다음 개발을 이어갈 준비가 됐습니다.</p></section>
 <section class="finish" id="result">
-<div class="tag">05　/　완성된 버전</div>
+<div class="tag">06　/　완성된 버전</div>
 <h2>두 가지 강화를 활용해 30초 동안 살아남아 보세요</h2>
 <div class="grove result-app forest" id="final-grove">
 <div class="labhead"><b>새싹 서바이벌</b><span class="score"></span></div>
@@ -181,11 +322,11 @@ features:
 <div><dt>처음 요청</dt><dd>새싹을 움직여서 그림자들을 피해 30초 동안 버티는 브라우저 게임을 만들어 줘. 나는 이동만 할게. 새싹은 가장 가까운 적을 알아서 공격하게 해 줘.</dd></div>
 <div><dt>지금은</dt><dd>적이 몰려오면 한 번에 여러 마리를, 한 마리씩 오면 더 자주 공격할 수 있습니다. 강화를 고르는 동안에는 적도 생존 시간도 멈춥니다.</dd></div>
 </dl>
-<p class="takeaway">공격 간격은 몇 판 더 해 보고 조정해도 됩니다. 이번에 정한 건 강화를 고르는 데 얼마나 오래 걸리든 승패에 영향을 주지 않아야 한다는 점입니다.</p>
+<p class="takeaway">강화를 고르는 동안 게임이 멈추는 규칙은 그대로입니다. 이제 다른 AI와 게임을 이어서 개발할 때도 어떤 파일에서 이 규칙을 확인하고 어떤 상황을 테스트할지 알 수 있습니다.</p>
 </section>
 </article>
 <!-- pager -->
-<div class="next"><a href="pixel.html">← 픽셀 그림판</a><a href="pomodoro.html">Pomodoro Timer →</a></div>
+<div class="next"><a href="bricks.html">← 벽돌 깨기</a><a href="outputs.html">outputs 폴더와 버전 관리 →</a></div>
 <!-- /pager -->
 </div>
 </main>

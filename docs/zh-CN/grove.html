@@ -29,7 +29,7 @@
 <body>
 <a href="#article" class="skip">跳到正文</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.2 · Changelog">v0.2</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/grove.html">English</option><option value="ko" lang="ko" data-page="../ko/grove.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/grove.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/grove.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/grove.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/grove.html">Español</option><option value="ru" lang="ru" data-page="../ru/grove.html">Русский</option><option value="fr" lang="fr" data-page="../fr/grove.html">Français</option><option value="de" lang="de" data-page="../de/grove.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/grove.html">English</option><option value="ko" lang="ko" data-page="../ko/grove.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/grove.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/grove.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/grove.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/grove.html">Español</option><option value="ru" lang="ru" data-page="../ru/grove.html">Русский</option><option value="fr" lang="fr" data-page="../fr/grove.html">Français</option><option value="de" lang="de" data-page="../de/grove.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -48,10 +48,11 @@
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">全部示例</a>
 <a href="tasks.html">今日待办</a>
-<a href="sky.html">Flappy Cat</a>
-<a href="pixel.html">像素画板</a>
-<a href="grove.html" aria-current="page">幼苗生存战</a>
 <a href="pomodoro.html">Pomodoro Timer</a>
+<a href="pixel.html">像素画板</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="bricks.html">打砖块</a>
+<a href="grove.html" aria-current="page">幼苗生存战</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">在 outputs/ 中管理版本</a>
@@ -78,7 +79,7 @@
 <div id="article" class="doc-body">
 <article class="focus essay lesson">
 <div class="intro">
-<div class="tag">04　进阶</div>
+<div class="tag">06　综合实践</div>
 <h1>幼苗生存战</h1><p>控制幼苗躲开黑影，坚持 30 秒。第二局坚持得更久，是因为强化更有效，还是因为闪避更熟练了？先玩一玩，再单独比较攻击效果。</p>
 </div>
 <section id="requirements" class="requirements">
@@ -156,15 +157,155 @@ features:
 <div class="agent-prompt">
 <blockquote>保留两种强化。同一次攻击不能命中同一个敌人两次。检查一下，选择强化期间角色移动、敌人移动、自动攻击和计时都要暂停，选完立即恢复。</blockquote>
 </div>
-<div class="code"><div>project.yml · 升级和暂停行为<button data-copy>复制</button></div><pre id="updated"></pre></div>
+<div class="code"><div>project.yml · 升级和暂停行为<button data-copy>复制</button></div><pre id="updated">project: Sprout Guard
+desc: Survive a swarm of shadows in a single-screen browser game.
+features:
+  - name: Survival
+    rules:
+      - Let the player move while the sprout automatically attacks nearby enemies.
+      - Survive for 30 seconds without losing all health.
+    cases:
+      - name: Moving while attacking
+        given: Two enemies are nearby and the sprout has no upgrades.
+        when: The player moves right until the first automatic attack.
+        then: The sprout moves right and defeats the closer enemy.
+      - name: Surviving the last hit
+        given: The sprout has two health points just before the time limit.
+        when: It takes one point of damage as the clock reaches 30 seconds.
+        then: The player wins with one health point.
+      - name: Losing the last health point
+        given: The sprout has one health point just before the time limit.
+        when: It takes one point of damage as the clock reaches 30 seconds.
+        then: The player loses.
+  - name: Upgrades
+    desc: Collect gems dropped by defeated enemies to improve attacks.
+    rules:
+      - Offer a shorter attack interval or one extra target per attack when enough gems are collected.
+      - Never hit the same enemy twice in one attack.
+    cases:
+      - name: Faster attacks
+        given: The first upgrade is available.
+        when: The player chooses faster attacks.
+        then: The attack interval decreases and the target limit stays at one.
+      - name: Extra target
+        given: The first upgrade is available.
+        when: The player chooses an extra target.
+        then: Each attack can hit two different enemies at the original interval.
+      - name: One enemy
+        given: The sprout can attack two targets.
+        when: An attack starts with only one enemy present.
+        then: Only one hit occurs.
+  - name: Gems
+    rules:
+      - Defeated enemies drop gems.
+      - Collect each gem once when the sprout approaches it.
+    cases:
+      - name: A single pickup
+        given: The sprout has no gems and an enemy drops one gem.
+        when: The player moves into pickup range.
+        then: The gem disappears and the sprout has one gem.
+  - name: Upgrade pause
+    rules:
+      - Pause the survival clock and combat while the player chooses an upgrade.
+      - Resume play immediately after either choice.
+    cases:
+      - name: Waiting for a choice
+        given: The player collects the last required gem.
+        when: Two seconds pass with movement input but no selection.
+        then: The clock, player, enemies and attacks stay frozen.
+      - name: Resuming play
+        given: The upgrade menu is open.
+        when: The player selects either upgrade and moves right.
+        then: The clock advances and the sprout moves right on the next step.</pre></div>
 <h3>区分通用规则和当前参数下的测试结果</h3>
 <p>该测试会收集最后一颗宝石，并尝试使用游戏代码在兩秒內移动。前兩行代码用于检查暂停和恢复操作。最后兩行代码则用于统计在当前攻击间隔内所击杀的敌人数量。</p>
 <div class="checklist" id="checks"></div>
 <p>改变这些间隔意味着需要重新计算预期的击杀数。在做出选择时暂停的规则仍然适用。</p></section>
 
 
+<section id="refactor">
+<div class="tag">05　/　Specification Refactoring</div>
+<h2>只想改强化规则，该看哪里？</h2><p>最初的目标只是生存 30 秒。后来又加入了收集宝石的规则，还规定了选择强化时哪些内容要暂停。想保持生存时间不变、只调整强化方式，把两个功能分开写就更方便。</p>
+<div class="agent-prompt"><blockquote>把生存、强化、宝石收集和暂停分别放到四个文件里，保持原有行为。对比拆分前后的规格，再检查选择强化时游戏是否暂停。</blockquote></div>
+<p>上面四个功能各自移到了独立文件，根文件只保留项目名称和说明。系统会自动读取 <code>specs/</code> 中的文件，不用登记路径。</p>
+<div class="code"><div>specs/</div><pre>project.yml
+specs/
+├── survival.yml
+├── upgrades.yml
+├── gems.yml
+└── pause.yml</pre></div>
+<div class="code"><div>project.yml</div><pre data-yaml>project: Sprout Guard
+desc: Survive a swarm of shadows in a single-screen browser game.</pre></div><div class="code"><div>specs/survival.yml</div><pre data-yaml>name: Survival
+rules:
+  - Let the player move while the sprout automatically attacks nearby enemies.
+  - Survive for 30 seconds without losing all health.
+cases:
+  - name: Moving while attacking
+    given: Two enemies are nearby and the sprout has no upgrades.
+    when: The player moves right until the first automatic attack.
+    then: The sprout moves right and defeats the closer enemy.
+  - name: Surviving the last hit
+    given: The sprout has two health points just before the time limit.
+    when: It takes one point of damage as the clock reaches 30 seconds.
+    then: The player wins with one health point.
+  - name: Losing the last health point
+    given: The sprout has one health point just before the time limit.
+    when: It takes one point of damage as the clock reaches 30 seconds.
+    then: The player loses.</pre></div>
+<div class="code"><div>specs/upgrades.yml</div><pre data-yaml>name: Upgrades
+desc: Collect gems dropped by defeated enemies to improve attacks.
+rules:
+  - Offer a shorter attack interval or one extra target per attack when enough gems are collected.
+  - Never hit the same enemy twice in one attack.
+cases:
+  - name: Faster attacks
+    given: The first upgrade is available.
+    when: The player chooses faster attacks.
+    then: The attack interval decreases and the target limit stays at one.
+  - name: Extra target
+    given: The first upgrade is available.
+    when: The player chooses an extra target.
+    then: Each attack can hit two different enemies at the original interval.
+  - name: One enemy
+    given: The sprout can attack two targets.
+    when: An attack starts with only one enemy present.
+    then: Only one hit occurs.</pre></div>
+<div class="code"><div>specs/gems.yml</div><pre data-yaml>name: Gems
+rules:
+  - Defeated enemies drop gems.
+  - Collect each gem once when the sprout approaches it.
+cases:
+  - name: A single pickup
+    given: The sprout has no gems and an enemy drops one gem.
+    when: The player moves into pickup range.
+    then: The gem disappears and the sprout has one gem.</pre></div>
+<div class="code"><div>specs/pause.yml</div><pre data-yaml>name: Upgrade pause
+rules:
+  - Pause the survival clock and combat while the player chooses an upgrade.
+  - Resume play immediately after either choice.
+cases:
+  - name: Waiting for a choice
+    given: The player collects the last required gem.
+    when: Two seconds pass with movement input but no selection.
+    then: The clock, player, enemies and attacks stay frozen.
+  - name: Resuming play
+    given: The upgrade menu is open.
+    when: The player selects either upgrade and moves right.
+    then: The clock advances and the sprout moves right on the next step.</pre></div>
+<div class="code"><div>比较拆分前后的规范 · kjlint --compare</div><pre>Level 2 case    Gems           rules=2 examples+cases=1 incomplete=0
+Level 2 case    Upgrade pause  rules=2 examples+cases=2 incomplete=0
+Level 2 case    Survival       rules=2 examples+cases=3 incomplete=0
+Level 2 case    Upgrades       rules=2 examples+cases=3 incomplete=0
+Spec Diff: 0 changes
+PASS (4 features)</pre></div>
+<p>规范比较结果为 0 条差异，说明拆分时没有改变需求。点击下方按钮，在实际游戏中让强化窗口保持打开 2 秒。</p>
+<div class="diagnosis">
+<div class="actions"><button class="button" id="grove-retest">重新检查是否暂停 2 秒</button></div>
+<output id="pause-proof" aria-live="polite"></output>
+</div>
+<p>在新对话中试着说：“我想再加一个强化选项。先告诉我现在要遵守哪些规则。”如果 AI 能在 <code>specs/pause.yml</code> 中找到暂停和恢复的条件，就可以继续开发了。</p></section>
 <section class="finish" id="result">
-<div class="tag">05　/　完成版</div>
+<div class="tag">06　/　完成版</div>
 <h2>灵活选择两种强化，试着生存 30 秒</h2>
 <div class="grove result-app forest" id="final-grove">
 <div class="labhead"><b>幼苗生存战</b><span class="score"></span></div>
@@ -181,11 +322,11 @@ features:
 <div><dt>最初的请求</dt><dd>做个浏览器游戏，让我控制幼苗躲开黑影，坚持 30 秒。我只控制移动，幼苗会自动攻击最近的敌人。</dd></div>
 <div><dt>现在的效果</dt><dd>敌人成群时可以同时攻击多个目标，逐个出现时可以加快攻击。选择期间，敌人和生存计时都会暂停。</dd></div>
 </dl>
-<p class="takeaway">两种强化都有用武之地。攻击间隔可以继续调整，暂停规则则写进了规格，确保思考时间长短不会左右胜负。</p>
+<p class="takeaway">选择强化时，游戏仍会暂停。以后换个 AI 接着开发，也知道该在哪个文件里查这条规则、该测试什么场景。</p>
 </section>
 </article>
 <!-- pager -->
-<div class="next"><a href="pixel.html">← 像素画板</a><a href="pomodoro.html">Pomodoro Timer →</a></div>
+<div class="next"><a href="bricks.html">← 打砖块</a><a href="outputs.html">在 outputs/ 中管理版本 →</a></div>
 <!-- /pager -->
 </div>
 </main>

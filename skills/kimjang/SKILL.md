@@ -2,10 +2,10 @@
 name: kimjang
 description: Use Kimjang to build and verify software, combine features from different versions (Selective Merge), discover requirements in existing apps (Reverse Capture), or write, refactor and lint project.yml and specs/.
 metadata:
-  version: "0.3.0-alpha.3"
+  version: "0.3.0"
 ---
 
-# Kimjang Skill v0.3.0-alpha.3
+# Kimjang Skill v0.3.0
 
 Read the root project.yml and discover its optional [specs/ tree](references/specification.md#feature-files) for agreed behavior when present. A project.yml inside an Output is its creation Snapshot. Never edit it. Write project files in English by default and reply in the user's language. Resolve skill resources from this SKILL.md directory.
 

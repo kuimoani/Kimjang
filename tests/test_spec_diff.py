@@ -203,3 +203,28 @@ class SpecDiffTests(unittest.TestCase):
             ('add', '/features/1/features/0/rules'),
             ('remove', '/features/0/features/0'),
         ])
+
+    def test_grove_refactoring_as_read_by_visitors(self):
+        import re
+        import shutil
+        from html import unescape
+
+        stage = ROOT / "examples/grove/refactored"
+        self.current.write_bytes((stage / "project.yml").read_bytes())
+        shutil.copytree(stage / "specs", self.root / "specs")
+        for page in (ROOT / "docs").rglob("grove.html"):
+            html = page.read_text(encoding="utf-8")
+            inline = unescape(re.search(r'<pre id="updated">(.*?)</pre>', html, re.S)[1])
+            blocks = re.findall(r'<div>([^<]+.yml)</div><pre data-yaml>(.*?)</pre>', html, re.S)
+            self.assertEqual(len(blocks), 5)
+            for name, text in blocks:
+                self.assertEqual(yaml.safe_load(unescape(text)), yaml.safe_load((stage / name).read_bytes()))
+            if self.snapshot.exists():
+                self.assertEqual(inline, self.snapshot.read_text(encoding="utf-8"))
+            else:
+                self.snapshot.write_text(inline, encoding="utf-8")
+        result = self.reports('--compare', self.snapshot, '--advice', '--target', 'case')
+        self.assertEqual(result['changes'], [])
+        self.assertEqual(result['advice'], [])
+        self.assertEqual(sum(f['rules'] for f in result['features']), 8)
+        self.assertEqual(sum(f['evidence'] for f in result['features']), 9)

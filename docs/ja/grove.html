@@ -29,7 +29,7 @@
 <body>
 <a href="#article" class="skip">本文に移動</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.2 · Changelog">v0.2</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/grove.html">English</option><option value="ko" lang="ko" data-page="../ko/grove.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/grove.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/grove.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/grove.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/grove.html">Español</option><option value="ru" lang="ru" data-page="../ru/grove.html">Русский</option><option value="fr" lang="fr" data-page="../fr/grove.html">Français</option><option value="de" lang="de" data-page="../de/grove.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/grove.html">English</option><option value="ko" lang="ko" data-page="../ko/grove.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/grove.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/grove.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/grove.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/grove.html">Español</option><option value="ru" lang="ru" data-page="../ru/grove.html">Русский</option><option value="fr" lang="fr" data-page="../fr/grove.html">Français</option><option value="de" lang="de" data-page="../de/grove.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -48,10 +48,11 @@
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">すべての例</a>
 <a href="tasks.html">今日のタスク</a>
-<a href="sky.html">Flappy Cat</a>
-<a href="pixel.html">ピクセルペイント</a>
-<a href="grove.html" aria-current="page">新芽のサバイバル</a>
 <a href="pomodoro.html">Pomodoro Timer</a>
+<a href="pixel.html">ピクセルペイント</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="bricks.html">ブロック崩し</a>
+<a href="grove.html" aria-current="page">新芽のサバイバル</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">outputs/ でのバージョン管理</a>
@@ -78,7 +79,7 @@
 <div id="article" class="doc-body">
 <article class="focus essay lesson">
 <div class="intro">
-<div class="tag">04　発展</div>
+<div class="tag">06　総合演習</div>
 <h1>新芽のサバイバル</h1><p>新芽を動かして影を避け、30秒間生き延びましょう。2回目に長く生き残れたのは、強化を変えたからでしょうか。それとも避け方が上達したからでしょうか。まずは遊んでから、攻撃の効果だけを比べます。</p>
 </div>
 <section id="requirements" class="requirements">
@@ -156,15 +157,155 @@ features:
 <div class="agent-prompt">
 <blockquote>どちらの強化も残して。同じ攻撃で同じ敵に2回当てないでね。強化を選ぶ間は新芽の移動、敵の移動、自動攻撃、タイマーが止まり、選んだ直後に再開することを確認して。</blockquote>
 </div>
-<div class="code"><div>project.yml · アップグレードや一時停止の動作<button data-copy>コピー</button></div><pre id="updated"></pre></div>
+<div class="code"><div>project.yml · アップグレードや一時停止の動作<button data-copy>コピー</button></div><pre id="updated">project: Sprout Guard
+desc: Survive a swarm of shadows in a single-screen browser game.
+features:
+  - name: Survival
+    rules:
+      - Let the player move while the sprout automatically attacks nearby enemies.
+      - Survive for 30 seconds without losing all health.
+    cases:
+      - name: Moving while attacking
+        given: Two enemies are nearby and the sprout has no upgrades.
+        when: The player moves right until the first automatic attack.
+        then: The sprout moves right and defeats the closer enemy.
+      - name: Surviving the last hit
+        given: The sprout has two health points just before the time limit.
+        when: It takes one point of damage as the clock reaches 30 seconds.
+        then: The player wins with one health point.
+      - name: Losing the last health point
+        given: The sprout has one health point just before the time limit.
+        when: It takes one point of damage as the clock reaches 30 seconds.
+        then: The player loses.
+  - name: Upgrades
+    desc: Collect gems dropped by defeated enemies to improve attacks.
+    rules:
+      - Offer a shorter attack interval or one extra target per attack when enough gems are collected.
+      - Never hit the same enemy twice in one attack.
+    cases:
+      - name: Faster attacks
+        given: The first upgrade is available.
+        when: The player chooses faster attacks.
+        then: The attack interval decreases and the target limit stays at one.
+      - name: Extra target
+        given: The first upgrade is available.
+        when: The player chooses an extra target.
+        then: Each attack can hit two different enemies at the original interval.
+      - name: One enemy
+        given: The sprout can attack two targets.
+        when: An attack starts with only one enemy present.
+        then: Only one hit occurs.
+  - name: Gems
+    rules:
+      - Defeated enemies drop gems.
+      - Collect each gem once when the sprout approaches it.
+    cases:
+      - name: A single pickup
+        given: The sprout has no gems and an enemy drops one gem.
+        when: The player moves into pickup range.
+        then: The gem disappears and the sprout has one gem.
+  - name: Upgrade pause
+    rules:
+      - Pause the survival clock and combat while the player chooses an upgrade.
+      - Resume play immediately after either choice.
+    cases:
+      - name: Waiting for a choice
+        given: The player collects the last required gem.
+        when: Two seconds pass with movement input but no selection.
+        then: The clock, player, enemies and attacks stay frozen.
+      - name: Resuming play
+        given: The upgrade menu is open.
+        when: The player selects either upgrade and moves right.
+        then: The clock advances and the sprout moves right on the next step.</pre></div>
 <h3>共通のルールと今回の設定での結果を分ける</h3>
 <p>このテストでは、最後のジェムを収集し、ゲームコードを使って2秒間移動しようとします。最初の2行は、一時停止や再開の状態を確認するためのものです。最後の2行は、現在の攻撃間隔ごとのキル数を計測するためのものです。</p>
 <div class="checklist" id="checks"></div>
 <p>間隔を変更するということは、予想されるキル数を再計算するということです。選択を行う際に中断するというルールやケースは、依然として適用されます。</p></section>
 
 
+<section id="refactor">
+<div class="tag">05　/　Specification Refactoring</div>
+<h2>強化のルールだけを変えたいとき、どこを読めばいい？</h2><p>最初は30秒間生き延びるゲームでした。今では宝石を集めるルールや、強化を選ぶ間に何を止めるかも記録しています。生存時間は変えずに強化だけを調整するには、2つの機能を別々に読めると便利です。</p>
+<div class="agent-prompt"><blockquote>生存、強化、宝石の収集、一時停止を別々のファイルに分けて。動作は変えずに分割前後の仕様を比較し、強化の選択中にゲームが止まるか再確認して。</blockquote></div>
+<p>上の4つの機能をそれぞれのファイルに移し、ルートにはプロジェクト名と説明だけを残しました。<code>specs/</code> のファイルは自動で読み込まれるので、パスの登録は不要です。</p>
+<div class="code"><div>specs/</div><pre>project.yml
+specs/
+├── survival.yml
+├── upgrades.yml
+├── gems.yml
+└── pause.yml</pre></div>
+<div class="code"><div>project.yml</div><pre data-yaml>project: Sprout Guard
+desc: Survive a swarm of shadows in a single-screen browser game.</pre></div><div class="code"><div>specs/survival.yml</div><pre data-yaml>name: Survival
+rules:
+  - Let the player move while the sprout automatically attacks nearby enemies.
+  - Survive for 30 seconds without losing all health.
+cases:
+  - name: Moving while attacking
+    given: Two enemies are nearby and the sprout has no upgrades.
+    when: The player moves right until the first automatic attack.
+    then: The sprout moves right and defeats the closer enemy.
+  - name: Surviving the last hit
+    given: The sprout has two health points just before the time limit.
+    when: It takes one point of damage as the clock reaches 30 seconds.
+    then: The player wins with one health point.
+  - name: Losing the last health point
+    given: The sprout has one health point just before the time limit.
+    when: It takes one point of damage as the clock reaches 30 seconds.
+    then: The player loses.</pre></div>
+<div class="code"><div>specs/upgrades.yml</div><pre data-yaml>name: Upgrades
+desc: Collect gems dropped by defeated enemies to improve attacks.
+rules:
+  - Offer a shorter attack interval or one extra target per attack when enough gems are collected.
+  - Never hit the same enemy twice in one attack.
+cases:
+  - name: Faster attacks
+    given: The first upgrade is available.
+    when: The player chooses faster attacks.
+    then: The attack interval decreases and the target limit stays at one.
+  - name: Extra target
+    given: The first upgrade is available.
+    when: The player chooses an extra target.
+    then: Each attack can hit two different enemies at the original interval.
+  - name: One enemy
+    given: The sprout can attack two targets.
+    when: An attack starts with only one enemy present.
+    then: Only one hit occurs.</pre></div>
+<div class="code"><div>specs/gems.yml</div><pre data-yaml>name: Gems
+rules:
+  - Defeated enemies drop gems.
+  - Collect each gem once when the sprout approaches it.
+cases:
+  - name: A single pickup
+    given: The sprout has no gems and an enemy drops one gem.
+    when: The player moves into pickup range.
+    then: The gem disappears and the sprout has one gem.</pre></div>
+<div class="code"><div>specs/pause.yml</div><pre data-yaml>name: Upgrade pause
+rules:
+  - Pause the survival clock and combat while the player chooses an upgrade.
+  - Resume play immediately after either choice.
+cases:
+  - name: Waiting for a choice
+    given: The player collects the last required gem.
+    when: Two seconds pass with movement input but no selection.
+    then: The clock, player, enemies and attacks stay frozen.
+  - name: Resuming play
+    given: The upgrade menu is open.
+    when: The player selects either upgrade and moves right.
+    then: The clock advances and the sprout moves right on the next step.</pre></div>
+<div class="code"><div>分割前後の仕様を比較 · kjlint --compare</div><pre>Level 2 case    Gems           rules=2 examples+cases=1 incomplete=0
+Level 2 case    Upgrade pause  rules=2 examples+cases=2 incomplete=0
+Level 2 case    Survival       rules=2 examples+cases=3 incomplete=0
+Level 2 case    Upgrades       rules=2 examples+cases=3 incomplete=0
+Spec Diff: 0 changes
+PASS (4 features)</pre></div>
+<p>仕様を比較して差分が0件なら、分割で変わった要件はありません。下のボタンを押して、実際のゲームで強化画面を開いたまま2秒間待ってみましょう。</p>
+<div class="diagnosis">
+<div class="actions"><button class="button" id="grove-retest">2秒間止まるか再確認</button></div>
+<output id="pause-proof" aria-live="polite"></output>
+</div>
+<p>新しいチャットで「強化の選択肢をもう一つ増やしたい。まず、今守るべきルールを教えて」と頼んでみましょう。AI が <code>specs/pause.yml</code> から一時停止と再開の条件を見つけたら、開発を続ける準備ができています。</p></section>
 <section class="finish" id="result">
-<div class="tag">05　/　完成版</div>
+<div class="tag">06　/　完成版</div>
 <h2>2種類の強化を使い分けて30秒生き残りましょう</h2>
 <div class="grove result-app forest" id="final-grove">
 <div class="labhead"><b>新芽のサバイバル</b><span class="score"></span></div>
@@ -181,11 +322,11 @@ features:
 <div><dt>最初の依頼</dt><dd>新芽を動かして影を避け、30秒間生き延びるブラウザゲームを作って。操作は移動だけで、一番近い敵を自動で攻撃するようにして。</dd></div>
 <div><dt>現在の動作</dt><dd>敵が多ければ同時攻撃、1体ずつなら攻撃速度を選べます。選択中は敵も生存タイマーも止まります。</dd></div>
 </dl>
-<p class="takeaway">両方の強化に出番があります。攻撃間隔は今後も調整できます。選ぶ時間が勝敗に影響しないよう、一時停止のルールを仕様に残しました。</p>
+<p class="takeaway">強化を選ぶ間はこれまでどおりゲームが一時停止します。別の AI と開発を続けるときにも、どのファイルでこのルールを確認し、どんな場面をテストすればよいかがわかります。</p>
 </section>
 </article>
 <!-- pager -->
-<div class="next"><a href="pixel.html">← ピクセルペイント</a><a href="pomodoro.html">Pomodoro Timer →</a></div>
+<div class="next"><a href="bricks.html">← ブロック崩し</a><a href="outputs.html">outputs/ でのバージョン管理 →</a></div>
 <!-- /pager -->
 </div>
 </main>

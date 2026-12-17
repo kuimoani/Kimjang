@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Quebra-blocos</title>
+<meta name="description" content="Combine a mira de A, as duas bolas de B e os combos de C. Cada bola precisa de um combo próprio?">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/lessons.css">
+<script defer src="assets/common.js"></script>
+<script defer src="assets/bricks.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
+<link rel="stylesheet" href="../assets/bricks.css">
+<link rel="alternate" hreflang="en" href="../en/bricks.html">
+<link rel="alternate" hreflang="ko" href="../ko/bricks.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/bricks.html">
+<link rel="alternate" hreflang="ja" href="../ja/bricks.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/bricks.html">
+<link rel="alternate" hreflang="es" href="../es/bricks.html">
+<link rel="alternate" hreflang="ru" href="../ru/bricks.html">
+<link rel="alternate" hreflang="fr" href="../fr/bricks.html">
+<link rel="alternate" hreflang="de" href="../de/bricks.html">
+<link rel="alternate" hreflang="x-default" href="../en/bricks.html">
+</head>
+<body>
+<a href="#article" class="skip">Ir para o conteúdo</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Escolher idioma"><option value="en" lang="en" data-page="../en/bricks.html">English</option><option value="ko" lang="ko" data-page="../ko/bricks.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/bricks.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/bricks.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/bricks.html" selected>Português (Brasil)</option><option value="es" lang="es" data-page="../es/bricks.html">Español</option><option value="ru" lang="ru" data-page="../ru/bricks.html">Русский</option><option value="fr" lang="fr" data-page="../fr/bricks.html">Français</option><option value="de" lang="de" data-page="../de/bricks.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Sumário">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">IA e especificações</a>
+<a href="concepts.html#iteration">Desenvolvimento incremental</a>
+<a href="concepts.html#markdown-and-yaml">Markdown e YAML</a>
+<a href="concepts.html#maturity">Maturidade e verificação</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">Todos os exemplos</a>
+<a href="tasks.html">Tarefas de hoje</a>
+<a href="pomodoro.html">Pomodoro Timer</a>
+<a href="pixel.html">Editor de pixel art</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="bricks.html" aria-current="page">Quebra-blocos</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Versões em outputs/</a>
+<a href="guides.html#compare">Comparar versões</a>
+<a href="guides.html#existing">Usar em um projeto existente</a>
+<a href="guides.html#handoff">Continuar em outro chat</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Estrutura do project.yml</a>
+<a href="spec.html#maturity">Maturidade por recurso</a>
+<a href="spec.html#yaml-fields">Campos YAML</a>
+<a href="spec.html#files">Separar funcionalidades em arquivos</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay lesson" id="bricks">
+<div class="intro"><div class="tag">05　Avançado</div><h1>Quebra-blocos</h1><p>Rebata a bola com a raquete para quebrar todos os blocos. Cada um dos três protótipos tem algo que vale a pena manter. Use o Selective Merge para escolher um comportamento de cada um e jogar com os três juntos em uma quarta versão.</p></div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Instalar o Kimjang Skill</h2>
+<p>Para desenvolver, <a href="installation.html#skills">instale o Kimjang Skill</a> no Codex ou Claude Code e use <a href="installation.html#runtime">Node.js ou Python</a> para validar a especificação. Abra um chat em um projeto vazio e envie os pedidos em ordem.</p>
+<p>Você pode experimentar os exemplos desta página sem precisar instalar nada.</p>
+</section>
+<section><div class="tag">01　/　Generate</div>
+<h2>Escolha um recurso de cada versão</h2>
+<div class="agent-prompt"><blockquote>Crie três versões de Quebra-blocos para o navegador. Em A, quero controlar o ângulo da bola conforme o ponto em que ela bate na raquete. Em B, quero pegar um item para ficar com duas bolas. Em C, cada bloco quebrado em sequência deve valer 10, 20, 30 pontos e assim por diante até a bola tocar na raquete.</blockquote></div>
+<p>Clique na área de jogo ou pressione a barra de espaço para lançar a bola. Mova a raquete com o mouse ou as setas. Ao iniciar outra partida, a anterior é pausada.</p>
+<div class="courts">
+<div class="court" id="court-A">
+<div class="court-label"><strong>A</strong><span class="ball-count" title="Bolas em jogo"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>Pontuação <b data-score>0</b></span></div>
+<canvas tabindex="0" width="720" height="600" aria-label="Quebra-blocos A"></canvas>
+<div class="court-controls"><button class="button" data-go>Jogar</button><button class="clear" data-reset aria-label="↺ Reiniciar">↺</button></div>
+<p>Rebata perto da ponta da raquete para abrir o ângulo.</p></div>
+<div class="court" id="court-B">
+<div class="court-label"><strong>B</strong><span class="ball-count" title="Bolas em jogo"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>Pontuação <b data-score>0</b></span></div>
+<canvas tabindex="0" width="720" height="600" aria-label="Quebra-blocos B"></canvas>
+<div class="court-controls"><button class="button" data-go>Jogar</button><button class="clear" data-reset aria-label="↺ Reiniciar">↺</button></div>
+<p>Pegue o sinal de + verde com a raquete.</p></div>
+<div class="court" id="court-C">
+<div class="court-label"><strong>C</strong><span class="ball-count" title="Bolas em jogo"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>Pontuação <b data-score>0</b></span></div>
+<canvas tabindex="0" width="720" height="600" aria-label="Quebra-blocos C"></canvas>
+<div class="court-controls"><button class="button" data-go>Jogar</button><button class="clear" data-reset aria-label="↺ Reiniciar">↺</button></div>
+<p>Quebre vários blocos antes que a bola volte.</p></div>
+</div>
+<div class="code"><div>project.yml · Especificação inicial</div><pre id="base">project: Brick Breaker
+desc: Clear a wall of bricks by bouncing balls off a paddle.
+features:
+  - name: Play
+    rules:
+      - Clear all the bricks to win.
+      - Lose only when no balls remain and bricks are still standing.
+  - name: Combo</pre></div>
+</section>
+<section><div class="tag">02　/　Selective Merge</div>
+<h2>Uma pergunta que só surge ao combinar as versões</h2>
+<div class="agent-prompt"><blockquote>Quero que D combine a mira de A, as duas bolas de B e os combos de C. Preserve os originais. Mostre primeiro só o plano.</blockquote></div>
+<div class="merge-preview">
+<strong>Merge Preview</strong>
+<div class="merge-source"><span>A　↗</span><span>B　● ●</span><span>C　×3</span><b>→　D</b></div>
+<p>Vamos preservar os três originais e criar D separadamente. Como C só tinha uma bola, uma questão ficou em aberto. Como contar os pontos quando as duas bolas se alternam?</p></div>
+<p>A bola 1 quebra um bloco, a bola 2 quebra outro e a bola 1 quebra mais um. Nenhuma voltou à raquete. Com um combo compartilhado, você ganha 60 pontos. Com combos separados, ganha 40. Qual opção parece mais divertida?</p>
+<div class="actions">
+<button class="capture" data-policy="shared" aria-pressed="true">Combo compartilhado</button>
+<button class="capture" data-policy="separate" aria-pressed="false">Um por bola</button>
+</div>
+<div class="hit-trace" id="trace" aria-live="polite"></div>
+<div class="agent-prompt"><blockquote id="policy-prompt">Use um combo compartilhado. Zere o combo quando qualquer uma das bolas tocar na raquete. Por enquanto, teste isso só em D.</blockquote></div>
+</section>
+<section><div class="tag">03　/　Test</div>
+<h2>Teste como as regras interagem em D</h2><p>Depois desses três acertos, só a bola 1 toca na raquete. Quantos pontos a bola 2 deve ganhar pelo próximo bloco? O teste executa essa sequência com a lógica de pontuação de D.</p>
+<div class="diagnosis"><strong>Próximo acerto da bola 2</strong>
+<output id="next-hit" aria-live="polite"></output></div>
+</section>
+<section class="finish" id="result"><div class="tag">04　/　Versão final</div>
+<h2>Jogue a versão que você montou</h2>
+<p>Se você mudar a opção acima, só D será reiniciada. Depois de jogar, registre a regra apenas se quiser mantê-la nas próximas versões.</p>
+<div class="brick-final"><div class="result-bar"><strong>Quebra-blocos · D</strong><span id="game-policy"></span></div>
+<div class="court" id="court-D">
+<div class="court-label"><strong>D</strong><span class="ball-count" title="Bolas em jogo"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>Pontuação <b data-score>0</b></span></div>
+<canvas tabindex="0" width="720" height="600" aria-label="Quebra-blocos D"></canvas>
+<div class="court-controls"><button class="button" data-go>Jogar</button><button class="clear" data-reset aria-label="↺ Reiniciar">↺</button></div>
+</div>
+</div>
+<div class="actions"><button class="capture" id="keep" aria-pressed="false">Manter esta regra nas próximas versões</button>
+<button class="capture" id="local" aria-pressed="true">Testar só em D</button></div>
+<div class="code"><div>project.yml</div><pre id="updated"></pre></div>
+<dl class="recap">
+<div><dt>Pedido inicial</dt><dd>Crie três versões de Quebra-blocos para o navegador. Em A, quero controlar o ângulo da bola conforme o ponto em que ela bate na raquete. Em B, quero pegar um item para ficar com duas bolas. Em C, cada bloco quebrado em sequência deve valer 10, 20, 30 pontos e assim por diante até a bola tocar na raquete.</dd></div>
+<div><dt>Resultado atual</dt><dd id="decision" aria-live="polite"></dd></div>
+</dl>
+<p class="takeaway">Você pode aproveitar partes de várias versões e jogar com o resultado antes de decidir as regras que surgem ao combiná-las.</p>
+</section>
+</article>
+<!-- pager -->
+<div class="next"><a href="sky.html">← Flappy Cat</a><a href="grove.html">Sprout Guard →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Voltar ao topo ↑</a></div></footer>
+</body>
+</html>

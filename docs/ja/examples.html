@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">本文に移動</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.2 · Changelog">v0.2</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/examples.html">English</option><option value="ko" lang="ko" data-page="../ko/examples.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/examples.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/examples.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/examples.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/examples.html">Español</option><option value="ru" lang="ru" data-page="../ru/examples.html">Русский</option><option value="fr" lang="fr" data-page="../fr/examples.html">Français</option><option value="de" lang="de" data-page="../de/examples.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/examples.html">English</option><option value="ko" lang="ko" data-page="../ko/examples.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/examples.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/examples.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/examples.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/examples.html">Español</option><option value="ru" lang="ru" data-page="../ru/examples.html">Русский</option><option value="fr" lang="fr" data-page="../fr/examples.html">Français</option><option value="de" lang="de" data-page="../de/examples.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -45,10 +45,11 @@
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html" aria-current="page">すべての例</a>
 <a href="tasks.html">今日のタスク</a>
-<a href="sky.html">Flappy Cat</a>
-<a href="pixel.html">ピクセルペイント</a>
-<a href="grove.html">新芽のサバイバル</a>
 <a href="pomodoro.html">Pomodoro Timer</a>
+<a href="pixel.html">ピクセルペイント</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="bricks.html">ブロック崩し</a>
+<a href="grove.html">新芽のサバイバル</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">outputs/ でのバージョン管理</a>
@@ -75,16 +76,27 @@
 <div id="article" class="doc-body">
 <div class="examples-hub">
 <div class="intro overview"><div><h1>例で学ぶ Kimjang</h1>
-<p>どちらのバージョンも動くとき、何を基準に選びますか？ しばらく経って古いバージョンに戻ったら、新しい要件をどこまで反映しますか？</p>
-<p class="note">初めての方は「今日のタスク」からどうぞ。デモはすべてインストール不要です。自分で開発する場合は <a href="installation.html#skills">Kimjang Skill</a> を使ってください。</p></div><img src="../assets/iteration.png" width="360" height="240" alt="1つの仕様から2つのバージョンを作成し、お気に入りのバージョンを改善し、選んだバージョンの動作を記録してください。"></div>
+<p>最初は作りたい機能を伝えるだけで十分です。実際に使ってみると、何を変え、次のバージョンにも何を残すかを判断しやすくなります。6つのプロジェクトで、開発が進むにつれて出てくる疑問を一つずつ取り上げます。</p>
+<p class="note">初めての方は 01 から順に、開発中の方は今お困りのところからどうぞ。番号は学ぶ順番の目安です。各機能の仕様の成熟度は Level で示します。</p></div><img src="../assets/iteration.png" width="360" height="240" alt="1つの仕様から2つのバージョンを作成し、お気に入りのバージョンを改善し、選んだバージョンの動作を記録してください。"></div>
+<table class="course-map">
+<thead><tr><th>プロジェクト</th><th>開発中の疑問</th><th>実習内容</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="tasks.html"><small>01</small>今日のタスク</a></th><td>試してみないと決められないときは？</td><td>Generate · Capture</td></tr>
+<tr><th scope="row"><a href="pomodoro.html"><small>02</small>Pomodoro Timer</a></th><td>新しいチャットで以前のバージョンを直すには？</td><td>Evolve · Spec Diff</td></tr>
+<tr><th scope="row"><a href="pixel.html"><small>03</small>ピクセルペイント</a></th><td>仕様のチェックに通ったのに Undo が正しく動かないのはなぜ？</td><td>Case · Test</td></tr>
+<tr><th scope="row"><a href="sky.html"><small>04</small>Flappy Cat</a></th><td>すでにあるゲームに仕様書がないときは？</td><td>Reverse Capture</td></tr>
+<tr><th scope="row"><a href="bricks.html"><small>05</small>ブロック崩し</a></th><td>3つのバージョンから機能を一つずつ取り入れるには？</td><td>Selective Merge</td></tr>
+<tr><th scope="row"><a href="grove.html"><small>06</small>新芽のサバイバル</a></th><td>1つのファイルでルールを探しにくくなったら？</td><td>Specification Refactoring</td></tr>
+</tbody></table>
 <div class="pair discover course">
 <a class="card" href="tasks.html"><div class="art list-art"><img src="../assets/choices.svg" alt="2つのリストがあり、それぞれの位置にチェックが付いた項目があります。"></div><div class="copy"><div class="tag">01　入門</div><h2>今日のタスク</h2><p>完了したタスクはそのまま残すか、下部に移動させるべきか？単一の順序規則を使うことで、どのバージョンが通過するかが変わります。</p><span class="link">タスクの並び順を選ぶ →</span></div></a>
-<a class="card" href="sky.html"><div class="art"><img src="../assets/flappy-cat.png" alt="翼を持つ猫"></div><div class="copy"><div class="tag">02　基礎</div><h2>Flappy Cat</h2><p>「もう少し高く」をどうテストしますか？ 2つの操作感を比べ、落下中にクリックしたときの猫の上昇速度を決めます。</p><span class="link">上昇速度を比べる →</span></div></a>
-<a class="card" href="pixel.html"><div class="art pixel-art"><img src="../assets/pixel.svg" alt="ピクセルで作られたイチゴと、グリッド上に置かれた鉛筆"></div><div class="copy"><div class="tag">03　応用</div><h2>ピクセルペイント</h2><p>線を引いて、「Undo」を押してください。どれだけのセルが元の色に戻るでしょうか？編集の手順と期待される結果を記録してください。</p><span class="link">ドット絵を描く →</span></div></a>
-<a class="card" href="grove.html"><div class="art grove-art"><img src="../assets/grove.svg" alt="森の中で、影と戦っている光る芽"></div><div class="copy"><div class="tag">04　発展</div><h2>新芽のサバイバル</h2><p>攻撃を速くするか、複数の敵を同時に狙うか。敵の数だけを変えて、強化の効果を比べます。</p><span class="link">30 秒間生き延びる →</span></div></a>
 <a class="card pomo-card" href="pomodoro.html">
 <div class="art" aria-hidden="true"><span>25:00</span>→<span>50:00</span></div>
-<div class="copy"><div class="tag">05　実践</div><h2>Pomodoro Timer</h2><p>集中時間を50分に変えたのに、片方はまだ25分から始まります。新しいチャットで両方を比較し、どこまで変更するか決めましょう。</p><span class="link">タイマーを比較する →</span></div></a>
+<div class="copy"><div class="tag">02　基礎</div><h2>Pomodoro Timer</h2><p>集中時間を50分に変えたのに、片方はまだ25分から始まります。新しいチャットで両方を比較し、どこまで変更するか決めましょう。</p><span class="link">タイマーを比較する →</span></div></a>
+<a class="card" href="pixel.html"><div class="art pixel-art"><img src="../assets/pixel.svg" alt="ピクセルで作られたイチゴと、グリッド上に置かれた鉛筆"></div><div class="copy"><div class="tag">03　中級</div><h2>ピクセルペイント</h2><p>線を引いて、「Undo」を押してください。どれだけのセルが元の色に戻るでしょうか？編集の手順と期待される結果を記録してください。</p><span class="link">ドット絵を描く →</span></div></a>
+<a class="card" href="sky.html"><div class="art"><img src="../assets/flappy-cat.png" alt="翼を持つ猫"></div><div class="copy"><div class="tag">04　応用</div><h2>Flappy Cat</h2><p>飛んでいる猫をクリックすると、速度はどう変わるでしょうか。既存のゲームを調べ、次のバージョンでも残したい操作感を仕様に記録します。</p><span class="link">既存のゲームを調べる →</span></div></a>
+<a class="card" href="bricks.html"><div class="art bricks-art"><img src="../assets/bricks.svg" alt=""></div><div class="copy"><div class="tag">05　発展</div><h2>ブロック崩し</h2><p>A の反射角、B のマルチボール、C のコンボを組み合わせます。ボールが2個ならコンボも別々に数えるべきでしょうか？</p><span class="link">3つのバージョンを組み合わせる →</span></div></a>
+<a class="card" href="grove.html"><div class="art grove-art"><img src="../assets/grove.svg" alt="森の中で、影と戦っている光る芽"></div><div class="copy"><div class="tag">06　総合演習</div><h2>新芽のサバイバル</h2><p>生存と強化のルールが増えたら、機能ごとにファイルを分けます。分けた後も同じ条件でゲームが一時停止するか確かめます。</p><span class="link">ゲームの仕様を分ける →</span></div></a>
 </div></div>
 <!-- pager -->
 <div class="next"><a href="concepts.html">← Concepts</a><a href="tasks.html">今日のタスク →</a></div>

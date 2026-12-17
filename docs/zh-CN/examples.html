@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">跳到正文</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.2 · Changelog">v0.2</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/examples.html">English</option><option value="ko" lang="ko" data-page="../ko/examples.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/examples.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/examples.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/examples.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/examples.html">Español</option><option value="ru" lang="ru" data-page="../ru/examples.html">Русский</option><option value="fr" lang="fr" data-page="../fr/examples.html">Français</option><option value="de" lang="de" data-page="../de/examples.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/examples.html">English</option><option value="ko" lang="ko" data-page="../ko/examples.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/examples.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/examples.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/examples.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/examples.html">Español</option><option value="ru" lang="ru" data-page="../ru/examples.html">Русский</option><option value="fr" lang="fr" data-page="../fr/examples.html">Français</option><option value="de" lang="de" data-page="../de/examples.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -45,10 +45,11 @@
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html" aria-current="page">全部示例</a>
 <a href="tasks.html">今日待办</a>
-<a href="sky.html">Flappy Cat</a>
-<a href="pixel.html">像素画板</a>
-<a href="grove.html">幼苗生存战</a>
 <a href="pomodoro.html">Pomodoro Timer</a>
+<a href="pixel.html">像素画板</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="bricks.html">打砖块</a>
+<a href="grove.html">幼苗生存战</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">在 outputs/ 中管理版本</a>
@@ -75,16 +76,27 @@
 <div id="article" class="doc-body">
 <div class="examples-hub">
 <div class="intro overview"><div><h1>通过示例了解 Kimjang</h1>
-<p>两个版本都能用，该怎么选？过段时间再接着做旧版本，哪些新需求也要带过去？</p>
-<p class="note">建议先看「今日待办」。所有示例都可以直接运行。要自己开发，请使用 <a href="installation.html#skills">Kimjang Skill</a>。</p></div><img src="../assets/iteration.png" width="360" height="240" alt="从同一个规范中构建两个版本，改进你最喜欢的版本，并记录你选择的版本的行为表现。"></div>
+<p>一开始只要说说想做什么功能就行。试过第一版，你就更容易判断哪些地方要改，哪些行为值得保留到下一版。下面的六个项目各自探讨一个开发过程中会遇到的问题。</p>
+<p class="note">初次学习可以从 01 开始，也可以直接选你在开发中遇到的问题。编号表示建议的学习顺序。每项功能的规范成熟度用 Level 表示。</p></div><img src="../assets/iteration.png" width="360" height="240" alt="从同一个规范中构建两个版本，改进你最喜欢的版本，并记录你选择的版本的行为表现。"></div>
+<table class="course-map">
+<thead><tr><th>项目</th><th>开发中的问题</th><th>练习内容</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="tasks.html"><small>01</small>今日待办</a></th><td>试过才知道自己想要什么，怎么办？</td><td>Generate · Capture</td></tr>
+<tr><th scope="row"><a href="pomodoro.html"><small>02</small>Pomodoro Timer</a></th><td>怎么在新对话里修改旧版本？</td><td>Evolve · Spec Diff</td></tr>
+<tr><th scope="row"><a href="pixel.html"><small>03</small>像素画板</a></th><td>规范检查通过了，为什么 Undo 还是出错？</td><td>Case · Test</td></tr>
+<tr><th scope="row"><a href="sky.html"><small>04</small>Flappy Cat</a></th><td>现有游戏没有规范，怎么办？</td><td>Reverse Capture</td></tr>
+<tr><th scope="row"><a href="bricks.html"><small>05</small>打砖块</a></th><td>怎么从三个版本里各选一个功能合在一起？</td><td>Selective Merge</td></tr>
+<tr><th scope="row"><a href="grove.html"><small>06</small>幼苗生存战</a></th><td>文件太长，找不到要改的规则怎么办？</td><td>Specification Refactoring</td></tr>
+</tbody></table>
 <div class="pair discover course">
 <a class="card" href="tasks.html"><div class="art list-art"><img src="../assets/choices.svg" alt="两个列表，其中一些项目被选中了，且这些项目的位置各不相同。"></div><div class="copy"><div class="tag">01　入门</div><h2>今日待办</h2><p>那些已完成的任务应该保持原样，还是应该移动到底部呢？看看单一排序规则是如何改变哪些版本能够通过的。</p><span class="link">选择任务排序方式 →</span></div></a>
-<a class="card" href="sky.html"><div class="art"><img src="../assets/flappy-cat.png" alt="有翅膀的猫"></div><div class="copy"><div class="tag">02　基础</div><h2>Flappy Cat</h2><p>“再高一点”该怎么测试？试试两种手感，决定猫在下落时被点击后应以多快的速度上升。</p><span class="link">比较上升速度 →</span></div></a>
-<a class="card" href="pixel.html"><div class="art pixel-art"><img src="../assets/pixel.svg" alt="一颗像素草莓和一支铅笔在网格上"></div><div class="copy"><div class="tag">03　应用</div><h2>像素画板</h2><p>画一条线，然后点击“撤销”按钮。有多少单元格应该恢复到原来的颜色呢？将编辑过程以及预期的结果记录下来，作为案例保存起来。</p><span class="link">绘制像素画 →</span></div></a>
-<a class="card" href="grove.html"><div class="art grove-art"><img src="../assets/grove.svg" alt="一株正在冒出新芽的植物，在森林中与阴影作斗争"></div><div class="copy"><div class="tag">04　进阶</div><h2>幼苗生存战</h2><p>提高攻速，还是同时攻击多个敌人？只改变敌人的数量，比较两种强化效果。</p><span class="link">生存 30 秒 →</span></div></a>
 <a class="card pomo-card" href="pomodoro.html">
 <div class="art" aria-hidden="true"><span>25:00</span>→<span>50:00</span></div>
-<div class="copy"><div class="tag">05　实战</div><h2>Pomodoro Timer</h2><p>专注时长改成了 50 分钟，为什么其中一个计时器还是从 25 分钟开始？在新对话中比较两个版本，决定修改范围。</p><span class="link">比较两个计时器 →</span></div></a>
+<div class="copy"><div class="tag">02　基础</div><h2>Pomodoro Timer</h2><p>专注时长改成了 50 分钟，为什么其中一个计时器还是从 25 分钟开始？在新对话中比较两个版本，决定修改范围。</p><span class="link">比较两个计时器 →</span></div></a>
+<a class="card" href="pixel.html"><div class="art pixel-art"><img src="../assets/pixel.svg" alt="一颗像素草莓和一支铅笔在网格上"></div><div class="copy"><div class="tag">03　中级</div><h2>像素画板</h2><p>画一条线，然后点击“撤销”按钮。有多少单元格应该恢复到原来的颜色呢？将编辑过程以及预期的结果记录下来，作为案例保存起来。</p><span class="link">绘制像素画 →</span></div></a>
+<a class="card" href="sky.html"><div class="art"><img src="../assets/flappy-cat.png" alt="有翅膀的猫"></div><div class="copy"><div class="tag">04　应用</div><h2>Flappy Cat</h2><p>猫飞到半空时点击一下，速度会怎么变？观察现有游戏，把下一版也要保留的操作手感写进规范。</p><span class="link">分析现有游戏 →</span></div></a>
+<a class="card" href="bricks.html"><div class="art bricks-art"><img src="../assets/bricks.svg" alt=""></div><div class="copy"><div class="tag">05　进阶</div><h2>打砖块</h2><p>把 A 的反弹角度、B 的多球玩法和 C 的连击合在一起。有两个球，连击也要分开算吗？</p><span class="link">合并三个版本 →</span></div></a>
+<a class="card" href="grove.html"><div class="art grove-art"><img src="../assets/grove.svg" alt="一株正在冒出新芽的植物，在森林中与阴影作斗争"></div><div class="copy"><div class="tag">06　综合实践</div><h2>幼苗生存战</h2><p>生存和强化规则越来越多时，按功能拆分文件。检查拆分前后游戏是否会在相同条件下暂停。</p><span class="link">拆分游戏规范 →</span></div></a>
 </div></div>
 <!-- pager -->
 <div class="next"><a href="concepts.html">← Concepts</a><a href="tasks.html">今日待办 →</a></div>

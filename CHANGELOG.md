@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## v0.3 · 2026-12-18 (KST)
+
+- Follow six interactive tutorials in nine languages, from capturing a task ordering choice to refactoring a survival game. Try Brick Breaker to see how multiball and combos interact.
+- The shared Skill and both kjlint implementations ship as 0.3.0. The YAML specification has its own version.
+
 - **Breaking change in YAML Specification v0.2.** Replace `file` links with complete features in `specs/` or inline. A folder needs a sibling feature file with the same stem. Sibling names must be unique. [Migration steps](SPEC.md#migrating-a-linked-v01-specification).
 - Both kjlint implementations resolve the directory tree and match sibling features by name. Only the baseline of `--compare` can read older linked Snapshots.
 - Ask the Skill for Specification Refactoring to preview structural changes, compare with the pre-edit specification and review meaning and maturity.

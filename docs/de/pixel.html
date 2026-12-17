@@ -29,7 +29,7 @@
 <body>
 <a href="#article" class="skip">Zum Inhalt</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.2 · Changelog">v0.2</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/pixel.html">English</option><option value="ko" lang="ko" data-page="../ko/pixel.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pixel.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pixel.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pixel.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pixel.html">Español</option><option value="ru" lang="ru" data-page="../ru/pixel.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pixel.html">Français</option><option value="de" lang="de" data-page="../de/pixel.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/pixel.html">English</option><option value="ko" lang="ko" data-page="../ko/pixel.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pixel.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pixel.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pixel.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pixel.html">Español</option><option value="ru" lang="ru" data-page="../ru/pixel.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pixel.html">Français</option><option value="de" lang="de" data-page="../de/pixel.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -48,10 +48,11 @@
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Alle Beispiele</a>
 <a href="tasks.html">Heutige Aufgaben</a>
-<a href="sky.html">Flappy Cat</a>
-<a href="pixel.html" aria-current="page">Pixeleditor</a>
-<a href="grove.html">Sprout Guard</a>
 <a href="pomodoro.html">Pomodoro Timer</a>
+<a href="pixel.html" aria-current="page">Pixeleditor</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="bricks.html">Brick Breaker</a>
+<a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">Versionen in outputs/</a>
@@ -135,8 +136,16 @@ features:
 <p>„Supports Undo“ beschreibt beide Versionen. Durch die Angabe der Strichlänge sowie der Farben, die wiederhergestellt werden sollen, kann man denselben Test erneut durchführen – auch nachdem die historische Logik neu geschrieben wurde.</p></section>
 
 
+<section id="repair">
+<div class="tag">04　/　Lint · Test · Repair</div>
+<h2>Auch bei gültiger Spezifikation kann die Umsetzung fehlerhaft sein</h2><p>Das Level zeigt, wie genau eine Funktion beschrieben ist. Wählen Sie oben, wie viel ein Klick rückgängig macht. Mit einer Regel und einem vollständigen Fall erreicht History Level 2. Auch wenn kjlint keine Fehler meldet, müssen Sie den Fall noch im Programm testen.</p>
+<div class="agent-prompt"><blockquote>Kopiere die Version, in der „Rückgängig“ die jeweils andere Einheit verwendet, und teste die Kopie. Bestätige den Fehler, korrigiere nur die Kopie und führe denselben Test erneut aus.</blockquote></div>
+<div class="diagnosis">
+<div class="actions"><button class="button" id="repair-run">Kopie korrigieren und erneut testen</button><button class="clear" id="repair-reset">Fehler reproduzieren</button></div>
+<output id="repair-output" aria-live="polite"></output>
+</div></section>
 <section class="finish" id="result">
-<div class="tag">04　/　Fertige Version</div>
+<div class="tag">05　/　Fertige Version</div>
 <h2>Zeichne und speichere dein eigenes Symbol</h2>
 <div class="result-app paint-desk">
 <div class="result-bar"><strong>Pixeleditor</strong><output class="result-setting" id="result-setting" data-a="A · Ein Feld" data-b="B · Ein Strich" data-trial="Zum Ausprobieren"></output></div>
@@ -156,7 +165,7 @@ features:
 </section>
 </article>
 <!-- pager -->
-<div class="next"><a href="sky.html">← Flappy Cat</a><a href="grove.html">Sprout Guard →</a></div>
+<div class="next"><a href="pomodoro.html">← Pomodoro Timer</a><a href="sky.html">Flappy Cat →</a></div>
 <!-- /pager -->
 </div>
 </main>

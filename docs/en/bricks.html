@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Brick Breaker</title>
+<meta name="description" content="Combine A’s aim, B’s multiball and C’s combos. Do two balls need two separate streaks?">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/lessons.css">
+<script defer src="assets/common.js"></script>
+<script defer src="assets/bricks.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
+<link rel="stylesheet" href="../assets/bricks.css">
+<link rel="alternate" hreflang="en" href="../en/bricks.html">
+<link rel="alternate" hreflang="ko" href="../ko/bricks.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/bricks.html">
+<link rel="alternate" hreflang="ja" href="../ja/bricks.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/bricks.html">
+<link rel="alternate" hreflang="es" href="../es/bricks.html">
+<link rel="alternate" hreflang="ru" href="../ru/bricks.html">
+<link rel="alternate" hreflang="fr" href="../fr/bricks.html">
+<link rel="alternate" hreflang="de" href="../de/bricks.html">
+<link rel="alternate" hreflang="x-default" href="../en/bricks.html">
+</head>
+<body>
+<a href="#article" class="skip">Skip to content</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="../en/bricks.html" selected>English</option><option value="ko" lang="ko" data-page="../ko/bricks.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/bricks.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/bricks.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/bricks.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/bricks.html">Español</option><option value="ru" lang="ru" data-page="../ru/bricks.html">Русский</option><option value="fr" lang="fr" data-page="../fr/bricks.html">Français</option><option value="de" lang="de" data-page="../de/bricks.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Documentation contents">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI coding and specifications</a>
+<a href="concepts.html#iteration">Incremental development and feedback</a>
+<a href="concepts.html#markdown-and-yaml">Markdown and YAML</a>
+<a href="concepts.html#maturity">Maturity and verification</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">All examples</a>
+<a href="tasks.html">Today&#x27;s tasks</a>
+<a href="pomodoro.html">Pomodoro Timer</a>
+<a href="pixel.html">Pixel Paint</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="bricks.html" aria-current="page">Brick Breaker</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Managing versions in outputs/</a>
+<a href="guides.html#compare">Compare versions</a>
+<a href="guides.html#existing">Adopt Kimjang in an existing project</a>
+<a href="guides.html#handoff">Continue in a new chat</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Structure of project.yml</a>
+<a href="spec.html#maturity">Maturity by feature</a>
+<a href="spec.html#yaml-fields">YAML field reference</a>
+<a href="spec.html#files">Split features into files</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay lesson" id="bricks">
+<div class="intro"><div class="tag">05　Advanced</div><h1>Brick Breaker</h1><p>Bounce a ball off a paddle to clear the bricks. Each of three prototypes has something worth keeping. Use Selective Merge to pick one behavior from each and play them together in a fourth build.</p></div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Install the Kimjang Skill</h2>
+<p>To build along, <a href="installation.html#skills">install the Kimjang Skill</a> for Codex or Claude Code and set up <a href="installation.html#runtime">Node.js or Python</a> for validation. Start a new chat in an empty project and send the prompts in order.</p>
+<p>You can try the examples on this page without installing anything.</p>
+</section>
+<section><div class="tag">01　/　Generate</div>
+<h2>Pick one feature from each version</h2>
+<div class="agent-prompt"><blockquote>Make three browser versions of Brick Breaker. In A, aim by hitting different parts of the paddle. In B, catch a power-up to get two balls. In C, award 10, 20, 30 points and so on for consecutive bricks until the ball touches the paddle.</blockquote></div>
+<p>Click a court or press Space to launch. Move the paddle with the mouse or arrow keys. Starting another game pauses the previous one.</p>
+<div class="courts">
+<div class="court" id="court-A">
+<div class="court-label"><strong>A</strong><span class="ball-count" title="Balls in play"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>Score <b data-score>0</b></span></div>
+<canvas tabindex="0" width="720" height="600" aria-label="Brick Breaker A"></canvas>
+<div class="court-controls"><button class="button" data-go>Play</button><button class="clear" data-reset aria-label="↺ Reset">↺</button></div>
+<p>Hit near an edge for a wider angle.</p></div>
+<div class="court" id="court-B">
+<div class="court-label"><strong>B</strong><span class="ball-count" title="Balls in play"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>Score <b data-score>0</b></span></div>
+<canvas tabindex="0" width="720" height="600" aria-label="Brick Breaker B"></canvas>
+<div class="court-controls"><button class="button" data-go>Play</button><button class="clear" data-reset aria-label="↺ Reset">↺</button></div>
+<p>Catch the green + on the paddle.</p></div>
+<div class="court" id="court-C">
+<div class="court-label"><strong>C</strong><span class="ball-count" title="Balls in play"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>Score <b data-score>0</b></span></div>
+<canvas tabindex="0" width="720" height="600" aria-label="Brick Breaker C"></canvas>
+<div class="court-controls"><button class="button" data-go>Play</button><button class="clear" data-reset aria-label="↺ Reset">↺</button></div>
+<p>Break several bricks before the ball returns.</p></div>
+</div>
+<div class="code"><div>project.yml · Initial specification</div><pre id="base">project: Brick Breaker
+desc: Clear a wall of bricks by bouncing balls off a paddle.
+features:
+  - name: Play
+    rules:
+      - Clear all the bricks to win.
+      - Lose only when no balls remain and bricks are still standing.
+  - name: Combo</pre></div>
+</section>
+<section><div class="tag">02　/　Selective Merge</div>
+<h2>A question that only comes up in the merge</h2>
+<div class="agent-prompt"><blockquote>I’d like D to combine A’s aim, B’s multiball and C’s combos. Keep the originals intact. Show me the plan first.</blockquote></div>
+<div class="merge-preview">
+<strong>Merge Preview</strong>
+<div class="merge-source"><span>A　↗</span><span>B　● ●</span><span>C　×3</span><b>→　D</b></div>
+<p>Keep all three originals and create D separately. C had just one ball, so its rules leave one question open. How should we score hits when two balls alternate?</p></div>
+<p>Ball 1 hits a brick, then ball 2 hits one, then ball 1 hits another. Neither has returned to the paddle. Sharing a streak earns 60 points. Counting separately earns 40. Which feels more fun?</p>
+<div class="actions">
+<button class="capture" data-policy="shared" aria-pressed="true">Shared streak</button>
+<button class="capture" data-policy="separate" aria-pressed="false">Per ball</button>
+</div>
+<div class="hit-trace" id="trace" aria-live="polite"></div>
+<div class="agent-prompt"><blockquote id="policy-prompt">Share the streak. Reset it when either ball touches the paddle. Try this in D only for now.</blockquote></div>
+</section>
+<section><div class="tag">03　/　Test</div>
+<h2>Test the interaction in D</h2><p>After those three hits, only ball 1 touches the paddle. How many points should ball 2 earn for the next brick? The check runs this sequence through D’s scoring logic.</p>
+<div class="diagnosis"><strong>Next hit by ball 2</strong>
+<output id="next-hit" aria-live="polite"></output></div>
+</section>
+<section class="finish" id="result"><div class="tag">04　/　Finished build</div>
+<h2>Play your combined version</h2>
+<p>Changing the choice above restarts D alone. After playing, capture the rule only if future builds should follow it.</p>
+<div class="brick-final"><div class="result-bar"><strong>Brick Breaker · D</strong><span id="game-policy"></span></div>
+<div class="court" id="court-D">
+<div class="court-label"><strong>D</strong><span class="ball-count" title="Balls in play"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>Score <b data-score>0</b></span></div>
+<canvas tabindex="0" width="720" height="600" aria-label="Brick Breaker D"></canvas>
+<div class="court-controls"><button class="button" data-go>Play</button><button class="clear" data-reset aria-label="↺ Reset">↺</button></div>
+</div>
+</div>
+<div class="actions"><button class="capture" id="keep" aria-pressed="false">Keep this rule in future builds</button>
+<button class="capture" id="local" aria-pressed="true">Try in D only</button></div>
+<div class="code"><div>project.yml</div><pre id="updated"></pre></div>
+<dl class="recap">
+<div><dt>First request</dt><dd>Make three browser versions of Brick Breaker. In A, aim by hitting different parts of the paddle. In B, catch a power-up to get two balls. In C, award 10, 20, 30 points and so on for consecutive bricks until the ball touches the paddle.</dd></div>
+<div><dt>What changed</dt><dd id="decision" aria-live="polite"></dd></div>
+</dl>
+<p class="takeaway">You can keep parts of several builds and wait until you play the result to settle the rules that emerge from combining them.</p>
+</section>
+</article>
+<!-- pager -->
+<div class="next"><a href="sky.html">← Flappy Cat</a><a href="grove.html">Sprout Guard →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

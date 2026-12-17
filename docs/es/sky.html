@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Flappy Cat · Kimjang</title>
-<meta name="description" content="Compare dos velocidades de elevación en un juego en el que se guía a un gato volador a través de obstáculos. Luego, verifique los controles que prefiere.">
+<meta name="description" content="Recupera las reglas de puntuación y vuelo de un juego existente y compruébalas en una versión nueva.">
 <link rel="icon" href="../assets/mark.svg">
 <link rel="stylesheet" href="../assets/examples.css">
 <link rel="stylesheet" href="../assets/book.css">
@@ -30,7 +30,7 @@
 <body>
 <a href="#article" class="skip">Saltar al contenido</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.2 · Changelog">v0.2</a></div><nav aria-label="Menú principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Elegir idioma"><option value="en" lang="en" data-page="../en/sky.html">English</option><option value="ko" lang="ko" data-page="../ko/sky.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/sky.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/sky.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/sky.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/sky.html" selected>Español</option><option value="ru" lang="ru" data-page="../ru/sky.html">Русский</option><option value="fr" lang="fr" data-page="../fr/sky.html">Français</option><option value="de" lang="de" data-page="../de/sky.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="Menú principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Elegir idioma"><option value="en" lang="en" data-page="../en/sky.html">English</option><option value="ko" lang="ko" data-page="../ko/sky.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/sky.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/sky.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/sky.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/sky.html" selected>Español</option><option value="ru" lang="ru" data-page="../ru/sky.html">Русский</option><option value="fr" lang="fr" data-page="../fr/sky.html">Français</option><option value="de" lang="de" data-page="../de/sky.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -49,10 +49,11 @@
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Todos los ejemplos</a>
 <a href="tasks.html">Tareas de hoy</a>
-<a href="sky.html" aria-current="page">Flappy Cat</a>
-<a href="pixel.html">Editor de píxeles</a>
-<a href="grove.html">Sprout Guard</a>
 <a href="pomodoro.html">Pomodoro Timer</a>
+<a href="pixel.html">Editor de píxeles</a>
+<a href="sky.html" aria-current="page">Flappy Cat</a>
+<a href="bricks.html">Rompebloques</a>
+<a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">Versiones en outputs/</a>
@@ -77,19 +78,23 @@
 </aside>
 <!-- /menu -->
 <div id="article" class="doc-body">
-<article class="focus essay" id="sky"><div class="intro"><div class="tag">02　Básico</div><h1>Flappy Cat</h1><p>Vamos a crear un juego de navegador en el que cada clic hace que un gato suba para pasar entre obstáculos. ¿Cómo le explicamos al agente qué significa «un poco más alto»? Prueba dos versiones y expresa la diferencia en números.</p>
+<article class="focus essay" id="sky"><div class="intro"><div class="tag">04　Práctica</div><h1>Flappy Cat</h1><p>Has heredado un juego de navegador sin especificación. Le vendría bien otro fondo, pero a los jugadores les encanta cómo vuela el gato entre los obstáculos. Examina el juego y decide qué comportamientos debe conservar la nueva versión.</p>
 </div>
 <section id="requirements" class="requirements">
 <div class="tag" lang="en">Requirements</div>
 <h2>Instalar Kimjang Skill</h2>
-<p>Para desarrollar el ejemplo, <a href="installation.html#skills">instala Kimjang Skill</a> en Codex o Claude Code y prepara <a href="installation.html#runtime">Node.js o Python</a> para validar la especificación. Abre un chat en un proyecto vacío y envía los mensajes en orden.</p>
-<p>Puede probar los ejemplos de esta página sin necesidad de instalar nada.</p>
+<p>Para seguir los pasos en tu editor, usa <a href="installation.html#skills">Kimjang Skill</a> en la carpeta del código fuente del juego. Instala <a href="installation.html#runtime">Node.js o Python</a> para comprobar la especificación. También puedes probar los juegos de esta página.</p>
+
 </section>
-<section data-index="0"><div class="tag">01　/　Generate · Crear la primera versión</div><h2>Comienza con espacios de la misma altura.</h2><p>Fíjate en cuánto sube el gato con un toque. Si todas las aberturas están a la misma altura, es más fácil encontrar el ritmo para mantenerlo en el aire.</p><div class="agent-prompt">
-<blockquote>Crea un juego de navegador en el que el gato suba al hacer clic o pulsar la barra espaciadora. Pon todas las aberturas a la misma altura. Suma un punto por cada abertura que atraviese y deja que reinicie desde cero tras chocar.</blockquote>
+<section data-index="0"><div class="tag">01　/　Reverse Capture · Review</div><h2>Juega primero al original</h2><p>¿Cuántos puntos ganas por cada abertura que atraviesas? ¿Qué ocurre si vuelves a intentarlo tras un choque? Pide al agente que compruebe esas dos situaciones.</p><div class="agent-prompt">
+<blockquote>Comprueba cómo funciona la puntuación y qué pasa al volver a intentarlo. De momento, deja todos los archivos intactos.</blockquote>
 </div>
-<p>Haga clic en el juego o presione “Play”. Luego, utilice el espacio para volar. Asegúrese de que su próximo intento comience desde cero.</p><div class="studio"><div class="build surface" data-variant="0"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Haz clic o pulsa la barra espaciadora para volar."></canvas><div class="controls between"><button data-part="start" class="button">Jugar</button><button data-part="pause" class="clear">Pausa</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>Lo que hemos aprendido</b><br>Con las diferencias de nivel, funciona un ritmo constante. ¿Los controles seguirán funcionando correctamente cuando cambien las alturas de los niveles?</div></div>
-<p>Hemos registrado las reglas de puntuación y reinicio en el área <code>Score</code>. En cuanto al <code>Lift</code>, solo hemos descrito los controles necesarios. Decidiremos la velocidad después de probar otro recorrido.</p><div class="code" id="first-spec"><div>project.yml · Especificaciones iniciales<button data-copy>Copiar</button></div><pre id="base">project: Flappy Cat
+<p>Haga clic en el juego o presione “Play”. Luego, utilice el espacio para volar. Asegúrese de que su próximo intento comience desde cero.</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Haz clic o pulsa la barra espaciadora para volar."></canvas><div class="controls between"><button data-part="start" class="button">Jugar</button><button data-part="pause" class="clear">Pausa</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>Lo que hemos aprendido</b><br>Cada abertura que atraviesas vale un punto y al volver a intentarlo la puntuación vuelve a cero. Aún no hay un archivo de especificación.</div></div>
+<p>Elige qué conservar. Por ahora, mantén la puntuación y el funcionamiento de los reintentos. Después, examina los controles con más detalle.</p></section><section data-index="1"><div class="tag">02　/　Reverse Capture · Score</div><h2>¿Qué ocurre si tocas la pantalla durante una caída?</h2><p>Reverse Capture parte de un programa que ya funciona. Observa cómo se comporta y elige qué incluir en la especificación. Puedes omitir los valores secundarios.</p><div class="agent-prompt">
+<blockquote>Anota que se puede jugar sin instalar nada ni iniciar sesión y que una colisión termina la partida y permite volver a jugar de inmediato. Registra un punto por cada abertura atravesada y el reinicio de la puntuación a cero en cada intento. Comprueba cómo cambia la velocidad del gato si toco la pantalla mientras cae. De momento, deja la velocidad fuera de la especificación.</blockquote>
+</div>
+
+<div class="code" id="first-spec"><div>project.yml · Especificaciones iniciales<button data-copy>Copiar</button></div><pre id="base">project: Flappy Cat
 desc: &gt;
   A single-player game for short sessions in a desktop
   browser. Guide a flying cat through gaps and pass
@@ -107,12 +112,8 @@ features:
         expected: 3
   - name: Lift
     desc: Click the game or press Space to lift the cat.</pre></div>
-</section><section data-index="1"><div class="tag">02　/　Evolve · Perfeccionar una versión</div><h2>¿Qué ocurre cuando la altura de los espacios entre los elementos cambia?</h2><p>¿Podemos alcanzar tanto las brechas altas como las bajas con los mismos controles? Cambiemos solo las alturas y mantengamos la velocidad de elevación.</p><div class="agent-prompt">
-<blockquote>Conserva la primera versión y añade un recorrido con aberturas a distintas alturas. Mantén la gravedad, la velocidad de ascenso y el ancho de las aberturas.</blockquote>
-</div>
-
-<p>Fíjate en cuántos toques rápidos necesitas para llegar a una abertura alta.</p><div class="studio"><div class="build surface" data-variant="0"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Haz clic o pulsa la barra espaciadora para volar."></canvas><div class="controls between"><button data-part="start" class="button">Jugar</button><button data-part="pause" class="clear">Pausa</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>Lo que hemos aprendido</b><br>Una mejor capacidad de levantar peso puede requerir menos intentos, pero también dificulta el alcanzar los espacios más bajos. Intentemos ambas opciones antes de elegir una de ellas.</div></div></section><section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>Solo cambie la velocidad de elevación en el mismo recorrido.</h2><p>Si cambiamos también el curso, no sabremos si fue el diseño o la velocidad lo que nos ayudó a avanzar más. Esta vez, solo variaremos la velocidad inmediatamente después de tocar el botón.</p><div class="agent-prompt">
-<blockquote>Crea dos versiones del segundo recorrido con una altura de pantalla de 380 unidades. Cambia solo la velocidad de ascenso tras cada toque. Usa 165 unidades por segundo en A y 224 en B. Guarda los récords por separado.</blockquote>
+<p>En el original, aunque el gato caiga a 100 unidades por segundo, un toque fija su velocidad de ascenso en 224 unidades por segundo. La pantalla mide 380 unidades de alto.</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Haz clic o pulsa la barra espaciadora para volar."></canvas><div class="controls between"><button data-part="start" class="button">Jugar</button><button data-part="pause" class="clear">Pausa</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>Lo que hemos aprendido</b><br>Una mejor capacidad de levantar peso puede requerir menos intentos, pero también dificulta el alcanzar los espacios más bajos. Intentemos ambas opciones antes de elegir una de ellas.</div></div></section><section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>Compara el original con una alternativa</h2><p>¿Conservamos el valor 224? Juega dos veces en el mismo recorrido y cambia solo la velocidad de ascenso.</p><div class="agent-prompt">
+<blockquote>Conserva el original intacto. En el mismo recorrido, déjame comparar A a 165 unidades por segundo con B a la velocidad original de 224. Cambia solo la velocidad inmediatamente después de un toque.</blockquote>
 </div>
 
 <p>En ambas versiones la pantalla mide 380 unidades de alto. ¿Cuántos toques necesitas para llegar a una abertura alta? ¿En qué versión es más fácil pasar por una baja? Al iniciar una partida, la otra se pausa.</p><div class="studio pair"><div class="build surface" data-variant="0"><h4>A · 165 unidades/s</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Haz clic o pulsa la barra espaciadora para volar."></canvas><div class="controls between"><button data-part="start" class="button">Jugar</button><button data-part="pause" class="clear">Pausa</button><b data-part="score" aria-live="polite"></b></div></div><div class="build surface" data-variant="1"><h4>B · 224 unidades/s</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Haz clic o pulsa la barra espaciadora para volar."></canvas><div class="controls between"><button data-part="start" class="button">Jugar</button><button data-part="pause" class="clear">Pausa</button><b data-part="score" aria-live="polite"></b></div></div></div><div class="review"><b>Lo que hemos aprendido</b><br>En ambas versiones, incluso una caída pronunciada se invierte instantáneamente al tocar el botón. ¿Es suficiente un solo número para reproducir ese efecto?</div></section><section data-index="3"><div class="tag">04　/　Capture · Actualizar la especificación</div><h2>Registre la velocidad inmediatamente después de un toque.</h2>
@@ -146,19 +147,20 @@ features:
 <section class="finish" id="result">
 <div class="tag">05　/　Versión final</div>
 <h2>¿Cuántos pasos puedes atravesar?</h2>
+<div class="agent-prompt"><blockquote>Conserva el original y crea una versión nueva con un atardecer de fondo. Vuelve a probar la puntuación, los reintentos y las reglas de vuelo que haya elegido.</blockquote></div>
 <div class="result-app cat-console" id="final-flight">
 <div class="result-bar"><strong>Flappy Cat</strong><output class="result-setting" id="result-setting" data-a="A · 165 unidades/s" data-b="B · 224 unidades/s" data-trial="A prueba"></output></div>
 <canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Haz clic o pulsa la barra espaciadora para volar."></canvas><div class="controls between"><button data-part="start" class="button">Jugar</button><button data-part="pause" class="clear">Pausa</button><b data-part="score" aria-live="polite"></b></div></div>
 
 <dl class="recap">
-<div><dt>Petición inicial</dt><dd>Crea un juego de navegador en el que el gato suba al hacer clic o pulsar la barra espaciadora. Pon todas las aberturas a la misma altura. Suma un punto por cada abertura que atraviese y deja que reinicie desde cero tras chocar.</dd></div>
+<div><dt>Petición inicial</dt><dd>Comprueba cómo funciona la puntuación y qué pasa al volver a intentarlo. De momento, deja todos los archivos intactos.</dd></div>
 <div><dt>Resultado actual</dt><dd><span id="flight-now" data-done="Los pasos cambian de altura. Por muy rápido que caiga el gato, al pulsar sube a {speed} unidades por segundo." data-later="La decisión sigue abierta. Puedes seguir probando este ajuste. La especificación solo recoge los requisitos comunes."></span></dd></div>
 </dl>
-<p class="takeaway">La velocidad al pulsar durante una caída permite medir la respuesta que te gustó. Al registrarla puedes repetir la prueba aunque ajustes la gravedad.</p>
+<p class="takeaway">El atardecer es propio de esta versión. La especificación ya recoge las reglas de puntuación y el comportamiento de vuelo que hayas elegido. Otro agente podrá comprobar la misma caída.</p>
 </section>
 </article>
 <!-- pager -->
-<div class="next"><a href="tasks.html">← Tareas de hoy</a><a href="pixel.html">Editor de píxeles →</a></div>
+<div class="next"><a href="pixel.html">← Editor de píxeles</a><a href="bricks.html">Rompebloques →</a></div>
 <!-- /pager -->
 </div>
 </main>
