@@ -1,58 +1,121 @@
-# Kimjang
+<p align="center">
+  <a href="https://kuimoani.github.io/Kimjang/"><img src="docs/assets/mark.svg" width="84" height="84" alt="Kimjang home"></a>
+</p>
 
-**People discover what they want from software by using it. Kimjang helps them carry those discoveries into the next version.**
+<h1 align="center">Kimjang</h1>
 
-When an AI coding agent rewrites a module, which behavior must survive? Kimjang treats the current YAML specification as the single source of truth for agreed requirements. Implementations are replaceable. Prototype incomplete features, compare alternatives, and capture the decisions future versions must preserve.
+<p align="center">
+  <strong>Compare AI-generated prototypes. Capture the behavior you want to keep in YAML.</strong>
+</p>
 
-## Start with Kimjang Skill v0.1
+<p align="center">
+  <a href="design/SPEC.md"><img alt="Specification v0.1" src="https://img.shields.io/badge/spec-v0.1-276749?labelColor=183E33"></a>
+  <a href="#documentation"><img alt="Documentation in 9 languages" src="https://img.shields.io/badge/docs-9_languages-B4472B?labelColor=183E33"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-276749?labelColor=183E33"></a>
+</p>
 
-Codex and Claude Code use the same [Skill](skills/kimjang/SKILL.md) and five task references. We recommend GPT 6 Sol (low) or higher for Codex and Sonnet 5.5 (low) or higher for Claude Code. When supported and permitted, the Skill delegates verification to an independent subagent. Otherwise the current agent runs the checks and reports any gaps.
+<p align="center">
+  <a href="https://kuimoani.github.io/Kimjang/">Website</a> ·
+  <a href="https://kuimoani.github.io/Kimjang/en/introduction.html">Introduction</a> ·
+  <a href="https://kuimoani.github.io/Kimjang/en/quickstart.html"><strong>Try the Quickstart</strong></a> ·
+  <a href="#install-the-skill">Install</a> ·
+  <a href="https://kuimoani.github.io/Kimjang/en/examples.html">Examples</a>
+</p>
 
-Choose your agent and extract the ZIP to **one** of these directories. The ZIP includes the `kimjang/` folder. The project path starts at the repository root.
+## If AI is the compiler, what’s our source code?
 
-| Skill | All projects for this user | This project only |
+You discover what you want by trying the software. When you start a new chat, how does the next coding agent know which behavior to preserve?
+
+In Kimjang, your prompt describes what to build next. **`project.yml` records what every version must do.** Together they give the agent its source code.
+
+Use the [Kimjang Skill](skills/kimjang/SKILL.md) with Codex or Claude Code to build alternatives in `outputs/`. Try them side by side, then capture the behavior you want to keep. The next agent can test a new implementation against those same requirements.
+
+[![One YAML specification leads to multiple builds. Try them, test each one, and capture the behavior to preserve in the next iteration.](docs/assets/kimjang-loop.svg)](https://kuimoani.github.io/Kimjang/en/concepts.html)
+
+## Try it in your browser
+
+In the [**interactive Quickstart**](https://kuimoani.github.io/Kimjang/en/quickstart.html), two notepads show a meeting at **3 PM**. Change it to **4 PM** and reopen both without pressing Save. No installation required.
+
+| A · Manual save | B · Autosave |
+| --- | --- |
+| **3 PM** — You can discard accidental edits. | **4 PM** — You keep the latest change. |
+
+If you prefer B’s saving behavior, the agent can capture it in YAML. Future versions can change the layout while this rule and its test case stay the same.
+
+```yaml
+project: Notepad
+features:
+  - name: Autosave
+    rules:
+      - Save each edit automatically.
+    cases:
+      - name: Reopen an edited note
+        given: The saved note says "Friday meeting at 3 PM".
+        when: I change it to "Friday meeting at 4 PM" and reopen the notepad without pressing Save.
+        then: The note says "Friday meeting at 4 PM".
+```
+
+## Install the Skill
+
+Download the ZIP for your agent and extract it into **one** of the directories below. The ZIP already contains the `kimjang/` folder. For a project install, start at the repository root.
+
+| Download | All projects | This project only |
 | --- | --- | --- |
-| [Codex](kits/kimjang-codex.zip) | `~/.agents/skills/` | `./.agents/skills/` |
-| [Claude Code](kits/kimjang-claude-code.zip) | `~/.claude/skills/` | `./.claude/skills/` |
+| [Codex Skill ↓](https://kuimoani.github.io/Kimjang/assets/kimjang-codex.zip) | `~/.agents/skills/` | `./.agents/skills/` |
+| [Claude Code Skill ↓](https://kuimoani.github.io/Kimjang/assets/kimjang-claude-code.zip) | `~/.claude/skills/` | `./.claude/skills/` |
 
-Check that the selected directory contains `kimjang/SKILL.md`. Compare existing installations before overwriting them. For a shared setup, commit the project-scoped Skill to your repository.
+Check for `kimjang/SKILL.md` in the directory you chose. Review any existing installation before replacing it.
 
-### Requirements for kjlint
+**Runtime for [kjlint](https://kuimoani.github.io/Kimjang/en/kjlint.html)**
 
-The Skill checks the runtime on first use and does not install software automatically. Choose one of the following.
+- **Node.js 20+** (recommended) runs the bundled CLI without `npm install`.
+- **Python 3.10+** requires PyYAML and jsonschema. Run `python -m pip install -r scripts/requirements.txt` inside the extracted `kimjang/` folder.
 
-- **Node.js 20+** (recommended). The bundled CLI needs no npm install.
-- **Python 3.10+**. Run `python -m pip install -r scripts/requirements.txt` from the extracted `kimjang/` directory to install PyYAML and jsonschema.
+The Skill checks for a runtime on first use and leaves installation to you. Without a runtime, you can still prototype. The agent reports skipped checks as `NOT TESTED`.
 
-You can prototype without a runtime. The agent reports skipped lint checks as NOT TESTED.
+### Your first request
 
-### First request
+Open a new session in your project. Use the invocation for your agent.
 
-Open a new session in your project and try one of these prompts.
+| Agent | Prompt |
+| --- | --- |
+| Codex | `$kimjang Build a browser notepad. Let me compare a Save button with autosave.` |
+| Claude Code | `/kimjang Build a browser notepad. Let me compare a Save button with autosave.` |
 
-- Codex — `$kimjang Build a simple notepad that runs in a browser.`
-- Claude Code — `/kimjang Build a simple notepad that runs in a browser.`
+We recommend GPT 6 Sol (low) or higher for Codex and Sonnet 5.5 (low) or higher for Claude Code. See the [installation guide](https://kuimoani.github.io/Kimjang/en/installation.html) for details.
 
-“Save every edit automatically” gives the agent enough information to update the rule directly. “Try a Save button in version B” stays local to that version. The agent asks about open workflow choices before implementation and checks what to preserve after a trial. Routine implementation details stay in the code.
+### What happens next
 
-### How the agent checks a build
+| Step | What the agent does |
+| --- | --- |
+| **Generate** | Builds alternatives from the same requirements and keeps each version available for comparison. |
+| **Evolve** | “Add a save indicator to B” creates a new iteration of B. The earlier versions and shared rules stay intact. |
+| **Capture** | Records confirmed requirements in `project.yml`. “Always save as I type” becomes a rule for future builds. |
 
-After building or changing software, the agent checks each version against the current rules, cases and examples. It tests behavior, fixes confirmed violations in scope and reruns affected checks. If a new decision is needed, it asks. See the [verification workflow](skills/kimjang/SKILL.md#verify-each-implementation).
+Before changing how you use the software, the agent asks about any open choices. After a trial, it checks what you want to keep.
 
-To review an existing version, ask “Verify this build against project.yml without changing the implementation or the specification.” The report compares expected and observed behavior per item. PASS requires a matching observation. FAIL indicates a mismatch. NOT TESTED includes the reason evidence is missing. Features without agreed criteria stay open.
+**How do you know it works?** kjlint checks the structure and maturity of each feature in the spec. After each build, the agent [tests the implementation](skills/kimjang/SKILL.md#verify-each-implementation), fixes confirmed violations in scope and reruns the checks. An independent subagent verifies the work when available and permitted.
 
-See the [specification](design/SPEC.md), [changelog](CHANGELOG.md) and [MIT License](LICENSE).
+For a read-only review, ask *“Verify this build against project.yml without changing any files.”* The agent reports `PASS`, `FAIL` or `NOT TESTED` with the evidence or reason for each result.
 
-## Try it locally
+## Interactive examples
 
-Open the [homepage](docs/index.html) and follow the [Introduction](docs/introduction.html), [Installation](docs/installation.html) and [notepad Quickstart](docs/quickstart.html). Compare manual saving with autosave, then choose a rule and verify both versions in the browser. Read [Concepts](docs/concepts.html), learn how to [compare builds in outputs/](docs/outputs.html) or explore the [four tutorials](docs/examples.html). Capture a sorting rule in the [to-do list](docs/tasks.html), quantify lift in [Flappy Cat](docs/sky.html), test a sequence of edits in [Pixel Paint](docs/pixel.html), then compare two upgrade paths under identical conditions in [Sprout Guard](docs/grove.html). Each page runs independently. Selections update the local YAML preview and test results. Reload to reset the demo.
+| Tutorial | Decision to explore |
+| --- | --- |
+| [Today’s tasks](https://kuimoani.github.io/Kimjang/en/tasks.html) | Should completed tasks move to the bottom or stay in place? |
+| [Flappy Cat](https://kuimoani.github.io/Kimjang/en/sky.html) | How fast should the cat rise after a tap during a fall? |
+| [Pixel Paint](https://kuimoani.github.io/Kimjang/en/pixel.html) | Should Undo erase one pixel or the entire stroke? |
+| [Sprout Guard](https://kuimoani.github.io/Kimjang/en/grove.html) | When does hitting several enemies beat attacking faster? |
+
+## Documentation
+
+[English](https://kuimoani.github.io/Kimjang/en/) · [한국어](https://kuimoani.github.io/Kimjang/ko/) · [简体中文](https://kuimoani.github.io/Kimjang/zh-CN/) · [日本語](https://kuimoani.github.io/Kimjang/ja/) · [Português (Brasil)](https://kuimoani.github.io/Kimjang/pt-BR/) · [Español](https://kuimoani.github.io/Kimjang/es/) · [Русский](https://kuimoani.github.io/Kimjang/ru/) · [Français](https://kuimoani.github.io/Kimjang/fr/) · [Deutsch](https://kuimoani.github.io/Kimjang/de/)
+
+Read the [YAML specification](design/SPEC.md), see how to [compare versions in `outputs/`](https://kuimoani.github.io/Kimjang/en/outputs.html), or browse the [changelog](CHANGELOG.md). To explore offline, open `docs/index.html` from a local checkout.
 
 ## For contributors
 
-[project.yml](project.yml) describes Kimjang itself. The [design files](design/) hold the specification, navigation rules and [website requirements](design/pages.yml). The implementation lives in [cli/](cli/), [schema/](schema/) and [skills/](skills/). Edit the [website sources](website/README.md) and [examples](examples/) to change the documentation. The build generates `docs/` and `kits/`.
-
-
-The [Python](cli/python/kjlint.py) and [Node.js](cli/node/kjlint.js) CLIs also run independently. Install the dependencies for your runtime, then use `--help` for filters and output options.
+Kimjang’s own requirements start in [project.yml](project.yml). See [design/](design/) for the specification and [schema/](schema/) for the JSON Schema. Install both runtimes’ dependencies from the repository root to test [Python](cli/python/kjlint.py) and [Node.js](cli/node/kjlint.js) together.
 
 ```sh
 python -m pip install -r cli/python/requirements.txt
@@ -61,31 +124,29 @@ npm ci --prefix cli/node --ignore-scripts
 
 ### Package Skills and plugins
 
-Install the dependencies above for both runtimes and run these commands from the repository root.
+Build the [Skills](skills/kimjang/) and plugin archives locally.
 
 ```sh
 npm ci --prefix scripts/kits --ignore-scripts
 python scripts/package_kits.py
 ```
 
-The build creates two standalone Skills in `kits/` and two plugin ZIPs in `kits/plugins/`. Each plugin wraps the exact files of its corresponding Skill under `skills/kimjang/` with the MIT license, a README and the host manifest. Codex uses [Agent Plugins](https://developers.openai.com/plugins/build/plugins) at `plugin.json`. Claude Code uses [its manifest](https://code.claude.com/docs/en/plugins-reference) at `.claude-plugin/plugin.json`. Building only writes local archives.
+Each ZIP in [kits/plugins/](kits/plugins/) wraps the corresponding [standalone Skill](kits/) with a README, the MIT license and a [Codex](https://developers.openai.com/plugins/build/plugins) or [Claude Code](https://code.claude.com/docs/en/plugins-reference) manifest.
 
-For development installs from a checkout, `python scripts/install_skill.py --agent codex` or `--agent claude-code` installs the source Skill with both CLIs. Configure the local runtime dependencies separately.
+For a development install, run `python scripts/install_skill.py --agent codex` or use `--agent claude-code`. The source Skill requires local CLI dependencies.
 
-## Maintain the site
+### Maintain the site
 
-The static site opens locally in English. It also supports Korean, Simplified Chinese, Japanese, Brazilian Portuguese, Spanish, Russian, French and German. Follow the [website guide](website/README.md) for translation and browser checks.
+Edit the [website sources](website/README.md) and [examples](examples/). GitHub Pages serves the generated files in `docs/`.
 
 ```sh
 python scripts/build_site.py
 python scripts/build_site.py --check
 ```
 
-After editing a Skill, CLI, schema, license or example, run `python scripts/build_site.py --refresh-tools` before checking. This rebuilds both Skills and both plugin archives, compares CLI output across the source and packaged runtimes and updates the rendered transcripts. The build uses only this repository. Include generated files with the corresponding source changes.
+After changing a Skill, CLI, schema, license or example, run `python scripts/build_site.py --refresh-tools` before `--check`. Commit the updated packages, CLI transcripts and site files with their sources.
 
-The GitHub Pages publishing source is the `docs/` directory on the selected branch. The build does not change repository settings.
-
-## Run tests
+### Run tests
 
 ```sh
 python -m unittest discover -s tests -v
@@ -93,4 +154,10 @@ npm test --prefix cli/node
 node --test tests/tutorials.test.cjs
 ```
 
-The Python suite exercises both CLIs, parity, release packages, documentation, translations and a clean site build. [Versioning](CHANGELOG.md#compatibility) keeps the specification and tool releases independent.
+The Python suite checks CLI parity, packages, translations and a clean site build. The [specification and tools](CHANGELOG.md#compatibility) have independent release cycles.
+
+---
+
+Kimjang (김장) is the Korean tradition of making and sharing kimchi together. The project takes its name from the way people bring different skills to the same task.
+
+[MIT License](LICENSE) · [Kimjang contributors](https://github.com/kuimoani/Kimjang/graphs/contributors)
