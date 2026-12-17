@@ -18,10 +18,10 @@ rules:
   - Before the first agent prompt on each page, explain once how the two Skill invocations differ.
   - Explain the YAML fields below each sample and link to the field reference.
   - Address software engineers using AI coding agents. Explain context loss, competing specifications, the requirements SSOT and replaceable implementations in Concepts.
-  - Teach Kimjang through four tutorials in order, a to-do list, Flappy Cat, a small pixel painting tool and an original short survival game.
+  - Teach Kimjang through a to-do list, Flappy Cat, a small pixel painting tool, a short survival game and a Pomodoro timer, in that order.
   - In the survival game, let players move while attacks fire automatically. Collecting enough gems pauses combat and the survival clock until the player chooses faster attacks or more simultaneous targets.
   - Compare both upgrades with the same time window and enemy availability in the advanced tutorial.
-  - Add one learning objective per tutorial. Distinguish tutorial difficulty from the maturity of a specification. Keep two apps and two games playable independently.
+  - Add one learning objective per tutorial. Distinguish tutorial difficulty from the maturity of a specification. Keep each tutorial playable independently.
   - Present consistency across models as a design goal until measured.
   - Write each HTML page for direct entry. Keep examples local to their page, remove references to retired demos and link necessary cross-page references to their source.
   - Illustrate incremental development with an image and playable iterations showing how requirements change.
@@ -39,7 +39,7 @@ rules:
   - Use a diagram and linked technical terms in Concepts to show how a shared specification guides multiple implementations.
   - Compare equivalent Markdown and YAML specifications side by side.
   - Use the Examples page only as a gallery. Each card opens a dedicated page with every stage and result visible in order. Never use tabs or disclosure controls to navigate the stages.
-  - Before step one in each of the four examples, give Skill installation its own Requirements section. Distinguish developing locally from trying the embedded demo.
+  - Before step one in each example, give Skill installation its own Requirements section. Distinguish developing locally from trying the embedded demo.
   - Keep tutorial numbers and difficulty labels without app or game categories. Omit redundant page and section labels.
   - Keep Pages and its downloads in sync with user-facing changes.
   - Stage only the selected site for publication. Keep other versions in the workspace for comparison and do not publish them with the selected version.
@@ -55,6 +55,10 @@ rules:
   - Keep detailed kjlint usage in a linked reference with actual output for full checks, feature selection, maturity targets and combined flags.
   - Keep Skill downloads limited to what users need to apply Kimjang. Exclude the development workspace, alternate sites and contributor files.
 cases:
+  - name: Resume an older timer in a new conversation
+    given: Both timers were created for 25 minutes. The shared requirement is now 50 minutes and only one timer has been updated.
+    when: A reader chooses which duration to use when changing the older timer's reset behavior.
+    then: Show the effect on that timer without changing the other app, the shared requirement or either creation Snapshot.
   - name: Follow an external reference
     given: A reader is viewing the documentation.
     when: They follow an external technical reference.

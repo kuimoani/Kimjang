@@ -84,6 +84,30 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
             await click('[data-rule=A]');assert.ok((await text('#reports')).includes('PASS'));
           }else if(name==='pixel.html'){
             await click('[data-pick=cell]');assert.ok((await text('#checks')).includes('PASS'));await click('[data-pick=stroke]');assert.ok((await text('#checks')).includes('FAIL'));
+          }else if(name==='pomodoro.html'){
+            const digits=id=>text('#'+id+' [role=timer]');
+            const snapshot=await text('.pomo-diff');
+            const spec=await text('pre#base');
+            assert.ok(spec.includes('50:00'));
+            assert.equal(await digits('Prototype'),'25:00');
+            await click('#Prototype [data-skip]');
+            assert.equal(await digits('Prototype'),'05:00');
+            await click('#Prototype [data-reset]');
+            assert.equal(await digits('Prototype'),'25:00');
+            assert.equal(await digits('Orbit'),'50:00');
+            assert.equal(await digits('Bar'),'25:00');
+            for(const minutes of ['50','25']){
+              await click('[data-choice="'+minutes+'"]');
+              assert.equal(await text('#Bar [data-toggle]'),msg('sky27'));
+              await click('#Bar [data-skip]');
+              await click('#Bar [data-reset]');
+              assert.equal(await digits('Bar'),minutes+':00');
+              assert.equal(await text('#Bar [data-toggle]'),msg('sky27'));
+              assert.equal(await digits('Orbit'),'50:00');
+              assert.equal(await text('#Orbit [data-toggle]'),msg('pomoStart'));
+              assert.equal(await text('.pomo-diff'),snapshot);
+              assert.equal(await text('pre#base'),spec);
+            }
           }else if(name==='grove.html'){
             await click('[data-count="1"]');assert.equal(await text('#fast b'),'4');assert.equal(await text('#extra b'),'3');
             await click('[data-count="2"]');assert.equal(await text('#extra b'),'6');

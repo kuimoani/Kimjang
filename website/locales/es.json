@@ -768,8 +768,8 @@
     "text": "Consulta los campos de YAML →"
   },
   "examples01": {
-    "source": "6b0bb47b9ae3c69f",
-    "text": "Prueba Kimjang en cuatro proyectos, desde una lista de tareas hasta un juego de supervivencia."
+    "source": "fe24f3c49a80856b",
+    "text": "Prueba aplicaciones y juegos para aprender a definir requisitos y retomar versiones anteriores con Kimjang."
   },
   "examples02": {
     "source": "3356d421f3305814",
@@ -792,16 +792,16 @@
     "text": "Un brote brillante que lucha contra las sombras en un bosque"
   },
   "examples07": {
-    "source": "b70d049f5ab7a254",
-    "text": "Aprende Kimjang con cuatro ejemplos"
+    "source": "3a1fb94d5d4c86d0",
+    "text": "Aprende Kimjang con ejemplos"
   },
   "examples08": {
-    "source": "efc8a60111fdfd69",
-    "text": "Si dos versiones cumplen los requisitos, ¿cómo eliges una? Prueba ambas y convierte las diferencias que te importen en reglas y pruebas."
+    "source": "553aacd602f806ae",
+    "text": "¿Cómo eliges entre dos versiones que funcionan bien? Cuando vuelves a una de ellas, ¿qué requisitos nuevos debes aplicar?"
   },
   "examples09": {
-    "source": "4e40d76daba72652",
-    "text": "Empieza por Tareas de hoy. Puedes probar los cuatro ejemplos aquí sin instalar nada. Para crearlos en tu proyecto, usa <a href=\"installation.html#skills\">Kimjang Skill</a>."
+    "source": "9826001b2d57abb4",
+    "text": "Empieza por las tareas de hoy. Puedes probar todos los ejemplos sin instalar nada. Para desarrollarlos, usa <a href=\"installation.html#skills\">Kimjang Skill</a>."
   },
   "examples10": {
     "source": "fce8e4d3ee345198",
@@ -2782,5 +2782,105 @@
   "kjlintDiff": {
     "source": "e08e66b5ea7c4c5e",
     "text": "Al principio, el gato solo subía con un clic. Con <code>--compare</code> puedes ver cuándo se añadió la barra espaciadora. La opción <code>--advice</code> señala reglas repetidas y ejemplos con la misma entrada y resultados esperados distintos dentro de una función. Las diferencias y sugerencias por sí solas no hacen que falle la comprobación."
+  },
+  "pomoTag": {
+    "source": "6d006d36abdcf291",
+    "text": "05　Práctica"
+  },
+  "pomoSummary": {
+    "source": "4e0188da2bad9104",
+    "text": "Cambiaste el tiempo de concentración a 50 minutos, pero un temporizador sigue empezando en 25. Compara las versiones en un chat nuevo y decide qué cambiar."
+  },
+  "pomoLink": {
+    "source": "78414936dbef4e6c",
+    "text": "Comparar temporizadores →"
+  },
+  "pomoIntro": {
+    "source": "4feff52af1aa520a",
+    "text": "Un temporizador Pomodoro alterna períodos de concentración y descanso. Imagina que creaste dos diseños y solo actualizaste uno. Días después, ¿qué tienes que explicarle a la IA para retomar el otro en un chat nuevo?"
+  },
+  "pomoFocus": {
+    "source": "2f4a31aaf5bcafa6",
+    "text": "Concentración"
+  },
+  "pomoRest": {
+    "source": "5c75df710af3f2ee",
+    "text": "Descanso"
+  },
+  "pomoFirst": {
+    "source": "5c116ef0bd5088a8",
+    "text": "Define solo el tiempo de concentración"
+  },
+  "pomoBuild": {
+    "source": "d6b2b466de47cb7e",
+    "text": "Crea un temporizador Pomodoro para el navegador. Fija la concentración en 25 minutos y probemos descansos de 5 minutos. Haz dos versiones que muestren el tiempo restante, Orbit con un círculo y Bar con una barra. Al reiniciar, vuelve a mostrar el tiempo completo de concentración."
+  },
+  "pomoTrial": {
+    "source": "304621f6b957395d",
+    "text": "Ambas empiezan así. Inicia el temporizador, cambia al descanso y reinicia. Los 25 minutos de concentración ya están decididos. El descanso de 5 minutos es provisional y queda fuera de la especificación."
+  },
+  "pomoSecond": {
+    "source": "caaefc38126569c6",
+    "text": "Alarga la sesión en una sola versión"
+  },
+  "pomoChange": {
+    "source": "f848610c887457ee",
+    "text": "El descanso empieza justo cuando consigo concentrarme. A partir de ahora, las sesiones serán de 50 minutos. Por ahora cambia solo Orbit."
+  },
+  "pomoRoot": {
+    "source": "45fa0f0ec4ca089a",
+    "text": "La IA registra el cambio en el <code>project.yml</code> de la raíz y solo modifica Orbit. Volver a abrir Bar no cambia la duración a 50 minutos."
+  },
+  "pomoThird": {
+    "source": "9fa729ab7a8cd9c3",
+    "text": "¿Cómo recuperas el contexto en otro chat?"
+  },
+  "pomoChat": {
+    "source": "ad41fe7f3e21ae11",
+    "text": "Abre un chat nuevo en el mismo proyecto. Pide a la IA que revise ambas versiones antes de editar los archivos."
+  },
+  "pomoCheck": {
+    "source": "01cc3f361b478756",
+    "text": "Compara las especificaciones originales de Orbit y Bar con la actual. Reinicia cada temporizador y comprueba cuántos minutos aparecen. No cambies nada todavía."
+  },
+  "pomoSnapshot": {
+    "source": "8021162d85762d72",
+    "text": "Cada versión guarda un Snapshot, una copia de la especificación al crearla. La tabla compara ambos Snapshots con la especificación de la raíz y el resultado de reiniciar cada temporizador."
+  },
+  "pomoActual": {
+    "source": "00fa62c317da78ef",
+    "text": "Al reiniciar"
+  },
+  "pomoReason": {
+    "source": "f022bbf74f2e917a",
+    "text": "Si solo miramos las especificaciones, parece que ambos deben pasar de 25 a 50 minutos. Orbit ya está actualizado. Solo Bar sigue en 25."
+  },
+  "pomoFourth": {
+    "source": "51d741384180bf6d",
+    "text": "¿Desde cuántos minutos debe reiniciarse Bar?"
+  },
+  "pomoEdit": {
+    "source": "a0afe43be398c379",
+    "text": "En Bar, haz que al reiniciar empiece la siguiente sesión de inmediato, sin tener que pulsar otra vez el botón de inicio."
+  },
+  "pomoAsk": {
+    "source": "42acc95910dee895",
+    "text": "La IA pregunta «Bar sigue usando 25 minutos y la especificación actual indica 50. ¿Qué duración debe tener la sesión al reiniciar?». Elige una opción y reinicia ambos temporizadores."
+  },
+  "pomoKeep": {
+    "source": "327026d1b271343f",
+    "text": "Mantener 25 minutos"
+  },
+  "pomoApply": {
+    "source": "bf7e76bbc0245541",
+    "text": "Aplicar los 50 minutos actuales"
+  },
+  "pomoEnd": {
+    "source": "7d7e970de3d68c9f",
+    "text": "Tu elección solo cambia Bar. Orbit y la especificación de la raíz siguen igual. Ambos Snapshots conservan los 25 minutos iniciales."
+  },
+  "pomoStart": {
+    "source": "b1f28cd21af730b2",
+    "text": "Iniciar"
   }
 }

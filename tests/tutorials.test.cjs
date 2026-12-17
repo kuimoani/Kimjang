@@ -3,6 +3,46 @@ const assert = require('node:assert/strict');
 const {Notepad, runCase, configure, verify} = require('../docs/ko/assets/notepad.js');
 const paint = require('../docs/assets/pixel.js');
 const game = require('../docs/assets/grove.js');
+const Pomodoro = require('../docs/assets/pomodoro.js');
+
+test('A Pomodoro session can pause, cross a break and resume after delayed ticks', () => {
+  let now = 0;
+  const timer = new Pomodoro(25, () => now);
+  timer.toggle();
+  now += 2000;
+  timer.toggle();
+  assert.equal(timer.display, '24:58');
+  now += 9000;
+  timer.tick();
+  assert.equal(timer.display, '24:58');
+  timer.toggle();
+  now += 1498000;
+  timer.tick();
+  assert.equal(timer.rest, true);
+  assert.equal(timer.display, '05:00');
+  now += 301000;
+  timer.tick();
+  assert.equal(timer.rest, false);
+  assert.equal(timer.display, '24:59');
+});
+
+test('Only the selected timer starts immediately on reset', () => {
+  let now = 0;
+  const orbit = new Pomodoro(50, () => now);
+  const bar = new Pomodoro(25, () => now);
+  for (const minutes of [25, 50, 25]) {
+    bar.choose(minutes);
+    now += 7000;
+    bar.tick();
+    assert.equal(bar.display, (minutes - 1) + ':53');
+    bar.reset();
+    assert.equal(bar.running, true);
+    assert.equal(bar.display, minutes + ':00');
+    orbit.reset();
+    assert.equal(orbit.running, false);
+    assert.equal(orbit.display, '50:00');
+  }
+});
 
 test('A temporary note disappears, an explicitly saved note can be recovered', () => {
   const first = new Notepad('temporary');

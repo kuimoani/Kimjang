@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Exemples interactifs · Kimjang</title>
-<meta name="description" content="Essayez Kimjang sur quatre projets, de la liste de tâches au jeu de survie.">
+<meta name="description" content="Essayez des applications et des jeux pour apprendre à définir vos exigences et à reprendre une ancienne version avec Kimjang.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
 <link rel="stylesheet" href="../assets/edition.css">
 <script defer src="assets/common.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/pomodoro.css">
 <link rel="alternate" hreflang="en" href="../en/examples.html">
 <link rel="alternate" hreflang="ko" href="../ko/examples.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/examples.html">
@@ -47,6 +48,7 @@
 <a href="sky.html">Flappy Cat</a>
 <a href="pixel.html">Dessin en pixels</a>
 <a href="grove.html">Sprout Guard</a>
+<a href="pomodoro.html">Pomodoro Timer</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">Versions dans outputs/</a>
@@ -72,14 +74,17 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <div class="examples-hub">
-<div class="intro overview"><div><h1>Découvrir Kimjang en quatre exemples</h1>
-<p>Deux versions fonctionnent. Comment les départager ? Essayez-les, puis traduisez les différences qui comptent en règles et en tests.</p>
-<p class="note">Commencez par les tâches du jour. Les quatre démos fonctionnent ici sans installation. Pour les recréer, utilisez le <a href="installation.html#skills">Skill Kimjang</a>.</p></div><img src="../assets/iteration.png" width="360" height="240" alt="Créez deux versions à partir d’une seule spécification. Améliorez celle que vous préférez et enregistrez le comportement que vous souhaitez obtenir."></div>
+<div class="intro overview"><div><h1>Apprendre Kimjang par l’exemple</h1>
+<p>Comment choisir entre deux versions qui fonctionnent bien ? Si vous reprenez l’une d’elles plus tard, quelles nouvelles exigences faut-il appliquer ?</p>
+<p class="note">Commencez par les tâches du jour. Tous les exemples fonctionnent sans installation. Pour les développer, utilisez <a href="installation.html#skills">Kimjang Skill</a>.</p></div><img src="../assets/iteration.png" width="360" height="240" alt="Créez deux versions à partir d’une seule spécification. Améliorez celle que vous préférez et enregistrez le comportement que vous souhaitez obtenir."></div>
 <div class="pair discover course">
 <a class="card" href="tasks.html"><div class="art list-art"><img src="../assets/choices.svg" alt="Deux listes avec des éléments cochés, situés à des positions différentes."></div><div class="copy"><div class="tag">01　Débutant</div><h2>Tâches du jour</h2><p>Les tâches terminées doivent-elles rester à leur place ou passer en bas de la liste ? Une seule règle de tri détermine quelle version réussit le test.</p><span class="link">Choisir l’ordre des tâches →</span></div></a>
 <a class="card" href="sky.html"><div class="art"><img src="../assets/flappy-cat.png" alt="Un chat avec des ailes"></div><div class="copy"><div class="tag">02　Bases</div><h2>Flappy Cat</h2><p>Comment tester « un peu plus haut » ? Comparez deux commandes de vol et choisissez à quelle vitesse le chat doit remonter après un clic en pleine chute.</p><span class="link">Comparer les vitesses de montée →</span></div></a>
 <a class="card" href="pixel.html"><div class="art pixel-art"><img src="../assets/pixel.svg" alt="Une fraise en pixels et un crayon sur une grille."></div><div class="copy"><div class="tag">03　Intermédiaire</div><h2>Dessin en pixels</h2><p>Tracez une ligne et cliquez sur Annuler. Combien de cases doivent retrouver leur couleur d’origine ? Consignez les gestes et le résultat attendu dans un scénario.</p><span class="link">Dessiner en pixels →</span></div></a>
 <a class="card" href="grove.html"><div class="art grove-art"><img src="../assets/grove.svg" alt="Une pousse lumineuse qui lutte contre les ombres dans une forêt."></div><div class="copy"><div class="tag">04　Avancé</div><h2>Sprout Guard</h2><p>Attaquer plus vite ou toucher plusieurs ennemis à la fois ? Faites varier uniquement le nombre d’ennemis pour comparer les améliorations.</p><span class="link">Survivre 30 secondes →</span></div></a>
+<a class="card pomo-card" href="pomodoro.html">
+<div class="art" aria-hidden="true"><span>25:00</span>→<span>50:00</span></div>
+<div class="copy"><div class="tag">05　En pratique</div><h2>Pomodoro Timer</h2><p>Vous avez porté la durée à 50 minutes, mais un minuteur démarre toujours à 25. Comparez les versions dans une nouvelle conversation et décidez quoi modifier.</p><span class="link">Comparer les minuteurs →</span></div></a>
 </div></div>
 <!-- pager -->
 <div class="next"><a href="concepts.html">← Concepts</a><a href="tasks.html">Tâches du jour →</a></div>

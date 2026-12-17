@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Pomodoro Timer · Kimjang</title>
+<meta name="description" content="{{pomoSummary}}">
+<link rel="icon" href="assets/mark.svg">
+
+<link rel="stylesheet" href="assets/book.css">
+<link rel="stylesheet" href="assets/edition.css">
+<script defer src="assets/common.js"></script>
+
+<script defer src="assets/pomodoro.js"></script>
+<link rel="stylesheet" href="assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="assets/documentation.css">
+<link rel="stylesheet" href="assets/pomodoro.css">
+</head>
+<body>
+<a href="#article" class="skip">{{nav17}}</a>
+<!-- header --><!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu --><!-- /menu -->
+<div id="article" class="doc-body">
+<article class="essay focus"><div class="intro"><div class="tag">{{pomoTag}}</div><h1>Pomodoro Timer</h1>
+<p>{{pomoIntro}}</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>{{installation02}}</h2>
+<p>{{tasks03}}</p>
+<p>{{tasks04}}</p>
+</section>
+<section id="generate">
+<div class="tag">01　Generate</div>
+<h2>{{pomoFirst}}</h2>
+<div class="agent-prompt"><blockquote>{{pomoBuild}}</blockquote></div>
+<p>{{pomoTrial}}</p>
+<div class="pomo-clock" id="Prototype" data-minutes="25">
+<strong>Prototype</strong>
+<div class="pomo-dial"><span data-phase>{{pomoFocus}}</span><span role="timer">25:00</span></div>
+<div class="pomo-buttons">
+<button data-toggle data-start="{{pomoStart}}" data-pause="{{sky27}}">{{pomoStart}}</button>
+<button data-reset>{{quickstart51}}</button>
+</div>
+<button data-skip data-rest="{{pomoRest}}" data-focus="{{pomoFocus}}">{{pomoRest}}</button>
+</div>
+</section>
+<section id="evolve">
+<div class="tag">02　Capture · Evolve</div>
+<h2>{{pomoSecond}}</h2>
+<div class="agent-prompt"><blockquote>{{pomoChange}}</blockquote></div>
+<p>{{pomoRoot}}</p>
+<div class="code"><div>project.yml<button data-copy>{{installation22}}</button></div><pre id="base"><!-- example:pomodoro --></pre></div>
+</section>
+<section id="compare">
+<div class="tag">03　Spec Diff</div>
+<h2>{{pomoThird}}</h2>
+<p>{{pomoChat}}</p>
+<div class="agent-prompt"><blockquote>{{pomoCheck}}</blockquote></div>
+<p>{{pomoSnapshot}}</p>
+<table class="pomo-diff">
+<thead><tr><th>Output</th><th>Snapshot</th><th>project.yml</th><th>{{pomoActual}}</th></tr></thead>
+<tbody><tr><th>Orbit</th><td>25:00</td><td>50:00</td><td>50:00</td></tr>
+<tr><th>Bar</th><td>25:00</td><td>50:00</td><td><b>25:00</b></td></tr></tbody>
+</table>
+<p>{{pomoReason}}</p>
+</section>
+<section id="scope">
+<div class="tag">04　Evolve</div>
+<h2>{{pomoFourth}}</h2>
+<div class="agent-prompt"><blockquote>{{pomoEdit}}</blockquote></div>
+<p>{{pomoAsk}}</p>
+<div class="pomo-options"><button data-choice="25" aria-pressed="false">{{pomoKeep}}</button><button data-choice="50" aria-pressed="false">{{pomoApply}}</button></div>
+<div class="pomo-pair">
+<div class="pomo-clock" id="Orbit" data-minutes="50">
+<strong>Orbit</strong>
+<div class="pomo-dial"><span data-phase>{{pomoFocus}}</span><span role="timer">50:00</span></div>
+<div class="pomo-buttons">
+<button data-toggle data-start="{{pomoStart}}" data-pause="{{sky27}}">{{pomoStart}}</button>
+<button data-reset>{{quickstart51}}</button>
+</div>
+<button data-skip data-rest="{{pomoRest}}" data-focus="{{pomoFocus}}">{{pomoRest}}</button>
+</div>
+<div class="pomo-clock" id="Bar" data-minutes="25">
+<strong>Bar</strong>
+<div class="pomo-dial"><span data-phase>{{pomoFocus}}</span><span role="timer">25:00</span></div>
+<div class="pomo-buttons">
+<button data-toggle data-start="{{pomoStart}}" data-pause="{{sky27}}">{{pomoStart}}</button>
+<button data-reset>{{quickstart51}}</button>
+</div>
+<button data-skip data-rest="{{pomoRest}}" data-focus="{{pomoFocus}}">{{pomoRest}}</button>
+</div>
+</div>
+<p>{{pomoEnd}}</p>
+</section>
+</article>
+<!-- pager --><!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="assets/LICENSE.txt">MIT License</a><a href="#main">{{nav18}}</a></div></footer>
+</body>
+</html>

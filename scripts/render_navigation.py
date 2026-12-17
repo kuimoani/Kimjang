@@ -27,7 +27,7 @@ GROUPS = [
     ("Concepts", []),  # Populated from chapter headings in reading order.
     ("Examples", [
         ("examples", "nav05"), ("tasks", "nav06"), ("sky", "Flappy Cat"),
-        ("pixel", "nav07"), ("grove", "nav08"),
+        ("pixel", "nav07"), ("grove", "nav08"), ("pomodoro", "Pomodoro Timer"),
     ]),
     ("Guides", [
         ("outputs", "nav09"),

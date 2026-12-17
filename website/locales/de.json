@@ -768,8 +768,8 @@
     "text": "Siehe die Referenz zu den YAML-Feldern →"
   },
   "examples01": {
-    "source": "6b0bb47b9ae3c69f",
-    "text": "Probieren Sie Kimjang an vier Projekten aus, von der Aufgabenliste bis zum Überlebensspiel."
+    "source": "fe24f3c49a80856b",
+    "text": "Probiere Apps und Spiele aus und lerne, wie du mit Kimjang Anforderungen festhältst und an älteren Versionen weiterarbeitest."
   },
   "examples02": {
     "source": "3356d421f3305814",
@@ -792,16 +792,16 @@
     "text": "Ein leuchtender Keimling wehrt sich im Wald gegen Schatten."
   },
   "examples07": {
-    "source": "b70d049f5ab7a254",
-    "text": "Kimjang in vier Beispielen"
+    "source": "3a1fb94d5d4c86d0",
+    "text": "Kimjang an Beispielen lernen"
   },
   "examples08": {
-    "source": "efc8a60111fdfd69",
-    "text": "Beide Versionen funktionieren. Wie entscheiden Sie sich? Probieren Sie beide aus und halten Sie die entscheidenden Unterschiede in Regeln und Tests fest."
+    "source": "553aacd602f806ae",
+    "text": "Wie entscheidest du dich zwischen zwei funktionierenden Versionen? Welche neuen Anforderungen übernimmst du, wenn du später an einer alten Version weiterarbeitest?"
   },
   "examples09": {
-    "source": "4e40d76daba72652",
-    "text": "Beginnen Sie mit den heutigen Aufgaben. Alle vier Demos laufen hier ohne Installation. Zum Nachbauen verwenden Sie den <a href=\"installation.html#skills\">Kimjang Skill</a>."
+    "source": "9826001b2d57abb4",
+    "text": "Beginne mit den heutigen Aufgaben. Alle Beispiele laufen ohne Installation. Für die eigene Entwicklung nutze den <a href=\"installation.html#skills\">Kimjang Skill</a>."
   },
   "examples10": {
     "source": "fce8e4d3ee345198",
@@ -2782,5 +2782,105 @@
   "kjlintDiff": {
     "source": "e08e66b5ea7c4c5e",
     "text": "Anfangs stieg die Katze nur per Mausklick auf. Mit <code>--compare</code> siehst du, wo die Leertaste hinzugekommen ist. Mit <code>--advice</code> findest du innerhalb einer Funktion doppelte Regeln und Beispiele mit derselben Eingabe, aber unterschiedlichen erwarteten Ergebnissen. Unterschiede und Hinweise allein führen zu keinem Fehler."
+  },
+  "pomoTag": {
+    "source": "6d006d36abdcf291",
+    "text": "05　Praxis"
+  },
+  "pomoSummary": {
+    "source": "4e0188da2bad9104",
+    "text": "Du hast die Fokuszeit auf 50 Minuten verlängert, aber ein Timer startet noch bei 25. Vergleiche beide Versionen in einem neuen Chat und entscheide, was sich ändern soll."
+  },
+  "pomoLink": {
+    "source": "78414936dbef4e6c",
+    "text": "Timer vergleichen →"
+  },
+  "pomoIntro": {
+    "source": "4feff52af1aa520a",
+    "text": "Ein Pomodoro-Timer wechselt zwischen Fokuszeiten und Pausen. Stell dir vor, du hast zwei Varianten entwickelt und nur eine aktualisiert. Was musst du der KI erklären, wenn du Tage später in einem neuen Chat an der anderen weiterarbeitest?"
+  },
+  "pomoFocus": {
+    "source": "2f4a31aaf5bcafa6",
+    "text": "Fokus"
+  },
+  "pomoRest": {
+    "source": "5c75df710af3f2ee",
+    "text": "Erholung"
+  },
+  "pomoFirst": {
+    "source": "5c116ef0bd5088a8",
+    "text": "Lege zunächst nur die Fokuszeit fest"
+  },
+  "pomoBuild": {
+    "source": "d6b2b466de47cb7e",
+    "text": "Erstelle einen Pomodoro-Timer für den Browser. Die Fokuszeit beträgt 25 Minuten. Für Pausen probieren wir erst mal 5 Minuten aus. Zeig die Restzeit in zwei Versionen an, in Orbit als Ring und in Bar als Balken. Beim Zurücksetzen soll wieder die volle Fokuszeit erscheinen."
+  },
+  "pomoTrial": {
+    "source": "304621f6b957395d",
+    "text": "So funktionieren anfangs beide Versionen. Starte den Timer, wechsle zur Erholung und setze ihn zurück. Die 25 Minuten Fokuszeit stehen fest. Die 5 Minuten Pause sind ein Versuch und stehen daher nicht in der Spezifikation."
+  },
+  "pomoSecond": {
+    "source": "caaefc38126569c6",
+    "text": "Verlängere die Fokuszeit in einer Version"
+  },
+  "pomoChange": {
+    "source": "f848610c887457ee",
+    "text": "Kaum bin ich konzentriert, beginnt schon die Pause. Ab jetzt sollen Fokuszeiten 50 Minuten dauern. Ändere vorerst nur Orbit."
+  },
+  "pomoRoot": {
+    "source": "45fa0f0ec4ca089a",
+    "text": "Die KI hält die Änderung in der <code>project.yml</code> im Projektstamm fest und ändert nur Orbit. Wenn du Bar wieder öffnest, wechselt der Timer nicht automatisch auf 50 Minuten."
+  },
+  "pomoThird": {
+    "source": "9fa729ab7a8cd9c3",
+    "text": "Wie findest du in einem neuen Chat den letzten Stand heraus?"
+  },
+  "pomoChat": {
+    "source": "ad41fe7f3e21ae11",
+    "text": "Öffne im selben Projekt einen neuen Chat. Bitte die KI, beide Versionen zu prüfen, bevor sie Dateien bearbeitet."
+  },
+  "pomoCheck": {
+    "source": "01cc3f361b478756",
+    "text": "Vergleiche die ursprünglichen Spezifikationen von Orbit und Bar mit der aktuellen. Setze beide Timer zurück und prüfe, wie viele Minuten sie anzeigen. Ändere noch nichts."
+  },
+  "pomoSnapshot": {
+    "source": "8021162d85762d72",
+    "text": "Jede Version enthält einen Snapshot, eine Kopie der Spezifikation zum Zeitpunkt der Erstellung. Die Tabelle zeigt beide Snapshots, die aktuelle Spezifikation im Projektstamm und die Anzeige nach dem Zurücksetzen."
+  },
+  "pomoActual": {
+    "source": "00fa62c317da78ef",
+    "text": "Nach dem Zurücksetzen"
+  },
+  "pomoReason": {
+    "source": "f022bbf74f2e917a",
+    "text": "Nach den Spezifikationen müssten beide Timer von 25 auf 50 Minuten wechseln. Orbit ist aber schon aktualisiert. Nur Bar steht noch auf 25."
+  },
+  "pomoFourth": {
+    "source": "51d741384180bf6d",
+    "text": "Mit welcher Dauer soll Bar neu starten?"
+  },
+  "pomoEdit": {
+    "source": "a0afe43be398c379",
+    "text": "Starte in Bar die nächste Fokuszeit direkt nach dem Zurücksetzen, damit ich nicht noch mal auf Start drücken muss."
+  },
+  "pomoAsk": {
+    "source": "42acc95910dee895",
+    "text": "Die KI fragt „Bar läuft noch 25 Minuten, in der aktuellen Spezifikation stehen 50. Welche Dauer soll nach dem Zurücksetzen gelten?“ Wähle eine Dauer und setze beide Timer zurück."
+  },
+  "pomoKeep": {
+    "source": "327026d1b271343f",
+    "text": "25 Minuten beibehalten"
+  },
+  "pomoApply": {
+    "source": "bf7e76bbc0245541",
+    "text": "50 Minuten übernehmen"
+  },
+  "pomoEnd": {
+    "source": "7d7e970de3d68c9f",
+    "text": "Deine Wahl ändert nur Bar. Orbit und die Spezifikation im Projektstamm bleiben gleich. Beide Snapshots enthalten weiterhin die ursprünglichen 25 Minuten."
+  },
+  "pomoStart": {
+    "source": "b1f28cd21af730b2",
+    "text": "Start"
   }
 }

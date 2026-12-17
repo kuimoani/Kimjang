@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Pomodoro Timer · Kimjang</title>
+<meta name="description" content="Vous avez porté la durée à 50 minutes, mais un minuteur démarre toujours à 25. Comparez les versions dans une nouvelle conversation et décidez quoi modifier.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<script defer src="assets/common.js"></script>
+
+<script defer src="../assets/pomodoro.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/pomodoro.css">
+<link rel="alternate" hreflang="en" href="../en/pomodoro.html">
+<link rel="alternate" hreflang="ko" href="../ko/pomodoro.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/pomodoro.html">
+<link rel="alternate" hreflang="ja" href="../ja/pomodoro.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/pomodoro.html">
+<link rel="alternate" hreflang="es" href="../es/pomodoro.html">
+<link rel="alternate" hreflang="ru" href="../ru/pomodoro.html">
+<link rel="alternate" hreflang="fr" href="../fr/pomodoro.html">
+<link rel="alternate" hreflang="de" href="../de/pomodoro.html">
+<link rel="alternate" hreflang="x-default" href="../en/pomodoro.html">
+</head>
+<body>
+<a href="#article" class="skip">Aller au contenu</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.2 · Changelog">v0.2</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choisir la langue"><option value="en" lang="en" data-page="../en/pomodoro.html">English</option><option value="ko" lang="ko" data-page="../ko/pomodoro.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pomodoro.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pomodoro.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pomodoro.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pomodoro.html">Español</option><option value="ru" lang="ru" data-page="../ru/pomodoro.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pomodoro.html" selected>Français</option><option value="de" lang="de" data-page="../de/pomodoro.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Sommaire">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">IA et rôle de la spécification</a>
+<a href="concepts.html#iteration">Développement incrémental</a>
+<a href="concepts.html#markdown-and-yaml">Markdown et YAML</a>
+<a href="concepts.html#maturity">Maturité et vérification</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">Tous les exemples</a>
+<a href="tasks.html">Tâches du jour</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Dessin en pixels</a>
+<a href="grove.html">Sprout Guard</a>
+<a href="pomodoro.html" aria-current="page">Pomodoro Timer</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Versions dans outputs/</a>
+<a href="guides.html#compare">Comparer les versions</a>
+<a href="guides.html#existing">Sur un projet existant</a>
+<a href="guides.html#handoff">Reprendre dans un autre chat</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Structure de project.yml</a>
+<a href="spec.html#maturity">Maturité par fonctionnalité</a>
+<a href="spec.html#yaml-fields">Champs YAML</a>
+<a href="spec.html#files">Fichiers et références</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="essay focus"><div class="intro"><div class="tag">05　En pratique</div><h1>Pomodoro Timer</h1>
+<p>Un minuteur Pomodoro alterne travail et pauses. Vous avez créé deux variantes et mis à jour une seule. Quelques jours plus tard, que devez-vous expliquer à l’IA pour reprendre l’autre dans une nouvelle conversation ?</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Installer le Skill Kimjang</h2>
+<p>Pour développer cet exemple, <a href="installation.html#skills">installez le Skill Kimjang</a> dans Codex ou Claude Code et préparez <a href="installation.html#runtime">Node.js ou Python</a> pour la validation. Ouvrez une discussion dans un projet vide et envoyez les demandes dans l’ordre.</p>
+<p>Vous pouvez essayer les exemples présentés sur cette page, sans avoir besoin de installer quoi que ce soit.</p>
+</section>
+<section id="generate">
+<div class="tag">01　Generate</div>
+<h2>Fixez seulement la durée du travail</h2>
+<div class="agent-prompt"><blockquote>Crée un minuteur Pomodoro pour le navigateur. Fixons le travail à 25 minutes et essayons des pauses de 5 minutes. Fais deux versions pour afficher le temps restant, Orbit avec un cercle et Bar avec une barre. La réinitialisation doit rétablir la durée complète de travail.</blockquote></div>
+<p>Les deux versions démarrent ainsi. Lancez le minuteur, passez au repos puis réinitialisez-le. Les 25 minutes de travail sont acquises. Les 5 minutes de repos restent à l’essai et ne figurent donc pas dans la spécification.</p>
+<div class="pomo-clock" id="Prototype" data-minutes="25">
+<strong>Prototype</strong>
+<div class="pomo-dial"><span data-phase>Travail</span><span role="timer">25:00</span></div>
+<div class="pomo-buttons">
+<button data-toggle data-start="Démarrer" data-pause="Pause">Démarrer</button>
+<button data-reset>↺ Réinitialiser</button>
+</div>
+<button data-skip data-rest="Repos" data-focus="Travail">Repos</button>
+</div>
+</section>
+<section id="evolve">
+<div class="tag">02　Capture · Evolve</div>
+<h2>Allongeons la séance dans une seule version</h2>
+<div class="agent-prompt"><blockquote>La pause commence juste quand j’arrive à me concentrer. Passons désormais à 50 minutes de travail. Pour le moment, modifie uniquement Orbit.</blockquote></div>
+<p>L’IA inscrit le changement dans le fichier <code>project.yml</code> à la racine et ne modifie qu’Orbit. Rouvrir Bar ne le fera pas passer à 50 minutes.</p>
+<div class="code"><div>project.yml<button data-copy>Copier</button></div><pre id="base">project: Pomodoro Timer
+desc: Alternate focus sessions and breaks in a browser.
+features:
+  - name: Focus
+    rules:
+      - A new focus session lasts 50 minutes.
+      - Reset restores the full focus duration.
+    examples:
+      - input: Reset
+        expected: "50:00"</pre></div>
+</section>
+<section id="compare">
+<div class="tag">03　Spec Diff</div>
+<h2>Comment retrouver le contexte dans une nouvelle conversation ?</h2>
+<p>Ouvrez une nouvelle conversation dans le même projet. Demandez à l’IA de vérifier les deux versions avant de modifier les fichiers.</p>
+<div class="agent-prompt"><blockquote>Compare les spécifications initiales d’Orbit et de Bar à la spécification actuelle. Réinitialise chaque minuteur et vérifie la durée affichée. Ne modifie rien pour le moment.</blockquote></div>
+<p>Chaque version conserve un Snapshot, une copie de la spécification à sa création. Voici les deux copies, la spécification à la racine et le résultat de la réinitialisation des deux applications.</p>
+<table class="pomo-diff">
+<thead><tr><th>Output</th><th>Snapshot</th><th>project.yml</th><th>Après réinitialisation</th></tr></thead>
+<tbody><tr><th>Orbit</th><td>25:00</td><td>50:00</td><td>50:00</td></tr>
+<tr><th>Bar</th><td>25:00</td><td>50:00</td><td><b>25:00</b></td></tr></tbody>
+</table>
+<p>À lire les spécifications, les deux minuteurs semblent devoir passer de 25 à 50 minutes. Orbit a déjà été mis à jour. Seul Bar est encore à 25.</p>
+</section>
+<section id="scope">
+<div class="tag">04　Evolve</div>
+<h2>Sur quelle durée faut-il réinitialiser Bar ?</h2>
+<div class="agent-prompt"><blockquote>Dans Bar, fais démarrer la séance suivante dès la réinitialisation, sans que j’aie à appuyer à nouveau sur le bouton de démarrage.</blockquote></div>
+<p>L’IA demande « Bar est encore à 25 minutes, mais la spécification actuelle en prévoit 50. Quelle durée utiliser à la réinitialisation ? » Choisissez une durée et réinitialisez les deux minuteurs.</p>
+<div class="pomo-options"><button data-choice="25" aria-pressed="false">Garder 25 minutes</button><button data-choice="50" aria-pressed="false">Passer à 50 minutes</button></div>
+<div class="pomo-pair">
+<div class="pomo-clock" id="Orbit" data-minutes="50">
+<strong>Orbit</strong>
+<div class="pomo-dial"><span data-phase>Travail</span><span role="timer">50:00</span></div>
+<div class="pomo-buttons">
+<button data-toggle data-start="Démarrer" data-pause="Pause">Démarrer</button>
+<button data-reset>↺ Réinitialiser</button>
+</div>
+<button data-skip data-rest="Repos" data-focus="Travail">Repos</button>
+</div>
+<div class="pomo-clock" id="Bar" data-minutes="25">
+<strong>Bar</strong>
+<div class="pomo-dial"><span data-phase>Travail</span><span role="timer">25:00</span></div>
+<div class="pomo-buttons">
+<button data-toggle data-start="Démarrer" data-pause="Pause">Démarrer</button>
+<button data-reset>↺ Réinitialiser</button>
+</div>
+<button data-skip data-rest="Repos" data-focus="Travail">Repos</button>
+</div>
+</div>
+<p>Votre choix ne modifie que Bar. Orbit et la spécification à la racine restent inchangés. Les deux Snapshots conservent les 25 minutes d’origine.</p>
+</section>
+</article>
+<!-- pager -->
+<div class="next"><a href="grove.html">← Sprout Guard</a><a href="outputs.html">Versions dans outputs/ →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Haut de page ↑</a></div></footer>
+</body>
+</html>

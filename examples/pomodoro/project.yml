@@ -1,0 +1,10 @@
+project: Pomodoro Timer
+desc: Alternate focus sessions and breaks in a browser.
+features:
+  - name: Focus
+    rules:
+      - A new focus session lasts 50 minutes.
+      - Reset restores the full focus duration.
+    examples:
+      - input: Reset
+        expected: "50:00"

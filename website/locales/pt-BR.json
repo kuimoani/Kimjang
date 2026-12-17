@@ -768,8 +768,8 @@
     "text": "Consulte os campos YAML →"
   },
   "examples01": {
-    "source": "6b0bb47b9ae3c69f",
-    "text": "Experimente o Kimjang em quatro projetos, de uma lista de tarefas a um jogo de sobrevivência."
+    "source": "fe24f3c49a80856b",
+    "text": "Experimente apps e jogos para aprender a registrar decisões e retomar versões anteriores com Kimjang."
   },
   "examples02": {
     "source": "3356d421f3305814",
@@ -792,16 +792,16 @@
     "text": "Um broto brilhante lutando contra as sombras numa floresta"
   },
   "examples07": {
-    "source": "b70d049f5ab7a254",
-    "text": "Aprenda Kimjang com quatro exemplos"
+    "source": "3a1fb94d5d4c86d0",
+    "text": "Aprenda Kimjang com exemplos"
   },
   "examples08": {
-    "source": "efc8a60111fdfd69",
-    "text": "Se duas versões atendem aos requisitos, como escolher uma delas? Experimente as duas e transforme as diferenças que importam em regras e testes."
+    "source": "553aacd602f806ae",
+    "text": "Como escolher entre duas versões que funcionam bem? Ao retomar uma delas mais tarde, quais requisitos novos você deve aplicar?"
   },
   "examples09": {
-    "source": "4e40d76daba72652",
-    "text": "Comece com as tarefas de hoje. Todas as quatro demonstrações são executadas aqui, sem necessidade de instalação. Para criá-las você mesmo, use o <a href=\"installation.html#skills\">Kimjang Skill</a>."
+    "source": "9826001b2d57abb4",
+    "text": "Comece pelas tarefas de hoje. Todos os exemplos rodam sem instalação. Para desenvolvê-los, use <a href=\"installation.html#skills\">Kimjang Skill</a>."
   },
   "examples10": {
     "source": "fce8e4d3ee345198",
@@ -2782,5 +2782,105 @@
   "kjlintDiff": {
     "source": "e08e66b5ea7c4c5e",
     "text": "No início, o gato só subia com um clique. Use <code>--compare</code> para ver a inclusão da tecla de espaço. A opção <code>--advice</code> aponta regras repetidas e exemplos com a mesma entrada e resultados esperados diferentes na mesma funcionalidade. Diferenças e sugestões por si só não causam falhas."
+  },
+  "pomoTag": {
+    "source": "6d006d36abdcf291",
+    "text": "05　Na prática"
+  },
+  "pomoSummary": {
+    "source": "4e0188da2bad9104",
+    "text": "O tempo de foco mudou para 50 minutos, mas um temporizador ainda começa em 25. Compare as versões em uma nova conversa e decida o que alterar."
+  },
+  "pomoLink": {
+    "source": "78414936dbef4e6c",
+    "text": "Comparar temporizadores →"
+  },
+  "pomoIntro": {
+    "source": "4feff52af1aa520a",
+    "text": "Um temporizador Pomodoro alterna períodos de foco e descanso. Imagine que você criou dois modelos e atualizou só um. Dias depois, ao retomar o outro em uma nova conversa, o que precisa explicar à IA?"
+  },
+  "pomoFocus": {
+    "source": "2f4a31aaf5bcafa6",
+    "text": "Foco"
+  },
+  "pomoRest": {
+    "source": "5c75df710af3f2ee",
+    "text": "Descanso"
+  },
+  "pomoFirst": {
+    "source": "5c116ef0bd5088a8",
+    "text": "Defina apenas o tempo de foco"
+  },
+  "pomoBuild": {
+    "source": "d6b2b466de47cb7e",
+    "text": "Crie um temporizador Pomodoro para o navegador. Fixe o foco em 25 minutos e vamos experimentar pausas de 5 minutos. Faça duas versões que mostrem o tempo restante, Orbit com um círculo e Bar com uma barra. Ao reiniciar, restaure a duração total do período de foco."
+  },
+  "pomoTrial": {
+    "source": "304621f6b957395d",
+    "text": "Ambas começam assim. Inicie, mude para a pausa e reinicie. Os 25 minutos de foco já foram definidos. A pausa de 5 minutos é provisória e fica fora da especificação."
+  },
+  "pomoSecond": {
+    "source": "caaefc38126569c6",
+    "text": "Aumente o tempo em apenas uma versão"
+  },
+  "pomoChange": {
+    "source": "f848610c887457ee",
+    "text": "A pausa começa justo quando consigo me concentrar. Vamos adotar 50 minutos de foco daqui em diante. Por enquanto, altere só Orbit."
+  },
+  "pomoRoot": {
+    "source": "45fa0f0ec4ca089a",
+    "text": "A IA registra a mudança no <code>project.yml</code> da raiz e altera apenas Orbit. Abrir Bar mais tarde não muda o tempo para 50 minutos."
+  },
+  "pomoThird": {
+    "source": "9fa729ab7a8cd9c3",
+    "text": "Como recuperar o contexto em outra conversa?"
+  },
+  "pomoChat": {
+    "source": "ad41fe7f3e21ae11",
+    "text": "Abra uma nova conversa no mesmo projeto. Peça à IA para conferir as duas versões antes de editar os arquivos."
+  },
+  "pomoCheck": {
+    "source": "01cc3f361b478756",
+    "text": "Compare as especificações originais de Orbit e Bar com a atual. Reinicie cada temporizador e confira quantos minutos aparecem. Não altere nada ainda."
+  },
+  "pomoSnapshot": {
+    "source": "8021162d85762d72",
+    "text": "Cada versão guarda um Snapshot, uma cópia da especificação na criação. A tabela compara os dois Snapshots com a especificação da raiz e o resultado de reiniciar cada temporizador."
+  },
+  "pomoActual": {
+    "source": "00fa62c317da78ef",
+    "text": "Ao reiniciar"
+  },
+  "pomoReason": {
+    "source": "f022bbf74f2e917a",
+    "text": "Só pelas especificações, parece que ambos precisam passar de 25 para 50 minutos. Orbit já foi atualizado. Só Bar ainda usa 25."
+  },
+  "pomoFourth": {
+    "source": "51d741384180bf6d",
+    "text": "Com quantos minutos Bar deve reiniciar?"
+  },
+  "pomoEdit": {
+    "source": "a0afe43be398c379",
+    "text": "Em Bar, faça o próximo período de foco começar assim que eu reiniciar, sem precisar clicar em iniciar de novo."
+  },
+  "pomoAsk": {
+    "source": "42acc95910dee895",
+    "text": "A IA pergunta “Bar ainda usa 25 minutos, mas a especificação atual indica 50. Qual duração devo usar ao reiniciar?” Escolha o tempo e reinicie os dois temporizadores."
+  },
+  "pomoKeep": {
+    "source": "327026d1b271343f",
+    "text": "Manter 25 minutos"
+  },
+  "pomoApply": {
+    "source": "bf7e76bbc0245541",
+    "text": "Aplicar os 50 minutos atuais"
+  },
+  "pomoEnd": {
+    "source": "7d7e970de3d68c9f",
+    "text": "A escolha só altera Bar. Orbit e a especificação da raiz continuam iguais. Os dois Snapshots conservam os 25 minutos originais."
+  },
+  "pomoStart": {
+    "source": "b1f28cd21af730b2",
+    "text": "Iniciar"
   }
 }

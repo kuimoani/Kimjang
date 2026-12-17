@@ -161,14 +161,14 @@ class PagesTests(unittest.TestCase):
         first = re.search(r'<div class="agent-prompt"><blockquote>.+?</blockquote>', installation)[0]
         self.assertIn("메모장", first)
         self.assertEqual(first, re.search(r'<div class="agent-prompt"><blockquote>.+?</blockquote>', quickstart)[0])
-        for name in ["quickstart", "tasks", "sky", "pixel", "grove", "spec", "kjlint"]:
+        for name in ["quickstart", "tasks", "sky", "pixel", "grove", "pomodoro", "spec", "kjlint"]:
             html = (site / f"{name}.html").read_text(encoding="utf-8")
             self.assertIn('href="installation.html#skills"', html)
             self.assertIn('class="agent-prompt"', html)
 
     def test_examples_start_with_requirements(self):
         site = Path(__file__).resolve().parents[1] / "docs"
-        for name in ("quickstart", "tasks", "sky", "pixel", "grove"):
+        for name in ("quickstart", "tasks", "sky", "pixel", "grove", "pomodoro"):
             html = (site / f"{name}.html").read_text(encoding="utf-8")
             first = re.search(r"<section\b.*?</section>", html, re.S)[0]
             self.assertIn("Requirements", first)

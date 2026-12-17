@@ -768,8 +768,8 @@
     "text": "Voir la référence des champs YAML →"
   },
   "examples01": {
-    "source": "6b0bb47b9ae3c69f",
-    "text": "Essayez Kimjang sur quatre projets, de la liste de tâches au jeu de survie."
+    "source": "fe24f3c49a80856b",
+    "text": "Essayez des applications et des jeux pour apprendre à définir vos exigences et à reprendre une ancienne version avec Kimjang."
   },
   "examples02": {
     "source": "3356d421f3305814",
@@ -792,16 +792,16 @@
     "text": "Une pousse lumineuse qui lutte contre les ombres dans une forêt."
   },
   "examples07": {
-    "source": "b70d049f5ab7a254",
-    "text": "Découvrir Kimjang en quatre exemples"
+    "source": "3a1fb94d5d4c86d0",
+    "text": "Apprendre Kimjang par l’exemple"
   },
   "examples08": {
-    "source": "efc8a60111fdfd69",
-    "text": "Deux versions fonctionnent. Comment les départager ? Essayez-les, puis traduisez les différences qui comptent en règles et en tests."
+    "source": "553aacd602f806ae",
+    "text": "Comment choisir entre deux versions qui fonctionnent bien ? Si vous reprenez l’une d’elles plus tard, quelles nouvelles exigences faut-il appliquer ?"
   },
   "examples09": {
-    "source": "4e40d76daba72652",
-    "text": "Commencez par les tâches du jour. Les quatre démos fonctionnent ici sans installation. Pour les recréer, utilisez le <a href=\"installation.html#skills\">Skill Kimjang</a>."
+    "source": "9826001b2d57abb4",
+    "text": "Commencez par les tâches du jour. Tous les exemples fonctionnent sans installation. Pour les développer, utilisez <a href=\"installation.html#skills\">Kimjang Skill</a>."
   },
   "examples10": {
     "source": "fce8e4d3ee345198",
@@ -2782,5 +2782,105 @@
   "kjlintDiff": {
     "source": "e08e66b5ea7c4c5e",
     "text": "Au départ, seul un clic faisait monter le chat. Avec <code>--compare</code>, repérez l’ajout de la touche Espace. L’option <code>--advice</code> signale les règles en double et les exemples dont les résultats attendus divergent pour une même entrée dans une fonctionnalité. Les écarts et suggestions ne font pas échouer le contrôle à eux seuls."
+  },
+  "pomoTag": {
+    "source": "6d006d36abdcf291",
+    "text": "05　En pratique"
+  },
+  "pomoSummary": {
+    "source": "4e0188da2bad9104",
+    "text": "Vous avez porté la durée à 50 minutes, mais un minuteur démarre toujours à 25. Comparez les versions dans une nouvelle conversation et décidez quoi modifier."
+  },
+  "pomoLink": {
+    "source": "78414936dbef4e6c",
+    "text": "Comparer les minuteurs →"
+  },
+  "pomoIntro": {
+    "source": "4feff52af1aa520a",
+    "text": "Un minuteur Pomodoro alterne travail et pauses. Vous avez créé deux variantes et mis à jour une seule. Quelques jours plus tard, que devez-vous expliquer à l’IA pour reprendre l’autre dans une nouvelle conversation ?"
+  },
+  "pomoFocus": {
+    "source": "2f4a31aaf5bcafa6",
+    "text": "Travail"
+  },
+  "pomoRest": {
+    "source": "5c75df710af3f2ee",
+    "text": "Repos"
+  },
+  "pomoFirst": {
+    "source": "5c116ef0bd5088a8",
+    "text": "Fixez seulement la durée du travail"
+  },
+  "pomoBuild": {
+    "source": "d6b2b466de47cb7e",
+    "text": "Crée un minuteur Pomodoro pour le navigateur. Fixons le travail à 25 minutes et essayons des pauses de 5 minutes. Fais deux versions pour afficher le temps restant, Orbit avec un cercle et Bar avec une barre. La réinitialisation doit rétablir la durée complète de travail."
+  },
+  "pomoTrial": {
+    "source": "304621f6b957395d",
+    "text": "Les deux versions démarrent ainsi. Lancez le minuteur, passez au repos puis réinitialisez-le. Les 25 minutes de travail sont acquises. Les 5 minutes de repos restent à l’essai et ne figurent donc pas dans la spécification."
+  },
+  "pomoSecond": {
+    "source": "caaefc38126569c6",
+    "text": "Allongeons la séance dans une seule version"
+  },
+  "pomoChange": {
+    "source": "f848610c887457ee",
+    "text": "La pause commence juste quand j’arrive à me concentrer. Passons désormais à 50 minutes de travail. Pour le moment, modifie uniquement Orbit."
+  },
+  "pomoRoot": {
+    "source": "45fa0f0ec4ca089a",
+    "text": "L’IA inscrit le changement dans le fichier <code>project.yml</code> à la racine et ne modifie qu’Orbit. Rouvrir Bar ne le fera pas passer à 50 minutes."
+  },
+  "pomoThird": {
+    "source": "9fa729ab7a8cd9c3",
+    "text": "Comment retrouver le contexte dans une nouvelle conversation ?"
+  },
+  "pomoChat": {
+    "source": "ad41fe7f3e21ae11",
+    "text": "Ouvrez une nouvelle conversation dans le même projet. Demandez à l’IA de vérifier les deux versions avant de modifier les fichiers."
+  },
+  "pomoCheck": {
+    "source": "01cc3f361b478756",
+    "text": "Compare les spécifications initiales d’Orbit et de Bar à la spécification actuelle. Réinitialise chaque minuteur et vérifie la durée affichée. Ne modifie rien pour le moment."
+  },
+  "pomoSnapshot": {
+    "source": "8021162d85762d72",
+    "text": "Chaque version conserve un Snapshot, une copie de la spécification à sa création. Voici les deux copies, la spécification à la racine et le résultat de la réinitialisation des deux applications."
+  },
+  "pomoActual": {
+    "source": "00fa62c317da78ef",
+    "text": "Après réinitialisation"
+  },
+  "pomoReason": {
+    "source": "f022bbf74f2e917a",
+    "text": "À lire les spécifications, les deux minuteurs semblent devoir passer de 25 à 50 minutes. Orbit a déjà été mis à jour. Seul Bar est encore à 25."
+  },
+  "pomoFourth": {
+    "source": "51d741384180bf6d",
+    "text": "Sur quelle durée faut-il réinitialiser Bar ?"
+  },
+  "pomoEdit": {
+    "source": "a0afe43be398c379",
+    "text": "Dans Bar, fais démarrer la séance suivante dès la réinitialisation, sans que j’aie à appuyer à nouveau sur le bouton de démarrage."
+  },
+  "pomoAsk": {
+    "source": "42acc95910dee895",
+    "text": "L’IA demande « Bar est encore à 25 minutes, mais la spécification actuelle en prévoit 50. Quelle durée utiliser à la réinitialisation ? » Choisissez une durée et réinitialisez les deux minuteurs."
+  },
+  "pomoKeep": {
+    "source": "327026d1b271343f",
+    "text": "Garder 25 minutes"
+  },
+  "pomoApply": {
+    "source": "bf7e76bbc0245541",
+    "text": "Passer à 50 minutes"
+  },
+  "pomoEnd": {
+    "source": "7d7e970de3d68c9f",
+    "text": "Votre choix ne modifie que Bar. Orbit et la spécification à la racine restent inchangés. Les deux Snapshots conservent les 25 minutes d’origine."
+  },
+  "pomoStart": {
+    "source": "b1f28cd21af730b2",
+    "text": "Démarrer"
   }
 }

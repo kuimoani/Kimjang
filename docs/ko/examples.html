@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>실행 예제 · Kimjang</title>
-<meta name="description" content="할 일 앱부터 생존 게임까지, 네 가지 예제에서 Kimjang의 점진적 개발 과정을 체험해 보세요.">
+<meta name="description" content="앱과 게임을 직접 써 보면서 Kimjang으로 요구사항을 정하고 이전 버전에서 작업을 이어 가는 방법을 익혀 보세요.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
 <link rel="stylesheet" href="../assets/edition.css">
 <script defer src="assets/common.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/pomodoro.css">
 <link rel="alternate" hreflang="en" href="../en/examples.html">
 <link rel="alternate" hreflang="ko" href="../ko/examples.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/examples.html">
@@ -47,6 +48,7 @@
 <a href="sky.html">Flappy Cat</a>
 <a href="pixel.html">픽셀 그림판</a>
 <a href="grove.html">새싹 서바이벌</a>
+<a href="pomodoro.html">Pomodoro Timer</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">outputs 폴더와 버전 관리</a>
@@ -72,14 +74,17 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <div class="examples-hub">
-<div class="intro overview"><div><h1>네 가지 예제로 익히는 Kimjang</h1>
-<p>같은 기능을 두 가지 방식으로 구현했는데 둘 다 잘 작동한다면 무엇을 기준으로 고를까요? 직접 써 보며 발견한 차이를 규칙과 테스트로 옮겨 봅니다.</p>
-<p class="note">처음이라면 ‘오늘 할 일’부터 시작하세요. 네 예제 모두 설치 없이 실행됩니다. 직접 개발할 때는 <a href="installation.html#skills">Kimjang Skill</a>을 사용하세요.</p></div><img src="../assets/iteration.png" width="360" height="240" alt="하나의 명세에서 두 버전을 만들고, 선택한 버전을 개선한 뒤 결정한 동작을 명세에 남깁니다."></div>
+<div class="intro overview"><div><h1>예제로 익히는 Kimjang</h1>
+<p>두 버전이 모두 잘 작동한다면 어느 쪽을 고를까요? 한참 뒤에 예전 버전을 다시 꺼내면 그동안 바뀐 요구사항은 어디까지 적용해야 할까요?</p>
+<p class="note">처음이라면 ‘오늘 할 일’부터 시작하세요. 모든 예제는 설치 없이 실행됩니다. 직접 개발할 때는 <a href="installation.html#skills">Kimjang Skill</a>을 사용하세요.</p></div><img src="../assets/iteration.png" width="360" height="240" alt="하나의 명세에서 두 버전을 만들고, 선택한 버전을 개선한 뒤 결정한 동작을 명세에 남깁니다."></div>
 <div class="pair discover course">
 <a class="card" href="tasks.html"><div class="art list-art"><img src="../assets/choices.svg" alt="체크한 항목의 위치가 다른 두 목록"></div><div class="copy"><div class="tag">01　입문</div><h2>오늘 할 일</h2><p>체크한 일을 제자리에 둘까요, 아래로 보낼까요? 정렬 규칙 하나가 두 버전의 테스트 결과를 어떻게 바꾸는지 확인합니다.</p><span class="link">목록 순서 선택하기 →</span></div></a>
 <a class="card" href="sky.html"><div class="art"><img src="../assets/flappy-cat.png" alt="날개 달린 고양이"></div><div class="copy"><div class="tag">02　기초</div><h2>Flappy Cat</h2><p>“조금 더 높이”를 어떻게 테스트할까요? 두 가지 조작감을 비교하고 하강 중에 클릭했을 때의 속도를 정합니다.</p><span class="link">상승 속도 비교하기 →</span></div></a>
 <a class="card" href="pixel.html"><div class="art pixel-art"><img src="../assets/pixel.svg" alt="격자 위의 픽셀 딸기와 연필"></div><div class="copy"><div class="tag">03　응용</div><h2>픽셀 그림판</h2><p>선 하나를 긋고 Undo를 누르면 몇 칸이 원래 색으로 돌아와야 할까요? 편집 순서와 기대 결과를 사례로 기록합니다.</p><span class="link">픽셀로 그려 보기 →</span></div></a>
 <a class="card" href="grove.html"><div class="art grove-art"><img src="../assets/grove.svg" alt="빛나는 새싹이 숲속 그림자들을 물리치는 모습"></div><div class="copy"><div class="tag">04　심화</div><h2>새싹 서바이벌</h2><p>공격 속도를 높일까요, 여러 적을 동시에 공격할까요? 적의 수만 바꿔 보며 두 강화의 효과를 비교합니다.</p><span class="link">30초 생존에 도전하기 →</span></div></a>
+<a class="card pomo-card" href="pomodoro.html">
+<div class="art" aria-hidden="true"><span>25:00</span>→<span>50:00</span></div>
+<div class="copy"><div class="tag">05　실전</div><h2>Pomodoro Timer</h2><p>집중 시간을 50분으로 바꿨는데 한쪽 타이머는 여전히 25분으로 시작합니다. 새 대화에서 두 버전을 비교하고 어디까지 수정할지 정해 봅니다.</p><span class="link">두 타이머 비교하기 →</span></div></a>
 </div></div>
 <!-- pager -->
 <div class="next"><a href="concepts.html">← Concepts</a><a href="tasks.html">오늘 할 일 →</a></div>

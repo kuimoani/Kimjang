@@ -768,8 +768,8 @@
     "text": "请参阅 YAML 字段参考 →"
   },
   "examples01": {
-    "source": "6b0bb47b9ae3c69f",
-    "text": "在四个项目中尝试使用 Kimjang。从待办事项列表到生存游戏，都有应用。"
+    "source": "fe24f3c49a80856b",
+    "text": "亲手试用应用和游戏，看看如何用 Kimjang 记录需求并接着开发旧版本。"
   },
   "examples02": {
     "source": "3356d421f3305814",
@@ -792,16 +792,16 @@
     "text": "一株正在冒出新芽的植物，在森林中与阴影作斗争"
   },
   "examples07": {
-    "source": "b70d049f5ab7a254",
-    "text": "通过四个示例学习 Kimjang"
+    "source": "3a1fb94d5d4c86d0",
+    "text": "通过示例了解 Kimjang"
   },
   "examples08": {
-    "source": "efc8a60111fdfd69",
-    "text": "有两种实现方式都可以正常工作。那么，该如何选择呢？可以尝试这两种方式，然后将那些重要的差异转化为规则和测试。"
+    "source": "553aacd602f806ae",
+    "text": "两个版本都能用，该怎么选？过段时间再接着做旧版本，哪些新需求也要带过去？"
   },
   "examples09": {
-    "source": "4e40d76daba72652",
-    "text": "从“今日待办”开始吧。四个示例都可以直接在页面里试用。想亲手开发，请先安装 <a href=\"installation.html#skills\">Kimjang Skill</a>。"
+    "source": "9826001b2d57abb4",
+    "text": "建议先看「今日待办」。所有示例都可以直接运行。要自己开发，请使用 <a href=\"installation.html#skills\">Kimjang Skill</a>。"
   },
   "examples10": {
     "source": "fce8e4d3ee345198",
@@ -2782,5 +2782,105 @@
   "kjlintDiff": {
     "source": "e08e66b5ea7c4c5e",
     "text": "最初只能点击让猫飞起来。使用 <code>--compare</code> 可以看到新增的空格键操作。<code>--advice</code> 会提示同一功能中重复的规则，以及输入相同但预期结果不同的示例。差异和建议本身不会导致检查失败。"
+  },
+  "pomoTag": {
+    "source": "6d006d36abdcf291",
+    "text": "05　实战"
+  },
+  "pomoSummary": {
+    "source": "4e0188da2bad9104",
+    "text": "专注时长改成了 50 分钟，为什么其中一个计时器还是从 25 分钟开始？在新对话中比较两个版本，决定修改范围。"
+  },
+  "pomoLink": {
+    "source": "78414936dbef4e6c",
+    "text": "比较两个计时器 →"
+  },
+  "pomoIntro": {
+    "source": "4feff52af1aa520a",
+    "text": "番茄钟交替安排专注和休息时间。假设你做了两种设计，后来只改了其中一种。几天后，你在新对话里想接着改另一个版本，需要向 AI 交代哪些背景？"
+  },
+  "pomoFocus": {
+    "source": "2f4a31aaf5bcafa6",
+    "text": "专注"
+  },
+  "pomoRest": {
+    "source": "5c75df710af3f2ee",
+    "text": "休息"
+  },
+  "pomoFirst": {
+    "source": "5c116ef0bd5088a8",
+    "text": "先定下专注时长"
+  },
+  "pomoBuild": {
+    "source": "d6b2b466de47cb7e",
+    "text": "帮我做一个浏览器里用的番茄钟。专注时间定为 25 分钟，休息先试试 5 分钟。做两个版本，Orbit 用圆环显示剩余时间，Bar 用进度条。重置时恢复完整的专注时长。"
+  },
+  "pomoTrial": {
+    "source": "304621f6b957395d",
+    "text": "两个版本起初都这样运行。启动后切换到休息，再重置。专注时间定为 25 分钟，休息 5 分钟只是试用值，所以没写进规格。"
+  },
+  "pomoSecond": {
+    "source": "caaefc38126569c6",
+    "text": "先把一个版本的专注时间调长"
+  },
+  "pomoChange": {
+    "source": "f848610c887457ee",
+    "text": "我刚进入状态就到休息时间了。以后专注时间定为 50 分钟。这次只改 Orbit。"
+  },
+  "pomoRoot": {
+    "source": "45fa0f0ec4ca089a",
+    "text": "AI 在根目录的 <code>project.yml</code> 中记录新要求，只修改 Orbit。下次打开 Bar 时，它不会自动变成 50 分钟。"
+  },
+  "pomoThird": {
+    "source": "9fa729ab7a8cd9c3",
+    "text": "新对话如何了解之前的进展？"
+  },
+  "pomoChat": {
+    "source": "ad41fe7f3e21ae11",
+    "text": "在同一个项目中开启新对话。请 AI 先检查两个版本，暂时别修改文件。"
+  },
+  "pomoCheck": {
+    "source": "01cc3f361b478756",
+    "text": "把 Orbit 和 Bar 创建时的规格跟现在的规格比一下。实际试试两个版本重置后分别显示几分钟。先别改。"
+  },
+  "pomoSnapshot": {
+    "source": "8021162d85762d72",
+    "text": "每个版本的目录都保留了创建时的规格副本，称为 Snapshot。下表对比了两份快照、根目录中的当前规格和实际重置结果。"
+  },
+  "pomoActual": {
+    "source": "00fa62c317da78ef",
+    "text": "重置结果"
+  },
+  "pomoReason": {
+    "source": "f022bbf74f2e917a",
+    "text": "只看规格，两个版本似乎都得从 25 分钟改成 50 分钟。实际一试，Orbit 已经改好了，只有 Bar 还是 25 分钟。"
+  },
+  "pomoFourth": {
+    "source": "51d741384180bf6d",
+    "text": "Bar 重置后从几分钟开始？"
+  },
+  "pomoEdit": {
+    "source": "a0afe43be398c379",
+    "text": "帮我改一下 Bar，重置后直接开始下一轮专注，不用再点一次开始。"
+  },
+  "pomoAsk": {
+    "source": "42acc95910dee895",
+    "text": "AI 会先问你：“Bar 还是 25 分钟，当前规格是 50 分钟。重置后从几分钟开始？”选好时间后，分别重置两个计时器试试。"
+  },
+  "pomoKeep": {
+    "source": "327026d1b271343f",
+    "text": "保留原来的 25 分钟"
+  },
+  "pomoApply": {
+    "source": "bf7e76bbc0245541",
+    "text": "按当前规格设为 50 分钟"
+  },
+  "pomoEnd": {
+    "source": "7d7e970de3d68c9f",
+    "text": "无论怎么选，这次只会改动 Bar。Orbit 和根目录中的规格保持原样，两份快照也仍然保留最初的 25 分钟。"
+  },
+  "pomoStart": {
+    "source": "b1f28cd21af730b2",
+    "text": "开始"
   }
 }

@@ -768,8 +768,8 @@
     "text": "See the YAML field reference →"
   },
   "examples01": {
-    "source": "6b0bb47b9ae3c69f",
-    "text": "Try Kimjang in four projects, from a to-do list to a survival game."
+    "source": "fe24f3c49a80856b",
+    "text": "Try the apps and games to see how Kimjang captures decisions and helps you resume work on earlier versions."
   },
   "examples02": {
     "source": "3356d421f3305814",
@@ -792,16 +792,16 @@
     "text": "A glowing sprout fighting off shadows in a forest"
   },
   "examples07": {
-    "source": "b70d049f5ab7a254",
-    "text": "Learn Kimjang through four examples"
+    "source": "3a1fb94d5d4c86d0",
+    "text": "Learn Kimjang by example"
   },
   "examples08": {
-    "source": "efc8a60111fdfd69",
-    "text": "Two implementations of a feature both work. How do you choose? Try them, then turn the differences that matter into rules and tests."
+    "source": "553aacd602f806ae",
+    "text": "How do you choose between two working versions? When you revisit one later, which new requirements should you apply?"
   },
   "examples09": {
-    "source": "4e40d76daba72652",
-    "text": "Start with Today's tasks. All four demos run here without installation. To build them yourself, use the <a href=\"installation.html#skills\">Kimjang Skill</a>."
+    "source": "9826001b2d57abb4",
+    "text": "Start with Today’s tasks. All demos run without installation. Use the <a href=\"installation.html#skills\">Kimjang Skill</a> to build them yourself."
   },
   "examples10": {
     "source": "fce8e4d3ee345198",
@@ -2782,5 +2782,105 @@
   "kjlintDiff": {
     "source": "e08e66b5ea7c4c5e",
     "text": "Originally, only a click lifted the cat. Use <code>--compare</code> to see where Space was added. Use <code>--advice</code> to flag duplicate rules or examples with conflicting expectations for the same input within a feature. Neither differences nor suggestions cause a failure."
+  },
+  "pomoTag": {
+    "source": "6d006d36abdcf291",
+    "text": "05　In practice"
+  },
+  "pomoSummary": {
+    "source": "4e0188da2bad9104",
+    "text": "You changed focus sessions to 50 minutes, but one timer still starts at 25. Compare both versions in a new chat and decide what to change."
+  },
+  "pomoLink": {
+    "source": "78414936dbef4e6c",
+    "text": "Compare timers →"
+  },
+  "pomoIntro": {
+    "source": "4feff52af1aa520a",
+    "text": "A Pomodoro timer alternates focus sessions and breaks. Imagine you built two designs and updated just one. Days later, how much do you need to explain to an AI in a new chat to resume work on the other?"
+  },
+  "pomoFocus": {
+    "source": "2f4a31aaf5bcafa6",
+    "text": "Focus"
+  },
+  "pomoRest": {
+    "source": "5c75df710af3f2ee",
+    "text": "Break"
+  },
+  "pomoFirst": {
+    "source": "5c116ef0bd5088a8",
+    "text": "Set just the focus duration"
+  },
+  "pomoBuild": {
+    "source": "d6b2b466de47cb7e",
+    "text": "Build a browser-based Pomodoro timer. Set focus sessions to 25 minutes and try 5-minute breaks for now. Show the remaining time as a ring in Orbit and as a bar in Bar. Make both versions. Reset should restore the full focus time."
+  },
+  "pomoTrial": {
+    "source": "304621f6b957395d",
+    "text": "Both versions start out like this. Start the timer, switch to a break, then reset. We agreed on 25 minutes of focus. The 5-minute break is a trial, so it stays out of the spec."
+  },
+  "pomoSecond": {
+    "source": "caaefc38126569c6",
+    "text": "Try a longer session in one version"
+  },
+  "pomoChange": {
+    "source": "f848610c887457ee",
+    "text": "It’s already break time just as I’m getting into the flow. Let’s make 50 minutes the new focus duration. Only update Orbit for now."
+  },
+  "pomoRoot": {
+    "source": "45fa0f0ec4ca089a",
+    "text": "The AI records the change in the root <code>project.yml</code> and edits Orbit alone. Reopening Bar later won’t automatically change it to 50 minutes."
+  },
+  "pomoThird": {
+    "source": "9fa729ab7a8cd9c3",
+    "text": "How can a new chat recover the context?"
+  },
+  "pomoChat": {
+    "source": "ad41fe7f3e21ae11",
+    "text": "Open a new chat in the same project. Ask the AI to inspect both versions before editing anything."
+  },
+  "pomoCheck": {
+    "source": "01cc3f361b478756",
+    "text": "Compare the original specs for Orbit and Bar with the current spec. Run Reset in both and tell me the times. Don’t change anything yet."
+  },
+  "pomoSnapshot": {
+    "source": "8021162d85762d72",
+    "text": "Each version keeps a Snapshot, a copy of the spec at creation. Here’s what we found by comparing both Snapshots with the root spec and pressing Reset in each app."
+  },
+  "pomoActual": {
+    "source": "00fa62c317da78ef",
+    "text": "After Reset"
+  },
+  "pomoReason": {
+    "source": "f022bbf74f2e917a",
+    "text": "The specs alone suggest both timers need the change from 25 to 50 minutes. Orbit already has it. Only Bar still uses 25."
+  },
+  "pomoFourth": {
+    "source": "51d741384180bf6d",
+    "text": "How long should Bar run after Reset?"
+  },
+  "pomoEdit": {
+    "source": "a0afe43be398c379",
+    "text": "In Bar, make Reset start the next focus session immediately so I don’t have to start it manually."
+  },
+  "pomoAsk": {
+    "source": "42acc95910dee895",
+    "text": "The AI asks, “Bar still uses 25 minutes, but the current spec says 50. Which duration should Reset use?” Choose a duration below and try Reset on both timers."
+  },
+  "pomoKeep": {
+    "source": "327026d1b271343f",
+    "text": "Keep 25 minutes"
+  },
+  "pomoApply": {
+    "source": "bf7e76bbc0245541",
+    "text": "Use the current 50 minutes"
+  },
+  "pomoEnd": {
+    "source": "7d7e970de3d68c9f",
+    "text": "Either choice changes only Bar. Orbit and the root spec stay as they were. Both Snapshots still show the original 25 minutes."
+  },
+  "pomoStart": {
+    "source": "b1f28cd21af730b2",
+    "text": "Start"
   }
 }

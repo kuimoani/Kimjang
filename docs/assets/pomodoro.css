@@ -1,0 +1,24 @@
+.course .card.pomo-card {grid-column:1/-1;flex-direction:row}
+.course .pomo-card .art {display:flex;gap:14px;align-items:center;justify-content:center;background:#f9dcc8;width:44%;height:auto;min-height:205px;font-size:26px;color:#883e31}
+.pomo-card .art span {display:grid;place-items:center;width:110px;height:110px;border-radius:50%;background:#fff9e9;color:#b73f29;font:bold 24px monospace;border:7px solid #ec664a;box-shadow:0 5px #a53c27;transform:rotate(-8deg)}
+.pomo-card .art span:last-child {color:#175b49;border-color:#278368;box-shadow:0 5px #154638;transform:rotate(7deg)}
+.pomo-clock {background:#fcf7eb;color:#193d34;text-align:center;padding:22px;border:1px solid #dedacb;border-radius:20px;display:grid;justify-items:center;align-content:start;gap:14px}
+#Prototype {max-width:420px;margin:26px auto 0}
+.pomo-dial {height:188px;display:grid;place-content:center;gap:4px;position:relative;font-weight:600}
+.pomo-clock [role=timer] {font:700 39px/1.2 ui-monospace,monospace;letter-spacing:-1px}
+.pomo-clock:not(#Bar) .pomo-dial {border-radius:50%;width:188px;background:radial-gradient(circle closest-side,#fffdf6 89%,transparent 90%),conic-gradient(#df6445 var(--left),#eddacc 0)}
+#Bar {background:#e2f1ea}
+#Bar .pomo-dial {width:86%;padding-bottom:20px}
+#Bar .pomo-dial::after {content:"";position:absolute;top:73%;width:100%;height:11px;background:linear-gradient(90deg,#20715e var(--left),#c3dfd6 0);border-radius:10px}
+.pomo-pair {display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pomo-buttons,.pomo-options {display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pomo-options {margin:20px auto}
+.pomo-clock button,.pomo-options button {font:inherit;font-size:15px;font-weight:650;color:#194e42;border:1px solid #709589;border-radius:12px;background:#fffef9;padding:9px 18px;cursor:pointer}
+.pomo-clock [data-skip] {border:0;background:transparent;text-decoration:underline;text-underline-offset:4px;padding:4px}
+.pomo-clock [data-skip]::before {content:"⇄ ";text-decoration:none;display:inline-block;margin-right:6px}
+.pomo-clock [data-toggle],.pomo-options button[aria-pressed=true] {background:#165747;color:white;border-color:#165747}
+.pomo-clock button:hover,.pomo-options button:hover {box-shadow:0 0 0 3px #227b6733}
+.pomo-diff {width:100%;border-collapse:collapse;margin:24px 0;font-variant-numeric:tabular-nums}
+.pomo-diff th,.pomo-diff td {padding:13px;text-align:center;border-bottom:1px solid #d7e2db}
+.pomo-diff thead {background:#edf4ea}
+.pomo-diff b {color:#ad3927;background:#ffebdb;padding:4px 9px;border-radius:6px}

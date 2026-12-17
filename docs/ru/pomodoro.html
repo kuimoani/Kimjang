@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Pomodoro Timer · Kimjang</title>
+<meta name="description" content="Вы увеличили время работы до 50 минут, но один таймер всё ещё начинает с 25. Сравните версии в новом чате и решите, что менять.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<script defer src="assets/common.js"></script>
+
+<script defer src="../assets/pomodoro.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/pomodoro.css">
+<link rel="alternate" hreflang="en" href="../en/pomodoro.html">
+<link rel="alternate" hreflang="ko" href="../ko/pomodoro.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/pomodoro.html">
+<link rel="alternate" hreflang="ja" href="../ja/pomodoro.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/pomodoro.html">
+<link rel="alternate" hreflang="es" href="../es/pomodoro.html">
+<link rel="alternate" hreflang="ru" href="../ru/pomodoro.html">
+<link rel="alternate" hreflang="fr" href="../fr/pomodoro.html">
+<link rel="alternate" hreflang="de" href="../de/pomodoro.html">
+<link rel="alternate" hreflang="x-default" href="../en/pomodoro.html">
+</head>
+<body>
+<a href="#article" class="skip">Перейти к содержанию</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.2 · Changelog">v0.2</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/pomodoro.html">English</option><option value="ko" lang="ko" data-page="../ko/pomodoro.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pomodoro.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pomodoro.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pomodoro.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pomodoro.html">Español</option><option value="ru" lang="ru" data-page="../ru/pomodoro.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/pomodoro.html">Français</option><option value="de" lang="de" data-page="../de/pomodoro.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Содержание">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">ИИ и роль спецификации</a>
+<a href="concepts.html#iteration">Разработка и обратная связь</a>
+<a href="concepts.html#markdown-and-yaml">Markdown и YAML</a>
+<a href="concepts.html#maturity">Зрелость и проверка</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">Все примеры</a>
+<a href="tasks.html">Задачи на сегодня</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Пиксельный редактор</a>
+<a href="grove.html">Sprout Guard</a>
+<a href="pomodoro.html" aria-current="page">Pomodoro Timer</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Версии в outputs/</a>
+<a href="guides.html#compare">Сравнение версий</a>
+<a href="guides.html#existing">В существующем проекте</a>
+<a href="guides.html#handoff">Продолжить в новом чате</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Структура project.yml</a>
+<a href="spec.html#maturity">Зрелость по функциям</a>
+<a href="spec.html#yaml-fields">Поля YAML</a>
+<a href="spec.html#files">Разбиение и ссылки</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="essay focus"><div class="intro"><div class="tag">05　Практика</div><h1>Pomodoro Timer</h1>
+<p>Таймер Pomodoro чередует работу и отдых. Представьте, что вы создали два варианта и обновили только один. Через несколько дней вы открываете новый чат, чтобы доработать второй. Что нужно объяснить ИИ?</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Установка Kimjang Skill</h2>
+<p>Для разработки <a href="installation.html#skills">установите Kimjang Skill</a> в Codex или Claude Code и подготовьте <a href="installation.html#runtime">Node.js или Python</a> для проверки спецификации. Начните чат в пустом проекте и отправляйте запросы по порядку.</p>
+<p>Вы можете протестировать примеры на этой странице, не устанавливая ничего.</p>
+</section>
+<section id="generate">
+<div class="tag">01　Generate</div>
+<h2>Сначала задайте только время работы</h2>
+<div class="agent-prompt"><blockquote>Сделай таймер Pomodoro для браузера. На работу отведём 25 минут, а для отдыха пока попробуем 5 минут. Сделай два варианта с разными индикаторами оставшегося времени. В Orbit будет кольцо, в Bar — полоска. При сбросе возвращай полное время работы.</blockquote></div>
+<p>Поначалу обе версии работают так. Запустите таймер, перейдите к отдыху и нажмите сброс. На работу мы отвели 25 минут, а 5 минут отдыха пока пробуем, поэтому их нет в спецификации.</p>
+<div class="pomo-clock" id="Prototype" data-minutes="25">
+<strong>Prototype</strong>
+<div class="pomo-dial"><span data-phase>Работа</span><span role="timer">25:00</span></div>
+<div class="pomo-buttons">
+<button data-toggle data-start="Старт" data-pause="Пауза">Старт</button>
+<button data-reset>↺ Сбросить</button>
+</div>
+<button data-skip data-rest="Отдых" data-focus="Работа">Отдых</button>
+</div>
+</section>
+<section id="evolve">
+<div class="tag">02　Capture · Evolve</div>
+<h2>Увеличим время в одной версии</h2>
+<div class="agent-prompt"><blockquote>Я только успеваю сосредоточиться, а уже пора отдыхать. Теперь на работу отводим 50 минут. Пока измени только Orbit.</blockquote></div>
+<p>ИИ записывает новое требование в корневой <code>project.yml</code> и меняет только Orbit. При следующем запуске Bar время само не изменится на 50 минут.</p>
+<div class="code"><div>project.yml<button data-copy>Копировать</button></div><pre id="base">project: Pomodoro Timer
+desc: Alternate focus sessions and breaks in a browser.
+features:
+  - name: Focus
+    rules:
+      - A new focus session lasts 50 minutes.
+      - Reset restores the full focus duration.
+    examples:
+      - input: Reset
+        expected: "50:00"</pre></div>
+</section>
+<section id="compare">
+<div class="tag">03　Spec Diff</div>
+<h2>Как восстановить контекст в новом чате?</h2>
+<p>Откройте новый чат в том же проекте. Попросите ИИ проверить обе версии до изменения файлов.</p>
+<div class="agent-prompt"><blockquote>Сравни исходные спецификации Orbit и Bar с текущей. Проверь, сколько минут показывает каждый таймер после сброса. Пока ничего не меняй.</blockquote></div>
+<p>Каждая версия хранит Snapshot — копию спецификации на момент создания. Сравним оба снимка с корневой спецификацией и результатом сброса в каждом приложении.</p>
+<table class="pomo-diff">
+<thead><tr><th>Output</th><th>Snapshot</th><th>project.yml</th><th>После сброса</th></tr></thead>
+<tbody><tr><th>Orbit</th><td>25:00</td><td>50:00</td><td>50:00</td></tr>
+<tr><th>Bar</th><td>25:00</td><td>50:00</td><td><b>25:00</b></td></tr></tbody>
+</table>
+<p>Судя по спецификациям, оба таймера нужно перевести с 25 на 50 минут. Но Orbit уже обновлён. Только Bar по-прежнему показывает 25.</p>
+</section>
+<section id="scope">
+<div class="tag">04　Evolve</div>
+<h2>Сколько минут отсчитывать после сброса Bar?</h2>
+<div class="agent-prompt"><blockquote>Сделай так, чтобы в Bar после сброса сразу начинался следующий рабочий период, без повторного нажатия кнопки запуска.</blockquote></div>
+<p>ИИ спросит «В Bar пока 25 минут, а в текущей спецификации — 50. Сколько минут отсчитывать после сброса?» Выберите время и сбросьте оба таймера.</p>
+<div class="pomo-options"><button data-choice="25" aria-pressed="false">Оставить 25 минут</button><button data-choice="50" aria-pressed="false">Применить новые 50 минут</button></div>
+<div class="pomo-pair">
+<div class="pomo-clock" id="Orbit" data-minutes="50">
+<strong>Orbit</strong>
+<div class="pomo-dial"><span data-phase>Работа</span><span role="timer">50:00</span></div>
+<div class="pomo-buttons">
+<button data-toggle data-start="Старт" data-pause="Пауза">Старт</button>
+<button data-reset>↺ Сбросить</button>
+</div>
+<button data-skip data-rest="Отдых" data-focus="Работа">Отдых</button>
+</div>
+<div class="pomo-clock" id="Bar" data-minutes="25">
+<strong>Bar</strong>
+<div class="pomo-dial"><span data-phase>Работа</span><span role="timer">25:00</span></div>
+<div class="pomo-buttons">
+<button data-toggle data-start="Старт" data-pause="Пауза">Старт</button>
+<button data-reset>↺ Сбросить</button>
+</div>
+<button data-skip data-rest="Отдых" data-focus="Работа">Отдых</button>
+</div>
+</div>
+<p>Выбор влияет только на Bar. Orbit и корневая спецификация не меняются. В обоих снимках остаются исходные 25 минут.</p>
+</section>
+</article>
+<!-- pager -->
+<div class="next"><a href="grove.html">← Sprout Guard</a><a href="outputs.html">Версии в outputs/ →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Наверх ↑</a></div></footer>
+</body>
+</html>

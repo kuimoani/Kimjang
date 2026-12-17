@@ -108,6 +108,7 @@ For a read-only review, ask *“Verify this build against project.yml without ch
 | [Flappy Cat](https://kuimoani.github.io/Kimjang/en/sky.html) | How fast should the cat rise after a tap during a fall? |
 | [Pixel Paint](https://kuimoani.github.io/Kimjang/en/pixel.html) | Should Undo erase one pixel or the entire stroke? |
 | [Sprout Guard](https://kuimoani.github.io/Kimjang/en/grove.html) | When does hitting several enemies beat attacking faster? |
+| [Pomodoro Timer](https://kuimoani.github.io/Kimjang/en/pomodoro.html) | When you resume an older version, should Reset use the original 25 minutes or the current 50? |
 
 ## Documentation
 
