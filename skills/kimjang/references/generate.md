@@ -12,6 +12,7 @@ Read the current specification using [Specification](specification.md). Respect 
 
 - **Generate** creates a new Output per requested alternative. Keep inputs and unrelated conditions stable.
 - **Evolve** edits the chosen Output's `app/` in place. Use the request or clear context. Ask when unsure. Never assume the newest folder is selected. Only branch when asked to compare alternatives or preserve the original.
+- When improving an existing feature with incomplete requirements, use [Reverse Capture](specification.md#reverse-capture) on the affected behavior first. A code change alone does not authorize documenting the whole app.
 - For an existing project outside this layout, respect its structure. Never move it into an Output without a request.
 
 ## Before every Evolve

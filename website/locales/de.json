@@ -1660,20 +1660,20 @@
     "text": "„Vergrößere die Fotos in B“ ändert eine Version. „Ich möchte ein Foto immer mit einem Klick an einer beliebigen Stelle im Bild auswählen können“ legt eine Regel für künftige Versionen fest. Kimjang nennt diese Schritte <a href=\"concepts.html#workflow\">Evolve und Capture</a>."
   },
   "guides10": {
-    "source": "1978a532c4f07c22",
-    "text": "Wenn man alle bestehenden Funktionen in die Spezifikation übernimmt, können Fehler zu Anforderungen werden. Fangen Sie mit einer einzigen Funktion an, die Sie ändern möchten."
+    "source": "412fec2a14487a62",
+    "text": "Du gestaltest die Auswahlansicht einer Foto-App neu. Welche Bedienabläufe sollen erhalten bleiben?"
   },
   "guides11": {
-    "source": "d66d25c3bb845424",
-    "text": "Bevor Sie einen Fotoauswahlmodus ersetzen, überprüfen Sie zunächst, wie der aktuelle Modus funktioniert."
+    "source": "a20bbbc32e7601c0",
+    "text": "Mit Reverse Capture untersuchst du die App, wählst das gewünschte Verhalten aus und hältst es in der Spezifikation fest. Zum Einstieg reichen die Funktionsnamen."
   },
   "guides12": {
-    "source": "3632a203e829ea82",
-    "text": "Wähle nacheinander drei Testfotos aus und klicke erneut auf das mittlere. Welche bleiben ausgewählt? Vergleiche das Ergebnis mit den Regeln in project.yml. Lass Code und Spezifikation unverändert."
+    "source": "aa892406a43ddf7b",
+    "text": "Beginne mit einer leeren Auswahl. Klicke auf A, B, C und dann erneut auf B. Welche Fotos bleiben ausgewählt? Vergleiche das Ergebnis mit vorhandenen Regeln. Ändere keine Dateien."
   },
   "guides13": {
-    "source": "2acb2dea99684478",
-    "text": "Falls keine Fotos ausgewählt bleiben, klären Sie, ob das beabsichtigt ist. Soll die Auswahl des ersten und dritten Fotos bestehen bleiben, halten Sie diese Regel fest und wiederholen Sie den Test nach dem Austausch der Fotoauswahl."
+    "source": "d3bf6a4162455cad",
+    "text": "Angenommen, A und C bleiben ausgewählt. So verhält sich die App heute. Halte das fest, wenn es so bleiben soll. Wird die gesamte Auswahl aufgehoben, prüfe zuerst, ob das ein Fehler ist."
   },
   "guides14": {
     "source": "a414e58fc43d4e4a",
@@ -2990,5 +2990,21 @@
   "endTime": {
     "source": "f3af7f909b9f0d21",
     "text": "In einem neuen Chat musst du die Vorgeschichte nicht nacherzählen. Vergleiche die ursprüngliche mit der aktuellen Spezifikation und probiere beide Apps aus. Dann entscheidest du nur noch, was sich diesmal ändern soll."
+  },
+  "reverseStart": {
+    "source": "696b07579aeed374",
+    "text": "Führe Kimjang für diese Foto-App ein. Liste zunächst nur die Namen der wichtigsten Funktionen auf. Die Details legen wir fest, wenn wir an der jeweiligen Funktion arbeiten."
+  },
+  "reverseOutline": {
+    "source": "0e40bed18129fd73",
+    "text": "Die KI listet die Funktionen in der <code>project.yml</code> im Projektstamm auf. Prüfen wir einen Ablauf, der sich beim Umbau leicht ändern könnte."
+  },
+  "reverseKeep": {
+    "source": "5976713cd19119e0",
+    "text": "Beim erneuten Klick soll nur das angeklickte Foto aus der Auswahl fallen. Halte das Beispiel in der Spezifikation fest. Über eine Obergrenze entscheide ich später."
+  },
+  "reverseEnd": {
+    "source": "b9b18d0b33612e39",
+    "text": "Nach dem Umbau kannst du dieselbe Klickfolge wiederholen und prüfen, ob nur A und C ausgewählt bleiben. Für den Test reichen drei Fotos. Die Obergrenze ist noch offen."
   }
 }

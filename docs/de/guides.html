@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../assets/edition.css">
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/common.js"></script>
+<script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
 <link rel="alternate" hreflang="en" href="../en/guides.html">
 <link rel="alternate" hreflang="ko" href="../ko/guides.html">
@@ -93,10 +94,23 @@
 </div>
 <p>Der Agent gleicht Ihre Anfrage mit den tatsächlichen Änderungen ab. Eine kurze Übersicht erhalten Sie nur, wenn sich der Geltungsbereich der Änderungen unterscheidet oder eine Entscheidung Klärung erfordert. Bereits getroffene Entscheidungen brauchen Sie nicht erneut zu bestätigen.</p></section>
 <section id="existing"><h2>In bestehenden Projekten</h2>
-<p>Wenn man alle bestehenden Funktionen in die Spezifikation übernimmt, können Fehler zu Anforderungen werden. Fangen Sie mit einer einzigen Funktion an, die Sie ändern möchten.</p>
-<p>Bevor Sie einen Fotoauswahlmodus ersetzen, überprüfen Sie zunächst, wie der aktuelle Modus funktioniert.</p>
-<div class="agent-prompt"><blockquote>Wähle nacheinander drei Testfotos aus und klicke erneut auf das mittlere. Welche bleiben ausgewählt? Vergleiche das Ergebnis mit den Regeln in project.yml. Lass Code und Spezifikation unverändert.</blockquote></div>
-<p>Falls keine Fotos ausgewählt bleiben, klären Sie, ob das beabsichtigt ist. Soll die Auswahl des ersten und dritten Fotos bestehen bleiben, halten Sie diese Regel fest und wiederholen Sie den Test nach dem Austausch der Fotoauswahl.</p></section>
+<p>Du gestaltest die Auswahlansicht einer Foto-App neu. Welche Bedienabläufe sollen erhalten bleiben?</p>
+<h3 id="reverse-capture">Reverse Capture</h3>
+<p>Mit Reverse Capture untersuchst du die App, wählst das gewünschte Verhalten aus und hältst es in der Spezifikation fest. Zum Einstieg reichen die Funktionsnamen.</p>
+<div class="agent-prompt"><blockquote>Führe Kimjang für diese Foto-App ein. Liste zunächst nur die Namen der wichtigsten Funktionen auf. Die Details legen wir fest, wenn wir an der jeweiligen Funktion arbeiten.</blockquote></div>
+<p>Die KI listet die Funktionen in der <code>project.yml</code> im Projektstamm auf. Prüfen wir einen Ablauf, der sich beim Umbau leicht ändern könnte.</p>
+<div class="agent-prompt"><blockquote>Beginne mit einer leeren Auswahl. Klicke auf A, B, C und dann erneut auf B. Welche Fotos bleiben ausgewählt? Vergleiche das Ergebnis mit vorhandenen Regeln. Ändere keine Dateien.</blockquote></div>
+<p>Angenommen, A und C bleiben ausgewählt. So verhält sich die App heute. Halte das fest, wenn es so bleiben soll. Wird die gesamte Auswahl aufgehoben, prüfe zuerst, ob das ein Fehler ist.</p>
+<div class="agent-prompt"><blockquote>Beim erneuten Klick soll nur das angeklickte Foto aus der Auswahl fallen. Halte das Beispiel in der Spezifikation fest. Über eine Obergrenze entscheide ich später.</blockquote></div>
+<div class="code"><div>project.yml<button data-copy>Kopieren</button></div><pre id="base">project: Photo Library
+features:
+  - name: Selection
+    rules:
+      - Clicking a selected photo deselects only that photo.
+    examples:
+      - input: [A, B, C, B]
+        expected: [A, C]</pre></div>
+<p>Nach dem Umbau kannst du dieselbe Klickfolge wiederholen und prüfen, ob nur A und C ausgewählt bleiben. Für den Test reichen drei Fotos. Die Obergrenze ist noch offen.</p></section>
 <section id="handoff"><h2>Im neuen Chat fortfahren</h2>
 <p>Geben Sie dem Agenten im neuen Chat die Spezifikation und <a href="outputs.html">den Pfad der zu ändernden Version</a>. Mehrere Versionen können dieselbe Spezifikation erfüllen. Aus den Dateien allein geht nicht hervor, welche Sie ändern möchten.</p>
 <p>Um die Anzahl der Auswahlmöglichkeiten anzuzeigen, versuchen Sie bitte den folgenden Prompt. Setzen Sie dabei den gewünschten Ordner ein.</p>

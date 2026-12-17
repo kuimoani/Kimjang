@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../assets/edition.css">
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/common.js"></script>
+<script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
 <link rel="alternate" hreflang="en" href="../en/guides.html">
 <link rel="alternate" hreflang="ko" href="../ko/guides.html">
@@ -93,10 +94,23 @@
 </div>
 <p>AI는 요청과 실제 변경 내용을 대조합니다. 적용 범위가 섞여 있거나 판단이 필요할 때만 이렇게 짧게 정리합니다. 이미 정한 내용은 다시 묻지 않습니다.</p></section>
 <section id="existing"><h2>기존 프로젝트에 적용하기</h2>
-<p>기존 앱의 동작을 모두 명세로 옮기면 버그까지 요구사항으로 남을 수 있습니다. 이번에 바꿀 기능 하나부터 살펴보세요.</p>
-<p>사진 관리 앱의 선택 화면을 교체할 예정이라면 먼저 지금 쓰는 화면에서 어떤 조작이 가능한지 확인합니다.</p>
-<div class="agent-prompt"><blockquote>테스트용 사진 세 장을 차례로 선택하고 가운데 사진만 다시 눌러 봐. 어떤 사진이 선택된 채로 남아? project.yml에 관련 규칙이 있으면 그 결과와 비교해 줘. 코드와 명세는 그대로 둬.</blockquote></div>
-<p>만약 세 장이 모두 선택 해제됐다면 의도한 동작인지부터 확인하세요. 첫째와 셋째 사진은 계속 선택돼 있어야 한다고 팀에서 합의했다면, 그 조건을 명세에 남기고 화면을 교체한 뒤 같은 조작을 반복합니다.</p></section>
+<p>이미 쓰고 있는 사진 관리 앱의 선택 화면을 새로 만들려고 합니다. 새 화면에서도 지금처럼 동작해야 하는 부분은 무엇일까요?</p>
+<h3 id="reverse-capture">Reverse Capture</h3>
+<p>기존 앱을 살펴보고 앞으로도 유지할 동작을 골라 명세에 남기는 과정을 Reverse Capture라고 합니다. 처음부터 앱 전체의 규칙을 정할 필요는 없습니다.</p>
+<div class="agent-prompt"><blockquote>이 사진 관리 앱에도 Kimjang을 적용해 줘. 우선 주요 기능 이름만 정리하고, 세부 동작은 기능을 고칠 때마다 정하자.</blockquote></div>
+<p>AI는 루트의 <code>project.yml</code>에 기능 목록을 정리합니다. 이제 화면을 바꿀 때 실수하기 쉬운 동작 하나를 살펴보겠습니다.</p>
+<div class="agent-prompt"><blockquote>아무것도 선택하지 않은 상태에서 사진 A, B, C를 누르고 B를 한 번 더 눌러 봐. 어떤 사진이 남아? 명세에 관련 규칙이 있으면 비교해 줘. 파일은 수정하지 마.</blockquote></div>
+<p>A와 C만 남았다고 해 봅시다. 지금 앱에서 확인한 결과입니다. 다음 버전에서도 이렇게 동작하길 원한다면 그때 명세에 남기면 됩니다. 세 장이 모두 해제됐다면 버그일 수도 있으니 먼저 의도한 동작인지 확인하세요.</p>
+<div class="agent-prompt"><blockquote>앞으로도 다시 누른 사진만 선택이 풀리게 해 줘. 방금 확인한 사례를 명세에 남겨 줘. 선택할 수 있는 사진 수는 나중에 정할게.</blockquote></div>
+<div class="code"><div>project.yml<button data-copy>복사</button></div><pre id="base">project: Photo Library
+features:
+  - name: Selection
+    rules:
+      - Clicking a selected photo deselects only that photo.
+    examples:
+      - input: [A, B, C, B]
+        expected: [A, C]</pre></div>
+<p>화면을 교체한 뒤에도 같은 순서로 눌러 A와 C만 남는지 확인할 수 있습니다. 테스트에는 사진 세 장을 썼지만, 최대 몇 장까지 선택할 수 있을지는 아직 정하지 않았습니다.</p></section>
 <section id="handoff"><h2>새 대화에서 이어서 개발하기</h2>
 <p>새 대화에서는 AI에게 지켜야 할 규칙이 담긴 명세와 <a href="outputs.html">작업을 이어 갈 버전의 경로</a>를 함께 알려 주세요. 같은 명세를 만족하는 버전이 여럿이라면 파일만 읽어서는 어느 버전을 고쳤으면 하는지 알 수 없습니다.</p>
 <p>사진 관리 앱에서 선택한 장수를 표시하려면 아래처럼 요청할 수 있습니다. 폴더 경로는 작업할 버전에 맞춰 바꿔 주세요.</p>

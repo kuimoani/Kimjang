@@ -73,6 +73,18 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
               assert.equal(await text(sample+' .prompt-call'),call);
               assert.equal(await text(sample+' blockquote'),msg('captureRequest'));
             }
+            await go(pfx+name);
+            await click('.prompt-tabs [data-agent="claude-code"]');
+            await click('a[href*="guides.html"][href$="#reverse-capture"]');
+            await page.waitForURL(u=>u.pathname.endsWith('/'+lang+'/guides.html')&&u.hash==='#reverse-capture');
+            const steps=page.locator('#existing .agent-prompt');
+            assert.equal(await steps.count(),3);
+            for(const [index,key] of ['reverseStart','guides12','reverseKeep'].entries()){
+              assert.equal(await steps.nth(index).locator('blockquote').textContent(),msg(key));
+              assert.equal(await steps.nth(index).locator('.prompt-call').textContent(),'/kimjang');
+            }
+            assert.ok((await text('#existing #base')).includes('expected: [A, C]'));
+            assert.ok(await page.locator('#existing .field-notes').isVisible());
           }else if(name==='kjlint.html'){
             await click('#commands + button, [aria-controls=commands]:nth-of-type(2)');
             assert.ok((await text('#commands')).includes('node --version'));

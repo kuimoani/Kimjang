@@ -1,5 +1,7 @@
 # Review
 
+For an inventory of existing behavior or gaps in the spec, follow [Reverse Capture](specification.md#reverse-capture) in read-only mode. Keep new candidates separate from checks of agreed requirements.
+
 If the user only wants to review proposed requirements, follow [Capture Review](specification.md#capture-review) without editing files. For an implementation review, continue below.
 
 Read the project rules, requested features and relevant referenced YAML. Resolve each file from its containing document, report missing files and stop cycles. Check nested features and preserve their paths.

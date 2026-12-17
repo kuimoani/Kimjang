@@ -1660,20 +1660,20 @@
     "text": "“Enlarge the photos in B” changes one version. “Always let me click anywhere on a photo to select it” sets a rule for future builds. Kimjang calls these actions <a href=\"concepts.html#workflow\">Evolve and Capture</a>."
   },
   "guides10": {
-    "source": "1978a532c4f07c22",
-    "text": "If you copy every existing behavior into the specification, bugs can become requirements. Start with one feature you want to change."
+    "source": "412fec2a14487a62",
+    "text": "You’re replacing the selection screen in an existing photo app. Which interactions should stay the same?"
   },
   "guides11": {
-    "source": "d66d25c3bb845424",
-    "text": "Before replacing a photo picker, check how the current one works."
+    "source": "a20bbbc32e7601c0",
+    "text": "Reverse Capture starts with the running app. Pick the behaviors you want to preserve and record them in the spec. You can start with just the feature names."
   },
   "guides12": {
-    "source": "3632a203e829ea82",
-    "text": "Select three test photos in order, then click the middle one again. Which photos stay selected? Compare with any relevant rules in project.yml. Leave the code and specification untouched."
+    "source": "aa892406a43ddf7b",
+    "text": "Start with no photos selected. Click A, B, C, then B again. Which photos stay selected? Compare with any existing rule. Don’t edit files."
   },
   "guides13": {
-    "source": "2acb2dea99684478",
-    "text": "If all three become unselected, ask whether that’s intentional. If your team agrees the first and third should stay selected, record that rule and repeat the steps after replacing the picker."
+    "source": "d3bf6a4162455cad",
+    "text": "Suppose A and C stay selected. That tells us what the app does today. Record it if that’s what you want in future versions. If all three were deselected, check whether that was a bug first."
   },
   "guides14": {
     "source": "a414e58fc43d4e4a",
@@ -2990,5 +2990,21 @@
   "endTime": {
     "source": "f3af7f909b9f0d21",
     "text": "In a fresh chat, you can skip retelling the whole story. Compare the original and current specs and run the apps. All that’s left is deciding what to change this time."
+  },
+  "reverseStart": {
+    "source": "696b07579aeed374",
+    "text": "Start using Kimjang for this photo app. List the main features by name for now. We’ll decide the details when we work on each one."
+  },
+  "reverseOutline": {
+    "source": "0e40bed18129fd73",
+    "text": "The AI lists the features in the root <code>project.yml</code>. Now check one interaction that could easily change during the redesign."
+  },
+  "reverseKeep": {
+    "source": "5976713cd19119e0",
+    "text": "Keep deselecting just the photo I click again. Record that example in the spec. I’ll decide on the selection limit later."
+  },
+  "reverseEnd": {
+    "source": "b9b18d0b33612e39",
+    "text": "Repeat the clicks after the redesign to check that only A and C remain selected. We used three photos for the test. The selection limit is still undecided."
   }
 }

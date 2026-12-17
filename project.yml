@@ -59,7 +59,7 @@ features:
       - When a request and an existing rule conflict and the intended change is unclear, show both outcomes for the same input and defer only the disputed choice.
       - Start with a desired feature, build it, use it and improve it repeatedly. Capture decisions as they become clear through use.
       - Use the Kimjang Skill for user-wide and project-scoped installations. Let the agent run kjlint after specification changes.
-      - Ship Kimjang Skill v0.2 as kimjang with one shared SKILL.md and five references for Codex and Claude Code. Keep installation paths and invocation syntax specific to each agent.
+      - Ship Kimjang Skill v0.3.0-alpha.1 as kimjang with one shared SKILL.md and five references for Codex and Claude Code. Keep installation paths and invocation syntax specific to each agent.
       - Delegate verification to one independent subagent when supported and allowed. If delegation is unavailable or incomplete, run the remaining checks in the current agent.
       - Use reversible defaults for an initial trial. Ask before changing an established workflow when the user has not resolved the trade-off.
       - After users try the result, ask only about consequential choices that remain open for future versions. Respect explicit deferrals. Apply the Capture rules regardless of lint status.
@@ -170,6 +170,31 @@ features:
             given: A and B implement the same feature. The user chooses B for another experiment.
             when: The user asks to compare two changes to B's ordering.
             then: Keep A and B available. Both trials retain the rest of B's behavior and leave the shared ordering rule unchanged.
+      - name: Reverse Capture
+        desc: Discover requirements in existing software, including projects without a Kimjang specification.
+        rules:
+          - Infer the scope from the request. A review is read-only. Adoption starts with a minimal outline and adds detail as work reaches each feature.
+          - Inspect only the requested behavior and necessary dependencies for a targeted request. For close reproduction, review a broader inventory in groups and identify coverage gaps.
+          - Compare available evidence from the app, source, tests and documentation with current decisions. Distinguish observed results from inferences and flag suspected defects.
+          - Record only confirmed behavior in the current specification. Clarify consequential ambiguity without reopening explicit decisions or recording implementation details as requirements.
+          - Preserve unrelated behavior and files. Extraction alone never changes the implementation, creates an Output or edits a Snapshot.
+        cases:
+          - name: Adopt an existing app
+            given: A timer has no specification and uses a five-minute break.
+            when: The user wants to start managing it with Kimjang without choosing durations.
+            then: Create a minimal feature outline. Leave durations out of all fields and keep the app in place.
+          - name: Inspect without writing
+            given: The app and tests use 25 minutes while the current referenced rule says 50.
+            when: Review the gaps between the implementation and the specification.
+            then: Report 25 versus 50 for the same input and leave every file unchanged.
+          - name: Keep one behavior
+            given: Undo restores the five original colors after painting five cells in one stroke. The canvas is blue.
+            when: Keep the existing stroke-based Undo behavior in the spec and defer other choices.
+            then: Record the agreed Undo behavior without asking again. Keep colors and unrelated features out of the change.
+          - name: Reproduce existing behavior
+            given: The user wants a close recreation of an app. Only some flows can be run.
+            when: Extract the requirements for reproduction.
+            then: Group candidates by workflow, distinguish observations from inferences and disclose untested flows. Ask about important open decisions before promoting candidates.
       - name: Capture
         desc: Preserve decisions so another developer or agent can reproduce them without guessing.
         rules:

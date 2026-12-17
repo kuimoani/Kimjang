@@ -186,6 +186,20 @@ class PagesTests(unittest.TestCase):
             self.assertIn('class="takeaway"', last)
             self.assertEqual(last.count("<dt>"), 2)
 
+    def test_reverse_capture_guide(self):
+        import yaml
+        site = Path(__file__).resolve().parents[1] / "docs"
+        for page in site.rglob("guides.html"):
+            with self.subTest(guide=page):
+                html = page.read_text(encoding="utf-8")
+                section = html.split('id="reverse-capture"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual(section.count('class="agent-prompt"'), 3)
+                preview = yaml.safe_load(section.split('<pre id="base">')[1].split('</pre>')[0])
+                feature, = preview["features"]
+                self.assertEqual(feature["name"], "Selection")
+                self.assertEqual(feature["examples"], [{"input": ["A","B","C","B"], "expected": ["A","C"]}])
+                self.assertIn('guides.html#reverse-capture', page.with_name("installation.html").read_text(encoding="utf-8"))
+
     def test_outputs_guide_is_reachable_from_concepts_and_introduction(self):
         site = Path(__file__).resolve().parents[1] / "docs"
         for name in ("introduction", "concepts"):

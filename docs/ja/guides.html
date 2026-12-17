@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../assets/edition.css">
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/common.js"></script>
+<script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
 <link rel="alternate" hreflang="en" href="../en/guides.html">
 <link rel="alternate" hreflang="ko" href="../ko/guides.html">
@@ -93,10 +94,23 @@
 </div>
 <p>AI は依頼と実際の変更を照らし合わせます。適用範囲が異なる変更が混在するときや、判断が必要なときだけ、このように短くまとめます。決まったことを再度尋ねることはありません。</p></section>
 <section id="existing"><h2>既存のプロジェクトに導入する</h2>
-<p>既存のすべての機能を仕様にコピーしてしまうと、バグが要件になってしまう可能性があります。まずは、変更したい1つの機能から始めてみましょう。</p>
-<p>写真選択ツールを置き換える前に、現在の機能がどのように動作するかを確認してください。</p>
-<div class="agent-prompt"><blockquote>3枚のテスト写真を順番に選択し、その後、もう一度中央の写真をクリックしてください。どの写真が選ばれるのでしょうか？project.ymlに記載されている関連するルールと比較してください。コードや仕様は変更しないでください。</blockquote></div>
-<p>もし、3つすべてを選択しない場合は、それが意図的なものかどうかを尋ねてみましょう。もし、チームのメンバーが、最初の項目と第三の項目を選択したままにするべきだと同意した場合は、そのルールを記録し、選択肢を変更した後に同じ手順を繰り返しましょう。</p></section>
+<p>写真管理アプリの選択画面を作り直すとします。新しい画面でも残したい操作はどれでしょうか？</p>
+<h3 id="reverse-capture">Reverse Capture</h3>
+<p>既存のアプリを調べ、今後も維持したい動作を選んで仕様に残すのが Reverse Capture です。最初は機能名だけでも始められます。</p>
+<div class="agent-prompt"><blockquote>この写真管理アプリにも Kimjang を導入して。まず主な機能の名前だけ整理して、細かい動作はその機能に手を入れるときに決めよう。</blockquote></div>
+<p>AI がルートの <code>project.yml</code> に機能を並べます。画面の変更で見落としやすい操作を一つ確認しましょう。</p>
+<div class="agent-prompt"><blockquote>何も選んでいない状態で写真 A、B、C を押して、もう一度 B を押してみて。どの写真が残る？ 関連する仕様があれば比較して。ファイルは変更しないで。</blockquote></div>
+<p>A と C だけが残ったとします。これが現在の動作です。今後も残したいなら仕様に記録します。3枚とも選択が解除された場合は、不具合でないか先に確認しましょう。</p>
+<div class="agent-prompt"><blockquote>これからも押し直した写真だけ選択を解除して。今の例を仕様に残して。選べる枚数の上限は後で決めるよ。</blockquote></div>
+<div class="code"><div>project.yml<button data-copy>コピー</button></div><pre id="base">project: Photo Library
+features:
+  - name: Selection
+    rules:
+      - Clicking a selected photo deselects only that photo.
+    examples:
+      - input: [A, B, C, B]
+        expected: [A, C]</pre></div>
+<p>画面を作り直した後も同じ順番で押し、A と C だけが残るか確認できます。テストには3枚を使いましたが、選べる枚数の上限はまだ決めていません。</p></section>
 <section id="handoff"><h2>新しいチャットで作業を続ける</h2>
 <p>新しいチャットでは、仕様と<a href="outputs.html">変更する実装のパス</a>をエージェントに伝えます。同じ仕様を満たす実装が複数ある場合、ファイルだけではどれを変更すべきか分かりません。</p>
 <p>選択肢の数を表示するには、以下のようなプロンプトを使用してください。選択したバージョンに合わせて、フォルダーを適宜変更してください。</p>

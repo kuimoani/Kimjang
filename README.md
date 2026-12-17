@@ -92,6 +92,8 @@ We recommend GPT 6 Sol (low) or higher for Codex and Sonnet 5.5 (low) or higher 
 | **Evolve** | “Add a save indicator to B” edits B in place. Ask to preserve B or compare alternatives to create a separate version. |
 | **Capture** | Records confirmed requirements in `project.yml`. “Always save as I type” becomes a rule for future builds. |
 
+**[Reverse Capture](skills/kimjang/references/specification.md#reverse-capture)** works with existing projects, even without a spec. Ask “Start using Kimjang here” for a small feature outline, or “Check how Undo works and compare it with the spec. Don't edit files” for a read-only review. Confirm the behavior you want future builds to preserve. Current behavior alone does not establish intent.
+
 Each new [Output](skills/kimjang/references/generate.md) has a runnable project in `outputs/001-editor/app/` and a snapshot of the original `project.yml` and its referenced files alongside it. The root spec holds current decisions. Before every edit or branch, the agent compares the two and checks the app. It follows explicit instructions, skips changes already in place and briefly notes unrelated differences left untouched. It asks only when the impact or scope of a relevant change is unclear. The original snapshot stays intact.
 
 **[Capture Review](https://kuimoani.github.io/Kimjang/en/guides.html#capture-review)** checks that the spec matches your feedback. If you mix a lasting decision with an experiment or leave a choice unclear, the agent briefly separates the outcomes. A single clear decision can go straight into the spec. Ask for a review only to preview a change without editing files.

@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../assets/edition.css">
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/common.js"></script>
+<script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
 <link rel="alternate" hreflang="en" href="../en/guides.html">
 <link rel="alternate" hreflang="ko" href="../ko/guides.html">
@@ -93,10 +94,23 @@
 </div>
 <p>El agente compara tu petición con los cambios realizados. Solo muestra este resumen si los cambios tienen distinto alcance o hace falta aclarar una decisión. No te pide que confirmes lo que ya has decidido.</p></section>
 <section id="existing"><h2>Usar en un proyecto existente</h2>
-<p>Si copias todo el comportamiento existente en la especificación, los errores pueden convertirse en requisitos. Comienza por cambiar una sola función que deseas modificar.</p>
-<p>Antes de reemplazar el selector de fotos, verifique cómo funciona el actual.</p>
-<div class="agent-prompt"><blockquote>Seleccione tres fotos de prueba, en orden. Luego, haga clic nuevamente en la foto que está en el medio. ¿Qué fotos se mantienen seleccionadas? Compare esto con cualquier regla relevante que esté definida en el archivo project.yml. No modifique el código ni las especificaciones.</blockquote></div>
-<p>Si se desmarcan las tres fotos, comprueba si era lo previsto. Si el equipo acuerda que la primera y la tercera deben seguir seleccionadas, registra esa regla y repite la prueba tras cambiar el selector.</p></section>
+<p>Vas a renovar la pantalla de selección de una aplicación de fotos. ¿Qué gestos quieres conservar?</p>
+<h3 id="reverse-capture">Reverse Capture</h3>
+<p>Con Reverse Capture examinas la aplicación, eliges qué comportamientos conservar y los registras en la especificación. Para empezar bastan los nombres de las funciones.</p>
+<div class="agent-prompt"><blockquote>Aplica Kimjang a esta aplicación de fotos. Por ahora enumera las funciones principales por nombre. Decidiremos los detalles al trabajar en cada una.</blockquote></div>
+<p>La IA enumera las funciones en el <code>project.yml</code> de la raíz. Veamos una interacción que podría cambiar al renovar la pantalla.</p>
+<div class="agent-prompt"><blockquote>Empieza sin fotos seleccionadas. Pulsa A, B, C y luego B otra vez. ¿Qué fotos siguen seleccionadas? Compara el resultado con las reglas existentes. No edites archivos.</blockquote></div>
+<p>Supón que quedan A y C. Ese es el comportamiento actual. Regístralo si quieres conservarlo. Si se desmarcaran las tres, primero comprueba si se trata de un error.</p>
+<div class="agent-prompt"><blockquote>Quiero que se desmarque solo la foto que vuelva a pulsar. Guarda ese ejemplo en la especificación. El límite de selección lo decidiré después.</blockquote></div>
+<div class="code"><div>project.yml<button data-copy>Copiar</button></div><pre id="base">project: Photo Library
+features:
+  - name: Selection
+    rules:
+      - Clicking a selected photo deselects only that photo.
+    examples:
+      - input: [A, B, C, B]
+        expected: [A, C]</pre></div>
+<p>Tras el rediseño, repite los pasos y comprueba que solo queden A y C. Usamos tres fotos para la prueba. El límite de selección sigue pendiente.</p></section>
 <section id="handoff"><h2>Continuar en otro chat</h2>
 <p>En una conversación nueva, dale al agente la especificación y <a href="outputs.html">la ruta de la versión que quieres modificar</a>. Varias versiones pueden cumplir la misma especificación. Los archivos por sí solos no indican cuál debe editar.</p>
 <p>Para mostrar cuántas fotos hay seleccionadas, prueba este prompt. Sustituye la ruta por la carpeta de la versión que elegiste.</p>

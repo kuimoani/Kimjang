@@ -63,6 +63,14 @@ class PortableTests(unittest.TestCase):
                     route = kit.read("kimjang/" + name).decode()
                     self.assertIn("specification.md#capture-review)", route, name)
 
+    def test_reverse_capture_routes_in_both_skills(self):
+        for agent in AGENTS:
+            with self.subTest(agent=agent), ZipFile(ROOT / f"kits/kimjang-{agent}.zip") as kit:
+                for name in ("SKILL.md", "references/review.md", "references/generate.md"):
+                    self.assertIn(b"specification.md#reverse-capture)", kit.read("kimjang/" + name))
+                instructions = kit.read("kimjang/references/specification.md").decode()
+                self.assertEqual(instructions.count("## Reverse Capture\n"), 1)
+
     def test_skill_archives(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

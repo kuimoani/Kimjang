@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../assets/edition.css">
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/common.js"></script>
+<script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
 <link rel="alternate" hreflang="en" href="../en/guides.html">
 <link rel="alternate" hreflang="ko" href="../ko/guides.html">
@@ -93,10 +94,23 @@
 </div>
 <p>AI 会把你的要求和实际改动逐一核对。只有在各项改动的适用范围不同，或需要你做判断时，才会给出这样的简短说明。已经确定的事不会重复询问。</p></section>
 <section id="existing"><h2>在现有项目中使用 Kimjang</h2>
-<p>如果你将现有的所有功能都复制到规范中，那么那些错误就有可能变成实际需求。先从你想要修改的一个功能开始吧。</p>
-<p>在替换照片选择器之前，请先确认当前的照片选择器功能是否正常。</p>
-<div class="agent-prompt"><blockquote>请按顺序选择三张测试照片，然后再次点击中间的照片。哪些照片会被选中呢？请与 project.yml 中的相关规则进行比较。请保持代码和规格不变。</blockquote></div>
-<p>如果这三个选项都被取消选择，请询问是否是有意为之。如果您的团队认为第一个和第三个选项应该保留，那么请记录下这条规则，并在更换选择工具后重复上述步骤。</p></section>
+<p>准备重做一款现有照片管理应用的选择界面时，哪些操作应该保留？</p>
+<h3 id="reverse-capture">Reverse Capture</h3>
+<p>查看现有应用的行为，选出希望保留的部分并写入规格，这个过程称为 Reverse Capture。起初只列出功能名称就可以了。</p>
+<div class="agent-prompt"><blockquote>给这个照片管理应用引入 Kimjang。先列出主要功能名称，等改到某个功能时再确定细节。</blockquote></div>
+<p>AI 会在根目录的 <code>project.yml</code> 中列出功能。接下来检查一个在改版时容易忽略的操作。</p>
+<div class="agent-prompt"><blockquote>从未选中任何照片开始，依次点击 A、B、C，再点一次 B。还选中了哪些照片？如果已有相关规则，就对比一下。别修改文件。</blockquote></div>
+<p>假设只剩 A 和 C 被选中。这是应用当前的表现。希望以后也这样运行，就把它写进规格。如果三张都取消了选择，先确认是否有问题。</p>
+<div class="agent-prompt"><blockquote>以后也只取消再次点击的那张照片。把刚才的例子写进规格，最多选几张以后再定。</blockquote></div>
+<div class="code"><div>project.yml<button data-copy>复制</button></div><pre id="base">project: Photo Library
+features:
+  - name: Selection
+    rules:
+      - Clicking a selected photo deselects only that photo.
+    examples:
+      - input: [A, B, C, B]
+        expected: [A, C]</pre></div>
+<p>改版后按同样的顺序点击，就能确认是否只剩 A 和 C 被选中。测试时用了三张照片，最多能选几张仍未决定。</p></section>
 <section id="handoff"><h2>在新对话中继续开发</h2>
 <p>在新对话中，把规格和<a href="outputs.html">需要修改的版本路径</a>告诉 Agent。多个版本都可能符合相同的规格，单看文件无法判断该修改哪一个。</p>
 <p>若要显示选择的数量，请尝试使用以下提示语。请将“folder”替换为您所选择的版本名称。</p>

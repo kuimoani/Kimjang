@@ -1660,20 +1660,20 @@
     "text": "“Aumente as fotos da versão B” altera uma versão. “Quero sempre poder clicar em qualquer ponto da foto para selecioná-la” define uma regra para as próximas versões. O Kimjang chama essas ações de <a href=\"concepts.html#workflow\">Evolve e Capture</a>."
   },
   "guides10": {
-    "source": "1978a532c4f07c22",
-    "text": "Se você copiar todo o comportamento existente para a especificação, os erros podem se transformar em requisitos. Comece com uma funcionalidade que você deseja alterar."
+    "source": "412fec2a14487a62",
+    "text": "Você vai refazer a tela de seleção de um aplicativo de fotos. Quais interações devem continuar iguais?"
   },
   "guides11": {
-    "source": "d66d25c3bb845424",
-    "text": "Antes de substituir o seletor de fotos, verifique como o atual funciona."
+    "source": "a20bbbc32e7601c0",
+    "text": "Com o Reverse Capture, você examina o aplicativo, escolhe quais comportamentos manter e os registra na especificação. Para começar, bastam os nomes das funcionalidades."
   },
   "guides12": {
-    "source": "3632a203e829ea82",
-    "text": "Selecione três fotos de teste, em ordem. Depois, clique na foto que está no meio. Quais das fotos permanecem selecionadas? Compare-as com as regras relevantes definidas no arquivo project.yml. Não altere o código e as especificações do projeto."
+    "source": "aa892406a43ddf7b",
+    "text": "Comece sem fotos selecionadas. Clique em A, B, C e depois em B de novo. Quais continuam selecionadas? Compare com as regras existentes. Não edite arquivos."
   },
   "guides13": {
-    "source": "2acb2dea99684478",
-    "text": "Se as três fotos forem desmarcadas, confira se esse era o comportamento esperado. Se a equipe decidir que a primeira e a terceira devem continuar selecionadas, registre essa regra e repita o teste após substituir o seletor."
+    "source": "d3bf6a4162455cad",
+    "text": "Suponha que A e C continuem selecionadas. É assim que o app funciona hoje. Registre esse comportamento se quiser mantê-lo. Se as três perderem a seleção, verifique antes se é um erro."
   },
   "guides14": {
     "source": "a414e58fc43d4e4a",
@@ -2990,5 +2990,21 @@
   "endTime": {
     "source": "f3af7f909b9f0d21",
     "text": "Em uma nova conversa, você pode pular o histórico. Compare a especificação inicial com a atual e execute os apps. Só falta decidir o que mudar desta vez."
+  },
+  "reverseStart": {
+    "source": "696b07579aeed374",
+    "text": "Adote o Kimjang neste app de fotos. Por enquanto, liste só os nomes das principais funcionalidades. Vamos definir os detalhes quando trabalharmos em cada uma."
+  },
+  "reverseOutline": {
+    "source": "0e40bed18129fd73",
+    "text": "A IA lista as funcionalidades no <code>project.yml</code> da raiz. Vamos verificar uma interação que pode passar despercebida ao refazer a tela."
+  },
+  "reverseKeep": {
+    "source": "5976713cd19119e0",
+    "text": "Quero desmarcar só a foto em que eu clicar de novo. Registre esse exemplo na especificação. Vou decidir o limite de seleção depois."
+  },
+  "reverseEnd": {
+    "source": "b9b18d0b33612e39",
+    "text": "Depois de refazer a tela, repita os cliques e confira se só A e C continuam selecionadas. Usamos três fotos para o teste. O limite de seleção continua em aberto."
   }
 }

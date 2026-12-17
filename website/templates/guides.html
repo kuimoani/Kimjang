@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="assets/edition.css">
 <link rel="stylesheet" href="assets/tutorial.css">
 <script defer src="assets/common.js"></script>
+<script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="assets/documentation.css">
 </head>
 <body>
@@ -40,9 +41,22 @@
 <p>{{captureQuiet}}</p></section>
 <section id="existing"><h2>{{nav11}}</h2>
 <p>{{guides10}}</p>
+<h3 id="reverse-capture">Reverse Capture</h3>
 <p>{{guides11}}</p>
+<div class="agent-prompt"><blockquote>{{reverseStart}}</blockquote></div>
+<p>{{reverseOutline}}</p>
 <div class="agent-prompt"><blockquote>{{guides12}}</blockquote></div>
-<p>{{guides13}}</p></section>
+<p>{{guides13}}</p>
+<div class="agent-prompt"><blockquote>{{reverseKeep}}</blockquote></div>
+<div class="code"><div>project.yml<button data-copy>{{installation22}}</button></div><pre id="base">project: Photo Library
+features:
+  - name: Selection
+    rules:
+      - Clicking a selected photo deselects only that photo.
+    examples:
+      - input: [A, B, C, B]
+        expected: [A, C]</pre></div>
+<p>{{reverseEnd}}</p></section>
 <section id="handoff"><h2>{{nav12}}</h2>
 <p>{{guides14}}</p>
 <p>{{guides15}}</p>

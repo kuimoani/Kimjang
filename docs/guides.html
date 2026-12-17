@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="assets/edition.css">
 <link rel="stylesheet" href="assets/tutorial.css">
 <script defer src="assets/common.js"></script>
+<script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="assets/documentation.css">
 <link rel="alternate" hreflang="en" href="en/guides.html">
 <link rel="alternate" hreflang="ko" href="ko/guides.html">
@@ -93,10 +94,23 @@
 </div>
 <p>The agent checks your request against the actual changes. It gives a short recap only when the changes have different scopes or a choice needs clarification. It won’t ask you to confirm a decision you’ve already made.</p></section>
 <section id="existing"><h2>Adopt Kimjang in an existing project</h2>
-<p>If you copy every existing behavior into the specification, bugs can become requirements. Start with one feature you want to change.</p>
-<p>Before replacing a photo picker, check how the current one works.</p>
-<div class="agent-prompt"><blockquote>Select three test photos in order, then click the middle one again. Which photos stay selected? Compare with any relevant rules in project.yml. Leave the code and specification untouched.</blockquote></div>
-<p>If all three become unselected, ask whether that’s intentional. If your team agrees the first and third should stay selected, record that rule and repeat the steps after replacing the picker.</p></section>
+<p>You’re replacing the selection screen in an existing photo app. Which interactions should stay the same?</p>
+<h3 id="reverse-capture">Reverse Capture</h3>
+<p>Reverse Capture starts with the running app. Pick the behaviors you want to preserve and record them in the spec. You can start with just the feature names.</p>
+<div class="agent-prompt"><blockquote>Start using Kimjang for this photo app. List the main features by name for now. We’ll decide the details when we work on each one.</blockquote></div>
+<p>The AI lists the features in the root <code>project.yml</code>. Now check one interaction that could easily change during the redesign.</p>
+<div class="agent-prompt"><blockquote>Start with no photos selected. Click A, B, C, then B again. Which photos stay selected? Compare with any existing rule. Don’t edit files.</blockquote></div>
+<p>Suppose A and C stay selected. That tells us what the app does today. Record it if that’s what you want in future versions. If all three were deselected, check whether that was a bug first.</p>
+<div class="agent-prompt"><blockquote>Keep deselecting just the photo I click again. Record that example in the spec. I’ll decide on the selection limit later.</blockquote></div>
+<div class="code"><div>project.yml<button data-copy>Copy</button></div><pre id="base">project: Photo Library
+features:
+  - name: Selection
+    rules:
+      - Clicking a selected photo deselects only that photo.
+    examples:
+      - input: [A, B, C, B]
+        expected: [A, C]</pre></div>
+<p>Repeat the clicks after the redesign to check that only A and C remain selected. We used three photos for the test. The selection limit is still undecided.</p></section>
 <section id="handoff"><h2>Continue in a new chat</h2>
 <p>In a new chat, give the agent the specification and <a href="outputs.html">the path to the build you want to change</a>. Several versions may satisfy the same specification. The files alone won’t tell it which one to edit.</p>
 <p>To show a selection count, try the prompt below. Substitute the folder for your chosen version.</p>

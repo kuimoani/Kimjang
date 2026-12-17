@@ -26,6 +26,26 @@ Example after updating the rule and building the trial
 - B only — Larger previews.
 - Still open — How many photos can be selected.
 
+## Reverse Capture
+
+Use an existing app to discover candidate requirements. The current root spec holds agreed behavior. The app shows what this version does. A test, default or old Snapshot cannot make that decision for the user.
+
+### Follow the request
+
+- **Review** (“What is missing from the spec?”). Report differences and candidates only. Do not create or edit files, even if the user describes a clear rule during the review.
+- **Adopt** (“Use Kimjang for this app”). Start a minimal root `project.yml` if missing. Use the known purpose and clear user-facing feature names. A name alone is Level 0. Keep existing entries. If the purpose is unclear, propose an outline in chat first. Add detail as each feature comes up.
+- **Focus** (“Keep just how Undo works”). Inspect only that operation and necessary dependencies. A direct request to preserve a specific, unambiguous behavior is a decision. Check it and record that scope without asking again. For an edit, inspect related behavior before changing it. Continue with [Build](generate.md) only for requested implementation work.
+- **Reproduce closely**. Inventory the requested flows, boundaries and exceptions in small groups. Show what is known and what needs a decision before committing inferred rules. State what remains unexamined. Never promise an exact rebuild from a partial spec.
+
+### Check and record
+
+1. Identify the intended app or Output. Resolve the current root and relevant detail files. Treat a broken reference as missing evidence, not permission to replace the spec. Inspect the selected app even if a Snapshot exists. Never edit a Snapshot, move code or create an Output for extraction alone.
+2. Check docs, code, tests and prior decisions where available. Use a safe example on the real app when possible. Distinguish observed results from source-only inferences. Avoid real transactions or writes to user data. Say what you could not run.
+3. Compare the same input against the current spec. Skip matches. Flag suspected defects and contradictions separately. If a relevant choice is unclear, show both outcomes and ask only about that choice. Preserve the current rule until the user explicitly changes it. Other confirmed work can proceed.
+4. Use [Capture Review](#capture-review). Write confirmed changes in their owning files, including affected cases or examples. Keep incidental details, hypotheses, untested assumptions and deferred choices out of every YAML field. Leave unrelated features alone. After edits run [lint](#lint) and check the diff. Report observations and remaining gaps in chat.
+
+For example, if Reset shows 25:00 and a test expects 25:00 but the root requires 50:00, report the discrepancy. For an ambiguous capture request ask “Should future versions use 25 or keep 50?” For “Keep 50 and only document Pause”, leave Reset alone. Do not copy the timer's colors or break length.
+
 ## Spec Diff
 
 Always compare before an edit or branch. Follow [Before every Evolve](generate.md#before-every-evolve) to decide whether a question is needed.

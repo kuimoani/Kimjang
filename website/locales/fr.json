@@ -1660,20 +1660,20 @@
     "text": "« Agrandis les photos dans B » modifie une version. « Je veux toujours pouvoir sélectionner une photo en cliquant n’importe où dessus » définit une règle pour les versions suivantes. Kimjang appelle ces opérations <a href=\"concepts.html#workflow\">Evolve et Capture</a>."
   },
   "guides10": {
-    "source": "1978a532c4f07c22",
-    "text": "Si vous copiez tous les comportements existants dans la spécification, les bogues peuvent se transformer en exigences. Commencez par une seule fonctionnalité que vous souhaitez modifier."
+    "source": "412fec2a14487a62",
+    "text": "Vous allez refaire l’écran de sélection d’une application photo. Quelles interactions souhaitez-vous conserver ?"
   },
   "guides11": {
-    "source": "d66d25c3bb845424",
-    "text": "Avant de remplacer le sélecteur de photos, vérifiez comment fonctionne le sélecteur actuel."
+    "source": "a20bbbc32e7601c0",
+    "text": "Avec Reverse Capture, vous examinez l’application, choisissez les comportements à conserver et les inscrivez dans la spécification. Pour commencer, le nom des fonctionnalités suffit."
   },
   "guides12": {
-    "source": "3632a203e829ea82",
-    "text": "Sélectionne trois photos de test dans l’ordre puis clique à nouveau sur celle du milieu. Quelles photos restent sélectionnées ? Compare le résultat aux règles de project.yml. Ne modifie ni le code ni la spécification."
+    "source": "aa892406a43ddf7b",
+    "text": "Pars d’une sélection vide. Clique sur A, B, C, puis de nouveau sur B. Quelles photos restent sélectionnées ? Compare le résultat aux règles existantes. Ne modifie aucun fichier."
   },
   "guides13": {
-    "source": "2acb2dea99684478",
-    "text": "Si les trois photos sont désélectionnées, vérifiez que c’est voulu. Si l’équipe souhaite conserver la première et la troisième, consignez cette règle et répétez les étapes après avoir remplacé le sélecteur."
+    "source": "d3bf6a4162455cad",
+    "text": "Supposons que seules A et C restent sélectionnées. C’est le comportement actuel. Consignez-le si vous voulez le conserver. Si les trois photos sont désélectionnées, vérifiez d’abord s’il s’agit d’un bug."
   },
   "guides14": {
     "source": "a414e58fc43d4e4a",
@@ -2990,5 +2990,21 @@
   "endTime": {
     "source": "f3af7f909b9f0d21",
     "text": "Dans une nouvelle conversation, pas besoin de raconter tout l’historique. Comparez la spécification initiale à la version actuelle et lancez les applications. Il reste à décider quoi modifier cette fois."
+  },
+  "reverseStart": {
+    "source": "696b07579aeed374",
+    "text": "Adopte Kimjang pour cette application photo. Liste simplement les fonctionnalités principales. On décidera des détails en travaillant sur chacune."
+  },
+  "reverseOutline": {
+    "source": "0e40bed18129fd73",
+    "text": "L’IA dresse la liste des fonctionnalités dans le fichier <code>project.yml</code> à la racine. Vérifions un geste qu’on pourrait oublier lors de la refonte."
+  },
+  "reverseKeep": {
+    "source": "5976713cd19119e0",
+    "text": "Je veux que seul un nouveau clic sur une photo la désélectionne, sans toucher aux autres. Ajoute cet exemple à la spécification. Je déciderai plus tard de la limite de sélection."
+  },
+  "reverseEnd": {
+    "source": "b9b18d0b33612e39",
+    "text": "Après la refonte, répétez les clics et vérifiez que seules A et C restent sélectionnées. Nous avons testé trois photos. La limite de sélection reste à définir."
   }
 }

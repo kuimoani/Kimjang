@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add Reverse Capture to the shared Skill. Start from an existing app, inspect selected behavior and capture decisions without turning defaults or suspected bugs into requirements.
+
 ## v0.2 · 2026-12-18 (KST)
 
 - Add Capture Review to the shared Skill. Check feedback against the actual YAML changes and briefly explain mixed or ambiguous decisions. Keep one-off trials and deferred choices out of shared requirements.
