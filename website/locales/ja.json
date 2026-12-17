@@ -1631,6 +1631,30 @@
     "source": "69db65545170abd0",
     "text": "その決定がどこに適用されるかを、エージェントに伝えてください。"
   },
+  "captureScope": {
+    "source": "8bb9260fd03fc902",
+    "text": "写真の選び方は決まったものの、プレビューの大きさはもう少し比べてみたいとします。どちらも一度に AI に伝えられます。"
+  },
+  "captureRequest": {
+    "source": "8c0ef7b71d992616",
+    "text": "これからは写真のどこを押しても選択できるようにして。プレビューを大きくするのは B だけで試そう。一度に何枚まで選べるかは後で決めるよ。"
+  },
+  "captureSaved": {
+    "source": "4b977a742336069a",
+    "text": "<strong>仕様に反映</strong> 写真のどこを押しても選択できると記載しました。"
+  },
+  "captureTrial": {
+    "source": "8e0a9efb321dc0fc",
+    "text": "<strong>B のみ</strong> プレビューを大きくしました。"
+  },
+  "captureOpen": {
+    "source": "93323cd72c7b8aa9",
+    "text": "<strong>未決定</strong> 一度に選べる枚数の上限はまだ決めていません。"
+  },
+  "captureQuiet": {
+    "source": "e0d52307921691bb",
+    "text": "AI は依頼と実際の変更を照らし合わせます。適用範囲が異なる変更が混在するときや、判断が必要なときだけ、このように短くまとめます。決まったことを再度尋ねることはありません。"
+  },
   "guides09": {
     "source": "86f0d294e7c283e9",
     "text": "「B の写真を大きくして」は一つの実装に対する変更です。「今後は写真のどこをクリックしても選択できるようにして」は、次の実装にも適用するルールです。Kimjang では、それぞれを <a href=\"concepts.html#workflow\">Evolve と Capture</a> と呼びます。"

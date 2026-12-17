@@ -36,6 +36,12 @@ class ReleaseTests(unittest.TestCase):
         skill = read("skills/kimjang/SKILL.md")
         version = yaml.safe_load(skill.split("---", 2)[1])["metadata"]["version"]
         self.assertIn(f"# Kimjang Skill v{version}\n", skill)
+        self.assertIn(f"Kimjang Skill v{version} ", read("project.yml"))
+        for install in (ROOT / "docs").rglob("installation.html"):
+            with self.subTest(edition=install.parent.name):
+                self.assertIn(f'guides.html#capture-review">Kimjang Skill v{version} ', read(install))
+                guide = read(install.with_name("guides.html"))
+                self.assertEqual(guide.count('id="capture-review"'), 1)
 
     def test_clean_build(self):
         with tempfile.TemporaryDirectory() as tmp:

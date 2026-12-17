@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased · v0.1
+## Unreleased · v0.2
+
+- Add Capture Review to the shared Skill. Check feedback against the actual YAML changes and briefly explain mixed or ambiguous decisions. Keep one-off trials and deferred choices out of shared requirements.
+- The Skill is now v0.2. The YAML specification remains v0.1.
+
+## v0.1 · 2026-12-17 (UTC)
 
 - Define a list-based YAML specification, optional feature references and three maturity levels. A valid draft can be implemented at any level.
 - Support the same kjlint checks and reports in Python and Node.js.

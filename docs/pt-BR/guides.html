@@ -81,7 +81,16 @@
 <p>Selecione as mesmas três fotos em ambas as telas. Deselecione apenas a foto que está no meio. Compare se é fácil escolher as fotos certas e com que frequência você clica na foto errada.</p>
 <p>Agora, mantenha o método de seleção e alterne apenas o tamanho das miniaturas. É possível distinguir fotos semelhantes de maneira mais fácil? Quantas fotos cabem em uma única tela?</p>
 <h3>Diga ao agente onde a sua decisão se aplica.</h3>
-<p>“Aumente as fotos da versão B” altera uma versão. “Quero sempre poder clicar em qualquer ponto da foto para selecioná-la” define uma regra para as próximas versões. O Kimjang chama essas ações de <a href="concepts.html#workflow">Evolve e Capture</a>.</p></section>
+<p>“Aumente as fotos da versão B” altera uma versão. “Quero sempre poder clicar em qualquer ponto da foto para selecioná-la” define uma regra para as próximas versões. O Kimjang chama essas ações de <a href="concepts.html#workflow">Evolve e Capture</a>.</p>
+<h3 id="capture-review">Capture Review</h3>
+<p>Você já decidiu como selecionar as fotos, mas ainda quer comparar os tamanhos das miniaturas. Pode fazer os dois pedidos na mesma mensagem.</p>
+<div class="agent-prompt"><blockquote>Daqui em diante, quero selecionar a foto clicando em qualquer parte dela. Teste miniaturas maiores só na versão B. Vou decidir mais tarde quantas fotos poderão ser selecionadas de uma vez.</blockquote></div>
+<div class="capture-reply">
+<p><strong>Na especificação</strong> Registrei que um clique em qualquer parte da foto a seleciona.</p>
+<p><strong>Só na versão B</strong> Aumentei as miniaturas.</p>
+<p><strong>Em aberto</strong> O limite de fotos por seleção ainda não foi definido.</p>
+</div>
+<p>O agente compara o pedido com as alterações feitas. Só apresenta esse resumo quando as mudanças têm escopos diferentes ou quando é preciso esclarecer uma escolha. Decisões já tomadas dispensam nova confirmação.</p></section>
 <section id="existing"><h2>Usar em um projeto existente</h2>
 <p>Se você copiar todo o comportamento existente para a especificação, os erros podem se transformar em requisitos. Comece com uma funcionalidade que você deseja alterar.</p>
 <p>Antes de substituir o seletor de fotos, verifique como o atual funciona.</p>

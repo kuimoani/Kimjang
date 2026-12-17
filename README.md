@@ -92,7 +92,7 @@ We recommend GPT 6 Sol (low) or higher for Codex and Sonnet 5.5 (low) or higher 
 | **Evolve** | “Add a save indicator to B” creates a new iteration of B. The earlier versions and shared rules stay intact. |
 | **Capture** | Records confirmed requirements in `project.yml`. “Always save as I type” becomes a rule for future builds. |
 
-Before changing how you use the software, the agent asks about any open choices. After a trial, it checks what you want to keep.
+**[Capture Review](https://kuimoani.github.io/Kimjang/en/guides.html#capture-review)** checks that the spec matches your feedback. If you mix a lasting decision with an experiment or leave a choice unclear, the agent briefly separates the outcomes. A single clear request needs no extra approval. Ask for a review only to preview a change without editing files.
 
 **How do you know it works?** kjlint checks the structure and maturity of each feature in the spec. After each build, the agent [tests the implementation](skills/kimjang/SKILL.md#verify-each-implementation), fixes confirmed violations in scope and reruns the checks. An independent subagent verifies the work when available and permitted.
 

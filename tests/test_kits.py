@@ -54,6 +54,15 @@ class PortableTests(unittest.TestCase):
                 for name in ["SKILL.md", *(f"references/{ref}.md" for ref in refs)]:
                     self.assertEqual(kit.read("kimjang/"+name), (source / name).read_bytes())
 
+    def test_capture_review_entry_points(self):
+        for agent in AGENTS:
+            with self.subTest(agent=agent), ZipFile(ROOT / f"kits/kimjang-{agent}.zip") as kit:
+                spec = kit.read("kimjang/references/specification.md").decode()
+                self.assertEqual(spec.count("### Capture Review\n"), 1)
+                for name in ("SKILL.md", "references/generate.md", "references/review.md"):
+                    route = kit.read("kimjang/" + name).decode()
+                    self.assertIn("specification.md#capture-review)", route, name)
+
     def test_skill_archives(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -81,7 +81,16 @@
 <p>Select the same three photos on both screens. Deselect just the middle one. Compare how easily you select the right photos and how often you click the wrong one.</p>
 <p>Now keep the selection method and vary only thumbnail size. Can you distinguish similar photos more easily? How many still fit on one screen?</p>
 <h3>Tell the agent where your decision applies</h3>
-<p>“Enlarge the photos in B” changes one version. “Always let me click anywhere on a photo to select it” sets a rule for future builds. Kimjang calls these actions <a href="concepts.html#workflow">Evolve and Capture</a>.</p></section>
+<p>“Enlarge the photos in B” changes one version. “Always let me click anywhere on a photo to select it” sets a rule for future builds. Kimjang calls these actions <a href="concepts.html#workflow">Evolve and Capture</a>.</p>
+<h3 id="capture-review">Capture Review</h3>
+<p>You’ve settled on how to select a photo, but you still want to compare preview sizes. You can give the agent both instructions in one message.</p>
+<div class="agent-prompt"><blockquote>From now on, let me click anywhere on a photo to select it. Try larger previews only in B. I’ll decide later how many photos people can select at once.</blockquote></div>
+<div class="capture-reply">
+<p><strong>In the spec</strong> I recorded that clicking anywhere on a photo selects it.</p>
+<p><strong>B only</strong> I made the previews larger.</p>
+<p><strong>Open</strong> The selection limit is still undecided.</p>
+</div>
+<p>The agent checks your request against the actual changes. It gives a short recap only when the changes have different scopes or a choice needs clarification. It won’t ask you to confirm a decision you’ve already made.</p></section>
 <section id="existing"><h2>Adopt Kimjang in an existing project</h2>
 <p>If you copy every existing behavior into the specification, bugs can become requirements. Start with one feature you want to change.</p>
 <p>Before replacing a photo picker, check how the current one works.</p>

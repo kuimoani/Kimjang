@@ -6,9 +6,25 @@ Write a rule as text or as an object with text and optional desc. A complete nam
 
 ## Capture decisions
 
-Record a clear requirement directly in the relevant feature. Update an existing rule in place and preserve ids during renames. Skip ordinary details and keep trials local. Leave history and unselected alternatives out of YAML. Choosing a layout does not select every behavior in that version. If agreed requirements conflict, show both results for the same input and defer only that decision.
+Record a clear requirement directly in the relevant feature. Update the existing rule in place, preserve ids and keep related cases and examples consistent. If the requirement already holds, leave it alone. Skip ordinary details. Choosing a version does not select every behavior in it.
 
 Before changing how people use the software, ask about unresolved trade-offs. After they try the result, ask which distinctive choices should carry over if the scope is unclear. A passing lint report cannot answer that question.
+
+### Capture Review
+
+1. Check the requested action. For discussion, review or verification alone, leave files unchanged and describe any proposal as a proposal.
+2. Split the feedback into individual decisions. Compare each with the relevant YAML, including referenced files.
+   - **Confirmed** — Apply the agreed behavior at its stated scope without asking again.
+   - **Trial** — Keep a one-off change in the requested output only.
+   - **Open** — Keep undecided choices out of the spec. Respect an explicit deferral. If the scope is ambiguous, ask one focused question about that part. For conflicting decisions, show both outcomes for the same input. Continue independent work.
+3. Compare your edits with the starting files. Check for missing decisions, stale cases and unintended changes. Correct only your own mistakes. Keep trials, open questions and the review itself out of YAML. Run lint after YAML changes.
+4. Keep this check internal for a single clear scope. For mixed scopes or a decision requiring judgment, briefly report only the relevant outcomes in the user's language. Distinguish changes you verified from proposals or trials still to run. A focused question can be the whole review. Do not add a second approval step.
+
+Example after updating the rule and building the trial
+
+- Recorded in project.yml — Click anywhere on a photo to select it.
+- B only — Larger previews.
+- Still open — How many photos can be selected.
 
 ## Lint
 

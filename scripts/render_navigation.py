@@ -160,6 +160,11 @@ def render(site, check=False):
           "  }\n} catch {}\n", check)
     templates = {path.relative_to(TEMPLATES): path.read_text(encoding='utf-8')
                  for path in TEMPLATES.rglob('*') if path.is_file()}
+    # Skill and specification versions advance independently.
+    skill = (ROOT / "skills/kimjang/SKILL.md").read_text(encoding="utf-8")
+    skill_title = re.search(r"^# (Kimjang Skill v\S+)$", skill, re.M)[1]
+    install = Path("installation.html")
+    templates[install] = templates[install].replace("<!-- skill-title -->", escape(skill_title))
     # Inject the public example once, before locale substitution. A literal
     # slot in the HTML keeps generated YAML out of the editable templates.
     for path, text in templates.items():

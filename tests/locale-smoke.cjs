@@ -63,6 +63,16 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
             assert.equal(await value('#manual-text'),msg('quickstart52'));assert.equal(await value('#auto-text'),msg('jsnotepad01'));
             await click('[data-policy="manual"]');assert.ok((await text('#chosen')).includes(msg('quickstart52')));assert.ok((await text('#test-rows')).includes('FAIL'));
             await click('[data-policy="auto"]');assert.ok((await text('#chosen')).includes(msg('jsnotepad01')));
+          }else if(name==='installation.html'){
+            await click('a[href*="guides.html"][href$="#capture-review"]');
+            await page.waitForURL(u=>u.pathname.endsWith('/'+lang+'/guides.html')&&u.hash==='#capture-review');
+            const sample='#capture-review ~ .agent-prompt';
+            assert.equal(await page.locator('.capture-reply p').count(),3);
+            for(const [agent,call] of [['codex','$kimjang'],['claude-code','/kimjang']]){
+              await click(sample+' [data-agent="'+agent+'"]');
+              assert.equal(await text(sample+' .prompt-call'),call);
+              assert.equal(await text(sample+' blockquote'),msg('captureRequest'));
+            }
           }else if(name==='kjlint.html'){
             await click('#commands + button, [aria-controls=commands]:nth-of-type(2)');
             assert.ok((await text('#commands')).includes('node --version'));

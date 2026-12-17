@@ -1,5 +1,7 @@
 # Review
 
+If the user only wants to review proposed requirements, follow [Capture Review](specification.md#capture-review) without editing files. For an implementation review, continue below.
+
 Read the project rules, requested features and relevant referenced YAML. Resolve each file from its containing document, report missing files and stop cycles. Check nested features and preserve their paths.
 
 Before inspecting code, derive expected outcomes from the current YAML. List each Rule, Case and Example per version. Separate the observable behaviors in compound rules. A different design still has to meet the same requirements. List intent without agreed criteria separately.

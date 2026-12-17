@@ -9,6 +9,7 @@ rules:
   - People can build, use and stop at a satisfactory implementation at any maturity level.
   - Write maturity labels in full as Level 0, Level 1 and Level 2 in human-readable messages, documentation and interfaces. Keep the JSON level numeric.
   - Write project artifacts, examples and tool messages in English by default.
+  - Before Kimjang 1.0, prefer a better design even when it breaks compatibility with an earlier 0.x release.
 
 features:
   - name: YAML specification
@@ -52,7 +53,7 @@ features:
       - When a request and an existing rule conflict and the intended change is unclear, show both outcomes for the same input and defer only the disputed choice.
       - Start with a desired feature, build it, use it and improve it repeatedly. Capture decisions as they become clear through use.
       - Use the Kimjang Skill for user-wide and project-scoped installations. Let the agent run kjlint after specification changes.
-      - Ship Kimjang Skill v0.1 as kimjang with one shared SKILL.md and five references for Codex and Claude Code. Keep installation paths and invocation syntax specific to each agent.
+      - Ship Kimjang Skill v0.2 as kimjang with one shared SKILL.md and five references for Codex and Claude Code. Keep installation paths and invocation syntax specific to each agent.
       - Delegate verification to one independent subagent when supported and allowed. If delegation is unavailable or incomplete, run the remaining checks in the current agent.
       - Before changing a user workflow, describe the trade-off and ask which behavior to implement unless already specified.
       - After users try the result, confirm any remaining choices about what to preserve. Apply the Capture rules regardless of lint status.
@@ -133,6 +134,9 @@ features:
           - Keep experiments local to the selected output. Leave undecided behavior open.
           - Selecting a base version does not make its details mandatory across versions.
           - Update the existing rule when a decision changes. Favor clarity and readability over a short specification.
+          - Review each part of the feedback against the current specification. Check the actual changes for omitted decisions, accidental requirements and unrelated edits.
+          - Show a brief Capture Review only for mixed scopes or a decision that needs judgment. Report the actual outcome for each relevant part. Do not require approval for clear decisions.
+          - Leave files unchanged when the user asks only for a review. Distinguish proposed changes from applied ones.
         cases:
           - name: Explicit requirement
             given: The site has no rule for external links.
@@ -150,6 +154,18 @@ features:
             given: The user is comparing designs.
             when: The user wants to try a blue background in B for now.
             then: Change only B and leave the shared specification unchanged.
+          - name: Mixed feedback
+            given: A photo picker requires clicking a checkbox. Clicking again deselects the photo.
+            when: Make the whole photo clickable in all versions, try larger previews only in B and leave the selection limit undecided.
+            then: Replace the checkbox requirement, preserve deselection and briefly distinguish all three outcomes. A new agent reading only the YAML must find no size or count constraint.
+          - name: One clear change
+            given: The user has already chosen the scope of one new requirement.
+            when: Apply the change and then receive the same request again.
+            then: Keep one rule. Do not show a Capture Review or ask for confirmation.
+          - name: Review without edits
+            given: A proposed change is clear but the user asks only what would be recorded.
+            when: Review the proposal.
+            then: Explain the proposed change without editing files or reporting that the change was applied.
 
   - name: Tool ecosystem
     desc: Anyone can build tools around the published YAML structure and improve them independently.
