@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>FAQs · Kimjang</title>
+<meta name="description" content="설치, 명세 관리, 이전 버전과 검사 결과에 관한 자주 묻는 질문입니다.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/faq.html">
+<link rel="alternate" hreflang="ko" href="../ko/faq.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/faq.html">
+<link rel="alternate" hreflang="ja" href="../ja/faq.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/faq.html">
+<link rel="alternate" hreflang="es" href="../es/faq.html">
+<link rel="alternate" hreflang="ru" href="../ru/faq.html">
+<link rel="alternate" hreflang="fr" href="../fr/faq.html">
+<link rel="alternate" hreflang="de" href="../de/faq.html">
+<link rel="alternate" hreflang="x-default" href="../en/faq.html">
+</head>
+<body>
+<a href="#article" class="skip">본문으로 건너뛰기</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang 명세 v0.1">v0.1</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/faq.html">English</option><option value="ko" lang="ko" data-page="../ko/faq.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/faq.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/faq.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/faq.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/faq.html">Español</option><option value="ru" lang="ru" data-page="../ru/faq.html">Русский</option><option value="fr" lang="fr" data-page="../fr/faq.html">Français</option><option value="de" lang="de" data-page="../de/faq.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="문서 목차">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI 코딩과 명세의 역할</a>
+<a href="concepts.html#iteration">점진적 개발과 피드백</a>
+<a href="concepts.html#markdown-and-yaml">Markdown과 YAML</a>
+<a href="concepts.html#maturity">명세 성숙도와 구현 검증</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">전체 예제</a>
+<a href="tasks.html">오늘 할 일</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">픽셀 그림판</a>
+<a href="grove.html">새싹 서바이벌</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">outputs 폴더와 버전 관리</a>
+<a href="guides.html#compare">여러 버전 비교하기</a>
+<a href="guides.html#existing">기존 프로젝트에 적용하기</a>
+<a href="guides.html#handoff">새 대화에서 이어서 개발하기</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">project.yml 구조</a>
+<a href="spec.html#maturity">기능별 명세 성숙도</a>
+<a href="spec.html#yaml-fields">YAML 필드별 작성 방법</a>
+<a href="spec.html#files">파일 분리와 참조</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html" aria-current="page">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay">
+<div class="intro"><h1>자주 묻는 질문</h1>
+</div>
+
+<section id="setup"><h2>설치와 첫 실행</h2>
+<h3>설치한 Skill이 보이지 않으면 어디부터 확인하나요?</h3>
+<p><a href="installation.html#skills">선택한 설치 경로</a> 바로 아래에 <code>kimjang/SKILL.md</code>가 있어야 합니다. <code>kimjang/kimjang/</code>처럼 폴더가 중복되지 않았는지 확인한 뒤 해당 프로젝트에서 새 대화를 여세요.</p>
+<h3>Node.js와 Python이 모두 필요한가요?</h3>
+<p>명세 검사에는 한 가지만 필요합니다. Node.js 20 이상이면 ZIP에 포함된 도구를 바로 쓸 수 있습니다. Python 3.10 이상을 쓰신다면 <a href="installation.html#runtime">필요한 패키지</a>를 설치하세요.</p>
+<h3>먼저 YAML 작성법을 배워야 하나요?</h3>
+<p>원하는 기능부터 설명하세요. AI가 명세를 작성하면 다음 버전에도 지킬 동작이 담겼는지 확인하세요. <a href="quickstart.html#capture">Quickstart의 Capture 단계</a>에서 선택한 내용이 YAML에 어떻게 반영되는지 볼 수 있습니다.</p></section>
+<section><h2>개발과 검증</h2>
+<h3>같은 명세로 만들었는데 왜 결과가 다를까요?</h3>
+<p>명세는 여러 구현에서 공통으로 지킬 동작을 정합니다. 아직 정하지 않은 부분은 AI가 다르게 구현할 수 있습니다. 차이가 발견되면 먼저 그 동작에 관한 규칙이 있는지 살펴보세요. 규칙이 있다면 각 버전에서 같은 조건으로 테스트합니다.</p>
+<h3>AI가 코드를 수정할 때마다 제가 명세도 고쳐야 하나요?</h3>
+<p>기존 규칙대로 동작하도록 오류를 고쳤다면 명세는 그대로 둡니다. 원하는 동작 자체가 바뀌었다면 AI에게 새 기준을 알려 주세요. Kimjang Skill을 사용하는 AI가 해당 기능의 규칙과 검증 사례를 함께 수정합니다.</p>
+<h3>한 버전을 고르면 그 안의 모든 동작이 명세에 들어가나요?</h3>
+<p>선택한 버전은 다음 작업의 출발점이 됩니다. 그중 앞으로도 지키기로 한 동작만 명세에 기록합니다. 무엇을 유지할지 모호할 때는 AI가 먼저 확인합니다. <a href="concepts.html#workflow">Evolve와 Capture의 차이</a></p>
+<h3>명세를 바꾸면 예전 버전도 자동으로 바뀌나요?</h3>
+<p>이전 버전은 그대로 남습니다. 새 규칙을 적용할 버전을 지정해 개선을 요청하세요. 비교만 하려면 “코드와 명세는 그대로 두고 검증 결과만 알려 줘”라고 요청하세요.</p>
+<h3>kjlint를 통과했는데도 앱에서 버그가 나는 이유는 뭔가요?</h3>
+<p><a href="tools.html#lint"><code>kjlint</code></a>는 YAML 구조와 지정한 성숙도 조건을 검사합니다. 앱이 규칙을 지키는지는 실제로 실행해 기대 결과와 비교해야 합니다. <code>NOT TESTED</code>는 검사를 실행하지 못했거나 결과를 확인하지 못했다는 뜻입니다.</p></section>
+</article>
+<!-- pager -->
+<div class="next"><a href="kjlint.html">← CLI Reference</a><a href="index.html">Home →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">맨 위로 ↑</a></div></footer>
+</body>
+</html>

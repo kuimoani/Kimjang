@@ -1,0 +1,55 @@
+"""Check independent release versions and the generated public tree."""
+import json
+from pathlib import Path
+import re
+import sys
+import tempfile
+import unittest
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "cli/python"))
+import build_site
+import kjlint
+
+
+class ReleaseTests(unittest.TestCase):
+    def test_supported_spec_and_tool_versions(self):
+        def read(name):
+            return (ROOT / name).read_text(encoding="utf-8")
+
+        schema = json.loads(read("schema/kimjang.schema.json"))
+        title = re.search(r"^# Kimjang Specification v(\d+\.\d+)$", read("design/SPEC.md"), re.M)
+        self.assertIsNotNone(title)
+        spec = title[1]
+        self.assertEqual(schema["title"], "Kimjang Project v" + spec)
+        self.assertEqual(spec, kjlint.SPEC)
+        self.assertIn(f">v{spec}</a>", read("docs/index.html"))
+
+        package = json.loads(read("cli/node/package.json"))
+        lock = json.loads(read("cli/node/package-lock.json"))
+        self.assertEqual(kjlint.VERSION, package["version"])
+        self.assertEqual(lock["version"], package["version"])
+        self.assertEqual(lock["packages"][""]["version"], package["version"])
+        skill = read("skills/kimjang/SKILL.md")
+        version = yaml.safe_load(skill.split("---", 2)[1])["metadata"]["version"]
+        self.assertIn(f"# Kimjang Skill v{version}\n", skill)
+
+    def test_clean_build(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp).resolve()
+            build_site.generate(site)
+            self.assertEqual(build_site.inventory(site), build_site.inventory(ROOT / "docs"))
+
+    def test_unknown_files_are_preserved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp).resolve()
+            target = base / "docs"
+            target.mkdir()
+            draft = target / "draft.txt"
+            draft.write_text("draft", encoding="utf-8")
+            with self.assertRaisesRegex(SystemExit, "Unexpected files"):
+                build_site.sync(base / "empty", target)
+            self.assertEqual(draft.read_text(encoding="utf-8"), "draft")

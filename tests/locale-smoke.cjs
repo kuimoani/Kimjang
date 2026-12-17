@@ -1,0 +1,93 @@
+// Optional end-to-end checks. Run with Playwright and Chromium installed.
+const {chromium}=require('playwright');
+const fs=require('fs'),path=require('path'),{pathToFileURL}=require('url'),assert=require('assert').strict;
+const locales=['en','ko','zh-CN','ja','pt-BR','es','ru','fr','de'];
+const dir=path.resolve(process.argv[2]||path.join(__dirname,'../docs'));
+const base=pathToFileURL(dir).href+'/';
+const errors=[],sizes=[];
+const log=(...v)=>{errors.push(v);console.error(...v)};
+(async()=>{
+  // Chromium on Windows can write debug.log in its inherited working directory.
+  const initial=process.cwd();
+  const scratch=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'kimjang-browser-'));
+  let browser;
+  try{
+    process.chdir(scratch);
+    browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH});
+    process.chdir(initial);
+    const page=await browser.newPage({viewport:{width:1280,height:960}});
+    page.setDefaultTimeout(9000);
+    page.on('pageerror',e=>log('pageerror',page.url(),String(e)));
+    page.on('requestfailed',r=>{if(!r.url().includes('favicon'))log('request',r.url(),r.failure())});
+    const go=async link=>{await page.goto(base+link,{waitUntil:'load',timeout:45000});};
+    const click=async sel=>page.locator(sel).first().click();
+    const pick=async (lang,file,hash='')=>{await page.selectOption('#locale',lang);await page.waitForURL(u=>u.pathname.endsWith('/'+lang+'/'+file+'.html')&&u.hash===hash);assert.equal(await page.locator('html').getAttribute('lang'),lang)};
+    const value=s=>page.inputValue(s);
+    const text=s=>page.textContent(s);
+    await go('index.html');
+    assert.equal(await value('#locale'),'en');
+    await go('quickstart.html#compare');
+    await click('.prompt-tabs [data-agent="claude-code"]');
+    for(const lang of locales){
+      await pick(lang,'quickstart','#compare');
+      assert.equal(await text('.prompt-call'),'/kimjang');
+    }
+    // The remembered locale triggers an immediate redirect on this page.
+    await go('index.html').catch(error=>{if(!String(error).includes('ERR_ABORTED'))throw error;});
+    await page.waitForURL('**/de/index.html');
+    await go('en/index.html');
+    assert.equal(await value('#locale'),'en');
+    for (const lang of locales){
+      const pfx=lang+'/';
+      try{
+        const cat=JSON.parse(fs.readFileSync(path.join(__dirname,'../website/locales',lang+'.json'),'utf8'));
+        const msg=k=>cat[k].text||cat[k];
+        for(const name of fs.readdirSync(dir+'/'+lang).filter(s=>s.endsWith('.html'))){
+          await go(pfx+name);
+          assert.equal(await value('#locale'),lang);
+          const problems=await page.evaluate(()=>{
+            const defects=[];
+            if(document.body.scrollWidth>1280)defects.push('global overflow');
+            if(document.querySelectorAll('option').length!==9)defects.push('options');
+            for (const img of document.images) if(!img.complete||!img.naturalWidth) defects.push(img.src);
+            for(const node of document.querySelectorAll('h1,h2,h3,p,button,.card,td,th,.command,.actions,.doc-body,.pad-demo,.doc-menu,.field-notes,.lab,textarea,.pair,.button,.agent-prompt')){
+              if(node.clientWidth>1 && node.scrollWidth>node.clientWidth+6&&!node.classList.contains('visually-hidden'))defects.push(node.tagName+':'+node.className+'+'+(node.scrollWidth-node.clientWidth));
+            }
+            return defects;
+          });
+          if(problems.length)sizes.push([lang,name,problems.slice(0,5)]);
+          if(name==='quickstart.html'){
+            await click('#sample-note');assert.equal(await value('#first-text'),msg('quickstart52'));
+            await click('#first-note [data-reopen]');assert.equal(await value('#first-text'),'');
+            await click('#reschedule');await click('#reopen-pair');
+            assert.equal(await value('#manual-text'),msg('quickstart52'));assert.equal(await value('#auto-text'),msg('jsnotepad01'));
+            await click('[data-policy="manual"]');assert.ok((await text('#chosen')).includes(msg('quickstart52')));assert.ok((await text('#test-rows')).includes('FAIL'));
+            await click('[data-policy="auto"]');assert.ok((await text('#chosen')).includes(msg('jsnotepad01')));
+          }else if(name==='kjlint.html'){
+            await click('#commands + button, [aria-controls=commands]:nth-of-type(2)');
+            assert.ok((await text('#commands')).includes('node --version'));
+          }else if(name==='sky.html'){
+            await click('[data-choice="0"]');assert.ok((await text('[data-part=testResult]')).includes('165'));
+            await click('[data-choice="1"]');assert.ok((await text('[data-part=testResult]')).includes('224'));
+          }else if(name==='tasks.html'){
+            await click('#toggle');assert.equal(await page.locator('#todo-b input').last().isChecked(),true);
+            await click('[data-rule=A]');assert.ok((await text('#reports')).includes('PASS'));
+          }else if(name==='pixel.html'){
+            await click('[data-pick=cell]');assert.ok((await text('#checks')).includes('PASS'));await click('[data-pick=stroke]');assert.ok((await text('#checks')).includes('FAIL'));
+          }else if(name==='grove.html'){
+            await click('[data-count="1"]');assert.equal(await text('#fast b'),'4');assert.equal(await text('#extra b'),'3');
+            await click('[data-count="2"]');assert.equal(await text('#extra b'),'6');
+          }
+        }
+        console.log('checked',lang);
+      }catch(e){log('test',lang,page.url(),String(e).slice(0,200))}
+    }
+    if(sizes.length)console.error('Layout issues',sizes);
+    if(errors.length||sizes.length)process.exitCode=1;
+  }finally{
+    process.chdir(initial);
+    await browser?.close();
+    fs.rmSync(path.join(scratch,'debug.log'),{force:true});
+    fs.rmdirSync(scratch);
+  }
+})().catch(e=>{console.error(e);process.exitCode=1})

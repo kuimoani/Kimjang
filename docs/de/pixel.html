@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Pixeleditor · Kimjang</title>
+<meta name="description" content="Erstellen Sie eine Browser-Software zum Zeichnen kleiner Symbole. Zeichnen Sie eine Linie, löschen Sie sie und zeichnen Sie sie erneut, um zu entscheiden, was als eine einzige Bearbeitung gilt.">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/lessons.css">
+<script defer src="assets/common.js"></script>
+<script defer src="assets/pixel.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/pixel.html">
+<link rel="alternate" hreflang="ko" href="../ko/pixel.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/pixel.html">
+<link rel="alternate" hreflang="ja" href="../ja/pixel.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/pixel.html">
+<link rel="alternate" hreflang="es" href="../es/pixel.html">
+<link rel="alternate" hreflang="ru" href="../ru/pixel.html">
+<link rel="alternate" hreflang="fr" href="../fr/pixel.html">
+<link rel="alternate" hreflang="de" href="../de/pixel.html">
+<link rel="alternate" hreflang="x-default" href="../en/pixel.html">
+</head>
+<body>
+<a href="#article" class="skip">Zum Inhalt</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang-Spezifikation v0.1">v0.1</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/pixel.html">English</option><option value="ko" lang="ko" data-page="../ko/pixel.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pixel.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pixel.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pixel.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pixel.html">Español</option><option value="ru" lang="ru" data-page="../ru/pixel.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pixel.html">Français</option><option value="de" lang="de" data-page="../de/pixel.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Inhalt">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">KI und Spezifikation</a>
+<a href="concepts.html#iteration">Inkrementelle Entwicklung</a>
+<a href="concepts.html#markdown-and-yaml">Markdown und YAML</a>
+<a href="concepts.html#maturity">Reifegrad und Prüfung</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">Alle Beispiele</a>
+<a href="tasks.html">Heutige Aufgaben</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html" aria-current="page">Pixeleditor</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Versionen in outputs/</a>
+<a href="guides.html#compare">Versionen vergleichen</a>
+<a href="guides.html#existing">In bestehenden Projekten</a>
+<a href="guides.html#handoff">Im neuen Chat fortfahren</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Aufbau von project.yml</a>
+<a href="spec.html#maturity">Reifegrad pro Funktion</a>
+<a href="spec.html#yaml-fields">YAML-Felder</a>
+<a href="spec.html#files">Dateien und Verweise</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay lesson">
+<div class="intro">
+<div class="tag">03　Aufbau</div>
+<h1>Pixeleditor</h1><p>Sie haben eine lose Linie auf einem kleinen Symbol gezogen. Sollte man die letzte Zelle oder sogar die gesamte Linie wieder entfernen? Um den Unterschied wiederherzustellen, müssen wir angeben, wie Sie die Linie gezogen haben.</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Kimjang Skill installieren</h2>
+<p>Zum Nachbauen <a href="installation.html#skills">installieren Sie den Kimjang Skill</a> für Codex oder Claude Code und richten <a href="installation.html#runtime">Node.js oder Python</a> zur Prüfung ein. Öffnen Sie einen Chat in einem leeren Projekt und senden Sie die Prompts der Reihe nach.</p>
+<p>Sie können die Beispiele auf dieser Seite ohne Installation ausprobieren.</p>
+</section>
+
+<section><div class="tag">01　/　Generate · Erste Version erstellen</div>
+<h2>Bringt ein Staubwedel die ursprüngliche Abbildung wieder zurück?</h2>
+<p>Beginnen wir mit einem Kasten, einer Palette und einem Ausstreicher. Eine Linie auszutupfen auf eine leere Zeichnung sieht genauso aus wie das Zurücksetzen der Zeichnung. Lassen Sie uns die beiden Methoden anhand eines farbigen Bildes vergleichen.</p>
+<div class="agent-prompt">
+<blockquote>Erstelle einen Pixeleditor im Browser, mit dem ich per Maus Symbole auf einem Raster von 12 × 12 Pixeln zeichnen kann. Lass mich Farben wählen, Linien zeichnen und radieren. Gib mir eine Erdbeere als Vorlage zum Übermalen.</blockquote>
+</div>
+<div class="lab paint-first"><canvas class="gridpaint" width="360" height="360" id="first" tabindex="0" aria-label="Erster Bildschirm. Bewegen Sie sich mit den Pfeiltasten und zeichnen Sie mit Space."></canvas><div><h4>12 × 12 Pixel</h4>
+<p>Wählen Sie das Blau aus und ziehen Sie eine Linie über den roten Teil der Erdbeere. Anschließend löschen Sie diese Linie wieder.</p>
+<div class="ink-palette" id="colors1"></div><div class="actions"><button class="clear" id="blank">Leere Fläche</button><button class="clear" id="berry">Erdbeere laden</button></div>
+<p class="note">Verwenden Sie die Tastatur, bewegen Sie sich mit den Pfeiltasten und drücken Sie die Space-Taste, um eine Zelle zu zeichnen.</p></div></div>
+<p>Das Entfernen der blauen Linie führt auch dazu, dass die ursprüngliche rote Farbe verschwindet. Wir benötigen den Befehl „<strong>Rückgängig machen</strong>", um die vorherigen Farben wiederherzustellen.</p></section>
+<section><div class="tag">02　/　Evolve · Eine Version weiterverarbeiten</div><h2>Wie viel sollte man rückgängig machen?</h2>
+<p>Beide Strategien ergeben dasselbe Ergebnis, wenn man eine einzige Zelle auswählt. Halten Sie die Maustaste gedrückt und wählen Sie fünf Zellen auf einmal aus, um den Unterschied zu sehen.</p>
+<div class="agent-prompt">
+<blockquote>Füge „Rückgängig“ und „Wiederholen“ hinzu. In A soll ein Feld rückgängig gemacht werden, in B ein ganzer Strich. Ich möchte beides nach einem blauen Strich über fünf rote Felder vergleichen.</blockquote>
+</div>
+<p>Für jetzt sagt <code>History</code> einfach nur, dass wir „Rückgänge“ und „Wiederholungen“ benötigen. Wir werden die Einheit der Änderungen erst entscheiden, nachdem wir beide Versionen ausprobiert haben.</p>
+<div class="code"><div>project.yml · Anfangsspezifikation<button data-copy>Kopieren</button></div><pre id="base">project: Pixel Paint
+desc: Draw a small icon on a 12 by 12 grid in a browser.
+features:
+  - name: Drawing
+    rules:
+      - Drag to color cells or erase them.
+  - name: History
+    desc: Undo an edit and redo it.</pre></div>
+<div class="lab">
+<div class="labhead"><b>Beide Versionen gleichzeitig bearbeiten</b><button class="clear" id="import">Bild von oben übernehmen</button></div>
+<p>Wir haben eine blaue Linie über fünf rote Zellen gezogen – in einem einzigen Schritt. Drücken Sie <strong>Umschneiden</strong>. Wenn Sie auf irgendeinem Teil des Kanvas zeichnen, ändert sich alles.</p>
+<div class="ink-palette" id="colors2"></div>
+<div class="pair canvases">
+<div><h4>A · Ein Feld</h4><canvas class="gridpaint" width="360" height="360" id="cells" tabindex="0" aria-label="Man rückt eine Zelle nach der anderen zurück. Bewegen Sie sich mit den Pfeiltasten und zeichnen Sie mit Space."></canvas></div>
+<div><h4>B · Ein Strich</h4><canvas class="gridpaint" width="360" height="360" id="stroke" tabindex="0" aria-label="B rückt eine ganze Reihe von Schritten rückgängig. Bewegen Sie sich mit den Pfeiltasten und zeichnen Sie mit Space."></canvas></div></div>
+<div class="actions"><button id="undo" class="button">↶ Undo</button><button id="redo" class="capture">↷ Redo</button><button id="sample" class="clear">5 Zellen wiederherstellen</button></div>
+<output class="result" id="edits" aria-live="polite"></output></div>
+<p>Nur die letzte Zelle in A ist rot. In B sind alle fünf Zellen rot. Zeichnen Sie nun eine weitere Zelle direkt nach dem Zurücknehmen der Änderungen. Keine der Versionen erlaubt es, die vorherigen Änderungen wiederherzustellen.</p></section>
+<section><div class="tag">03　/　Capture · 03 / Erfassen und Aktualisieren der Spezifikationen</div><h2>Warum können wir das Rückgängig-Werkzeug nicht einfach mit dem fertigen Bild testen?</h2>
+<p>Ein Strich über fünf Felder sieht aus wie fünf einzelne Klicks. Macht man den letzten Strich rückgängig, werden im ersten Fall fünf Felder wiederhergestellt, im zweiten nur eines. Ein Strich beginnt beim Drücken der Maustaste und endet beim Loslassen.</p>
+<p>Wählen Sie eine Einheit aus, um zu sehen, wie in der Spezifikation die <strong>Anfangszustand, die Bearbeitungsreihenfolge und das erwartete Ergebnis</strong> gebündelt werden.</p>
+<div class="actions"><button class="capture" data-pick="cell">A · Ein Feld</button><button class="capture" data-pick="stroke">B · Ein Strich</button><button class="clear" data-pick="">Später entscheiden</button></div>
+<div class="agent-prompt"><blockquote id="decision-request"></blockquote></div>
+<div class="code"><div>project.yml · Bearbeitungsgeschichte<button data-copy>Kopieren</button></div><pre id="updated"></pre></div>
+<h3>Fangen Sie mit demselben Bild an und ändern Sie die Reihenfolge.</h3>
+<p>Der erste Test bewertet die durch „Undo“ wiederhergestellten roten Zellen. Die nächsten beiden Tests vergleichen den Effekt des „Redo“-Vorgangs direkt nach dem „Undo“-Vorgang mit dem Effekt des „Redo“-Vorgangs nach einer neuen Bearbeitung.</p>
+<div class="checklist" id="checks" aria-live="polite"></div>
+<p>„Supports Undo“ beschreibt beide Versionen. Durch die Angabe der Strichlänge sowie der Farben, die wiederhergestellt werden sollen, kann man denselben Test erneut durchführen – auch nachdem die historische Logik neu geschrieben wurde.</p></section>
+
+</article>
+<!-- pager -->
+<div class="next"><a href="sky.html">← Flappy Cat</a><a href="grove.html">Sprout Guard →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Nach oben ↑</a></div></footer>
+</body>
+</html>

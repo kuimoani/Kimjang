@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Specification · Kimjang</title>
+<meta name="description" content="了解 project.yml 如何组织功能、成熟度等级、字段和文件引用。">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/spec.html">
+<link rel="alternate" hreflang="ko" href="../ko/spec.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/spec.html">
+<link rel="alternate" hreflang="ja" href="../ja/spec.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/spec.html">
+<link rel="alternate" hreflang="es" href="../es/spec.html">
+<link rel="alternate" hreflang="ru" href="../ru/spec.html">
+<link rel="alternate" hreflang="fr" href="../fr/spec.html">
+<link rel="alternate" hreflang="de" href="../de/spec.html">
+<link rel="alternate" hreflang="x-default" href="../en/spec.html">
+</head>
+<body>
+<a href="#article" class="skip">跳到正文</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang 规范 v0.1">v0.1</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/spec.html">English</option><option value="ko" lang="ko" data-page="../ko/spec.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html">Français</option><option value="de" lang="de" data-page="../de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="文档目录">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI 编程与规范的作用</a>
+<a href="concepts.html#iteration">增量开发与反馈</a>
+<a href="concepts.html#markdown-and-yaml">Markdown 与 YAML</a>
+<a href="concepts.html#maturity">规范成熟度与实现验证</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">全部示例</a>
+<a href="tasks.html">今日待办</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">像素画板</a>
+<a href="grove.html">幼苗生存战</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">在 outputs/ 中管理版本</a>
+<a href="guides.html#compare">比较多个版本</a>
+<a href="guides.html#existing">在现有项目中使用 Kimjang</a>
+<a href="guides.html#handoff">在新对话中继续开发</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="#structure">project.yml 的结构</a>
+<a href="#maturity">各功能的规范成熟度</a>
+<a href="#yaml-fields">YAML 字段说明</a>
+<a href="#files">拆分和引用文件</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay">
+<div id="structure" class="intro"><h1>project.yml 的结构</h1>
+<p>人们和代理人员一起在 <code>project.yml</code> 中维护需求。让我们为简短的简介创建一个字符计数器，并跟踪一个请求如何转化为规则以及测试案例。</p></div>
+<section><h2>我们真的需要把每一个字段都列出来吗？</h2>
+<p>请调用“<a href="installation.html#skills">Kimjang Skill</a>”，并描述该功能的特点。如果您还没有决定如何计算字符数，那么可以在<code>desc</code>中只设置一个目标即可。</p>
+<div class="agent-prompt"><blockquote>构建一个网页应用程序，能够实时统计我输入的个人简介中的字符数。</blockquote></div>
+<div class="code"><div>project.yml<button data-copy>复制</button></div><pre>desc: Count characters as I type my bio.</pre></div></section>
+<section id="maturity"><h2>成熟度因功能而异</h2>
+<p><strong>规范成熟度</strong>衡量的是你对某个功能的描述是否精确。你可能知道如何计算字符数，但仍然需要探索如何向用户发出关于限制的警告。</p>
+<p>“<strong>级别</strong>”描述了其成熟度。<a href="concepts.html#maturity">kjlint规范检查器</a>会评估每个功能的规则与案例。你可以从任何级别开始构建。</p>
+<h3>Level 0 · 命名功能</h3>
+<p>只有项目说明时还没有可评估的功能。在 <code>features</code> 里加上 Count characters 后，该功能就是 Level 0。</p>
+<div class="code"><div>project.yml</div><pre>project: Character counter
+desc: Count characters as I type my bio.
+features:
+  - name: Count characters</pre></div>
+<p>输入“A B”时，初版显示 2 个字符。发布平台也计算中间的空格，所以显示 3。</p>
+<h3>Level 1 · 添加规则</h3>
+<p>“将每个空格计为一个字符。” 这个请求很明确，因此代理会为该功能添加一条规则，并修复相关的实现方式。</p>
+<div class="code"><div>计算功能列表中的字符数</div><pre>  - name: Count characters
+    rules:
+      - Count each space as one character.</pre></div>
+<h3>Level 2 · 添加场景或输入输出示例</h3>
+<p>记录输入和预期字数，以便将来发现相同的错误。让 AI 检查“A B”是否始终计为 3 个字符。AI 会在 <code>cases</code> 中添加一个场景，与 <code>rules</code> 同级。</p>
+<div class="code"><div>請計算出字符數量。</div><pre>    cases:
+      - name: Space between two letters
+        given: The field is empty.
+        when: Type “A B”.
+        then: The count is 3.</pre></div>
+<p>有规则和至少一个完整场景或输入输出示例，就达到了 Level 2。这个例子没有规定换行符或表情符号的计数方式。</p>
+<p>AI 先用 <code>kjlint</code> 检查结构，再在应用中输入“A B”，确认显示 3。</p>
+</section>
+<section><h2>在一个文件中管理多个功能</h2>
+<p>下例中，字符计数是 Level 2，只有规则的重置功能是 Level 1，只有名称的超限提醒是 Level 0。文件中不填写 <code>level</code>。</p>
+<div class="code"><div>完整的 project.yml <button data-copy>复制</button></div><pre id="full">project: Character counter
+desc: Count characters as I type my bio.
+features:
+  - name: Count characters
+    rules:
+      - Count each space as one character.
+    cases:
+      - name: Space between two letters
+        given: The field is empty.
+        when: Type “A B”.
+        then: The count is 3.
+  - name: Reset input
+    rules:
+      - Reset clears the field and sets the count to zero.
+  - name: Character limit warning</pre></div>
+<p>使用 <code>cases</code> 来描述用户的行为。对于函数的输入值和返回值，可以使用 <code>examples</code> 来更简洁地表达。只需将每个条件记录一次即可。</p>
+<div class="code"><div>與輸入/輸出示例相同的行為</div><pre>    examples:
+      - input: "A B"
+        expected: 3</pre></div>
+<p>只有名称的场景有效，但写全 <code>given</code>、<code>when</code> 和 <code>then</code> 才算完整。功能没有自己的规则时，即使有完整场景或全局规则，仍然是 Level 0。</p>
+</section>
+<section id="yaml-fields"><h2>YAML 字段说明</h2>
+<p>在审查变更时，请注意在 <code>rules</code> 中保留的行为。如果某个检查被移除了，那么在 <code>cases</code> 或 <code>examples</code> 中的检查是否会失效呢？</p>
+<p>请使用下面的英文关键词，并用你们团队的语言来描述相关规则和说明。请将文件保存为 UTF-8 格式，省略空列表，并引用那些可能被解析为数字或日期的字符串。</p>
+<dl class="lines">
+<dt>project</dt><dd>项目名称。需要包含来自 <code>project</code>、<code>desc</code>、<code>rules</code> 和 <code>features</code> 中的至少一个顶级字段。</dd>
+<dt>desc</dt><dd>项目的目的或背景。欢迎提供公式和伪代码。规范中的代码不会自动运行。</dd>
+<dt>features</dt><dd>功能列表。将较小的功能分组到<code>features</code>标签内。</dd>
+<dt>name · id</dt><dd>功能和案例需要有一个<code>name</code>。只有在需要通过重命名或移动来跟踪某个功能时，才使用<code>id</code>。</dd>
+<dt>rules</dt><dd>同意的行为或约束条件以字符串形式表示。为了说明某个规则，需要将<code>text</code>和<code>desc</code>分开书写。在项目级别，只需编写一次共享规则即可。</dd>
+<dt>cases</dt><dd>描述给定的起始条件、行动（何时进行）以及可观察到的结果（之后）。该格式借鉴了 <a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">Gherkin</a> 场景的描述方式。</dd>
+<dt>examples</dt><dd>将输入部分 (<code>input</code>) 与其预期结果 (<code>expected</code>) 进行配对。请在该构建的测试报告中保留实际的结果。</dd>
+<dt>file</dt><dd>较长的功能定义可拆分到另一个 .yml 文件中。此处填写相对路径。该功能在 v0.1 中处于实验阶段。</dd>
+</dl>
+</section>
+<section id="files"><h2>拆分和引用文件</h2>
+<p>如果通过列举案例来使其他功能难以找到，那么就把该功能单独放在一个文件中吧。保持其规则和案例的完整性。在父文件中，可以通过<code>name</code>和<code>file</code>来引用该文件，也可以选择使用<code>id</code>和<code>desc</code>进行引用。</p>
+<div class="code"><div>project.yml 中的引用</div><pre>features:
+  - name: Count characters
+    id: character-count
+    file: features/count.yml</pre></div>
+<div class="code"><div>features/count.yml</div><pre>rules:
+  - Count each space as one character.
+cases:
+  - name: Space between two letters
+    given: The field is empty.
+    when: Type “A B”.
+    then: The count is 3.</pre></div>
+<p>路径相对于引用所在的文件，且不能超出 <code>project.yml</code> 所在目录。使用 <code>.yml</code> 扩展名和 <code>/</code> 分隔符，避免循环引用。</p>
+<p>子功能不会自动继承父功能的规则。只有子功能自身的內容才決定其成熟度。</p>
+</section>
+
+</article>
+<!-- pager -->
+<div class="next"><a href="guides.html">← Guides</a><a href="tools.html">Tools →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">返回顶部 ↑</a></div></footer>
+</body>
+</html>

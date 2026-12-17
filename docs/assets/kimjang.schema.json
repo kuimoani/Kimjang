@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kimjang Project v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "minProperties": 1,
+  "properties": {
+    "project": { "$ref": "#/$defs/text", "description": "Project name" },
+    "desc": { "$ref": "#/$defs/text", "description": "Purpose or background" },
+    "rules": { "$ref": "#/$defs/rules", "description": "Project-wide rules" },
+    "features": { "$ref": "#/$defs/features" }
+  },
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "features": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/feature" } },
+    "feature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text", "description": "Feature name" },
+        "id": { "$ref": "#/$defs/text", "description": "Optional stable identifier for references and change tracking" },
+        "features": { "$ref": "#/$defs/features" },
+        "desc": { "$ref": "#/$defs/text" },
+        "file": {
+          "type": "string",
+          "description": "Relative path to feature details",
+          "pattern": "^(?!/)(?!.*[:\\\\])[^\\r\\n]+\\.yml$"
+        },
+        "rules": { "$ref": "#/$defs/rules" },
+        "cases": { "$ref": "#/$defs/cases" },
+        "examples": { "$ref": "#/$defs/examples" }
+      },
+      "if": { "required": ["file"] },
+      "then": { "properties": { "rules": false, "cases": false, "examples": false, "features": false } }
+    },
+    "detail": {
+      "title": "Kimjang Feature Detail v0.1 (experimental)",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "features": { "$ref": "#/$defs/features" },
+        "rules": { "$ref": "#/$defs/rules" },
+        "cases": { "$ref": "#/$defs/cases" },
+        "examples": { "$ref": "#/$defs/examples" }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          { "$ref": "#/$defs/text" },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text"],
+            "properties": {
+              "text": { "$ref": "#/$defs/text" },
+              "desc": { "$ref": "#/$defs/text" }
+            }
+          }
+        ]
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": { "$ref": "#/$defs/text" },
+          "desc": { "$ref": "#/$defs/text" },
+          "given": { "$ref": "#/$defs/text" },
+          "when": { "$ref": "#/$defs/text" },
+          "then": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "examples": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["input", "expected"],
+        "properties": {
+          "input": true,
+          "expected": true
+        }
+      }
+    }
+  }
+}

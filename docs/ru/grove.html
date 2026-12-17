@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Sprout Guard · Kimjang</title>
+<meta name="description" content="Продержитесь 30 секунд в браузерной игре, собирайте кристаллы и сравнивайте два улучшения при разном числе врагов.">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/lessons.css">
+<script defer src="assets/common.js"></script>
+<script defer src="assets/grove.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/grove.html">
+<link rel="alternate" hreflang="ko" href="../ko/grove.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/grove.html">
+<link rel="alternate" hreflang="ja" href="../ja/grove.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/grove.html">
+<link rel="alternate" hreflang="es" href="../es/grove.html">
+<link rel="alternate" hreflang="ru" href="../ru/grove.html">
+<link rel="alternate" hreflang="fr" href="../fr/grove.html">
+<link rel="alternate" hreflang="de" href="../de/grove.html">
+<link rel="alternate" hreflang="x-default" href="../en/grove.html">
+</head>
+<body>
+<a href="#article" class="skip">Перейти к содержанию</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Спецификация Kimjang v0.1">v0.1</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/grove.html">English</option><option value="ko" lang="ko" data-page="../ko/grove.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/grove.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/grove.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/grove.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/grove.html">Español</option><option value="ru" lang="ru" data-page="../ru/grove.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/grove.html">Français</option><option value="de" lang="de" data-page="../de/grove.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Содержание">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">ИИ и роль спецификации</a>
+<a href="concepts.html#iteration">Разработка и обратная связь</a>
+<a href="concepts.html#markdown-and-yaml">Markdown и YAML</a>
+<a href="concepts.html#maturity">Зрелость и проверка</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">Все примеры</a>
+<a href="tasks.html">Задачи на сегодня</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Пиксельный редактор</a>
+<a href="grove.html" aria-current="page">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Версии в outputs/</a>
+<a href="guides.html#compare">Сравнение версий</a>
+<a href="guides.html#existing">В существующем проекте</a>
+<a href="guides.html#handoff">Продолжить в новом чате</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Структура project.yml</a>
+<a href="spec.html#maturity">Зрелость по функциям</a>
+<a href="spec.html#yaml-fields">Поля YAML</a>
+<a href="spec.html#files">Разбиение и ссылки</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay lesson">
+<div class="intro">
+<div class="tag">04　Сложный</div>
+<h1>Sprout Guard</h1><p>Помогите ростку продержаться среди теней 30 секунд. Если во второй попытке получилось дольше, причина в улучшении или в том, что вы научились уклоняться? Сначала сыграем, затем измерим эффект каждого улучшения.</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Установка Kimjang Skill</h2>
+<p>Для разработки <a href="installation.html#skills">установите Kimjang Skill</a> в Codex или Claude Code и подготовьте <a href="installation.html#runtime">Node.js или Python</a> для проверки спецификации. Начните чат в пустом проекте и отправляйте запросы по порядку.</p>
+<p>Вы можете протестировать примеры на этой странице, не устанавливая ничего.</p>
+</section>
+
+<section><div class="tag">01　/　Generate · Первая версия</div>
+<h2>Сможете ли вы выдержать 30 секунд, просто двигаясь?</h2>
+<p>Пусть росток атакует сам по себе, а мы сосредоточимся на уклонении от атак. Пересчитаемся, когда нам понадобится более мощная атака.</p>
+<div class="agent-prompt">
+<blockquote>Создай браузерную игру, в которой нужно продержаться 30 секунд среди теней. Я отвечаю только за движение ростка. Пусть он автоматически атакует ближайшего врага.</blockquote>
+</div>
+<p>Вы начинаете с пяти сердечек. Каждое столкновение стоит одно сердечко. Следите за тем, как тени приближаются и скользят в открытые пространства.</p>
+<div class="lab grove" id="basic">
+<div class="labhead"><b>Базовая игра</b><span class="score"></span></div>
+<div class="arena">
+<canvas tabindex="0" width="1440" height="800" aria-label="Основная игра. Используйте клавиши стрелок или клавиш WASD для перемещения, а клавишу Space для паузы."></canvas>
+<div class="decision" role="group" aria-label="Выберите улучшение." hidden>
+<strong>Кристаллов достаточно! Выберите улучшение.</strong>
+<div><button data-up="fast">Частые атаки<span></span></button><button data-up="extra">Несколько целей<span></span></button></div>
+</div></div>
+<div class="actions"><button class="button toggle">Начать игру</button><button class="clear restart">Заново</button><span class="stats"></span></div>
+<p>Двигайтесь с помощью клавиш стрелок или клавиш WASD. Вы также можете удерживать кнопку мыши нажатой, чтобы двигаться в направлении указателя.</p>
+</div>
+<p>Временами врагов становится больше, но растение все равно атакует одного врага каждые 0,8 секунды. Пространство становится все более ограниченным. Что, если победа над врагами также сделает растение сильнее?</p></section>
+<section><div class="tag">02　/　Evolve · Улучшение версии</div>
+<h2>Собирайте кристаллы, чтобы усилить атаки.</h2>
+<p><code>Survival</code> описывает процесс движения, автоматические атаки и время, отведенное на выполнение определенных действий. <code>Upgrades</code> пока имеет только одну цель: использование предметов, которые попадают в руки игрока, для улучшения атак.</p>
+<div class="code"><div>project.yml · Первоначальные спецификации<button data-copy>Копировать</button></div><pre id="base">project: Sprout Guard
+desc: Survive a swarm of shadows in a single-screen browser game.
+features:
+  - name: Survival
+    rules:
+      - Let the player move while the sprout automatically attacks nearby enemies.
+      - Survive for 30 seconds without losing all health.
+  - name: Upgrades
+    desc: Collect gems dropped by defeated enemies to improve attacks.</pre></div>
+<div class="agent-prompt">
+<blockquote>Сохрани первую версию. Во второй пусть побеждённые враги оставляют кристаллы. Когда я соберу достаточно, останови игру и предложи выбрать частые атаки или несколько целей. После выбора продолжи с того же места.</blockquote>
+</div>
+<p>Подойдите к зелёным кристаллам. Собрав три, вы откроете меню улучшений. Подождите немного. Остановились ли враги и таймер?</p>
+<div class="lab grove" id="enhanced">
+<div class="labhead"><b>С улучшениями</b><span class="score"></span></div>
+<div class="arena">
+<canvas tabindex="0" width="1440" height="800" aria-label="Игра была обновлена. Используйте клавиши стрелок или клавиш WASD для перемещения, а клавишу Space для паузы."></canvas>
+<div class="decision" role="group" aria-label="Выберите улучшение." hidden>
+<strong>Кристаллов достаточно! Выберите улучшение.</strong>
+<div><button data-up="fast">Частые атаки<span></span></button><button data-up="extra">Несколько целей<span></span></button></div>
+</div></div>
+<div class="actions"><button class="button toggle">Начать игру</button><button class="clear restart">Заново</button><span class="stats"></span></div>
+<p>В первой попытке выберите частые атаки, во второй — несколько целей. Второе улучшение стоит шесть кристаллов.</p>
+</div>
+<p>Какой из способов прохождения длился дольше? Возможно, на второй попытке вы смогли избежать определенных препятствий или собрать больше драгоценностей. Однако два способа прохождения не могут однозначно определить влияние улучшений.</p></section>
+<section><div class="tag">03　/　Verify · Сравнение в одинаковых условиях</div>
+<h2>Более быстрые атаки или больше целей?</h2>
+<p>Выполняйте логику атаки отдельно, чтобы исключить влияние времени перемещения и времени захвата противников. Дайте обоим улучшений одинаковое время для выполнения атаки, а измените лишь количество противников, доступных при каждой атаке.</p>
+<div class="agent-prompt"><blockquote>Сравните оба улучшения с помощью логики атак игры. Удары по одному врагу происходят каждые 0,6 секунды. Удары по нескольким целям возможны до двух целей за 0,8 секунды. Перед первой атакой необходимо подождать полного интервала времени. Подсчет убийств производится в течение 2,4 секунд при одной цели на атаку, а также при двух целях на атаку.</blockquote></div>
+<p>Почему 2,4 секунды? Это первый случай, когда оба цикла атак совпадают. Учитывая и последнюю атаку, получается четыре атаки для скорости и три атаки для поражения нескольких целей.</p>
+<div class="lab grove-compare">
+<div class="labhead"><b>Врагов на каждую атаку</b></div>
+<div class="actions"><button class="capture" data-count="1">Всегда 1</button><button class="capture" data-count="2">Всегда 2</button></div>
+<p>Перед каждой атакой число врагов восстанавливается. Каждая звезда обозначает побеждённого врага.</p>
+<div class="timing" id="fast"><span>Частые атаки</span><div class="lane"></div><b></b></div>
+<div class="timing" id="extra"><span>Несколько целей</span><div class="lane"></div><b></b></div>
+<div class="timing"><span></span><div class="ticks"><span>0 s</span><span>1.2 s</span><span>2.4 s</span></div></div>
+<output class="result" id="insight"></output></div>
+</section>
+<section><div class="tag">04　/　Capture &amp; Verify · Запись и тестирование</div>
+<h2>Что должно остановиться на время выбора?</h2>
+<p>Если враг один, выгоднее атаковать чаще. Если их два, выгоднее бить по нескольким целям. Оставим оба улучшения, а интервалы и стоимость уточним позже.</p>
+<p>Одно решение уже ясно: если таймер выживания продолжает отсчитываться, вы можете выиграть, просто оставаясь в меню. Если враги двигаются, вы можете получить урон, пока вы выбираете. Что же должно прекратиться, чтобы избежать обоих сценариев?</p>
+<div class="agent-prompt">
+<blockquote>Сохраните оба улучшения. Один атакующий снаряд никогда не должен попасть по одному и тому же врагу дважды. Убедитесь, что перемещение, движение врага, автоматические атаки и таймер останавливаются во время выбора опции, а затем возобновляются сразу после этого.</blockquote>
+</div>
+<div class="code"><div>project.yml · Улучшения и пауза<button data-copy>Копировать</button></div><pre id="updated"></pre></div>
+<h3>Отделите постоянные правила от результатов при текущих настройках</h3>
+<p>В тесте собирается последняя жемчужина, и затем пытаются переместить её на две секунды с использованием игрового кода. Первые две строки проверяют функционирование систем паузы и возобновления процесса. Последние две строки отсчитывают количество убийств в течение текущих атак.</p>
+<div class="checklist" id="checks"></div>
+<p>Изменение интервалов означает необходимость пересчитывания ожидаемого количества убийств. Правила и условия, связанные с паузами во время выбора, все еще действуют.</p></section>
+
+</article>
+<!-- pager -->
+<div class="next"><a href="pixel.html">← Пиксельный редактор</a><a href="outputs.html">Версии в outputs/ →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Наверх ↑</a></div></footer>
+</body>
+</html>

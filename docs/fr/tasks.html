@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Tâches du jour · Kimjang</title>
+<meta name="description" content="Comparez deux listes de tâches. Choisissez une règle d’ordre et voyez comment cela modifie le fichier YAML ainsi que les résultats des tests.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<script defer src="assets/common.js"></script>
+
+<script defer src="assets/trial.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/tasks.html">
+<link rel="alternate" hreflang="ko" href="../ko/tasks.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/tasks.html">
+<link rel="alternate" hreflang="ja" href="../ja/tasks.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/tasks.html">
+<link rel="alternate" hreflang="es" href="../es/tasks.html">
+<link rel="alternate" hreflang="ru" href="../ru/tasks.html">
+<link rel="alternate" hreflang="fr" href="../fr/tasks.html">
+<link rel="alternate" hreflang="de" href="../de/tasks.html">
+<link rel="alternate" hreflang="x-default" href="../en/tasks.html">
+</head>
+<body>
+<a href="#article" class="skip">Aller au contenu</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Spécification Kimjang v0.1">v0.1</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choisir la langue"><option value="en" lang="en" data-page="../en/tasks.html">English</option><option value="ko" lang="ko" data-page="../ko/tasks.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/tasks.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/tasks.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/tasks.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/tasks.html">Español</option><option value="ru" lang="ru" data-page="../ru/tasks.html">Русский</option><option value="fr" lang="fr" data-page="../fr/tasks.html" selected>Français</option><option value="de" lang="de" data-page="../de/tasks.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Sommaire">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">IA et rôle de la spécification</a>
+<a href="concepts.html#iteration">Développement incrémental</a>
+<a href="concepts.html#markdown-and-yaml">Markdown et YAML</a>
+<a href="concepts.html#maturity">Maturité et vérification</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">Tous les exemples</a>
+<a href="tasks.html" aria-current="page">Tâches du jour</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Dessin en pixels</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Versions dans outputs/</a>
+<a href="guides.html#compare">Comparer les versions</a>
+<a href="guides.html#existing">Sur un projet existant</a>
+<a href="guides.html#handoff">Reprendre dans un autre chat</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Structure de project.yml</a>
+<a href="spec.html#maturity">Maturité par fonctionnalité</a>
+<a href="spec.html#yaml-fields">Champs YAML</a>
+<a href="spec.html#files">Fichiers et références</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="essay focus"><div class="intro"><div class="tag">01　Débutant</div><h1>Tâches du jour</h1>
+<p>Si les tâches terminées passent en bas de liste, on repère vite la suivante. Mais que se passe-t-il si vous cochez la mauvaise tâche ? Essayez deux listes et choisissez une règle de tri.</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Installer le Skill Kimjang</h2>
+<p>Pour développer cet exemple, <a href="installation.html#skills">installez le Skill Kimjang</a> dans Codex ou Claude Code et préparez <a href="installation.html#runtime">Node.js ou Python</a> pour la validation. Ouvrez une discussion dans un projet vide et envoyez les demandes dans l’ordre.</p>
+<p>Vous pouvez essayer les exemples présentés sur cette page, sans avoir besoin de installer quoi que ce soit.</p>
+</section>
+<section id="experiment">
+<div class="tag">01　/　Generate · Créer la première version</div>
+<h2>Avons-nous besoin d’une règle d’ordre pour vérifier que les tâches sont bien exécutées ?</h2>
+<p>Créons une application web pour afficher et cocher les tâches du jour. Créer une version à partir des exigences actuelles, c’est l’étape <strong>Generate</strong>.</p>
+<div class="agent-prompt">
+<blockquote>Crée une liste de tâches à cocher dans le navigateur. Affiche dans l’ordre Répondre au courriel, Relire le code et Préparer la réunion.</blockquote>
+</div>
+<p>Nous n’avons pas encore décidé où placer les tâches terminées. Si l’agent vous pose la question, demandez deux versions de la même liste. Cochez la même tâche dans les deux et observez l’ordre.</p>
+<div class="agent-prompt"><blockquote>Crée deux versions avec les mêmes tâches. Dans A, laisse les tâches cochées en place. Dans B, déplace-les sous les tâches restantes.</blockquote></div>
+<div class="lab" id="trial">
+<div class="labhead"><b>Exécuter avec les mêmes données</b><button id="reset" class="clear" type="button">↺ Réinitialiser</button></div>
+<p>Cochez « Répondre au courriel ». La tâche sera cochée dans les deux listes.</p>
+<div class="pair"><div class="todo"><h4>A <span>Garder en place</span></h4><div id="todo-a"></div></div>
+<div class="todo"><h4>B <span>Terminées en bas</span></h4><div id="todo-b"></div></div></div>
+<button class="button" id="toggle" type="button">Réalisez la première tâche.</button>
+<p id="observation" aria-live="polite"></p>
+<h4>Les deux versions indiquent-elles la tâche correcte ?</h4>
+<p>Pour l’instant, vérifiez simplement que la tâche sélectionnée est marquée comme terminée. Nous n’avons pas encore défini de règle d’ordre pour ces tâches.</p>
+<p id="baseline" aria-live="polite"></p>
+</div>
+<p>Comparez la première ligne de chaque liste. Cliquez de nouveau au même endroit. Dans A, vous décochez « Répondre au courriel ». Dans B, vous cochez « Relire le code ».</p>
+
+<p>Dans la première spécification, <code>desc</code> décrit l’objectif de vérifier que les tâches ont été accomplies. La fonctionnalité <code>Completed task order</code> n’a qu’un nom, car nous n’avons pas encore décidé où les tâches accomplies seront placées.</p>
+<div class="code"><div>project.yml · Spécification initiale<button data-copy>Copier</button></div><pre id="base">project: Today
+desc: Check off completed tasks in a browser.
+features:
+  - name: Completed task order</pre></div></section>
+<section id="evolve">
+<div class="tag">02　/　Evolve · Affiner une version</div>
+<h2>L’agrandissement du texte dans B nous oblige-t-il également à le réorganiser de manière appropriée ?</h2>
+<p>Avec B, on peut cocher plusieurs tâches à la suite. Essayons une police plus grande. Gardez B et demandez une nouvelle version qui ne change que ce détail.</p>
+<div class="agent-prompt">
+<blockquote>Crée B.1 à partir de B en augmentant uniquement la taille de la police. Ne modifie ni A ni B.</blockquote>
+</div>
+<p>L’amélioration d’une version sélectionnée est appelée <strong>Evolve</strong>. Comparez les mêmes tâches que celles que vous avez vérifiées ci-dessus dans les deux versions ci-dessous.</p>
+<div class="lab pair"><div class="todo"><h4>B <span>Taille du texte original</span></h4><div id="todo-original"></div></div><div class="todo"><h4>B.1 <span>Le texte plus long…</span></h4><div id="todo-larger"></div></div></div>
+<p>Dans B.1, les tâches terminées passent toujours en bas. Agrandir le texte ne fait pas de cet ordre une règle pour toutes les versions.</p></section>
+<section id="capture"><div class="tag">03　/　Capture · Mettre à jour les spécifications</div><h2>Décidez quelles versions futures devraient être conservées.</h2><p>Consigner règles et exemples dans <code>project.yml</code>, c’est l’étape <strong>Capture</strong>. Vous pouvez préférer la taille du texte de B.1 mais l’ordre de A.</p>
+<div class="lab" id="decision">
+<div class="labhead"><b>Le comportement doit être conservé.</b></div>
+<div class="actions"><button class="capture" data-rule="A">A · Garder en place</button><button class="capture" data-rule="B" aria-pressed="true">B · Placer en bas</button><button class="clear" data-rule="">Décider plus tard</button></div>
+<p>Choisissez une règle de tri pour actualiser le prompt, la spécification et les tests ci-dessous. Ce choix reste limité à cette page.</p>
+<div class="agent-prompt"><blockquote id="decision-request"></blockquote></div>
+<div class="code"><div>project.yml <span id="stage"></span><button data-copy>Copier</button></div><pre id="chosen"></pre></div>
+<h4>Réessayer les deux versions avec les mêmes entrées.</h4>
+<p>Chaque test repart de la liste initiale et coche uniquement « Répondre au courriel », quels que soient vos choix précédents.</p>
+<div id="reports" aria-live="polite"></div>
+<p id="verdict"></p>
+</div>
+<p>Essayez les deux règles de tri. Le code reste identique, mais la version qui réussit le test change. Si vous décidez plus tard, vous pouvez comparer les résultats sans évaluer l’ordre.</p>
+</section>
+</article>
+<!-- pager -->
+<div class="next"><a href="examples.html">← Tous les exemples</a><a href="sky.html">Flappy Cat →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Haut de page ↑</a></div></footer>
+</body>
+</html>

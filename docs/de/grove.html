@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Sprout Guard · Kimjang</title>
+<meta name="description" content="Überleben für 30 Sekunden in einem Browserspiel mit einer einzigen Bildschirmdarstellung. Sammle Edelsteine und vergleiche zwei Upgrades gegenüber unterschiedlichen Anzahlen von Feinden.">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/lessons.css">
+<script defer src="assets/common.js"></script>
+<script defer src="assets/grove.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/grove.html">
+<link rel="alternate" hreflang="ko" href="../ko/grove.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/grove.html">
+<link rel="alternate" hreflang="ja" href="../ja/grove.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/grove.html">
+<link rel="alternate" hreflang="es" href="../es/grove.html">
+<link rel="alternate" hreflang="ru" href="../ru/grove.html">
+<link rel="alternate" hreflang="fr" href="../fr/grove.html">
+<link rel="alternate" hreflang="de" href="../de/grove.html">
+<link rel="alternate" hreflang="x-default" href="../en/grove.html">
+</head>
+<body>
+<a href="#article" class="skip">Zum Inhalt</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang-Spezifikation v0.1">v0.1</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/grove.html">English</option><option value="ko" lang="ko" data-page="../ko/grove.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/grove.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/grove.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/grove.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/grove.html">Español</option><option value="ru" lang="ru" data-page="../ru/grove.html">Русский</option><option value="fr" lang="fr" data-page="../fr/grove.html">Français</option><option value="de" lang="de" data-page="../de/grove.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Inhalt">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">KI und Spezifikation</a>
+<a href="concepts.html#iteration">Inkrementelle Entwicklung</a>
+<a href="concepts.html#markdown-and-yaml">Markdown und YAML</a>
+<a href="concepts.html#maturity">Reifegrad und Prüfung</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">Alle Beispiele</a>
+<a href="tasks.html">Heutige Aufgaben</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Pixeleditor</a>
+<a href="grove.html" aria-current="page">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Versionen in outputs/</a>
+<a href="guides.html#compare">Versionen vergleichen</a>
+<a href="guides.html#existing">In bestehenden Projekten</a>
+<a href="guides.html#handoff">Im neuen Chat fortfahren</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Aufbau von project.yml</a>
+<a href="spec.html#maturity">Reifegrad pro Funktion</a>
+<a href="spec.html#yaml-fields">YAML-Felder</a>
+<a href="spec.html#files">Dateien und Verweise</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay lesson">
+<div class="intro">
+<div class="tag">04　Fortgeschritten</div>
+<h1>Sprout Guard</h1><p>Führe den Sprössling für 30 Sekunden an der Stelle vorbei, an der sich die Schatten befinden. Wenn du beim zweiten Versuch länger durchhältst, hast du vielleicht eine bessere Angriffsmethode gewählt – oder du bist einfach besser darin, Ausweichmanöver zu machen. Spiel erst einmal aus, bevor du die Wirkung jedes Angriffs untersuchst.</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Kimjang Skill installieren</h2>
+<p>Zum Nachbauen <a href="installation.html#skills">installieren Sie den Kimjang Skill</a> für Codex oder Claude Code und richten <a href="installation.html#runtime">Node.js oder Python</a> zur Prüfung ein. Öffnen Sie einen Chat in einem leeren Projekt und senden Sie die Prompts der Reihe nach.</p>
+<p>Sie können die Beispiele auf dieser Seite ohne Installation ausprobieren.</p>
+</section>
+
+<section><div class="tag">01　/　Generate · Erste Version erstellen</div>
+<h2>Kannst du es schaffen, 30 Sekunden lang nur durch Bewegungen zu überstehen?</h2>
+<p>Lassen Sie die Keimlinge alleine angreifen – konzentrieren Sie sich dabei darauf, den Angriffen auszuweichen. Überprüfen Sie, wann es an der Zeit ist, einen stärkeren Angriff zu starten.</p>
+<div class="agent-prompt">
+<blockquote>Erstelle ein Browserspiel, in dem ich einen Keimling 30 Sekunden lang an Schatten vorbeisteuere. Ich kümmere mich nur um die Bewegung. Der Keimling soll automatisch den nächsten Gegner angreifen.</blockquote>
+</div>
+<p>Man beginnt mit fünf Herzen. Jede Kollision kostet ein Herz. Beobachten Sie, wie die Schatten näher kommen und in offene Räume eindringen.</p>
+<div class="lab grove" id="basic">
+<div class="labhead"><b>Grundspiel</b><span class="score"></span></div>
+<div class="arena">
+<canvas tabindex="0" width="1440" height="800" aria-label="Verwenden Sie die Pfeiltasten oder WASD, um sich zu bewegen und Space, um zu pausen."></canvas>
+<div class="decision" role="group" aria-label="Wählen Sie eine Upgrades aus." hidden>
+<strong>Genug Edelsteine! Wählen Sie eine Verbesserung aus.</strong>
+<div><button data-up="fast">Schnellangriff<span></span></button><button data-up="extra">Mehrere Ziele<span></span></button></div>
+</div></div>
+<div class="actions"><button class="button toggle">Spiel starten</button><button class="clear restart">Neustart</button><span class="stats"></span></div>
+<p>Bewegen Sie sich mit den Pfeiltasten oder den Tasten WASD. Sie können auch die Maustaste gedrückt halten, um in Richtung des Zeigers zu bewegen.</p>
+</div>
+<p>Im Laufe der Zeit erscheinen die Feinde häufiger. Doch das Wachstum des „Sprouts“ greift immer noch jeden Gegner alle 0,8 Sekunden an. Der Raum wird immer enger. Was wäre, wenn es auch dazu führen würde, dass das Wachstum des „Sprouts“ stärker wird, wenn man die Feinde besiegt?</p></section>
+<section><div class="tag">02　/　Evolve · Eine Version weiterverarbeiten</div>
+<h2>Sammle Edelsteine, um deine Angriffe zu verbessern.</h2>
+<p><code>Survival</code> beschreibt Bewegungen, automatische Angriffe sowie die Zeitbegrenzung. <code>Upgrades</code> hat bisher nur ein Ziel: Die Nutzung der von den Feinden weggeworfenen Gegenstände zur Verbesserung der Angriffe.</p>
+<div class="code"><div>project.yml · Anfangsspezifikation<button data-copy>Kopieren</button></div><pre id="base">project: Sprout Guard
+desc: Survive a swarm of shadows in a single-screen browser game.
+features:
+  - name: Survival
+    rules:
+      - Let the player move while the sprout automatically attacks nearby enemies.
+      - Survive for 30 seconds without losing all health.
+  - name: Upgrades
+    desc: Collect gems dropped by defeated enemies to improve attacks.</pre></div>
+<div class="agent-prompt">
+<blockquote>Behalte die erste Version. In der neuen sollen besiegte Gegner Edelsteine fallen lassen. Sobald ich genug gesammelt habe, halte das Spiel an. Lass mich zwischen schnelleren Angriffen und mehreren Zielen wählen und setze das Spiel danach an derselben Stelle fort.</blockquote>
+</div>
+<p>Sammeln Sie die türkisfarbenen Edelsteine ein. Beim dritten öffnet sich das Auswahlmenü. Warten Sie kurz. Bleiben Gegner und Timer stehen?</p>
+<div class="lab grove" id="enhanced">
+<div class="labhead"><b>Mit den Upgrades</b><span class="score"></span></div>
+<div class="arena">
+<canvas tabindex="0" width="1440" height="800" aria-label="Verwenden Sie die Pfeiltasten oder WASD, um zu bewegen und Space, um zu pausen."></canvas>
+<div class="decision" role="group" aria-label="Wählen Sie eine Upgrades aus." hidden>
+<strong>Genug Edelsteine! Wählen Sie eine Verbesserung aus.</strong>
+<div><button data-up="fast">Schnellangriff<span></span></button><button data-up="extra">Mehrere Ziele<span></span></button></div>
+</div></div>
+<div class="actions"><button class="button toggle">Spiel starten</button><button class="clear restart">Neustart</button><span class="stats"></span></div>
+<p>Wählen Sie bei Ihrer ersten Runde schnelle Angriffe aus und bei der nächsten Runde mehrere Ziele. Die zweite Erweiterung kostet sechs Edelsteine.</p>
+</div>
+<p>Welcher Versuch dauerte länger? Vielleicht konntest du beim zweiten Versuch besser ausweichen oder hast die Edelsteine schneller gesammelt. Zwei Durchgänge allein können den Effekt einer Verbesserung nicht isolieren.</p></section>
+<section><div class="tag">03　/　Verify · 03 / Überprüfen und vergleichen unter denselben Bedingungen</div>
+<h2>Beschleunigte Angriffe oder mehr Ziele?</h2>
+<p>Testen Sie die Angriffslogik getrennt von Bewegungen und dem Sammeln der Edelsteine. Geben Sie beiden Varianten gleich viel Zeit und ändern Sie nur die Anzahl erreichbarer Gegner pro Angriff.</p>
+<div class="agent-prompt"><blockquote>Vergleiche beide Verbesserungen mit der Angriffslogik des Spiels. Der schnelle Angriff trifft alle 0,6 Sekunden einen Gegner. Der Mehrfachangriff trifft alle 0,8 Sekunden bis zu zwei Gegner. Warte vor dem ersten Angriff ein volles Intervall ab. Zähle die besiegten Gegner bis einschließlich 2,4 Sekunden, zuerst mit einem verfügbaren Ziel pro Angriff, dann mit zwei.</blockquote></div>
+<p>Warum 2,4 Sekunden? Es ist das erste Mal, dass beide Angriffszyklen aufeinander treffen. Wenn man diesen letzten Angriff mitzählt, ergibt das insgesamt vier Angriffe für die Geschwindigkeit und drei Angriffe für mehrere Ziele.</p>
+<div class="lab grove-compare">
+<div class="labhead"><b>Gegner, die bei jedem Angriff verfügbar sind</b></div>
+<div class="actions"><button class="capture" data-count="1">Immer 1</button><button class="capture" data-count="2">Immer 2</button></div>
+<p>Setzen Sie die Gegnerzahl vor jedem Angriff zurück. Jeder Stern steht für einen besiegten Gegner.</p>
+<div class="timing" id="fast"><span>Schnellangriff</span><div class="lane"></div><b></b></div>
+<div class="timing" id="extra"><span>Mehrere Ziele</span><div class="lane"></div><b></b></div>
+<div class="timing"><span></span><div class="ticks"><span>0 s</span><span>1.2 s</span><span>2.4 s</span></div></div>
+<output class="result" id="insight"></output></div>
+</section>
+<section><div class="tag">04　/　Capture &amp; Verify · Aufzeichnen und Testen</div>
+<h2>Was sollte während des Auswahlprozesses pausieren?</h2>
+<p>Bei einem Gegner pro Angriff gewinnt der schnelle Angriff, bei zwei Gegnern der Mehrfachangriff. Behalten wir beide Optionen bei und passen wir die Intervalle und die Kosten in Edelsteinen weiter an.</p>
+<p>Läuft die Uhr weiter, kann man allein durch Warten im Menü gewinnen. Bewegen sich die Gegner weiter, kann man während der Auswahl Schaden nehmen. Was muss also pausieren?</p>
+<div class="agent-prompt">
+<blockquote>Behalte beide Verbesserungen. Ein Angriff darf denselben Gegner nie zweimal treffen. Prüfe, ob die Bewegungen von Spieler und Gegnern, die automatischen Angriffe und der Timer während der Auswahl pausieren und sofort danach weiterlaufen.</blockquote>
+</div>
+<div class="code"><div>project.yml · Upgrades und Pause-Bedienungen<button data-copy>Kopieren</button></div><pre id="updated"></pre></div>
+<h3>Dauerhafte Regeln von Ergebnissen mit diesen Einstellungen trennen</h3>
+<p>Der Test sammelt im Spiel den letzten Edelstein ein und versucht zwei Sekunden lang, die Figur zu bewegen. Die ersten beiden Zeilen prüfen Pause und Fortsetzung. Die letzten beiden zählen die bei den aktuellen Angriffsintervallen besiegten Gegner.</p>
+<div class="checklist" id="checks"></div>
+<p>Ändern sich die Intervalle, berechnen Sie die erwartete Anzahl besiegter Gegner neu. Die Pausenregel und der zugehörige Testfall gelten weiterhin.</p></section>
+
+</article>
+<!-- pager -->
+<div class="next"><a href="pixel.html">← Pixeleditor</a><a href="outputs.html">Versionen in outputs/ →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Nach oben ↑</a></div></footer>
+</body>
+</html>

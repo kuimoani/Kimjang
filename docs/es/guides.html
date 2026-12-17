@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Guides · Kimjang</title>
+<meta name="description" content="Guías prácticas para comparar versiones, adoptar Kimjang y cambiar de agente.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/guides.html">
+<link rel="alternate" hreflang="ko" href="../ko/guides.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/guides.html">
+<link rel="alternate" hreflang="ja" href="../ja/guides.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/guides.html">
+<link rel="alternate" hreflang="es" href="../es/guides.html">
+<link rel="alternate" hreflang="ru" href="../ru/guides.html">
+<link rel="alternate" hreflang="fr" href="../fr/guides.html">
+<link rel="alternate" hreflang="de" href="../de/guides.html">
+<link rel="alternate" hreflang="x-default" href="../en/guides.html">
+</head>
+<body>
+<a href="#article" class="skip">Saltar al contenido</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Especificación de Kimjang v0.1">v0.1</a></div><nav aria-label="Menú principal"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Elegir idioma"><option value="en" lang="en" data-page="../en/guides.html">English</option><option value="ko" lang="ko" data-page="../ko/guides.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/guides.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/guides.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/guides.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/guides.html" selected>Español</option><option value="ru" lang="ru" data-page="../ru/guides.html">Русский</option><option value="fr" lang="fr" data-page="../fr/guides.html">Français</option><option value="de" lang="de" data-page="../de/guides.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Índice">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">IA y especificaciones</a>
+<a href="concepts.html#iteration">Desarrollo incremental</a>
+<a href="concepts.html#markdown-and-yaml">Markdown y YAML</a>
+<a href="concepts.html#maturity">Madurez y verificación</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">Todos los ejemplos</a>
+<a href="tasks.html">Tareas de hoy</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Editor de píxeles</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Versiones en outputs/</a>
+<a href="#compare">Comparar versiones</a>
+<a href="#existing">Usar en un proyecto existente</a>
+<a href="#handoff">Continuar en otro chat</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Estructura de project.yml</a>
+<a href="spec.html#maturity">Madurez por función</a>
+<a href="spec.html#yaml-fields">Campos de YAML</a>
+<a href="spec.html#files">Archivos y referencias</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay">
+<div class="intro" id="compare"><h1>Comparar versiones</h1>
+<p>Imagínense un selector de fotos. Podrían agrandar las miniaturas y cambiar la forma en que se realiza la selección de las fotos. A su equipo le gusta esta nueva interfaz. ¿Es más fácil reconocer las fotos o seleccionarlas?</p></div>
+<section><h2>Cambie una cosa a la vez.</h2>
+<p>Para comparar los métodos de selección, mantenga el tamaño y el orden de las fotos iguales. Invoque el <a href="installation.html#skills">Kimjang Skill</a> y pruebe esto.</p>
+<div class="agent-prompt"><blockquote>Crea dos selectores de fotos para el navegador. Permite elegir varias fotos. En A, solo se puede seleccionar una foto con su casilla. En B, basta con pulsar en cualquier parte de la foto. Otro clic la desmarca. Mantén el mismo tamaño y orden en ambas versiones.</blockquote></div>
+<p>Selecciona las mismas tres fotos en ambas versiones. Desmarca solo la del medio. Compara la facilidad para elegir las fotos correctas y la frecuencia con que pulsas por error en otra.</p>
+<p>Ahora, mantengan el método de selección y cambien únicamente el tamaño de las miniaturas. ¿Es posible distinguir con más facilidad las fotos similares? ¿Cuántas fotos caben en una sola pantalla?</p>
+<h3>Indique al agente en qué área se aplica su decisión.</h3>
+<p>«Amplía las fotos de B» modifica una versión. «Quiero poder seleccionar siempre una foto al hacer clic en cualquier parte de ella» establece una regla para futuras versiones. En Kimjang estas acciones se llaman <a href="concepts.html#workflow">Evolve y Capture</a>.</p></section>
+<section id="existing"><h2>Usar en un proyecto existente</h2>
+<p>Si copias todo el comportamiento existente en la especificación, los errores pueden convertirse en requisitos. Comienza por cambiar una sola función que deseas modificar.</p>
+<p>Antes de reemplazar el selector de fotos, verifique cómo funciona el actual.</p>
+<div class="agent-prompt"><blockquote>Seleccione tres fotos de prueba, en orden. Luego, haga clic nuevamente en la foto que está en el medio. ¿Qué fotos se mantienen seleccionadas? Compare esto con cualquier regla relevante que esté definida en el archivo project.yml. No modifique el código ni las especificaciones.</blockquote></div>
+<p>Si se desmarcan las tres fotos, comprueba si era lo previsto. Si el equipo acuerda que la primera y la tercera deben seguir seleccionadas, registra esa regla y repite la prueba tras cambiar el selector.</p></section>
+<section id="handoff"><h2>Continuar en otro chat</h2>
+<p>En una conversación nueva, dale al agente la especificación y <a href="outputs.html">la ruta de la versión que quieres modificar</a>. Varias versiones pueden cumplir la misma especificación. Los archivos por sí solos no indican cuál debe editar.</p>
+<p>Para mostrar cuántas fotos hay seleccionadas, prueba este prompt. Sustituye la ruta por la carpeta de la versión que elegiste.</p>
+<div class="agent-prompt"><blockquote>Lea el archivo project.yml y trabaje en la carpeta outputs/photo-grid/. Muestre el número de fotos seleccionadas en la parte superior. Ejecute el caso de selección antes y después del cambio, y compare los resultados.</blockquote></div>
+<p>Después de deseleccionar la foto del medio, la primera y la tercera deberían seguir seleccionadas, y el número de elementos debería ser 2. Compruebe tanto el comportamiento actual como el nuevo número de elementos.</p></section>
+</article>
+<!-- pager -->
+<div class="next"><a href="outputs.html">← Versiones en outputs/</a><a href="spec.html">Specification →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Volver arriba ↑</a></div></footer>
+</body>
+</html>

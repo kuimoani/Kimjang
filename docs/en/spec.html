@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Specification · Kimjang</title>
+<meta name="description" content="Learn how project.yml organizes features, maturity levels, fields and file references.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/spec.html">
+<link rel="alternate" hreflang="ko" href="../ko/spec.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/spec.html">
+<link rel="alternate" hreflang="ja" href="../ja/spec.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/spec.html">
+<link rel="alternate" hreflang="es" href="../es/spec.html">
+<link rel="alternate" hreflang="ru" href="../ru/spec.html">
+<link rel="alternate" hreflang="fr" href="../fr/spec.html">
+<link rel="alternate" hreflang="de" href="../de/spec.html">
+<link rel="alternate" hreflang="x-default" href="../en/spec.html">
+</head>
+<body>
+<a href="#article" class="skip">Skip to content</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang specification v0.1">v0.1</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="../en/spec.html" selected>English</option><option value="ko" lang="ko" data-page="../ko/spec.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html">Français</option><option value="de" lang="de" data-page="../de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Documentation contents">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI coding and specifications</a>
+<a href="concepts.html#iteration">Incremental development and feedback</a>
+<a href="concepts.html#markdown-and-yaml">Markdown and YAML</a>
+<a href="concepts.html#maturity">Maturity and verification</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">All examples</a>
+<a href="tasks.html">Today&#x27;s tasks</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Pixel Paint</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Managing versions in outputs/</a>
+<a href="guides.html#compare">Compare versions</a>
+<a href="guides.html#existing">Adopt Kimjang in an existing project</a>
+<a href="guides.html#handoff">Continue in a new chat</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="#structure">Structure of project.yml</a>
+<a href="#maturity">Maturity by feature</a>
+<a href="#yaml-fields">YAML field reference</a>
+<a href="#files">Split and reference files</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay">
+<div id="structure" class="intro"><h1>Structure of project.yml</h1>
+<p>People and agents maintain requirements together in <code>project.yml</code>. Let’s build a character counter for a short bio and follow one request as it turns into rules and test cases.</p></div>
+<section><h2>Do we need every field up front?</h2>
+<p>Invoke the <a href="installation.html#skills">Kimjang Skill</a> and describe the feature. If you haven’t decided how to count characters, start with just a goal in <code>desc</code>.</p>
+<div class="agent-prompt"><blockquote>Build a web app that counts characters as I type my bio.</blockquote></div>
+<div class="code"><div>project.yml<button data-copy>Copy</button></div><pre>desc: Count characters as I type my bio.</pre></div></section>
+<section id="maturity"><h2>Maturity varies by feature</h2>
+<p><strong>Specification maturity</strong> measures how precisely you’ve described a feature. You may know how to count characters but still be exploring how to warn users about a limit.</p>
+<p>A <strong>Level</strong> describes that maturity. <a href="concepts.html#maturity">The kjlint specification checker</a> evaluates each feature’s rules and cases. You can start building at any level.</p>
+<h3>Level 0 · Name the feature</h3>
+<p>A project description alone has no feature to assess. Add “Count characters” to <code>features</code> and it starts at Level 0.</p>
+<div class="code"><div>project.yml</div><pre>project: Character counter
+desc: Count characters as I type my bio.
+features:
+  - name: Count characters</pre></div>
+<p>The first version reports 2 for “A B”. The publishing site counts the space too, so it reports 3.</p>
+<h3>Level 1 · Add a rule</h3>
+<p>“Count each space as one character.” The request is clear, so the agent adds a rule to the feature and fixes the implementation.</p>
+<div class="code"><div>Count characters in the features list</div><pre>  - name: Count characters
+    rules:
+      - Count each space as one character.</pre></div>
+<h3>Level 2 · Add a case or an example</h3>
+<p>Record the input and expected count to catch the same mistake later. Ask the agent to check that “A B” always counts as 3. It adds a case. Put <code>cases</code> and <code>rules</code> at the same indentation.</p>
+<div class="code"><div>Add to Count characters</div><pre>    cases:
+      - name: Space between two letters
+        given: The field is empty.
+        when: Type “A B”.
+        then: The count is 3.</pre></div>
+<p>A feature reaches Level 2 with rules and at least one complete case or input/output example. This case leaves line breaks and emoji undecided.</p>
+<p>The agent checks the specification with <code>kjlint</code>, then separately types “A B” in the app to verify the count is 3.</p>
+</section>
+<section><h2>Manage several features in one file</h2>
+<p>Below, counting is at Level 2. Reset has only a rule, so it’s at Level 1. The limit warning has only a name, so it’s at Level 0. Don’t declare <code>level</code> in the file.</p>
+<div class="code"><div>Complete project.yml <button data-copy>Copy</button></div><pre id="full">project: Character counter
+desc: Count characters as I type my bio.
+features:
+  - name: Count characters
+    rules:
+      - Count each space as one character.
+    cases:
+      - name: Space between two letters
+        given: The field is empty.
+        when: Type “A B”.
+        then: The count is 3.
+  - name: Reset input
+    rules:
+      - Reset clears the field and sets the count to zero.
+  - name: Character limit warning</pre></div>
+<p>Use <code>cases</code> to describe what users do. For a function’s input and return value, <code>examples</code> can be simpler. You only need to record each condition once.</p>
+<div class="code"><div>The same behavior as an input/output example</div><pre>    examples:
+      - input: "A B"
+        expected: 3</pre></div>
+<p>A named case is valid. It’s complete once it includes <code>given</code>, <code>when</code> and <code>then</code>. Without its own rules, a feature stays at Level 0 even with complete cases or shared project rules.</p>
+</section>
+<section id="yaml-fields"><h2>YAML field reference</h2>
+<p>When reviewing a change, look for the behavior to preserve in <code>rules</code>. Would a check in <code>cases</code> or <code>examples</code> fail if it disappeared?</p>
+<p>Use the English keys below and write descriptions and rules in your team’s language. Save as UTF-8, omit empty lists and quote strings that could parse as numbers or dates.</p>
+<dl class="lines">
+<dt>project</dt><dd>Project name. Include at least one top-level field from <code>project</code>, <code>desc</code>, <code>rules</code> and <code>features</code>.</dd>
+<dt>desc</dt><dd>Purpose or context for a project, feature, rule or case. Formulas and pseudocode are welcome. Code in the specification never runs automatically.</dd>
+<dt>features</dt><dd>List of features. Nest <code>features</code> inside a feature to group smaller features.</dd>
+<dt>name · id</dt><dd>Features and cases require a <code>name</code>. Use an <code>id</code> only when you need to track a feature through a rename or move.</dd>
+<dt>rules</dt><dd>Agreed behavior or constraints as strings. To explain a rule, separate <code>text</code> and <code>desc</code>. Write shared rules once at the project level.</dd>
+<dt>cases</dt><dd>Describe the starting conditions (given), action (when) and observable outcome (then). The format draws on <a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">Gherkin</a> scenarios.</dd>
+<dt>examples</dt><dd>Pair an input (<code>input</code>) with its expected result (<code>expected</code>). Keep actual results in the test report for that build.</dd>
+<dt>file</dt><dd>Relative path to a separate .yml file for a long feature. Experimental in v0.1.</dd>
+</dl>
+</section>
+<section id="files"><h2>Split and reference files</h2>
+<p>If counting cases make other features hard to find, move just that feature to a file. Keep its rules and cases together. Reference it by <code>name</code> and <code>file</code> in the parent, with optional <code>id</code> and <code>desc</code>.</p>
+<div class="code"><div>Reference in project.yml</div><pre>features:
+  - name: Count characters
+    id: character-count
+    file: features/count.yml</pre></div>
+<div class="code"><div>features/count.yml</div><pre>rules:
+  - Count each space as one character.
+cases:
+  - name: Space between two letters
+    given: The field is empty.
+    when: Type “A B”.
+    then: The count is 3.</pre></div>
+<p>Resolve paths relative to the referring file. Stay within the folder containing <code>project.yml</code>. Use the <code>.yml</code> extension and <code>/</code> separator. Avoid cycles.</p>
+<p>Child features don’t inherit parent rules automatically. Only the feature’s own content determines its maturity.</p>
+</section>
+
+</article>
+<!-- pager -->
+<div class="next"><a href="guides.html">← Guides</a><a href="tools.html">Tools →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Editor de pixel art · Kimjang</title>
+<meta name="description" content="Crie uma ferramenta de navegador para desenhar pequenos ícones. Desenhe uma linha, desfaz a alteração e tente desenhar novamente para decidir o que considera como uma única edição.">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/lessons.css">
+<script defer src="assets/common.js"></script>
+<script defer src="assets/pixel.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/pixel.html">
+<link rel="alternate" hreflang="ko" href="../ko/pixel.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/pixel.html">
+<link rel="alternate" hreflang="ja" href="../ja/pixel.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/pixel.html">
+<link rel="alternate" hreflang="es" href="../es/pixel.html">
+<link rel="alternate" hreflang="ru" href="../ru/pixel.html">
+<link rel="alternate" hreflang="fr" href="../fr/pixel.html">
+<link rel="alternate" hreflang="de" href="../de/pixel.html">
+<link rel="alternate" hreflang="x-default" href="../en/pixel.html">
+</head>
+<body>
+<a href="#article" class="skip">Ir para o conteúdo</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Especificação Kimjang v0.1">v0.1</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Escolher idioma"><option value="en" lang="en" data-page="../en/pixel.html">English</option><option value="ko" lang="ko" data-page="../ko/pixel.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pixel.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pixel.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pixel.html" selected>Português (Brasil)</option><option value="es" lang="es" data-page="../es/pixel.html">Español</option><option value="ru" lang="ru" data-page="../ru/pixel.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pixel.html">Français</option><option value="de" lang="de" data-page="../de/pixel.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Sumário">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">IA e especificações</a>
+<a href="concepts.html#iteration">Desenvolvimento incremental</a>
+<a href="concepts.html#markdown-and-yaml">Markdown e YAML</a>
+<a href="concepts.html#maturity">Maturidade e verificação</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">Todos os exemplos</a>
+<a href="tasks.html">Tarefas de hoje</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html" aria-current="page">Editor de pixel art</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Versões em outputs/</a>
+<a href="guides.html#compare">Comparar versões</a>
+<a href="guides.html#existing">Usar em um projeto existente</a>
+<a href="guides.html#handoff">Continuar em outro chat</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Estrutura do project.yml</a>
+<a href="spec.html#maturity">Maturidade por recurso</a>
+<a href="spec.html#yaml-fields">Campos YAML</a>
+<a href="spec.html#files">Separação e referências</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay lesson">
+<div class="intro">
+<div class="tag">03　Intermediário</div>
+<h1>Editor de pixel art</h1><p>Você desenhou uma linha curta em um pequeno ícone. Devemos cancelar a última célula ou toda a linha? Para reproduzir a diferença, precisamos especificar como você desenhou aquela linha.</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Instalar o Kimjang Skill</h2>
+<p>Para desenvolver, <a href="installation.html#skills">instale o Kimjang Skill</a> no Codex ou Claude Code e use <a href="installation.html#runtime">Node.js ou Python</a> para validar a especificação. Abra um chat em um projeto vazio e envie os pedidos em ordem.</p>
+<p>Você pode experimentar os exemplos desta página sem precisar instalar nada.</p>
+</section>
+
+<section><div class="tag">01　/　Generate · Criar a primeira versão</div>
+<h2>Um apagador consegue recuperar a imagem original?</h2>
+<p>Comece com um tela, uma paleta de cores e um borracha. Apagar uma linha em uma grade vazia parece exatamente como desfazer a ação realizada. Vamos comparar os dois cenários em uma imagem colorida.</p>
+<div class="agent-prompt">
+<blockquote>Crie um editor de 12×12 pixels para desenhar ícones usando o mouse no navegador. Permita-me escolher uma cor, desenhar linhas e apagar elas. Inclua também um botão de morango que eu possa pintar.</blockquote>
+</div>
+<div class="lab paint-first"><canvas class="gridpaint" width="360" height="360" id="first" tabindex="0" aria-label="Primeiro canvas. Mova com as teclas de seta e desenhe com o espaço."></canvas><div><h4>12 × 12 pixels</h4>
+<p>Selecione o azul, desenhe uma linha através da parte vermelha da morango, e depois apague essa linha.</p>
+<div class="ink-palette" id="colors1"></div><div class="actions"><button class="clear" id="blank">Tela em branco</button><button class="clear" id="berry">Carregar morango</button></div>
+<p class="note">Usando a tecla esquerda do teclado, mova-se com as teclas de seta e pressione o espaço para desenhar uma célula.</p></div></div>
+<p><strong>A eliminação da linha azul também remove a cor vermelha original. Precisamos do botão “Desfazer” para restaurar as cores anteriores.</strong></p></section>
+<section><div class="tag">02　/　Evolve · Aperfeiçoar uma versão</div><h2>Quanto é necessário para reverter as alterações feitas?</h2>
+<p>Ambas as políticas produzem o mesmo resultado, mesmo quando se desenha uma única célula. Mantenha o botão do mouse pressionado e desenhe cinco células de uma só vez para ver a diferença.</p>
+<div class="agent-prompt">
+<blockquote>Adicione o recurso de desfazer e refazer. Que haja um modo de desfazer uma célula, e outro modo de desfazer um traço. Quero compará-los depois de desenhar uma linha azul através de cinco células vermelhas.</blockquote>
+</div>
+<p>Por enquanto, o <code>History</code> apenas indica que precisamos de funções de desfazer e refazer. Vamos decidir qual unidade de mudança usar depois de testarmos as duas versões.</p>
+<div class="code"><div>project.yml · Especificação inicial<button data-copy>Copiar</button></div><pre id="base">project: Pixel Paint
+desc: Draw a small icon on a 12 by 12 grid in a browser.
+features:
+  - name: Drawing
+    rules:
+      - Drag to color cells or erase them.
+  - name: History
+    desc: Undo an edit and redo it.</pre></div>
+<div class="lab">
+<div class="labhead"><b>Editar as duas versões ao mesmo tempo</b><button class="clear" id="import">Usar o desenho acima</button></div>
+<p>Desenhamos uma linha azul sobre cinco células vermelhas, de uma só vez. Pressione <strong>Desfazer</strong> uma vez. Desenhar em qualquer área da tela altera ambas as coisas.</p>
+<div class="ink-palette" id="colors2"></div>
+<div class="pair canvases">
+<div><h4>A · Uma célula</h4><canvas class="gridpaint" width="360" height="360" id="cells" tabindex="0" aria-label="Desfaz uma célula de cada vez. Mova com as teclas de seta e use o espaço para desenhar."></canvas></div>
+<div><h4>B · Um traço</h4><canvas class="gridpaint" width="360" height="360" id="stroke" tabindex="0" aria-label="B desfaz todo o processo. Mova-se usando as teclas de seta e use o espaço para desenhar."></canvas></div></div>
+<div class="actions"><button id="undo" class="button">↶ Undo</button><button id="redo" class="capture">↷ Redo</button><button id="sample" class="clear">Redefinir cinco células.</button></div>
+<output class="result" id="edits" aria-live="polite"></output></div>
+<p>Apenas a última célula fica vermelha em A. Todas as cinco células ficam vermelhas em B. Agora, desenhe outra célula logo após a operação de “Desfazer”. Nenhuma das versões permite que você edite novamente o conteúdo anterior.</p></section>
+<section><div class="tag">03　/　Capture · Atualize as especificações</div><h2>Por que não podemos testar o “Undo” apenas com a imagem pronta?</h2>
+<p>Um único movimento ao longo de cinco células parece ser o mesmo que cinco cliques separados. Desfazer esse movimento restaura cinco células no primeiro caso e apenas uma no segundo caso. Um movimento é caracterizado pelo ato de pressionar o botão do mouse e, em seguida, soltá-lo.</p>
+<p>Escolha uma unidade abaixo para ver como um caso organiza o <strong>estado inicial, a sequência de edição e o resultado esperado</strong> na especificação.</p>
+<div class="actions"><button class="capture" data-pick="cell">A · Uma célula</button><button class="capture" data-pick="stroke">B · Um traço</button><button class="clear" data-pick="">Decidir depois</button></div>
+<div class="agent-prompt"><blockquote id="decision-request"></blockquote></div>
+<div class="code"><div>project.yml · Histórico de edições<button data-copy>Copiar</button></div><pre id="updated"></pre></div>
+<h3>Comece com a mesma imagem e altere a sequência.</h3>
+<p>O primeiro teste avalia o número de células vermelhas restauradas por meio do recurso “Undo”. Os próximos dois testes comparam o processo de “Redo” imediatamente após o “Undo”, com o processo de “Redo” após uma nova edição.</p>
+<div class="checklist" id="checks" aria-live="polite"></div>
+<p>“Suporta cancelamento de ações” descreve ambas as versões. Especificar o comprimento do traço e as cores a serem restauradas permite que você repita o mesmo teste, mesmo após reescrever a lógica da história.</p></section>
+
+</article>
+<!-- pager -->
+<div class="next"><a href="sky.html">← Flappy Cat</a><a href="grove.html">Sprout Guard →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Voltar ao topo ↑</a></div></footer>
+</body>
+</html>

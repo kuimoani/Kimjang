@@ -1,0 +1,33 @@
+.clear{background:none;border:none;text-decoration:underline;text-underline-offset:4px;padding:6px 0;font-size:14px;color:var(--green)}
+.progress{font:14px/1.45 var(--mono);padding:14px 22px;color:#d2efab;background:#20463c}
+button:disabled{opacity:.65;cursor:default;transform:none!important}
+[data-part="flight"]{width:100%;display:block;border-radius:12px;touch-action:manipulation;cursor:pointer}
+.controls{margin-top:16px;gap:12px;flex-wrap:wrap;font-size:14px}
+.controls .button{font-size:15px;padding:10px 14px}
+[hidden]{display:none!important}
+.review{margin-top:28px;border-left:4px solid var(--green);padding:18px 22px;background:var(--mint);line-height:1.75}
+.review strong,.regression label{display:block;margin-bottom:6px}
+.regression{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+.regression p{font-size:15px;margin:8px 0 14px}
+[data-part="fall"]{width:100%;accent-color:var(--green)}
+[data-part="testResult"]{display:block;white-space:pre-wrap;font:15px/1.9 var(--mono);background:#edf4e7;border-radius:10px;padding:14px;margin-top:10px}
+.demo .lead+.note{margin-bottom:16px}
+.phase{border-top:1px solid var(--line);margin-top:46px;padding:32px 0 0}
+.phase-title{display:flex;align-items:center;gap:14px}
+.phase-title span{font:600 18px var(--mono);color:var(--green)}
+.phase-title h3{font-size:34px}
+.detail{margin:12px 0 18px;font-size:17px}
+.request{background:#f0f5ec;color:var(--ink);box-shadow:none;margin:0 0 22px}
+.request .termbar{color:var(--green);padding:12px 20px 0;border:none}
+.request .termbar b{margin:0}
+.request pre{background:none;color:inherit;padding:8px 20px 18px;font:16px/1.6 "Segoe UI",sans-serif}
+.studio>*{min-width:0}
+.studio.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.build h4{margin:0 0 14px;font-size:19px}
+.checks .regression,.single .review{margin:0;border-top:none;padding-top:0}
+.single .review{padding:22px}
+.checks .actions{margin-top:20px}
+.capture{font-size:15px;padding:10px 13px}
+.capture[aria-pressed=true]{box-shadow:0 0 0 3px #ffae73}
+.demo+.demo{border-top:3px solid var(--ink);padding-top:60px}
+.demo>h2{font-size:60px}

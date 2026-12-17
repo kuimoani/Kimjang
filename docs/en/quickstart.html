@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Quickstart · Build a notepad · Kimjang</title>
+<meta name="description" content="Compare manual saving and autosave in a browser notepad. Record your choice in YAML and test both versions.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/notepad.css">
+<script defer src="assets/notepad.js"></script>
+<script defer src="assets/tutorial.js"></script>
+<link rel="alternate" hreflang="en" href="../en/quickstart.html">
+<link rel="alternate" hreflang="ko" href="../ko/quickstart.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/quickstart.html">
+<link rel="alternate" hreflang="ja" href="../ja/quickstart.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/quickstart.html">
+<link rel="alternate" hreflang="es" href="../es/quickstart.html">
+<link rel="alternate" hreflang="ru" href="../ru/quickstart.html">
+<link rel="alternate" hreflang="fr" href="../fr/quickstart.html">
+<link rel="alternate" hreflang="de" href="../de/quickstart.html">
+<link rel="alternate" hreflang="x-default" href="../en/quickstart.html">
+</head>
+<body>
+<a href="#article" class="skip">Skip to content</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang specification v0.1">v0.1</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="../en/quickstart.html" selected>English</option><option value="ko" lang="ko" data-page="../ko/quickstart.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/quickstart.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/quickstart.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/quickstart.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/quickstart.html">Español</option><option value="ru" lang="ru" data-page="../ru/quickstart.html">Русский</option><option value="fr" lang="fr" data-page="../fr/quickstart.html">Français</option><option value="de" lang="de" data-page="../de/quickstart.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Documentation contents">
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html" aria-current="page">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI coding and specifications</a>
+<a href="concepts.html#iteration">Incremental development and feedback</a>
+<a href="concepts.html#markdown-and-yaml">Markdown and YAML</a>
+<a href="concepts.html#maturity">Maturity and verification</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">All examples</a>
+<a href="tasks.html">Today&#x27;s tasks</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Pixel Paint</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Managing versions in outputs/</a>
+<a href="guides.html#compare">Compare versions</a>
+<a href="guides.html#existing">Adopt Kimjang in an existing project</a>
+<a href="guides.html#handoff">Continue in a new chat</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Structure of project.yml</a>
+<a href="spec.html#maturity">Maturity by feature</a>
+<a href="spec.html#yaml-fields">YAML field reference</a>
+<a href="spec.html#files">Split and reference files</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay notepad-guide">
+<div class="intro">
+<h1>Let’s build a notepad as our first project.</h1>
+<p>Sometimes you need to jot down a phone number or a meeting time in a hurry. What would a notepad you could open right in your browser look like?</p>
+<img class="notepad-vision" src="../assets/notepad/vision.webp" width="1740" height="696" alt="Someone at a laptop imagines a notepad that looks like lined paper.">
+</div>
+
+<section id="requirements" class="requirements" aria-label="Tools for building your own version">
+<span class="tag" lang="en">Requirements</span>
+<p>To build this in your own project, install the <a href="installation.html#skills">Kimjang Skill</a> and <a href="installation.html#runtime">Node.js or Python</a>.</p>
+</section>
+
+<section id="generate">
+<div class="sketch-step">
+  <div><div class="tag">01　/　Generate · First build</div>
+    <h2>What if we just write one line?</h2>
+    <p>Picture a blank page with a blinking cursor. For now, being able to type as soon as you open it sounds like enough. Let’s ask the agent.</p>
+  </div>
+  <img src="../assets/notepad/generate.webp" width="600" height="400" alt="A pencil writes the first line of a note.">
+</div>
+<div class="agent-prompt"><blockquote>Build me a simple notepad I can use in my browser.</blockquote></div>
+<p>Use the first notepad to jot down this week’s meeting. Enter <strong>Friday meeting at 3 PM</strong>, then click <strong>Reopen notepad</strong>.</p>
+<div class="pad-demo" id="first-note">
+  <div class="pad-head"><label for="first-text">First notepad</label><span>Refreshing resets these demos.</span><button class="clear" type="button" id="sample-note">Insert sample</button></div>
+  <textarea id="first-text" rows="2" placeholder="Enter the meeting time here." autocomplete="off"></textarea>
+  <div class="pad-bar"><output role="status">Nothing typed yet.</output><button class="button" type="button" data-reopen>Reopen notepad</button></div>
+</div>
+<p>It’s blank again. We wrote the time down so we wouldn’t forget it, but closing the window erased the note.</p>
+</section>
+
+<section id="evolve">
+<div class="sketch-step">
+  <div><div class="tag">02　/　Evolve · Add saving</div>
+    <h2>Let’s add a Save button.</h2>
+    <p>We’ll need that time tomorrow. The simplest way to keep it is to press Save when we finish typing.</p>
+  </div>
+  <img src="../assets/notepad/save.webp" width="600" height="400" alt="A hand presses the new Save button.">
+</div>
+<div class="agent-prompt"><blockquote>Keep the first notepad and make another version with a Save button. Save only when I click it. Show the last saved note when I reopen it in the same browser.</blockquote></div>
+<p>We’ve filled in the missing note. This time, click <strong>Save</strong> before reopening the notepad.</p>
+<div class="pad-demo" id="saved-note">
+  <div class="pad-head"><label for="saved-text">Notepad with a Save button</label><button class="clear" type="button" data-reset>↺ Reset</button></div>
+  <textarea id="saved-text" rows="2" autocomplete="off">Friday meeting at 3 PM</textarea>
+  <div class="pad-bar"><output role="status">Unsaved changes.</output><button class="button" type="button" data-save>Save</button><button class="capture" type="button" data-reopen>Reopen notepad</button></div>
+</div>
+<p>Now the meeting time survives. A message comes in saying the meeting has been pushed back an hour. What happens if we change 3 PM to 4 PM and close the window without saving?</p>
+</section>
+
+<section id="compare">
+<div class="sketch-step">
+  <div><div class="tag">03　/　Multiple Outputs · Compare versions</div>
+    <h2>Should we have to press Save every time?</h2>
+    <p>Autosave means we never have to remember to save. It also saves accidental deletions. Let’s try both versions before deciding.</p>
+  </div>
+  <img src="../assets/notepad/compare.webp" width="600" height="400" alt="One notepad has a Save button. The other saves as you type.">
+</div>
+<div class="agent-prompt"><blockquote>Keep the manual version as A. Make B save as I type, with no Save button. Store their notes separately.</blockquote></div>
+<p>For a fair comparison, typing in either notepad edits both. Each saves its own copy. Click <strong>Change both to 4 PM</strong>, then <strong>Reopen both</strong> without saving in A.</p>
+<div class="pad-comparison" id="pair-notes">
+  <div class="pair">
+    <div class="pad-demo" id="manual-note">
+      <div class="pad-head"><label for="manual-text">A · Manual</label><button type="button" class="button" data-save>Save</button></div>
+      <textarea id="manual-text" rows="2" autocomplete="off"></textarea>
+      <div class="pad-bar"><span data-stored></span></div>
+    </div>
+    <div class="pad-demo" id="auto-note">
+      <div class="pad-head"><label for="auto-text">B · Autosave</label><span>Saves as you type</span></div>
+      <textarea id="auto-text" rows="2" autocomplete="off"></textarea>
+      <div class="pad-bar"><span data-stored></span></div>
+    </div>
+  </div>
+  <div class="pad-tools"><button class="capture" type="button" id="reschedule">Change both to 4 PM</button><button class="button" type="button" id="reopen-pair">Reopen both</button><button class="clear" type="button" data-reset>↺ Reset</button></div>
+  <output role="status">Both versions have saved the same meeting.</output>
+</div>
+<p>A shows the last saved time, 3 PM. B shows the latest edit, 4 PM. Reset, change the time again, and press Save in A. Reopen both and you’ll see 4 PM in each.</p>
+</section>
+
+<section id="capture">
+<div class="sketch-step">
+  <div><div class="tag">04　/　Capture · Update the specification</div>
+    <h2>Which felt better to use?</h2>
+    <p>Choose manual saving if you liked discarding accidental edits, or autosave if you preferred keeping the latest text. You can also decide later.</p>
+  </div>
+  <img src="../assets/notepad/capture.webp" width="600" height="400" alt="A developer records a decision after trying the notepad.">
+</div>
+<div class="pad-choices" role="group" aria-label="Which save policy should future versions follow?">
+  <button class="capture" type="button" data-policy="manual" aria-pressed="false">A · Manual</button>
+  <button class="capture" type="button" data-policy="auto" aria-pressed="true">B · Autosave</button>
+  <button class="capture" type="button" data-policy="open" aria-pressed="false">Decide later</button>
+</div>
+<p>Let’s record what your agent should preserve next time. If you deferred the decision, keep only what the two versions have in common.</p>
+<div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
+<p>Your agent records the decision in <code>project.yml</code>. Switch policies above and watch which time should appear <strong>after closing without pressing Save</strong>.</p>
+<div class="code"><div>project.yml · Notepad<button data-copy>Copy</button></div><pre id="chosen"></pre></div>
+</section>
+
+<section id="verify">
+<div class="sketch-step">
+  <div><div class="tag">05　/　Verify · Test both builds</div>
+    <h2>Did the notepad save the right time?</h2>
+    <p>Both notepads display 4 PM right after the edit. We need to close and reopen them to see which time each one actually saved.</p>
+  </div>
+  <img src="../assets/notepad/verify.webp" width="600" height="400" alt="A magnifying glass over a saved note in a reopened notepad">
+</div>
+<div class="agent-prompt"><blockquote>Save “Friday meeting at 3 PM” in A and B. Change 3 PM to 4 PM and reopen both without pressing Save. What time does each show? Just check against project.yml without changing anything.</blockquote></div>
+<p>Here’s the same test run on both versions. It uses a separate note so your own edits stay intact.</p>
+<div id="checks" aria-live="polite">
+  <table class="reference-grid">
+    <thead><tr><th scope="col">Check</th><th scope="col">Expected</th><th scope="col">A · Manual</th><th scope="col">B · Autosave</th></tr></thead>
+    <tbody id="test-rows"></tbody>
+  </table>
+  <p id="note-verdict"></p>
+</div>
+<p><a href="#capture">Switch the save policy</a> and compare again. The code stays the same, but which version passes depends on the behavior you want.</p>
+<p>We started with a blank page. Using it revealed the need to save. Only when we changed the meeting time did we see that the timing matters too. That’s the heart of Kimjang — <strong>carry what you discover through use into future versions</strong>.</p>
+</section>
+</article>
+<!-- pager -->
+<div class="next"><a href="installation.html">← Installation</a><a href="concepts.html">Concepts →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

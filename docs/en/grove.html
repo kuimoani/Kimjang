@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Sprout Guard · Kimjang</title>
+<meta name="description" content="Survive for 30 seconds in a single-screen browser game. Collect gems and compare two upgrades against different numbers of enemies.">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/lessons.css">
+<script defer src="assets/common.js"></script>
+<script defer src="assets/grove.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/grove.html">
+<link rel="alternate" hreflang="ko" href="../ko/grove.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/grove.html">
+<link rel="alternate" hreflang="ja" href="../ja/grove.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/grove.html">
+<link rel="alternate" hreflang="es" href="../es/grove.html">
+<link rel="alternate" hreflang="ru" href="../ru/grove.html">
+<link rel="alternate" hreflang="fr" href="../fr/grove.html">
+<link rel="alternate" hreflang="de" href="../de/grove.html">
+<link rel="alternate" hreflang="x-default" href="../en/grove.html">
+</head>
+<body>
+<a href="#article" class="skip">Skip to content</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang specification v0.1">v0.1</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="../en/grove.html" selected>English</option><option value="ko" lang="ko" data-page="../ko/grove.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/grove.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/grove.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/grove.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/grove.html">Español</option><option value="ru" lang="ru" data-page="../ru/grove.html">Русский</option><option value="fr" lang="fr" data-page="../fr/grove.html">Français</option><option value="de" lang="de" data-page="../de/grove.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Documentation contents">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI coding and specifications</a>
+<a href="concepts.html#iteration">Incremental development and feedback</a>
+<a href="concepts.html#markdown-and-yaml">Markdown and YAML</a>
+<a href="concepts.html#maturity">Maturity and verification</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">All examples</a>
+<a href="tasks.html">Today&#x27;s tasks</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Pixel Paint</a>
+<a href="grove.html" aria-current="page">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Managing versions in outputs/</a>
+<a href="guides.html#compare">Compare versions</a>
+<a href="guides.html#existing">Adopt Kimjang in an existing project</a>
+<a href="guides.html#handoff">Continue in a new chat</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Structure of project.yml</a>
+<a href="spec.html#maturity">Maturity by feature</a>
+<a href="spec.html#yaml-fields">YAML field reference</a>
+<a href="spec.html#files">Split and reference files</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay lesson">
+<div class="intro">
+<div class="tag">04　Advanced</div>
+<h1>Sprout Guard</h1><p>Guide a sprout past the shadows for 30 seconds. If you last longer on your second run, did you pick a better attack or just get better at dodging? Play first, then isolate the effect of each attack.</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Install the Kimjang Skill</h2>
+<p>To build along, <a href="installation.html#skills">install the Kimjang Skill</a> for Codex or Claude Code and set up <a href="installation.html#runtime">Node.js or Python</a> for validation. Start a new chat in an empty project and send the prompts in order.</p>
+<p>You can try the examples on this page without installing anything.</p>
+</section>
+
+<section><div class="tag">01　/　Generate · First build</div>
+<h2>Can you survive 30 seconds just by moving?</h2>
+<p>Let the sprout attack on its own and focus on dodging. See when you start to need a stronger attack.</p>
+<div class="agent-prompt">
+<blockquote>Build a browser game where I move a sprout to dodge shadows for 30 seconds. I’ll just steer. Have the sprout attack the nearest enemy automatically.</blockquote>
+</div>
+<p>You start with five hearts. Each collision costs one. Watch the shadows approach and slip into open spaces.</p>
+<div class="lab grove" id="basic">
+<div class="labhead"><b>Base game</b><span class="score"></span></div>
+<div class="arena">
+<canvas tabindex="0" width="1440" height="800" aria-label="Base game. Use the arrow keys or WASD to move and Space to pause."></canvas>
+<div class="decision" role="group" aria-label="Choose an upgrade" hidden>
+<strong>Enough gems! Pick an upgrade</strong>
+<div><button data-up="fast">Faster attacks<span></span></button><button data-up="extra">Multiple targets<span></span></button></div>
+</div></div>
+<div class="actions"><button class="button toggle">Start game</button><button class="clear restart">Restart</button><span class="stats"></span></div>
+<p>Move with the arrow keys or WASD. You can also hold the mouse button down to move toward the pointer.</p>
+</div>
+<p>Enemies appear more often over time, but the sprout still attacks one every 0.8 seconds. Space gets tight. What if defeating enemies also made the sprout stronger?</p></section>
+<section><div class="tag">02　/　Evolve · Refine a version</div>
+<h2>Collect gems to upgrade your attacks</h2>
+<p><code>Survival</code> describes movement, automatic attacks and the time limit. <code>Upgrades</code> has only a goal so far. Use gems dropped by enemies to improve attacks.</p>
+<div class="code"><div>project.yml · Initial specification<button data-copy>Copy</button></div><pre id="base">project: Sprout Guard
+desc: Survive a swarm of shadows in a single-screen browser game.
+features:
+  - name: Survival
+    rules:
+      - Let the player move while the sprout automatically attacks nearby enemies.
+      - Survive for 30 seconds without losing all health.
+  - name: Upgrades
+    desc: Collect gems dropped by defeated enemies to improve attacks.</pre></div>
+<div class="agent-prompt">
+<blockquote>Keep the first version. Make a new one where enemies drop gems. When I collect enough, pause the game and let me choose faster attacks or multiple targets. Resume right where I left off after I choose.</blockquote>
+</div>
+<p>Approach the turquoise gems to collect them. When you have three, the upgrade menu opens. Wait a moment. Do the timer and enemy positions stay frozen?</p>
+<div class="lab grove" id="enhanced">
+<div class="labhead"><b>With upgrades</b><span class="score"></span></div>
+<div class="arena">
+<canvas tabindex="0" width="1440" height="800" aria-label="Upgraded game. Use the arrow keys or WASD to move and Space to pause."></canvas>
+<div class="decision" role="group" aria-label="Choose an upgrade" hidden>
+<strong>Enough gems! Pick an upgrade</strong>
+<div><button data-up="fast">Faster attacks<span></span></button><button data-up="extra">Multiple targets<span></span></button></div>
+</div></div>
+<div class="actions"><button class="button toggle">Start game</button><button class="clear restart">Restart</button><span class="stats"></span></div>
+<p>Choose faster attacks on your first run and multiple targets on the next. The second upgrade costs six gems.</p>
+</div>
+<p>Which run lasted longer? Maybe you dodged better or collected gems faster on your second attempt. Two playthroughs alone can’t isolate the effect of an upgrade.</p></section>
+<section><div class="tag">03　/　Verify · Compare under the same conditions</div>
+<h2>Faster attacks or more targets?</h2>
+<p>Run the attack logic separately to remove the effects of movement and pickup times. Give both upgrades the same time and vary only the number of enemies available at each attack.</p>
+<div class="agent-prompt"><blockquote>Compare both upgrades using the game’s attack logic. Speed hits one enemy every 0.6 seconds. Multiple targets hits up to two every 0.8 seconds. Wait one full interval before the first attack. Count kills through 2.4 seconds with one enemy available per attack, then with two.</blockquote></div>
+<p>Why 2.4 seconds? It’s the first time both attack cycles coincide. Including that last attack gives four attacks for speed and three for multiple targets.</p>
+<div class="lab grove-compare">
+<div class="labhead"><b>Enemies available per attack</b></div>
+<div class="actions"><button class="capture" data-count="1">Always one</button><button class="capture" data-count="2">Always two</button></div>
+<p>Reset the enemy count just before each attack. Each star represents one defeated enemy.</p>
+<div class="timing" id="fast"><span>Faster attacks</span><div class="lane"></div><b></b></div>
+<div class="timing" id="extra"><span>Multiple targets</span><div class="lane"></div><b></b></div>
+<div class="timing"><span></span><div class="ticks"><span>0 s</span><span>1.2 s</span><span>2.4 s</span></div></div>
+<output class="result" id="insight"></output></div>
+</section>
+<section><div class="tag">04　/　Capture &amp; Verify · Record and test</div>
+<h2>What should pause while you choose?</h2>
+<p>Speed wins with one enemy per attack. Multiple targets wins with two. Let’s keep both upgrades and continue tuning intervals and gem costs.</p>
+<p>One decision is clear. If the survival timer keeps running, you can win by waiting in the menu. If enemies move, you can take damage while choosing. What has to stop to prevent both?</p>
+<div class="agent-prompt">
+<blockquote>Keep both upgrades. A single attack must never hit the same enemy twice. Check that movement, enemy movement, automatic attacks and the timer all pause while I choose and resume immediately afterward.</blockquote>
+</div>
+<div class="code"><div>project.yml · Upgrades and pause behavior<button data-copy>Copy</button></div><pre id="updated"></pre></div>
+<h3>Separate lasting rules from results for these settings</h3>
+<p>The test collects the last gem and tries to move for two seconds using the game code. The first two rows check pause and resume. The last two count kills at the current attack intervals.</p>
+<div class="checklist" id="checks"></div>
+<p>Changing the intervals means recalculating the expected kills. The rule and case for pausing during a choice still apply.</p></section>
+
+</article>
+<!-- pager -->
+<div class="next"><a href="pixel.html">← Pixel Paint</a><a href="outputs.html">Managing versions in outputs/ →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

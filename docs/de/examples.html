@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Interaktive Beispiele · Kimjang</title>
+<meta name="description" content="Probieren Sie Kimjang an vier Projekten aus, von der Aufgabenliste bis zum Überlebensspiel.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/examples.html">
+<link rel="alternate" hreflang="ko" href="../ko/examples.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/examples.html">
+<link rel="alternate" hreflang="ja" href="../ja/examples.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/examples.html">
+<link rel="alternate" hreflang="es" href="../es/examples.html">
+<link rel="alternate" hreflang="ru" href="../ru/examples.html">
+<link rel="alternate" hreflang="fr" href="../fr/examples.html">
+<link rel="alternate" hreflang="de" href="../de/examples.html">
+<link rel="alternate" hreflang="x-default" href="../en/examples.html">
+</head>
+<body>
+<a href="#article" class="skip">Zum Inhalt</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang-Spezifikation v0.1">v0.1</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/examples.html">English</option><option value="ko" lang="ko" data-page="../ko/examples.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/examples.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/examples.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/examples.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/examples.html">Español</option><option value="ru" lang="ru" data-page="../ru/examples.html">Русский</option><option value="fr" lang="fr" data-page="../fr/examples.html">Français</option><option value="de" lang="de" data-page="../de/examples.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Inhalt">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">KI und Spezifikation</a>
+<a href="concepts.html#iteration">Inkrementelle Entwicklung</a>
+<a href="concepts.html#markdown-and-yaml">Markdown und YAML</a>
+<a href="concepts.html#maturity">Reifegrad und Prüfung</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html" aria-current="page">Alle Beispiele</a>
+<a href="tasks.html">Heutige Aufgaben</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Pixeleditor</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Versionen in outputs/</a>
+<a href="guides.html#compare">Versionen vergleichen</a>
+<a href="guides.html#existing">In bestehenden Projekten</a>
+<a href="guides.html#handoff">Im neuen Chat fortfahren</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Aufbau von project.yml</a>
+<a href="spec.html#maturity">Reifegrad pro Funktion</a>
+<a href="spec.html#yaml-fields">YAML-Felder</a>
+<a href="spec.html#files">Dateien und Verweise</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<div class="examples-hub">
+<div class="intro overview"><div><h1>Kimjang in vier Beispielen</h1>
+<p>Beide Versionen funktionieren. Wie entscheiden Sie sich? Probieren Sie beide aus und halten Sie die entscheidenden Unterschiede in Regeln und Tests fest.</p>
+<p class="note">Beginnen Sie mit den heutigen Aufgaben. Alle vier Demos laufen hier ohne Installation. Zum Nachbauen verwenden Sie den <a href="installation.html#skills">Kimjang Skill</a>.</p></div><img src="../assets/iteration.png" width="360" height="240" alt="Erstellen Sie zwei Versionen aus derselben Spezifikation. Verbessern Sie Ihren Favoriten und halten Sie das gewünschte Verhalten fest."></div>
+<div class="pair discover course">
+<a class="card" href="tasks.html"><div class="art list-art"><img src="../assets/choices.svg" alt="Zwei Listen mit markierten Elementen in unterschiedlichen Positionen"></div><div class="copy"><div class="tag">01　Einstieg</div><h2>Heutige Aufgaben</h2><p>Bleiben erledigte Aufgaben an ihrem Platz oder rücken sie ans Ende? Eine einzige Sortierregel entscheidet, welche Version den Test besteht.</p><span class="link">Aufgaben sortieren →</span></div></a>
+<a class="card" href="sky.html"><div class="art"><img src="../assets/flappy-cat.png" alt="Eine Katze mit Flügeln"></div><div class="copy"><div class="tag">02　Grundlagen</div><h2>Flappy Cat</h2><p>Wie testet man „etwas höher“? Vergleichen Sie zwei Varianten der Flugsteuerung. Wie schnell soll die Katze nach einem Klick im Sinkflug aufsteigen?</p><span class="link">Steiggeschwindigkeiten vergleichen →</span></div></a>
+<a class="card" href="pixel.html"><div class="art pixel-art"><img src="../assets/pixel.svg" alt="Eine Erdbeere aus Pixeln und ein Stift auf einem Raster."></div><div class="copy"><div class="tag">03　Aufbau</div><h2>Pixeleditor</h2><p>Zeichnen Sie eine Linie und klicken Sie auf „Rückgängig“. Wie viele Felder sollen ihre ursprüngliche Farbe wieder annehmen? Halten Sie die Schritte und das erwartete Ergebnis als Testfall fest.</p><span class="link">Pixelbilder zeichnen →</span></div></a>
+<a class="card" href="grove.html"><div class="art grove-art"><img src="../assets/grove.svg" alt="Ein leuchtender Keimling wehrt sich im Wald gegen Schatten."></div><div class="copy"><div class="tag">04　Fortgeschritten</div><h2>Sprout Guard</h2><p>Schneller angreifen oder mehrere Gegner auf einmal treffen? Variieren Sie nur die Anzahl der Gegner, um die Verbesserungen zu vergleichen.</p><span class="link">30 Sekunden überleben →</span></div></a>
+</div></div>
+<!-- pager -->
+<div class="next"><a href="concepts.html">← Concepts</a><a href="tasks.html">Heutige Aufgaben →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Nach oben ↑</a></div></footer>
+</body>
+</html>

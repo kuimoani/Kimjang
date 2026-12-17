@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Introduction · Kimjang</title>
+<meta name="description" content="AI と一緒に開発しながら要件を見つけ、合意した動作を YAML に記録します。実装が変わっても同じ基準で確認できます。">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/introduction.html">
+<link rel="alternate" hreflang="ko" href="../ko/introduction.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/introduction.html">
+<link rel="alternate" hreflang="ja" href="../ja/introduction.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/introduction.html">
+<link rel="alternate" hreflang="es" href="../es/introduction.html">
+<link rel="alternate" hreflang="ru" href="../ru/introduction.html">
+<link rel="alternate" hreflang="fr" href="../fr/introduction.html">
+<link rel="alternate" hreflang="de" href="../de/introduction.html">
+<link rel="alternate" hreflang="x-default" href="../en/introduction.html">
+</head>
+<body>
+<a href="#article" class="skip">本文に移動</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang 仕様 v0.1">v0.1</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/introduction.html">English</option><option value="ko" lang="ko" data-page="../ko/introduction.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/introduction.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/introduction.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/introduction.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/introduction.html">Español</option><option value="ru" lang="ru" data-page="../ru/introduction.html">Русский</option><option value="fr" lang="fr" data-page="../fr/introduction.html">Français</option><option value="de" lang="de" data-page="../de/introduction.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="ドキュメントの目次">
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html" aria-current="page">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI コーディングと仕様の役割</a>
+<a href="concepts.html#iteration">段階的な開発とフィードバック</a>
+<a href="concepts.html#markdown-and-yaml">Markdown と YAML</a>
+<a href="concepts.html#maturity">仕様の成熟度と実装の検証</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">すべての例</a>
+<a href="tasks.html">今日のタスク</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">ピクセルペイント</a>
+<a href="grove.html">新芽のサバイバル</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">outputs/ でのバージョン管理</a>
+<a href="guides.html#compare">バージョンを比較する</a>
+<a href="guides.html#existing">既存のプロジェクトに導入する</a>
+<a href="guides.html#handoff">新しいチャットで作業を続ける</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">project.yml の構成</a>
+<a href="spec.html#maturity">機能ごとの仕様の成熟度</a>
+<a href="spec.html#yaml-fields">YAML フィールド一覧</a>
+<a href="spec.html#files">ファイルの分割と参照</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay introduction">
+<div class="intro">
+<h1>機能は一つずつ追加するものでしょうか？</h1>
+<p>AI で実装のコストが下がるなら、完成形に近いものを先に使い、必要な機能だけを残す方法もあります。</p>
+<figure class="house-comparison">
+<img src="../assets/intro/development-approaches.png" width="800" height="735" alt="ウォーターフォールは建材と基礎から、アジャイルはテントから、AI は城から始まり、最後はどれも同じ青い家になります。">
+<figcaption>図の出典 · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7538631887972401153/" target="_blank" rel="noopener noreferrer">LinkedIn の投稿</a></figcaption>
+</figure>
+<p>Kimjang は、<strong>使って初めて分かった要件を仕様に残す</strong>、AI を活用した漸進的な開発手法です。</p>
+</div>
+
+<section id="compiler">
+<h2>AI がコンパイラなら、私たちのソースコードは何でしょうか？</h2>
+<p>欲しい機能を伝えると、AI は依頼を解釈してコードを書きます。これをコンパイルに例えるなら、<strong>プロンプトと YAML 仕様書がソースコード</strong>に当たります。</p>
+<img class="compiler-sketch" src="../assets/intro/compiler.webp" width="1764" height="721" alt="プロンプトと YAML 仕様書を受け取った AI がコンパイラの役割を果たし、複数の実装を outputs/ に保存します。">
+<p id="prompt">最初は一言で十分です。<strong>プロンプト</strong>で今回の依頼を伝え、<strong>YAML 仕様書</strong>には今後も維持したい動作を機能ごとに記録します。</p>
+<p id="structure">新しく参加した開発者も AI も、会話をすべて読み直さずに <a href="spec.html#structure"><code>project.yml</code></a> でルールと検証方法を確認できます。</p>
+</section>
+
+<section id="alternatives">
+<h2>同じ仕様から複数のバージョンを作るのはなぜですか？</h2>
+<div class="review-sketch">
+<div>
+<p>決めていない部分の実装は AI によって変わります。Kimjang では、<a href="outputs.html">各バージョンを <code>outputs/</code> に分けて保存</a>し、比較できるようにします。</p>
+<p id="test">各バージョンに同じ入力を与え、期待どおりの結果になるか確かめます。どちらもテストに通ったら、実際に使い比べてみましょう。</p>
+</div>
+<img src="../assets/intro/review.webp" width="840" height="560" alt="開発者は、2つのバージョンを比較し、どの機能を維持するかを記録しています。">
+</div>
+<p>気に入った版から開発を続けます。残す動作が決まれば、AI が <a href="installation.html#skills">Kimjang Skill</a> を使って仕様に反映し、次の実装に生かします。</p>
+</section>
+<div class="inspiration" role="note" id="inspiration-title">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21 3.5 12.4A5.7 5.7 0 0 1 12 4.8a5.7 5.7 0 0 1 8.5 7.6Z"/></svg>
+<p>Kimjang は <a href="https://cucumber.io/docs/" target="_blank" rel="noopener noreferrer">Cucumber</a> と <a href="https://cucumber.io/docs/gherkin/reference/" target="_blank" rel="noopener noreferrer">Gherkin</a> に着想を得て始まったプロジェクトです。</p>
+</div>
+</article>
+<!-- pager -->
+<div class="next"><a href="index.html">← Home</a><a href="installation.html">Installation →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">先頭へ ↑</a></div></footer>
+</body>
+</html>

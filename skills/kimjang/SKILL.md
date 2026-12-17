@@ -1,0 +1,27 @@
+---
+name: kimjang
+description: Use Kimjang project.yml to generate, evolve and verify software, capture agreed behavior, or write and lint Kimjang specifications.
+metadata:
+  version: "0.1"
+---
+
+# Kimjang Skill v0.1
+
+Read the requested YAML or project.yml. It records agreed behavior. Implementation choices stay with each output. Write project files in English by default and reply in the user's language. Resolve skill resources from this SKILL.md directory.
+
+On first use in a workspace, check the [kjlint runtime](references/specification.md#lint) before relying on it. Reuse a working setup for this session. Do not install software automatically. Missing tools never block prototyping.
+
+## Choose the task
+
+- **Generate or Evolve**. Read [Build](references/generate.md), create the requested outputs, then run the checks below in this same request.
+- **Review or verify only**. Follow the requested scope. Leave the implementation and specification unchanged. A review alone can stop after [Review](references/review.md).
+- **Write, Capture or lint**. Read [Specification](references/specification.md). Respect discussion-only requests. Never require a maturity level before prototyping.
+
+## Verify each implementation
+
+1. Read [Review](references/review.md) and list what each version must do.
+2. **Delegate verification** to one independent subagent when supported and allowed. Give it the absolute paths to [Verify](references/verify.md), the YAML and every output. Ask it to follow Verify, run the checks and return evidence without changing the builds or spec. Pass on user constraints. Wait for its results. The verifier must not delegate again.
+3. If delegation is unavailable, fails or leaves gaps, read [Verify](references/verify.md) and run those checks yourself. A blocked tool should stop only the checks that require it.
+4. For implementation requests, follow [Repair](references/repair.md) for failures and retest. For verification only, report failures without repairs.
+
+Report what ran, expected and observed outcomes, and evidence for each version. Separate PASS, FAIL and NOT TESTED. Identify who performed verification. Report unresolved gaps even when lint passes.

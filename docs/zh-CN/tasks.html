@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>今日待办 · Kimjang</title>
+<meta name="description" content="比较两个待办事项列表。选择一种排序规则，观察它如何改变 YAML 格式以及测试结果。">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<script defer src="assets/common.js"></script>
+
+<script defer src="assets/trial.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/tasks.html">
+<link rel="alternate" hreflang="ko" href="../ko/tasks.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/tasks.html">
+<link rel="alternate" hreflang="ja" href="../ja/tasks.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/tasks.html">
+<link rel="alternate" hreflang="es" href="../es/tasks.html">
+<link rel="alternate" hreflang="ru" href="../ru/tasks.html">
+<link rel="alternate" hreflang="fr" href="../fr/tasks.html">
+<link rel="alternate" hreflang="de" href="../de/tasks.html">
+<link rel="alternate" hreflang="x-default" href="../en/tasks.html">
+</head>
+<body>
+<a href="#article" class="skip">跳到正文</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang 规范 v0.1">v0.1</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/tasks.html">English</option><option value="ko" lang="ko" data-page="../ko/tasks.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/tasks.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/tasks.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/tasks.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/tasks.html">Español</option><option value="ru" lang="ru" data-page="../ru/tasks.html">Русский</option><option value="fr" lang="fr" data-page="../fr/tasks.html">Français</option><option value="de" lang="de" data-page="../de/tasks.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="文档目录">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI 编程与规范的作用</a>
+<a href="concepts.html#iteration">增量开发与反馈</a>
+<a href="concepts.html#markdown-and-yaml">Markdown 与 YAML</a>
+<a href="concepts.html#maturity">规范成熟度与实现验证</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">全部示例</a>
+<a href="tasks.html" aria-current="page">今日待办</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">像素画板</a>
+<a href="grove.html">幼苗生存战</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">在 outputs/ 中管理版本</a>
+<a href="guides.html#compare">比较多个版本</a>
+<a href="guides.html#existing">在现有项目中使用 Kimjang</a>
+<a href="guides.html#handoff">在新对话中继续开发</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">project.yml 的结构</a>
+<a href="spec.html#maturity">各功能的规范成熟度</a>
+<a href="spec.html#yaml-fields">YAML 字段说明</a>
+<a href="spec.html#files">拆分和引用文件</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="essay focus"><div class="intro"><div class="tag">01　入门</div><h1>今日待办</h1>
+<p>将已完成的任务移动到底部，这样就可以轻松地开始下一个任务了。但是，如果你不小心选中了一个任务怎么办？尝试使用两种排序方式，并选择一种合适的排序规则吧。</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>安装 Kimjang Skill</h2>
+<p>要自己开发，请在 Codex 或 Claude Code 中<a href="installation.html#skills">安装 Kimjang Skill</a>，并准备 <a href="installation.html#runtime">Node.js 或 Python</a> 检查规范。在空项目中新建对话，依次发送以下请求。</p>
+<p>您可以尝试使用本页面上的示例，而无需安装任何软件。</p>
+</section>
+<section id="experiment">
+<div class="tag">01　/　Generate · 做出第一版</div>
+<h2>我们是否需要一个排序规则，以便能够完成各项任务呢？</h2>
+<p>先做一个能列出今日待办、勾选完成的网页应用。根据当前需求生成一个版本，就是 <strong>Generate</strong>。</p>
+<div class="agent-prompt">
+<blockquote>做一个能列出今日待办并勾选完成的网页应用。依次显示回复邮件、代码审查、准备会议。</blockquote>
+</div>
+<p>完成的任务放哪里还没定。如果 AI 询问排序方式，就让它用同一份清单做两个版本。勾选相同的任务，观察顺序何时发生变化。</p>
+<div class="agent-prompt"><blockquote>用同样的任务做两个版本。A 里完成的任务留在原位，B 里移到所有未完成的任务下方。</blockquote></div>
+<div class="lab" id="trial">
+<div class="labhead"><b>用相同输入运行</b><button id="reset" class="clear" type="button">↺ 重置</button></div>
+<p>勾选“回复邮件”。两个列表中的同一项都会标为完成。</p>
+<div class="pair"><div class="todo"><h4>A <span>保留原位</span></h4><div id="todo-a"></div></div>
+<div class="todo"><h4>B <span>已完成的放在最后</span></h4><div id="todo-b"></div></div></div>
+<button class="button" id="toggle" type="button">完成第一项任务</button>
+<p id="observation" aria-live="polite"></p>
+<h4>这两种版本都正确地标记了正确的任务吗？</h4>
+<p>目前，只需检查所选任务是否已被标记为已完成即可。我们还没有设定排序规则。</p>
+<p id="baseline" aria-live="polite"></p>
+</div>
+<p>看看两个列表的第一项。再点一次相同的位置，A 会取消勾选“回复邮件”，B 却会勾选“代码审查”。</p>
+
+<p>在第一个规范中，<code>desc</code> 描述了检查任务完成的目标。而 <code>Completed task order</code> 这个功能只有名称而已，因为我们还没有决定完成的任务应该放在哪里。</p>
+<div class="code"><div>project.yml · 初始规范<button data-copy>复制</button></div><pre id="base">project: Today
+desc: Check off completed tasks in a browser.
+features:
+  - name: Completed task order</pre></div></section>
+<section id="evolve">
+<div class="tag">02　/　Evolve · 改进现有版本</div>
+<h2>将 B 中的文本放大后，是否也会改变其排序方式呢？</h2>
+<p>B使得可以轻松地连续完成多个任务。让我们尝试使用更大的文本吧。为了隔离这一变化，请保留B，并请求一个新版本。</p>
+<div class="agent-prompt">
+<blockquote>以 B 为基础做 B.1，只放大字号。A 和 B 都保留。</blockquote>
+</div>
+<p>改进选中的版本叫作 <strong>Evolve</strong>。看看刚刚勾选的任务在下面两个版本里分别显示在哪里。</p>
+<div class="lab pair"><div class="todo"><h4>B <span>原始文本大小</span></h4><div id="todo-original"></div></div><div class="todo"><h4>B.1 <span>较大的文本</span></h4><div id="todo-larger"></div></div></div>
+<p>B.1 仍把完成的任务移到底部。放大字号的请求并不意味着所有版本都要遵循 B 的排序规则。</p></section>
+<section id="capture"><div class="tag">03　/　Capture · 更新规范</div><h2>请选择未来版本应保留的内容。</h2><p>把下个版本要遵守的规则和示例写进 <code>project.yml</code>，这就是 <strong>Capture</strong>。即使喜欢 B.1 的字号，也能选 A 的排序。</p>
+<div class="lab" id="decision">
+<div class="labhead"><b>需要保留的行为/功能</b></div>
+<div class="actions"><button class="capture" data-rule="A">A · 保留原位</button><button class="capture" data-rule="B" aria-pressed="true">B · 移至末尾</button><button class="clear" data-rule="">暂不决定</button></div>
+<p>选择排序方式，下方的提示词、规范和测试会随之更新。选择只在当前页面生效。</p>
+<div class="agent-prompt"><blockquote id="decision-request"></blockquote></div>
+<div class="code"><div>project.yml <span id="stage"></span><button data-copy>复制</button></div><pre id="chosen"></pre></div>
+<h4>重新测试这两个版本，使用相同的输入参数。</h4>
+<p>每次测试都从初始列表开始，只勾选“回复邮件”，不受之前操作的影响。</p>
+<div id="reports" aria-live="polite"></div>
+<p id="verdict"></p>
+</div>
+<p>切换两种排序方式。代码没变，通过测试的版本却变了。如果暂不决定，就只比较结果，不评判顺序。</p>
+</section>
+</article>
+<!-- pager -->
+<div class="next"><a href="examples.html">← 全部示例</a><a href="sky.html">Flappy Cat →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">返回顶部 ↑</a></div></footer>
+</body>
+</html>

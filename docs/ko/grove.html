@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>새싹 서바이벌 · Kimjang</title>
+<meta name="description" content="한 화면에서 30초를 버티는 브라우저 게임을 만듭니다. 보석을 모아 공격을 강화하고, 적의 수에 따라 어떤 강화가 유리한지 비교합니다.">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/lessons.css">
+<script defer src="assets/common.js"></script>
+<script defer src="assets/grove.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/grove.html">
+<link rel="alternate" hreflang="ko" href="../ko/grove.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/grove.html">
+<link rel="alternate" hreflang="ja" href="../ja/grove.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/grove.html">
+<link rel="alternate" hreflang="es" href="../es/grove.html">
+<link rel="alternate" hreflang="ru" href="../ru/grove.html">
+<link rel="alternate" hreflang="fr" href="../fr/grove.html">
+<link rel="alternate" hreflang="de" href="../de/grove.html">
+<link rel="alternate" hreflang="x-default" href="../en/grove.html">
+</head>
+<body>
+<a href="#article" class="skip">본문으로 건너뛰기</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang 명세 v0.1">v0.1</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/grove.html">English</option><option value="ko" lang="ko" data-page="../ko/grove.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/grove.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/grove.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/grove.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/grove.html">Español</option><option value="ru" lang="ru" data-page="../ru/grove.html">Русский</option><option value="fr" lang="fr" data-page="../fr/grove.html">Français</option><option value="de" lang="de" data-page="../de/grove.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="문서 목차">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI 코딩과 명세의 역할</a>
+<a href="concepts.html#iteration">점진적 개발과 피드백</a>
+<a href="concepts.html#markdown-and-yaml">Markdown과 YAML</a>
+<a href="concepts.html#maturity">명세 성숙도와 구현 검증</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">전체 예제</a>
+<a href="tasks.html">오늘 할 일</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">픽셀 그림판</a>
+<a href="grove.html" aria-current="page">새싹 서바이벌</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">outputs 폴더와 버전 관리</a>
+<a href="guides.html#compare">여러 버전 비교하기</a>
+<a href="guides.html#existing">기존 프로젝트에 적용하기</a>
+<a href="guides.html#handoff">새 대화에서 이어서 개발하기</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">project.yml 구조</a>
+<a href="spec.html#maturity">기능별 명세 성숙도</a>
+<a href="spec.html#yaml-fields">YAML 필드별 작성 방법</a>
+<a href="spec.html#files">파일 분리와 참조</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay lesson">
+<div class="intro">
+<div class="tag">04　심화</div>
+<h1>새싹 서바이벌</h1><p>새싹을 움직여 몰려오는 그림자를 피해 30초를 버티는 브라우저 게임을 만듭니다. 두 번째 판에서 더 오래 버텼다면 공격을 잘 골랐기 때문일까요, 조작에 익숙해졌기 때문일까요? 직접 플레이한 뒤 공격 효과만 따로 비교해 보겠습니다.</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Kimjang Skill 설치하기</h2>
+<p>직접 개발하려면 Codex나 Claude Code에 <a href="installation.html#skills">Kimjang Skill을 설치</a>하고 명세 검사용 <a href="installation.html#runtime">Node.js 또는 Python</a>을 준비하세요. 빈 프로젝트에서 새 대화를 열고 아래 요청을 순서대로 보내면 됩니다.</p>
+<p>이 페이지에서 예제를 실행하고 비교할 때는 설치가 필요 없습니다.</p>
+</section>
+
+<section><div class="tag">01　/　Generate · 첫 구현</div>
+<h2>이동만으로 30초를 버틸 수 있을까요?</h2>
+<p>일단 새싹이 알아서 공격하게 두고 피하는 데 집중해 보세요. 공격을 강화할 수 있는 기능이 언제 필요해지는지부터 확인하겠습니다.</p>
+<div class="agent-prompt">
+<blockquote>새싹을 움직여서 그림자들을 피해 30초 동안 버티는 브라우저 게임을 만들어 줘. 나는 이동만 할게. 새싹은 가장 가까운 적을 알아서 공격하게 해 줘.</blockquote>
+</div>
+<p>체력은 다섯 칸입니다. 그림자와 부딪히면 한 칸씩 줄어듭니다. 적이 다가오는 속도를 살피면서 빈 곳으로 빠져나가 보세요.</p>
+<div class="lab grove" id="basic">
+<div class="labhead"><b>기본판</b><span class="score"></span></div>
+<div class="arena">
+<canvas tabindex="0" width="1440" height="800" aria-label="기본판 게임 화면. 방향키나 WASD로 이동하고 Space로 일시 정지합니다."></canvas>
+<div class="decision" role="group" aria-label="강화 선택" hidden>
+<strong>보석을 모았어요! 강화를 고르세요</strong>
+<div><button data-up="fast">공격 속도<span></span></button><button data-up="extra">동시 공격<span></span></button></div>
+</div></div>
+<div class="actions"><button class="button toggle">게임 시작</button><button class="clear restart">처음부터</button><span class="stats"></span></div>
+<p>방향키 또는 WASD로 움직입니다. 게임 화면에서 마우스 버튼을 누르고 있으면 새싹이 그쪽으로 이동합니다.</p>
+</div>
+<p>시간이 갈수록 적이 자주 나타나지만 새싹은 계속 0.8초마다 한 마리씩 공격합니다. 도망갈 공간이 점점 줄어듭니다. 적을 처치할수록 새싹의 공격도 강해지게 해 볼까요?</p></section>
+<section><div class="tag">02　/　Evolve · 기존 버전 개선</div>
+<h2>보석을 모아 공격을 강화합니다</h2>
+<p>생존(<code>Survival</code>)에는 이동과 자동 공격, 생존 시간에 관한 규칙을 남겼습니다. 강화(<code>Upgrades</code>)에는 적이 떨어뜨린 보석으로 공격을 강화한다는 목표만 적었습니다.</p>
+<div class="code"><div>project.yml · 첫 명세<button data-copy>복사</button></div><pre id="base">project: Sprout Guard
+desc: Survive a swarm of shadows in a single-screen browser game.
+features:
+  - name: Survival
+    rules:
+      - Let the player move while the sprout automatically attacks nearby enemies.
+      - Survive for 30 seconds without losing all health.
+  - name: Upgrades
+    desc: Collect gems dropped by defeated enemies to improve attacks.</pre></div>
+<div class="agent-prompt">
+<blockquote>기존 버전은 남겨 두고, 적을 쓰러뜨리면 보석이 떨어지는 버전을 만들어 줘. 보석을 모으면 게임을 잠깐 멈추고 공격 속도와 동시 공격 중 하나를 고르게 해 줘. 내가 고르면 그 자리에서 바로 이어서 할 수 있게 해 줘.</blockquote>
+</div>
+<p>청록색 보석에 다가가면 자동으로 줍습니다. 세 개를 모으면 선택 화면이 열립니다. 잠시 기다려 보세요. 남은 시간과 적의 위치가 그대로인가요?</p>
+<div class="lab grove" id="enhanced">
+<div class="labhead"><b>강화판</b><span class="score"></span></div>
+<div class="arena">
+<canvas tabindex="0" width="1440" height="800" aria-label="강화판 게임 화면. 방향키나 WASD로 이동하고 Space로 일시 정지합니다."></canvas>
+<div class="decision" role="group" aria-label="강화 선택" hidden>
+<strong>보석을 모았어요! 강화를 고르세요</strong>
+<div><button data-up="fast">공격 속도<span></span></button><button data-up="extra">동시 공격<span></span></button></div>
+</div></div>
+<div class="actions"><button class="button toggle">게임 시작</button><button class="clear restart">처음부터</button><span class="stats"></span></div>
+<p>첫 판에서는 공격 속도를, 다음 판에서는 동시 공격을 선택해 보세요. 두 번째 강화에는 보석 여섯 개가 필요합니다.</p>
+</div>
+<p>어느 쪽에서 더 오래 버텼나요? 두 번째 판에서 더 잘 피했거나 보석을 더 빨리 주웠을 수도 있습니다. 두 번의 플레이만으로는 강화 효과를 구분하기 어렵습니다.</p></section>
+<section><div class="tag">03　/　Verify · 같은 조건에서 비교</div>
+<h2>공격 속도와 동시 공격, 어느 쪽이 유리할까요?</h2>
+<p>이동 경로나 보석을 주운 시점이 결과에 영향을 주지 않도록 게임의 공격 로직만 따로 실행합니다. 두 강화에 같은 시간을 주고, 매번 공격할 때 적이 몇 마리 있는지만 바꿔 볼까요?</p>
+<div class="agent-prompt"><blockquote>게임에 쓰인 공격 로직으로 두 강화를 비교해 줘. 속도 강화는 0.6초마다 한 마리, 동시 공격은 0.8초마다 최대 두 마리를 공격해. 첫 공격은 한 주기가 지난 다음에 시작해. 공격할 때마다 적이 한 마리일 때와 두 마리일 때, 2.4초까지 각각 몇 마리를 처치하는지 알려 줘.</blockquote></div>
+<p>왜 2.4초 동안 비교할까요? 0.6초와 0.8초 주기의 공격이 처음으로 겹치는 시점이기 때문입니다. 이때의 공격까지 포함하면 속도 강화는 네 번, 동시 공격은 세 번 공격합니다.</p>
+<div class="lab grove-compare">
+<div class="labhead"><b>공격할 때마다 만나는 적의 수</b></div>
+<div class="actions"><button class="capture" data-count="1">항상 1마리</button><button class="capture" data-count="2">항상 2마리</button></div>
+<p>매번 공격 직전에 적의 수를 맞춥니다. 별 하나는 처치한 적 한 마리를 뜻합니다.</p>
+<div class="timing" id="fast"><span>공격 속도</span><div class="lane"></div><b></b></div>
+<div class="timing" id="extra"><span>동시 공격</span><div class="lane"></div><b></b></div>
+<div class="timing"><span></span><div class="ticks"><span>0초</span><span>1.2초</span><span>2.4초</span></div></div>
+<output class="result" id="insight"></output></div>
+</section>
+<section><div class="tag">04　/　Capture &amp; Verify · 명세에 반영하고 검증하기</div>
+<h2>강화를 고르는 동안 무엇이 멈춰야 할까요?</h2>
+<p>적이 한 마리씩 나타나면 공격 속도가, 두 마리씩 나타나면 동시 공격이 유리합니다. 두 강화는 모두 남기고 공격 간격과 보석 수는 더 조정해 보겠습니다.</p>
+<p>한 가지는 지금 결정할 수 있습니다. 강화 선택에 걸린 시간까지 생존 시간으로 인정하면 선택을 미루는 것만으로도 이길 수 있습니다. 그동안 적이 움직이면 반대로 선택하다가 피해를 입을 수 있습니다. 둘 다 막으려면 무엇을 멈춰야 할까요?</p>
+<div class="agent-prompt">
+<blockquote>두 강화 모두 남겨 줘. 동시 공격 한 번에 같은 적을 두 번 맞히면 안 돼. 강화를 고르는 동안 새싹과 적의 이동, 자동 공격, 생존 타이머가 모두 멈추는지, 고른 직후에 다시 시작하는지도 확인해 줘.</blockquote>
+</div>
+<div class="code"><div>project.yml · 강화 규칙과 선택 대기 사례<button data-copy>복사</button></div><pre id="updated"></pre></div>
+<h3>계속 지킬 규칙과 이번 설정의 결과를 구분합니다</h3>
+<p>게임 코드로 마지막 보석을 주운 뒤 2초간 이동을 시도합니다. 위 두 행은 선택 전후의 정지와 재개를, 아래 두 행은 현재 공격 간격에서의 처치 수를 검사합니다.</p>
+<div class="checklist" id="checks"></div>
+<p>공격 간격을 바꾸면 예상 처치 수도 다시 계산해야 합니다. 그때도 강화를 고르는 동안 게임이 멈춰야 한다는 규칙과 사례는 그대로 쓸 수 있습니다.</p></section>
+
+</article>
+<!-- pager -->
+<div class="next"><a href="pixel.html">← 픽셀 그림판</a><a href="outputs.html">outputs 폴더와 버전 관리 →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">맨 위로 ↑</a></div></footer>
+</body>
+</html>

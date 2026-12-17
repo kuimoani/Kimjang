@@ -1,0 +1,68 @@
+.agent-prompt{
+  margin:22px 0 28px;
+  border:1px solid #1a272e;
+  border-radius:14px;
+  background:#19252b;
+  color:#f2f5ef;
+  box-shadow:0 3px 7px #122c240d;
+  overflow:hidden;
+}
+.essay .intro .note{font-size:16px;color:var(--muted);max-width:50em}
+.doc-body .essay .prompt-note{
+  color:#4d635c;
+  font-size:15px;
+  line-height:1.65;
+  margin:20px 0 10px;
+  max-width:none;
+}
+.prompt-note code{color:#1c5a44;font-size:.96em}
+.prompt-note+.agent-prompt{margin-top:0}
+.prompt-tabs[role=tablist]{
+  display:flex;
+  margin:0;
+  padding:0 19px;
+  gap:13px;
+  background:#233238;
+  border-bottom:1px solid #ffffff20;
+}
+.prompt-tabs [role=tab]{
+  position:relative;
+  padding:12px 8px;
+  color:#bfcccb;
+  font:600 15px/1.35 "Segoe UI",sans-serif;
+  letter-spacing:-.01em;
+  background:none;
+  border:none;
+  border-radius:0;
+}
+.prompt-tabs [role=tab]:hover{color:#fff}
+.prompt-tabs [aria-selected=true]{color:#fff}
+.prompt-tabs [aria-selected=true]::after{
+  content:"";
+  height:3px;
+  background:#96e3b5;
+  position:absolute;
+  inset:auto 2px -1px;
+  border-radius:3px 3px 0 0;
+}
+.agent-prompt :focus-visible{outline:2px solid #ffd582;outline-offset:-4px}
+.prompt-message{display:flex;align-items:baseline;gap:16px;padding:21px 24px 24px}
+.prompt-icon{flex:none;white-space:nowrap;font:700 20px/1 var(--mono);letter-spacing:-.08em;color:#ffca7f;user-select:none}
+.prompt-command{min-width:0;font-size:18px;line-height:1.78;letter-spacing:-.02em;cursor:text;user-select:text}
+.prompt-call{font:600 17px var(--mono);color:#9aefc1}
+.agent-prompt blockquote{display:inline;font:inherit;white-space:pre-wrap;color:inherit;letter-spacing:inherit}
+.yaml-sample{margin:24px 0}
+.yaml-sample .code{margin:0;border-radius:12px 12px 0 0}
+.checks .yaml-sample{margin:0}
+.field-notes{padding:16px 20px 18px;background:#f1f4e9;border:1px solid #d0dbcc;border-top:0;border-radius:0 0 12px 12px}
+.field-notes .between{font-size:14px;margin-bottom:12px}
+.field-notes a{text-decoration:none}
+.field-notes a:hover,.field-notes a:focus-visible{text-decoration:underline}
+.field-notes dl{display:grid;grid-template-columns:1fr 1fr;gap:7px 24px;font-size:15px;line-height:1.55}
+.field-notes dl>div{display:flex;align-items:baseline;gap:9px}
+.field-notes dt{font:600 14px/1.65 var(--mono);min-width:78px}
+.field-notes dd{color:#3a5147}
+.checks .field-notes dl{grid-template-columns:1fr}
+.field-notes .sample-data{margin-top:12px;padding-top:10px;border-top:1px solid #d0dbcc;color:#3a5147;font-size:14px}
+#sky .studio.checks{grid-template-columns:574px 1fr}
+#sky .checks .regression{position:sticky;top:98px;padding:20px}

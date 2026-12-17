@@ -1,0 +1,2738 @@
+{
+  "nav01": {
+    "source": "19f9d4a5680e7600",
+    "text": "选择语言"
+  },
+  "nav02": {
+    "source": "f00fbf9861fc3d52",
+    "text": "主菜单"
+  },
+  "nav03": {
+    "source": "70a3a93a74474000",
+    "text": "Kimjang 规范 v0.1"
+  },
+  "nav04": {
+    "source": "387080a4443149f6",
+    "text": "文档目录"
+  },
+  "nav05": {
+    "source": "0bb38a18242e1042",
+    "text": "全部示例"
+  },
+  "nav06": {
+    "source": "3a761993d5e33624",
+    "text": "今日待办"
+  },
+  "nav07": {
+    "source": "3f1bd4a28bbc81b7",
+    "text": "像素画板"
+  },
+  "nav08": {
+    "source": "2d3b1207dbf3ddd0",
+    "text": "幼苗生存战"
+  },
+  "nav09": {
+    "source": "33a4e38b4fb696ae",
+    "text": "在 outputs/ 中管理版本"
+  },
+  "nav10": {
+    "source": "a9bd8fcf5f571bc6",
+    "text": "比较多个版本"
+  },
+  "nav11": {
+    "source": "9afc79749d8a5a0f",
+    "text": "在现有项目中使用 Kimjang"
+  },
+  "nav12": {
+    "source": "8d16a8074616a1db",
+    "text": "在新对话中继续开发"
+  },
+  "nav13": {
+    "source": "892d7ae5ee3ee354",
+    "text": "project.yml 的结构"
+  },
+  "nav14": {
+    "source": "2d6d73eb8ec7bae2",
+    "text": "各功能的规范成熟度"
+  },
+  "nav15": {
+    "source": "84c2dc9d65521db4",
+    "text": "YAML 字段说明"
+  },
+  "nav16": {
+    "source": "75e1b8228d8f6ab0",
+    "text": "拆分和引用文件"
+  },
+  "nav17": {
+    "source": "6f9405fb08e4c8f2",
+    "text": "跳到正文"
+  },
+  "nav18": {
+    "source": "c92a6453a4ee0363",
+    "text": "返回顶部 ↑"
+  },
+  "index01": {
+    "source": "25dc34035c9ef81e",
+    "text": "Kimjang 是一种借助 AI 进行增量开发的方法。把试用中发现的需求写进 YAML，按同一标准验证后续实现。"
+  },
+  "index02": {
+    "source": "d844d97830ae05ea",
+    "text": "装着白菜和萝卜泡菜的陶罐"
+  },
+  "index03": {
+    "source": "cbf2dd70bb5f02e6",
+    "text": "用规范指导开发（SDD），并以它为准管理已确认的需求（SSOT）。AI 编写代码（AI Coding），你可以试用和比较多个版本（Multiple Outputs），检查规范并测试实际行为（Lint & Test），再把决定写回规范（Capture）。每次迭代都让需求更明确（Incremental Development）。"
+  },
+  "index04": {
+    "source": "757cacd4fab5759b",
+    "text": "如果 AI 是编译器，<br>我们的<em>源代码</em>是什么？"
+  },
+  "index05": {
+    "source": "6a5fe7a87dc7e547",
+    "text": "在 Kimjang 中，<strong>提示词和 YAML 规范</strong>共同承担这个角色。"
+  },
+  "index06": {
+    "source": "0d81a7cee15f735a",
+    "text": "说说你想要的功能，试用 AI 做出的几个版本。选定今后要保留的行为，AI 就会把决定写进 YAML，再按同样的标准测试新版本。"
+  },
+  "index07": {
+    "source": "0997e09168c4a773",
+    "text": "<strong>Kimjang, 김장</strong> 是韩国人一起制作和分享泡菜的传统。大家各展所长，让泡菜随着时间慢慢发酵。项目由此得名。"
+  },
+  "index08": {
+    "source": "16a0c700dbbe6827",
+    "text": "从规范到实现，再回到规范"
+  },
+  "index09": {
+    "source": "168d9b5d22f350b8",
+    "text": "一开始很难知道所有需求。Kimjang 采用<a href=\"concepts.html#iteration\"><strong>借助 AI 的增量开发方法</strong></a>，将试用时发现的需求带入下一次实现。"
+  },
+  "index10": {
+    "source": "da759bda3a5140db",
+    "text": "<a href=\"introduction.html\">提示词和规范各自起什么作用？ →</a>"
+  },
+  "index11": {
+    "source": "3042fbe815c5f918",
+    "text": "如果 AI 是编译器，我们的源代码是什么？ · Kimjang"
+  },
+  "introduction01": {
+    "source": "a9c882452b9c3334",
+    "text": "与 AI 一起开发，在试用中发现需求。把确定的行为写入 YAML，确保各个版本都遵循相同的规则。"
+  },
+  "introduction02": {
+    "source": "588025b7d861b87e",
+    "text": "Waterfall 从建材和地基开始，Agile 从帐篷开始，AI 则从一座城堡开始。三种方式最终都建成了同一栋蓝色房子。"
+  },
+  "introduction03": {
+    "source": "4c2cd97a14b762e7",
+    "text": "提示词和 YAML 规范作为源代码，AI 充当编译器，把多个实现放入 outputs/。"
+  },
+  "introduction04": {
+    "source": "49e21712bd321d90",
+    "text": "开发人员比较了两个版本，并记录了需要保留的特性。"
+  },
+  "introduction05": {
+    "source": "206b65fda07f6abb",
+    "text": "一定要逐个添加功能吗？"
+  },
+  "introduction06": {
+    "source": "57f5c76693efaa13",
+    "text": "借助 AI，编写代码的成本降低了。我们能否先试用接近成品的版本，再只留下需要的功能？"
+  },
+  "introduction07": {
+    "source": "ce4fb44d0e3a947c",
+    "text": "图片来源 · <a href=\"https://www.linkedin.com/feed/update/urn:li:activity:7538631887972401153/\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn 帖子</a>"
+  },
+  "introduction08": {
+    "source": "ed0aa8bbaab6a656",
+    "text": "Kimjang 是一种借助 AI 的增量开发方法，把<strong>试用中发现的需求记录到规范中</strong>。"
+  },
+  "introduction09": {
+    "source": "0861a0947e6aa3ff",
+    "text": "如果 AI 是编译器，我们的源代码是什么？"
+  },
+  "introduction10": {
+    "source": "1fca18c09b7f72f4",
+    "text": "说出想要的功能，AI 会理解请求并编写代码。如果把这个过程比作编译，那么<strong>提示词和 YAML 规范就是源代码</strong>。"
+  },
+  "introduction11": {
+    "source": "dce8cc79797dc72d",
+    "text": "一句话就能开始。<strong>提示词</strong>描述这次要开发或修改的内容，<strong>YAML 规范</strong>按功能记录以后要保留的行为。"
+  },
+  "introduction12": {
+    "source": "0556f33088b52bc5",
+    "text": "新加入的开发者或 AI 可以直接在 <a href=\"spec.html#structure\"><code>project.yml</code></a> 中找到现行规则和验证方法，无需通读整个对话。"
+  },
+  "introduction13": {
+    "source": "a987dee5afe02fff",
+    "text": "同一份规范，为什么要实现多个版本？"
+  },
+  "introduction14": {
+    "source": "377bf008390c1f88",
+    "text": "对于尚未确定的细节，AI 可能给出不同实现。Kimjang <a href=\"outputs.html\">把各版本分别保存在 <code>outputs/</code> 下</a>，方便你比较。"
+  },
+  "introduction15": {
+    "source": "698449328fcb7eee",
+    "text": "给各个版本相同的输入，确认结果是否符合预期。如果都通过了测试，就实际用一用，看看哪个更顺手。"
+  },
+  "introduction16": {
+    "source": "2e394133a7600a28",
+    "text": "选择喜欢的版本继续开发。确定要保留的行为后，AI 会通过 <a href=\"installation.html#skills\">Kimjang Skill</a> 更新规范，作为下一次实现的依据。"
+  },
+  "introduction17": {
+    "source": "734d8ac7340f43be",
+    "text": "Kimjang 项目的灵感来自 <a href=\"https://cucumber.io/docs/\" target=\"_blank\" rel=\"noopener noreferrer\">Cucumber</a> 和 <a href=\"https://cucumber.io/docs/gherkin/reference/\" target=\"_blank\" rel=\"noopener noreferrer\">Gherkin</a>。"
+  },
+  "installation01": {
+    "source": "8a594d1e7e5a798e",
+    "text": "在 Codex 和 Claude Code 中安装 Kimjang Skill。"
+  },
+  "installation02": {
+    "source": "f6d72e186b1a87f1",
+    "text": "安装 Kimjang Skill"
+  },
+  "installation03": {
+    "source": "d2713aa332667636",
+    "text": "每次开始新对话都要重新说明如何编写和检查规范，未免太费时间。Kimjang Skill 把这些指令和检查工具打包在一起。安装一次，以后就可以像平常一样描述想要的功能。"
+  },
+  "installation04": {
+    "source": "452104a9904c479f",
+    "text": "1. 选择工具和安装位置"
+  },
+  "installation05": {
+    "source": "8fee2f96e78fdac3",
+    "text": "要在所有项目中使用，选择用户主目录（<code>~</code>）。要与团队共享同一版本，选择项目根目录（<code>./</code>）。下载对应的 ZIP 并解压到所选位置。"
+  },
+  "installation06": {
+    "source": "61904709d942a6a4",
+    "text": "推荐模型　<strong>GPT 6 Sol (low) 或更高版本</strong>"
+  },
+  "installation07": {
+    "source": "35f6addea26b1b68",
+    "text": "推荐模型　<strong>Sonnet 5.5 (low) 或更高版本</strong>"
+  },
+  "installation08": {
+    "source": "21669c8d145258dc",
+    "text": "请确保 <code>kimjang/SKILL.md</code> 文件位于您所选择的目录之下。如果您想与团队共享项目安装文件，请将 <code>kimjang/</code> 文件夹提交到 Git 仓库中。"
+  },
+  "installation09": {
+    "source": "038c97f66b5aff76",
+    "text": "2. 检查运行环境"
+  },
+  "installation10": {
+    "source": "4d0ba0016e326340",
+    "text": "运行随附的检查工具需要以下两种环境之一。如果已经安装，请确认版本。Skill 不会自动安装运行环境。"
+  },
+  "installation11": {
+    "source": "abdd87ba066a4430",
+    "text": "使用 <strong>Node.js 20 或更高版本</strong>，无需额外安装 npm 包。"
+  },
+  "installation12": {
+    "source": "1fbe8a04eca27272",
+    "text": "使用 <strong>Python 3.10 或更高版本</strong>时，请运行以下命令安装 PyYAML 和 jsonschema。"
+  },
+  "installation13": {
+    "source": "95ada72c1ac80a05",
+    "text": "3. 在新对话中调用 Skill"
+  },
+  "installation14": {
+    "source": "ca5129a42e29f9d2",
+    "text": "在项目文件夹中新建对话，发送下面的请求。在生成的记事本里输入文字，并确认项目根目录中出现了 <code>project.yml</code>。<a href=\"quickstart.html#generate\">Quickstart 将演示完整过程</a>。"
+  },
+  "installation15": {
+    "source": "3eebd5836a626072",
+    "text": "帮我做个能在浏览器里用的简易记事本。"
+  },
+  "installation16": {
+    "source": "c79803406bfbfb21",
+    "text": "如果找不到 Skill，请<a href=\"faq.html#setup\">检查解压位置和打开对话的目录</a>。"
+  },
+  "installation17": {
+    "source": "cdaeba35cb4c4d02",
+    "text": "下载 Codex Skill"
+  },
+  "installation18": {
+    "source": "262366d27c18f509",
+    "text": "全部项目"
+  },
+  "installation19": {
+    "source": "1c844b8a7f0d2a45",
+    "text": "仅此项目"
+  },
+  "installation20": {
+    "source": "4ee07cf0f3de4b40",
+    "text": "下载 Claude Code Skill"
+  },
+  "installation21": {
+    "source": "f05ba5af84d7e7f0",
+    "text": "使用 Python 时，请在解压后的 kimjang/ 目录下运行。"
+  },
+  "installation22": {
+    "source": "37b3d3b11b2637f6",
+    "text": "复制"
+  },
+  "quickstart01": {
+    "source": "a479c8f8afa2a89a",
+    "text": "在浏览器记事本里比较手动保存与自动保存。将选定的行为写入 YAML，再用相同的测试验证两个版本。"
+  },
+  "quickstart02": {
+    "source": "8634ad0b563bb90d",
+    "text": "一个人坐在电脑前，想象着一个像横线纸一样的记事本。"
+  },
+  "quickstart03": {
+    "source": "5a31c79cf11f1c32",
+    "text": "用于构建您自己的版本的工具"
+  },
+  "quickstart04": {
+    "source": "5e92779b7101a108",
+    "text": "一支铅笔正在书写笔记的第一行文字。"
+  },
+  "quickstart05": {
+    "source": "ca328d3238f79b62",
+    "text": "请在此处输入会议时间。"
+  },
+  "quickstart06": {
+    "source": "96d3a0979a7511f0",
+    "text": "有人按下了新的“保存”按钮。"
+  },
+  "quickstart07": {
+    "source": "cfcec46da3ea9860",
+    "text": "一个记事本有保存按钮，另一个会在输入时自动保存。"
+  },
+  "quickstart08": {
+    "source": "0296ff9943455275",
+    "text": "开发者试用记事本后，记下决定保留的行为。"
+  },
+  "quickstart09": {
+    "source": "4dd41934db0735ce",
+    "text": "未来版本应该遵循哪种保存策略呢？"
+  },
+  "quickstart10": {
+    "source": "690e41a9a7923d8e",
+    "text": "用放大镜查看重新打开的记事本中保存的内容。"
+  },
+  "quickstart11": {
+    "source": "174bcd2567abedce",
+    "text": "先来做一个记事本吧"
+  },
+  "quickstart12": {
+    "source": "bae0328b02e284a7",
+    "text": "急着记下电话号码或开会时间时，要是打开浏览器就能随手记几笔，该多方便。这样的记事本用起来会是什么样？"
+  },
+  "quickstart13": {
+    "source": "86c717a8031509ab",
+    "text": "在自己的项目中开发时，请先安装 <a href=\"installation.html#skills\">Kimjang Skill</a> 和 <a href=\"installation.html#runtime\">Node.js 或 Python</a>。"
+  },
+  "quickstart14": {
+    "source": "17a918b78b6e0cea",
+    "text": "先试着写一行字吧"
+  },
+  "quickstart15": {
+    "source": "1bdd7c4ae39607de",
+    "text": "试想一张空白的纸，上面只有闪烁的光标。眼下，打开就能打字似乎已经足够了。先这样告诉 AI 吧。"
+  },
+  "quickstart16": {
+    "source": "1d44103c1b523b8c",
+    "text": "在第一个记事本中输入<strong>周五下午 3 点开会</strong>，再点击<strong>重新打开记事本</strong>。"
+  },
+  "quickstart17": {
+    "source": "bc87b057b959c923",
+    "text": "记事本又空了。本来是怕忘了开会时间才记下来的，结果一关窗口就没了。"
+  },
+  "quickstart18": {
+    "source": "1ed5db784002c32f",
+    "text": "让我们添加一个“保存”按钮吧。"
+  },
+  "quickstart19": {
+    "source": "db562f733c1fb8fe",
+    "text": "明天还得查看开会时间。最简单的办法是加一个按钮，写完后点一下就能保存。"
+  },
+  "quickstart20": {
+    "source": "fe64485910172fc6",
+    "text": "保留原来的记事本，再做一个带保存按钮的版本。只有点按钮才保存。用同一个浏览器重新打开时，显示上次保存的内容。"
+  },
+  "quickstart21": {
+    "source": "cc4e5424a87f6645",
+    "text": "已经帮你重新填入了便签。这次先点击<strong>保存</strong>，然后重新打开记事本。"
+  },
+  "quickstart22": {
+    "source": "d7e921df506bfbfe",
+    "text": "现在能看到保存的时间了。如果会议推迟一小时，把 3 点改为 4 点后忘记保存就关掉窗口，会怎么样？"
+  },
+  "quickstart23": {
+    "source": "639120acc3347abf",
+    "text": "每次都得点“保存”吗？"
+  },
+  "quickstart24": {
+    "source": "91ab9191ddc330c1",
+    "text": "自动保存可以避免忘记保存，但误删的文字也会随之消失。先试试两种方式再决定吧。"
+  },
+  "quickstart25": {
+    "source": "6ff6aa753c6676f1",
+    "text": "保留手动保存的 A 版。再做一个 B 版，输入时自动保存，不用保存按钮。两个版本的内容要分开保存。"
+  },
+  "quickstart26": {
+    "source": "9fa41c47c45b49bd",
+    "text": "在一边输入会同步到另一边，但两边分别保存。点击<strong>都改为下午 4 点</strong>，不要在 A 中保存，直接点击<strong>重新打开两个记事本</strong>。"
+  },
+  "quickstart27": {
+    "source": "e108d5ff645e9043",
+    "text": "A 保留了 3 点，B 保留了 4 点。重置后再试一次，这次在 A 中保存。重新打开时两边都是 4 点。"
+  },
+  "quickstart28": {
+    "source": "f11610f936653bef",
+    "text": "哪种方式更顺手？"
+  },
+  "quickstart29": {
+    "source": "9b5e351d3fb67828",
+    "text": "想放弃误改的内容时，手动保存更方便。想随时保留最新内容时，自动保存更合适。也可以稍后再决定。"
+  },
+  "quickstart30": {
+    "source": "e4200ac5d843c0bb",
+    "text": "告诉 AI 下个版本要保留哪种行为。暂时没想好，就只记录两个版本的共同点。"
+  },
+  "quickstart31": {
+    "source": "2101b24124606446",
+    "text": "AI 将你的选择写进 <code>project.yml</code>。切换保存方式，看看<strong>不点击保存就关闭窗口</strong>后应该显示几点。"
+  },
+  "quickstart32": {
+    "source": "d5207ad0ed2da3e4",
+    "text": "重新打开时，显示的是预期的时间吗？"
+  },
+  "quickstart33": {
+    "source": "20f594f61ec2fad5",
+    "text": "刚修改完，两边都显示下午 4 点。要知道实际保存了几点，需要关闭后再打开。"
+  },
+  "quickstart34": {
+    "source": "1a0310f6379b0757",
+    "text": "在 A 和 B 中保存“周五下午 3 点开会”，改成 4 点后不点保存就重新打开。分别是几点？只检查是否符合 project.yml。"
+  },
+  "quickstart35": {
+    "source": "4a873686d1404b1b",
+    "text": "下面用相同的测试检查两个版本。测试使用单独的记事本，不会覆盖你输入的内容。"
+  },
+  "quickstart36": {
+    "source": "b8acf443c468b10a",
+    "text": "检查项"
+  },
+  "quickstart37": {
+    "source": "1d82a79ec4a393c2",
+    "text": "预期结果"
+  },
+  "quickstart38": {
+    "source": "eb2324b29cfc825c",
+    "text": "A · 手动保存"
+  },
+  "quickstart39": {
+    "source": "db444887efd2d3fc",
+    "text": "B · 自动保存"
+  },
+  "quickstart40": {
+    "source": "c1bf7dc8bbc10304",
+    "text": "<a href=\"#capture\">切换保存方式</a>后再比较。代码没变，但通过测试的版本会随需求而变。"
+  },
+  "quickstart41": {
+    "source": "2bf81042f9182e83",
+    "text": "试过空白记事本，才发现需要保存。改过开会时间，才意识到还得决定什么时候保存。Kimjang 要做的，就是<strong>把试用中发现的需求带到下一版</strong>。"
+  },
+  "quickstart42": {
+    "source": "d75b7d5283bdffa3",
+    "text": "Quickstart · 先来做一个记事本吧 · Kimjang"
+  },
+  "quickstart43": {
+    "source": "cd4148c37d27d382",
+    "text": "01　/　Generate · 做出第一版"
+  },
+  "quickstart44": {
+    "source": "034b2b97335a9279",
+    "text": "第一个记事本"
+  },
+  "quickstart45": {
+    "source": "be2d7e3bd3cef354",
+    "text": "刷新页面会重置示例。"
+  },
+  "quickstart46": {
+    "source": "37e608343472ba17",
+    "text": "填入示例"
+  },
+  "quickstart47": {
+    "source": "7a3cc3876e9ec445",
+    "text": "还没有输入内容。"
+  },
+  "quickstart48": {
+    "source": "71363364b08088f7",
+    "text": "重新打开记事本"
+  },
+  "quickstart49": {
+    "source": "01653eb32fb10879",
+    "text": "02　/　Evolve · 添加保存功能"
+  },
+  "quickstart50": {
+    "source": "e1c3506d2770d566",
+    "text": "带保存按钮的记事本"
+  },
+  "quickstart51": {
+    "source": "762853367f72709d",
+    "text": "↺ 重置"
+  },
+  "quickstart52": {
+    "source": "6607769acd97d64f",
+    "text": "周五下午 3 点开会"
+  },
+  "quickstart53": {
+    "source": "ec1cf474e4766f7e",
+    "text": "有未保存的修改。"
+  },
+  "quickstart54": {
+    "source": "5fb926229090001c",
+    "text": "保存"
+  },
+  "quickstart55": {
+    "source": "69a005236559a577",
+    "text": "03　/　Multiple Outputs · 比较版本"
+  },
+  "quickstart56": {
+    "source": "8acd874c0567d9af",
+    "text": "输入时自动保存"
+  },
+  "quickstart57": {
+    "source": "25891f51181f451b",
+    "text": "都改为下午 4 点"
+  },
+  "quickstart58": {
+    "source": "7ad2f9429361fe73",
+    "text": "重新打开两个记事本"
+  },
+  "quickstart59": {
+    "source": "433eef463f20c37a",
+    "text": "两个版本都保存了相同的会议记录。"
+  },
+  "quickstart60": {
+    "source": "525a608f2113c278",
+    "text": "04　/　Capture · 更新规范"
+  },
+  "quickstart61": {
+    "source": "24a8106b3da8aa33",
+    "text": "暂不决定"
+  },
+  "quickstart62": {
+    "source": "9cce4b42d4374287",
+    "text": "project.yml · 记事本"
+  },
+  "quickstart63": {
+    "source": "103cfb2fcd60fbfb",
+    "text": "05　/　Verify · 测试两个版本"
+  },
+  "concepts01": {
+    "source": "4c4166b0392b5287",
+    "text": "在利用 AI 进行构建的过程中，了解相关要求，将这些要求记录到 YAML 文件中，并测试多种实现方式。"
+  },
+  "concepts02": {
+    "source": "db088fd3da6af147",
+    "text": "AI 编程与规范的作用"
+  },
+  "concepts03": {
+    "source": "55f3c504043ca29d",
+    "text": "将对话和设计文档中确定的需求写入 project.yml。A 和 B 都要通过相同的测试。"
+  },
+  "concepts04": {
+    "source": "897041874f3c7097",
+    "text": "增量开发与反馈"
+  },
+  "concepts05": {
+    "source": "0e1ee0b40b85b88c",
+    "text": "用 Generate 生成多个版本，试用并测试。用 Evolve 改进其中一个版本，用 Capture 记录要保留的行为。"
+  },
+  "concepts06": {
+    "source": "0754348b0de9e084",
+    "text": "Markdown 与 YAML"
+  },
+  "concepts07": {
+    "source": "f77a921778e97be7",
+    "text": "规范成熟度与实现验证"
+  },
+  "concepts08": {
+    "source": "448df5ae24ab16dc",
+    "text": "Kimjang 的工作原理"
+  },
+  "concepts09": {
+    "source": "d2470ee92b069526",
+    "text": "为什么每次开始新对话都要重复说明需求？"
+  },
+  "concepts10": {
+    "source": "23dddc873928cc2c",
+    "text": "新对话里，AI 读代码就能知道程序如何运行。但仅凭代码，很难判断哪些行为是团队决定保留的，哪些只是一次尝试。"
+  },
+  "concepts11": {
+    "source": "a99e1d8d62b241ad",
+    "text": "即使采用<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/github/spec-kit/blob/main/spec-driven.md\">规范驱动开发（SDD）</a>，如果计划和功能文档不一致、最终决定只留在对话中，人和 AI 仍然很难判断该以什么为准。"
+  },
+  "concepts12": {
+    "source": "399bcd08977f3bc2",
+    "text": "Kimjang 按功能将约定的行为记录在 <code>project.yml</code> 中。这份 YAML 规范是需求的<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://en.wikipedia.org/wiki/Single_source_of_truth\">唯一事实来源（SSOT）</a>。"
+  },
+  "concepts13": {
+    "source": "4db36143662f55a4",
+    "text": "代码是消耗品"
+  },
+  "concepts14": {
+    "source": "4f1b2f2fe4a4ccbb",
+    "text": "把行为和验收条件写进规范，即使重写全部代码也能运行相同的测试。<a href=\"outputs.html\">把多个实现分别放在 <code>outputs/</code> 下</a>，就可以从任意一个版本继续开发。"
+  },
+  "concepts15": {
+    "source": "9694992631cdc0bf",
+    "text": "有些要求，只有通过实际使用才能显现出来。"
+  },
+  "concepts16": {
+    "source": "68793929c734ca3a",
+    "text": "假设你让 AI 为团队聊天工具做一个输入框。快速回复时，按 Enter 发送很方便。可写会议记录时，第一行就被误发出去了。这时你可能更希望按 Enter 能换行。"
+  },
+  "concepts17": {
+    "source": "aeab87d6f748d269",
+    "text": "实现本身也是发现需求的手段。"
+  },
+  "concepts18": {
+    "source": "d068c9b5c0286b3a",
+    "text": "因此 Kimjang 采用<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://en.wikipedia.org/wiki/Iterative_and_incremental_development\">增量开发</a>。先把想要的功能做出来，试用后再按需改进。初版够用就可以停下来。"
+  },
+  "concepts19": {
+    "source": "36b0bdd6153950e7",
+    "text": "只改这个版本，还是让以后的版本都遵守这条规则？"
+  },
+  "concepts20": {
+    "source": "01dfd369cfa718dd",
+    "text": "操作"
+  },
+  "concepts21": {
+    "source": "0c61333f0b3d391d",
+    "text": "改进聊天输入框"
+  },
+  "concepts22": {
+    "source": "d7d06ee6b93d919d",
+    "text": "比较两个版本。A 按 Enter 发送，B 按 Enter 换行。"
+  },
+  "concepts23": {
+    "source": "627c8d74d2830202",
+    "text": "保留 B，再做一个只放大发送按钮的 B.1。"
+  },
+  "concepts24": {
+    "source": "7cd202ed3b5915e1",
+    "text": "如果只决定保留换行行为，就只记录这条规则。放大发送按钮仍然只是 B.1 的设计。"
+  },
+  "concepts25": {
+    "source": "a2f84b8dca567ac5",
+    "text": "如果不同选择会改变使用方式，使用 <a href=\"installation.html#skills\">Kimjang Skill</a> 的 AI 会先问你。试用后如果还不确定哪些行为应保留，它会再确认一次。"
+  },
+  "concepts26": {
+    "source": "d113bf558ea584cd",
+    "text": "<strong>你</strong> B.1 用起来更舒服。"
+  },
+  "concepts27": {
+    "source": "341435ac933057ef",
+    "text": "<strong>AI</strong> 以后也要保留按 Enter 换行和加大的发送按钮吗？"
+  },
+  "concepts28": {
+    "source": "a42ceacd0ca3ebfa",
+    "text": "<strong>你</strong> Enter 就用来换行，只有点击发送按钮才能发送。按钮大小以后再定。"
+  },
+  "concepts29": {
+    "source": "3368ceedde8ff4fa",
+    "text": "如果你已经明确知道自己想要什么，那么代理会直接记录下来。"
+  },
+  "concepts30": {
+    "source": "97648238df5a96d2",
+    "text": "为什么要用 YAML来编写需求描述呢？"
+  },
+  "concepts31": {
+    "source": "b884627b3e36376e",
+    "text": "“使 Enter 键能插入换行符”这个说明已经足够清晰了。但是，面对如此多的功能，代理程序和工具要如何找到每个功能的规则以及测试条件呢？"
+  },
+  "concepts32": {
+    "source": "1104f55730341d91",
+    "text": "## Compose a message\n\nEnter starts a new line.\nOnly the Send button sends a message.\n\nType “Hi” and press Enter.\n\n- The field has two lines.\n- No messages are sent."
+  },
+  "concepts33": {
+    "source": "41f4d69d80e93462",
+    "text": "features:\n  - name: Compose a message\n    rules:\n      - Enter starts a new line.\n      - Only the Send button sends a message.\n    examples:\n      - input:\n          text: Hi\n          key: Enter\n        expected:\n          lines: 2\n          sent: 0"
+  },
+  "concepts34": {
+    "source": "896dfcc24ae56534",
+    "text": "人可以根据 Markdown 的标题和上下文区分规则与示例。Kimjang 用 YAML 的 <code>rules</code> 和 <code>examples</code> 字段区分两者。即使改写或调整顺序，AI 和工具仍能按字段名查找。"
+  },
+  "concepts35": {
+    "source": "405f78d46bd8d828",
+    "text": "规范写得清楚，就能保证实现正确吗？"
+  },
+  "concepts36": {
+    "source": "b1a005e04625529f",
+    "text": "聊天框的换行方式已经确定，通知的发送时机还在讨论。<strong>规范成熟度</strong>反映每个功能定义得有多具体。"
+  },
+  "concepts37": {
+    "source": "3a38b9f449914725",
+    "text": "Kimjang Skill包含<a href=\"tools.html#lint\"><code>kjlint</code></a>。它负责检查YAML结构，并根据规则、案例和示例来判定其成熟度，将其分为三个等级之一。"
+  },
+  "concepts38": {
+    "source": "29ee1bb7ff289989",
+    "text": "Level"
+  },
+  "concepts39": {
+    "source": "0e82224a40ad1153",
+    "text": "判定标准"
+  },
+  "concepts40": {
+    "source": "2a9a89a8e0429cee",
+    "text": "编写消息"
+  },
+  "concepts41": {
+    "source": "bd7d98ccc5fcfe95",
+    "text": "目前还没有任何规则。"
+  },
+  "concepts42": {
+    "source": "cd7bc492ccd0b5e1",
+    "text": "在聊天框中输入一条消息。"
+  },
+  "concepts43": {
+    "source": "746a0de50616b39a",
+    "text": "已有规则，缺少完整场景或输入输出示例。"
+  },
+  "concepts44": {
+    "source": "d7ac17f7a1751d54",
+    "text": "按 Enter 换行，只有点击发送按钮才能发送消息。"
+  },
+  "concepts45": {
+    "source": "f81ed882ca3cb43a",
+    "text": "有规则和至少一个完整场景或输入输出示例。"
+  },
+  "concepts46": {
+    "source": "e7b5d166a2e1545a",
+    "text": "输入“Hi”，然后按 Enter 键。此时会出现一条新行，但没有任何消息被发送出去。"
+  },
+  "concepts47": {
+    "source": "1986b1b3fe061d12",
+    "text": "<strong>任何阶段都可以开始实现。</strong> 即使是 Level 0，只要结构正确就能通过默认检查。需要时再为<a href=\"kjlint.html\">单个功能设定目标</a>。"
+  },
+  "concepts48": {
+    "source": "8d75fc8b49c146c4",
+    "text": "测试每个版本的运作情况"
+  },
+  "concepts49": {
+    "source": "6bc7f29d9213894c",
+    "text": "在两个聊天框中分别输入“Hi”，按 Enter，检查是否按规则换行。"
+  },
+  "concepts50": {
+    "source": "846b2e3eff675ac2",
+    "text": "预期的行为"
+  },
+  "concepts51": {
+    "source": "74892235506bec2d",
+    "text": "A · Enter 发送"
+  },
+  "concepts52": {
+    "source": "176d3ebbc60cfc01",
+    "text": "B · Enter 换行"
+  },
+  "concepts53": {
+    "source": "9725b9cd0a0e2418",
+    "text": "光标移动到第二行。"
+  },
+  "concepts54": {
+    "source": "d67a8d3ec4140010",
+    "text": "<b class=\"fail\">FAIL</b> · 输入框为空"
+  },
+  "concepts55": {
+    "source": "b5418349e8608008",
+    "text": "<b class=\"pass\">PASS</b> · 第二行"
+  },
+  "concepts56": {
+    "source": "d4cdd47191fd33d2",
+    "text": "没有发送任何消息。"
+  },
+  "concepts57": {
+    "source": "653a8640fa1b47c4",
+    "text": "<b class=\"fail\">FAIL</b> · 发送 1 条"
+  },
+  "concepts58": {
+    "source": "fe6cdb61f8bff954",
+    "text": "<b class=\"pass\">PASS</b> · 发送 0 条"
+  },
+  "concepts59": {
+    "source": "bbc3d496d0770de0",
+    "text": "在实施过程中，该代理会修复规则违反的情况，并重新运行测试。而当只需要进行验证时，它会保持代码和规格说明不变。对于那些无法运行的检查项，它会标记为“<code>NOT TESTED</code>”，并解释原因。"
+  },
+  "concepts60": {
+    "source": "fdba74524ca184d3",
+    "text": "新对话里的 AI 也会读取同一份规范。你不必每次都重新解释 Enter 键的行为。"
+  },
+  "concepts61": {
+    "source": "48c62a11c569ea07",
+    "text": "请参阅 YAML 字段参考 →"
+  },
+  "examples01": {
+    "source": "6b0bb47b9ae3c69f",
+    "text": "在四个项目中尝试使用 Kimjang。从待办事项列表到生存游戏，都有应用。"
+  },
+  "examples02": {
+    "source": "3356d421f3305814",
+    "text": "从同一个规范中构建两个版本，改进你最喜欢的版本，并记录你选择的版本的行为表现。"
+  },
+  "examples03": {
+    "source": "7665b892a1ebece5",
+    "text": "两个列表，其中一些项目被选中了，且这些项目的位置各不相同。"
+  },
+  "examples04": {
+    "source": "3453eda5d2166629",
+    "text": "有翅膀的猫"
+  },
+  "examples05": {
+    "source": "937d45620355db77",
+    "text": "一颗像素草莓和一支铅笔在网格上"
+  },
+  "examples06": {
+    "source": "b1705dfdc1dd67dd",
+    "text": "一株正在冒出新芽的植物，在森林中与阴影作斗争"
+  },
+  "examples07": {
+    "source": "b70d049f5ab7a254",
+    "text": "通过四个示例学习 Kimjang"
+  },
+  "examples08": {
+    "source": "efc8a60111fdfd69",
+    "text": "有两种实现方式都可以正常工作。那么，该如何选择呢？可以尝试这两种方式，然后将那些重要的差异转化为规则和测试。"
+  },
+  "examples09": {
+    "source": "4e40d76daba72652",
+    "text": "从“今日待办”开始吧。四个示例都可以直接在页面里试用。想亲手开发，请先安装 <a href=\"installation.html#skills\">Kimjang Skill</a>。"
+  },
+  "examples10": {
+    "source": "fce8e4d3ee345198",
+    "text": "那些已完成的任务应该保持原样，还是应该移动到底部呢？看看单一排序规则是如何改变哪些版本能够通过的。"
+  },
+  "examples11": {
+    "source": "ef5151ffddd06b76",
+    "text": "“再高一点”该怎么测试？试试两种手感，决定猫在下落时被点击后应以多快的速度上升。"
+  },
+  "examples12": {
+    "source": "3aa55c8925eb6cbd",
+    "text": "画一条线，然后点击“撤销”按钮。有多少单元格应该恢复到原来的颜色呢？将编辑过程以及预期的结果记录下来，作为案例保存起来。"
+  },
+  "examples13": {
+    "source": "b96dbb857f1a4933",
+    "text": "提高攻速，还是同时攻击多个敌人？只改变敌人的数量，比较两种强化效果。"
+  },
+  "examples14": {
+    "source": "63336f1f3f5afdd7",
+    "text": "交互式示例 · Kimjang"
+  },
+  "examples15": {
+    "source": "f4be5a4891467d7e",
+    "text": "01　入门"
+  },
+  "examples16": {
+    "source": "d3dd561316e5912d",
+    "text": "选择任务排序方式 →"
+  },
+  "examples17": {
+    "source": "2b021df020e0e30c",
+    "text": "02　基础"
+  },
+  "examples18": {
+    "source": "377552fad15c3550",
+    "text": "比较上升速度 →"
+  },
+  "examples19": {
+    "source": "b750a541170474a4",
+    "text": "03　应用"
+  },
+  "examples20": {
+    "source": "77af5413fc5d6abd",
+    "text": "绘制像素画 →"
+  },
+  "examples21": {
+    "source": "c08f227fa9799eca",
+    "text": "04　进阶"
+  },
+  "examples22": {
+    "source": "316528acc42e85d8",
+    "text": "生存 30 秒 →"
+  },
+  "tasks01": {
+    "source": "cfe84352bac844b3",
+    "text": "比较两个待办事项列表。选择一种排序规则，观察它如何改变 YAML 格式以及测试结果。"
+  },
+  "tasks02": {
+    "source": "525cc86294d4c309",
+    "text": "将已完成的任务移动到底部，这样就可以轻松地开始下一个任务了。但是，如果你不小心选中了一个任务怎么办？尝试使用两种排序方式，并选择一种合适的排序规则吧。"
+  },
+  "tasks03": {
+    "source": "4bf6739b108e461d",
+    "text": "要自己开发，请在 Codex 或 Claude Code 中<a href=\"installation.html#skills\">安装 Kimjang Skill</a>，并准备 <a href=\"installation.html#runtime\">Node.js 或 Python</a> 检查规范。在空项目中新建对话，依次发送以下请求。"
+  },
+  "tasks04": {
+    "source": "3f20bfea772a965b",
+    "text": "您可以尝试使用本页面上的示例，而无需安装任何软件。"
+  },
+  "tasks05": {
+    "source": "5ee2898a4f4ef75b",
+    "text": "我们是否需要一个排序规则，以便能够完成各项任务呢？"
+  },
+  "tasks06": {
+    "source": "63221024cdd2afac",
+    "text": "先做一个能列出今日待办、勾选完成的网页应用。根据当前需求生成一个版本，就是 <strong>Generate</strong>。"
+  },
+  "tasks07": {
+    "source": "1e06e14679137ebe",
+    "text": "做一个能列出今日待办并勾选完成的网页应用。依次显示回复邮件、代码审查、准备会议。"
+  },
+  "tasks08": {
+    "source": "8cb0b66f012bd94f",
+    "text": "完成的任务放哪里还没定。如果 AI 询问排序方式，就让它用同一份清单做两个版本。勾选相同的任务，观察顺序何时发生变化。"
+  },
+  "tasks09": {
+    "source": "2f6625aabf27befa",
+    "text": "用同样的任务做两个版本。A 里完成的任务留在原位，B 里移到所有未完成的任务下方。"
+  },
+  "tasks10": {
+    "source": "f493848cb409bfd6",
+    "text": "勾选“回复邮件”。两个列表中的同一项都会标为完成。"
+  },
+  "tasks11": {
+    "source": "898df5ba67f95a05",
+    "text": "这两种版本都正确地标记了正确的任务吗？"
+  },
+  "tasks12": {
+    "source": "7e2025e5d97204bd",
+    "text": "目前，只需检查所选任务是否已被标记为已完成即可。我们还没有设定排序规则。"
+  },
+  "tasks13": {
+    "source": "b2dcb822a6945221",
+    "text": "看看两个列表的第一项。再点一次相同的位置，A 会取消勾选“回复邮件”，B 却会勾选“代码审查”。"
+  },
+  "tasks14": {
+    "source": "98324088d370edc3",
+    "text": "在第一个规范中，<code>desc</code> 描述了检查任务完成的目标。而 <code>Completed task order</code> 这个功能只有名称而已，因为我们还没有决定完成的任务应该放在哪里。"
+  },
+  "tasks15": {
+    "source": "c68613001bd49828",
+    "text": "将 B 中的文本放大后，是否也会改变其排序方式呢？"
+  },
+  "tasks16": {
+    "source": "9af71aad475289a0",
+    "text": "B使得可以轻松地连续完成多个任务。让我们尝试使用更大的文本吧。为了隔离这一变化，请保留B，并请求一个新版本。"
+  },
+  "tasks17": {
+    "source": "d69194d6fddf187e",
+    "text": "以 B 为基础做 B.1，只放大字号。A 和 B 都保留。"
+  },
+  "tasks18": {
+    "source": "8f6a273c1122f64e",
+    "text": "改进选中的版本叫作 <strong>Evolve</strong>。看看刚刚勾选的任务在下面两个版本里分别显示在哪里。"
+  },
+  "tasks19": {
+    "source": "a2e497ab1b2c7c7c",
+    "text": "B.1 仍把完成的任务移到底部。放大字号的请求并不意味着所有版本都要遵循 B 的排序规则。"
+  },
+  "tasks20": {
+    "source": "988afa07e050a9f4",
+    "text": "请选择未来版本应保留的内容。"
+  },
+  "tasks21": {
+    "source": "3395b05724f48375",
+    "text": "把下个版本要遵守的规则和示例写进 <code>project.yml</code>，这就是 <strong>Capture</strong>。即使喜欢 B.1 的字号，也能选 A 的排序。"
+  },
+  "tasks22": {
+    "source": "7025b12e2828a9ff",
+    "text": "选择排序方式，下方的提示词、规范和测试会随之更新。选择只在当前页面生效。"
+  },
+  "tasks23": {
+    "source": "4696be031782bc4e",
+    "text": "重新测试这两个版本，使用相同的输入参数。"
+  },
+  "tasks24": {
+    "source": "f27169220f7af136",
+    "text": "每次测试都从初始列表开始，只勾选“回复邮件”，不受之前操作的影响。"
+  },
+  "tasks25": {
+    "source": "0b553ea177b50f56",
+    "text": "切换两种排序方式。代码没变，通过测试的版本却变了。如果暂不决定，就只比较结果，不评判顺序。"
+  },
+  "tasks26": {
+    "source": "bac36dd65883ac0f",
+    "text": "今日待办 · Kimjang"
+  },
+  "tasks27": {
+    "source": "012efb152175fac9",
+    "text": "用相同输入运行"
+  },
+  "tasks28": {
+    "source": "f9e4c5e779d46f25",
+    "text": "保留原位"
+  },
+  "tasks29": {
+    "source": "c5cef956febe1a41",
+    "text": "已完成的放在最后"
+  },
+  "tasks30": {
+    "source": "3acde938c67fe58b",
+    "text": "完成第一项任务"
+  },
+  "tasks31": {
+    "source": "0d072d39d6592c62",
+    "text": "project.yml · 初始规范"
+  },
+  "tasks32": {
+    "source": "d83ddbd5e62e1daa",
+    "text": "02　/　Evolve · 改进现有版本"
+  },
+  "tasks33": {
+    "source": "8ce8cab97f989c7d",
+    "text": "原始文本大小"
+  },
+  "tasks34": {
+    "source": "cb95b7ddd758bf5e",
+    "text": "较大的文本"
+  },
+  "tasks35": {
+    "source": "9f2c508a583d8294",
+    "text": "03　/　Capture · 更新规范"
+  },
+  "tasks36": {
+    "source": "c5567a36ba8ef7c4",
+    "text": "需要保留的行为/功能"
+  },
+  "tasks37": {
+    "source": "116bde0d9be66992",
+    "text": "A · 保留原位"
+  },
+  "tasks38": {
+    "source": "d4ad8205ffc29d5d",
+    "text": "B · 移至末尾"
+  },
+  "sky01": {
+    "source": "a9e2fa15a55b9b84",
+    "text": "帮猫飞过障碍物，比较两种上升速度，选出你喜欢的手感。"
+  },
+  "sky02": {
+    "source": "ab3c3f8430335dd6",
+    "text": "Flappy Cat。点击或按空格键飞行。"
+  },
+  "sky03": {
+    "source": "1b10805f25039282",
+    "text": "做一个点击让猫飞过障碍物间隙的浏览器游戏。只说“再高一点”，AI 能还原你想要的手感吗？试试两个版本，再把差异变成具体的数字。"
+  },
+  "sky04": {
+    "source": "8efe9df6837d37b2",
+    "text": "以相同的高度开始填充空白区域"
+  },
+  "sky05": {
+    "source": "646e637bfe033ec9",
+    "text": "先感受一下点击一次能让猫飞多高。通道都在同一高度时，更容易找到维持高度的节奏。"
+  },
+  "sky06": {
+    "source": "5922b1dcc7c43171",
+    "text": "做个浏览器游戏，点击或按空格键，猫就会向上飞。所有通道都在同一高度，每通过一个得 1 分。撞到障碍物后可以从 0 分重新开始。"
+  },
+  "sky07": {
+    "source": "3240448629284e4a",
+    "text": "点击游戏图标或按下播放键，然后使用空格键来飞行。确保你的下一次尝试是从零开始的。"
+  },
+  "sky08": {
+    "source": "dc52cfcd709db8d1",
+    "text": "我们在 <code>Score</code> 下记录了得分和重新开始的规则。对于 <code>Lift</code>，我们仅描述了其控制方式。在尝试了另一种流程之后，我们将决定合适的速度。"
+  },
+  "sky09": {
+    "source": "123a130d90051cfb",
+    "text": "当这些间隙的高度发生变化时，会发生什么情况呢？"
+  },
+  "sky10": {
+    "source": "8e4de95554d67bd9",
+    "text": "通道有高有低时，相同的操作还能奏效吗？先只改变通道的高度，保持上升速度不变。"
+  },
+  "sky11": {
+    "source": "62ec1afbc0d71fe4",
+    "text": "保留第一个版本，并添加一些具有不同高度的间隙。同时，保持重力、上升速度和间隙宽度的数值不变。"
+  },
+  "sky12": {
+    "source": "f5beba10a55482db",
+    "text": "这次留意一下，飞过较高的通道需要连续点击几次。"
+  },
+  "sky13": {
+    "source": "c10b00dd1fb6b303",
+    "text": "在同一关卡中只改变上升速度"
+  },
+  "sky14": {
+    "source": "b50c298d59ecc975",
+    "text": "如果同时改变关卡，就分不清是路线还是速度让你飞得更远了。这次只改变点击后的上升速度。"
+  },
+  "sky15": {
+    "source": "6e0a6aab872dbbc0",
+    "text": "用第二关做两个版本，画面高度按 380 单位计算。只改点击后的上升速度，A 每秒 165 单位，B 每秒 224 单位。最高分分开记录。"
+  },
+  "sky16": {
+    "source": "dc4f6646384b57d9",
+    "text": "两个版本的画面高度都是 380 单位。到达较高的通道需要点击几次？哪个版本更容易通过较低的通道？开始另一个版本时，当前游戏会暂停。"
+  },
+  "sky17": {
+    "source": "d26ce01a980a1d22",
+    "text": "A · 165 单位/秒"
+  },
+  "sky18": {
+    "source": "3209e2ba42abd343",
+    "text": "B · 224 单位/秒"
+  },
+  "sky19": {
+    "source": "4a8f2e6b1bab2af2",
+    "text": "在轻触后立即记录速度"
+  },
+  "sky20": {
+    "source": "f1cdfc6a54056e36",
+    "text": "当猫静止时，<strong>把速度设为</strong> 224 和<strong>增加</strong> 224 的结果相同。移动中点击就能看出差别。"
+  },
+  "sky21": {
+    "source": "f38f2221a4df70d6",
+    "text": "在 B 中，以每秒 100 单位的速度下落时点击。加上 224 后，得到的结果是 <code>−100 + 224 = 124</code>。通过设定速度，猫将以每秒 224 单位的速度上升，而无论它如何下落。"
+  },
+  "sky22": {
+    "source": "028c8a2cb2b4fbaf",
+    "text": "将滑块移动一下，以改变点击前的下落速度。猫下落得越快，两者之间的差距就越大。"
+  },
+  "sky23": {
+    "source": "7c5e50034ffa64d0",
+    "text": "在下落过程中测试点击效果"
+  },
+  "sky24": {
+    "source": "9187d21441c287e7",
+    "text": "向上的速度为正值，向下的速度为负值。数值的单位是每秒单位。"
+  },
+  "sky25": {
+    "source": "59255e965ca144bf",
+    "text": "记录点击前后的速度，后续版本才能保留同样的手感。如果 AI 把速度改成叠加，下降时点击的测试就能发现问题。暂不决定时，不添加规则和场景。"
+  },
+  "sky26": {
+    "source": "b1f28cd21af730b2",
+    "text": "开始"
+  },
+  "sky27": {
+    "source": "dec330ec318c8cb3",
+    "text": "暂停"
+  },
+  "sky28": {
+    "source": "dda15b55442c86bf",
+    "text": "我们所学到的东西"
+  },
+  "sky29": {
+    "source": "fef99991299d49df",
+    "text": "通道高度相同时，按固定节奏点击就行。如果高度变了，操作还顺手吗？"
+  },
+  "sky30": {
+    "source": "7695f2f2c02f674c",
+    "text": "更强的提升效果可能需要更少的点击次数，但也会使得达到较低的位置变得更加困难。在做出选择之前，我们先尝试一下这两种方式吧。"
+  },
+  "sky31": {
+    "source": "012915d1d6c6bc63",
+    "text": "在这两个版本中，即使是剧烈的下降，也会在触碰时立即停止。是否有一个数字就足以再现这种效果呢？"
+  },
+  "sky32": {
+    "source": "d606527b2970c13d",
+    "text": "点击前的下降速度"
+  },
+  "sky33": {
+    "source": "bbe7470d19bdf73a",
+    "text": "设定速度"
+  },
+  "sky34": {
+    "source": "e99b7af06d92104e",
+    "text": "在原速度上叠加"
+  },
+  "sky35": {
+    "source": "ed40934b5b914352",
+    "text": "敲击前的下落速度，以及敲击后的即时速度"
+  },
+  "sky36": {
+    "source": "7324503e033ca05a",
+    "text": "直接指定速度，每次点击后都会以相同的速度上升。如果在原速度上叠加，下降越快，点击后的上升速度就越低。"
+  },
+  "sky37": {
+    "source": "09b687e04fef14a4",
+    "text": "点击后的速度"
+  },
+  "pixel01": {
+    "source": "08ec3aa78556f2a8",
+    "text": "构建一个用于绘制小图标的浏览器工具。先绘制一条线，然后撤销该操作，再重新绘制一次，以确定什么才算作一次编辑操作。"
+  },
+  "pixel02": {
+    "source": "ea38873c6e358f50",
+    "text": "第一个画布。使用箭头键进行移动，使用空格键进行绘画。"
+  },
+  "pixel03": {
+    "source": "2f6f58a01d42f168",
+    "text": "一次只能撤销一个操作。使用箭头键进行移动，使用空格键进行绘画。"
+  },
+  "pixel04": {
+    "source": "1a0dc9b279db419d",
+    "text": "B 可以撤销整个操作。使用箭头键移动，使用空格键进行绘画。"
+  },
+  "pixel05": {
+    "source": "9bf774657603b2d7",
+    "text": "您在一个小图标上画了一条线。应该取消最后一个单元格，还是整个线条呢？为了重现这种差异，我们需要明确您是如何绘制这条线的。"
+  },
+  "pixel06": {
+    "source": "55390d041236b0da",
+    "text": "橡皮擦能恢复原来的图案吗？"
+  },
+  "pixel07": {
+    "source": "02d08d377294d462",
+    "text": "从画布、调色板以及橡皮擦开始吧。在空白的网格上擦除一条线，看起来就像撤销了那条线一样。让我们用一幅有颜色的图片来对比一下这两种情况。"
+  },
+  "pixel08": {
+    "source": "f013189224fbc11e",
+    "text": "请创建一个 12×12 像素的编辑器，使用鼠标在浏览器中绘制图标。用户可以选择颜色，绘制线条，并擦除这些线条。此外，还可以绘制草莓图案。"
+  },
+  "pixel09": {
+    "source": "d4becf2fab835aae",
+    "text": "12 × 12 像素"
+  },
+  "pixel10": {
+    "source": "25709d3ef9d191b2",
+    "text": "选择蓝色，在草莓的红色部分画一条线，然后将其擦除。"
+  },
+  "pixel11": {
+    "source": "4fd4172611474aa1",
+    "text": "使用键盘，用箭头键移动，然后按空格键来绘制一个单元格。"
+  },
+  "pixel12": {
+    "source": "845f8e3f8be60325",
+    "text": "删除蓝色线条的同时，也会移除原来的红色线条。我们需要使用 <strong>撤销</strong> 功能来恢复之前的颜色设置。"
+  },
+  "pixel13": {
+    "source": "1517937357d93479",
+    "text": "应该撤销多少操作呢？"
+  },
+  "pixel14": {
+    "source": "cbe3e0f659fd0cdf",
+    "text": "只涂一格时，两种方式结果相同。按住鼠标一口气涂满五格，看看区别。"
+  },
+  "pixel15": {
+    "source": "b4dfb096e0e60413",
+    "text": "加上 Undo 和 Redo。A 每次撤销一格，B 每次撤销一笔。我想在五个红格上画一条蓝线，再比较两个版本。"
+  },
+  "pixel16": {
+    "source": "c9e94e3746e3927d",
+    "text": "目前，<code>History</code> 只是表示我们需要撤销和重做功能。在尝试了两种版本之后，我们再来决定变化的单位是什么。"
+  },
+  "pixel17": {
+    "source": "d913cb6e04ef0787",
+    "text": "已经一笔把五个红格涂成了蓝色。点一次<strong>撤销</strong>。在任一画布上作画，另一边也会同步更新。"
+  },
+  "pixel18": {
+    "source": "bc142bfe1454c286",
+    "text": "A · 一格"
+  },
+  "pixel19": {
+    "source": "4c27df93bca8b806",
+    "text": "B · 一笔"
+  },
+  "pixel20": {
+    "source": "a7666ccf23bd1a4c",
+    "text": "A 只有最后一格恢复红色，B 则是五格全部恢复。撤销后再涂一格，两个版本都不能再用 Redo 恢复之前的操作。"
+  },
+  "pixel21": {
+    "source": "ca248fd0cbe8680d",
+    "text": "为什么仅凭完成的图案无法测试撤销功能？"
+  },
+  "pixel22": {
+    "source": "1c7fe808b6b047b6",
+    "text": "在五个单元格上进行一次划痕操作，效果与五次单独的点击操作相同。撤销一次划痕操作的话，第一种情况下会恢复五个单元格的状态，第二种情况下则只恢复一个单元格的状态。划痕操作是从按下鼠标按钮到释放按钮之间的过程。"
+  },
+  "pixel23": {
+    "source": "39e50edc4f450ed8",
+    "text": "选择撤销单位，看看规范如何用一个场景串起<strong>初始状态、编辑顺序和预期结果</strong>。"
+  },
+  "pixel24": {
+    "source": "3bbc5b016db8733c",
+    "text": "从相同的图片开始，然后改变顺序。"
+  },
+  "pixel25": {
+    "source": "bf3d5acf41beca49",
+    "text": "第一项测试统计撤销后恢复为红色的格数。接下来两项比较撤销后立刻重做，以及重新作画后再重做的结果。"
+  },
+  "pixel26": {
+    "source": "9f6693e5ae30937c",
+    "text": "“支持撤销操作”描述了这两种版本的功能。通过指定笔画长度和恢复的颜色，即使重新编写历史逻辑，你也可以重复进行相同的测试。"
+  },
+  "pixel27": {
+    "source": "2dd36666a838dffd",
+    "text": "像素画板 · Kimjang"
+  },
+  "pixel28": {
+    "source": "8c31ac9b1848716a",
+    "text": "清空画布"
+  },
+  "pixel29": {
+    "source": "bb49796b2e58d429",
+    "text": "加载草莓"
+  },
+  "pixel30": {
+    "source": "315686d8bda95410",
+    "text": "同时编辑两个版本"
+  },
+  "pixel31": {
+    "source": "8d61c4700d9e716b",
+    "text": "使用上方的画作"
+  },
+  "pixel32": {
+    "source": "6a70c7488abf7976",
+    "text": "重置五个单元格"
+  },
+  "pixel33": {
+    "source": "c60e7482412fb124",
+    "text": "project.yml · 编辑历史记录"
+  },
+  "grove01": {
+    "source": "a20c0b7b1bfb933a",
+    "text": "在单屏浏览器游戏中存活 30 秒。收集宝石，并比较两种升级方案在不同敌人数量下的效果。"
+  },
+  "grove02": {
+    "source": "b788e56cf1e440e8",
+    "text": "基础游戏。使用箭头键或 WASD 键进行移动，使用空格键暂停游戏。"
+  },
+  "grove03": {
+    "source": "87844ec304c4e979",
+    "text": "请选择升级方案。"
+  },
+  "grove04": {
+    "source": "771aa1074c319795",
+    "text": "升级后的游戏。可以使用箭头键或 WASD 键来移动，使用空格键来暂停游戏。"
+  },
+  "grove05": {
+    "source": "37ad6d77b0697b3d",
+    "text": "控制幼苗躲开黑影，坚持 30 秒。第二局坚持得更久，是因为强化更有效，还是因为闪避更熟练了？先玩一玩，再单独比较攻击效果。"
+  },
+  "grove06": {
+    "source": "5d7c053199c39f9b",
+    "text": "你能否仅仅通过移动自己就能在 30 秒内存活下来呢？"
+  },
+  "grove07": {
+    "source": "6139ffabec3f0d8c",
+    "text": "让幼苗自动攻击，先专心躲开敌人。留意什么时候开始觉得攻击力不够。"
+  },
+  "grove08": {
+    "source": "6dbff863af3dee45",
+    "text": "做个浏览器游戏，让我控制幼苗躲开黑影，坚持 30 秒。我只控制移动，幼苗会自动攻击最近的敌人。"
+  },
+  "grove09": {
+    "source": "25ef90eb44dd3570",
+    "text": "开局有五颗心。每次碰撞损失一颗。看清黑影靠近的方向，往空旷处移动。"
+  },
+  "grove10": {
+    "source": "e541b7a793fc9a4f",
+    "text": "可以使用箭头键或 WASD 键来移动。你也可以按住鼠标按钮来向指针所在的方向移动。"
+  },
+  "grove11": {
+    "source": "ddd46f42388b8114",
+    "text": "随着时间的推移，敌人出现的频率会越来越高，但“芽”仍然每0.8秒攻击一个敌人。空间越来越拥挤了。如果击败敌人也能让“芽”变得更强大呢？"
+  },
+  "grove12": {
+    "source": "fc7d2f3af4090e34",
+    "text": "收集宝石以升级你的攻击手段"
+  },
+  "grove13": {
+    "source": "ae34bbbb7df853fe",
+    "text": "<code>Survival</code>描述了移动、自动攻击以及时间限制。而<code>Upgrades</code>目前只有一个目标：利用敌人掉落的小宝石来提升攻击能力。"
+  },
+  "grove14": {
+    "source": "f3e244ea4a5d1c79",
+    "text": "保留第一版，再做一版让敌人掉落宝石。集齐宝石时暂停游戏，让我选择提高攻速或同时攻击多个敌人。选完从暂停处继续。"
+  },
+  "grove15": {
+    "source": "cafbe641e6cd3a67",
+    "text": "靠近那些青绿色宝石，以便收集它们。当你收集到三个时，升级菜单就会打开。请稍等片刻。计时器和敌人的位置是否会保持不动呢？"
+  },
+  "grove16": {
+    "source": "09c0c2db7fed7c57",
+    "text": "在第一次运行时，选择更快的攻击方式；在接下来的运行中，则可以选择多个目标。第二次升级需要花费六颗宝石。"
+  },
+  "grove17": {
+    "source": "a115df2d8356c47f",
+    "text": "哪次通关的时间更长呢？也许在第二次尝试时，你能够更顺利地避开障碍物，或者更快地收集到宝石。仅仅两次通关并不能完全反映升级带来的效果。"
+  },
+  "grove18": {
+    "source": "aebbdf705a37ffb7",
+    "text": "更快的攻击方式，还是更多的目标？"
+  },
+  "grove19": {
+    "source": "042cd1e78c99ce7d",
+    "text": "单独运行攻击逻辑，以消除移动和拾取时间的影响。给这两种升级相同的处理时间，只是每次攻击时可使用的敌人数量有所不同。"
+  },
+  "grove20": {
+    "source": "a0ba21f156c385bb",
+    "text": "用游戏的攻击逻辑比较两种强化。提高攻速后每 0.6 秒攻击 1 个敌人，同时攻击则每 0.8 秒最多攻击 2 个。等一个完整间隔再发动第一次攻击。每次有 1 个敌人和每次有 2 个敌人时，分别算算到 2.4 秒为止能击败多少敌人。"
+  },
+  "grove21": {
+    "source": "97a46f4fc1e84ddf",
+    "text": "为什么是 2.4 秒呢？因为这是第一次，两个攻击周期同时发生。再加上最后一次攻击，那么就有四次攻击机会，而针对多个目标的情况则会有三次攻击机会。"
+  },
+  "grove22": {
+    "source": "391523d76504bb2c",
+    "text": "在每次攻击之前，重新计算敌人数。每个星星代表一个被击败的敌人。"
+  },
+  "grove23": {
+    "source": "3d204fc34c66ec68",
+    "text": "在您进行选择时，应该暂停什么？"
+  },
+  "grove24": {
+    "source": "138f68af4f7041e9",
+    "text": "每次只有一个敌人时，提高攻速更有利。每次有两个敌人时，同时攻击更有利。两种强化都保留，攻击间隔和所需宝石数还可以继续调整。"
+  },
+  "grove25": {
+    "source": "3b510baeaf30371c",
+    "text": "有一个决定是明确的。如果生存计时器继续运行，你可以通过在菜单中等待来获胜。如果敌人移动，你可以在选择过程中承受伤害。那么，究竟有什么东西需要停止，才能避免这两种情况的发生呢？"
+  },
+  "grove26": {
+    "source": "102c02aec23e8a17",
+    "text": "保留两种强化。同一次攻击不能命中同一个敌人两次。检查一下，选择强化期间角色移动、敌人移动、自动攻击和计时都要暂停，选完立即恢复。"
+  },
+  "grove27": {
+    "source": "dadd2537bb254e65",
+    "text": "区分通用规则和当前参数下的测试结果"
+  },
+  "grove28": {
+    "source": "3c7f4964bbc6e700",
+    "text": "该测试会收集最后一颗宝石，并尝试使用游戏代码在兩秒內移动。前兩行代码用于检查暂停和恢复操作。最后兩行代码则用于统计在当前攻击间隔内所击杀的敌人数量。"
+  },
+  "grove29": {
+    "source": "4f5cea96f9aa1b50",
+    "text": "改变这些间隔意味着需要重新计算预期的击杀数。在做出选择时暂停的规则仍然适用。"
+  },
+  "grove30": {
+    "source": "dd56be47cdd31eb1",
+    "text": "幼苗生存战 · Kimjang"
+  },
+  "grove31": {
+    "source": "eac74b50b1c8d128",
+    "text": "基础版"
+  },
+  "grove32": {
+    "source": "74c11b469f3b3aea",
+    "text": "宝石集齐了！请选择强化"
+  },
+  "grove33": {
+    "source": "59ab6b3c26972040",
+    "text": "提高攻速"
+  },
+  "grove34": {
+    "source": "72e2ef7bab4ce47d",
+    "text": "多目标攻击"
+  },
+  "grove35": {
+    "source": "29d6e427ba417f0a",
+    "text": "开始游戏"
+  },
+  "grove36": {
+    "source": "0eef71c2ed575ffc",
+    "text": "重新开始"
+  },
+  "grove37": {
+    "source": "5ca4815045c72202",
+    "text": "强化版"
+  },
+  "grove38": {
+    "source": "15f2dc9118ec093f",
+    "text": "03　/　Verify · 在相同条件下比较"
+  },
+  "grove39": {
+    "source": "d0939622dce3d1ad",
+    "text": "每次攻击时可攻击的敌人数量"
+  },
+  "grove40": {
+    "source": "fe474c5ba5f78fde",
+    "text": "每次 1 个"
+  },
+  "grove41": {
+    "source": "379f07a4e2479e9e",
+    "text": "每次 2 个"
+  },
+  "grove42": {
+    "source": "7716cde0520ee0da",
+    "text": "0 s"
+  },
+  "grove43": {
+    "source": "3d5ea5a96e267ce8",
+    "text": "1.2 s"
+  },
+  "grove44": {
+    "source": "cad0aff3cbd22cf5",
+    "text": "2.4 s"
+  },
+  "grove45": {
+    "source": "8a1117dcb29dc805",
+    "text": "04　/　Capture & Verify · 记录并测试"
+  },
+  "grove46": {
+    "source": "66840cdf703abc2b",
+    "text": "project.yml · 升级和暂停行为"
+  },
+  "outputs01": {
+    "source": "2f4e4e4b8ea100fb",
+    "text": "构建多个计时器，将它们保存在 outputs/ 目录下，并可以从任何版本继续运行。"
+  },
+  "outputs02": {
+    "source": "508f08f021fa0a18",
+    "text": "如果您的代理每次都覆盖应用程序，那么就很难再次使用您昨天喜欢的行为了。请分享一个<code>project.yml</code>文件，并将每个构建结果分别存储在<code>outputs/</code>目录下。这样，您就可以同时运行多个构建，或者从较早的构建开始重新运行。"
+  },
+  "outputs03": {
+    "source": "aa1205c4964bfb13",
+    "text": "构建两个版本的计时器"
+  },
+  "outputs04": {
+    "source": "92c33407a1ca9bdd",
+    "text": "对于五分钟的演讲来说，需要一个倒计时功能。倒计时必须停在零位上。是否应该只显示数字，或者显示一个不断缩小的条状指示器呢？在做出决定之前，请先尝试这两种方式。"
+  },
+  "outputs05": {
+    "source": "8ae02037f76a02f9",
+    "text": "调用 <a href=\"installation.html#skills\">Kimjang Skill</a>，指定每个版本的保存位置。"
+  },
+  "outputs06": {
+    "source": "6564079a51cbdce1",
+    "text": "做两个浏览器演示计时器，从 05:00 倒数到 00:00 就停止。A 只显示数字，放在 outputs/001-digits/。B 在数字下加剩余时间条，放在 outputs/002-bar/。都能通过 index.html 打开。"
+  },
+  "outputs07": {
+    "source": "940ba5822a5d9874",
+    "text": "请分别在不同的窗口中打开每个<code>index.html</code>文件。这两个计时器必须运行相同的时长。我们还没有决定这个条形的东西是否真的很重要。"
+  },
+  "outputs08": {
+    "source": "057aabd90425bd98",
+    "text": "从喜欢的版本继续开发"
+  },
+  "outputs09": {
+    "source": "55bcbbaf2c2e5e58",
+    "text": "在演讲过程中，B的条形图虽然容易一目了然，但数字在远处很难阅读。因此，建议分别使用更大的数字和更高的对比度来展示B的条形图。"
+  },
+  "outputs10": {
+    "source": "73327fa10c0da17a",
+    "text": "从 outputs/002-bar/ 派生两个新版本。003-bar-large 只放大数字，004-bar-dark 只调暗背景。都放在 outputs/ 下，保留 001 和 002。"
+  },
+  "outputs11": {
+    "source": "235ad41aa4c32b41",
+    "text": "现在，我们有了四个版本。我们还可以尝试使用与 001 不同的版本。重复这个过程，那么这个文件夹中的构建版本数量就可以达到几十个。"
+  },
+  "outputs12": {
+    "source": "6073a14614333e59",
+    "text": "这里用 <code>sequence-display-change</code> 命名文件夹。最后创建的 <code>040-bar-keys</code> 是从 <code>003-bar-large</code> 派生的。<strong>命名方式和版本数量可以按项目需要决定。</strong>"
+  },
+  "outputs13": {
+    "source": "1848288c7878d1e2",
+    "text": "在选择了版本之后，还需要填写哪些内容呢？"
+  },
+  "outputs14": {
+    "source": "459f2b292d6639ab",
+    "text": "假设您希望从 003 开始继续下去，让这个条状元素在未来版本中仍然保留下来，同时继续尝试不同的数字大小设置。"
+  },
+  "outputs15": {
+    "source": "a0b51b90d1b2d4b6",
+    "text": "接着开发 outputs/003-bar-large/。以后都要在数字下显示剩余时间条。字号只在这个版本里继续调整。"
+  },
+  "outputs16": {
+    "source": "4c07381d64a7c119",
+    "text": "该代理会在 <code>project.yml</code> 文件中记录该规则。之前的构建结果仍然有效。现在，基于 001 版本的新版本需要一个新的规则来满足当前的规范要求。"
+  },
+  "outputs17": {
+    "source": "fa41550444a2a7da",
+    "text": "在 outputs/ 中管理版本 · Kimjang"
+  },
+  "outputs18": {
+    "source": "c2360ff8255002b7",
+    "text": "示例演示计时工作区"
+  },
+  "outputs19": {
+    "source": "dd0ab506090fb1ed",
+    "text": "已确认的需求"
+  },
+  "outputs20": {
+    "source": "6bbf3cd3426f7fdf",
+    "text": "每个文件夹中都包含一个独立的计时器。"
+  },
+  "outputs21": {
+    "source": "0b811d9474b0eac8",
+    "text": "以数字形式显示剩余时间。"
+  },
+  "outputs22": {
+    "source": "0630bf2d15346757",
+    "text": "在数字下方添加一个条形图。"
+  },
+  "outputs23": {
+    "source": "0068441e52d9b51f",
+    "text": "源自 002"
+  },
+  "outputs24": {
+    "source": "77ed49b37e0c3acb",
+    "text": "仅放大数字。"
+  },
+  "outputs25": {
+    "source": "3df21dd9266f8b66",
+    "text": "仅将背景颜色调暗即可。"
+  },
+  "outputs26": {
+    "source": "51d4e2f0ba714102",
+    "text": "源自 001"
+  },
+  "outputs27": {
+    "source": "fd98f54c5280c0b9",
+    "text": "添加键盘快捷键。"
+  },
+  "outputs28": {
+    "source": "5b71fc073109a656",
+    "text": "添加倒计时结束的提示音"
+  },
+  "outputs29": {
+    "source": "ecd3921405e5d516",
+    "text": "007到039的内容被省略了。"
+  },
+  "outputs30": {
+    "source": "62d02c927ec7e6b4",
+    "text": "源自 003"
+  },
+  "outputs31": {
+    "source": "46bb37ce5c63ac68",
+    "text": "保留大号数字，添加快捷键"
+  },
+  "outputs32": {
+    "source": "958eba8a2923139e",
+    "text": "发展一个版本，或捕获一个共享的规则 →"
+  },
+  "guides01": {
+    "source": "23689bf55bcac046",
+    "text": "了解如何比较不同实现、引入 Kimjang 以及切换 Agent。"
+  },
+  "guides02": {
+    "source": "336870a6cd1f04a5",
+    "text": "想象一下一个照片选择器的功能。你可以放大缩略图，并改变选择的方式。你的团队喜欢这个新界面。这样是否更容易识别照片，或者更容易进行选择呢？"
+  },
+  "guides03": {
+    "source": "231351ae1589238d",
+    "text": "一次只更改一项内容。"
+  },
+  "guides04": {
+    "source": "e76eb47381a7a78d",
+    "text": "为了比较不同的选择方法，请保持照片的大小和顺序不变。同时，调用“<a href=\"installation.html#skills\">Kimjang Skill</a>”，并尝试一下。"
+  },
+  "guides05": {
+    "source": "5ac68129137ad3bb",
+    "text": "构建两个具有多选功能的浏览器照片选择工具。在A选项中，只有选中复选框才能选择照片。在B选项中，点击照片上的任意位置都可以选择该照片。再次点击则可以取消选择。保持照片的大小和顺序不变。"
+  },
+  "guides06": {
+    "source": "b970c1657ea813a7",
+    "text": "在两个版本中依次选择相同的三张照片，再只取消选择中间一张。比较哪种方式更容易选中想要的照片，是否容易误点其他照片。"
+  },
+  "guides07": {
+    "source": "ba5d9d59581bd9b9",
+    "text": "现在，只需改变缩略图的大小即可。这样，我们可以更轻松地区分出相似的照片了。那么，有多少张照片可以容纳在一个屏幕上呢？"
+  },
+  "guides08": {
+    "source": "69db65545170abd0",
+    "text": "请告知代理，您的决定适用于哪些情况。"
+  },
+  "guides09": {
+    "source": "86f0d294e7c283e9",
+    "text": "“把 B 版的照片放大”只涉及一个版本。“今后点击照片的任意位置都能选中它”则为后续版本确定了一条规则。在 Kimjang 中，这两种操作分别称为 <a href=\"concepts.html#workflow\">Evolve 和 Capture</a>。"
+  },
+  "guides10": {
+    "source": "1978a532c4f07c22",
+    "text": "如果你将现有的所有功能都复制到规范中，那么那些错误就有可能变成实际需求。先从你想要修改的一个功能开始吧。"
+  },
+  "guides11": {
+    "source": "d66d25c3bb845424",
+    "text": "在替换照片选择器之前，请先确认当前的照片选择器功能是否正常。"
+  },
+  "guides12": {
+    "source": "3632a203e829ea82",
+    "text": "请按顺序选择三张测试照片，然后再次点击中间的照片。哪些照片会被选中呢？请与 project.yml 中的相关规则进行比较。请保持代码和规格不变。"
+  },
+  "guides13": {
+    "source": "2acb2dea99684478",
+    "text": "如果这三个选项都被取消选择，请询问是否是有意为之。如果您的团队认为第一个和第三个选项应该保留，那么请记录下这条规则，并在更换选择工具后重复上述步骤。"
+  },
+  "guides14": {
+    "source": "a414e58fc43d4e4a",
+    "text": "在新对话中，把规格和<a href=\"outputs.html\">需要修改的版本路径</a>告诉 Agent。多个版本都可能符合相同的规格，单看文件无法判断该修改哪一个。"
+  },
+  "guides15": {
+    "source": "ef9dfc2cfc16637d",
+    "text": "若要显示选择的数量，请尝试使用以下提示语。请将“folder”替换为您所选择的版本名称。"
+  },
+  "guides16": {
+    "source": "081d0f23d06bbafe",
+    "text": "读一下 project.yml，接着改 outputs/photo-grid/。在顶部显示已选照片的数量。修改前后各跑一次选图场景，比较结果。"
+  },
+  "guides17": {
+    "source": "243c25aeca3b920b",
+    "text": "在取消选择中间的照片之后，第一张和第三张照片应该仍然被选中，而数量则应该是 2。请检查现有的行为以及新的数量是否正确。"
+  },
+  "spec01": {
+    "source": "331c3d0be3e0ed29",
+    "text": "了解 project.yml 如何组织功能、成熟度等级、字段和文件引用。"
+  },
+  "spec02": {
+    "source": "76b15aa0caa0e948",
+    "text": "人们和代理人员一起在 <code>project.yml</code> 中维护需求。让我们为简短的简介创建一个字符计数器，并跟踪一个请求如何转化为规则以及测试案例。"
+  },
+  "spec03": {
+    "source": "1d195d2c3bd74321",
+    "text": "我们真的需要把每一个字段都列出来吗？"
+  },
+  "spec04": {
+    "source": "258d7bddded79327",
+    "text": "请调用“<a href=\"installation.html#skills\">Kimjang Skill</a>”，并描述该功能的特点。如果您还没有决定如何计算字符数，那么可以在<code>desc</code>中只设置一个目标即可。"
+  },
+  "spec05": {
+    "source": "3952b77d4b9cfdea",
+    "text": "构建一个网页应用程序，能够实时统计我输入的个人简介中的字符数。"
+  },
+  "spec06": {
+    "source": "752631c7b65eb51c",
+    "text": "desc: Count characters as I type my bio."
+  },
+  "spec07": {
+    "source": "a4fa2cece42c5db8",
+    "text": "成熟度因功能而异"
+  },
+  "spec08": {
+    "source": "ba12fb4d7e8632bb",
+    "text": "<strong>规范成熟度</strong>衡量的是你对某个功能的描述是否精确。你可能知道如何计算字符数，但仍然需要探索如何向用户发出关于限制的警告。"
+  },
+  "spec09": {
+    "source": "d93bae054212556c",
+    "text": "“<strong>级别</strong>”描述了其成熟度。<a href=\"concepts.html#maturity\">kjlint规范检查器</a>会评估每个功能的规则与案例。你可以从任何级别开始构建。"
+  },
+  "spec10": {
+    "source": "77249feda563e95c",
+    "text": "Level 0 · 命名功能"
+  },
+  "spec11": {
+    "source": "af67b96441d031a5",
+    "text": "只有项目说明时还没有可评估的功能。在 <code>features</code> 里加上 Count characters 后，该功能就是 Level 0。"
+  },
+  "spec12": {
+    "source": "c066fa59008bb341",
+    "text": "project: Character counter\ndesc: Count characters as I type my bio.\nfeatures:\n  - name: Count characters"
+  },
+  "spec13": {
+    "source": "7db4fc46a5815580",
+    "text": "输入“A B”时，初版显示 2 个字符。发布平台也计算中间的空格，所以显示 3。"
+  },
+  "spec14": {
+    "source": "c03ea26260270b72",
+    "text": "Level 1 · 添加规则"
+  },
+  "spec15": {
+    "source": "bfcfc7b9e43ff263",
+    "text": "“将每个空格计为一个字符。” 这个请求很明确，因此代理会为该功能添加一条规则，并修复相关的实现方式。"
+  },
+  "spec16": {
+    "source": "481359511f788dd0",
+    "text": "- name: Count characters\n    rules:\n      - Count each space as one character."
+  },
+  "spec17": {
+    "source": "690210644e7c43a9",
+    "text": "Level 2 · 添加场景或输入输出示例"
+  },
+  "spec18": {
+    "source": "f0a69f43383aa628",
+    "text": "记录输入和预期字数，以便将来发现相同的错误。让 AI 检查“A B”是否始终计为 3 个字符。AI 会在 <code>cases</code> 中添加一个场景，与 <code>rules</code> 同级。"
+  },
+  "spec19": {
+    "source": "50f4cdfc8e30ba5a",
+    "text": "cases:\n      - name: Space between two letters\n        given: The field is empty.\n        when: Type “A B”.\n        then: The count is 3."
+  },
+  "spec20": {
+    "source": "cfc39e8defca9f04",
+    "text": "有规则和至少一个完整场景或输入输出示例，就达到了 Level 2。这个例子没有规定换行符或表情符号的计数方式。"
+  },
+  "spec21": {
+    "source": "596ea5e8a3f25140",
+    "text": "AI 先用 <code>kjlint</code> 检查结构，再在应用中输入“A B”，确认显示 3。"
+  },
+  "spec22": {
+    "source": "0e4f066c6c010fa5",
+    "text": "在一个文件中管理多个功能"
+  },
+  "spec23": {
+    "source": "1a227016812a985a",
+    "text": "下例中，字符计数是 Level 2，只有规则的重置功能是 Level 1，只有名称的超限提醒是 Level 0。文件中不填写 <code>level</code>。"
+  },
+  "spec24": {
+    "source": "815ee4d3dd52f747",
+    "text": "project: Character counter\ndesc: Count characters as I type my bio.\nfeatures:\n  - name: Count characters\n    rules:\n      - Count each space as one character.\n    cases:\n      - name: Space between two letters\n        given: The field is empty.\n        when: Type “A B”.\n        then: The count is 3.\n  - name: Reset input\n    rules:\n      - Reset clears the field and sets the count to zero.\n  - name: Character limit warning"
+  },
+  "spec25": {
+    "source": "62e149ba9248be2c",
+    "text": "使用 <code>cases</code> 来描述用户的行为。对于函数的输入值和返回值，可以使用 <code>examples</code> 来更简洁地表达。只需将每个条件记录一次即可。"
+  },
+  "spec26": {
+    "source": "fe56ebe3d6becdbb",
+    "text": "examples:\n      - input: \"A B\"\n        expected: 3"
+  },
+  "spec27": {
+    "source": "7feef61dd31c8447",
+    "text": "只有名称的场景有效，但写全 <code>given</code>、<code>when</code> 和 <code>then</code> 才算完整。功能没有自己的规则时，即使有完整场景或全局规则，仍然是 Level 0。"
+  },
+  "spec28": {
+    "source": "085671ddd1bdf3b7",
+    "text": "在审查变更时，请注意在 <code>rules</code> 中保留的行为。如果某个检查被移除了，那么在 <code>cases</code> 或 <code>examples</code> 中的检查是否会失效呢？"
+  },
+  "spec29": {
+    "source": "38af6296eeebceef",
+    "text": "请使用下面的英文关键词，并用你们团队的语言来描述相关规则和说明。请将文件保存为 UTF-8 格式，省略空列表，并引用那些可能被解析为数字或日期的字符串。"
+  },
+  "spec30": {
+    "source": "fe2fe8780b40dced",
+    "text": "项目名称。需要包含来自 <code>project</code>、<code>desc</code>、<code>rules</code> 和 <code>features</code> 中的至少一个顶级字段。"
+  },
+  "spec31": {
+    "source": "9212f27fca35c6f4",
+    "text": "项目的目的或背景。欢迎提供公式和伪代码。规范中的代码不会自动运行。"
+  },
+  "spec32": {
+    "source": "6876467000be9093",
+    "text": "功能列表。将较小的功能分组到<code>features</code>标签内。"
+  },
+  "spec33": {
+    "source": "af792850e3bfe4c9",
+    "text": "功能和案例需要有一个<code>name</code>。只有在需要通过重命名或移动来跟踪某个功能时，才使用<code>id</code>。"
+  },
+  "spec34": {
+    "source": "de2081b819425f2f",
+    "text": "同意的行为或约束条件以字符串形式表示。为了说明某个规则，需要将<code>text</code>和<code>desc</code>分开书写。在项目级别，只需编写一次共享规则即可。"
+  },
+  "spec35": {
+    "source": "aad447aefb8f496e",
+    "text": "描述给定的起始条件、行动（何时进行）以及可观察到的结果（之后）。该格式借鉴了 <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://cucumber.io/docs/gherkin/reference/\">Gherkin</a> 场景的描述方式。"
+  },
+  "spec36": {
+    "source": "58d1c422f8b481f4",
+    "text": "将输入部分 (<code>input</code>) 与其预期结果 (<code>expected</code>) 进行配对。请在该构建的测试报告中保留实际的结果。"
+  },
+  "spec37": {
+    "source": "1b8540b09cc313dd",
+    "text": "较长的功能定义可拆分到另一个 .yml 文件中。此处填写相对路径。该功能在 v0.1 中处于实验阶段。"
+  },
+  "spec38": {
+    "source": "85ce9a23364c8d7f",
+    "text": "如果通过列举案例来使其他功能难以找到，那么就把该功能单独放在一个文件中吧。保持其规则和案例的完整性。在父文件中，可以通过<code>name</code>和<code>file</code>来引用该文件，也可以选择使用<code>id</code>和<code>desc</code>进行引用。"
+  },
+  "spec39": {
+    "source": "c0f0e4ec421ceebf",
+    "text": "features:\n  - name: Count characters\n    id: character-count\n    file: features/count.yml"
+  },
+  "spec40": {
+    "source": "ab98a92246f66adc",
+    "text": "rules:\n  - Count each space as one character.\ncases:\n  - name: Space between two letters\n    given: The field is empty.\n    when: Type “A B”.\n    then: The count is 3."
+  },
+  "spec41": {
+    "source": "15b988c6144c6658",
+    "text": "路径相对于引用所在的文件，且不能超出 <code>project.yml</code> 所在目录。使用 <code>.yml</code> 扩展名和 <code>/</code> 分隔符，避免循环引用。"
+  },
+  "spec42": {
+    "source": "3cdbca4e13bbc977",
+    "text": "子功能不会自动继承父功能的规则。只有子功能自身的內容才決定其成熟度。"
+  },
+  "spec43": {
+    "source": "7ba1ab060a6caf42",
+    "text": "计算功能列表中的字符数"
+  },
+  "spec44": {
+    "source": "3a307e256e329b0f",
+    "text": "請計算出字符數量。"
+  },
+  "spec45": {
+    "source": "08b57640019ea0a9",
+    "text": "完整的 project.yml"
+  },
+  "spec46": {
+    "source": "56d6d26984792a46",
+    "text": "與輸入/輸出示例相同的行為"
+  },
+  "spec47": {
+    "source": "c337b22b85004d0e",
+    "text": "project.yml 中的引用"
+  },
+  "tools01": {
+    "source": "5c67cedc341a5e46",
+    "text": "请使用 kjlint 和 Skill 中附带的 JSON Schema 来检查相关规范。"
+  },
+  "tools02": {
+    "source": "8d095445a2222a38",
+    "text": "规范工具"
+  },
+  "tools03": {
+    "source": "035830f5ec4e8c61",
+    "text": "将 JSON 模式与系统连接起来，以便在输入时及时发现拼写错误的字段。使用 <code>kjlint</code> 来查找缺少测试案例的功能。这两种工具都附带了 <a href=\"installation.html#skills\">Kimjang Skill</a>。"
+  },
+  "tools04": {
+    "source": "621f397cad7a80a6",
+    "text": "使用 kjlint 工具来检查每个功能是否正常运行。"
+  },
+  "tools05": {
+    "source": "c5f6b4337a2d1d20",
+    "text": "在编辑规范之后，代理会运行 <code>kjlint</code> 来检查 YAML 结构。<a href=\"spec.html#maturity\">Level</a> 表示每个功能的详细程度。"
+  },
+  "tools06": {
+    "source": "4343593311dcab8d",
+    "text": "仅用于验证目的，请调用 Skill 并询问：“检查 <code>project.yml</code>，然后报告结果。”"
+  },
+  "tools07": {
+    "source": "f77985c84db0f531",
+    "text": "那么，<a href=\"sky.html#first-spec\">第一个 Flappy Cat 规范</a>究竟是如何定义得分和抬升机制的呢？请运行这个 <a href=\"installation.html#runtime\">Node.js</a> 命令来对比一下吧。"
+  },
+  "tools08": {
+    "source": "6bff39e3173867e9",
+    "text": "<code>Score</code>有两个规则和一个示例。<code>Lift</code>没有规则。因此，结果为<strong>PASS</strong>，因为该命令仅检查结构。将<code>--target case</code>与<code>--feature</code>结合使用，可以要求为特定特性提供一个案例。"
+  },
+  "tools09": {
+    "source": "9a5844e9035491dc",
+    "text": "请在您的编辑器中检查 YAML 文件。"
+  },
+  "tools10": {
+    "source": "01c43223dd34a977",
+    "text": "将 <code>rules</code> 拼写为 <code>rule</code> 是有效的 YAML 格式。在您的编辑器 YAML 设置中，将 <code>project.yml</code> 与下面的 <a href=\"assets/kimjang.schema.json\">JSON Schema</a> 关联起来，以检查 Kimjang 接受哪些字段。"
+  },
+  "tools11": {
+    "source": "ebcab23579d34119",
+    "text": "项目技能"
+  },
+  "tools12": {
+    "source": "c014c33ac557c2eb",
+    "text": "项目根目录下的 Schema 路径"
+  },
+  "tools13": {
+    "source": "cb974c412d939c00",
+    "text": "对于全用户范围的安装，请将 <code>./</code> 替换为您的主目录。"
+  },
+  "tools14": {
+    "source": "6695275d0166416f",
+    "text": "從項目根目錄開始· Codex的項目安裝"
+  },
+  "tools15": {
+    "source": "591793cccaa71a1f",
+    "text": "示例输出 · Flappy Cat"
+  },
+  "tools16": {
+    "source": "bef148cdf76bdcc7",
+    "text": "使用 Python 和 Node.js 命令得到的结果 →"
+  },
+  "kjlint01": {
+    "source": "e0aff9ba0eec4820",
+    "text": "使用 Flappy Cat 规范，比较 Python 和 Node.js 的命令以及 kjlint 的测试结果。"
+  },
+  "kjlint02": {
+    "source": "fd1d779d97ef37ec",
+    "text": "kjlint 输出颜色"
+  },
+  "kjlint03": {
+    "source": "10d07781a0db92f5",
+    "text": "kjlint 运行时间"
+  },
+  "kjlint04": {
+    "source": "0d1f54c72da9dfda",
+    "text": "kjlint命令及其结果"
+  },
+  "kjlint05": {
+    "source": "3fce775fb2990b24",
+    "text": "您已经有了关于评分的测试，但仍然在探索飞行控制方面的问题。是否可以针对单独的评分进行更严格的检查呢？对同一规范执行五次检查，并选择适合您的终端和持续集成环境的命令。"
+  },
+  "kjlint06": {
+    "source": "7636581a3815a560",
+    "text": "請檢查 Flappy Cat 的規格要求。"
+  },
+  "kjlint07": {
+    "source": "0ed265e5532a6641",
+    "text": "在 <a href=\"sky.html#first-spec\">Flappy Cat 的初始规格</a>中，<code>Score</code> 有规则和输入输出示例。<code>Lift</code> 只描述了操作方式。"
+  },
+  "kjlint08": {
+    "source": "03073115384de741",
+    "text": "将上述文本保存为 <code>project.yml</code> 文件，并存放在一个单独的文件夹中。当 <a href=\"installation.html#skills\">Kimjang Skill 已安装</a> 时，请让你的代理来比较这两个功能。"
+  },
+  "kjlint09": {
+    "source": "545e12e9ca817884",
+    "text": "请检查 project.yml 中 Score 和 Lift 的规范成熟度。请解释为什么它们之间存在差异。"
+  },
+  "kjlint10": {
+    "source": "20276071a3212f7f",
+    "text": "<strong>“A Level”指的是某个功能被具体定义到何种程度。</strong>请单独测试游戏本身。"
+  },
+  "kjlint11": {
+    "source": "d01bdc1a26db025e",
+    "text": "Level 0 没有规则，Level 1 有规则，Level 2 还需要至少一个完整场景或输入输出示例。<a href=\"spec.html#maturity\">查看 YAML 示例</a>"
+  },
+  "kjlint12": {
+    "source": "f33ebba8b6d755c8",
+    "text": "<code>--feature</code> 选择功能，<code>--target</code> 指定最低要求。第五个命令 <code>--feature Score --target case</code> 只要求 Score 达到 Level 2。"
+  },
+  "kjlint13": {
+    "source": "e9f3d81a6fce2df3",
+    "text": "在终端中运行"
+  },
+  "kjlint14": {
+    "source": "8716151769e6816a",
+    "text": "在项目根目录下运行。以下示例假设已在项目中为 Codex 安装 Skill。如果使用 Claude Code，请将 <code>.agents/</code> 替换为 <code>.claude/</code>。如果按用户安装，请使用绝对路径。"
+  },
+  "kjlint15": {
+    "source": "7cb0585b78d0e6fb",
+    "text": "默认值为 <code>--color auto</code>。使用 <code>--color never</code> 可以禁用颜色显示，或者使用 <code>--color always</code> 可以在管道操作中保留颜色显示。"
+  },
+  "kjlint16": {
+    "source": "745ade3beabcc5bc",
+    "text": "01　检查整个规范内容"
+  },
+  "kjlint17": {
+    "source": "0a48dca5da523091",
+    "text": "未指定目标。Score 有规则和示例，达到 Level 2。Lift 只有说明，仍是 Level 0。结构有效，检查通过。"
+  },
+  "kjlint18": {
+    "source": "6843e8d1e9e52055",
+    "text": "02　仅检查 Lift 部分"
+  },
+  "kjlint19": {
+    "source": "b33bedf36f2a2790",
+    "text": "在比较各种控制选项的同时，继续构建相关的内容。将输出结果过滤为单一特性时，仍然需要检查整个文件的结构。"
+  },
+  "kjlint20": {
+    "source": "52717fc08affaef4",
+    "text": "03　所有功能都要求 Level 2"
+  },
+  "kjlint21": {
+    "source": "b29f051bad8d81c7",
+    "text": "每个功能都需要相应的规则，以及完整的用例或输入/输出示例。Lift功能在这方面有所不足，因此退出代码为 1。"
+  },
+  "kjlint22": {
+    "source": "74fc51ff867a75d2",
+    "text": "04　仅要求 Lift 达到 Level 2"
+  },
+  "kjlint23": {
+    "source": "7bbd5d4832d78f00",
+    "text": "位置 <code>17:5</code> 表示第 17 行，第 5 列。一旦你选择了提升速度，就需要添加一个规则，以及针对下降过程中进行敲击的情况的处理方式，以符合目标要求。"
+  },
+  "kjlint24": {
+    "source": "f362c57adcc38da6",
+    "text": "05　仅要求 Score 达到 Level 2"
+  },
+  "kjlint25": {
+    "source": "34c730bc0ffc8a9b",
+    "text": "仅检查 Score 的目标。即使 Lift 仍是 Level 0，Score 也能通过。游戏的计分逻辑需要另行测试。"
+  },
+  "kjlint26": {
+    "source": "1851c7e1ad22d2c2",
+    "text": "在 CI 中解读退出码"
+  },
+  "kjlint27": {
+    "source": "b17a5493d789633b",
+    "text": "将第五条命令加入 CI，在调整操作手感时检查计分规则和场景是否仍然完整。将项目的 Skill 提交到 Git，并在 CI 中安装 <a href=\"installation.html#runtime\">Node.js 或 Python 及其所需依赖</a>。"
+  },
+  "kjlint28": {
+    "source": "d0b0db881a951e80",
+    "text": "退出码"
+  },
+  "kjlint29": {
+    "source": "adfc8cc897bfb433",
+    "text": "含义"
+  },
+  "kjlint30": {
+    "source": "57c4137868b27ac1",
+    "text": "该结构是有效的，且满足所有要求的条件。"
+  },
+  "kjlint31": {
+    "source": "be52975344861525",
+    "text": "该规范无效，或者没有设定合适的成熟目标。"
+  },
+  "kjlint32": {
+    "source": "ca07064f0fa4a343",
+    "text": "不支持的选项或无效的目标。"
+  },
+  "kjlint33": {
+    "source": "65b3d140d913d135",
+    "text": "添加 <code>--json</code> 以输出不含颜色代码、可供程序读取的 JSON。"
+  },
+  "kjlint34": {
+    "source": "6398879845436d05",
+    "text": "安装 Python 包只需一次即可"
+  },
+  "kjlint35": {
+    "source": "4197758e68919e62",
+    "text": "命令"
+  },
+  "kjlint36": {
+    "source": "baa914cf283d32d2",
+    "text": "输出"
+  },
+  "faq01": {
+    "source": "38a7fc1f2539adc8",
+    "text": "关于安装、规格、先前版本以及验证方面的答案。"
+  },
+  "faq02": {
+    "source": "bbba9886c4201ac1",
+    "text": "常见的问题解答"
+  },
+  "faq03": {
+    "source": "85318507e5e675ee",
+    "text": "安装与首次使用"
+  },
+  "faq04": {
+    "source": "c1155ac3e357e2ad",
+    "text": "为什么我的代理无法找到 Skill？"
+  },
+  "faq05": {
+    "source": "e929e7b732a86937",
+    "text": "请确认<a href=\"installation.html#skills\">安装目录</a>下直接包含 <code>kimjang/SKILL.md</code>，不要嵌套成 <code>kimjang/kimjang/</code>。然后在项目中打开新对话。"
+  },
+  "faq06": {
+    "source": "ae62f19707a90b97",
+    "text": "我需要同时拥有 Node.js 和 Python 吗？"
+  },
+  "faq07": {
+    "source": "66dc40e63087b1d5",
+    "text": "只需一种。Node.js 20 及以上可直接运行。使用 Python 3.10 及以上时，请安装<a href=\"installation.html#runtime\">所需的包</a>。"
+  },
+  "faq08": {
+    "source": "f0200e56e8b2b121",
+    "text": "我应该先学习 YAML 吗？"
+  },
+  "faq09": {
+    "source": "5ffd5cef0e92dc55",
+    "text": "首先，描述该功能。在编写规范时，请确保它包含了未来版本中必须保留的内容。<a href=\"quickstart.html#capture\">“Capture”步骤在快速入门示例中展示了您的选择如何改变YAML文件的内容。</a>"
+  },
+  "faq10": {
+    "source": "9d296650220f4872",
+    "text": "开发与验证"
+  },
+  "faq11": {
+    "source": "615aa0e3595ac0bd",
+    "text": "为什么相同规格的构建结果会有所不同呢？"
+  },
+  "faq12": {
+    "source": "89adf924f9c52c5f",
+    "text": "该规范定义了共享的行为。各代理可以以不同的方式来填充那些尚未确定的细节。如果您发现存在差异，请查找相应的规则。如果确实存在这样的规则，那么就在相同的条件下对每一个构建进行测试。"
+  },
+  "faq13": {
+    "source": "69e9260c3d2c9bf5",
+    "text": "我需要在每次代码修改之后都编辑规范文件吗？"
+  },
+  "faq14": {
+    "source": "f203ad0820aadf53",
+    "text": "修复一个错误以符合现有的规则，这样就能保持规范不变。当所需的行为发生变化时，需要通知代理程序。Kimjang Skill会引导代理程序一起更新功能的规则和测试案例。"
+  },
+  "faq15": {
+    "source": "5e2c147ae2d0f062",
+    "text": "选择某个版本是否意味着所有细节都变成了必需的要件呢？"
+  },
+  "faq16": {
+    "source": "4e8e3ad418b54559",
+    "text": "您的选择决定了后续工作的起点。只有您同意保留的行为才会被纳入规范中。如果这一点不清楚，那么系统会进行询问。<a href=\"concepts.html#workflow\">进化与捕获</a>"
+  },
+  "faq17": {
+    "source": "8522ccf270040fe3",
+    "text": "当我更新规范时，旧的版本会发生变化吗？"
+  },
+  "faq18": {
+    "source": "64309fca5c1fbb76",
+    "text": "较旧的版本保持不变。请为想要改进的那个版本命名。如果希望不进行任何修改地进行比较，那么只需说：“保持代码和规格不变，只报告验证结果即可。”"
+  },
+  "faq19": {
+    "source": "b0d6cae49be4e98b",
+    "text": "为什么在 kjlint 通过之后，应用程序仍然存在漏洞呢？"
+  },
+  "faq20": {
+    "source": "cc1952f16501ae09",
+    "text": "<a href=\"tools.html#lint\"><code>kjlint</code></a>用于检查YAML结构以及要求的成熟度目标。运行应用程序后，将实际行为与预期结果进行比较。<code>NOT TESTED</code>表示该检查无法运行，或者结果无法得到确认。"
+  },
+  "svgcycle01": {
+    "source": "ecfc73ff88f0e8b5",
+    "text": "所需功能"
+  },
+  "svgcycle02": {
+    "source": "3139141199f3bd6a",
+    "text": "构建和测试"
+  },
+  "svgcycle03": {
+    "source": "27cf7b026c07d328",
+    "text": "亲自试用"
+  },
+  "svgcycle04": {
+    "source": "a6302f69d3ca8a3d",
+    "text": "当前规范"
+  },
+  "svgcycle05": {
+    "source": "bee245e322cce945",
+    "text": "改进体验"
+  },
+  "svgcycle06": {
+    "source": "86d28a22cca6b84c",
+    "text": "保留的行为"
+  },
+  "svgkimjangloop01": {
+    "source": "60c19a804896c3d7",
+    "text": "一份规范，多种实现，再回到规范"
+  },
+  "svgkimjangloop02": {
+    "source": "1ca24d4cd52de333",
+    "text": "该代理会生成多个版本。对其进行测试，尝试使用这些版本，并记录下需要保留的内容。在学习的过程中，不断重复这个过程。"
+  },
+  "svgkimjangloop03": {
+    "source": "0cb572ca5ca748ee",
+    "text": "把已确认的需求集中记录，"
+  },
+  "svgkimjangloop04": {
+    "source": "8f26364b135a36af",
+    "text": "以此为依据开发。"
+  },
+  "svgkimjangloop05": {
+    "source": "8d091bbfcfef6333",
+    "text": "AI 阅读规范，"
+  },
+  "svgkimjangloop06": {
+    "source": "851d9521276e3274",
+    "text": "生成可运行的程序。"
+  },
+  "svgkimjangloop07": {
+    "source": "9168f74acbb3a0a2",
+    "text": "同一份规范生成多个版本，"
+  },
+  "svgkimjangloop08": {
+    "source": "056c8758ccc17092",
+    "text": "逐一试用并比较。"
+  },
+  "svgkimjangloop09": {
+    "source": "b06eeffed8c2074d",
+    "text": "把今后要保留的行为"
+  },
+  "svgkimjangloop10": {
+    "source": "a742c8e1262299cf",
+    "text": "写回规范。"
+  },
+  "svgkimjangloop11": {
+    "source": "876be427f1396714",
+    "text": "反复构建和试用，"
+  },
+  "svgkimjangloop12": {
+    "source": "2e8c907b154791a9",
+    "text": "逐步明确需求。"
+  },
+  "svgkimjangloop13": {
+    "source": "de8d708dbc53fb6c",
+    "text": "Lint 检查规范的结构与成熟度，"
+  },
+  "svgkimjangloop14": {
+    "source": "5d86baf3c154731b",
+    "text": "Test 验证各版本的实际行为。"
+  },
+  "svgrequirements01": {
+    "source": "36f42b56fb6e66ed",
+    "text": "一种规范，独立的检查"
+  },
+  "svgrequirements02": {
+    "source": "5b01321f21052646",
+    "text": "仅记录聊天中的当前决策和计划。使用相同的输入和预期来测试不同的构建方式。"
+  },
+  "svgrequirements03": {
+    "source": "2ecea9bd24c78217",
+    "text": "以往记录"
+  },
+  "svgrequirements04": {
+    "source": "3c8af65c57914721",
+    "text": "相同标准"
+  },
+  "svgrequirements05": {
+    "source": "48ba0701635190a8",
+    "text": "之前的对话"
+  },
+  "svgrequirements06": {
+    "source": "23731d6c7f7076ab",
+    "text": "规划文档"
+  },
+  "svgrequirements07": {
+    "source": "b7df8557437b67f5",
+    "text": "实现 A"
+  },
+  "svgrequirements08": {
+    "source": "c095cc9195436d40",
+    "text": "实现 B"
+  },
+  "svgrequirements09": {
+    "source": "3173a2ae5703bf6f",
+    "text": "输入与预期结果"
+  },
+  "jscommon01": {
+    "source": "523a9b53b5444f5f",
+    "text": "在 Codex 中使用 <code>$kimjang</code>，在 Claude Code 中使用 <code>/kimjang</code>。切换标签只会更换调用命令。"
+  },
+  "jscommon02": {
+    "source": "e96ab8fc39ee1964",
+    "text": "用于提示 {n} 的代理"
+  },
+  "jscommon03": {
+    "source": "92e825d2066bd126",
+    "text": "已复制"
+  },
+  "jscommon04": {
+    "source": "93e87916058284f0",
+    "text": "已选中，请手动复制"
+  },
+  "jsgrove01": {
+    "source": "4c582f3e02216f16",
+    "text": "再试一次"
+  },
+  "jsgrove02": {
+    "source": "2aa371f97be4eda0",
+    "text": "你撑过了 30 秒！"
+  },
+  "jsgrove03": {
+    "source": "8512b88aec67cc10",
+    "text": "击败"
+  },
+  "jsgrove04": {
+    "source": "5dfd3b2bc49d9944",
+    "text": "继续"
+  },
+  "jsgrove05": {
+    "source": "13f08bee2b1fe464",
+    "text": "再玩一次"
+  },
+  "jsgrove06": {
+    "source": "a1453aa2234e2531",
+    "text": "选择升级方案"
+  },
+  "jsgrove07": {
+    "source": "40fe55a59f815974",
+    "text": "攻击间隔 {ms} ms · 最多 {n} 个目标"
+  },
+  "jsgrove08": {
+    "source": "d6d2a9c950429ca5",
+    "text": "提高攻速多击败了 {n} 个敌人。场上没有第二个目标。"
+  },
+  "jsgrove09": {
+    "source": "c494eefdbd234170",
+    "text": "多目标攻击多击败了 {n} 个敌人。每次都能击中两个目标。"
+  },
+  "jsgrove10": {
+    "source": "fa2fc7323aaf862b",
+    "text": "状态保持冻结状态两秒钟"
+  },
+  "jsgrove11": {
+    "source": "2e29887c195d129c",
+    "text": "选择后立即恢复生存计时"
+  },
+  "jsgrove12": {
+    "source": "89952dd8797c0594",
+    "text": "每次 1 个 · 预期 4 / 3"
+  },
+  "jsgrove13": {
+    "source": "0b324eea38629a18",
+    "text": "每次 2 个 · 预期 4 / 6"
+  },
+  "jsnotepad01": {
+    "source": "bbb19c97f27c6441",
+    "text": "周五下午 4 点开会"
+  },
+  "jsnotepad02": {
+    "source": "93063743ae329ed8",
+    "text": "只有我点击保存按钮才保存。没点保存就关闭再打开时，显示上次保存的内容。"
+  },
+  "jsnotepad03": {
+    "source": "38a3ba2ac6156cc0",
+    "text": "仅在用户点击“保存”时保存。"
+  },
+  "jsnotepad04": {
+    "source": "c484884147964aa2",
+    "text": "以后每次修改都自动保存。即使没点保存就关掉，重新打开也要看到最后输入的内容。"
+  },
+  "jsnotepad05": {
+    "source": "ed736bee7f4de5a7",
+    "text": "每次修改后自动保存。"
+  },
+  "jsnotepad06": {
+    "source": "4d9234f64d1f7926",
+    "text": "先只保留重新打开时能看到已保存内容这条要求。什么时候保存，我再试试再定。"
+  },
+  "jsnotepad07": {
+    "source": "68635c6b12050638",
+    "text": "重新打开记事本后，就可以看到保存下来的笔记了。"
+  },
+  "jsnotepad08": {
+    "source": "38483cd0484195e7",
+    "text": "修改会议时间后重新打开"
+  },
+  "jsnotepad09": {
+    "source": "aa158552c9bac433",
+    "text": "已保存“{note}”。"
+  },
+  "jsnotepad10": {
+    "source": "1ab71cd094d1fd02",
+    "text": "改为“{note}”，不点击保存就重新打开。"
+  },
+  "jsnotepad11": {
+    "source": "02518268c3e6ad1c",
+    "text": "显示“{note}”。"
+  },
+  "jsnotepad12": {
+    "source": "042b108de2ce7843",
+    "text": "只改 project.yml，保留 A 和 B 的代码。"
+  },
+  "jsnotepad13": {
+    "source": "645684146f05f37c",
+    "text": "重新打开已保存的笔记"
+  },
+  "jsnotepad14": {
+    "source": "679951c63a4c5b87",
+    "text": "修改时间后的画面"
+  },
+  "jsnotepad15": {
+    "source": "364d8280007a7ab0",
+    "text": "修改后立即查看已保存的内容"
+  },
+  "jsnotepad16": {
+    "source": "f6c52112466ca147",
+    "text": "重新打开时的画面"
+  },
+  "jsnotepad17": {
+    "source": "fca89c32bafe8121",
+    "text": "您的更改尚未被保存。"
+  },
+  "jsnotepad18": {
+    "source": "6caa18a4e1c34815",
+    "text": "与保存的笔记相匹配。"
+  },
+  "jsnotepad19": {
+    "source": "1e54bce79e38297b",
+    "text": "这个版本还不能保存，所以笔记消失了。"
+  },
+  "jsnotepad20": {
+    "source": "8b9713e6705b65dd",
+    "text": "请先输入会议时间。"
+  },
+  "jsnotepad21": {
+    "source": "32602fee183c172d",
+    "text": "打开了最后保存的笔记。"
+  },
+  "jsnotepad22": {
+    "source": "654fe996db773fe4",
+    "text": "还没有保存的内容。重置后请先保存。"
+  },
+  "jsnotepad23": {
+    "source": "e466a7e9eddbeb24",
+    "text": "您保存的笔记仍然保存在这里。"
+  },
+  "jsnotepad24": {
+    "source": "0b5c00bddfd3964f",
+    "text": "已打开空白记事本。"
+  },
+  "jsnotepad25": {
+    "source": "4e049062cd0a0ff3",
+    "text": "笔记已保存。"
+  },
+  "jsnotepad26": {
+    "source": "34fd28312a3bfcf7",
+    "text": "已保存空白便签。"
+  },
+  "jsnotepad27": {
+    "source": "15ce73cf37de1b7b",
+    "text": "已保存"
+  },
+  "jsnotepad28": {
+    "source": "7be84f525536eeba",
+    "text": "（空）"
+  },
+  "jsnotepad29": {
+    "source": "2fe049de01aa7429",
+    "text": "兩個版本都保存了相同的文本。"
+  },
+  "jsnotepad30": {
+    "source": "0f03daca892f6f8a",
+    "text": "The text looks the same, but the saved notes are different. Open both of them again."
+  },
+  "jsnotepad31": {
+    "source": "55384c73d409c23e",
+    "text": "已保存 A 中显示的内容。"
+  },
+  "jsnotepad32": {
+    "source": "1e9657b04b61e9d6",
+    "text": "两者显示的是相同的文本。如果你在 A 状态下重新打开页面而不保存更改，会发生什么情况呢？"
+  },
+  "jsnotepad33": {
+    "source": "04608ec06fdba2f4",
+    "text": "A 保留了最后一次手动保存的内容，B 保留了最后一次修改的内容。"
+  },
+  "jsnotepad34": {
+    "source": "659bac1b91963dc2",
+    "text": "还没确定何时保存。最后两项只显示实际结果。"
+  },
+  "jsnotepad35": {
+    "source": "6005eea858b79a4b",
+    "text": "按照选定的规则，重新打开时应显示“{note}”。请对比 A 和 B 的最后一行。"
+  },
+  "jspixel01": {
+    "source": "91515f9862243a0c",
+    "text": "红色"
+  },
+  "jspixel02": {
+    "source": "ff334bb94e6c3983",
+    "text": "深红"
+  },
+  "jspixel03": {
+    "source": "abfa58fa6970af91",
+    "text": "黄色"
+  },
+  "jspixel04": {
+    "source": "04631d74f90fa591",
+    "text": "绿色"
+  },
+  "jspixel05": {
+    "source": "5751d675c232e47a",
+    "text": "蓝色"
+  },
+  "jspixel06": {
+    "source": "523e89d39cef8708",
+    "text": "墨色"
+  },
+  "jspixel07": {
+    "source": "d8ce7221b93e9fea",
+    "text": "橡皮擦"
+  },
+  "jspixel08": {
+    "source": "f8147603f36299c4",
+    "text": "以后每按一次 Undo，就把{unit}恢复成原来的颜色。Undo 后涂了其他格子，就不能再用 Redo 恢复之前的操作。"
+  },
+  "jspixel09": {
+    "source": "ffc297e18752347a",
+    "text": "最后修改的那一格"
+  },
+  "jspixel10": {
+    "source": "6158119b96a65db4",
+    "text": "最后一整笔"
+  },
+  "jspixel11": {
+    "source": "3ed81ce4ccd59651",
+    "text": "两种方式我再试一试。先别把编辑历史的规则或场景写进规范。"
+  },
+  "jspixel12": {
+    "source": "00da1ce082443a8b",
+    "text": "撤销后恢复红色的格数"
+  },
+  "jspixel13": {
+    "source": "8ddf0af384965f45",
+    "text": "Redo 后五格都变蓝了吗？"
+  },
+  "jspixel14": {
+    "source": "f6432a481aeb8d6a",
+    "text": "重新绘制后是否清空了重做记录？"
+  },
+  "jspixel15": {
+    "source": "2eb73fba696e2fe4",
+    "text": "是"
+  },
+  "jspixel16": {
+    "source": "9474acc7539b7e2c",
+    "text": "否"
+  },
+  "jspixel17": {
+    "source": "9e52339415ddb18f",
+    "text": "· 预期"
+  },
+  "jspixel18": {
+    "source": "a98f51efdfc6077b",
+    "text": "待定"
+  },
+  "jssky01": {
+    "source": "021ef454d28f8bbf",
+    "text": "准备起飞？"
+  },
+  "jssky02": {
+    "source": "46085d587539100c",
+    "text": "游戏结束"
+  },
+  "jssky03": {
+    "source": "77bc50f3dbd8b0a6",
+    "text": "点击继续"
+  },
+  "jssky04": {
+    "source": "3dbfc9669bb15ce5",
+    "text": "点击或按空格键"
+  },
+  "jssky05": {
+    "source": "150f775e0bc0e78f",
+    "text": "点击重试"
+  },
+  "jssky06": {
+    "source": "276516218c1cd127",
+    "text": "得分"
+  },
+  "jssky07": {
+    "source": "26fd40716d668b20",
+    "text": "· 最高"
+  },
+  "jssky08": {
+    "source": "c0128255dc47e432",
+    "text": "重新开始"
+  },
+  "jssky09": {
+    "source": "0223cff4cca04cba",
+    "text": "上升速度我再比较一下。先保留计分规则，别把上升速度写进规范。"
+  },
+  "jssky10": {
+    "source": "c1a19984f5c699de",
+    "text": "以后也保留 {version} 的手感。不管下降有多快，点击或按空格键后都要立刻以每秒 {speed} 单位上升。计分规则不变。"
+  },
+  "jssky11": {
+    "source": "8dce146bd5e6d822",
+    "text": "選擇一個提升速度以查看測試結果。"
+  },
+  "jssky12": {
+    "source": "d8f0a8a8e082ac3d",
+    "text": "预期"
+  },
+  "jssky13": {
+    "source": "8bfb4afcb29e40ef",
+    "text": "叠加"
+  },
+  "jssky14": {
+    "source": "d413c300b1b534f1",
+    "text": "以每秒 224 个单位的速度上升。尝试在每次敲击之间保持更长的间隔。"
+  },
+  "jssky15": {
+    "source": "4ab153e2fd9989e3",
+    "text": "每秒上升 165 单位。频繁点击可微调高度。"
+  },
+  "jstools01": {
+    "source": "468bfc8317edfdf0",
+    "text": "检查 Node.js · 20 或更高版本"
+  },
+  "jstrial01": {
+    "source": "8d28428d47a66f07",
+    "text": "回复邮件"
+  },
+  "jstrial02": {
+    "source": "9d4082fe6e7d4e8d",
+    "text": "代码审查"
+  },
+  "jstrial03": {
+    "source": "857cd8a0a6ce862c",
+    "text": "准备会议"
+  },
+  "jstrial04": {
+    "source": "43304d5921a7c670",
+    "text": "原版 B"
+  },
+  "jstrial05": {
+    "source": "b77bd12a368f2b7e",
+    "text": "完成检查"
+  },
+  "jstrial06": {
+    "source": "fa1e5fd3e74ac602",
+    "text": "两个列表的顺序仍然相同。"
+  },
+  "jstrial07": {
+    "source": "35edafc44e0378e7",
+    "text": "兩個列表都是匹配的。只需重新设置并检查第一個任務即可。"
+  },
+  "jstrial08": {
+    "source": "200722116b6851b1",
+    "text": "两个列表完成了相同的任务，只有 B 改变了顺序。"
+  },
+  "jstrial09": {
+    "source": "2fb929143c1d0bb9",
+    "text": "取消勾选“回复邮件”"
+  },
+  "jstrial10": {
+    "source": "f709c7b1b2b17401",
+    "text": "勾选“回复邮件”"
+  },
+  "jstrial11": {
+    "source": "eac516f37d66c492",
+    "text": "请保留已完成的任务，这样我就可以再次找到它们了。关于文本大小的设置，我会在之后再做决定。"
+  },
+  "jstrial12": {
+    "source": "d6420495e3f0c7c2",
+    "text": "请将已完成的任务移到未完成的任务下方，这样我就可以立即开始下一个任务了。文本大小的确定方式将在之后决定。"
+  },
+  "jstrial13": {
+    "source": "7cb69f333fa10970",
+    "text": "两个版本我再试试，先别把排序规则写进规范。"
+  },
+  "jstrial14": {
+    "source": "c6e9a293e1bcd892",
+    "text": "已添加规则与示例"
+  },
+  "jstrial15": {
+    "source": "7d66a6056754330f",
+    "text": "未决定"
+  },
+  "jstrial16": {
+    "source": "460541e0fae0ead9",
+    "text": "{version} 版符合选定的顺序。文字大小和颜色仍未确定。"
+  },
+  "jstrial17": {
+    "source": "9798a4fcaaf4373c",
+    "text": "排序方式未定。这里只显示两个版本的结果。"
+  },
+  "jstutorial01": {
+    "source": "08030927f23013bc",
+    "text": "项目名称"
+  },
+  "jstutorial02": {
+    "source": "792a4e6d237387fe",
+    "text": "项目或功能目标"
+  },
+  "jstutorial03": {
+    "source": "1dd65ac23d464c7e",
+    "text": "用于构建的功能"
+  },
+  "jstutorial04": {
+    "source": "2480478e2baa272c",
+    "text": "功能或场景的名称"
+  },
+  "jstutorial05": {
+    "source": "c65f991fca694588",
+    "text": "必需的行为和限制条件"
+  },
+  "jstutorial06": {
+    "source": "f6fe8948a582b39b",
+    "text": "输入和预期结果配对的示例"
+  },
+  "jstutorial07": {
+    "source": "90043ef08d022bd3",
+    "text": "测试输入"
+  },
+  "jstutorial08": {
+    "source": "5ecb5eadf9f23f77",
+    "text": "对应的预期结果"
+  },
+  "jstutorial09": {
+    "source": "0179673360d30248",
+    "text": "用于检查行为的场景"
+  },
+  "jstutorial10": {
+    "source": "c34f8fb438610b09",
+    "text": "初始状态或条件"
+  },
+  "jstutorial11": {
+    "source": "fd32da8a5a70a0e3",
+    "text": "用户操作或事件"
+  },
+  "jstutorial12": {
+    "source": "aa3fa536878e9239",
+    "text": "可观测结果"
+  },
+  "jstutorial13": {
+    "source": "71424f2128d5136a",
+    "text": "<div class=\"between\"><b>此规范中的字段</b><a href=\"spec.html#yaml-fields\">YAML 字段参考 →</a></div><dl></dl>"
+  },
+  "jstutorial14": {
+    "source": "65289d01ddb4d4f3",
+    "text": "在这里，<code>items</code> 列表包含了初始的任务，而 <code>done</code> 列表则包含了已经完成的任务。"
+  },
+  "jstutorial15": {
+    "source": "b49d2cb5e7cdba10",
+    "text": "在游戏中，<code>gates</code> 表示猫咪所经过的障碍物数量。"
+  },
+  "jswalk01": {
+    "source": "4e19f4c5fe318799",
+    "text": "已添加规则与案例"
+  }
+}

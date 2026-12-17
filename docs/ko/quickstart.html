@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Quickstart · 메모장 만들기 · Kimjang</title>
+<meta name="description" content="웹 메모장에서 수동 저장과 자동 저장을 비교하고, 선택한 동작을 명세에 기록해 두 버전을 검증합니다.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/notepad.css">
+<script defer src="assets/notepad.js"></script>
+<script defer src="assets/tutorial.js"></script>
+<link rel="alternate" hreflang="en" href="../en/quickstart.html">
+<link rel="alternate" hreflang="ko" href="../ko/quickstart.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/quickstart.html">
+<link rel="alternate" hreflang="ja" href="../ja/quickstart.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/quickstart.html">
+<link rel="alternate" hreflang="es" href="../es/quickstart.html">
+<link rel="alternate" hreflang="ru" href="../ru/quickstart.html">
+<link rel="alternate" hreflang="fr" href="../fr/quickstart.html">
+<link rel="alternate" hreflang="de" href="../de/quickstart.html">
+<link rel="alternate" hreflang="x-default" href="../en/quickstart.html">
+</head>
+<body>
+<a href="#article" class="skip">본문으로 건너뛰기</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang 명세 v0.1">v0.1</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/quickstart.html">English</option><option value="ko" lang="ko" data-page="../ko/quickstart.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/quickstart.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/quickstart.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/quickstart.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/quickstart.html">Español</option><option value="ru" lang="ru" data-page="../ru/quickstart.html">Русский</option><option value="fr" lang="fr" data-page="../fr/quickstart.html">Français</option><option value="de" lang="de" data-page="../de/quickstart.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="문서 목차">
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html" aria-current="page">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI 코딩과 명세의 역할</a>
+<a href="concepts.html#iteration">점진적 개발과 피드백</a>
+<a href="concepts.html#markdown-and-yaml">Markdown과 YAML</a>
+<a href="concepts.html#maturity">명세 성숙도와 구현 검증</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">전체 예제</a>
+<a href="tasks.html">오늘 할 일</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">픽셀 그림판</a>
+<a href="grove.html">새싹 서바이벌</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">outputs 폴더와 버전 관리</a>
+<a href="guides.html#compare">여러 버전 비교하기</a>
+<a href="guides.html#existing">기존 프로젝트에 적용하기</a>
+<a href="guides.html#handoff">새 대화에서 이어서 개발하기</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">project.yml 구조</a>
+<a href="spec.html#maturity">기능별 명세 성숙도</a>
+<a href="spec.html#yaml-fields">YAML 필드별 작성 방법</a>
+<a href="spec.html#files">파일 분리와 참조</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay notepad-guide">
+<div class="intro">
+<h1>메모장을 첫 프로젝트로 만들어 봅시다.</h1>
+<p>일을 하다 보면 전화번호나 약속 시간을 급히 받아 적어야 할 때가 있지요. 그럴 때 브라우저에서 바로 열어 쓸 메모장을 하나 만든다면 어떤 모습이 좋을까요?</p>
+<img class="notepad-vision" src="../assets/notepad/vision.webp" width="1740" height="696" alt="노트북 앞에 앉은 사람이 줄이 그어진 종이처럼 생긴 메모장을 상상하는 모습">
+</div>
+
+<section id="requirements" class="requirements" aria-label="직접 개발할 때 필요한 도구">
+<span class="tag" lang="en">Requirements</span>
+<p>내 프로젝트에서 직접 개발하려면 <a href="installation.html#skills">Kimjang Skill</a>과 <a href="installation.html#runtime">Node.js 또는 Python</a>을 준비해 주세요.</p>
+</section>
+
+<section id="generate">
+<div class="sketch-step">
+  <div><div class="tag">01　/　Generate · 첫 구현</div>
+    <h2>우선 한 줄만 적어 볼까요?</h2>
+    <p>지금 떠오르는 건 커서가 깜빡이는 빈 화면 하나입니다. 창을 열자마자 글을 적을 수 있으면 충분할 것 같으니, 우선 AI에게 이렇게 부탁해 봅시다.</p>
+  </div>
+  <img src="../assets/notepad/generate.webp" width="600" height="400" alt="메모장에 연필로 첫 줄을 적는 스케치">
+</div>
+<div class="agent-prompt"><blockquote>브라우저에서 쓸 수 있는 간단한 메모장을 만들어 줘.</blockquote></div>
+<p>AI가 만든 첫 메모장에 이번 주 회의 일정을 적어 봅시다. <strong>금요일 오후 3시 회의</strong>라고 입력한 뒤 <strong>메모장 다시 열기</strong>를 눌러 보세요.</p>
+<div class="pad-demo" id="first-note">
+  <div class="pad-head"><label for="first-text">첫 메모장</label><span>이 페이지의 예제는 새로고침하면 초기화됩니다.</span><button class="clear" type="button" id="sample-note">예시 입력</button></div>
+  <textarea id="first-text" rows="2" placeholder="여기에 회의 시간을 적어 보세요." autocomplete="off"></textarea>
+  <div class="pad-bar"><output role="status">아직 적은 내용이 없습니다.</output><button class="button" type="button" data-reopen>메모장 다시 열기</button></div>
+</div>
+<p>다시 열어 보니 빈 화면입니다. 회의 시간을 잊지 않으려고 적어 뒀는데, 창을 닫으면 메모도 사라지네요.</p>
+</section>
+
+<section id="evolve">
+<div class="sketch-step">
+  <div><div class="tag">02　/　Evolve · 저장 기능 추가</div>
+    <h2>이번에는 저장 버튼을 달아 봅시다.</h2>
+    <p>내일도 회의 시간을 확인할 수 있도록 메모를 저장해 둬야겠습니다. 가장 먼저 떠오르는 방법은 글을 다 쓰고 저장 버튼을 누르는 겁니다.</p>
+  </div>
+  <img src="../assets/notepad/save.webp" width="600" height="400" alt="메모장에 새로 생긴 저장 버튼을 누르는 모습">
+</div>
+<div class="agent-prompt"><blockquote>처음 만든 메모장은 남겨 두고, 저장 버튼이 있는 버전도 하나 만들어 줘. 버튼을 누를 때만 저장하고, 같은 브라우저에서 다시 열면 마지막으로 저장한 메모가 보이게 해 줘.</blockquote></div>
+<p>아까 사라진 메모를 다시 적어 두었습니다. 이번에는 <strong>저장</strong>을 먼저 누르고 메모장을 다시 열어 보세요.</p>
+<div class="pad-demo" id="saved-note">
+  <div class="pad-head"><label for="saved-text">저장 기능을 추가한 메모장</label><button class="clear" type="button" data-reset>↺ 초기화</button></div>
+  <textarea id="saved-text" rows="2" autocomplete="off">금요일 오후 3시 회의</textarea>
+  <div class="pad-bar"><output role="status">아직 저장하지 않았습니다.</output><button class="button" type="button" data-save>저장</button><button class="capture" type="button" data-reopen>메모장 다시 열기</button></div>
+</div>
+<p>이제 다시 열어도 회의 시간이 보입니다. 그런데 잠시 후 회의가 한 시간 미뤄졌다는 연락이 왔습니다. 3시를 4시로 고친 뒤, 깜빡하고 저장을 안 한 채 창을 닫으면 어떻게 될까요?</p>
+</section>
+
+<section id="compare">
+<div class="sketch-step">
+  <div><div class="tag">03　/　Multiple Outputs · 두 버전 비교</div>
+    <h2>매번 저장 버튼을 눌러야 할까요?</h2>
+    <p>글을 쓸 때마다 자동으로 저장하면 깜빡할 일이 없습니다. 다만 실수로 지운 내용도 그대로 사라지겠죠. 어느 쪽이 나을지 두 버전을 직접 써 보고 정해 봅시다.</p>
+  </div>
+  <img src="../assets/notepad/compare.webp" width="600" height="400" alt="저장 버튼이 있는 메모장과 글을 쓰는 즉시 저장되는 메모장">
+</div>
+<div class="agent-prompt"><blockquote>지금 만든 수동 저장 버전을 A로 두고, 글을 쓸 때마다 자동으로 저장되는 B도 만들어 줘. B에는 저장 버튼이 필요 없어. 두 버전의 메모는 따로 저장해 줘.</blockquote></div>
+<p>비교하기 쉽도록 한쪽만 고쳐도 양쪽에 같은 내용이 입력되게 해 두었습니다. 저장은 각각 따로 합니다. <strong>두 메모를 4시로 변경</strong>을 누른 뒤, A에서 따로 저장하지 말고 <strong>두 메모장 다시 열기</strong>를 눌러 보세요.</p>
+<div class="pad-comparison" id="pair-notes">
+  <div class="pair">
+    <div class="pad-demo" id="manual-note">
+      <div class="pad-head"><label for="manual-text">A · 수동 저장</label><button type="button" class="button" data-save>저장</button></div>
+      <textarea id="manual-text" rows="2" autocomplete="off"></textarea>
+      <div class="pad-bar"><span data-stored></span></div>
+    </div>
+    <div class="pad-demo" id="auto-note">
+      <div class="pad-head"><label for="auto-text">B · 자동 저장</label><span>입력 즉시 저장</span></div>
+      <textarea id="auto-text" rows="2" autocomplete="off"></textarea>
+      <div class="pad-bar"><span data-stored></span></div>
+    </div>
+  </div>
+  <div class="pad-tools"><button class="capture" type="button" id="reschedule">두 메모를 4시로 변경</button><button class="button" type="button" id="reopen-pair">두 메모장 다시 열기</button><button class="clear" type="button" data-reset>↺ 초기화</button></div>
+  <output role="status">두 버전에 같은 일정이 저장돼 있습니다.</output>
+</div>
+<p>A에는 마지막으로 저장한 3시가, B에는 방금 고친 4시가 남습니다. 이번에는 초기화한 뒤 똑같이 시간을 바꾸고 A에서 저장을 눌러 보세요. 다시 열면 둘 다 4시가 보입니다.</p>
+</section>
+
+<section id="capture">
+<div class="sketch-step">
+  <div><div class="tag">04　/　Capture · 명세에 반영</div>
+    <h2>어느 쪽이 더 편하셨나요?</h2>
+    <p>실수로 고친 내용을 버릴 수 있는 게 좋았다면 수동 저장을, 마지막으로 쓴 내용이 남는 게 좋았다면 자동 저장을 골라 보세요. 아직 잘 모르겠다면 결정을 미뤄도 됩니다.</p>
+  </div>
+  <img src="../assets/notepad/capture.webp" width="600" height="400" alt="메모장을 써 보고 결정한 내용을 명세에 옮겨 적는 모습">
+</div>
+<div class="pad-choices" role="group" aria-label="다음 버전에도 유지할 저장 방식">
+  <button class="capture" type="button" data-policy="manual" aria-pressed="false">A · 수동 저장</button>
+  <button class="capture" type="button" data-policy="auto" aria-pressed="true">B · 자동 저장</button>
+  <button class="capture" type="button" data-policy="open" aria-pressed="false">결정 보류</button>
+</div>
+<p>다음에 AI가 메모장을 고칠 때도 지켜야 할 내용을 명세에 남겨 봅시다. 결정을 미뤘다면 두 버전에서 공통으로 필요한 기능만 남깁니다.</p>
+<div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
+<p>AI는 합의한 내용을 <code>project.yml</code>에 적어 둡니다. 위에서 저장 방식을 바꿔 가며 <strong>저장 버튼을 누르지 않고 창을 닫았을 때</strong> 몇 시가 보여야 하는지 살펴보세요.</p>
+<div class="code"><div>project.yml · 메모장<button data-copy>복사</button></div><pre id="chosen"></pre></div>
+</section>
+
+<section id="verify">
+<div class="sketch-step">
+  <div><div class="tag">05　/　Verify · 구현 검증</div>
+    <h2>이제 제대로 저장되는지 확인해 봅시다.</h2>
+    <p>회의 시간을 고친 직후에는 두 메모장에 똑같이 4시라고 적혀 있습니다. 실제로 몇 시로 저장됐는지는 메모장을 닫았다가 다시 열어 봐야 알 수 있습니다.</p>
+  </div>
+  <img src="../assets/notepad/verify.webp" width="600" height="400" alt="메모장을 다시 열고 저장된 내용을 돋보기로 확인하는 모습">
+</div>
+<div class="agent-prompt"><blockquote>A와 B에 ‘금요일 오후 3시 회의’를 저장하고 3시를 4시로 고쳐 봐. 저장 버튼을 누르지 않고 다시 열면 각각 몇 시로 나와? project.yml에 적은 대로 동작하는지 확인만 해 줘.</blockquote></div>
+<p>아래는 두 버전에서 같은 테스트를 실행한 결과입니다. 직접 쓰신 메모는 그대로 두고, 테스트용 메모로 확인했습니다.</p>
+<div id="checks" aria-live="polite">
+  <table class="reference-grid">
+    <thead><tr><th scope="col">검사 항목</th><th scope="col">기대 결과</th><th scope="col">A · 수동 저장</th><th scope="col">B · 자동 저장</th></tr></thead>
+    <tbody id="test-rows"></tbody>
+  </table>
+  <p id="note-verdict"></p>
+</div>
+<p><a href="#capture">저장 방식을 바꿔서</a> 다시 비교해 보세요. 두 메모장의 코드는 그대로인데, 어떤 동작을 원하느냐에 따라 테스트를 통과하는 쪽이 달라집니다.</p>
+<p>처음에 떠올린 건 글을 적을 수 있는 빈 화면이었습니다. 막상 써 보니 저장 기능이 필요했고, 회의 시간을 고쳐 보고 나서야 언제 저장하느냐도 중요하다는 걸 알았습니다. 이렇게 <strong>직접 써 보며 알아낸 요구사항을 다음 버전에도 남기는 일</strong>이 Kimjang의 핵심입니다.</p>
+</section>
+</article>
+<!-- pager -->
+<div class="next"><a href="installation.html">← Installation</a><a href="concepts.html">Concepts →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">맨 위로 ↑</a></div></footer>
+</body>
+</html>

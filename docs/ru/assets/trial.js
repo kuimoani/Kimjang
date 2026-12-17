@@ -1,0 +1,67 @@
+'use strict';
+const tasks=['Ответить на письмо','Проверить код','Подготовить встречу'];
+const done=new Set();
+const versions={
+  A: items=>items.slice(),
+  B: (items,complete)=>items.filter(x=>!complete.has(x)).concat(items.filter(x=>complete.has(x)))
+};
+function renderList(){
+  const checks=[];
+  for(const [label,id,key] of [['A','a','A'],['B','b','B'],['Исходная B','original','B'],['B.1','larger','B']]){
+    const list=el('todo-'+id);
+    const focused=list.contains(document.activeElement)?document.activeElement.value:null;
+    list.replaceChildren();
+    for(const name of versions[key](tasks,done)){
+      const line=document.createElement('label'), input=document.createElement('input');
+      input.type='checkbox';
+      input.value=name;
+      input.checked=done.has(name);
+      input.setAttribute('aria-label',label+' · '+name);
+      input.onchange=()=>toggle(name);
+      const span=document.createElement('span');
+      span.textContent=name;
+      line.append(input,span);
+      list.append(line);
+      if(name===focused)input.focus({preventScroll:true});
+    }
+    const boxes=[...list.querySelectorAll('input')];
+    const pass=boxes.length===tasks.length&&tasks.every(task=>boxes.some(box=>box.value===task&&box.checked===done.has(task)));
+    if(label===key)checks.push(key+(pass?' ✓ PASS':' × FAIL'));
+  }
+  el('baseline').textContent='Проверка выполнения задач　'+checks.join('　·　');
+  el('observation').textContent=done.size===0?'Порядок в обоих списках пока одинаковый.':versions.B(tasks,done).join()===tasks.join()?'Оба списка совпадают. Необходимо сбросить настройки и проверить только первый пункт.':'Выполнены одни и те же задачи. Порядок изменился только в B.';
+  el('toggle').textContent=done.has(tasks[0])?'Снять отметку «Ответить на письмо»':'Отметить «Ответить на письмо»';
+}
+function toggle(name){if(done.has(name))done.delete(name);else done.add(name);renderList()}
+el('toggle').onclick=()=>toggle(tasks[0]);
+el('reset').onclick=()=>{done.clear();renderList()};
+const decisions={
+  A:{rule:'Keep completed tasks in their original positions.',expected:['Ответить на письмо','Проверить код','Подготовить встречу']},
+  B:{rule:'Move completed tasks below unfinished tasks.',expected:['Проверить код','Подготовить встречу','Ответить на письмо']}
+};
+function choose(key){
+  document.querySelectorAll('[data-rule]').forEach(b=>b.setAttribute('aria-pressed',String(key===b.dataset.rule)));
+  const selected=decisions[key];
+  el('decision-request').textContent=key==='A'
+    ? 'Сохраните завершенные задачи в том виде, в котором они находятся, чтобы можно было снова их найти. Размер текста я решу позже.'
+    : key==='B'
+      ? 'Переместите завершенные задачи под задачи, которые еще не выполнены. Таким образом я смогу сразу начать выполнение следующей задачи. Размер текста я решу позже.'
+      : 'Я буду продолжать пробовать обе версии. Пока не добавляйте правила порядка расположения элементов.';
+  const base=el('base').textContent.trimEnd();
+  el('stage').textContent=selected?'Добавлены правила и примеры.':'Не решено';
+  el('chosen').textContent=base+(selected?'\n    rules:\n      - '+selected.rule+'\n    examples:\n      - input:\n          items: ['+tasks.join(', ')+']\n          done: ['+tasks[0]+']\n        expected: ['+selected.expected.join(', ')+']':'');
+  el('reports').replaceChildren();
+  for(const [label,fn] of Object.entries(versions)){
+    const row=document.createElement('div'), status=document.createElement('b');
+    const actual=fn(tasks,new Set(['Ответить на письмо']));
+    const pass=selected&&actual.length===selected.expected.length&&actual.every((x,i)=>x===selected.expected[i]);
+    status.className=selected?(pass?'pass':'fail'):'';
+    status.textContent=selected?(pass?'✓ PASS':'× FAIL'):'Не решено';
+    row.append(label+'　'+actual.join(' → '),status);
+    el('reports').append(row);
+  }
+  el('verdict').textContent=selected?'Версия {version} соответствует выбранному порядку. Размер и цвет текста пока не определены.'.replace('{version}',key):'Пока нет правил определения порядка расположения элементов. Сравните два возможных варианта.';
+}
+document.querySelectorAll('[data-rule]').forEach(btn=>btn.onclick=()=>choose(btn.dataset.rule));
+renderList();
+choose('B');

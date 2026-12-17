@@ -1,0 +1,120 @@
+.doc-body .notepad-guide .intro {padding-bottom:14px;border-bottom:0}
+.notepad-vision {
+  display:block;
+  width:760px;
+  height:auto;
+  margin:14px auto 0;
+  mix-blend-mode:multiply;
+}
+.doc-body .notepad-guide .requirements {
+  display:flex;
+  align-items:center;
+  gap:20px;
+  padding:14px 0;
+  border-block:1px solid var(--line);
+}
+.doc-body .notepad-guide .requirements .tag,
+.doc-body .notepad-guide .requirements p {margin:0}
+.doc-body .notepad-guide .requirements p {font-size:16px}
+.doc-body .notepad-guide .requirements+section {margin-top:0;border-top:0;padding-top:28px}
+.sketch-step {
+  display:grid;
+  grid-template-columns:1fr 216px;
+  gap:26px;
+  align-items:center;
+  margin-bottom:18px;
+}
+.sketch-step img {width:100%;height:auto;mix-blend-mode:multiply}
+.notepad-vision, .sketch-step img {
+  mask-image:linear-gradient(to right, transparent, #000 5% 95%, transparent),
+             linear-gradient(transparent, #000 4% 96%, transparent);
+  mask-composite:intersect;
+}
+.doc-body .notepad-guide .sketch-step .tag {margin-bottom:12px}
+.doc-body .notepad-guide .sketch-step h2 {margin:0 0 10px}
+.doc-body .notepad-guide .sketch-step p {margin:0}
+
+/* The paper editors are interactive, separate from the agent commands. */
+.pad-demo {
+  margin:22px 0;
+  min-width:0;
+  overflow:hidden;
+  background:#fffdf4;
+  border:1px solid #c6cdb8;
+  border-radius:14px;
+  box-shadow:0 3px 0 #17392f0a;
+}
+.pad-head,.pad-bar,.pad-tools,.pad-choices {
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.pad-head {
+  justify-content:space-between;
+  background:#fce7ae;
+  border-bottom:1px solid #e4cea0;
+  min-height:58px;
+  padding:10px 20px;
+}
+.pad-head label {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-size:17px;
+  font-weight:750;
+  cursor:text;
+}
+.pad-head label::before {
+  content:"";
+  width:15px;
+  height:18px;
+  border:2px solid #495133;
+  border-radius:3px;
+  background:linear-gradient(#495133,#495133) 3px 5px/9px 2px no-repeat,
+             linear-gradient(#495133,#495133) 3px 10px/6px 2px no-repeat;
+}
+.pad-head span {font-size:14px;color:#5a502c}
+.pad-head button.clear {color:#414421;font-weight:600}
+.pad-demo textarea {
+  display:block;
+  width:100%;
+  min-height:109px;
+  height:109px;
+  padding:15px 22px 14px 43px;
+  font:500 20px/38px "Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  letter-spacing:-.03em;
+  background:linear-gradient(90deg,transparent 27px,#ed9b8180 27px 28px,transparent 28px),
+             repeating-linear-gradient(to bottom,transparent 0 37px,#dddcc6 37px 38px) 0 15px;
+  color:#173b30;
+  border:0;
+  border-radius:0;
+  resize:vertical;
+}
+.pad-demo textarea::placeholder {font-size:17px;color:#717764}
+.pad-demo textarea:focus {outline:2px solid var(--green);outline-offset:-2px}
+.pad-demo :is(.button,.capture) {padding:7px 15px;font-size:15px}
+.pad-bar {
+  font-size:15px;
+  min-height:53px;
+  padding:12px 19px;
+  border-top:1px solid #dbddcb;
+  background:#fffefb;
+  color:#355743;
+}
+.pad-bar output {flex:1}
+.pad-bar [data-stored] {display:block;white-space:pre-wrap;overflow-wrap:anywhere;max-height:95px;overflow:auto;max-width:100%}
+.pad-comparison {margin:24px 0;padding:20px;border-radius:16px;border:1px solid var(--line);background:#f0f3e7}
+.pad-comparison .pad-demo {margin:0}
+.pad-comparison .pad-head {min-height:62px}
+.pad-tools {margin:20px 0 13px}
+.pad-tools .clear {margin-left:auto}
+.pad-comparison output {display:block;color:#30533f;font-size:16px}
+.pad-choices {margin:20px 0}
+.pad-choices button[aria-pressed=true] {gap:10px}
+.pad-choices button[aria-pressed=true]::before {content:"✓";color:#b6edb0}
+.notepad-guide .reference-grid {table-layout:fixed;margin-bottom:14px}
+.notepad-guide .reference-grid th:first-child {width:23%}
+.notepad-guide .reference-grid tbody th {background:#f2f2e8;font-weight:600}
+.notepad-guide .reference-grid td {font-size:15px;vertical-align:bottom}
+.notepad-guide .reference-grid td span {display:block;font:700 14px/1.7 var(--mono)}
+.notepad-guide #note-verdict {font-size:16px;color:var(--muted);margin:12px 0}

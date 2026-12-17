@@ -1,0 +1,162 @@
+project: Kimjang
+desc: An open-source ecosystem where people and AI develop software together by trying different implementations of a shared specification.
+
+rules:
+  - The current YAML is the single source of truth for agreed requirements. Each output preserves its own implementation details.
+  - Preserve agreed behavior across changes of implementation, programming language or AI model. Check replacements against the same agreed cases and examples.
+  - Respect the user's goals, rules and constraints. Let the agent choose unspecified details.
+  - Record only the behavior the user selects. Keep other choices provisional.
+  - People can build, use and stop at a satisfactory implementation at any maturity level.
+  - Write maturity labels in full as Level 0, Level 1 and Level 2 in human-readable messages, documentation and interfaces. Keep the JSON level numeric.
+  - Write project artifacts, examples and tool messages in English by default.
+
+features:
+  - name: YAML specification
+    desc: Start with one sentence and refine the same feature over time.
+    file: design/spec.yml
+
+  - name: Project navigation
+    desc: Read the overview before exploring relevant features.
+    file: design/navigation.yml
+
+  - name: kjlint
+    desc: Help people and agents identify the next useful improvement.
+    rules:
+      - Infer maturity per feature without requiring a declared level.
+      - In v0.1, use Level 0 for no rules, Level 1 for rules without a complete case or example, and Level 2 for rules with at least one complete case or example.
+      - A valid specification can pass without a target at any level. An unmet target fails that check and leaves implementation available.
+      - Report specification maturity separately from implementation test results. A passing lint check cannot establish correctness or user acceptance.
+      - For an unmet target, report the location, missing condition and suggested fix.
+      - Award a level only when its checks pass.
+      - Validate YAML and JSON Schema and provide human-readable diagnostics and a JSON report.
+      - Provide independent Python and Node.js implementations with the same maturity rules.
+      - Color maturity labels, diagnostics and pass or fail results in the terminal and in the Tools page examples. Preserve plain JSON output.
+    cases:
+      - name: A feature with only a name
+        given: A named feature has no rules or cases.
+        when: Run the linter without a target.
+        then: Validation succeeds and reports Level 0.
+      - name: A case in progress
+        given: A feature has one rule and one case with no expected result.
+        when: Run the linter with the case target.
+        then: Report Level 1 and explain that a complete case is needed.
+      - name: Features at different levels
+        given: Search has a rule and a complete example. Sort has only a name.
+        when: Check the document without a target.
+        then: Pass with Search at Level 2 and Sort at Level 0.
+
+  - name: Agent workflow
+    desc: Preserve agreed behavior across different models.
+    rules:
+      - Users can request changes in natural language without editing YAML every time.
+      - When a request and an existing rule conflict and the intended change is unclear, show both outcomes for the same input and defer only the disputed choice.
+      - Start with a desired feature, build it, use it and improve it repeatedly. Capture decisions as they become clear through use.
+      - Use the Kimjang Skill for user-wide and project-scoped installations. Let the agent run kjlint after specification changes.
+      - Ship Kimjang Skill v0.1 as kimjang with one shared SKILL.md and five references for Codex and Claude Code. Keep installation paths and invocation syntax specific to each agent.
+      - Delegate verification to one independent subagent when supported and allowed. If delegation is unavailable or incomplete, run the remaining checks in the current agent.
+      - Before changing a user workflow, describe the trade-off and ask which behavior to implement unless already specified.
+      - After users try the result, confirm any remaining choices about what to preserve. Apply the Capture rules regardless of lint status.
+    cases:
+      - name: Choosing how to display completed tasks
+        given: The specification passes lint and does not specify where to display completed tasks.
+        when: The agent proposes moving completed items to the bottom.
+        then: Ask about ordering before changing it. After the user tries it, confirm which behavior belongs in the shared rules.
+    features:
+      - name: Implementation verification
+        desc: Verify each requested output after Generate or Evolve and on explicit verification requests.
+        rules:
+          - Check every applicable Rule, Case and Example for each version against the current YAML. Keep separate evidence for distinct behaviors.
+          - Run automated tests against the actual implementation. Use the specified inputs and expected outcomes, including boundary cases. Verify observable effects directly.
+          - Report expected and observed results with evidence per item. PASS requires a successful check, FAIL an observed mismatch, and NOT TESTED an explanation of what could not be checked.
+          - Keep features with no agreed criteria separate from missed tests. A lint pass does not waive any check.
+          - During implementation, fix confirmed violations in scope and rerun failed and related tests. Preserve the agreed behavior. Ask only about new decisions.
+          - For verification alone, leave the implementation and specification unchanged.
+        cases:
+          - name: Independent checks
+            given: A player must show the selected item and play its sound.
+            when: The title is correct but the environment cannot observe audio.
+            then: Report PASS for the title and NOT TESTED for sound with the reason. A confirmed lack of playback is a failure.
+          - name: Repair during implementation
+            given: The specification requires the original order of search results.
+            when: A test of a new build shows the right matches in the wrong order.
+            then: Fix the ordering and rerun the matching and ordering checks against the same requirements.
+          - name: Verify an existing output
+            given: The user requests a verification report only.
+            when: A case fails in one of two versions.
+            then: Report the mismatch for that version. Leave both implementations and the specification intact.
+      - name: Claude Code Skill
+        rules:
+          - Support Generate, Evolve and Capture with kjlint.
+      - name: Codex Skill
+        rules:
+          - Support specification authoring, Generate, Evolve and Capture. Check changes with kjlint.
+      - name: Skill distribution
+        rules:
+          - Package the same Skill and bundled kjlint for direct installation and as Codex and Claude Code plugins. Generate the plugin archives without installing or publishing them.
+          - Check for a compatible kjlint runtime on first use. Prefer the bundled CLI with Node.js 20 or later. Support Python 3.10 or later with the packaged requirements.
+          - If neither runtime is ready, explain how to enable linting. Do not install dependencies automatically or block prototyping.
+        cases:
+          - name: Missing runtime
+            given: Neither a compatible Node.js nor a configured Python environment is available.
+            when: A user asks the agent to check project.yml.
+            then: Explain the setup options and report the check as NOT TESTED.
+
+  - name: Implementation and experiments
+    desc: Use working implementations to discover requirements. Users can repeat Generate, Evolve and Capture as needed.
+    rules:
+      - Keep implementation results separate from the requirements. Report what each output actually did against the agreed expectations and identify untested behavior.
+    features:
+      - name: Generate
+        rules:
+          - Generate and compare multiple implementations of the same specification.
+          - When comparing a specific behavior, use the same inputs and keep unrelated conditions stable.
+        cases:
+          - name: Isolate one difference
+            given: A player is comparing two lift speeds in a one-tap game.
+            when: Generate the two trials.
+            then: Keep the course and gravity identical so the player can compare the effect of lift speed.
+      - name: Evolve
+        rules:
+          - Allow each implementation to evolve independently. Preserve earlier outputs.
+          - Start from the selected version and preserve unrelated behavior. Support further branches from any retained version.
+        cases:
+          - name: Branch from a selected output
+            given: A and B implement the same feature. The user chooses B for another experiment.
+            when: The user asks to compare two changes to B's ordering.
+            then: Keep A and B available. Both trials retain the rest of B's behavior and leave the shared ordering rule unchanged.
+      - name: Capture
+        desc: Preserve decisions so another developer or agent can reproduce them without guessing.
+        rules:
+          - Record a clear requirement with a clear scope in the relevant feature without asking for a separate Capture request.
+          - Skip questions and new rules for ordinary details that already follow from the request without guessing.
+          - For a distinctive behavior or an unclear scope, ask what to preserve before recording it unless the user has already made that decision explicit.
+          - Keep experiments local to the selected output. Leave undecided behavior open.
+          - Selecting a base version does not make its details mandatory across versions.
+          - Update the existing rule when a decision changes. Favor clarity and readability over a short specification.
+        cases:
+          - name: Explicit requirement
+            given: The site has no rule for external links.
+            when: The user asks for all external links to open in a new tab.
+            then: Record that rule for the site without asking again. Leave internal navigation unchanged.
+          - name: Ordinary detail
+            given: The user wants a table of contents linked to each section.
+            when: The agent chooses names for the HTML anchors.
+            then: Choose the names locally without asking or adding a naming rule.
+          - name: Distinctive behavior
+            given: Version B moves completed tasks to the bottom and dims them.
+            when: The user likes B but has not said which changes should carry over.
+            then: Ask about position and appearance. If the user confirms only dimming, record only dimming.
+          - name: Trial
+            given: The user is comparing designs.
+            when: The user wants to try a blue background in B for now.
+            then: Change only B and leave the shared specification unchanged.
+
+  - name: Tool ecosystem
+    desc: Anyone can build tools around the published YAML structure and improve them independently.
+    rules:
+      - The specification describes desired behavior. Agents generate and evolve implementations, kjlint checks specifications, and tests check each implementation.
+      - Allow independent tools and agent integrations to evolve on their own release schedules and identify the specification version they support.
+
+  - name: GitHub Pages
+    desc: Explain how software engineers can discover and preserve requirements while working with AI coding agents.
+    file: design/pages.yml

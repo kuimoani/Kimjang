@@ -1,0 +1,67 @@
+'use strict';
+const tasks=['回复邮件','代码审查','准备会议'];
+const done=new Set();
+const versions={
+  A: items=>items.slice(),
+  B: (items,complete)=>items.filter(x=>!complete.has(x)).concat(items.filter(x=>complete.has(x)))
+};
+function renderList(){
+  const checks=[];
+  for(const [label,id,key] of [['A','a','A'],['B','b','B'],['原版 B','original','B'],['B.1','larger','B']]){
+    const list=el('todo-'+id);
+    const focused=list.contains(document.activeElement)?document.activeElement.value:null;
+    list.replaceChildren();
+    for(const name of versions[key](tasks,done)){
+      const line=document.createElement('label'), input=document.createElement('input');
+      input.type='checkbox';
+      input.value=name;
+      input.checked=done.has(name);
+      input.setAttribute('aria-label',label+' · '+name);
+      input.onchange=()=>toggle(name);
+      const span=document.createElement('span');
+      span.textContent=name;
+      line.append(input,span);
+      list.append(line);
+      if(name===focused)input.focus({preventScroll:true});
+    }
+    const boxes=[...list.querySelectorAll('input')];
+    const pass=boxes.length===tasks.length&&tasks.every(task=>boxes.some(box=>box.value===task&&box.checked===done.has(task)));
+    if(label===key)checks.push(key+(pass?' ✓ PASS':' × FAIL'));
+  }
+  el('baseline').textContent='完成检查　'+checks.join('　·　');
+  el('observation').textContent=done.size===0?'两个列表的顺序仍然相同。':versions.B(tasks,done).join()===tasks.join()?'兩個列表都是匹配的。只需重新设置并检查第一個任務即可。':'两个列表完成了相同的任务，只有 B 改变了顺序。';
+  el('toggle').textContent=done.has(tasks[0])?'取消勾选“回复邮件”':'勾选“回复邮件”';
+}
+function toggle(name){if(done.has(name))done.delete(name);else done.add(name);renderList()}
+el('toggle').onclick=()=>toggle(tasks[0]);
+el('reset').onclick=()=>{done.clear();renderList()};
+const decisions={
+  A:{rule:'Keep completed tasks in their original positions.',expected:['回复邮件','代码审查','准备会议']},
+  B:{rule:'Move completed tasks below unfinished tasks.',expected:['代码审查','准备会议','回复邮件']}
+};
+function choose(key){
+  document.querySelectorAll('[data-rule]').forEach(b=>b.setAttribute('aria-pressed',String(key===b.dataset.rule)));
+  const selected=decisions[key];
+  el('decision-request').textContent=key==='A'
+    ? '请保留已完成的任务，这样我就可以再次找到它们了。关于文本大小的设置，我会在之后再做决定。'
+    : key==='B'
+      ? '请将已完成的任务移到未完成的任务下方，这样我就可以立即开始下一个任务了。文本大小的确定方式将在之后决定。'
+      : '两个版本我再试试，先别把排序规则写进规范。';
+  const base=el('base').textContent.trimEnd();
+  el('stage').textContent=selected?'已添加规则与示例':'未决定';
+  el('chosen').textContent=base+(selected?'\n    rules:\n      - '+selected.rule+'\n    examples:\n      - input:\n          items: ['+tasks.join(', ')+']\n          done: ['+tasks[0]+']\n        expected: ['+selected.expected.join(', ')+']':'');
+  el('reports').replaceChildren();
+  for(const [label,fn] of Object.entries(versions)){
+    const row=document.createElement('div'), status=document.createElement('b');
+    const actual=fn(tasks,new Set(['回复邮件']));
+    const pass=selected&&actual.length===selected.expected.length&&actual.every((x,i)=>x===selected.expected[i]);
+    status.className=selected?(pass?'pass':'fail'):'';
+    status.textContent=selected?(pass?'✓ PASS':'× FAIL'):'待定';
+    row.append(label+'　'+actual.join(' → '),status);
+    el('reports').append(row);
+  }
+  el('verdict').textContent=selected?'{version} 版符合选定的顺序。文字大小和颜色仍未确定。'.replace('{version}',key):'排序方式未定。这里只显示两个版本的结果。';
+}
+document.querySelectorAll('[data-rule]').forEach(btn=>btn.onclick=()=>choose(btn.dataset.rule));
+renderList();
+choose('B');

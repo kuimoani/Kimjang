@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>像素画板 · Kimjang</title>
+<meta name="description" content="构建一个用于绘制小图标的浏览器工具。先绘制一条线，然后撤销该操作，再重新绘制一次，以确定什么才算作一次编辑操作。">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/lessons.css">
+<script defer src="assets/common.js"></script>
+<script defer src="assets/pixel.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/pixel.html">
+<link rel="alternate" hreflang="ko" href="../ko/pixel.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/pixel.html">
+<link rel="alternate" hreflang="ja" href="../ja/pixel.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/pixel.html">
+<link rel="alternate" hreflang="es" href="../es/pixel.html">
+<link rel="alternate" hreflang="ru" href="../ru/pixel.html">
+<link rel="alternate" hreflang="fr" href="../fr/pixel.html">
+<link rel="alternate" hreflang="de" href="../de/pixel.html">
+<link rel="alternate" hreflang="x-default" href="../en/pixel.html">
+</head>
+<body>
+<a href="#article" class="skip">跳到正文</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang 规范 v0.1">v0.1</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/pixel.html">English</option><option value="ko" lang="ko" data-page="../ko/pixel.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pixel.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/pixel.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pixel.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pixel.html">Español</option><option value="ru" lang="ru" data-page="../ru/pixel.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pixel.html">Français</option><option value="de" lang="de" data-page="../de/pixel.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="文档目录">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI 编程与规范的作用</a>
+<a href="concepts.html#iteration">增量开发与反馈</a>
+<a href="concepts.html#markdown-and-yaml">Markdown 与 YAML</a>
+<a href="concepts.html#maturity">规范成熟度与实现验证</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">全部示例</a>
+<a href="tasks.html">今日待办</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html" aria-current="page">像素画板</a>
+<a href="grove.html">幼苗生存战</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">在 outputs/ 中管理版本</a>
+<a href="guides.html#compare">比较多个版本</a>
+<a href="guides.html#existing">在现有项目中使用 Kimjang</a>
+<a href="guides.html#handoff">在新对话中继续开发</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">project.yml 的结构</a>
+<a href="spec.html#maturity">各功能的规范成熟度</a>
+<a href="spec.html#yaml-fields">YAML 字段说明</a>
+<a href="spec.html#files">拆分和引用文件</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay lesson">
+<div class="intro">
+<div class="tag">03　应用</div>
+<h1>像素画板</h1><p>您在一个小图标上画了一条线。应该取消最后一个单元格，还是整个线条呢？为了重现这种差异，我们需要明确您是如何绘制这条线的。</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>安装 Kimjang Skill</h2>
+<p>要自己开发，请在 Codex 或 Claude Code 中<a href="installation.html#skills">安装 Kimjang Skill</a>，并准备 <a href="installation.html#runtime">Node.js 或 Python</a> 检查规范。在空项目中新建对话，依次发送以下请求。</p>
+<p>您可以尝试使用本页面上的示例，而无需安装任何软件。</p>
+</section>
+
+<section><div class="tag">01　/　Generate · 做出第一版</div>
+<h2>橡皮擦能恢复原来的图案吗？</h2>
+<p>从画布、调色板以及橡皮擦开始吧。在空白的网格上擦除一条线，看起来就像撤销了那条线一样。让我们用一幅有颜色的图片来对比一下这两种情况。</p>
+<div class="agent-prompt">
+<blockquote>请创建一个 12×12 像素的编辑器，使用鼠标在浏览器中绘制图标。用户可以选择颜色，绘制线条，并擦除这些线条。此外，还可以绘制草莓图案。</blockquote>
+</div>
+<div class="lab paint-first"><canvas class="gridpaint" width="360" height="360" id="first" tabindex="0" aria-label="第一个画布。使用箭头键进行移动，使用空格键进行绘画。"></canvas><div><h4>12 × 12 像素</h4>
+<p>选择蓝色，在草莓的红色部分画一条线，然后将其擦除。</p>
+<div class="ink-palette" id="colors1"></div><div class="actions"><button class="clear" id="blank">清空画布</button><button class="clear" id="berry">加载草莓</button></div>
+<p class="note">使用键盘，用箭头键移动，然后按空格键来绘制一个单元格。</p></div></div>
+<p>删除蓝色线条的同时，也会移除原来的红色线条。我们需要使用 <strong>撤销</strong> 功能来恢复之前的颜色设置。</p></section>
+<section><div class="tag">02　/　Evolve · 改进现有版本</div><h2>应该撤销多少操作呢？</h2>
+<p>只涂一格时，两种方式结果相同。按住鼠标一口气涂满五格，看看区别。</p>
+<div class="agent-prompt">
+<blockquote>加上 Undo 和 Redo。A 每次撤销一格，B 每次撤销一笔。我想在五个红格上画一条蓝线，再比较两个版本。</blockquote>
+</div>
+<p>目前，<code>History</code> 只是表示我们需要撤销和重做功能。在尝试了两种版本之后，我们再来决定变化的单位是什么。</p>
+<div class="code"><div>project.yml · 初始规范<button data-copy>复制</button></div><pre id="base">project: Pixel Paint
+desc: Draw a small icon on a 12 by 12 grid in a browser.
+features:
+  - name: Drawing
+    rules:
+      - Drag to color cells or erase them.
+  - name: History
+    desc: Undo an edit and redo it.</pre></div>
+<div class="lab">
+<div class="labhead"><b>同时编辑两个版本</b><button class="clear" id="import">使用上方的画作</button></div>
+<p>已经一笔把五个红格涂成了蓝色。点一次<strong>撤销</strong>。在任一画布上作画，另一边也会同步更新。</p>
+<div class="ink-palette" id="colors2"></div>
+<div class="pair canvases">
+<div><h4>A · 一格</h4><canvas class="gridpaint" width="360" height="360" id="cells" tabindex="0" aria-label="一次只能撤销一个操作。使用箭头键进行移动，使用空格键进行绘画。"></canvas></div>
+<div><h4>B · 一笔</h4><canvas class="gridpaint" width="360" height="360" id="stroke" tabindex="0" aria-label="B 可以撤销整个操作。使用箭头键移动，使用空格键进行绘画。"></canvas></div></div>
+<div class="actions"><button id="undo" class="button">↶ Undo</button><button id="redo" class="capture">↷ Redo</button><button id="sample" class="clear">重置五个单元格</button></div>
+<output class="result" id="edits" aria-live="polite"></output></div>
+<p>A 只有最后一格恢复红色，B 则是五格全部恢复。撤销后再涂一格，两个版本都不能再用 Redo 恢复之前的操作。</p></section>
+<section><div class="tag">03　/　Capture · 更新规范</div><h2>为什么仅凭完成的图案无法测试撤销功能？</h2>
+<p>在五个单元格上进行一次划痕操作，效果与五次单独的点击操作相同。撤销一次划痕操作的话，第一种情况下会恢复五个单元格的状态，第二种情况下则只恢复一个单元格的状态。划痕操作是从按下鼠标按钮到释放按钮之间的过程。</p>
+<p>选择撤销单位，看看规范如何用一个场景串起<strong>初始状态、编辑顺序和预期结果</strong>。</p>
+<div class="actions"><button class="capture" data-pick="cell">A · 一格</button><button class="capture" data-pick="stroke">B · 一笔</button><button class="clear" data-pick="">暂不决定</button></div>
+<div class="agent-prompt"><blockquote id="decision-request"></blockquote></div>
+<div class="code"><div>project.yml · 编辑历史记录<button data-copy>复制</button></div><pre id="updated"></pre></div>
+<h3>从相同的图片开始，然后改变顺序。</h3>
+<p>第一项测试统计撤销后恢复为红色的格数。接下来两项比较撤销后立刻重做，以及重新作画后再重做的结果。</p>
+<div class="checklist" id="checks" aria-live="polite"></div>
+<p>“支持撤销操作”描述了这两种版本的功能。通过指定笔画长度和恢复的颜色，即使重新编写历史逻辑，你也可以重复进行相同的测试。</p></section>
+
+</article>
+<!-- pager -->
+<div class="next"><a href="sky.html">← Flappy Cat</a><a href="grove.html">幼苗生存战 →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">返回顶部 ↑</a></div></footer>
+</body>
+</html>

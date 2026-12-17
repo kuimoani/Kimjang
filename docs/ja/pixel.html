@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>ピクセルペイント · Kimjang</title>
+<meta name="description" content="小さなアイコンを描くためのブラウザツールを作成します。線を引き、元に戻して再度線を引くことで、どれだけの編集が行われたかを判断します。">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/lessons.css">
+<script defer src="assets/common.js"></script>
+<script defer src="assets/pixel.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/pixel.html">
+<link rel="alternate" hreflang="ko" href="../ko/pixel.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/pixel.html">
+<link rel="alternate" hreflang="ja" href="../ja/pixel.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/pixel.html">
+<link rel="alternate" hreflang="es" href="../es/pixel.html">
+<link rel="alternate" hreflang="ru" href="../ru/pixel.html">
+<link rel="alternate" hreflang="fr" href="../fr/pixel.html">
+<link rel="alternate" hreflang="de" href="../de/pixel.html">
+<link rel="alternate" hreflang="x-default" href="../en/pixel.html">
+</head>
+<body>
+<a href="#article" class="skip">本文に移動</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang 仕様 v0.1">v0.1</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/pixel.html">English</option><option value="ko" lang="ko" data-page="../ko/pixel.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pixel.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pixel.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pixel.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pixel.html">Español</option><option value="ru" lang="ru" data-page="../ru/pixel.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pixel.html">Français</option><option value="de" lang="de" data-page="../de/pixel.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="ドキュメントの目次">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI コーディングと仕様の役割</a>
+<a href="concepts.html#iteration">段階的な開発とフィードバック</a>
+<a href="concepts.html#markdown-and-yaml">Markdown と YAML</a>
+<a href="concepts.html#maturity">仕様の成熟度と実装の検証</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">すべての例</a>
+<a href="tasks.html">今日のタスク</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html" aria-current="page">ピクセルペイント</a>
+<a href="grove.html">新芽のサバイバル</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">outputs/ でのバージョン管理</a>
+<a href="guides.html#compare">バージョンを比較する</a>
+<a href="guides.html#existing">既存のプロジェクトに導入する</a>
+<a href="guides.html#handoff">新しいチャットで作業を続ける</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">project.yml の構成</a>
+<a href="spec.html#maturity">機能ごとの仕様の成熟度</a>
+<a href="spec.html#yaml-fields">YAML フィールド一覧</a>
+<a href="spec.html#files">ファイルの分割と参照</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay lesson">
+<div class="intro">
+<div class="tag">03　応用</div>
+<h1>ピクセルペイント</h1><p>小さなアイコンに、何か線が引かれています。この線を取り消すには、最後のセルだけを削除するべきでしょうか？それとも、その線全体を削除するべきでしょうか？この違いを再現するためには、どのように線が引かれたかを明確に指定する必要があります。</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Kimjang Skill のインストール</h2>
+<p>自分で作る場合は Codex または Claude Code に <a href="installation.html#skills">Kimjang Skill を導入</a>し、仕様の検査用に <a href="installation.html#runtime">Node.js または Python</a> を用意します。空のプロジェクトで新しいチャットを開き、順に依頼してください。</p>
+<p>このページの例を、何もインストールせずに試すことができます。</p>
+</section>
+
+<section><div class="tag">01　/　Generate · 最初の実装</div>
+<h2>消しゴムで元の絵に戻せますか？</h2>
+<p>キャンバス、パレット、消しゴムから始めましょう。空白のグリッド上に線を消すという行為は、実際にはその線を元に戻すことと同じです。では、色付きの画像を使って、この二つの操作を比較してみましょう。</p>
+<div class="agent-prompt">
+<blockquote>ブラウザ内で、マウスを使ってアイコンを描くための12×12ピクセルのエディターを作成します。色を選んだり、線を引いたり、消したりすることができます。また、絵を描くためのイチゴの形も含まれています。</blockquote>
+</div>
+<div class="lab paint-first"><canvas class="gridpaint" width="360" height="360" id="first" tabindex="0" aria-label="最初のキャンバスです。矢印キーを使って移動し、スペースキーを使って描画します。"></canvas><div><h4>12 × 12 ピクセル</h4>
+<p>青色を選び、イチゴの赤い部分に線を引いてください。その後、その線を消してください。</p>
+<div class="ink-palette" id="colors1"></div><div class="actions"><button class="clear" id="blank">空のキャンバス</button><button class="clear" id="berry">イチゴを読み込む</button></div>
+<p class="note">キーボードを使い、矢印キーで移動し、スペースキーを押して1つのセルを描きます。</p></div></div>
+<p>青い線を消すと、元の赤い色も消えてしまいます。以前の色に戻すには、「<strong>元に戻す</strong>」機能が必要です。</p></section>
+<section><div class="tag">02　/　Evolve · 既存の実装を改良</div><h2>どれだけ元に戻すべきでしょうか？</h2>
+<p>1マスだけ塗った場合はどちらも同じ結果です。マウスボタンを押したまま、一筆で5マス塗って比べてみましょう。</p>
+<div class="agent-prompt">
+<blockquote>Undo と Redo を追加して。A は1マス、B は一筆ずつ戻せるようにして。赤い5マスの上に青い線を引いて比べたい。</blockquote>
+</div>
+<p>今のところ、<code>History</code>は、undo機能とredo機能が必要だとだけ述べられています。どちらのバージョンを使うかは、両方を試した後に決めます。</p>
+<div class="code"><div>project.yml · 初期仕様<button data-copy>コピー</button></div><pre id="base">project: Pixel Paint
+desc: Draw a small icon on a 12 by 12 grid in a browser.
+features:
+  - name: Drawing
+    rules:
+      - Drag to color cells or erase them.
+  - name: History
+    desc: Undo an edit and redo it.</pre></div>
+<div class="lab">
+<div class="labhead"><b>同じ操作を両方に適用</b><button class="clear" id="import">上の絵を使う</button></div>
+<p>赤い5マスの上に青い線を一筆で描いてあります。<strong>元に戻す</strong>を1回押してみましょう。どちらのキャンバスに描いても両方に反映されます。</p>
+<div class="ink-palette" id="colors2"></div>
+<div class="pair canvases">
+<div><h4>A · 1マス</h4><canvas class="gridpaint" width="360" height="360" id="cells" tabindex="0" aria-label="一度に一つのセルを元に戻します。矢印キーを使って移動し、スペースキーを使って描画します。"></canvas></div>
+<div><h4>B · 1ストローク</h4><canvas class="gridpaint" width="360" height="360" id="stroke" tabindex="0" aria-label="Bは、一連の操作を元に戻します。矢印キーを使って移動し、スペースキーを使って描画します。"></canvas></div></div>
+<div class="actions"><button id="undo" class="button">↶ Undo</button><button id="redo" class="capture">↷ Redo</button><button id="sample" class="clear">5つのセルをリセットしてください。</button></div>
+<output class="result" id="edits" aria-live="polite"></output></div>
+<p>A は最後の1マスだけ、B は5マスすべてが赤に戻ります。元に戻した後で別のマスを塗ると、どちらも Redo で直前の編集を復元できなくなります。</p></section>
+<section><div class="tag">03　/　Capture · 仕様に反映</div><h2>完成した絵だけでは、なぜ Undo をテストできないのでしょうか？</h2>
+<p>5つのセルに一気にマウスを移動させると、5回の個別のクリックと同じ効果になります。1回の操作で元に戻すと、最初の場合は5つのセルが、2番目の場合は1つのセルが元に戻ります。マウスボタンを押した後、離すまでの動作が、この操作の一部です。</p>
+<p>戻す単位を選び、仕様のシナリオで<strong>初期状態、編集の手順、期待する結果</strong>をどう結び付けるか確認しましょう。</p>
+<div class="actions"><button class="capture" data-pick="cell">A · 1マス</button><button class="capture" data-pick="stroke">B · 1ストローク</button><button class="clear" data-pick="">保留</button></div>
+<div class="agent-prompt"><blockquote id="decision-request"></blockquote></div>
+<div class="code"><div>project.yml · 編集履歴<button data-copy>コピー</button></div><pre id="updated"></pre></div>
+<h3>同じ画像を使いながら、順序を変えてみましょう。</h3>
+<p>最初のテストでは Undo で赤に戻ったマスの数を確認します。次の2つでは、Undo の直後と、新たに描いた後で Redo の結果を比べます。</p>
+<div class="checklist" id="checks" aria-live="polite"></div>
+<p>「Supports Undo」というのは、どちらのバージョンに対しても適用可能です。ストロークの長さや復元する色を指定することで、歴史ロジックを書き換えても、同じテストを繰り返すことができます。</p></section>
+
+</article>
+<!-- pager -->
+<div class="next"><a href="sky.html">← Flappy Cat</a><a href="grove.html">新芽のサバイバル →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">先頭へ ↑</a></div></footer>
+</body>
+</html>

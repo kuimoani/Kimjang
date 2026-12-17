@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Specification · Kimjang</title>
+<meta name="description" content="Как в project.yml устроены функции, уровни зрелости, поля и ссылки на файлы.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/spec.html">
+<link rel="alternate" hreflang="ko" href="../ko/spec.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/spec.html">
+<link rel="alternate" hreflang="ja" href="../ja/spec.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/spec.html">
+<link rel="alternate" hreflang="es" href="../es/spec.html">
+<link rel="alternate" hreflang="ru" href="../ru/spec.html">
+<link rel="alternate" hreflang="fr" href="../fr/spec.html">
+<link rel="alternate" hreflang="de" href="../de/spec.html">
+<link rel="alternate" hreflang="x-default" href="../en/spec.html">
+</head>
+<body>
+<a href="#article" class="skip">Перейти к содержанию</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Спецификация Kimjang v0.1">v0.1</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/spec.html">English</option><option value="ko" lang="ko" data-page="../ko/spec.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html">Français</option><option value="de" lang="de" data-page="../de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Содержание">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">ИИ и роль спецификации</a>
+<a href="concepts.html#iteration">Разработка и обратная связь</a>
+<a href="concepts.html#markdown-and-yaml">Markdown и YAML</a>
+<a href="concepts.html#maturity">Зрелость и проверка</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">Все примеры</a>
+<a href="tasks.html">Задачи на сегодня</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Пиксельный редактор</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Версии в outputs/</a>
+<a href="guides.html#compare">Сравнение версий</a>
+<a href="guides.html#existing">В существующем проекте</a>
+<a href="guides.html#handoff">Продолжить в новом чате</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="#structure">Структура project.yml</a>
+<a href="#maturity">Зрелость по функциям</a>
+<a href="#yaml-fields">Поля YAML</a>
+<a href="#files">Разбиение и ссылки</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay">
+<div id="structure" class="intro"><h1>Структура project.yml</h1>
+<p>Люди и агенты совместно разрабатывают требования, изложенные в файле <code>project.yml</code>. Давайте создадим счетчик персонажей для краткой биографии и последуем за одним запросом, пока он не превратится в правила и тестовые ситуации.</p></div>
+<section><h2>Нужно ли указывать все поля заранее?</h2>
+<p>Выполните операцию <a href="installation.html#skills">Kimjang Skill</a> и опишите этот функционал. Если вы еще не решили, как считать количество символов, начните с простого описания цели в поле <code>desc</code>.</p>
+<div class="agent-prompt"><blockquote>Создайте веб-приложение, которое считает количество символов, написанных мной при записи моей биографии.</blockquote></div>
+<div class="code"><div>project.yml<button data-copy>Копировать</button></div><pre>desc: Count characters as I type my bio.</pre></div></section>
+<section id="maturity"><h2>Зрелость варьируется по характеристикам</h2>
+<p><strong>Стабильность спецификации</strong> отражает степень точности описания функциональности. Возможно, вы умеете подсчитывать количество символов, но все еще пытаетесь определить, как предупредить пользователей о возможных ограничениях.</p>
+<p><strong>Уровень</strong> описывает степень зрелости проекта. <a href="concepts.html#maturity">Программа проверки соответствия стандартам kjlint</a> оценивает правила и условия, связанные с каждой функцией проекта. Вы можете начать работу на любом уровне зрелости проекта.</p>
+<h3>Level 0 · Назовите функцию</h3>
+<p>Одного описания проекта недостаточно для оценки функции. Добавьте Count characters в <code>features</code>. Получится Level 0.</p>
+<div class="code"><div>project.yml</div><pre>project: Character counter
+desc: Count characters as I type my bio.
+features:
+  - name: Count characters</pre></div>
+<p>Первая версия насчитала 2 символа в строке «A B». Сайт учитывает и пробел, поэтому показывает 3.</p>
+<h3>Level 1 · Добавьте правило</h3>
+<p>“Каждый пробел считается одним символом”. Запрос понятен, поэтому агент добавляет правило к функции и исправляет соответствующую реализацию.</p>
+<div class="code"><div>Подсчитайте количество символов в списке функций.</div><pre>  - name: Count characters
+    rules:
+      - Count each space as one character.</pre></div>
+<h3>Level 2 · Добавьте сценарий или пример</h3>
+<p>Чтобы заметить повторную ошибку, попросите ИИ проверять, что «A B» даёт 3. Он добавит сценарий в <code>cases</code> с тем же отступом, что и <code>rules</code>.</p>
+<div class="code"><div>Включите счетчик символов.</div><pre>    cases:
+      - name: Space between two letters
+        given: The field is empty.
+        when: Type “A B”.
+        then: The count is 3.</pre></div>
+<p>Правила и хотя бы один полный сценарий или пример дают Level 2. Как считать переносы строк и эмодзи, ещё не решено.</p>
+<p>ИИ проверяет структуру с помощью <code>kjlint</code>, а затем вводит «A B» в приложении и проверяет результат 3.</p>
+</section>
+<section><h2>Управлять несколькими функциями в одном файле</h2>
+<p>Подсчёт — Level 2, сброс с одним правилом — Level 1, предупреждение только с именем — Level 0. Не добавляйте <code>level</code> в файл.</p>
+<div class="code"><div>Полный файл project.yml <button data-copy>Копировать</button></div><pre id="full">project: Character counter
+desc: Count characters as I type my bio.
+features:
+  - name: Count characters
+    rules:
+      - Count each space as one character.
+    cases:
+      - name: Space between two letters
+        given: The field is empty.
+        when: Type “A B”.
+        then: The count is 3.
+  - name: Reset input
+    rules:
+      - Reset clears the field and sets the count to zero.
+  - name: Character limit warning</pre></div>
+<p>Используйте <code>cases</code> для описания того, что делают пользователи. Для ввода и возвращения значений функции, <code>examples</code> Это может быть проще. Вам нужно записывать каждое условие только один раз.</p>
+<div class="code"><div>При этом сохраняется то же самое поведение, что и в примере ввода/вывода данных.</div><pre>    examples:
+      - input: "A B"
+        expected: 3</pre></div>
+<p>Сценарий с именем допустим. Для полноты нужны <code>given</code>, <code>when</code> и <code>then</code>. Без собственных правил функция остаётся на Level 0, даже при наличии сценариев или общих правил.</p>
+</section>
+<section id="yaml-fields"><h2>Поля YAML</h2>
+<p>При рассмотрении изменений обратите внимание на то, как будет выполняться функционал в разделе <code>rules</code>. Будет ли проверка, предусмотренная в разделе <code>cases</code> или <code>examples</code>, неэффективной, если этот элемент исчезнет?</p>
+<p>Используйте следующие ключевые слова и описания: Сохраните файл в формате UTF-8. Исключируйте пустые списки и цитирование строк, которые могут интерпретироваться как числа или даты.</p>
+<dl class="lines">
+<dt>project</dt><dd>Название проекта. Необходимо включить хотя бы один поле верхнего уровня из разделов <code>project</code>, <code>desc</code>, <code>rules</code> и <code>features</code>.</dd>
+<dt>desc</dt><dd>Цель или контекст проекта, функции, правил или случаев. Будут приветствоваться формулы и псевдокоды. Код, указанный в спецификации, не будет выполняться автоматически.</dd>
+<dt>features</dt><dd>Список функций. Разделите мелкие функции внутри раздела <code>features</code>.</dd>
+<dt>name · id</dt><dd>Для описания функциональных возможностей и случаев необходимо использовать атрибут <code>name</code>. Используйте атрибут <code>id</code> только в случаях, когда необходимо отслеживать определенную функциональность при ее переименовании или перемещении.</dd>
+<dt>rules</dt><dd>Установленные правила или ограничения представляются в виде строк. Для объяснения правил используйте разделение <code>text</code> и <code>desc</code>. Общие правила следует указывать только один раз на уровне проекта.</dd>
+<dt>cases</dt><dd>Опишите начальные условия, действие, которое будет выполнено, и наблюдаемый результат. Формат описания основан на сценариях типа <a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">Gherkin</a>.</dd>
+<dt>examples</dt><dd>Соедините входное значение (<code>input</code>) с ожидаемым результатом (<code>expected</code>). Фактические результаты должны быть указаны в отчете о тестировании для данной версии проекта.</dd>
+<dt>file</dt><dd>Относительный путь к отдельному файлу .yml с подробным описанием функции. В v0.1 это экспериментальная возможность.</dd>
+</dl>
+</section>
+<section id="files"><h2>Разбиение и ссылки</h2>
+<p>Если подсчет случаев делает другие функции сложными для понимания, то эту функцию следует разместить в отдельном файле. Правила и примеры использования этой функции должны оставаться в этом файле. В качестве ссылки на эту функцию используются <code>name</code> и <code>file</code>. Также можно указать <code>id</code> и <code>desc</code>.</p>
+<div class="code"><div>Ссылка в project.yml</div><pre>features:
+  - name: Count characters
+    id: character-count
+    file: features/count.yml</pre></div>
+<div class="code"><div>features/count.yml</div><pre>rules:
+  - Count each space as one character.
+cases:
+  - name: Space between two letters
+    given: The field is empty.
+    when: Type “A B”.
+    then: The count is 3.</pre></div>
+<p>Пути задаются относительно ссылающегося файла в пределах папки <code>project.yml</code>. Используйте расширение <code>.yml</code> и разделитель <code>/</code>. Избегайте циклов.</p>
+<p>Детальные характеристики не наследуют правила родительской характеристики автоматически. Только содержимое самой детальной характеристики определяет её уровень зрелости.</p>
+</section>
+
+</article>
+<!-- pager -->
+<div class="next"><a href="guides.html">← Guides</a><a href="tools.html">Tools →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Наверх ↑</a></div></footer>
+</body>
+</html>

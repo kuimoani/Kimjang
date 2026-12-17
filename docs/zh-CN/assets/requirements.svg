@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 270" role="img" aria-labelledby="title desc">
+<title id="title">一种规范，独立的检查</title>
+<desc id="desc">仅记录聊天中的当前决策和计划。使用相同的输入和预期来测试不同的构建方式。</desc>
+<defs>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".9" fill="#c9d2c0"/></pattern>
+  <marker id="end" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 10 6 1 11" fill="none" stroke="#366754" stroke-width="2.3"/></marker>
+</defs>
+<rect width="800" height="270" fill="#f0f1e3"/>
+<rect width="800" height="270" fill="url(#grid)"/>
+<g stroke="#366754" fill="none" stroke-width="2.5" marker-end="url(#end)">
+  <path d="M203 92H227Q245 92 245 110V118Q245 141 270 141H286"/>
+  <path d="M203 192H227Q245 192 245 174V162Q245 141 270 141" marker-end="none"/>
+  <path d="M503 141H524Q548 141 548 114V105Q548 92 566 92H589"/>
+  <path d="M523 141Q548 141 548 168V179Q548 192 566 192H589"/>
+</g>
+<g fill="#fffdf4" stroke="#386451" stroke-width="1.6">
+  <path d="M45 59h143q13 0 13 13v40q0 13-13 13H89l-23 14v-14H45q-13 0-13-13V72q0-13 13-13Z"/>
+  <rect x="32" y="159" width="169" height="66" rx="12"/>
+  <rect x="594" y="59" width="174" height="66" rx="12"/>
+  <rect x="594" y="159" width="174" height="66" rx="12"/>
+</g>
+<rect x="293" y="67" width="211" height="150" rx="14" fill="#164436"/>
+<path d="M313 126h171" stroke="#689883"/>
+<g fill="#173a30" text-anchor="middle" font-family="Malgun Gothic,sans-serif" font-weight="700">
+  <g font-size="15" fill="#426555"><text x="117" y="34">以往记录</text><text x="398" y="34">已确认的需求</text><text x="681" y="34">相同标准</text></g>
+  <g font-size="19"><text x="116" y="99">之前的对话</text><text x="116" y="199">规划文档</text><text x="681" y="99">实现 A</text><text x="681" y="199">实现 B</text></g>
+  <text x="398" y="105" font-size="23" font-family="Consolas,monospace" fill="#ffd37a">project.yml</text>
+  <g font-size="15" fill="#fff9ea"><text x="398" y="158">保留的行为</text><text x="398" y="188">输入与预期结果</text></g>
+</g>
+</svg>

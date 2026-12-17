@@ -1,0 +1,9 @@
+project: Sprout Guard
+desc: Survive a swarm of shadows in a single-screen browser game.
+features:
+  - name: Survival
+    rules:
+      - Let the player move while the sprout automatically attacks nearby enemies.
+      - Survive for 30 seconds without losing all health.
+  - name: Upgrades
+    desc: Collect gems dropped by defeated enemies to improve attacks.

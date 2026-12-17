@@ -1,0 +1,38 @@
+.lesson canvas{display:block;width:100%;border-radius:10px}
+.lesson .labhead{flex-wrap:wrap}
+.lesson .labhead button{flex-shrink:0}
+.lesson output{display:block;line-height:1.6;font-size:16px;color:#395449}
+.lesson .result{border-radius:8px;background:var(--mint);padding:10px 14px}
+.paint-first{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:39px;align-items:center}
+.ink-palette{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 2px}
+.ink-palette button{height:38px;min-width:38px;box-shadow:0 0 0 1px #163d362b inset;border:none;border-radius:8px;background:white;font-weight:bold;font-size:14px}
+.ink-palette button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:3px}
+.ink-palette button:focus-visible{box-shadow:0 0 0 4px #ffcb54 inset}
+.gridpaint{outline:1px solid var(--line);cursor:crosshair;touch-action:none;aspect-ratio:1;max-width:360px;margin:auto}
+.gridpaint:focus-visible{outline:3px solid var(--hot)}
+.canvases{margin:20px 0 0;gap:24px}
+.canvases h4{font-size:17px;margin:0 auto 10px;max-width:360px}
+.checklist>div{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,155px);gap:10px;padding:14px 0;border-top:1px solid var(--line);font-size:16px;align-items:center}
+.checklist b{font-size:15px;letter-spacing:0}
+.checklist .pass{color:var(--green)}
+.checklist .fail{color:#af321d}
+.lesson .code>div{flex-wrap:wrap}
+.grove .labhead{margin-bottom:12px;gap:5px 15px}
+.score,.stats{font-variant-numeric:tabular-nums;font-size:16px;color:#236450;font-weight:700}
+.grove .actions{margin:14px 0}
+.grove .stats{margin-left:auto;font-size:14px}
+.arena{position:relative;isolation:isolate}
+.arena canvas{touch-action:none;cursor:crosshair;outline-offset:3px}
+.decision:not([hidden]){position:absolute;inset:0;background:#07262cd6;color:#fff7c7;display:grid;align-content:center;justify-items:center;border-radius:10px;gap:12px;font-size:23px}
+.grove .decision strong{color:#fff7c7}
+.decision>div{display:flex;justify-content:center;gap:12px;width:100%}
+.decision button{display:grid;gap:6px;padding:18px;background:#ffdc8c;color:#193d36;font-weight:750;border:0;border-radius:12px;width:40%;max-width:210px}
+.decision button+button{background:#96f4d7}
+.decision button:focus-visible,.decision button:hover{outline:2px solid white;outline-offset:3px}
+.decision button span{font-size:.82em;font-weight:500}
+.timing{display:grid;grid-template-columns:6em 1fr 4em;gap:23px;align-items:center;font-size:16px;margin:19px 0}
+.timing b{text-align:right}
+.lane{position:relative;height:2px;background:#b5d4c6}
+.lane i{position:absolute;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font:normal 20px/1 sans-serif;color:#bf4829;background:#fffef9}
+#extra .lane i{color:#087051}
+.ticks{display:flex;justify-content:space-between;font-size:14px;color:#4b6d64;margin:0 -10px}

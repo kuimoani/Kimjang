@@ -1,0 +1,67 @@
+'use strict';
+const tasks=['Responder al correo','Revisar código','Preparar reunión'];
+const done=new Set();
+const versions={
+  A: items=>items.slice(),
+  B: (items,complete)=>items.filter(x=>!complete.has(x)).concat(items.filter(x=>complete.has(x)))
+};
+function renderList(){
+  const checks=[];
+  for(const [label,id,key] of [['A','a','A'],['B','b','B'],['B original','original','B'],['B.1','larger','B']]){
+    const list=el('todo-'+id);
+    const focused=list.contains(document.activeElement)?document.activeElement.value:null;
+    list.replaceChildren();
+    for(const name of versions[key](tasks,done)){
+      const line=document.createElement('label'), input=document.createElement('input');
+      input.type='checkbox';
+      input.value=name;
+      input.checked=done.has(name);
+      input.setAttribute('aria-label',label+' · '+name);
+      input.onchange=()=>toggle(name);
+      const span=document.createElement('span');
+      span.textContent=name;
+      line.append(input,span);
+      list.append(line);
+      if(name===focused)input.focus({preventScroll:true});
+    }
+    const boxes=[...list.querySelectorAll('input')];
+    const pass=boxes.length===tasks.length&&tasks.every(task=>boxes.some(box=>box.value===task&&box.checked===done.has(task)));
+    if(label===key)checks.push(key+(pass?' ✓ PASS':' × FAIL'));
+  }
+  el('baseline').textContent='Comprobación de completitud　'+checks.join('　·　');
+  el('observation').textContent=done.size===0?'Las dos listas siguen en el mismo orden.':versions.B(tasks,done).join()===tasks.join()?'Ambas listas coinciden. Solo se verifica la primera tarea.':'Se completaron las mismas tareas. Solo B cambió el orden.';
+  el('toggle').textContent=done.has(tasks[0])?'Desmarcar «Responder al correo»':'Marcar «Responder al correo»';
+}
+function toggle(name){if(done.has(name))done.delete(name);else done.add(name);renderList()}
+el('toggle').onclick=()=>toggle(tasks[0]);
+el('reset').onclick=()=>{done.clear();renderList()};
+const decisions={
+  A:{rule:'Keep completed tasks in their original positions.',expected:['Responder al correo','Revisar código','Preparar reunión']},
+  B:{rule:'Move completed tasks below unfinished tasks.',expected:['Revisar código','Preparar reunión','Responder al correo']}
+};
+function choose(key){
+  document.querySelectorAll('[data-rule]').forEach(b=>b.setAttribute('aria-pressed',String(key===b.dataset.rule)));
+  const selected=decisions[key];
+  el('decision-request').textContent=key==='A'
+    ? 'Se deben mantener las tareas completadas en su estado actual, para que pueda encontrarlas nuevamente en cualquier momento. Decidiré el tamaño del texto más adelante.'
+    : key==='B'
+      ? 'Mueva las tareas completadas debajo de las tareas inacabadas, para que pueda comenzar la siguiente tarea de inmediato. Decidiré el tamaño del texto más adelante.'
+      : 'Seguiré probando ambas versiones. No agregue ninguna regla de ordenamiento por ahora.';
+  const base=el('base').textContent.trimEnd();
+  el('stage').textContent=selected?'Se han añadido reglas y ejemplos.':'Sin decidir';
+  el('chosen').textContent=base+(selected?'\n    rules:\n      - '+selected.rule+'\n    examples:\n      - input:\n          items: ['+tasks.join(', ')+']\n          done: ['+tasks[0]+']\n        expected: ['+selected.expected.join(', ')+']':'');
+  el('reports').replaceChildren();
+  for(const [label,fn] of Object.entries(versions)){
+    const row=document.createElement('div'), status=document.createElement('b');
+    const actual=fn(tasks,new Set(['Responder al correo']));
+    const pass=selected&&actual.length===selected.expected.length&&actual.every((x,i)=>x===selected.expected[i]);
+    status.className=selected?(pass?'pass':'fail'):'';
+    status.textContent=selected?(pass?'✓ PASS':'× FAIL'):'Pendiente';
+    row.append(label+'　'+actual.join(' → '),status);
+    el('reports').append(row);
+  }
+  el('verdict').textContent=selected?'La versión {version} sigue el orden elegido. El tamaño y el color del texto siguen sin decidirse.'.replace('{version}',key):'Todavía no hay reglas de ordenación. Compare los dos resultados.';
+}
+document.querySelectorAll('[data-rule]').forEach(btn=>btn.onclick=()=>choose(btn.dataset.rule));
+renderList();
+choose('B');

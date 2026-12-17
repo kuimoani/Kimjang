@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Guides · Kimjang</title>
+<meta name="description" content="비교 실험, 기존 프로젝트 적용, 다른 AI와의 협업을 위한 실전 가이드입니다.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/guides.html">
+<link rel="alternate" hreflang="ko" href="../ko/guides.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/guides.html">
+<link rel="alternate" hreflang="ja" href="../ja/guides.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/guides.html">
+<link rel="alternate" hreflang="es" href="../es/guides.html">
+<link rel="alternate" hreflang="ru" href="../ru/guides.html">
+<link rel="alternate" hreflang="fr" href="../fr/guides.html">
+<link rel="alternate" hreflang="de" href="../de/guides.html">
+<link rel="alternate" hreflang="x-default" href="../en/guides.html">
+</head>
+<body>
+<a href="#article" class="skip">본문으로 건너뛰기</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang 명세 v0.1">v0.1</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/guides.html">English</option><option value="ko" lang="ko" data-page="../ko/guides.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/guides.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/guides.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/guides.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/guides.html">Español</option><option value="ru" lang="ru" data-page="../ru/guides.html">Русский</option><option value="fr" lang="fr" data-page="../fr/guides.html">Français</option><option value="de" lang="de" data-page="../de/guides.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="문서 목차">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI 코딩과 명세의 역할</a>
+<a href="concepts.html#iteration">점진적 개발과 피드백</a>
+<a href="concepts.html#markdown-and-yaml">Markdown과 YAML</a>
+<a href="concepts.html#maturity">명세 성숙도와 구현 검증</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">전체 예제</a>
+<a href="tasks.html">오늘 할 일</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">픽셀 그림판</a>
+<a href="grove.html">새싹 서바이벌</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">outputs 폴더와 버전 관리</a>
+<a href="#compare">여러 버전 비교하기</a>
+<a href="#existing">기존 프로젝트에 적용하기</a>
+<a href="#handoff">새 대화에서 이어서 개발하기</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">project.yml 구조</a>
+<a href="spec.html#maturity">기능별 명세 성숙도</a>
+<a href="spec.html#yaml-fields">YAML 필드별 작성 방법</a>
+<a href="spec.html#files">파일 분리와 참조</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay">
+<div class="intro" id="compare"><h1>여러 버전 비교하기</h1>
+<p>사진을 여러 장 고르는 화면을 만든다고 해 봅시다. 사진을 크게 보여 주면서 선택 방식까지 바꿨더니 팀원들이 새 화면을 더 좋아합니다. 사진을 알아보기 쉬워져서일까요? 아니면 선택하기 편해져서일까요?</p></div>
+<section><h2>한 번에 한 가지씩 바꿔 봅니다</h2>
+<p>선택 방식부터 비교하려면 사진의 크기와 순서를 같게 맞춰야 합니다. <a href="installation.html#skills">Kimjang Skill</a>을 호출하고 다음처럼 요청해 보세요.</p>
+<div class="agent-prompt"><blockquote>브라우저에서 사진을 여러 장 고를 수 있는 화면을 두 가지로 만들어 줘. A에서는 체크박스를 눌러야 선택되고, B에서는 사진 어디를 눌러도 선택되게 해 줘. 한 번 더 누르면 선택이 풀리게 해 줘. 두 버전의 사진은 크기랑 순서를 똑같이 맞춰 줘.</blockquote></div>
+<p>두 화면에서 같은 사진 세 장을 고른 뒤 가운데 사진만 선택을 취소해 보세요. 원하는 사진을 얼마나 쉽게 고르는지, 다른 사진을 실수로 누르는 일이 있는지 비교합니다.</p>
+<p>이제 선택 방식을 하나로 고정하고 사진 크기만 바꿔 보세요. 비슷한 사진을 구별하기 쉬워지는 대신 한 화면에 몇 장이나 보이는지도 확인해 보세요.</p>
+<h3>선택한 뒤에는 적용 범위를 알려 주세요</h3>
+<p>“B의 사진만 좀 키워 줘”는 그 버전만 개선하는 요청입니다. 반면 “앞으로도 사진 어디든 누르면 선택되게 해 줘”는 다음 구현에서도 지킬 규칙입니다. 두 작업을 <a href="concepts.html#workflow">Evolve와 Capture</a>로 구분합니다.</p></section>
+<section id="existing"><h2>기존 프로젝트에 적용하기</h2>
+<p>기존 앱의 동작을 모두 명세로 옮기면 버그까지 요구사항으로 남을 수 있습니다. 이번에 바꿀 기능 하나부터 살펴보세요.</p>
+<p>사진 관리 앱의 선택 화면을 교체할 예정이라면 먼저 지금 쓰는 화면에서 어떤 조작이 가능한지 확인합니다.</p>
+<div class="agent-prompt"><blockquote>테스트용 사진 세 장을 차례로 선택하고 가운데 사진만 다시 눌러 봐. 어떤 사진이 선택된 채로 남아? project.yml에 관련 규칙이 있으면 그 결과와 비교해 줘. 코드와 명세는 그대로 둬.</blockquote></div>
+<p>만약 세 장이 모두 선택 해제됐다면 의도한 동작인지부터 확인하세요. 첫째와 셋째 사진은 계속 선택돼 있어야 한다고 팀에서 합의했다면, 그 조건을 명세에 남기고 화면을 교체한 뒤 같은 조작을 반복합니다.</p></section>
+<section id="handoff"><h2>새 대화에서 이어서 개발하기</h2>
+<p>새 대화에서는 AI에게 지켜야 할 규칙이 담긴 명세와 <a href="outputs.html">작업을 이어 갈 버전의 경로</a>를 함께 알려 주세요. 같은 명세를 만족하는 버전이 여럿이라면 파일만 읽어서는 어느 버전을 고쳤으면 하는지 알 수 없습니다.</p>
+<p>사진 관리 앱에서 선택한 장수를 표시하려면 아래처럼 요청할 수 있습니다. 폴더 경로는 작업할 버전에 맞춰 바꿔 주세요.</p>
+<div class="agent-prompt"><blockquote>project.yml을 읽고 outputs/photo-grid/에서 작업해 줘. 선택한 사진이 몇 장인지 화면 위에 표시해 줘. 바꾸기 전과 후에 사진 선택 사례를 실행해서 결과를 비교해 줘.</blockquote></div>
+<p>세 장 중 가운데 사진만 선택을 취소하면 첫째와 셋째가 남고, 선택한 장수는 2장이어야 합니다. 기존 동작과 새로 추가한 표시를 함께 확인하세요.</p></section>
+</article>
+<!-- pager -->
+<div class="next"><a href="outputs.html">← outputs 폴더와 버전 관리</a><a href="spec.html">Specification →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">맨 위로 ↑</a></div></footer>
+</body>
+</html>

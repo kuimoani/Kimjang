@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Sprout Guard · Kimjang</title>
+<meta name="description" content="Sobrevive durante 30 segundos en un juego de navegador de una sola pantalla. Recoja las gemas y compare dos mejoras en función del número de enemigos que se enfrenta.">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/lessons.css">
+<script defer src="assets/common.js"></script>
+<script defer src="assets/grove.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/grove.html">
+<link rel="alternate" hreflang="ko" href="../ko/grove.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/grove.html">
+<link rel="alternate" hreflang="ja" href="../ja/grove.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/grove.html">
+<link rel="alternate" hreflang="es" href="../es/grove.html">
+<link rel="alternate" hreflang="ru" href="../ru/grove.html">
+<link rel="alternate" hreflang="fr" href="../fr/grove.html">
+<link rel="alternate" hreflang="de" href="../de/grove.html">
+<link rel="alternate" hreflang="x-default" href="../en/grove.html">
+</head>
+<body>
+<a href="#article" class="skip">Saltar al contenido</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Especificación de Kimjang v0.1">v0.1</a></div><nav aria-label="Menú principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Elegir idioma"><option value="en" lang="en" data-page="../en/grove.html">English</option><option value="ko" lang="ko" data-page="../ko/grove.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/grove.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/grove.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/grove.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/grove.html" selected>Español</option><option value="ru" lang="ru" data-page="../ru/grove.html">Русский</option><option value="fr" lang="fr" data-page="../fr/grove.html">Français</option><option value="de" lang="de" data-page="../de/grove.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Índice">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">IA y especificaciones</a>
+<a href="concepts.html#iteration">Desarrollo incremental</a>
+<a href="concepts.html#markdown-and-yaml">Markdown y YAML</a>
+<a href="concepts.html#maturity">Madurez y verificación</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">Todos los ejemplos</a>
+<a href="tasks.html">Tareas de hoy</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Editor de píxeles</a>
+<a href="grove.html" aria-current="page">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Versiones en outputs/</a>
+<a href="guides.html#compare">Comparar versiones</a>
+<a href="guides.html#existing">Usar en un proyecto existente</a>
+<a href="guides.html#handoff">Continuar en otro chat</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Estructura de project.yml</a>
+<a href="spec.html#maturity">Madurez por función</a>
+<a href="spec.html#yaml-fields">Campos de YAML</a>
+<a href="spec.html#files">Archivos y referencias</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay lesson">
+<div class="intro">
+<div class="tag">04　Avanzado</div>
+<h1>Sprout Guard</h1><p>Guíe al brote a través de las sombras durante 30 segundos. Si logras mantenerte en esa posición por más tiempo en tu segunda ronda, ¿acaso eliges un ataque mejor o simplemente te vuelves mejor a esquivar los ataques? Juega primero, luego analiza el efecto de cada ataque.</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Instalar Kimjang Skill</h2>
+<p>Para desarrollar el ejemplo, <a href="installation.html#skills">instala Kimjang Skill</a> en Codex o Claude Code y prepara <a href="installation.html#runtime">Node.js o Python</a> para validar la especificación. Abre un chat en un proyecto vacío y envía los mensajes en orden.</p>
+<p>Puede probar los ejemplos de esta página sin necesidad de instalar nada.</p>
+</section>
+
+<section><div class="tag">01　/　Generate · Crear la primera versión</div>
+<h2>¿Puedes sobrevivir 30 segundos simplemente moviéndote?</h2>
+<p>Deje que el brote ataque por sí solo, y concéntrese en esquivar los ataques. Vea cuándo será necesario utilizar un ataque más potente.</p>
+<div class="agent-prompt">
+<blockquote>Construye un juego de navegador en el que yo muevo un brote para esquivar las sombras durante 30 segundos. Simplemente, guiaré al brote para que ataque al enemigo más cercano de forma automática.</blockquote>
+</div>
+<p>Comienzas con cinco corazones. Cada colisión cuesta uno. Observa cómo las sombras se acercan y se deslizan hacia los espacios abiertos.</p>
+<div class="lab grove" id="basic">
+<div class="labhead"><b>Juego básico</b><span class="score"></span></div>
+<div class="arena">
+<canvas tabindex="0" width="1440" height="800" aria-label="Juego base. Utilice las teclas de flecha o WASD para moverse, y presione Espacio para pausar."></canvas>
+<div class="decision" role="group" aria-label="Elija una actualización." hidden>
+<strong>¡Ya tienes suficientes gemas! Elige una mejora.</strong>
+<div><button data-up="fast">Ataque rápido<span></span></button><button data-up="extra">Varios objetivos<span></span></button></div>
+</div></div>
+<div class="actions"><button class="button toggle">Iniciar partida</button><button class="clear restart">Reiniciar</button><span class="stats"></span></div>
+<p>Mueve utilizando las teclas de flecha o las teclas WASD. También puedes mantener presionado el botón del mouse para moverte hacia el punto indicado.</p>
+</div>
+<p>Los enemigos aparecen con más frecuencia a lo largo del tiempo, pero el brote sigue atacando a uno de ellos cada 0.8 segundos. El espacio se vuelve cada vez más limitado. ¿Qué pasaría si derrotar a los enemigos también hiciera que el brote fuera más fuerte?</p></section>
+<section><div class="tag">02　/　Evolve · Perfeccionar una versión</div>
+<h2>Recoge gemas para mejorar tus ataques.</h2>
+<p><code>Survival</code> describe el movimiento, los ataques automáticos y el límite de tiempo. <code>Upgrades</code> hasta ahora solo tiene un objetivo: utilizar las gemas que los enemigos dejan caer para mejorar los ataques.</p>
+<div class="code"><div>project.yml · Especificaciones iniciales<button data-copy>Copiar</button></div><pre id="base">project: Sprout Guard
+desc: Survive a swarm of shadows in a single-screen browser game.
+features:
+  - name: Survival
+    rules:
+      - Let the player move while the sprout automatically attacks nearby enemies.
+      - Survive for 30 seconds without losing all health.
+  - name: Upgrades
+    desc: Collect gems dropped by defeated enemies to improve attacks.</pre></div>
+<div class="agent-prompt">
+<blockquote>Mantenga la primera versión. Crea una nueva versión en la que los enemigos dejen caer gemas. Cuando recupere suficientes gemas, pause el juego y permítame elegir entre ataques más rápidos o atacar múltiples objetivos. Continúe desde donde lo dejé después de elegir.</blockquote>
+</div>
+<p>Acércate a las gemas de color turquesa para recogerlas. Cuando tengas tres, se abrirá el menú de actualización. Espera un momento. ¿La posición del temporizador y de los enemigos se mantienen fijos?</p>
+<div class="lab grove" id="enhanced">
+<div class="labhead"><b>Con mejoras</b><span class="score"></span></div>
+<div class="arena">
+<canvas tabindex="0" width="1440" height="800" aria-label="Juego actualizado. Utilice las teclas de flecha o WASD para moverse, y presione Espacio para pausar."></canvas>
+<div class="decision" role="group" aria-label="Elija una actualización." hidden>
+<strong>¡Ya tienes suficientes gemas! Elige una mejora.</strong>
+<div><button data-up="fast">Ataque rápido<span></span></button><button data-up="extra">Varios objetivos<span></span></button></div>
+</div></div>
+<div class="actions"><button class="button toggle">Iniciar partida</button><button class="clear restart">Reiniciar</button><span class="stats"></span></div>
+<p>Elija ataques más rápidos en tu primera run, y múltiples objetivos en la siguiente. La segunda actualización cuesta seis gemas.</p>
+</div>
+<p>¿Qué intento duró más tiempo? Quizás lograste evitar los obstáculos mejor o recolectaste gemas más rápido en tu segundo intento. Dos intentos por separado no pueden determinar el efecto de una actualización.</p></section>
+<section><div class="tag">03　/　Verify · Comparar en las mismas condiciones</div>
+<h2>¿Ataques más rápidos o más objetivos?</h2>
+<p>Ejecute la lógica de ataque por separado, para eliminar los efectos de los tiempos de movimiento y recolección. Asigne el mismo tiempo a ambas mejoras, y varíe únicamente la cantidad de enemigos disponibles en cada ataque.</p>
+<div class="agent-prompt"><blockquote>Compare ambas mejoras utilizando la lógica de ataque del juego. Los golpes rápidos atacan a un enemigo cada 0.6 segundos. Los golpes múltiples atacan a hasta dos enemigos cada 0.8 segundos. Se espera un intervalo completo antes del primer ataque. Se cuenta el número de muertos durante 2.4 segundos, con un enemigo disponible por ataque, y luego con dos enemigos.</blockquote></div>
+<p>¿Por qué 2.4 segundos? Es la primera vez que ambos ciclos de ataque coinciden. Si incluimos ese último ataque, tendremos cuatro ataques para la velocidad y tres ataques para el uso de múltiples objetivos.</p>
+<div class="lab grove-compare">
+<div class="labhead"><b>Enemigos disponibles por ataque</b></div>
+<div class="actions"><button class="capture" data-count="1">Siempre 1</button><button class="capture" data-count="2">Siempre 2</button></div>
+<p>Restablece el número de enemigos justo antes de cada ataque. Cada estrella representa un enemigo derrotado.</p>
+<div class="timing" id="fast"><span>Ataque rápido</span><div class="lane"></div><b></b></div>
+<div class="timing" id="extra"><span>Varios objetivos</span><div class="lane"></div><b></b></div>
+<div class="timing"><span></span><div class="ticks"><span>0 s</span><span>1.2 s</span><span>2.4 s</span></div></div>
+<output class="result" id="insight"></output></div>
+</section>
+<section><div class="tag">04　/　Capture &amp; Verify · Registrar y probar</div>
+<h2>¿Qué debería detenerse mientras se elige?</h2>
+<p>La velocidad gana cuando hay un solo enemigo por ataque. Pero múltiples objetivos ganan cuando hay dos enemigos. Continuemos con ambas mejoras y seguiremos ajustando los intervalos y los costos de las gemas.</p>
+<p>Una cosa está clara: si el temporizador de supervivencia sigue funcionando, puedes ganar esperando en el menú. Si los enemigos se mueven, podrás soportar el daño mientras eliges tu camino. ¿Qué debe detener todo esto para evitar que ocurra ambas cosas?</p>
+<div class="agent-prompt">
+<blockquote>Mantén las dos mejoras. Un ataque nunca debe golpear dos veces al mismo enemigo. Comprueba que el movimiento de los enemigos, los ataques automáticos y el reloj se detengan mientras elijo y se reanuden justo después.</blockquote>
+</div>
+<div class="code"><div>project.yml · Comportamiento de actualizaciones y pausas<button data-copy>Copiar</button></div><pre id="updated"></pre></div>
+<h3>Distingue las reglas permanentes de los resultados que dependen de la configuración.</h3>
+<p>La prueba recopila la última gema y intenta moverla durante dos segundos, utilizando el código del juego. Las dos primeras filas verifican si se pausa o se reanuda el proceso. Las dos filas siguientes contabilizan los asesinatos en los intervalos de ataque actuales.</p>
+<div class="checklist" id="checks"></div>
+<p>Cambiar los intervalos significa calcular nuevamente las muertes esperadas. La regla y el caso de pausar durante una elección siguen aplicándose.</p></section>
+
+</article>
+<!-- pager -->
+<div class="next"><a href="pixel.html">← Editor de píxeles</a><a href="outputs.html">Versiones en outputs/ →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Volver arriba ↑</a></div></footer>
+</body>
+</html>

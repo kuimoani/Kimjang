@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Если ИИ — компилятор, то что у нас служит исходным кодом? · Kimjang</title>
+<meta name="description" content="Kimjang — метод инкрементальной разработки с ИИ. Записывайте выявленные требования в YAML и проверяйте по ним новые версии.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<script defer src="assets/common.js"></script>
+
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="alternate" hreflang="ko" href="../ko/index.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/index.html">
+<link rel="alternate" hreflang="ja" href="../ja/index.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/index.html">
+<link rel="alternate" hreflang="es" href="../es/index.html">
+<link rel="alternate" hreflang="ru" href="../ru/index.html">
+<link rel="alternate" hreflang="fr" href="../fr/index.html">
+<link rel="alternate" hreflang="de" href="../de/index.html">
+<link rel="alternate" hreflang="x-default" href="../en/index.html">
+</head>
+<body class="home">
+<a href="#main" class="skip">Перейти к содержанию</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Спецификация Kimjang v0.1">v0.1</a></div><nav aria-label="Главное меню"><a href="index.html" aria-current="page">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/index.html">English</option><option value="ko" lang="ko" data-page="../ko/index.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/index.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/index.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/index.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/index.html">Español</option><option value="ru" lang="ru" data-page="../ru/index.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/index.html">Français</option><option value="de" lang="de" data-page="../de/index.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main">
+<div class="jacket"><div class="frame jacket-grid">
+<div>
+<h1>Если ИИ — компилятор,<br>то что у нас служит<br><em>исходным кодом</em>?</h1>
+<p>В Kimjang эту роль играют <strong>ваши промпты и спецификация в YAML</strong>.</p>
+<p>Опишите нужную функцию и попробуйте несколько версий, созданных ИИ. Решите, какое поведение сохранить. Агент запишет ваш выбор в YAML и проверит новые версии по тем же критериям.</p>
+</div>
+<figure><img src="../assets/harvest.svg" width="570" height="470" alt="Горшок кимчи с пекинской капустой и редькой."><figcaption><strong>Kimjang, 김장</strong> — корейская традиция вместе готовить кимчи и делиться им. Название напоминает о совместной работе и о том, что для созревания нужно время.</figcaption></figure>
+</div></div>
+<section class="home-loop frame" aria-labelledby="loop-title">
+<h2 id="loop-title">От спецификации к реализации и обратно</h2>
+<p>Заранее знать все требования трудно. Kimjang предлагает <a href="concepts.html#iteration"><strong>инкрементальную разработку с ИИ</strong></a>. То, что вы выяснили на практике, учитывается в следующей реализации.</p>
+<figure>
+<img src="assets/kimjang-loop.svg" width="1180" height="488" alt="Общая спецификация направляет разработку (SDD) и служит единым источником требований (SSOT). ИИ пишет код (AI Coding). Вы сравниваете версии (Multiple Outputs), проверяете спецификацию и поведение программы (Lint &amp; Test), фиксируете решения (Capture). С каждой итерацией требования становятся точнее.">
+<figcaption><a href="introduction.html">Зачем нужны промпты и спецификация? →</a></figcaption>
+</figure>
+</section>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Наверх ↑</a></div></footer>
+</body>
+</html>

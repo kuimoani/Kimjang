@@ -1,0 +1,20 @@
+[
+  {
+    "id": "codex",
+    "name": "Codex",
+    "kind": "Skill",
+    "source": "kimjang",
+    "env": "CODEX_HOME",
+    "home": ".agents",
+    "invoke": "$kimjang"
+  },
+  {
+    "id": "claude-code",
+    "name": "Claude Code",
+    "kind": "Skill",
+    "source": "kimjang",
+    "env": "CLAUDE_CONFIG_DIR",
+    "home": ".claude",
+    "invoke": "/kimjang"
+  }
+]

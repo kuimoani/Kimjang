@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>할 일 앱 비교 실험 · Kimjang</title>
+<meta name="description" content="할 일 목록 두 가지를 비교하고, 정렬 규칙을 선택해 YAML과 테스트 결과가 어떻게 달라지는지 확인합니다.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<script defer src="assets/common.js"></script>
+
+<script defer src="assets/trial.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/tasks.html">
+<link rel="alternate" hreflang="ko" href="../ko/tasks.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/tasks.html">
+<link rel="alternate" hreflang="ja" href="../ja/tasks.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/tasks.html">
+<link rel="alternate" hreflang="es" href="../es/tasks.html">
+<link rel="alternate" hreflang="ru" href="../ru/tasks.html">
+<link rel="alternate" hreflang="fr" href="../fr/tasks.html">
+<link rel="alternate" hreflang="de" href="../de/tasks.html">
+<link rel="alternate" hreflang="x-default" href="../en/tasks.html">
+</head>
+<body>
+<a href="#article" class="skip">본문으로 건너뛰기</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang 명세 v0.1">v0.1</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/tasks.html">English</option><option value="ko" lang="ko" data-page="../ko/tasks.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/tasks.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/tasks.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/tasks.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/tasks.html">Español</option><option value="ru" lang="ru" data-page="../ru/tasks.html">Русский</option><option value="fr" lang="fr" data-page="../fr/tasks.html">Français</option><option value="de" lang="de" data-page="../de/tasks.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="문서 목차">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI 코딩과 명세의 역할</a>
+<a href="concepts.html#iteration">점진적 개발과 피드백</a>
+<a href="concepts.html#markdown-and-yaml">Markdown과 YAML</a>
+<a href="concepts.html#maturity">명세 성숙도와 구현 검증</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">전체 예제</a>
+<a href="tasks.html" aria-current="page">오늘 할 일</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">픽셀 그림판</a>
+<a href="grove.html">새싹 서바이벌</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">outputs 폴더와 버전 관리</a>
+<a href="guides.html#compare">여러 버전 비교하기</a>
+<a href="guides.html#existing">기존 프로젝트에 적용하기</a>
+<a href="guides.html#handoff">새 대화에서 이어서 개발하기</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">project.yml 구조</a>
+<a href="spec.html#maturity">기능별 명세 성숙도</a>
+<a href="spec.html#yaml-fields">YAML 필드별 작성 방법</a>
+<a href="spec.html#files">파일 분리와 참조</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="essay focus"><div class="intro"><div class="tag">01　입문</div><h1>오늘 할 일</h1>
+<p>체크한 일을 목록 아래로 옮기면 다음 일을 바로 처리할 수 있습니다. 그런데 실수로 체크했다면 어떨까요? 두 가지 할 일 앱을 직접 써 보고, 남기고 싶은 정렬 방식을 규칙으로 정해 봅니다.</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Kimjang Skill 설치하기</h2>
+<p>직접 개발하려면 Codex나 Claude Code에 <a href="installation.html#skills">Kimjang Skill을 설치</a>하고 명세 검사용 <a href="installation.html#runtime">Node.js 또는 Python</a>을 준비하세요. 빈 프로젝트에서 새 대화를 열고 아래 요청을 순서대로 보내면 됩니다.</p>
+<p>이 페이지에서 예제를 실행하고 비교할 때는 설치가 필요 없습니다.</p>
+</section>
+<section id="experiment">
+<div class="tag">01　/　Generate · 첫 구현</div>
+<h2>완료 표시만 요청해도 정렬 방식까지 정해야 할까요?</h2>
+<p>오늘 할 일을 한눈에 보고 끝낸 일에 체크할 수 있는 웹 앱을 만들겠습니다. 현재 요구사항으로 새 버전을 만드는 작업을 <strong>Generate</strong>라고 합니다.</p>
+<div class="agent-prompt">
+<blockquote>오늘 할 일을 적어 두고 끝낸 일에 체크할 수 있는 웹 앱을 만들어 줘. 메일 답장, 코드 리뷰, 회의 준비 순으로 보여 줘.</blockquote>
+</div>
+<p>체크한 일을 어디에 둘지는 아직 정하지 않았습니다. AI가 순서를 물어보면 같은 목록을 두 가지 방식으로 만들어 달라고 요청하세요. 두 버전에서 같은 항목을 체크하면 순서가 달라지는 순간을 바로 볼 수 있습니다.</p>
+<div class="agent-prompt"><blockquote>같은 목록으로 두 버전을 만들어 줘. A는 체크한 일을 제자리에 두고 B는 미완료 항목 아래로 옮겨 줘.</blockquote></div>
+<div class="lab" id="trial">
+<div class="labhead"><b>같은 입력으로 실행</b><button id="reset" class="clear" type="button">↺ 초기화</button></div>
+<p>‘메일 답장’을 체크해 보세요. 한쪽에서 체크하면 다른 쪽에서도 같은 항목이 완료됩니다.</p>
+<div class="pair"><div class="todo"><h4>A <span>제자리 유지</span></h4><div id="todo-a"></div></div>
+<div class="todo"><h4>B <span>완료한 일은 아래로</span></h4><div id="todo-b"></div></div></div>
+<button class="button" id="toggle" type="button">첫 번째 일 완료하기</button>
+<p id="observation" aria-live="polite"></p>
+<h4>두 버전 모두 완료 표시가 정확한가요?</h4>
+<p>지금은 선택한 일에만 완료 표시가 생겼는지 확인합니다. 정렬 규칙은 아직 없습니다.</p>
+<p id="baseline" aria-live="polite"></p>
+</div>
+<p>체크한 뒤 두 목록의 맨 위를 비교해 보세요. 같은 자리를 다시 클릭하면 A에서는 ‘메일 답장’의 체크가 풀리고, B에서는 ‘코드 리뷰’가 완료됩니다.</p>
+
+<p>첫 명세의 <code>desc</code>에는 할 일에 완료 표시를 한다는 목적이 담겨 있습니다. 완료한 일의 위치(<code>Completed task order</code>)는 아직 결정하지 않아 기능 이름만 적었습니다.</p>
+<div class="code"><div>project.yml · 첫 명세<button data-copy>복사</button></div><pre id="base">project: Today
+desc: Check off completed tasks in a browser.
+features:
+  - name: Completed task order</pre></div></section>
+<section id="evolve">
+<div class="tag">02　/　Evolve · 기존 버전 개선</div>
+<h2>B의 글자만 키우면 정렬 방식도 확정될까요?</h2>
+<p>목록을 연달아 체크하기 편한 B에서 글자를 조금 키워 보고 싶습니다. 정렬 방식은 그대로 두고 글자 크기만 비교하려면 B를 보존한 채 새 버전을 요청하면 됩니다.</p>
+<div class="agent-prompt">
+<blockquote>B에서 글자만 조금 키워서 B.1을 만들어 줘. A와 B는 그대로 남겨 줘.</blockquote>
+</div>
+<p>이렇게 한 버전을 골라 개선하는 작업을 <strong>Evolve</strong>라고 합니다. 위에서 체크한 목록을 아래 두 버전에서 비교해 보세요.</p>
+<div class="lab pair"><div class="todo"><h4>B <span>기존 글자 크기</span></h4><div id="todo-original"></div></div><div class="todo"><h4>B.1 <span>큰 글자</span></h4><div id="todo-larger"></div></div></div>
+<p>B.1에서도 완료한 일은 아래로 이동합니다. 글자만 키워 달라는 요청으로 정렬 방식까지 공통 규칙이 되지는 않습니다.</p></section>
+<section id="capture"><div class="tag">03　/　Capture · 명세에 반영</div><h2>다음 버전에도 유지할 동작을 선택합니다</h2><p>다음 구현에도 적용할 규칙과 예시를 <code>project.yml</code>에 기록하는 작업이 <strong>Capture</strong>입니다. B.1의 글자 크기가 마음에 들어도 정렬 방식은 A를 선택할 수 있습니다.</p>
+<div class="lab" id="decision">
+<div class="labhead"><b>앞으로 유지할 동작</b></div>
+<div class="actions"><button class="capture" data-rule="A">A · 제자리 유지</button><button class="capture" data-rule="B" aria-pressed="true">B · 아래로 이동</button><button class="clear" data-rule="">결정 보류</button></div>
+<p>순서를 고르면 아래 요청과 명세, 테스트 결과가 함께 바뀝니다. 이 페이지에서의 선택은 내 프로젝트에 저장되지 않습니다.</p>
+<div class="agent-prompt"><blockquote id="decision-request"></blockquote></div>
+<div class="code"><div>project.yml <span id="stage"></span><button data-copy>복사</button></div><pre id="chosen"></pre></div>
+<h4>같은 입력으로 두 구현 다시 검사하기</h4>
+<p>테스트는 매번 처음 목록에서 ‘메일 답장’ 하나만 체크합니다. 위에서 직접 체크한 상태와 무관하게 두 버전을 비교할 수 있습니다.</p>
+<div id="reports" aria-live="polite"></div>
+<p id="verdict"></p>
+</div>
+<p>‘제자리 유지’와 ‘아래로 이동’을 번갈아 선택해 보세요. 코드는 그대로인데 통과하는 버전이 바뀝니다. ‘결정 보류’를 고르면 아직 정렬 기준이 없으므로 두 결과만 비교합니다.</p>
+</section>
+</article>
+<!-- pager -->
+<div class="next"><a href="examples.html">← 전체 예제</a><a href="sky.html">Flappy Cat →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">맨 위로 ↑</a></div></footer>
+</body>
+</html>

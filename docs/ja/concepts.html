@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Concepts · Kimjang</title>
+<meta name="description" content="AIを使って開発を行う際に、必要な要件を把握し、それらをYAML形式で記録し、複数の実装方法を試してみましょう。">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<script defer src="assets/common.js"></script>
+
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/concepts.html">
+<link rel="alternate" hreflang="ko" href="../ko/concepts.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/concepts.html">
+<link rel="alternate" hreflang="ja" href="../ja/concepts.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/concepts.html">
+<link rel="alternate" hreflang="es" href="../es/concepts.html">
+<link rel="alternate" hreflang="ru" href="../ru/concepts.html">
+<link rel="alternate" hreflang="fr" href="../fr/concepts.html">
+<link rel="alternate" hreflang="de" href="../de/concepts.html">
+<link rel="alternate" hreflang="x-default" href="../en/concepts.html">
+</head>
+<body>
+<a href="#article" class="skip">本文に移動</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang 仕様 v0.1">v0.1</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/concepts.html">English</option><option value="ko" lang="ko" data-page="../ko/concepts.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/concepts.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/concepts.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/concepts.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/concepts.html">Español</option><option value="ru" lang="ru" data-page="../ru/concepts.html">Русский</option><option value="fr" lang="fr" data-page="../fr/concepts.html">Français</option><option value="de" lang="de" data-page="../de/concepts.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="ドキュメントの目次">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="#context">AI コーディングと仕様の役割</a>
+<a href="#iteration">段階的な開発とフィードバック</a>
+<a href="#markdown-and-yaml">Markdown と YAML</a>
+<a href="#maturity">仕様の成熟度と実装の検証</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">すべての例</a>
+<a href="tasks.html">今日のタスク</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">ピクセルペイント</a>
+<a href="grove.html">新芽のサバイバル</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">outputs/ でのバージョン管理</a>
+<a href="guides.html#compare">バージョンを比較する</a>
+<a href="guides.html#existing">既存のプロジェクトに導入する</a>
+<a href="guides.html#handoff">新しいチャットで作業を続ける</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">project.yml の構成</a>
+<a href="spec.html#maturity">機能ごとの仕様の成熟度</a>
+<a href="spec.html#yaml-fields">YAML フィールド一覧</a>
+<a href="spec.html#files">ファイルの分割と参照</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="manuscript">
+<h1 class="visually-hidden">Kimjang の仕組み</h1>
+<section class="unit" id="context" data-toc="AI コーディングと仕様の役割">
+<div class="locator"><span>01</span> AI コーディングと仕様の役割</div>
+<h2>新しいチャットを開くたびに、なぜ同じ説明が必要なのでしょうか？</h2>
+<div class="prose">
+<p>新しいチャットでも、AI はコードを読めば今の動作を把握できます。ただ、チームが残すと決めた動作と、試しに実装しただけの動作をコードから見分けるのは困難です。</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/github/spec-kit/blob/main/spec-driven.md">仕様駆動開発（SDD）</a>でも、企画書と機能別の文書が食い違い、最新の決定がチャットにしかなければ、人も AI も判断に迷います。</p>
+<p id="source">Kimjang では合意した動作を機能別に <code>project.yml</code> に記録します。この YAML 仕様書が要件の<a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Single_source_of_truth">唯一の情報源（SSOT）</a>です。</p>
+<figure><img src="assets/requirements.svg" width="800" height="270" alt="会話や企画書で決まった内容を project.yml に記録し、A と B に同じテストを実行します。"></figure>
+<h3>コードは消耗品</h3>
+<p>動作と検証条件を仕様に残せば、コードを全面的に書き直しても同じ条件でテストできます。<a href="outputs.html">実装を <code>outputs/</code> に分けて保存</a>しておくと、どの版からでも再開できます。</p>
+</div></section>
+
+<section class="unit" id="iteration" data-toc="段階的な開発とフィードバック">
+<div class="locator"><span>02</span> 段階的な開発とフィードバック</div>
+<h2>一部の要件は、実際に使用することによってのみ明らかになります。</h2>
+<div class="prose">
+<p>チーム用チャットの入力欄を AI に作ってもらったとします。短い返事なら Enter で送信できると便利です。でも、議事録の一行目だけをうっかり送ってしまうと、Enter では改行したくなるかもしれません。</p>
+<blockquote>実装そのものが、要件を見つける手段になります。</blockquote>
+<p>だからこそ Kimjang では<a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Iterative_and_incremental_development">漸進的な開発</a>を採用しました。欲しい機能をまず作り、試して必要な分だけ改善します。最初の版で十分ならそこで終えても構いません。</p>
+<figure><img src="assets/cycle.svg" width="680" height="336" alt="Generate で実装を作り、動作を試してテストします。Evolve で選んだ実装を改良し、Capture で残したい動作を記録します。"></figure>
+<h3 id="workflow">今回の変更はこの実装だけですか？ それとも今後も残しますか？</h3>
+<table><thead><tr><th scope="col">作業</th><th scope="col">チャットの入力欄を改良する</th></tr></thead><tbody>
+<tr><td>Generate</td><td>Enter で送信する A と、改行する B を比べます。</td></tr>
+<tr><td>Evolve</td><td>B は残し、送信ボタンだけを大きくした B.1 を作ります。</td></tr>
+<tr><td>Capture</td><td>改行だけを残すと決めたら、そのルールだけを記録します。大きなボタンは B.1 だけの工夫です。</td></tr>
+</tbody></table>
+<p id="decisions"><a href="installation.html#skills">Kimjang Skill</a> を使う AI は、操作方法が変わる選択をする前に意図を確認します。試した後も残す動作が曖昧なら、改めて確認します。</p>
+<blockquote class="talk"><p><strong>あなた</strong> B.1 のほうが使いやすいね。</p><p><strong>AI</strong> Enter での改行と、大きな送信ボタンの両方を今後も残しますか？</p><p><strong>あなた</strong> Enter で改行して、送信ボタンを押したときだけ送って。ボタンの大きさは後で決めるよ。</p></blockquote>
+<p>もし、何をしたいかがすでに明確であれば、エージェントはそれを直接記録します。</p>
+</div></section>
+
+<section class="unit" id="markdown-and-yaml" data-toc="Markdown と YAML">
+<div class="locator"><span>03</span> Markdown と YAML</div>
+<h2>なぜ、要件をYAML形式で記述するのか？</h2>
+<div class="prose">
+<p>「Enterキーを押すと改行が行われる」というのは十分に明確です。しかし、数十もの機能がある場合、エージェントやツールは、それぞれの機能に対応するルールやテスト条件をどのように見つけ出すのでしょうか？</p>
+<div class="pair samples">
+<div class="code"><div>Markdown</div><pre>## Compose a message
+
+Enter starts a new line.
+Only the Send button sends a message.
+
+Type “Hi” and press Enter.
+
+- The field has two lines.
+- No messages are sent.</pre></div>
+<div class="code"><div>YAML · project.yml<button data-copy>コピー</button></div><pre>features:
+  - name: Compose a message
+    rules:
+      - Enter starts a new line.
+      - Only the Send button sends a message.
+    examples:
+      - input:
+          text: Hi
+          key: Enter
+        expected:
+          lines: 2
+          sent: 0</pre></div>
+</div>
+<p>Markdown の見出しや文脈から、人はルールと例を読み分けます。Kimjang は YAML の <code>rules</code> と <code>examples</code> に分けるため、表現や順序が変わっても AI やツールは項目名で探せます。</p>
+<a class="link" href="spec.html#yaml-fields">YAMLフィールドの参照については、こちらをご覧ください →</a>
+</div></section>
+
+<section class="unit" id="maturity" data-toc="仕様の成熟度と実装の検証">
+<div class="locator"><span>04</span> 仕様の成熟度と実装の検証</div>
+<h2>仕様が明確なら、実装も正しいと言えるでしょうか？</h2>
+<div class="prose">
+<p>入力欄の改行方法は決まっていても、通知を送るタイミングは検討中かもしれません。機能ごとに要件がどれだけ具体的かを示すのが<strong>仕様の成熟度</strong>です。</p>
+<p>Kimjangスキルには、<a href="tools.html#lint"><code>kjlint</code></a>が含まれています。この機能は、YAMLの構造をチェックし、ルールや例に基づいて、3つの成熟度レベルのうちの1つを割り当てます。</p>
+<table><thead><tr><th scope="col">Level</th><th scope="col">判定基準</th><th scope="col">メッセージの作成</th></tr></thead><tbody>
+<tr><td>Level 0</td><td>まだ、規則はありません。</td><td>チャットボックスにメッセージを入力してください。</td></tr>
+<tr><td>Level 1</td><td>ルールはありますが、完全なシナリオも入出力例もありません。</td><td>Enter で改行します。送信ボタンを押したときだけメッセージを送信します。</td></tr>
+<tr><td>Level 2</td><td>ルールと、完全なシナリオか入出力例が1つ以上あります。</td><td>「Hi」と入力してEnterキーを押します。新しい行が表示されますが、メッセージは送信されません。</td></tr>
+</tbody></table>
+<p><strong>どの段階でも実装できます。</strong>構造が正しければ Level 0 でも通常の検査に通ります。必要に応じて<a href="kjlint.html">機能別の目標</a>を設定してください。</p>
+<h3 id="verification">各バージョンの動作を確認してください。</h3>
+<p>両方の入力欄に「Hi」と入力し、Enter を押して改行のルールを確かめます。</p>
+<table><thead><tr><th scope="col">期待される動作</th><th scope="col">A · Enter で送信</th><th scope="col">B · Enter で改行</th></tr></thead><tbody>
+<tr><td>カーソルが2行目に移動しました。</td><td><b class="fail">FAIL</b> · 入力欄が空</td><td><b class="pass">PASS</b> · 2行目</td></tr>
+<tr><td>どのメッセージも送信されませんでした。</td><td><b class="fail">FAIL</b> · 1件送信</td><td><b class="pass">PASS</b> · 送信なし</td></tr>
+</tbody></table>
+<p>実装する際、エージェントはルール違反を修正し、テストを再実行します。確認のみを行う場合は、コードや仕様を変更せずにそのままにします。実行できなかったチェック項目は、「<code>NOT TESTED</code>」とマークし、その理由を説明します。</p>
+<p>新しいチャットでも AI が同じ仕様を読めるので、Enter を押したときの動作をその都度説明する必要がありません。</p>
+</div></section>
+</article>
+<!-- pager -->
+<div class="next"><a href="quickstart.html">← Quickstart</a><a href="examples.html">すべての例 →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">先頭へ ↑</a></div></footer>
+</body>
+</html>

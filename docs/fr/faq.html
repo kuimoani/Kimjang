@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>FAQs · Kimjang</title>
+<meta name="description" content="Réponses concernant l’installation, les spécifications, les versions précédentes et la vérification.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/faq.html">
+<link rel="alternate" hreflang="ko" href="../ko/faq.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/faq.html">
+<link rel="alternate" hreflang="ja" href="../ja/faq.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/faq.html">
+<link rel="alternate" hreflang="es" href="../es/faq.html">
+<link rel="alternate" hreflang="ru" href="../ru/faq.html">
+<link rel="alternate" hreflang="fr" href="../fr/faq.html">
+<link rel="alternate" hreflang="de" href="../de/faq.html">
+<link rel="alternate" hreflang="x-default" href="../en/faq.html">
+</head>
+<body>
+<a href="#article" class="skip">Aller au contenu</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Spécification Kimjang v0.1">v0.1</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choisir la langue"><option value="en" lang="en" data-page="../en/faq.html">English</option><option value="ko" lang="ko" data-page="../ko/faq.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/faq.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/faq.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/faq.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/faq.html">Español</option><option value="ru" lang="ru" data-page="../ru/faq.html">Русский</option><option value="fr" lang="fr" data-page="../fr/faq.html" selected>Français</option><option value="de" lang="de" data-page="../de/faq.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Sommaire">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">IA et rôle de la spécification</a>
+<a href="concepts.html#iteration">Développement incrémental</a>
+<a href="concepts.html#markdown-and-yaml">Markdown et YAML</a>
+<a href="concepts.html#maturity">Maturité et vérification</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">Tous les exemples</a>
+<a href="tasks.html">Tâches du jour</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Dessin en pixels</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Versions dans outputs/</a>
+<a href="guides.html#compare">Comparer les versions</a>
+<a href="guides.html#existing">Sur un projet existant</a>
+<a href="guides.html#handoff">Reprendre dans un autre chat</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Structure de project.yml</a>
+<a href="spec.html#maturity">Maturité par fonctionnalité</a>
+<a href="spec.html#yaml-fields">Champs YAML</a>
+<a href="spec.html#files">Fichiers et références</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html" aria-current="page">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay">
+<div class="intro"><h1>Questions fréquentes</h1>
+</div>
+
+<section id="setup"><h2>Installation et première utilisation</h2>
+<h3>Pourquoi mon agent ne trouve-t-il pas la compétence ?</h3>
+<p>Vérifiez que <a href="installation.html#skills">le répertoire d’installation</a> contient directement <code>kimjang/SKILL.md</code>. Évitez de doubler le dossier comme dans <code>kimjang/kimjang/</code>. Ouvrez ensuite une nouvelle conversation dans le projet.</p>
+<h3>Ai-je besoin à la fois de Node.js et de Python ?</h3>
+<p>Un seul suffit. Node.js 20 ou ultérieur fonctionne directement. Pour Python 3.10 ou ultérieur, installez les <a href="installation.html#runtime">paquets requis</a>.</p>
+<h3>Devrais-je apprendre YAML en premier ?</h3>
+<p>Commencez par décrire la fonctionnalité. Lorsque l’agent écrit les spécifications, assurez-vous que celles-ci couvrent ce qui doit être conservé dans les versions futures. <a href="quickstart.html#capture">La étape “Capture” dans le Quickstart montre comment votre choix affecte le fichier YAML.</a></p></section>
+<section><h2>Développement et vérification</h2>
+<h3>Pourquoi les constructions issues de la même spécification diffèrent-elles ?</h3>
+<p>La spécification définit un comportement commun pour les agents. Les agents peuvent traiter les détails non décidés de manière différente. Si vous constatez une différence, cherchez une règle applicable. Si une telle règle existe, testez chaque version sous les mêmes conditions.</p>
+<h3>Devez-je modifier les spécifications après chaque modification de code ?</h3>
+<p>Le corrigement d’un bug afin de respecter une règle existante permet de conserver les spécifications inchangées. Lorsque le comportement souhaité change, il suffit de signaler cela à l’agent. La compétence Kimjang guide l’agent pour qu’il mette à jour les règles et les cas de test liés à cette fonctionnalité.</p>
+<h3>Faut-il choisir une seule version pour que chaque détail devienne une exigence ?</h3>
+<p>Votre choix détermine le point de départ pour les travaux ultérieurs. Seuls les comportements que vous acceptez de conserver doivent être spécifiés. Si cela n’est pas clair, l’agent demande de l’aide. <a href="concepts.html#workflow">Évoluer et capturer</a></p>
+<h3>Les versions anciennes changent-elles lorsque je met à jour les spécifications ?</h3>
+<p>Les versions plus anciennes restent inchangées. Désignez la version que vous souhaitez améliorer. Pour comparer sans modifications, indiquez simplement « Laissez le code et les spécifications inchangés, et rapportez simplement les résultats de la vérification ».</p>
+<h3>Pourquoi l’application peut-elle avoir des erreurs après que kjlint ait passé le test ?</h3>
+<p><a href="tools.html#lint"><code>kjlint</code></a> vérifie la structure du fichier YAML et les objectifs de maturité requis. Exécutez l’application et comparez le comportement réel avec les attentes. <code>NOT TESTED</code> signifie que la vérification n’a pas pu être effectuée ou que les résultats ne peuvent être confirmés.</p></section>
+</article>
+<!-- pager -->
+<div class="next"><a href="kjlint.html">← CLI Reference</a><a href="index.html">Home →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Haut de page ↑</a></div></footer>
+</body>
+</html>

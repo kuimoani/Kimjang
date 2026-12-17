@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Задачи на сегодня · Kimjang</title>
+<meta name="description" content="Сравните два списка задач. Выберите правило порядка и посмотрите, как это влияет на YAML и результаты тестирования.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<script defer src="assets/common.js"></script>
+
+<script defer src="assets/trial.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/tasks.html">
+<link rel="alternate" hreflang="ko" href="../ko/tasks.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/tasks.html">
+<link rel="alternate" hreflang="ja" href="../ja/tasks.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/tasks.html">
+<link rel="alternate" hreflang="es" href="../es/tasks.html">
+<link rel="alternate" hreflang="ru" href="../ru/tasks.html">
+<link rel="alternate" hreflang="fr" href="../fr/tasks.html">
+<link rel="alternate" hreflang="de" href="../de/tasks.html">
+<link rel="alternate" hreflang="x-default" href="../en/tasks.html">
+</head>
+<body>
+<a href="#article" class="skip">Перейти к содержанию</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Спецификация Kimjang v0.1">v0.1</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/tasks.html">English</option><option value="ko" lang="ko" data-page="../ko/tasks.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/tasks.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/tasks.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/tasks.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/tasks.html">Español</option><option value="ru" lang="ru" data-page="../ru/tasks.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/tasks.html">Français</option><option value="de" lang="de" data-page="../de/tasks.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Содержание">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">ИИ и роль спецификации</a>
+<a href="concepts.html#iteration">Разработка и обратная связь</a>
+<a href="concepts.html#markdown-and-yaml">Markdown и YAML</a>
+<a href="concepts.html#maturity">Зрелость и проверка</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">Все примеры</a>
+<a href="tasks.html" aria-current="page">Задачи на сегодня</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Пиксельный редактор</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Версии в outputs/</a>
+<a href="guides.html#compare">Сравнение версий</a>
+<a href="guides.html#existing">В существующем проекте</a>
+<a href="guides.html#handoff">Продолжить в новом чате</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Структура project.yml</a>
+<a href="spec.html#maturity">Зрелость по функциям</a>
+<a href="spec.html#yaml-fields">Поля YAML</a>
+<a href="spec.html#files">Разбиение и ссылки</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="essay focus"><div class="intro"><div class="tag">01　Введение</div><h1>Задачи на сегодня</h1>
+<p>Когда выполненные задачи уходят вниз, проще взяться за следующую. Но что, если вы отметили задачу по ошибке? Сравните два списка и выберите правило сортировки.</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Установка Kimjang Skill</h2>
+<p>Для разработки <a href="installation.html#skills">установите Kimjang Skill</a> в Codex или Claude Code и подготовьте <a href="installation.html#runtime">Node.js или Python</a> для проверки спецификации. Начните чат в пустом проекте и отправляйте запросы по порядку.</p>
+<p>Вы можете протестировать примеры на этой странице, не устанавливая ничего.</p>
+</section>
+<section id="experiment">
+<div class="tag">01　/　Generate · Первая версия</div>
+<h2>Нужно ли выбирать порядок задач, чтобы отмечать их выполненными?</h2>
+<p>Создадим веб-приложение со списком задач на сегодня и отметками о выполнении. Создание версии по текущим требованиям — этап <strong>Generate</strong>.</p>
+<div class="agent-prompt">
+<blockquote>Создай веб-приложение со списком дел и отметками выполнения. Порядок задач — «Ответить на письмо», «Проверить код», «Подготовить встречу».</blockquote>
+</div>
+<p>Мы пока не решили, куда поместить выполненные задачи. Если агент спросит о порядке, запросите две версии списка. Отметьте одну и ту же задачу в обеих и проследите, как меняется порядок.</p>
+<div class="agent-prompt"><blockquote>Создать две версии с одинаковыми задачами. В версии А задачи, которые уже выполнены, остаются на своих местах. В версии B эти задачи перемещаются под задачи, которые еще не выполнены.</blockquote></div>
+<div class="lab" id="trial">
+<div class="labhead"><b>Запустить с одинаковыми данными</b><button id="reset" class="clear" type="button">↺ Сбросить</button></div>
+<p>Отметьте «Ответить на письмо». Задача будет выполнена в обоих списках.</p>
+<div class="pair"><div class="todo"><h4>A <span>Оставить на месте</span></h4><div id="todo-a"></div></div>
+<div class="todo"><h4>B <span>Готовые внизу</span></h4><div id="todo-b"></div></div></div>
+<button class="button" id="toggle" type="button">Отметьте первую задачу.</button>
+<p id="observation" aria-live="polite"></p>
+<h4>Обе версии отметили нужную задачу?</h4>
+<p>Пока что проверьте только то, что выбранная задача уже отмечена как завершенная. Мы еще не установили правила порядка выполнения задач.</p>
+<p id="baseline" aria-live="polite"></p>
+</div>
+<p>Сравните первые строки списков. Щёлкните в том же месте ещё раз. В A снимется отметка с «Ответить на письмо», а в B будет отмечена задача «Проверить код».</p>
+
+<p>В первом описании <code>desc</code> указывает цель выполнения задач. Функция <code>Completed task order</code> имеет только название, так как мы еще не решили, где должны располагаться завершенные задачи.</p>
+<div class="code"><div>project.yml · Первоначальные спецификации<button data-copy>Копировать</button></div><pre id="base">project: Today
+desc: Check off completed tasks in a browser.
+features:
+  - name: Completed task order</pre></div></section>
+<section id="evolve">
+<div class="tag">02　/　Evolve · Улучшение версии</div>
+<h2>Если увеличить шрифт в B, означает ли это, что мы выбрали и порядок задач в B?</h2>
+<p>В B удобно отмечать задачи подряд. Проверим, станет ли удобнее с крупным шрифтом. Сохраним B и запросим ещё одну версию.</p>
+<div class="agent-prompt">
+<blockquote>Создай B.1 на основе B. Увеличь только шрифт. Оставь A и B без изменений.</blockquote>
+</div>
+<p>Доработка выбранной версии — этап <strong>Evolve</strong>. В обеих версиях ниже отметьте те же задачи, что и раньше.</p>
+<div class="lab pair"><div class="todo"><h4>B <span>Исходный размер шрифта</span></h4><div id="todo-original"></div></div><div class="todo"><h4>B.1 <span>Крупный шрифт</span></h4><div id="todo-larger"></div></div></div>
+<p>B.1 по-прежнему перемещает выполненные задачи вниз. Просьба увеличить шрифт не делает этот порядок обязательным для всех версий.</p></section>
+<section id="capture"><div class="tag">03　/　Capture · Обновление спецификации</div><h2>Выберите, какие элементы будут сохранены в будущих версиях.</h2><p>Запись правил и примеров в <code>project.yml</code> называется <strong>Capture</strong>. Можно выбрать шрифт B.1 и порядок A.</p>
+<div class="lab" id="decision">
+<div class="labhead"><b>Правила поведения, которые необходимо соблюдать:</b></div>
+<div class="actions"><button class="capture" data-rule="A">A · На месте</button><button class="capture" data-rule="B" aria-pressed="true">B · В конец</button><button class="clear" data-rule="">Решить позже</button></div>
+<p>Выберите порядок. Ниже обновятся промпт, спецификация и тесты. Выбор действует только на этой странице.</p>
+<div class="agent-prompt"><blockquote id="decision-request"></blockquote></div>
+<div class="code"><div>project.yml <span id="stage"></span><button data-copy>Копировать</button></div><pre id="chosen"></pre></div>
+<h4>Повторно протестируйте обе версии с теми же входными данными.</h4>
+<p>Каждый запуск начинается с исходного списка. Тест отмечает только «Ответить на письмо», независимо от ваших действий.</p>
+<div id="reports" aria-live="polite"></div>
+<p id="verdict"></p>
+</div>
+<p>Переключайтесь между «На месте» и «В конец». Код останется прежним, но проверку пройдёт другая версия. Выберите «Решить позже», чтобы сравнить результаты без оценки порядка.</p>
+</section>
+</article>
+<!-- pager -->
+<div class="next"><a href="examples.html">← Все примеры</a><a href="sky.html">Flappy Cat →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Наверх ↑</a></div></footer>
+</body>
+</html>

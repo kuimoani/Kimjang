@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>kjlint CLI · Kimjang</title>
+<meta name="description" content="{{kjlint01}}">
+<link rel="icon" href="assets/mark.svg">
+
+<link rel="stylesheet" href="assets/book.css">
+<link rel="stylesheet" href="assets/edition.css">
+<link rel="stylesheet" href="assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<script defer src="assets/tools.js"></script>
+<link rel="stylesheet" href="assets/documentation.css">
+</head>
+<body>
+<a href="#article" class="skip">{{nav17}}</a>
+<!-- header --><!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu --><!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay">
+<div class="intro">
+<h1>{{kjlint04}}</h1>
+<p>{{kjlint05}}</p></div>
+<section id="lint"><h2>{{kjlint06}}</h2>
+<p>{{kjlint07}}</p>
+
+<div class="code"><div>Flappy Cat · project.yml<button data-copy>{{installation22}}</button></div><pre id="lint-spec"><!-- example:sky --></pre></div>
+<p>{{kjlint08}}</p>
+<div class="agent-prompt"><blockquote>{{kjlint09}}</blockquote></div>
+<p>{{kjlint10}}</p>
+<p>{{kjlint11}}</p>
+<p>{{kjlint12}}</p>
+<h3>{{kjlint13}}</h3>
+<p>{{kjlint14}}</p>
+<div class="palette" aria-label="{{kjlint02}}"><span class="ansi-36">Level 0 feature</span><span class="ansi-33">Level 1 rule</span><span class="ansi-35">Level 2 case</span><span class="ansi-32">PASS</span><span class="ansi-31">FAIL</span></div>
+<p class="note">{{kjlint15}}</p>
+<div role="tablist" aria-label="{{kjlint03}}"><button id="py" role="tab" aria-controls="commands" aria-selected="true">Python 3.10+</button><button role="tab" id="node" aria-controls="commands" aria-selected="false" tabindex="-1">Node.js 20+</button></div>
+<div id="commands" role="tabpanel" aria-labelledby="py"><div class="code"><div><span id="setup">{{kjlint34}}</span><button data-copy>{{installation22}}</button></div><pre>python -m pip install -r .agents/skills/kimjang/scripts/requirements.txt</pre></div><div class="command"><h3>{{kjlint16}}</h3><p>{{kjlint17}}</p><div class="code"><div>{{kjlint35}}<button data-copy>{{installation22}}</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml</pre><div class="out">{{kjlint36}}<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
+<span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
+<span class="ansi-32">PASS</span> (2 features)</pre></div></div>
+<div class="command"><h3>{{kjlint18}}</h3><p>{{kjlint19}}</p><div class="code"><div>{{kjlint35}}<button data-copy>{{installation22}}</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --feature Lift</pre><div class="out">{{kjlint36}}<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
+<span class="ansi-32">PASS</span> (1 features)</pre></div></div>
+<div class="command"><h3>{{kjlint20}}</h3><p>{{kjlint21}}</p><div class="code"><div>{{kjlint35}}<button data-copy>{{installation22}}</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --target case</pre><div class="out">{{kjlint36}}<span class="fail">exit 1</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
+<span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
+project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an agreed behavior to rules. Complete given, when and then or add an input/expected pair to examples.
+<span class="ansi-31">FAIL</span> (2 features)</pre></div></div>
+<div class="command"><h3>{{kjlint22}}</h3><p>{{kjlint23}}</p><div class="code"><div>{{kjlint35}}<button data-copy>{{installation22}}</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --feature Lift --target case</pre><div class="out">{{kjlint36}}<span class="fail">exit 1</span></div><pre class="out"><span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
+project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an agreed behavior to rules. Complete given, when and then or add an input/expected pair to examples.
+<span class="ansi-31">FAIL</span> (1 features)</pre></div></div>
+<div class="command"><h3>{{kjlint24}}</h3><p>{{kjlint25}}</p><div class="code"><div>{{kjlint35}}<button data-copy>{{installation22}}</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --feature Score --target case</pre><div class="out">{{kjlint36}}<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
+<span class="ansi-32">PASS</span> (1 features)</pre></div></div></div>
+<h3>{{kjlint26}}</h3>
+<p>{{kjlint27}}</p>
+<table class="reference-grid"><thead><tr><th scope="col">{{kjlint28}}</th><th scope="col">{{kjlint29}}</th></tr></thead><tbody>
+<tr><td>0</td><td>{{kjlint30}}</td></tr>
+<tr><td>1</td><td>{{kjlint31}}</td></tr>
+<tr><td>2</td><td>{{kjlint32}}</td></tr>
+</tbody></table><p>{{kjlint33}}</p>
+</section>
+</article>
+<!-- pager --><!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="assets/LICENSE.txt">MIT License</a><a href="#main">{{nav18}}</a></div></footer>
+</body>
+</html>

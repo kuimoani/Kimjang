@@ -1,0 +1,2738 @@
+{
+  "nav01": {
+    "source": "19f9d4a5680e7600",
+    "text": "言語を選択"
+  },
+  "nav02": {
+    "source": "f00fbf9861fc3d52",
+    "text": "メインメニュー"
+  },
+  "nav03": {
+    "source": "70a3a93a74474000",
+    "text": "Kimjang 仕様 v0.1"
+  },
+  "nav04": {
+    "source": "387080a4443149f6",
+    "text": "ドキュメントの目次"
+  },
+  "nav05": {
+    "source": "0bb38a18242e1042",
+    "text": "すべての例"
+  },
+  "nav06": {
+    "source": "3a761993d5e33624",
+    "text": "今日のタスク"
+  },
+  "nav07": {
+    "source": "3f1bd4a28bbc81b7",
+    "text": "ピクセルペイント"
+  },
+  "nav08": {
+    "source": "2d3b1207dbf3ddd0",
+    "text": "新芽のサバイバル"
+  },
+  "nav09": {
+    "source": "33a4e38b4fb696ae",
+    "text": "outputs/ でのバージョン管理"
+  },
+  "nav10": {
+    "source": "a9bd8fcf5f571bc6",
+    "text": "バージョンを比較する"
+  },
+  "nav11": {
+    "source": "9afc79749d8a5a0f",
+    "text": "既存のプロジェクトに導入する"
+  },
+  "nav12": {
+    "source": "8d16a8074616a1db",
+    "text": "新しいチャットで作業を続ける"
+  },
+  "nav13": {
+    "source": "892d7ae5ee3ee354",
+    "text": "project.yml の構成"
+  },
+  "nav14": {
+    "source": "2d6d73eb8ec7bae2",
+    "text": "機能ごとの仕様の成熟度"
+  },
+  "nav15": {
+    "source": "84c2dc9d65521db4",
+    "text": "YAML フィールド一覧"
+  },
+  "nav16": {
+    "source": "75e1b8228d8f6ab0",
+    "text": "ファイルの分割と参照"
+  },
+  "nav17": {
+    "source": "6f9405fb08e4c8f2",
+    "text": "本文に移動"
+  },
+  "nav18": {
+    "source": "c92a6453a4ee0363",
+    "text": "先頭へ ↑"
+  },
+  "index01": {
+    "source": "25dc34035c9ef81e",
+    "text": "Kimjang は AI とともにソフトウェアを作りながら要件を見つけ、YAML に記録し、次の実装でも動作を確かめる開発手法です。"
+  },
+  "index02": {
+    "source": "d844d97830ae05ea",
+    "text": "白菜と大根のキムチが入った壺"
+  },
+  "index03": {
+    "source": "cbf2dd70bb5f02e6",
+    "text": "合意した要件を一つの仕様書にまとめ（SSOT）、それを基準に開発します（SDD）。AI がコードを書き（AI Coding）、複数の実装を使い比べ（Multiple Outputs）、仕様の構造と実際の動作を検証します（Lint & Test）。決定事項を仕様に反映し（Capture）、このサイクルを繰り返して要件を具体化します（Incremental Development）。"
+  },
+  "index04": {
+    "source": "757cacd4fab5759b",
+    "text": "AI がコンパイラなら、<br>私たちの<em>ソースコード</em>は<br>何でしょうか？"
+  },
+  "index05": {
+    "source": "6a5fe7a87dc7e547",
+    "text": "Kimjang では、<strong>プロンプトと YAML 仕様書</strong>がその役割を担います。"
+  },
+  "index06": {
+    "source": "0d81a7cee15f735a",
+    "text": "欲しい機能を伝え、AI が作った複数のバージョンを使い比べてみましょう。今後も残したい動作が決まったら、AI が YAML に記録し、次の実装も同じ基準でテストします。"
+  },
+  "index07": {
+    "source": "0997e09168c4a773",
+    "text": "<strong>Kimjang, 김장</strong> は、みんなでキムチを漬けて分け合う韓国の風習です。得意な作業を分担し、時間をかけて熟成させることから名付けました。"
+  },
+  "index08": {
+    "source": "16a0c700dbbe6827",
+    "text": "仕様から実装へ、実装から仕様へ"
+  },
+  "index09": {
+    "source": "168d9b5d22f350b8",
+    "text": "最初からすべての要件は分かりません。Kimjang は、使って気づいた要件を次の実装に生かす<a href=\"concepts.html#iteration\"><strong>AI を活用した漸進的な開発手法</strong></a>です。"
+  },
+  "index10": {
+    "source": "da759bda3a5140db",
+    "text": "<a href=\"introduction.html\">プロンプトと仕様書はどう使い分けるのでしょうか？ →</a>"
+  },
+  "index11": {
+    "source": "3042fbe815c5f918",
+    "text": "AI がコンパイラなら、私たちのソースコードは何でしょうか？ · Kimjang"
+  },
+  "introduction01": {
+    "source": "a9c882452b9c3334",
+    "text": "AI と一緒に開発しながら要件を見つけ、合意した動作を YAML に記録します。実装が変わっても同じ基準で確認できます。"
+  },
+  "introduction02": {
+    "source": "588025b7d861b87e",
+    "text": "ウォーターフォールは建材と基礎から、アジャイルはテントから、AI は城から始まり、最後はどれも同じ青い家になります。"
+  },
+  "introduction03": {
+    "source": "4c2cd97a14b762e7",
+    "text": "プロンプトと YAML 仕様書を受け取った AI がコンパイラの役割を果たし、複数の実装を outputs/ に保存します。"
+  },
+  "introduction04": {
+    "source": "49e21712bd321d90",
+    "text": "開発者は、2つのバージョンを比較し、どの機能を維持するかを記録しています。"
+  },
+  "introduction05": {
+    "source": "206b65fda07f6abb",
+    "text": "機能は一つずつ追加するものでしょうか？"
+  },
+  "introduction06": {
+    "source": "57f5c76693efaa13",
+    "text": "AI で実装のコストが下がるなら、完成形に近いものを先に使い、必要な機能だけを残す方法もあります。"
+  },
+  "introduction07": {
+    "source": "ce4fb44d0e3a947c",
+    "text": "図の出典 · <a href=\"https://www.linkedin.com/feed/update/urn:li:activity:7538631887972401153/\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn の投稿</a>"
+  },
+  "introduction08": {
+    "source": "ed0aa8bbaab6a656",
+    "text": "Kimjang は、<strong>使って初めて分かった要件を仕様に残す</strong>、AI を活用した漸進的な開発手法です。"
+  },
+  "introduction09": {
+    "source": "0861a0947e6aa3ff",
+    "text": "AI がコンパイラなら、私たちのソースコードは何でしょうか？"
+  },
+  "introduction10": {
+    "source": "1fca18c09b7f72f4",
+    "text": "欲しい機能を伝えると、AI は依頼を解釈してコードを書きます。これをコンパイルに例えるなら、<strong>プロンプトと YAML 仕様書がソースコード</strong>に当たります。"
+  },
+  "introduction11": {
+    "source": "dce8cc79797dc72d",
+    "text": "最初は一言で十分です。<strong>プロンプト</strong>で今回の依頼を伝え、<strong>YAML 仕様書</strong>には今後も維持したい動作を機能ごとに記録します。"
+  },
+  "introduction12": {
+    "source": "0556f33088b52bc5",
+    "text": "新しく参加した開発者も AI も、会話をすべて読み直さずに <a href=\"spec.html#structure\"><code>project.yml</code></a> でルールと検証方法を確認できます。"
+  },
+  "introduction13": {
+    "source": "a987dee5afe02fff",
+    "text": "同じ仕様から複数のバージョンを作るのはなぜですか？"
+  },
+  "introduction14": {
+    "source": "377bf008390c1f88",
+    "text": "決めていない部分の実装は AI によって変わります。Kimjang では、<a href=\"outputs.html\">各バージョンを <code>outputs/</code> に分けて保存</a>し、比較できるようにします。"
+  },
+  "introduction15": {
+    "source": "698449328fcb7eee",
+    "text": "各バージョンに同じ入力を与え、期待どおりの結果になるか確かめます。どちらもテストに通ったら、実際に使い比べてみましょう。"
+  },
+  "introduction16": {
+    "source": "2e394133a7600a28",
+    "text": "気に入った版から開発を続けます。残す動作が決まれば、AI が <a href=\"installation.html#skills\">Kimjang Skill</a> を使って仕様に反映し、次の実装に生かします。"
+  },
+  "introduction17": {
+    "source": "734d8ac7340f43be",
+    "text": "Kimjang は <a href=\"https://cucumber.io/docs/\" target=\"_blank\" rel=\"noopener noreferrer\">Cucumber</a> と <a href=\"https://cucumber.io/docs/gherkin/reference/\" target=\"_blank\" rel=\"noopener noreferrer\">Gherkin</a> に着想を得て始まったプロジェクトです。"
+  },
+  "installation01": {
+    "source": "8a594d1e7e5a798e",
+    "text": "Codex と Claude Code で Kimjang Skill を使うための手順です。"
+  },
+  "installation02": {
+    "source": "f6d72e186b1a87f1",
+    "text": "Kimjang Skill のインストール"
+  },
+  "installation03": {
+    "source": "d2713aa332667636",
+    "text": "チャットのたびに仕様の書き方や検証手順を説明するのは手間です。Kimjang Skill には、その手順と仕様のチェックツールが含まれています。一度インストールすれば、あとはいつもどおり欲しい機能を伝えるだけです。"
+  },
+  "installation04": {
+    "source": "452104a9904c479f",
+    "text": "1. ツールとインストール先を選びます"
+  },
+  "installation05": {
+    "source": "8fee2f96e78fdac3",
+    "text": "全プロジェクトで使う場合はホーム（<code>~</code>）、チームで同じ版を使う場合はプロジェクトのルート（<code>./</code>）を選びます。対応する ZIP を選んだ場所に展開してください。"
+  },
+  "installation06": {
+    "source": "61904709d942a6a4",
+    "text": "推奨モデル　<strong>GPT 6 Sol (low) 以上</strong>"
+  },
+  "installation07": {
+    "source": "35f6addea26b1b68",
+    "text": "推奨モデル　<strong>Sonnet 5.5 (low) 以上</strong>"
+  },
+  "installation08": {
+    "source": "21669c8d145258dc",
+    "text": "<code>kimjang/SKILL.md</code>ファイルが、選択したディレクトリの直下にあることを確認してください。チームとプロジェクトのインストール内容を共有するためには、<code>kimjang/</code>フォルダをGitにコミットしてください。"
+  },
+  "installation09": {
+    "source": "038c97f66b5aff76",
+    "text": "2. 実行環境を確認します"
+  },
+  "installation10": {
+    "source": "4d0ba0016e326340",
+    "text": "付属のチェックツールには、次のいずれかの実行環境が必要です。すでにインストールしている場合はバージョンを確認してください。Skill が自動でインストールすることはありません。"
+  },
+  "installation11": {
+    "source": "abdd87ba066a4430",
+    "text": "<strong>Node.js 20 以降</strong>なら npm パッケージの追加は不要です。"
+  },
+  "installation12": {
+    "source": "1fbe8a04eca27272",
+    "text": "<strong>Python 3.10 以降</strong>を使う場合は、次のコマンドで PyYAML と jsonschema をインストールします。"
+  },
+  "installation13": {
+    "source": "95ada72c1ac80a05",
+    "text": "3. 新しいチャットで Skill を呼び出します"
+  },
+  "installation14": {
+    "source": "ca5129a42e29f9d2",
+    "text": "プロジェクトで新しいチャットを開き、次の依頼を送ります。メモ帳に入力し、ルートに <code>project.yml</code> があるか確認します。<a href=\"quickstart.html#generate\">Quickstart で同じ手順を試せます</a>。"
+  },
+  "installation15": {
+    "source": "3eebd5836a626072",
+    "text": "ブラウザで使えるシンプルなメモ帳を作って。"
+  },
+  "installation16": {
+    "source": "c79803406bfbfb21",
+    "text": "Skill が見つからない場合は、<a href=\"faq.html#setup\">展開先とチャットを開いた場所</a>を確認してください。"
+  },
+  "installation17": {
+    "source": "cdaeba35cb4c4d02",
+    "text": "Codex 用をダウンロード"
+  },
+  "installation18": {
+    "source": "262366d27c18f509",
+    "text": "すべてのプロジェクト"
+  },
+  "installation19": {
+    "source": "1c844b8a7f0d2a45",
+    "text": "このプロジェクトのみ"
+  },
+  "installation20": {
+    "source": "4ee07cf0f3de4b40",
+    "text": "Claude Code 用をダウンロード"
+  },
+  "installation21": {
+    "source": "f05ba5af84d7e7f0",
+    "text": "Python を使う場合は、展開した kimjang/ フォルダで実行してください。"
+  },
+  "installation22": {
+    "source": "37b3d3b11b2637f6",
+    "text": "コピー"
+  },
+  "quickstart01": {
+    "source": "a479c8f8afa2a89a",
+    "text": "ブラウザで使えるメモ帳で、手動保存と自動保存を比べます。選んだ動作を YAML に記録し、両方の実装を同じ条件でテストします。"
+  },
+  "quickstart02": {
+    "source": "8634ad0b563bb90d",
+    "text": "ノートパソコンの前で、罫線の入った紙のようなメモ帳を思い描く人。"
+  },
+  "quickstart03": {
+    "source": "5a31c79cf11f1c32",
+    "text": "自分でバージョンを構築するためのツール"
+  },
+  "quickstart04": {
+    "source": "5e92779b7101a108",
+    "text": "鉛筆がメモの最初の行を書いています。"
+  },
+  "quickstart05": {
+    "source": "ca328d3238f79b62",
+    "text": "ここに、会議の時間を入力してください。"
+  },
+  "quickstart06": {
+    "source": "96d3a0979a7511f0",
+    "text": "新しい「保存」ボタンが押されました。"
+  },
+  "quickstart07": {
+    "source": "cfcec46da3ea9860",
+    "text": "一方のメモ帳には保存ボタンがあり、もう一方は入力中に自動で保存します。"
+  },
+  "quickstart08": {
+    "source": "0296ff9943455275",
+    "text": "メモ帳を試し、残すと決めた動作を書き留める開発者。"
+  },
+  "quickstart09": {
+    "source": "4dd41934db0735ce",
+    "text": "将来のバージョンでは、どのような保存ポリシーを採用すべきでしょうか？"
+  },
+  "quickstart10": {
+    "source": "690e41a9a7923d8e",
+    "text": "開き直したメモ帳に保存された内容を虫眼鏡で確認する様子。"
+  },
+  "quickstart11": {
+    "source": "174bcd2567abedce",
+    "text": "最初のプロジェクトはメモ帳にしましょう"
+  },
+  "quickstart12": {
+    "source": "bae0328b02e284a7",
+    "text": "電話番号や会議の時間をさっと書き留めたいとき、ブラウザですぐ使えるメモ帳があると便利です。どんな画面を思い浮かべますか？"
+  },
+  "quickstart13": {
+    "source": "86c717a8031509ab",
+    "text": "自分のプロジェクトで開発する場合は、<a href=\"installation.html#skills\">Kimjang Skill</a> と <a href=\"installation.html#runtime\">Node.js または Python</a> を用意してください。"
+  },
+  "quickstart14": {
+    "source": "17a918b78b6e0cea",
+    "text": "まずは一行書いてみましょう"
+  },
+  "quickstart15": {
+    "source": "1bdd7c4ae39607de",
+    "text": "白い画面にカーソルが点滅しています。ひとまず、開いたらすぐに書ければ十分そうです。AI に頼んでみましょう。"
+  },
+  "quickstart16": {
+    "source": "1d44103c1b523b8c",
+    "text": "最初のメモ帳に<strong>金曜の会議は15時</strong>と入力し、<strong>メモ帳を開き直す</strong>を押してください。"
+  },
+  "quickstart17": {
+    "source": "bc87b057b959c923",
+    "text": "また白紙に戻ってしまいました。会議の時間を忘れないように書いたのに、ウィンドウを閉じるとメモが消えてしまいます。"
+  },
+  "quickstart18": {
+    "source": "1ed5db784002c32f",
+    "text": "次に、「保存」ボタンを追加しましょう。"
+  },
+  "quickstart19": {
+    "source": "db562f733c1fb8fe",
+    "text": "明日も会議の時間を確認できるようにしたいですね。まずは、書き終えたらボタンを押して保存する方法を試します。"
+  },
+  "quickstart20": {
+    "source": "fe64485910172fc6",
+    "text": "最初のメモ帳は残して、保存ボタン付きの版をもう一つ作って。ボタンを押したときだけ保存して、同じブラウザで開き直したら、最後に保存した内容を表示して。"
+  },
+  "quickstart21": {
+    "source": "cc4e5424a87f6645",
+    "text": "先ほどのメモを入力してあります。今度は<strong>保存</strong>を押してから開き直してください。"
+  },
+  "quickstart22": {
+    "source": "d7e921df506bfbfe",
+    "text": "今度は会議の時刻が残っています。では、会議が1時間遅くなり、15時を16時に書き換えた後、保存を忘れて閉じたらどうなるでしょうか？"
+  },
+  "quickstart23": {
+    "source": "639120acc3347abf",
+    "text": "毎回「保存」を押す必要があるでしょうか？"
+  },
+  "quickstart24": {
+    "source": "91ab9191ddc330c1",
+    "text": "自動保存なら保存し忘れませんが、誤って消した内容もそのまま消えてしまいます。両方を試してから決めましょう。"
+  },
+  "quickstart25": {
+    "source": "6ff6aa753c6676f1",
+    "text": "手動で保存する A はそのまま残して。B は保存ボタンなしで、入力するたびに自動保存してほしい。A と B のメモは別々に保存してね。"
+  },
+  "quickstart26": {
+    "source": "9fa41c47c45b49bd",
+    "text": "どちらに入力しても両方に反映されますが、保存先は別です。<strong>両方を16時に変更</strong>を押し、A で保存せずに<strong>両方を開き直す</strong>を押してください。"
+  },
+  "quickstart27": {
+    "source": "e108d5ff645e9043",
+    "text": "A は15時、B は16時です。リセットしてもう一度時刻を変え、今度は A でも保存すると、両方とも16時になります。"
+  },
+  "quickstart28": {
+    "source": "f11610f936653bef",
+    "text": "どちらが使いやすかったですか？"
+  },
+  "quickstart29": {
+    "source": "9b5e351d3fb67828",
+    "text": "うっかり書き換えた内容を破棄したければ手動保存、常に最新の内容を残したければ自動保存が便利です。今は決めずにおくこともできます。"
+  },
+  "quickstart30": {
+    "source": "e4200ac5d843c0bb",
+    "text": "次の実装にも引き継ぎたい動作を AI に伝えます。迷っている場合は、両方に共通する動作だけを記録します。"
+  },
+  "quickstart31": {
+    "source": "2101b24124606446",
+    "text": "AI は決定を <code>project.yml</code> に記録します。保存方法を切り替えて、<strong>保存を押さずに閉じた場合</strong>の時刻を確認してください。"
+  },
+  "quickstart32": {
+    "source": "d5207ad0ed2da3e4",
+    "text": "開き直したとき、期待した時刻が表示されますか？"
+  },
+  "quickstart33": {
+    "source": "20f594f61ec2fad5",
+    "text": "編集直後は両方とも16時です。実際に保存された時刻は、閉じて開き直すと分かります。"
+  },
+  "quickstart34": {
+    "source": "1a0310f6379b0757",
+    "text": "A と B に「金曜の会議は15時」を保存し、16時に変えて保存せずに開き直して。それぞれの時刻が project.yml どおりか確認だけして。"
+  },
+  "quickstart35": {
+    "source": "4a873686d1404b1b",
+    "text": "両方のバージョンに同じテストを実行した結果です。テストには別のメモを使うので、入力した内容はそのまま残ります。"
+  },
+  "quickstart36": {
+    "source": "b8acf443c468b10a",
+    "text": "確認項目"
+  },
+  "quickstart37": {
+    "source": "1d82a79ec4a393c2",
+    "text": "期待結果"
+  },
+  "quickstart38": {
+    "source": "eb2324b29cfc825c",
+    "text": "A · 手動保存"
+  },
+  "quickstart39": {
+    "source": "db444887efd2d3fc",
+    "text": "B · 自動保存"
+  },
+  "quickstart40": {
+    "source": "c1bf7dc8bbc10304",
+    "text": "<a href=\"#capture\">保存方法を切り替え</a>てみましょう。コードは同じでも期待する動作が変われば、テストに通る版も変わります。"
+  },
+  "quickstart41": {
+    "source": "2bf81042f9182e83",
+    "text": "白紙のメモ帳を試して、保存機能が必要だと分かりました。会議の時間を変更してみると、いつ保存するかも大事だと気づきます。<strong>使って気づいた要件を次の実装に生かす</strong>。これが Kimjang の考え方です。"
+  },
+  "quickstart42": {
+    "source": "d75b7d5283bdffa3",
+    "text": "Quickstart · 最初のプロジェクトはメモ帳にしましょう · Kimjang"
+  },
+  "quickstart43": {
+    "source": "cd4148c37d27d382",
+    "text": "01　/　Generate · 最初の実装"
+  },
+  "quickstart44": {
+    "source": "034b2b97335a9279",
+    "text": "最初のメモ帳"
+  },
+  "quickstart45": {
+    "source": "be2d7e3bd3cef354",
+    "text": "ページを再読み込みするとデモがリセットされます。"
+  },
+  "quickstart46": {
+    "source": "37e608343472ba17",
+    "text": "例を入力"
+  },
+  "quickstart47": {
+    "source": "7a3cc3876e9ec445",
+    "text": "まだ何も入力されていません。"
+  },
+  "quickstart48": {
+    "source": "71363364b08088f7",
+    "text": "メモ帳を開き直す"
+  },
+  "quickstart49": {
+    "source": "01653eb32fb10879",
+    "text": "02　/　Evolve · 保存機能を追加"
+  },
+  "quickstart50": {
+    "source": "e1c3506d2770d566",
+    "text": "保存ボタン付きのメモ帳"
+  },
+  "quickstart51": {
+    "source": "762853367f72709d",
+    "text": "↺ リセット"
+  },
+  "quickstart52": {
+    "source": "6607769acd97d64f",
+    "text": "金曜の会議は15時"
+  },
+  "quickstart53": {
+    "source": "ec1cf474e4766f7e",
+    "text": "未保存の変更があります。"
+  },
+  "quickstart54": {
+    "source": "5fb926229090001c",
+    "text": "保存"
+  },
+  "quickstart55": {
+    "source": "69a005236559a577",
+    "text": "03　/　Multiple Outputs · 使い比べる"
+  },
+  "quickstart56": {
+    "source": "8acd874c0567d9af",
+    "text": "入力中に自動保存"
+  },
+  "quickstart57": {
+    "source": "25891f51181f451b",
+    "text": "両方を16時に変更"
+  },
+  "quickstart58": {
+    "source": "7ad2f9429361fe73",
+    "text": "両方を開き直す"
+  },
+  "quickstart59": {
+    "source": "433eef463f20c37a",
+    "text": "どちらのバージョンも、同じ会議を保存しています。"
+  },
+  "quickstart60": {
+    "source": "525a608f2113c278",
+    "text": "04　/　Capture · 仕様を更新"
+  },
+  "quickstart61": {
+    "source": "24a8106b3da8aa33",
+    "text": "保留"
+  },
+  "quickstart62": {
+    "source": "9cce4b42d4374287",
+    "text": "project.yml · メモ帳"
+  },
+  "quickstart63": {
+    "source": "103cfb2fcd60fbfb",
+    "text": "05　/　Verify · 両方の実装をテスト"
+  },
+  "concepts01": {
+    "source": "4c4166b0392b5287",
+    "text": "AIを使って開発を行う際に、必要な要件を把握し、それらをYAML形式で記録し、複数の実装方法を試してみましょう。"
+  },
+  "concepts02": {
+    "source": "db088fd3da6af147",
+    "text": "AI コーディングと仕様の役割"
+  },
+  "concepts03": {
+    "source": "55f3c504043ca29d",
+    "text": "会話や企画書で決まった内容を project.yml に記録し、A と B に同じテストを実行します。"
+  },
+  "concepts04": {
+    "source": "897041874f3c7097",
+    "text": "段階的な開発とフィードバック"
+  },
+  "concepts05": {
+    "source": "0e1ee0b40b85b88c",
+    "text": "Generate で実装を作り、動作を試してテストします。Evolve で選んだ実装を改良し、Capture で残したい動作を記録します。"
+  },
+  "concepts06": {
+    "source": "0754348b0de9e084",
+    "text": "Markdown と YAML"
+  },
+  "concepts07": {
+    "source": "f77a921778e97be7",
+    "text": "仕様の成熟度と実装の検証"
+  },
+  "concepts08": {
+    "source": "448df5ae24ab16dc",
+    "text": "Kimjang の仕組み"
+  },
+  "concepts09": {
+    "source": "d2470ee92b069526",
+    "text": "新しいチャットを開くたびに、なぜ同じ説明が必要なのでしょうか？"
+  },
+  "concepts10": {
+    "source": "23dddc873928cc2c",
+    "text": "新しいチャットでも、AI はコードを読めば今の動作を把握できます。ただ、チームが残すと決めた動作と、試しに実装しただけの動作をコードから見分けるのは困難です。"
+  },
+  "concepts11": {
+    "source": "a99e1d8d62b241ad",
+    "text": "<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/github/spec-kit/blob/main/spec-driven.md\">仕様駆動開発（SDD）</a>でも、企画書と機能別の文書が食い違い、最新の決定がチャットにしかなければ、人も AI も判断に迷います。"
+  },
+  "concepts12": {
+    "source": "399bcd08977f3bc2",
+    "text": "Kimjang では合意した動作を機能別に <code>project.yml</code> に記録します。この YAML 仕様書が要件の<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://en.wikipedia.org/wiki/Single_source_of_truth\">唯一の情報源（SSOT）</a>です。"
+  },
+  "concepts13": {
+    "source": "4db36143662f55a4",
+    "text": "コードは消耗品"
+  },
+  "concepts14": {
+    "source": "4f1b2f2fe4a4ccbb",
+    "text": "動作と検証条件を仕様に残せば、コードを全面的に書き直しても同じ条件でテストできます。<a href=\"outputs.html\">実装を <code>outputs/</code> に分けて保存</a>しておくと、どの版からでも再開できます。"
+  },
+  "concepts15": {
+    "source": "9694992631cdc0bf",
+    "text": "一部の要件は、実際に使用することによってのみ明らかになります。"
+  },
+  "concepts16": {
+    "source": "68793929c734ca3a",
+    "text": "チーム用チャットの入力欄を AI に作ってもらったとします。短い返事なら Enter で送信できると便利です。でも、議事録の一行目だけをうっかり送ってしまうと、Enter では改行したくなるかもしれません。"
+  },
+  "concepts17": {
+    "source": "aeab87d6f748d269",
+    "text": "実装そのものが、要件を見つける手段になります。"
+  },
+  "concepts18": {
+    "source": "d068c9b5c0286b3a",
+    "text": "だからこそ Kimjang では<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://en.wikipedia.org/wiki/Iterative_and_incremental_development\">漸進的な開発</a>を採用しました。欲しい機能をまず作り、試して必要な分だけ改善します。最初の版で十分ならそこで終えても構いません。"
+  },
+  "concepts19": {
+    "source": "36b0bdd6153950e7",
+    "text": "今回の変更はこの実装だけですか？ それとも今後も残しますか？"
+  },
+  "concepts20": {
+    "source": "01dfd369cfa718dd",
+    "text": "作業"
+  },
+  "concepts21": {
+    "source": "0c61333f0b3d391d",
+    "text": "チャットの入力欄を改良する"
+  },
+  "concepts22": {
+    "source": "d7d06ee6b93d919d",
+    "text": "Enter で送信する A と、改行する B を比べます。"
+  },
+  "concepts23": {
+    "source": "627c8d74d2830202",
+    "text": "B は残し、送信ボタンだけを大きくした B.1 を作ります。"
+  },
+  "concepts24": {
+    "source": "7cd202ed3b5915e1",
+    "text": "改行だけを残すと決めたら、そのルールだけを記録します。大きなボタンは B.1 だけの工夫です。"
+  },
+  "concepts25": {
+    "source": "a2f84b8dca567ac5",
+    "text": "<a href=\"installation.html#skills\">Kimjang Skill</a> を使う AI は、操作方法が変わる選択をする前に意図を確認します。試した後も残す動作が曖昧なら、改めて確認します。"
+  },
+  "concepts26": {
+    "source": "d113bf558ea584cd",
+    "text": "<strong>あなた</strong> B.1 のほうが使いやすいね。"
+  },
+  "concepts27": {
+    "source": "341435ac933057ef",
+    "text": "<strong>AI</strong> Enter での改行と、大きな送信ボタンの両方を今後も残しますか？"
+  },
+  "concepts28": {
+    "source": "a42ceacd0ca3ebfa",
+    "text": "<strong>あなた</strong> Enter で改行して、送信ボタンを押したときだけ送って。ボタンの大きさは後で決めるよ。"
+  },
+  "concepts29": {
+    "source": "3368ceedde8ff4fa",
+    "text": "もし、何をしたいかがすでに明確であれば、エージェントはそれを直接記録します。"
+  },
+  "concepts30": {
+    "source": "97648238df5a96d2",
+    "text": "なぜ、要件をYAML形式で記述するのか？"
+  },
+  "concepts31": {
+    "source": "b884627b3e36376e",
+    "text": "「Enterキーを押すと改行が行われる」というのは十分に明確です。しかし、数十もの機能がある場合、エージェントやツールは、それぞれの機能に対応するルールやテスト条件をどのように見つけ出すのでしょうか？"
+  },
+  "concepts32": {
+    "source": "1104f55730341d91",
+    "text": "## Compose a message\n\nEnter starts a new line.\nOnly the Send button sends a message.\n\nType “Hi” and press Enter.\n\n- The field has two lines.\n- No messages are sent."
+  },
+  "concepts33": {
+    "source": "41f4d69d80e93462",
+    "text": "features:\n  - name: Compose a message\n    rules:\n      - Enter starts a new line.\n      - Only the Send button sends a message.\n    examples:\n      - input:\n          text: Hi\n          key: Enter\n        expected:\n          lines: 2\n          sent: 0"
+  },
+  "concepts34": {
+    "source": "896dfcc24ae56534",
+    "text": "Markdown の見出しや文脈から、人はルールと例を読み分けます。Kimjang は YAML の <code>rules</code> と <code>examples</code> に分けるため、表現や順序が変わっても AI やツールは項目名で探せます。"
+  },
+  "concepts35": {
+    "source": "405f78d46bd8d828",
+    "text": "仕様が明確なら、実装も正しいと言えるでしょうか？"
+  },
+  "concepts36": {
+    "source": "b1a005e04625529f",
+    "text": "入力欄の改行方法は決まっていても、通知を送るタイミングは検討中かもしれません。機能ごとに要件がどれだけ具体的かを示すのが<strong>仕様の成熟度</strong>です。"
+  },
+  "concepts37": {
+    "source": "3a38b9f449914725",
+    "text": "Kimjangスキルには、<a href=\"tools.html#lint\"><code>kjlint</code></a>が含まれています。この機能は、YAMLの構造をチェックし、ルールや例に基づいて、3つの成熟度レベルのうちの1つを割り当てます。"
+  },
+  "concepts38": {
+    "source": "29ee1bb7ff289989",
+    "text": "Level"
+  },
+  "concepts39": {
+    "source": "0e82224a40ad1153",
+    "text": "判定基準"
+  },
+  "concepts40": {
+    "source": "2a9a89a8e0429cee",
+    "text": "メッセージの作成"
+  },
+  "concepts41": {
+    "source": "bd7d98ccc5fcfe95",
+    "text": "まだ、規則はありません。"
+  },
+  "concepts42": {
+    "source": "cd7bc492ccd0b5e1",
+    "text": "チャットボックスにメッセージを入力してください。"
+  },
+  "concepts43": {
+    "source": "746a0de50616b39a",
+    "text": "ルールはありますが、完全なシナリオも入出力例もありません。"
+  },
+  "concepts44": {
+    "source": "d7ac17f7a1751d54",
+    "text": "Enter で改行します。送信ボタンを押したときだけメッセージを送信します。"
+  },
+  "concepts45": {
+    "source": "f81ed882ca3cb43a",
+    "text": "ルールと、完全なシナリオか入出力例が1つ以上あります。"
+  },
+  "concepts46": {
+    "source": "e7b5d166a2e1545a",
+    "text": "「Hi」と入力してEnterキーを押します。新しい行が表示されますが、メッセージは送信されません。"
+  },
+  "concepts47": {
+    "source": "1986b1b3fe061d12",
+    "text": "<strong>どの段階でも実装できます。</strong>構造が正しければ Level 0 でも通常の検査に通ります。必要に応じて<a href=\"kjlint.html\">機能別の目標</a>を設定してください。"
+  },
+  "concepts48": {
+    "source": "8d75fc8b49c146c4",
+    "text": "各バージョンの動作を確認してください。"
+  },
+  "concepts49": {
+    "source": "6bc7f29d9213894c",
+    "text": "両方の入力欄に「Hi」と入力し、Enter を押して改行のルールを確かめます。"
+  },
+  "concepts50": {
+    "source": "846b2e3eff675ac2",
+    "text": "期待される動作"
+  },
+  "concepts51": {
+    "source": "74892235506bec2d",
+    "text": "A · Enter で送信"
+  },
+  "concepts52": {
+    "source": "176d3ebbc60cfc01",
+    "text": "B · Enter で改行"
+  },
+  "concepts53": {
+    "source": "9725b9cd0a0e2418",
+    "text": "カーソルが2行目に移動しました。"
+  },
+  "concepts54": {
+    "source": "d67a8d3ec4140010",
+    "text": "<b class=\"fail\">FAIL</b> · 入力欄が空"
+  },
+  "concepts55": {
+    "source": "b5418349e8608008",
+    "text": "<b class=\"pass\">PASS</b> · 2行目"
+  },
+  "concepts56": {
+    "source": "d4cdd47191fd33d2",
+    "text": "どのメッセージも送信されませんでした。"
+  },
+  "concepts57": {
+    "source": "653a8640fa1b47c4",
+    "text": "<b class=\"fail\">FAIL</b> · 1件送信"
+  },
+  "concepts58": {
+    "source": "fe6cdb61f8bff954",
+    "text": "<b class=\"pass\">PASS</b> · 送信なし"
+  },
+  "concepts59": {
+    "source": "bbc3d496d0770de0",
+    "text": "実装する際、エージェントはルール違反を修正し、テストを再実行します。確認のみを行う場合は、コードや仕様を変更せずにそのままにします。実行できなかったチェック項目は、「<code>NOT TESTED</code>」とマークし、その理由を説明します。"
+  },
+  "concepts60": {
+    "source": "fdba74524ca184d3",
+    "text": "新しいチャットでも AI が同じ仕様を読めるので、Enter を押したときの動作をその都度説明する必要がありません。"
+  },
+  "concepts61": {
+    "source": "48c62a11c569ea07",
+    "text": "YAMLフィールドの参照については、こちらをご覧ください →"
+  },
+  "examples01": {
+    "source": "6b0bb47b9ae3c69f",
+    "text": "Kimjangを、タスクリストからサバイバルゲームまで、4つのプロジェクトで試してみてください。"
+  },
+  "examples02": {
+    "source": "3356d421f3305814",
+    "text": "1つの仕様から2つのバージョンを作成し、お気に入りのバージョンを改善し、選んだバージョンの動作を記録してください。"
+  },
+  "examples03": {
+    "source": "7665b892a1ebece5",
+    "text": "2つのリストがあり、それぞれの位置にチェックが付いた項目があります。"
+  },
+  "examples04": {
+    "source": "3453eda5d2166629",
+    "text": "翼を持つ猫"
+  },
+  "examples05": {
+    "source": "937d45620355db77",
+    "text": "ピクセルで作られたイチゴと、グリッド上に置かれた鉛筆"
+  },
+  "examples06": {
+    "source": "b1705dfdc1dd67dd",
+    "text": "森の中で、影と戦っている光る芽"
+  },
+  "examples07": {
+    "source": "b70d049f5ab7a254",
+    "text": "4つの例で学ぶ Kimjang"
+  },
+  "examples08": {
+    "source": "efc8a60111fdfd69",
+    "text": "この機能の2つの実装方法は、どちらも機能します。では、どのように選ぶべきでしょうか？実際に試してみて、重要な違いをルールやテストに変えていきましょう。"
+  },
+  "examples09": {
+    "source": "4e40d76daba72652",
+    "text": "「今日のタスク」から始めましょう。4つのデモはこのページからすぐに試せます。自分で作る場合は <a href=\"installation.html#skills\">Kimjang Skill</a> をインストールしてください。"
+  },
+  "examples10": {
+    "source": "fce8e4d3ee345198",
+    "text": "完了したタスクはそのまま残すか、下部に移動させるべきか？単一の順序規則を使うことで、どのバージョンが通過するかが変わります。"
+  },
+  "examples11": {
+    "source": "ef5151ffddd06b76",
+    "text": "「もう少し高く」をどうテストしますか？ 2つの操作感を比べ、落下中にクリックしたときの猫の上昇速度を決めます。"
+  },
+  "examples12": {
+    "source": "3aa55c8925eb6cbd",
+    "text": "線を引いて、「Undo」を押してください。どれだけのセルが元の色に戻るでしょうか？編集の手順と期待される結果を記録してください。"
+  },
+  "examples13": {
+    "source": "b96dbb857f1a4933",
+    "text": "攻撃を速くするか、複数の敵を同時に狙うか。敵の数だけを変えて、強化の効果を比べます。"
+  },
+  "examples14": {
+    "source": "63336f1f3f5afdd7",
+    "text": "インタラクティブな例 · Kimjang"
+  },
+  "examples15": {
+    "source": "f4be5a4891467d7e",
+    "text": "01　入門"
+  },
+  "examples16": {
+    "source": "d3dd561316e5912d",
+    "text": "タスクの並び順を選ぶ →"
+  },
+  "examples17": {
+    "source": "2b021df020e0e30c",
+    "text": "02　基礎"
+  },
+  "examples18": {
+    "source": "377552fad15c3550",
+    "text": "上昇速度を比べる →"
+  },
+  "examples19": {
+    "source": "b750a541170474a4",
+    "text": "03　応用"
+  },
+  "examples20": {
+    "source": "77af5413fc5d6abd",
+    "text": "ドット絵を描く →"
+  },
+  "examples21": {
+    "source": "c08f227fa9799eca",
+    "text": "04　発展"
+  },
+  "examples22": {
+    "source": "316528acc42e85d8",
+    "text": "30 秒間生き延びる →"
+  },
+  "tasks01": {
+    "source": "cfe84352bac844b3",
+    "text": "2つのタスクリストを比較してください。どのような順序付けルールを選ぶかを決めて、それがYAMLやテスト結果にどのような影響を与えるかを確認してください。"
+  },
+  "tasks02": {
+    "source": "525cc86294d4c309",
+    "text": "完了したタスクを一番下に移動させることで、次のタスクを簡単に開始できます。しかし、もし誤ってあるタスクをチェックしてしまったらどうでしょう？2つのリストを使って、どのような順序で並べるかを選びましょう。"
+  },
+  "tasks03": {
+    "source": "4bf6739b108e461d",
+    "text": "自分で作る場合は Codex または Claude Code に <a href=\"installation.html#skills\">Kimjang Skill を導入</a>し、仕様の検査用に <a href=\"installation.html#runtime\">Node.js または Python</a> を用意します。空のプロジェクトで新しいチャットを開き、順に依頼してください。"
+  },
+  "tasks04": {
+    "source": "3f20bfea772a965b",
+    "text": "このページの例を、何もインストールせずに試すことができます。"
+  },
+  "tasks05": {
+    "source": "5ee2898a4f4ef75b",
+    "text": "タスクをチェックするために、何らかの順序付けルールが必要なのでしょうか？"
+  },
+  "tasks06": {
+    "source": "63221024cdd2afac",
+    "text": "今日のタスクを一覧にし、完了したらチェックできる Web アプリを作ります。今の要件から実装を作ることを <strong>Generate</strong> と呼びます。"
+  },
+  "tasks07": {
+    "source": "1e06e14679137ebe",
+    "text": "今日のタスクを書いて完了したらチェックできる Web アプリを作って。メールに返信、コードレビュー、会議の準備の順に並べて。"
+  },
+  "tasks08": {
+    "source": "8cb0b66f012bd94f",
+    "text": "完了したタスクをどこに置くかは未定です。AI に並び順を聞かれたら、同じリストで2通り作ってもらいましょう。同じタスクにチェックを入れて、並び順の変化を比べます。"
+  },
+  "tasks09": {
+    "source": "2f6625aabf27befa",
+    "text": "同じタスクで2つ作って。A はチェックしても元の位置に残し、B は未完了のタスクの下に移動して。"
+  },
+  "tasks10": {
+    "source": "f493848cb409bfd6",
+    "text": "「メールに返信」にチェックを入れると、両方のリストで完了になります。"
+  },
+  "tasks11": {
+    "source": "898df5ba67f95a05",
+    "text": "どちらのバージョンも、正しいタスクをマークしていましたか？"
+  },
+  "tasks12": {
+    "source": "7e2025e5d97204bd",
+    "text": "今のところ、選択されたタスクが完了したかどうかだけを確認してください。まだ、順序付けのルールは設定していません。"
+  },
+  "tasks13": {
+    "source": "b2dcb822a6945221",
+    "text": "両方の先頭を比べ、もう一度同じ位置を押してみましょう。A では「メールに返信」のチェックが外れ、B では「コードレビュー」にチェックが入ります。"
+  },
+  "tasks14": {
+    "source": "98324088d370edc3",
+    "text": "最初の仕様では、<code>desc</code>はタスクを完了するための目的を記述しています。<code>Completed task order</code>という機能は、名前のみであり、完了したタスクがどこに配置されるかはまだ決定していません。"
+  },
+  "tasks15": {
+    "source": "c68613001bd49828",
+    "text": "Bのテキストを拡大すると、その順序も変わってしまうのでしょうか？"
+  },
+  "tasks16": {
+    "source": "9af71aad475289a0",
+    "text": "Bを使うと、複数のタスクを一気にチェックすることができます。では、もっと大きなテキストを使ってみましょう。その変更点を明確にするために、Bを保持しつつ、新しいバージョンをリクエストしましょう。"
+  },
+  "tasks17": {
+    "source": "d69194d6fddf187e",
+    "text": "B の文字だけを大きくして B.1 を作って。A と B は残してね。"
+  },
+  "tasks18": {
+    "source": "8f6a273c1122f64e",
+    "text": "選んだ実装を改良するのが <strong>Evolve</strong> です。先ほどチェックしたタスクを下の2つの実装で比べましょう。"
+  },
+  "tasks19": {
+    "source": "a2e497ab1b2c7c7c",
+    "text": "B.1 でも完了したタスクは下に移動します。文字を大きくしてほしいと頼んでも、すべての版でこの並び順を採用すると決めたわけではありません。"
+  },
+  "tasks20": {
+    "source": "988afa07e050a9f4",
+    "text": "将来のバージョンで何を保持すべきかを選んでください。"
+  },
+  "tasks21": {
+    "source": "3395b05724f48375",
+    "text": "次の版でも守るルールや例を <code>project.yml</code> に記録するのが <strong>Capture</strong> です。B.1 の文字サイズと A の並び順を選んでも構いません。"
+  },
+  "tasks22": {
+    "source": "7025b12e2828a9ff",
+    "text": "並び順を選ぶと、下のプロンプト、仕様、テストが切り替わります。選択はこのページ内でのみ有効です。"
+  },
+  "tasks23": {
+    "source": "4696be031782bc4e",
+    "text": "同じ入力値で、両方のバージョンを再テストしてください。"
+  },
+  "tasks24": {
+    "source": "f27169220f7af136",
+    "text": "先ほどの操作にかかわらず、テストでは毎回最初のリストから始め、「メールに返信」だけにチェックを入れます。"
+  },
+  "tasks25": {
+    "source": "0b553ea177b50f56",
+    "text": "並び順を切り替えてみましょう。コードは同じでも、テストに通る版は変わります。保留にすると順番の合否は判定せず、結果だけを比較できます。"
+  },
+  "tasks26": {
+    "source": "bac36dd65883ac0f",
+    "text": "今日のタスク · Kimjang"
+  },
+  "tasks27": {
+    "source": "012efb152175fac9",
+    "text": "同じ入力で実行"
+  },
+  "tasks28": {
+    "source": "f9e4c5e779d46f25",
+    "text": "位置を維持"
+  },
+  "tasks29": {
+    "source": "c5cef956febe1a41",
+    "text": "完了分を末尾へ"
+  },
+  "tasks30": {
+    "source": "3acde938c67fe58b",
+    "text": "最初のタスクを完了してください。"
+  },
+  "tasks31": {
+    "source": "0d072d39d6592c62",
+    "text": "project.yml · 初期仕様"
+  },
+  "tasks32": {
+    "source": "d83ddbd5e62e1daa",
+    "text": "02　/　Evolve · 既存の実装を改良"
+  },
+  "tasks33": {
+    "source": "8ce8cab97f989c7d",
+    "text": "オリジナルテキストサイズ"
+  },
+  "tasks34": {
+    "source": "cb95b7ddd758bf5e",
+    "text": "より大きなテキスト"
+  },
+  "tasks35": {
+    "source": "9f2c508a583d8294",
+    "text": "03　/　Capture · 仕様に反映"
+  },
+  "tasks36": {
+    "source": "c5567a36ba8ef7c4",
+    "text": "維持するための行動"
+  },
+  "tasks37": {
+    "source": "116bde0d9be66992",
+    "text": "A · 位置を維持"
+  },
+  "tasks38": {
+    "source": "d4ad8205ffc29d5d",
+    "text": "B · 末尾に移動"
+  },
+  "sky01": {
+    "source": "a9e2fa15a55b9b84",
+    "text": "猫を操作して障害物を抜けながら、2通りの上昇速度を比べて好みの操作感を選びます。"
+  },
+  "sky02": {
+    "source": "ab3c3f8430335dd6",
+    "text": "Flappy Cat。クリックかスペースキーで飛びます。"
+  },
+  "sky03": {
+    "source": "1b10805f25039282",
+    "text": "クリックで猫を飛ばし、障害物のすき間を抜けるブラウザゲームを作ります。「もう少し高く」だけで、AI に好みの操作感が伝わるでしょうか。2つの版で遊んで、違いを数値にしてみましょう。"
+  },
+  "sky04": {
+    "source": "8efe9df6837d37b2",
+    "text": "同じ高さの空白で始める"
+  },
+  "sky05": {
+    "source": "646e637bfe033ec9",
+    "text": "まずは1回のクリックで猫がどれだけ上がるか試しましょう。通り道の高さが一定なら、同じ高さを保つリズムをつかみやすくなります。"
+  },
+  "sky06": {
+    "source": "5922b1dcc7c43171",
+    "text": "クリックかスペースキーで猫が上昇するブラウザゲームを作って。通り道はすべて同じ高さにして、1つ抜けると1点。ぶつかったら0点からやり直せるようにして。"
+  },
+  "sky07": {
+    "source": "3240448629284e4a",
+    "text": "ゲームをクリックするか、[Play]ボタンを押してください。その後、Spaceキーを使って飛行します。次の試みがゼロから始まることを確認してください。"
+  },
+  "sky08": {
+    "source": "dc52cfcd709db8d1",
+    "text": "<code>Score</code>の下には、スコアやリスタートのルールが記載されています。<code>Lift</code>については、操作方法のみを説明しました。実際にコースを試してみて、速度を決定します。"
+  },
+  "sky09": {
+    "source": "123a130d90051cfb",
+    "text": "ギャップの高さが変わったとき、何が起こるでしょうか？"
+  },
+  "sky10": {
+    "source": "8e4de95554d67bd9",
+    "text": "通り道が高くなったり低くなったりしても、同じ操作で通れるでしょうか。上昇速度は変えず、高さだけを変えてみます。"
+  },
+  "sky11": {
+    "source": "62ec1afbc0d71fe4",
+    "text": "最初のバージョンをそのまま保持し、異なる高さを持つギャップがあるコースを追加してください。重力、持ち上がる速度、ギャップの幅は同じに保ちます。"
+  },
+  "sky12": {
+    "source": "f5beba10a55482db",
+    "text": "今度は高い通り道を抜けるのに何回連続でクリックするか、見てみましょう。"
+  },
+  "sky13": {
+    "source": "c10b00dd1fb6b303",
+    "text": "同じコースで上昇速度だけを変更する"
+  },
+  "sky14": {
+    "source": "b50c298d59ecc975",
+    "text": "コースも変えると、先に進めたのが配置のおかげか速度のおかげか分かりません。今回はクリック直後の上昇速度だけを変えます。"
+  },
+  "sky15": {
+    "source": "6e0a6aab872dbbc0",
+    "text": "2つ目のコースを2通り作って。画面の高さを380単位として、クリック直後の上昇速度だけを A は毎秒165単位、B は224単位にして。最高得点は別々に記録して。"
+  },
+  "sky16": {
+    "source": "dc4f6646384b57d9",
+    "text": "どちらも画面の高さは380単位です。高い通り道まで何回クリックしましたか？ 低いところではどちらが操作しやすいでしょうか。片方を始めると、もう片方は一時停止します。"
+  },
+  "sky17": {
+    "source": "d26ce01a980a1d22",
+    "text": "A · 165 単位/秒"
+  },
+  "sky18": {
+    "source": "3209e2ba42abd343",
+    "text": "B · 224 単位/秒"
+  },
+  "sky19": {
+    "source": "4a8f2e6b1bab2af2",
+    "text": "タップが行われた直後に、その速度を記録してください。"
+  },
+  "sky20": {
+    "source": "f1cdfc6a54056e36",
+    "text": "静止中なら速度を224に<strong>設定</strong>しても224を<strong>加算</strong>しても同じです。移動中にクリックすると差が出ます。"
+  },
+  "sky21": {
+    "source": "f38f2221a4df70d6",
+    "text": "Bでは、秒速100単位で落下する際にタップします。224を足すと、<code>−100 + 224 = 124</code>になります。このように速度を設定することで、キャットは秒速224単位で上昇するようになります。落下の速度に関係なくです。"
+  },
+  "sky22": {
+    "source": "028c8a2cb2b4fbaf",
+    "text": "タップが行われる直前に、スライダーを動かして落下の速度を変更します。猫が落ちる速度が速ければ速いほど、差も大きくなります。"
+  },
+  "sky23": {
+    "source": "7c5e50034ffa64d0",
+    "text": "落下中にタップを行うことをテストします。"
+  },
+  "sky24": {
+    "source": "9187d21441c287e7",
+    "text": "上向きの速度は正の値であり、下向きの速度は負の値です。値は秒単位で表されています。"
+  },
+  "sky25": {
+    "source": "59255e965ca144bf",
+    "text": "クリック前後の速度を記録すれば、次の版でも操作感を再現できます。AI が速度を加算する実装に変えても、落下中のテストで気づけます。保留ならルールもシナリオも追加しません。"
+  },
+  "sky26": {
+    "source": "b1f28cd21af730b2",
+    "text": "スタート"
+  },
+  "sky27": {
+    "source": "dec330ec318c8cb3",
+    "text": "一時停止"
+  },
+  "sky28": {
+    "source": "dda15b55442c86bf",
+    "text": "私たちが学んだこと"
+  },
+  "sky29": {
+    "source": "fef99991299d49df",
+    "text": "通り道が同じ高さなら一定のリズムで進めます。高さが変わっても操作しやすいでしょうか。"
+  },
+  "sky30": {
+    "source": "7695f2f2c02f674c",
+    "text": "より強力なリフトは、より少ないタップで実現できますが、低いギャップに到達するのが難しくなります。選ぶ前に、どちらかを試してみましょう。"
+  },
+  "sky31": {
+    "source": "012915d1d6c6bc63",
+    "text": "どちらのバージョンにおいても、急激な落下がタップによって即座に逆転することがあります。そのような現象を再現するのに、単一の数字だけで十分でしょうか？"
+  },
+  "sky32": {
+    "source": "d606527b2970c13d",
+    "text": "クリック直前の下降速度"
+  },
+  "sky33": {
+    "source": "bbe7470d19bdf73a",
+    "text": "速度を指定"
+  },
+  "sky34": {
+    "source": "e99b7af06d92104e",
+    "text": "現在の速度に加算"
+  },
+  "sky35": {
+    "source": "ed40934b5b914352",
+    "text": "タップする前の落下速度、そしてタップ直後の速度"
+  },
+  "sky36": {
+    "source": "7324503e033ca05a",
+    "text": "速度を直接指定すれば毎回同じ速さで上昇します。加算すると、落下していた速度の分だけ上昇が遅くなります。"
+  },
+  "sky37": {
+    "source": "09b687e04fef14a4",
+    "text": "クリック直後の速度"
+  },
+  "pixel01": {
+    "source": "08ec3aa78556f2a8",
+    "text": "小さなアイコンを描くためのブラウザツールを作成します。線を引き、元に戻して再度線を引くことで、どれだけの編集が行われたかを判断します。"
+  },
+  "pixel02": {
+    "source": "ea38873c6e358f50",
+    "text": "最初のキャンバスです。矢印キーを使って移動し、スペースキーを使って描画します。"
+  },
+  "pixel03": {
+    "source": "2f6f58a01d42f168",
+    "text": "一度に一つのセルを元に戻します。矢印キーを使って移動し、スペースキーを使って描画します。"
+  },
+  "pixel04": {
+    "source": "1a0dc9b279db419d",
+    "text": "Bは、一連の操作を元に戻します。矢印キーを使って移動し、スペースキーを使って描画します。"
+  },
+  "pixel05": {
+    "source": "9bf774657603b2d7",
+    "text": "小さなアイコンに、何か線が引かれています。この線を取り消すには、最後のセルだけを削除するべきでしょうか？それとも、その線全体を削除するべきでしょうか？この違いを再現するためには、どのように線が引かれたかを明確に指定する必要があります。"
+  },
+  "pixel06": {
+    "source": "55390d041236b0da",
+    "text": "消しゴムで元の絵に戻せますか？"
+  },
+  "pixel07": {
+    "source": "02d08d377294d462",
+    "text": "キャンバス、パレット、消しゴムから始めましょう。空白のグリッド上に線を消すという行為は、実際にはその線を元に戻すことと同じです。では、色付きの画像を使って、この二つの操作を比較してみましょう。"
+  },
+  "pixel08": {
+    "source": "f013189224fbc11e",
+    "text": "ブラウザ内で、マウスを使ってアイコンを描くための12×12ピクセルのエディターを作成します。色を選んだり、線を引いたり、消したりすることができます。また、絵を描くためのイチゴの形も含まれています。"
+  },
+  "pixel09": {
+    "source": "d4becf2fab835aae",
+    "text": "12 × 12 ピクセル"
+  },
+  "pixel10": {
+    "source": "25709d3ef9d191b2",
+    "text": "青色を選び、イチゴの赤い部分に線を引いてください。その後、その線を消してください。"
+  },
+  "pixel11": {
+    "source": "4fd4172611474aa1",
+    "text": "キーボードを使い、矢印キーで移動し、スペースキーを押して1つのセルを描きます。"
+  },
+  "pixel12": {
+    "source": "845f8e3f8be60325",
+    "text": "青い線を消すと、元の赤い色も消えてしまいます。以前の色に戻すには、「<strong>元に戻す</strong>」機能が必要です。"
+  },
+  "pixel13": {
+    "source": "1517937357d93479",
+    "text": "どれだけ元に戻すべきでしょうか？"
+  },
+  "pixel14": {
+    "source": "cbe3e0f659fd0cdf",
+    "text": "1マスだけ塗った場合はどちらも同じ結果です。マウスボタンを押したまま、一筆で5マス塗って比べてみましょう。"
+  },
+  "pixel15": {
+    "source": "b4dfb096e0e60413",
+    "text": "Undo と Redo を追加して。A は1マス、B は一筆ずつ戻せるようにして。赤い5マスの上に青い線を引いて比べたい。"
+  },
+  "pixel16": {
+    "source": "c9e94e3746e3927d",
+    "text": "今のところ、<code>History</code>は、undo機能とredo機能が必要だとだけ述べられています。どちらのバージョンを使うかは、両方を試した後に決めます。"
+  },
+  "pixel17": {
+    "source": "d913cb6e04ef0787",
+    "text": "赤い5マスの上に青い線を一筆で描いてあります。<strong>元に戻す</strong>を1回押してみましょう。どちらのキャンバスに描いても両方に反映されます。"
+  },
+  "pixel18": {
+    "source": "bc142bfe1454c286",
+    "text": "A · 1マス"
+  },
+  "pixel19": {
+    "source": "4c27df93bca8b806",
+    "text": "B · 1ストローク"
+  },
+  "pixel20": {
+    "source": "a7666ccf23bd1a4c",
+    "text": "A は最後の1マスだけ、B は5マスすべてが赤に戻ります。元に戻した後で別のマスを塗ると、どちらも Redo で直前の編集を復元できなくなります。"
+  },
+  "pixel21": {
+    "source": "ca248fd0cbe8680d",
+    "text": "完成した絵だけでは、なぜ Undo をテストできないのでしょうか？"
+  },
+  "pixel22": {
+    "source": "1c7fe808b6b047b6",
+    "text": "5つのセルに一気にマウスを移動させると、5回の個別のクリックと同じ効果になります。1回の操作で元に戻すと、最初の場合は5つのセルが、2番目の場合は1つのセルが元に戻ります。マウスボタンを押した後、離すまでの動作が、この操作の一部です。"
+  },
+  "pixel23": {
+    "source": "39e50edc4f450ed8",
+    "text": "戻す単位を選び、仕様のシナリオで<strong>初期状態、編集の手順、期待する結果</strong>をどう結び付けるか確認しましょう。"
+  },
+  "pixel24": {
+    "source": "3bbc5b016db8733c",
+    "text": "同じ画像を使いながら、順序を変えてみましょう。"
+  },
+  "pixel25": {
+    "source": "bf3d5acf41beca49",
+    "text": "最初のテストでは Undo で赤に戻ったマスの数を確認します。次の2つでは、Undo の直後と、新たに描いた後で Redo の結果を比べます。"
+  },
+  "pixel26": {
+    "source": "9f6693e5ae30937c",
+    "text": "「Supports Undo」というのは、どちらのバージョンに対しても適用可能です。ストロークの長さや復元する色を指定することで、歴史ロジックを書き換えても、同じテストを繰り返すことができます。"
+  },
+  "pixel27": {
+    "source": "2dd36666a838dffd",
+    "text": "ピクセルペイント · Kimjang"
+  },
+  "pixel28": {
+    "source": "8c31ac9b1848716a",
+    "text": "空のキャンバス"
+  },
+  "pixel29": {
+    "source": "bb49796b2e58d429",
+    "text": "イチゴを読み込む"
+  },
+  "pixel30": {
+    "source": "315686d8bda95410",
+    "text": "同じ操作を両方に適用"
+  },
+  "pixel31": {
+    "source": "8d61c4700d9e716b",
+    "text": "上の絵を使う"
+  },
+  "pixel32": {
+    "source": "6a70c7488abf7976",
+    "text": "5つのセルをリセットしてください。"
+  },
+  "pixel33": {
+    "source": "c60e7482412fb124",
+    "text": "project.yml · 編集履歴"
+  },
+  "grove01": {
+    "source": "a20c0b7b1bfb933a",
+    "text": "単一画面のブラウザゲームで、30秒間生き残りましょう。宝石を集め、異なる数の敵に対して、2つのアップグレードを比較してみましょう。"
+  },
+  "grove02": {
+    "source": "b788e56cf1e440e8",
+    "text": "基本ゲームです。矢印キーやWASDキーを使って移動し、スペースキーを押して一時停止します。"
+  },
+  "grove03": {
+    "source": "87844ec304c4e979",
+    "text": "アップグレードを選んでください。"
+  },
+  "grove04": {
+    "source": "771aa1074c319795",
+    "text": "アップグレードされたゲームです。矢印キーやWASDキーを使って移動し、スペースキーを押して一時停止します。"
+  },
+  "grove05": {
+    "source": "37ad6d77b0697b3d",
+    "text": "新芽を動かして影を避け、30秒間生き延びましょう。2回目に長く生き残れたのは、強化を変えたからでしょうか。それとも避け方が上達したからでしょうか。まずは遊んでから、攻撃の効果だけを比べます。"
+  },
+  "grove06": {
+    "source": "5d7c053199c39f9b",
+    "text": "30秒間、ただ動くだけで生き延びることができますか？"
+  },
+  "grove07": {
+    "source": "6139ffabec3f0d8c",
+    "text": "攻撃は新芽に任せ、まずは敵を避けることに集中します。どのあたりで攻撃を強くしたくなるでしょうか。"
+  },
+  "grove08": {
+    "source": "6dbff863af3dee45",
+    "text": "新芽を動かして影を避け、30秒間生き延びるブラウザゲームを作って。操作は移動だけで、一番近い敵を自動で攻撃するようにして。"
+  },
+  "grove09": {
+    "source": "25ef90eb44dd3570",
+    "text": "最初のハートは5つです。敵にぶつかると1つ減ります。影が近づいてくる方向を見ながら、空いている場所へ移動しましょう。"
+  },
+  "grove10": {
+    "source": "e541b7a793fc9a4f",
+    "text": "アップ矢印キーやWASDキーを使って移動します。また、マウスボタンを押し続けることで、指標の方向に沿って移動できます。"
+  },
+  "grove11": {
+    "source": "ddd46f42388b8114",
+    "text": "時間が経つにつれて、敵がより頻繁に現れますが、スプラウトは依然として0.8秒ごとに1体を攻撃します。スペースが狭くなってきます。もし、敵を倒すことでスプラウトが強くなるとしたらどうでしょうか？"
+  },
+  "grove12": {
+    "source": "fc7d2f3af4090e34",
+    "text": "攻撃をアップグレードするためのジェムを収集してください。"
+  },
+  "grove13": {
+    "source": "ae34bbbb7df853fe",
+    "text": "<code>Survival</code>は、移動や自動攻撃、そして時間制限についてを説明しています。<code>Upgrades</code>には、今のところ目標しかありません。敵から落ちる宝石を使って、攻撃力を向上させましょう。"
+  },
+  "grove14": {
+    "source": "f3e244ea4a5d1c79",
+    "text": "最初の版は残して、敵が宝石を落とす版を作って。宝石が集まったらゲームを止めて、攻撃速度アップか同時攻撃を選べるようにして。選んだらその場から再開してね。"
+  },
+  "grove15": {
+    "source": "cafbe641e6cd3a67",
+    "text": "ターコイズ色の宝石を集めるために近づいてください。3個集まったら、アップグレードメニューが開きます。少し待ってください。タイマーや敵の位置が固定状態で残っているかどうかを確認してください。"
+  },
+  "grove16": {
+    "source": "09c0c2db7fed7c57",
+    "text": "最初のラウンドでは、より速い攻撃を選びましょう。次のラウンドでは、複数の標的に攻撃を仕掛けましょう。2番目のアップグレードには、6個のジェムが必要です。"
+  },
+  "grove17": {
+    "source": "a115df2d8356c47f",
+    "text": "どの実行時間が長かったでしょうか？おそらく、2回目の試みでは、より良く避けることができたか、または、より速く宝石を集めることができたのでしょう。2回のプレイだけでは、アップグレードの効果を明確に判断することはできません。"
+  },
+  "grove18": {
+    "source": "aebbdf705a37ffb7",
+    "text": "より速い攻撃を行うか、それともより多くの標的に攻撃するか？"
+  },
+  "grove19": {
+    "source": "042cd1e78c99ce7d",
+    "text": "攻撃ロジックを別途実行することで、移動時間や拾い時間の影響を排除できます。2つのアップグレードに対して、同じ時間を与え、各攻撃時に利用できる敵の数だけを変えてみましょう。"
+  },
+  "grove20": {
+    "source": "a0ba21f156c385bb",
+    "text": "ゲームの攻撃処理で両方の強化を比べて。攻撃速度アップは0.6秒ごとに1体、同時攻撃は0.8秒ごとに最大2体を狙う。最初の攻撃は1周期待ってから。毎回敵が1体いる場合と2体いる場合で、2.4秒までにそれぞれ何体倒せるか教えて。"
+  },
+  "grove21": {
+    "source": "97a46f4fc1e84ddf",
+    "text": "なぜ2.4秒なのでしょうか？これは、2つの攻撃サイクルが一致する最初の瞬間です。最後の攻撃も含めると、スピードのために4回の攻撃があり、複数の標的に向けて3回の攻撃があります。"
+  },
+  "grove22": {
+    "source": "391523d76504bb2c",
+    "text": "各攻撃の直前に、敵の数をリセットしてください。星1つが1体の敵を倒したことを表します。"
+  },
+  "grove23": {
+    "source": "3d204fc34c66ec68",
+    "text": "選択する際に、どの部分を一時停止すべきでしょうか？"
+  },
+  "grove24": {
+    "source": "138f68af4f7041e9",
+    "text": "毎回1体なら攻撃速度アップ、2体なら同時攻撃が有利です。どちらも残し、攻撃間隔や必要な宝石の数は引き続き調整します。"
+  },
+  "grove25": {
+    "source": "3b510baeaf30371c",
+    "text": "一つ明確な決定があります。もしサバイバルタイマーが続いている場合、メニュー内で待機することで勝利を得ることができます。もし敵が動く場合は、選択中にダメージを受けることになります。では、どのようにしてこれらを防ぐのでしょうか？"
+  },
+  "grove26": {
+    "source": "102c02aec23e8a17",
+    "text": "どちらの強化も残して。同じ攻撃で同じ敵に2回当てないでね。強化を選ぶ間は新芽の移動、敵の移動、自動攻撃、タイマーが止まり、選んだ直後に再開することを確認して。"
+  },
+  "grove27": {
+    "source": "dadd2537bb254e65",
+    "text": "共通のルールと今回の設定での結果を分ける"
+  },
+  "grove28": {
+    "source": "3c7f4964bbc6e700",
+    "text": "このテストでは、最後のジェムを収集し、ゲームコードを使って2秒間移動しようとします。最初の2行は、一時停止や再開の状態を確認するためのものです。最後の2行は、現在の攻撃間隔ごとのキル数を計測するためのものです。"
+  },
+  "grove29": {
+    "source": "4f5cea96f9aa1b50",
+    "text": "間隔を変更するということは、予想されるキル数を再計算するということです。選択を行う際に中断するというルールやケースは、依然として適用されます。"
+  },
+  "grove30": {
+    "source": "dd56be47cdd31eb1",
+    "text": "新芽のサバイバル · Kimjang"
+  },
+  "grove31": {
+    "source": "eac74b50b1c8d128",
+    "text": "基本版"
+  },
+  "grove32": {
+    "source": "74c11b469f3b3aea",
+    "text": "宝石が集まりました！ 強化を選びましょう"
+  },
+  "grove33": {
+    "source": "59ab6b3c26972040",
+    "text": "攻撃速度アップ"
+  },
+  "grove34": {
+    "source": "72e2ef7bab4ce47d",
+    "text": "同時攻撃"
+  },
+  "grove35": {
+    "source": "29d6e427ba417f0a",
+    "text": "ゲーム開始"
+  },
+  "grove36": {
+    "source": "0eef71c2ed575ffc",
+    "text": "最初から"
+  },
+  "grove37": {
+    "source": "5ca4815045c72202",
+    "text": "強化版"
+  },
+  "grove38": {
+    "source": "15f2dc9118ec093f",
+    "text": "03　/　Verify · 同じ条件で比較"
+  },
+  "grove39": {
+    "source": "d0939622dce3d1ad",
+    "text": "1回の攻撃で対処できる敵の数"
+  },
+  "grove40": {
+    "source": "fe474c5ba5f78fde",
+    "text": "毎回1体"
+  },
+  "grove41": {
+    "source": "379f07a4e2479e9e",
+    "text": "毎回2体"
+  },
+  "grove42": {
+    "source": "7716cde0520ee0da",
+    "text": "0 s"
+  },
+  "grove43": {
+    "source": "3d5ea5a96e267ce8",
+    "text": "1.2 s"
+  },
+  "grove44": {
+    "source": "cad0aff3cbd22cf5",
+    "text": "2.4 s"
+  },
+  "grove45": {
+    "source": "8a1117dcb29dc805",
+    "text": "04　/　Capture & Verify · 記録とテスト"
+  },
+  "grove46": {
+    "source": "66840cdf703abc2b",
+    "text": "project.yml · アップグレードや一時停止の動作"
+  },
+  "outputs01": {
+    "source": "2f4e4e4b8ea100fb",
+    "text": "いくつかのタイマーを作成し、それらを outputs/ ディレクトリ下に保存しておきます。どのバージョンからでも続行できます。"
+  },
+  "outputs02": {
+    "source": "508f08f021fa0a18",
+    "text": "もしエージェントが毎回アプリを書き換えてしまう場合、昨日好きだった動作を再び利用するのは難しいです。1つの<code>project.yml</code>を共有し、各ビルドを<code>outputs/</code>に別々に保存してください。そうすれば、複数のビルドを並行して実行したり、古いビルドから再び実行したりすることができます。"
+  },
+  "outputs03": {
+    "source": "aa1205c4964bfb13",
+    "text": "2つのバージョンのタイマーを作成してください。"
+  },
+  "outputs04": {
+    "source": "92c33407a1ca9bdd",
+    "text": "5分間の講演の場合、カウントダウンが必要です。カウントダウンは0で止まる必要があります。数字だけを表示するか、または縮小していくバーを表示するかどうかも考えてみてください。どちらが適切かを決める前に、両方を試してみてください。"
+  },
+  "outputs05": {
+    "source": "8ae02037f76a02f9",
+    "text": "<a href=\"installation.html#skills\">Kimjang Skill</a> を呼び出して、保存先も指定します。"
+  },
+  "outputs06": {
+    "source": "6564079a51cbdce1",
+    "text": "ブラウザ用に05:00から00:00で止まるタイマーを2つ作って。数字だけの A は outputs/001-digits/ に、数字の下に残り時間のバーも付けた B は outputs/002-bar/ に置いて。それぞれ index.html で開けるようにして。"
+  },
+  "outputs07": {
+    "source": "940ba5822a5d9874",
+    "text": "各<code>index.html</code>ファイルを別々のウィンドウで開いてください。2つのタイマーは、同じ時間間隔で動作する必要があります。バーが必要かどうかは、まだ決めていません。"
+  },
+  "outputs08": {
+    "source": "057aabd90425bd98",
+    "text": "気に入った版から派生させる"
+  },
+  "outputs09": {
+    "source": "55bcbbaf2c2e5e58",
+    "text": "Bのバーは、会話中に見るには簡単ですが、遠くから見ると数字が読みにくいです。Bのバーでは、より大きな数字や、より高いコントラストの数字を使用してみましょう。"
+  },
+  "outputs10": {
+    "source": "73327fa10c0da17a",
+    "text": "outputs/002-bar/ から、数字だけを大きくした 003-bar-large と、背景だけを暗くした 004-bar-dark を outputs/ に作って。001 と 002 は残して。"
+  },
+  "outputs11": {
+    "source": "235ad41aa4c32b41",
+    "text": "これで、4つのバージョンができました。001とは異なる方法を試してみることもできます。このプロセスを繰り返すことで、フォルダー内のビルド数は数十にも増えます。"
+  },
+  "outputs12": {
+    "source": "6073a14614333e59",
+    "text": "ここではフォルダ名を <code>sequence-display-change</code> としています。最後に作成した <code>040-bar-keys</code> は <code>003-bar-large</code> から派生しました。<strong>名前の付け方や版の数はプロジェクトに合わせて決めてください。</strong>"
+  },
+  "outputs13": {
+    "source": "1848288c7878d1e2",
+    "text": "バージョンを選んだ後、仕様に何が入るのですか?"
+  },
+  "outputs14": {
+    "source": "459f2b292d6639ab",
+    "text": "003の状態から続けていき、今後のバージョンでもそのバーを保持し続け、数字のサイズについても引き続き試行錯誤を続けたいと思います。"
+  },
+  "outputs15": {
+    "source": "a0b51b90d1b2d4b6",
+    "text": "outputs/003-bar-large/ から続けて。数字の下には今後も残り時間のバーを表示して。数字の大きさはこの版だけで試すよ。"
+  },
+  "outputs16": {
+    "source": "4c07381d64a7c119",
+    "text": "エージェントは、<code>project.yml</code>内にバーのルールを記録します。以前のビルドはそのまま残ります。001を基にした新しいバージョンでは、現在の仕様を満たすためには、新しいバーが必要になります。"
+  },
+  "outputs17": {
+    "source": "fa41550444a2a7da",
+    "text": "outputs/ でのバージョン管理 · Kimjang"
+  },
+  "outputs18": {
+    "source": "c2360ff8255002b7",
+    "text": "プレゼンテーション用のタイマー作業領域の例"
+  },
+  "outputs19": {
+    "source": "dd0ab506090fb1ed",
+    "text": "合意した要件"
+  },
+  "outputs20": {
+    "source": "6bbf3cd3426f7fdf",
+    "text": "各フォルダーには、独立したタイマーが含まれています。"
+  },
+  "outputs21": {
+    "source": "0b811d9474b0eac8",
+    "text": "残りの時間を数字で表示します。"
+  },
+  "outputs22": {
+    "source": "0630bf2d15346757",
+    "text": "数字の下にバーを追加してください。"
+  },
+  "outputs23": {
+    "source": "0068441e52d9b51f",
+    "text": "002 から"
+  },
+  "outputs24": {
+    "source": "77ed49b37e0c3acb",
+    "text": "数字だけを拡大する。"
+  },
+  "outputs25": {
+    "source": "3df21dd9266f8b66",
+    "text": "背景だけを暗くする。"
+  },
+  "outputs26": {
+    "source": "51d4e2f0ba714102",
+    "text": "001 から"
+  },
+  "outputs27": {
+    "source": "fd98f54c5280c0b9",
+    "text": "キーボードショートカットを追加してください。"
+  },
+  "outputs28": {
+    "source": "5b71fc073109a656",
+    "text": "終了音を追加"
+  },
+  "outputs29": {
+    "source": "ecd3921405e5d516",
+    "text": "007から039までの項目は省略されました。"
+  },
+  "outputs30": {
+    "source": "62d02c927ec7e6b4",
+    "text": "003 から"
+  },
+  "outputs31": {
+    "source": "46bb37ce5c63ac68",
+    "text": "大きな数字を残してショートカットを追加"
+  },
+  "outputs32": {
+    "source": "958eba8a2923139e",
+    "text": "1つのバージョンを進化させるか、共通のルールをキャプチャする →"
+  },
+  "guides01": {
+    "source": "23689bf55bcac046",
+    "text": "実装の比較、Kimjang の導入、エージェントの切り替えに役立つガイドです。"
+  },
+  "guides02": {
+    "source": "336870a6cd1f04a5",
+    "text": "写真選択機能を想像してみましょう。サムネイルを拡大したり、選択方法を変更したりすることができます。チームのメンバーはこの新しい画面が気に入っています。写真を認識しやすくなったか、それとも選択しやすくなったかどうかはわかりません。"
+  },
+  "guides03": {
+    "source": "231351ae1589238d",
+    "text": "一度に一つの変更を行ってください。"
+  },
+  "guides04": {
+    "source": "e76eb47381a7a78d",
+    "text": "選択方法を比較するために、写真のサイズや順序を同じに保ってください。そして、「<a href=\"installation.html#skills\">Kimjang Skill</a>」を呼び出してみてください。"
+  },
+  "guides05": {
+    "source": "5ac68129137ad3bb",
+    "text": "2つのブラウザ用の写真選択ツールを作成してください。複数選択が可能なものです。Aでは、チェックボックスを使って写真を選択します。Bでは、写真の任意の場所をクリックすると、その写真が選択されます。再度クリックすると、選択を解除できます。写真のサイズや順序は同じにしてください。"
+  },
+  "guides06": {
+    "source": "b970c1657ea813a7",
+    "text": "両方の画面で同じ3枚を選び、真ん中の1枚だけ選択を解除します。目当ての写真を選びやすいか、ほかの写真を誤って押さないか比べます。"
+  },
+  "guides07": {
+    "source": "ba5d9d59581bd9b9",
+    "text": "今回は、選択方法を維持しつつ、サムネイルのサイズだけを変更します。これで、似ている写真をより簡単に区別できますか？1画面に収まる写真の数はいくつですか？"
+  },
+  "guides08": {
+    "source": "69db65545170abd0",
+    "text": "その決定がどこに適用されるかを、エージェントに伝えてください。"
+  },
+  "guides09": {
+    "source": "86f0d294e7c283e9",
+    "text": "「B の写真を大きくして」は一つの実装に対する変更です。「今後は写真のどこをクリックしても選択できるようにして」は、次の実装にも適用するルールです。Kimjang では、それぞれを <a href=\"concepts.html#workflow\">Evolve と Capture</a> と呼びます。"
+  },
+  "guides10": {
+    "source": "1978a532c4f07c22",
+    "text": "既存のすべての機能を仕様にコピーしてしまうと、バグが要件になってしまう可能性があります。まずは、変更したい1つの機能から始めてみましょう。"
+  },
+  "guides11": {
+    "source": "d66d25c3bb845424",
+    "text": "写真選択ツールを置き換える前に、現在の機能がどのように動作するかを確認してください。"
+  },
+  "guides12": {
+    "source": "3632a203e829ea82",
+    "text": "3枚のテスト写真を順番に選択し、その後、もう一度中央の写真をクリックしてください。どの写真が選ばれるのでしょうか？project.ymlに記載されている関連するルールと比較してください。コードや仕様は変更しないでください。"
+  },
+  "guides13": {
+    "source": "2acb2dea99684478",
+    "text": "もし、3つすべてを選択しない場合は、それが意図的なものかどうかを尋ねてみましょう。もし、チームのメンバーが、最初の項目と第三の項目を選択したままにするべきだと同意した場合は、そのルールを記録し、選択肢を変更した後に同じ手順を繰り返しましょう。"
+  },
+  "guides14": {
+    "source": "a414e58fc43d4e4a",
+    "text": "新しいチャットでは、仕様と<a href=\"outputs.html\">変更する実装のパス</a>をエージェントに伝えます。同じ仕様を満たす実装が複数ある場合、ファイルだけではどれを変更すべきか分かりません。"
+  },
+  "guides15": {
+    "source": "ef9dfc2cfc16637d",
+    "text": "選択肢の数を表示するには、以下のようなプロンプトを使用してください。選択したバージョンに合わせて、フォルダーを適宜変更してください。"
+  },
+  "guides16": {
+    "source": "081d0f23d06bbafe",
+    "text": "project.yml を読んで outputs/photo-grid/ から作業を続けて。選択した写真の枚数を画面の上に表示して。変更の前後で同じ選択シナリオを実行して結果を比べて。"
+  },
+  "guides17": {
+    "source": "243c25aeca3b920b",
+    "text": "中央の写真を選択肢から外した後、最初の写真と第三の写真は引き続き選択されている状態になります。そして、その数は2になります。既存の動作と新しい数値の両方を確認してください。"
+  },
+  "spec01": {
+    "source": "331c3d0be3e0ed29",
+    "text": "project.yml での機能の整理、成熟度、フィールド、ファイル参照について説明します。"
+  },
+  "spec02": {
+    "source": "76b15aa0caa0e948",
+    "text": "人々やエージェントは、要件をまとめて<code>project.yml</code>に記録しています。ここでは、短いプロフィール用のキャラクターカウンターを作成し、ある要求がルールやテストケースへと進化する過程を見てみましょう。"
+  },
+  "spec03": {
+    "source": "1d195d2c3bd74321",
+    "text": "すべてのフィールドを事前に記載する必要がありますか？"
+  },
+  "spec04": {
+    "source": "258d7bddded79327",
+    "text": "<a href=\"installation.html#skills\">Kimjang Skill</a>を呼び出し、その機能について説明してください。文字数の計算方法をまだ決めていない場合は、<code>desc</code>に単純に目標を記述してください。"
+  },
+  "spec05": {
+    "source": "3952b77d4b9cfdea",
+    "text": "私が私のバイオを入力するときに文字を数えるWebアプリを作成します。"
+  },
+  "spec06": {
+    "source": "752631c7b65eb51c",
+    "text": "desc: Count characters as I type my bio."
+  },
+  "spec07": {
+    "source": "a4fa2cece42c5db8",
+    "text": "成熟度は、機能によって異なります。"
+  },
+  "spec08": {
+    "source": "ba12fb4d7e8632bb",
+    "text": "<strong>仕様の成熟度</strong>とは、機能をどれだけ正確に記述しているかを示すものです。文字数を数えることはできるかもしれませんが、ユーザーに制限について警告する方法については、まだ検討中かもしれません。"
+  },
+  "spec09": {
+    "source": "d93bae054212556c",
+    "text": "<strong>レベル</strong>とは、その成熟度を表します。<a href=\"concepts.html#maturity\">kjlintスペックチェッカー</a>は、各機能のルールやケースを評価します。どのレベルからでも構築を始めることができます。"
+  },
+  "spec10": {
+    "source": "77249feda563e95c",
+    "text": "Level 0 · 機能に名前を付ける"
+  },
+  "spec11": {
+    "source": "af67b96441d031a5",
+    "text": "プロジェクトの説明だけでは評価する機能がありません。<code>features</code> に Count characters を追加すると Level 0 になります。"
+  },
+  "spec12": {
+    "source": "c066fa59008bb341",
+    "text": "project: Character counter\ndesc: Count characters as I type my bio.\nfeatures:\n  - name: Count characters"
+  },
+  "spec13": {
+    "source": "7db4fc46a5815580",
+    "text": "最初の版で「A B」と入力すると2文字と表示されます。投稿先では空白も数えるので3文字です。"
+  },
+  "spec14": {
+    "source": "c03ea26260270b72",
+    "text": "Level 1 · ルールを追加する"
+  },
+  "spec15": {
+    "source": "bfcfc7b9e43ff263",
+    "text": "「各スペースを1文字としてカウントする」という要求は明確です。したがって、エージェントはこの機能にルールを追加し、実装も修正します。"
+  },
+  "spec16": {
+    "source": "481359511f788dd0",
+    "text": "- name: Count characters\n    rules:\n      - Count each space as one character."
+  },
+  "spec17": {
+    "source": "690210644e7c43a9",
+    "text": "Level 2 · シナリオや入出力例を追加する"
+  },
+  "spec18": {
+    "source": "f0a69f43383aa628",
+    "text": "同じ不具合を再発させないため、「A B」が常に3文字になるか確認するよう AI に依頼します。AI は <code>cases</code> を <code>rules</code> と同じ深さに置きます。"
+  },
+  "spec19": {
+    "source": "50f4cdfc8e30ba5a",
+    "text": "cases:\n      - name: Space between two letters\n        given: The field is empty.\n        when: Type “A B”.\n        then: The count is 3."
+  },
+  "spec20": {
+    "source": "cfc39e8defca9f04",
+    "text": "ルールと、完全なシナリオまたは入出力例が1つ以上あれば Level 2 です。改行や絵文字の数え方はまだ未定です。"
+  },
+  "spec21": {
+    "source": "596ea5e8a3f25140",
+    "text": "AI は <code>kjlint</code> で構造を検査し、実際に「A B」と入力して3文字になるかも確かめます。"
+  },
+  "spec22": {
+    "source": "0e4f066c6c010fa5",
+    "text": "1つのファイルで、複数の機能を管理することができます。"
+  },
+  "spec23": {
+    "source": "1a227016812a985a",
+    "text": "文字数の計算は Level 2、ルールだけのリセットは Level 1、名前だけの上限通知は Level 0 です。<code>level</code> はファイルに書きません。"
+  },
+  "spec24": {
+    "source": "815ee4d3dd52f747",
+    "text": "project: Character counter\ndesc: Count characters as I type my bio.\nfeatures:\n  - name: Count characters\n    rules:\n      - Count each space as one character.\n    cases:\n      - name: Space between two letters\n        given: The field is empty.\n        when: Type “A B”.\n        then: The count is 3.\n  - name: Reset input\n    rules:\n      - Reset clears the field and sets the count to zero.\n  - name: Character limit warning"
+  },
+  "spec25": {
+    "source": "62e149ba9248be2c",
+    "text": "ユーザーが行う操作を記述するには、<code>cases</code>を使用します。関数の入力値や返り値については、<code>examples</code>を使う方が簡潔です。各条件を一度だけ記録すれば十分です。"
+  },
+  "spec26": {
+    "source": "fe56ebe3d6becdbb",
+    "text": "examples:\n      - input: \"A B\"\n        expected: 3"
+  },
+  "spec27": {
+    "source": "7feef61dd31c8447",
+    "text": "名前だけでも有効ですが、<code>given</code>、<code>when</code>、<code>then</code> が揃って初めて完全なシナリオになります。機能自体にルールがなければ Level 0 です。"
+  },
+  "spec28": {
+    "source": "085671ddd1bdf3b7",
+    "text": "変更内容を確認する際は、<code>rules</code>内で保持される動作が失われないかを確認してください。もし<code>cases</code>や<code>examples</code>内のチェックがなくなったら、どのように動作するでしょうか？"
+  },
+  "spec29": {
+    "source": "38af6296eeebceef",
+    "text": "以下の英語のキーを使用して、チームの言語で説明やルールを記述してください。ファイルの保存形式はUTF-8にしてください。空のリストは省略し、数字や日付として解釈される可能性のある文字列は引用符で囲んでください。"
+  },
+  "spec30": {
+    "source": "fe2fe8780b40dced",
+    "text": "プロジェクト名です。<code>project</code>、<code>desc</code>、<code>rules</code>、<code>features</code>から、少なくとも1つのトップレベルフィールドを含める必要があります。"
+  },
+  "spec31": {
+    "source": "9212f27fca35c6f4",
+    "text": "プロジェクトや機能、ルール、ケースの目的や背景を明確にしてください。公式や疑似コードも歓迎します。仕様書に記載されているコードは、自動的に実行されることはありません。"
+  },
+  "spec32": {
+    "source": "6876467000be9093",
+    "text": "機能の一覧。より小さな機能をまとめるために、<code>features</code>要素内にグループ化します。"
+  },
+  "spec33": {
+    "source": "af792850e3bfe4c9",
+    "text": "フィーチャーやケースには、<code>name</code>が必要です。<code>id</code>を使用するのは、フィーチャーを名前で管理する必要がある場合のみです。"
+  },
+  "spec34": {
+    "source": "de2081b819425f2f",
+    "text": "一致した振る舞いや制約は、文字列として記述します。ルールを説明する場合は、<code>text</code>と<code>desc</code>を区別してください。共有されるルールは、プロジェクトレベルで一度だけ記述します。"
+  },
+  "spec35": {
+    "source": "aad447aefb8f496e",
+    "text": "与えられた初期状態、行動、そして観察可能な結果について説明してください。この形式は、<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://cucumber.io/docs/gherkin/reference/\">ガーキン</a>シナリオを参考にしています。"
+  },
+  "spec36": {
+    "source": "58d1c422f8b481f4",
+    "text": "<code>input</code>と、その期待される結果を<code>expected</code>として対応させてください。そのビルドにおける実際の結果は、テストレポートに記録してください。"
+  },
+  "spec37": {
+    "source": "1b8540b09cc313dd",
+    "text": "長い機能定義を別の .yml ファイルに分けた場合の相対パスです。v0.1 では試験的な機能です。"
+  },
+  "spec38": {
+    "source": "85ce9a23364c8d7f",
+    "text": "もし、ケース数を数えることで他の機能が見つけにくくなる場合は、その機能だけを別のファイルに移してください。その機能のルールやケースは、そのまま保持してください。親ファイルでは、<code>name</code>と<code>file</code>を使って参照してください。また、オプションとして<code>id</code>や<code>desc</code>も指定できます。"
+  },
+  "spec39": {
+    "source": "c0f0e4ec421ceebf",
+    "text": "features:\n  - name: Count characters\n    id: character-count\n    file: features/count.yml"
+  },
+  "spec40": {
+    "source": "ab98a92246f66adc",
+    "text": "rules:\n  - Count each space as one character.\ncases:\n  - name: Space between two letters\n    given: The field is empty.\n    when: Type “A B”.\n    then: The count is 3."
+  },
+  "spec41": {
+    "source": "15b988c6144c6658",
+    "text": "参照元のファイルを基準に、<code>project.yml</code> のあるフォルダ内で指定します。拡張子は <code>.yml</code>、区切りは <code>/</code> とし、循環参照を避けます。"
+  },
+  "spec42": {
+    "source": "3cdbca4e13bbc977",
+    "text": "子機能は、親機能のルールを自動的に継承しません。子機能の内容そのものが、その成熟度を決定します。"
+  },
+  "spec43": {
+    "source": "7ba1ab060a6caf42",
+    "text": "フィーチャーリスト内の文字数を数えてください。"
+  },
+  "spec44": {
+    "source": "3a307e256e329b0f",
+    "text": "文字数を計測するように"
+  },
+  "spec45": {
+    "source": "08b57640019ea0a9",
+    "text": "project.yml の全体"
+  },
+  "spec46": {
+    "source": "56d6d26984792a46",
+    "text": "入力/出力の例と同じ動作です。"
+  },
+  "spec47": {
+    "source": "c337b22b85004d0e",
+    "text": "project.yml 内の参照"
+  },
+  "tools01": {
+    "source": "5c67cedc341a5e46",
+    "text": "Skillに含まれるJSONスキーマや、kjlintを使って仕様を確認してください。"
+  },
+  "tools02": {
+    "source": "8d095445a2222a38",
+    "text": "スペックツール"
+  },
+  "tools03": {
+    "source": "035830f5ec4e8c61",
+    "text": "JSONスキーマを使って、入力する際に誤って入力されたフィールドを特定できます。<code>kjlint</code>を使って、テストケースがない機能を特定してください。これらはすべて、「<a href=\"installation.html#skills\">Kimjang Skill</a>」と共に提供されます。"
+  },
+  "tools04": {
+    "source": "621f397cad7a80a6",
+    "text": "各機能をkjlintで確認してください。"
+  },
+  "tools05": {
+    "source": "c5f6b4337a2d1d20",
+    "text": "仕様を編集した後、エージェントは<code>kjlint</code>を実行してYAML構造をチェックします。<a href=\"spec.html#maturity\">Level</a>は、各機能がどれだけ正確に定義されているかを示します。"
+  },
+  "tools06": {
+    "source": "4343593311dcab8d",
+    "text": "確認のために、Skillを呼び出し、「<code>project.yml</code>を確認してください。結果を報告してください」と尋ねてみましょう。"
+  },
+  "tools07": {
+    "source": "f77985c84db0f531",
+    "text": "「<a href=\"sky.html#first-spec\">最初の Flappy Cat 仕様</a>」は、どのようにしてスコアやリフトの処理を定義しているのでしょうか？この <a href=\"installation.html#runtime\">Node.js</a> コマンドを実行して、それを比較してみましょう。"
+  },
+  "tools08": {
+    "source": "6bff39e3173867e9",
+    "text": "<code>Score</code>には2つのルールと1つの例があります。<code>Lift</code>にはルールがありません。結果は<strong>PASS</strong>です。なぜなら、このコマンドは構造のみをチェックするからです。<code>--target case</code>を<code>--feature</code>と組み合わせることで、特定の機能に対してはその機能が必要であることを指定できます。"
+  },
+  "tools09": {
+    "source": "9a5844e9035491dc",
+    "text": "YAML をあなたのエディターでチェック"
+  },
+  "tools10": {
+    "source": "01c43223dd34a977",
+    "text": "<code>rules</code>を<code>rule</code>としてスペルチェックすることは、有効なYAML形式です。ご使用のエディターのYAML設定で、<code>project.yml</code>を以下の<a href=\"assets/kimjang.schema.json\">JSON Schema</a>と関連付けてください。これにより、Kimjangがどのフィールドを受け入れるかを確認できます。"
+  },
+  "tools11": {
+    "source": "ebcab23579d34119",
+    "text": "プロジェクトスキル"
+  },
+  "tools12": {
+    "source": "c014c33ac557c2eb",
+    "text": "プロジェクトのルートからのスキーマパス"
+  },
+  "tools13": {
+    "source": "cb974c412d939c00",
+    "text": "ユーザー全体でのインストールの場合、<code>./</code>を自分のホームディレクトリに置き換えてください。"
+  },
+  "tools14": {
+    "source": "6695275d0166416f",
+    "text": "プロジェクトルートから・Codexのプロジェクトインストール"
+  },
+  "tools15": {
+    "source": "591793cccaa71a1f",
+    "text": "サンプル出力 · Flappy Cat"
+  },
+  "tools16": {
+    "source": "bef148cdf76bdcc7",
+    "text": "結果を含むPythonやNode.jsのコマンド →"
+  },
+  "kjlint01": {
+    "source": "e0aff9ba0eec4820",
+    "text": "PythonとNode.jsのコマンドやkjlintの結果を、Flappy Catの仕様に従って比較してください。"
+  },
+  "kjlint02": {
+    "source": "fd1d779d97ef37ec",
+    "text": "kjlint の出力色"
+  },
+  "kjlint03": {
+    "source": "10d07781a0db92f5",
+    "text": "kjlintの実行時間"
+  },
+  "kjlint04": {
+    "source": "0d1f54c72da9dfda",
+    "text": "kjlintのコマンドとその結果"
+  },
+  "kjlint05": {
+    "source": "3fce775fb2990b24",
+    "text": "スコアリングに関するテストはすでにありますが、フライトの制御についてはまだ調査中です。スコアリングだけに対して、より厳しいチェックを要求することは可能でしょうか？同じ仕様で5回のチェックを行い、端末やCI用のコマンドを選択してください。"
+  },
+  "kjlint06": {
+    "source": "7636581a3815a560",
+    "text": "Flappy Catの仕様を確認してください。"
+  },
+  "kjlint07": {
+    "source": "0ed265e5532a6641",
+    "text": "<a href=\"sky.html#first-spec\">Flappy Cat の初期仕様</a>では、<code>Score</code> にルールと入出力例があります。<code>Lift</code> には操作方法だけが書かれています。"
+  },
+  "kjlint08": {
+    "source": "03073115384de741",
+    "text": "上記のテキストを、<code>project.yml</code>という名前で、別のフォルダーに保存してください。そして、「<a href=\"installation.html#skills\">Kimjang Skillがインストールされている</a>」という状態で、エージェントに2つの機能を比較してもらいましょう。"
+  },
+  "kjlint09": {
+    "source": "545e12e9ca817884",
+    "text": "project.ymlにおけるScoreとLiftの仕様の成熟度を確認してください。なぜそれらが異なるのかを説明してください。"
+  },
+  "kjlint10": {
+    "source": "20276071a3212f7f",
+    "text": "<strong>「A Level」とは、ある機能がどれほど正確に定義されているかを示す指標です。</strong>ゲーム自体を別途テストしてみてください。"
+  },
+  "kjlint11": {
+    "source": "d01bdc1a26db025e",
+    "text": "Level 0 はルールなし、Level 1 はルールのみ、Level 2 はさらに完全なシナリオか入出力例があります。<a href=\"spec.html#maturity\">YAML の例</a>"
+  },
+  "kjlint12": {
+    "source": "f33ebba8b6d755c8",
+    "text": "<code>--feature</code> は機能、<code>--target</code> は最低条件を指定します。5番目の <code>--feature Score --target case</code> では Score だけに Level 2 を求めます。"
+  },
+  "kjlint13": {
+    "source": "e9f3d81a6fce2df3",
+    "text": "ターミナルから実行してください。"
+  },
+  "kjlint14": {
+    "source": "8716151769e6816a",
+    "text": "プロジェクトのルートで実行します。以下は Codex 用にプロジェクト単位でインストールした場合の例です。Claude Code では <code>.agents/</code> を <code>.claude/</code> に置き換えます。ユーザー単位でインストールした場合は絶対パスを使います。"
+  },
+  "kjlint15": {
+    "source": "7cb0585b78d0e6fb",
+    "text": "デフォルト値は <code>--color auto</code> です。色を無効にする場合は <code>--color never</code> を使用し、色を保持したい場合は <code>--color always</code> を使用します。"
+  },
+  "kjlint16": {
+    "source": "745ade3beabcc5bc",
+    "text": "01　全ての仕様を確認してください。"
+  },
+  "kjlint17": {
+    "source": "0a48dca5da523091",
+    "text": "目標の指定はありません。ルールと例がある Score は Level 2、説明だけの Lift は Level 0 です。構造が正しいため合格します。"
+  },
+  "kjlint18": {
+    "source": "6843e8d1e9e52055",
+    "text": "02　Liftのみを検査する"
+  },
+  "kjlint19": {
+    "source": "b33bedf36f2a2790",
+    "text": "コントロールを比較しながら、作業を続けてください。出力結果を1つの機能にフィルタリングすると、ファイルの構造全体が確認できます。"
+  },
+  "kjlint20": {
+    "source": "52717fc08affaef4",
+    "text": "03　全機能に Level 2 を要求"
+  },
+  "kjlint21": {
+    "source": "b29f051bad8d81c7",
+    "text": "すべての機能には、ルールが必要であり、完全なケースや入力/出力の例も必要です。Liftは不十分なため、エグシージは1になります。"
+  },
+  "kjlint22": {
+    "source": "74fc51ff867a75d2",
+    "text": "04　Lift のみに Level 2 を要求"
+  },
+  "kjlint23": {
+    "source": "7bbd5d4832d78f00",
+    "text": "<code>17:5</code>という位置は、17行目の5列目を意味します。リフト速度を選んだら、目標を達成するために、落下中にタップを行うためのルールやケースを追加してください。"
+  },
+  "kjlint24": {
+    "source": "f362c57adcc38da6",
+    "text": "05　Score のみに Level 2 を要求"
+  },
+  "kjlint25": {
+    "source": "34c730bc0ffc8a9b",
+    "text": "目標は Score のみです。Lift が Level 0 でも Score は合格します。実際の得点計算は別にテストします。"
+  },
+  "kjlint26": {
+    "source": "1851c7e1ad22d2c2",
+    "text": "CI で終了コードを読み取る"
+  },
+  "kjlint27": {
+    "source": "b17a5493d789633b",
+    "text": "操作感を調整している間も得点ルールとシナリオを維持できるよう、5 番目のコマンドを CI に追加します。プロジェクトの Skill を Git にコミットし、CI に <a href=\"installation.html#runtime\">Node.js または Python と必要な依存パッケージ</a>を用意します。"
+  },
+  "kjlint28": {
+    "source": "d0b0db881a951e80",
+    "text": "終了コード"
+  },
+  "kjlint29": {
+    "source": "adfc8cc897bfb433",
+    "text": "意味"
+  },
+  "kjlint30": {
+    "source": "57c4137868b27ac1",
+    "text": "構造は有効であり、要求されたすべての条件が満たされています。"
+  },
+  "kjlint31": {
+    "source": "be52975344861525",
+    "text": "この仕様は有効ではないか、または成熟の目標を満たしていないようです。"
+  },
+  "kjlint32": {
+    "source": "ca07064f0fa4a343",
+    "text": "サポートされていないオプション、または無効なターゲットです。"
+  },
+  "kjlint33": {
+    "source": "65b3d140d913d135",
+    "text": "<code>--json</code> を付けると、色指定のない機械可読な JSON を出力します。"
+  },
+  "kjlint34": {
+    "source": "6398879845436d05",
+    "text": "Pythonパッケージを一度だけインストールしてください。"
+  },
+  "kjlint35": {
+    "source": "4197758e68919e62",
+    "text": "コマンド"
+  },
+  "kjlint36": {
+    "source": "baa914cf283d32d2",
+    "text": "出力"
+  },
+  "faq01": {
+    "source": "38a7fc1f2539adc8",
+    "text": "インストール、仕様、以前のバージョン、および検証に関する回答。"
+  },
+  "faq02": {
+    "source": "bbba9886c4201ac1",
+    "text": "よくある質問"
+  },
+  "faq03": {
+    "source": "85318507e5e675ee",
+    "text": "インストールと、初回の使用方法"
+  },
+  "faq04": {
+    "source": "c1155ac3e357e2ad",
+    "text": "なぜ、私のエージェントはSkillを見つけることができないのでしょうか？"
+  },
+  "faq05": {
+    "source": "e929e7b732a86937",
+    "text": "<a href=\"installation.html#skills\">インストール先</a>の直下に <code>kimjang/SKILL.md</code> があることを確認してください。<code>kimjang/kimjang/</code> のように二重に配置しないでください。確認後、プロジェクトで新しいチャットを開きます。"
+  },
+  "faq06": {
+    "source": "ae62f19707a90b97",
+    "text": "Node.jsとPythonの両方が必要ですか？"
+  },
+  "faq07": {
+    "source": "66dc40e63087b1d5",
+    "text": "どちらか一方で十分です。Node.js 20 以降ならそのまま使えます。Python 3.10 以降は<a href=\"installation.html#runtime\">必要なパッケージ</a>を入れてください。"
+  },
+  "faq08": {
+    "source": "f0200e56e8b2b121",
+    "text": "YAMLを先に学ぶべきかどうか、考えてみましょう。"
+  },
+  "faq09": {
+    "source": "5ffd5cef0e92dc55",
+    "text": "まず、その機能について説明してください。エージェントが仕様を記述する際には、将来のビルドで保持すべき内容を正確に記録しているかを確認してください。<a href=\"quickstart.html#capture\">Quickstartでの「Capture」ステップ</a>は、選択した内容がYAMLにどのように反映されるかを示しています。"
+  },
+  "faq10": {
+    "source": "9d296650220f4872",
+    "text": "開発および検証"
+  },
+  "faq11": {
+    "source": "615aa0e3595ac0bd",
+    "text": "なぜ、同じ仕様で作られたビルドが異なるのか？"
+  },
+  "faq12": {
+    "source": "89adf924f9c52c5f",
+    "text": "この仕様では、共通の振る舞いが定義されています。エージェントは、未決定の詳細を異なる方法で処理することができます。もし違いがある場合は、適用可能なルールを探してください。もしルールが存在する場合は、同じ条件の下で各ビルドをテストしてください。"
+  },
+  "faq13": {
+    "source": "69e9260c3d2c9bf5",
+    "text": "コードを変更するたびに、仕様を修正する必要がありますか？"
+  },
+  "faq14": {
+    "source": "f203ad0820aadf53",
+    "text": "既存のルールを満たすためにバグを修正する場合、仕様はそのまま保持されます。望ましい動作が変わった場合は、エージェントにそのことを伝えます。Kimjang Skillが、その機能のルールやテストケースを共に更新する手助けをします。"
+  },
+  "faq15": {
+    "source": "5e2c147ae2d0f062",
+    "text": "あるバージョンを選ぶことで、すべての詳細が要件になるのでしょうか？"
+  },
+  "faq16": {
+    "source": "4e8e3ad418b54559",
+    "text": "ご選択された内容が、今後の作業の出発点となります。保持したい動作のみを仕様に含めます。もし不明な点がある場合は、エージェントが尋ねます。<a href=\"concepts.html#workflow\">進化し、捕獲する</a>"
+  },
+  "faq17": {
+    "source": "8522ccf270040fe3",
+    "text": "スペックを更新する際に、古いバージョンが変わるのでしょうか？"
+  },
+  "faq18": {
+    "source": "64309fca5c1fbb76",
+    "text": "古いバージョンはそのまま残ります。改善したいバージョンを指定してください。変更なしで比較する場合は、「コードや仕様はそのままにして、検証結果のみを報告してください」と言ってください。"
+  },
+  "faq19": {
+    "source": "b0d6cae49be4e98b",
+    "text": "なぜ、kjlintが通過した後でもアプリにバグが残るのでしょうか？"
+  },
+  "faq20": {
+    "source": "cc1952f16501ae09",
+    "text": "<a href=\"tools.html#lint\"><code>kjlint</code></a>は、YAMLの構造や要求される成熟度の目標をチェックします。アプリを実行し、実際の動作と期待値を比較してください。<code>NOT TESTED</code>という表示は、チェックが実行できなかったり、結果が確認できなかったことを意味します。"
+  },
+  "svgcycle01": {
+    "source": "ecfc73ff88f0e8b5",
+    "text": "欲しい機能"
+  },
+  "svgcycle02": {
+    "source": "3139141199f3bd6a",
+    "text": "実装と検証"
+  },
+  "svgcycle03": {
+    "source": "27cf7b026c07d328",
+    "text": "使ってみる"
+  },
+  "svgcycle04": {
+    "source": "a6302f69d3ca8a3d",
+    "text": "現在の仕様"
+  },
+  "svgcycle05": {
+    "source": "bee245e322cce945",
+    "text": "改善する"
+  },
+  "svgcycle06": {
+    "source": "86d28a22cca6b84c",
+    "text": "残す動作"
+  },
+  "svgkimjangloop01": {
+    "source": "60c19a804896c3d7",
+    "text": "一つの仕様から複数の実装へ、そして仕様へ"
+  },
+  "svgkimjangloop02": {
+    "source": "1ca24d4cd52de333",
+    "text": "エージェントは、いくつかのバージョンを作成します。それらをテストし、どのバージョンを保持するかを記録します。学習を続ける間、このプロセスを繰り返します。"
+  },
+  "svgkimjangloop03": {
+    "source": "0cb572ca5ca748ee",
+    "text": "合意した要件を一か所に集め、"
+  },
+  "svgkimjangloop04": {
+    "source": "8f26364b135a36af",
+    "text": "その仕様に基づいて開発します。"
+  },
+  "svgkimjangloop05": {
+    "source": "8d091bbfcfef6333",
+    "text": "AI が仕様書を読み、"
+  },
+  "svgkimjangloop06": {
+    "source": "851d9521276e3274",
+    "text": "動くプログラムを作ります。"
+  },
+  "svgkimjangloop07": {
+    "source": "9168f74acbb3a0a2",
+    "text": "同じ仕様から作った複数の実装を"
+  },
+  "svgkimjangloop08": {
+    "source": "056c8758ccc17092",
+    "text": "使い比べます。"
+  },
+  "svgkimjangloop09": {
+    "source": "b06eeffed8c2074d",
+    "text": "今後も残したい動作を"
+  },
+  "svgkimjangloop10": {
+    "source": "a742c8e1262299cf",
+    "text": "仕様書に記録します。"
+  },
+  "svgkimjangloop11": {
+    "source": "876be427f1396714",
+    "text": "実装と試用を繰り返し、"
+  },
+  "svgkimjangloop12": {
+    "source": "2e8c907b154791a9",
+    "text": "要件を具体化します。"
+  },
+  "svgkimjangloop13": {
+    "source": "de8d708dbc53fb6c",
+    "text": "Lint で仕様の構造と成熟度を、"
+  },
+  "svgkimjangloop14": {
+    "source": "5d86baf3c154731b",
+    "text": "Test で実装の動作を確かめます。"
+  },
+  "svgrequirements01": {
+    "source": "36f42b56fb6e66ed",
+    "text": "1つの仕様であり、独立したチェックが行われる。"
+  },
+  "svgrequirements02": {
+    "source": "5b01321f21052646",
+    "text": "チャットでの現在の決定事項や計画のみを記録します。同じ入力値を用いて、両方の構築方法をテストしてください。"
+  },
+  "svgrequirements03": {
+    "source": "2ecea9bd24c78217",
+    "text": "これまでの記録"
+  },
+  "svgrequirements04": {
+    "source": "3c8af65c57914721",
+    "text": "同じ条件で検証"
+  },
+  "svgrequirements05": {
+    "source": "48ba0701635190a8",
+    "text": "過去の会話"
+  },
+  "svgrequirements06": {
+    "source": "23731d6c7f7076ab",
+    "text": "企画書"
+  },
+  "svgrequirements07": {
+    "source": "b7df8557437b67f5",
+    "text": "実装 A"
+  },
+  "svgrequirements08": {
+    "source": "c095cc9195436d40",
+    "text": "実装 B"
+  },
+  "svgrequirements09": {
+    "source": "3173a2ae5703bf6f",
+    "text": "入力と期待結果"
+  },
+  "jscommon01": {
+    "source": "523a9b53b5444f5f",
+    "text": "Codex では <code>$kimjang</code>、Claude Code では <code>/kimjang</code> で呼び出します。タブを切り替えても指示の内容は変わりません。"
+  },
+  "jscommon02": {
+    "source": "e96ab8fc39ee1964",
+    "text": "prompt {n}のエージェント"
+  },
+  "jscommon03": {
+    "source": "92e825d2066bd126",
+    "text": "コピーしました"
+  },
+  "jscommon04": {
+    "source": "93e87916058284f0",
+    "text": "選択済み・手動でコピー"
+  },
+  "jsgrove01": {
+    "source": "4c582f3e02216f16",
+    "text": "もう一度！"
+  },
+  "jsgrove02": {
+    "source": "2aa371f97be4eda0",
+    "text": "30秒間生き延びました！"
+  },
+  "jsgrove03": {
+    "source": "8512b88aec67cc10",
+    "text": "撃破"
+  },
+  "jsgrove04": {
+    "source": "5dfd3b2bc49d9944",
+    "text": "再開"
+  },
+  "jsgrove05": {
+    "source": "13f08bee2b1fe464",
+    "text": "もう一度"
+  },
+  "jsgrove06": {
+    "source": "a1453aa2234e2531",
+    "text": "アップグレードの選択"
+  },
+  "jsgrove07": {
+    "source": "40fe55a59f815974",
+    "text": "攻撃間隔 {ms} ms · 最大 {n} 体"
+  },
+  "jsgrove08": {
+    "source": "d6d2a9c950429ca5",
+    "text": "攻撃速度を上げると {n} 体多く倒せます。2体目の相手がいないためです。"
+  },
+  "jsgrove09": {
+    "source": "c494eefdbd234170",
+    "text": "同時攻撃で {n} 体多く倒せます。3回の攻撃で毎回2体を狙えるからです。"
+  },
+  "jsgrove10": {
+    "source": "fa2fc7323aaf862b",
+    "text": "状態は2秒間固定されます。"
+  },
+  "jsgrove11": {
+    "source": "2e29887c195d129c",
+    "text": "選択直後に生存時間の計測を再開"
+  },
+  "jsgrove12": {
+    "source": "89952dd8797c0594",
+    "text": "毎回1体 · 期待値 4 / 3"
+  },
+  "jsgrove13": {
+    "source": "0b324eea38629a18",
+    "text": "毎回2体 · 期待値 4 / 6"
+  },
+  "jsnotepad01": {
+    "source": "bbb19c97f27c6441",
+    "text": "金曜の会議は16時"
+  },
+  "jsnotepad02": {
+    "source": "93063743ae329ed8",
+    "text": "保存ボタンを押したときだけ保存して。保存せずに閉じて開き直したら、最後に保存した内容を表示して。"
+  },
+  "jsnotepad03": {
+    "source": "38a3ba2ac6156cc0",
+    "text": "ユーザーが「保存」を押したときだけ保存する。"
+  },
+  "jsnotepad04": {
+    "source": "c484884147964aa2",
+    "text": "これからは編集するたびに自動保存して。保存ボタンを押さずに閉じても、開き直したら最後に書いた内容が見えるようにして。"
+  },
+  "jsnotepad05": {
+    "source": "ed736bee7f4de5a7",
+    "text": "編集のたびに自動保存する。"
+  },
+  "jsnotepad06": {
+    "source": "4d9234f64d1f7926",
+    "text": "保存したメモを開き直せるという条件だけ残して。いつ保存するかは、もう少し使ってから決めるよ。"
+  },
+  "jsnotepad07": {
+    "source": "68635c6b12050638",
+    "text": "ノートパッドを再開すると、保存されたメモが表示されます。"
+  },
+  "jsnotepad08": {
+    "source": "38483cd0484195e7",
+    "text": "会議時刻を変更して開き直す"
+  },
+  "jsnotepad09": {
+    "source": "aa158552c9bac433",
+    "text": "「{note}」が保存済み。"
+  },
+  "jsnotepad10": {
+    "source": "1ab71cd094d1fd02",
+    "text": "「{note}」に変更し、保存せず開き直す。"
+  },
+  "jsnotepad11": {
+    "source": "02518268c3e6ad1c",
+    "text": "「{note}」が表示される。"
+  },
+  "jsnotepad12": {
+    "source": "042b108de2ce7843",
+    "text": "A と B のコードはそのままで、project.yml だけ変更して。"
+  },
+  "jsnotepad13": {
+    "source": "645684146f05f37c",
+    "text": "保存したメモを開き直す"
+  },
+  "jsnotepad14": {
+    "source": "679951c63a4c5b87",
+    "text": "時刻を変更した直後の画面"
+  },
+  "jsnotepad15": {
+    "source": "364d8280007a7ab0",
+    "text": "変更直後の保存内容"
+  },
+  "jsnotepad16": {
+    "source": "f6c52112466ca147",
+    "text": "開き直したときの画面"
+  },
+  "jsnotepad17": {
+    "source": "fca89c32bafe8121",
+    "text": "あなたの変更内容は保存されていません。"
+  },
+  "jsnotepad18": {
+    "source": "6caa18a4e1c34815",
+    "text": "保存されたノートと一致している。"
+  },
+  "jsnotepad19": {
+    "source": "1e54bce79e38297b",
+    "text": "まだ保存機能がないため、メモは消えました。"
+  },
+  "jsnotepad20": {
+    "source": "8b9713e6705b65dd",
+    "text": "まず、会議の時間を入力してください。"
+  },
+  "jsnotepad21": {
+    "source": "32602fee183c172d",
+    "text": "最後に保存されたノートを開きました。"
+  },
+  "jsnotepad22": {
+    "source": "654fe996db773fe4",
+    "text": "保存したメモがありません。リセットしてから保存してみましょう。"
+  },
+  "jsnotepad23": {
+    "source": "e466a7e9eddbeb24",
+    "text": "あなたの保存したノートはまだここにあります。"
+  },
+  "jsnotepad24": {
+    "source": "0b5c00bddfd3964f",
+    "text": "空のメモ帳を開きました。"
+  },
+  "jsnotepad25": {
+    "source": "4e049062cd0a0ff3",
+    "text": "メモを保存しました。"
+  },
+  "jsnotepad26": {
+    "source": "34fd28312a3bfcf7",
+    "text": "空のメモを保存しました。"
+  },
+  "jsnotepad27": {
+    "source": "15ce73cf37de1b7b",
+    "text": "保存済み"
+  },
+  "jsnotepad28": {
+    "source": "7be84f525536eeba",
+    "text": "（空）"
+  },
+  "jsnotepad29": {
+    "source": "2fe049de01aa7429",
+    "text": "どちらのバージョンも、同じテキストを保存しました。"
+  },
+  "jsnotepad30": {
+    "source": "0f03daca892f6f8a",
+    "text": "テキストは同じように見えますが、保存されたノートは異なります。どちらも再開してください。"
+  },
+  "jsnotepad31": {
+    "source": "55384c73d409c23e",
+    "text": "A に表示された内容を保存しました。"
+  },
+  "jsnotepad32": {
+    "source": "1e9657b04b61e9d6",
+    "text": "どちらも同じテキストが表示されています。Aで保存せずに再度開くと、どうなるでしょうか？"
+  },
+  "jsnotepad33": {
+    "source": "04608ec06fdba2f4",
+    "text": "A は最後に手動で保存した内容、B は最後に編集した内容を保持しました。"
+  },
+  "jsnotepad34": {
+    "source": "659bac1b91963dc2",
+    "text": "保存のタイミングは未定です。最後の2項目は実際の結果だけを表示します。"
+  },
+  "jsnotepad35": {
+    "source": "6005eea858b79a4b",
+    "text": "選んだルールでは、開き直すと「{note}」が表示されるはずです。A と B の最終行を比べてください。"
+  },
+  "jspixel01": {
+    "source": "91515f9862243a0c",
+    "text": "赤"
+  },
+  "jspixel02": {
+    "source": "ff334bb94e6c3983",
+    "text": "深紅"
+  },
+  "jspixel03": {
+    "source": "abfa58fa6970af91",
+    "text": "黄"
+  },
+  "jspixel04": {
+    "source": "04631d74f90fa591",
+    "text": "緑"
+  },
+  "jspixel05": {
+    "source": "5751d675c232e47a",
+    "text": "青"
+  },
+  "jspixel06": {
+    "source": "523e89d39cef8708",
+    "text": "墨色"
+  },
+  "jspixel07": {
+    "source": "d8ce7221b93e9fea",
+    "text": "消しゴム"
+  },
+  "jspixel08": {
+    "source": "f8147603f36299c4",
+    "text": "これからは Undo を1回押したら{unit}元の色に戻して。Undo の後で別のマスを塗ったら、前の編集を Redo で復元できないようにして。"
+  },
+  "jspixel09": {
+    "source": "ffc297e18752347a",
+    "text": "最後に塗った1マスだけ"
+  },
+  "jspixel10": {
+    "source": "6158119b96a65db4",
+    "text": "最後の一筆全体を"
+  },
+  "jspixel11": {
+    "source": "3ed81ce4ccd59651",
+    "text": "両方もう少し試すよ。編集履歴のルールやシナリオはまだ仕様に追加しないで。"
+  },
+  "jspixel12": {
+    "source": "00da1ce082443a8b",
+    "text": "Undo で赤に戻ったマスの数"
+  },
+  "jspixel13": {
+    "source": "8ddf0af384965f45",
+    "text": "Redo 後に5マスすべて青くなりましたか？"
+  },
+  "jspixel14": {
+    "source": "f6432a481aeb8d6a",
+    "text": "新しく塗ると Redo の履歴は消えましたか？"
+  },
+  "jspixel15": {
+    "source": "2eb73fba696e2fe4",
+    "text": "はい"
+  },
+  "jspixel16": {
+    "source": "9474acc7539b7e2c",
+    "text": "いいえ"
+  },
+  "jspixel17": {
+    "source": "9e52339415ddb18f",
+    "text": "· 期待値"
+  },
+  "jspixel18": {
+    "source": "a98f51efdfc6077b",
+    "text": "保留"
+  },
+  "jssky01": {
+    "source": "021ef454d28f8bbf",
+    "text": "飛んでみよう！"
+  },
+  "jssky02": {
+    "source": "46085d587539100c",
+    "text": "ゲーム終了"
+  },
+  "jssky03": {
+    "source": "77bc50f3dbd8b0a6",
+    "text": "クリックで再開"
+  },
+  "jssky04": {
+    "source": "3dbfc9669bb15ce5",
+    "text": "クリックかスペースキー"
+  },
+  "jssky05": {
+    "source": "150f775e0bc0e78f",
+    "text": "クリックで再挑戦"
+  },
+  "jssky06": {
+    "source": "276516218c1cd127",
+    "text": "スコア"
+  },
+  "jssky07": {
+    "source": "26fd40716d668b20",
+    "text": "· ベスト"
+  },
+  "jssky08": {
+    "source": "c0128255dc47e432",
+    "text": "リスタート"
+  },
+  "jssky09": {
+    "source": "0223cff4cca04cba",
+    "text": "上昇速度はもう少し比べたい。得点のルールは残して、上昇速度はまだ仕様に追加しないで。"
+  },
+  "jssky10": {
+    "source": "c1a19984f5c699de",
+    "text": "今後も {version} の操作感を残して。どんな速さで落ちていても、クリックかスペースキーの直後には毎秒 {speed} 単位で上昇してほしい。得点のルールはそのままで。"
+  },
+  "jssky11": {
+    "source": "8dce146bd5e6d822",
+    "text": "テスト結果を確認するために、リフト速度を選択してください。"
+  },
+  "jssky12": {
+    "source": "d8f0a8a8e082ac3d",
+    "text": "期待値"
+  },
+  "jssky13": {
+    "source": "8bfb4afcb29e40ef",
+    "text": "加算"
+  },
+  "jssky14": {
+    "source": "d413c300b1b534f1",
+    "text": "224単位/秒で上昇します。タップの間隔を長くしてみてください。"
+  },
+  "jssky15": {
+    "source": "4ab153e2fd9989e3",
+    "text": "毎秒165単位で上昇します。こまめにクリックして高さを微調整しましょう。"
+  },
+  "jstools01": {
+    "source": "468bfc8317edfdf0",
+    "text": "Node.js の確認 · バージョン 20 以降"
+  },
+  "jstrial01": {
+    "source": "8d28428d47a66f07",
+    "text": "メールに返信"
+  },
+  "jstrial02": {
+    "source": "9d4082fe6e7d4e8d",
+    "text": "コードレビュー"
+  },
+  "jstrial03": {
+    "source": "857cd8a0a6ce862c",
+    "text": "会議の準備"
+  },
+  "jstrial04": {
+    "source": "43304d5921a7c670",
+    "text": "元の B"
+  },
+  "jstrial05": {
+    "source": "b77bd12a368f2b7e",
+    "text": "完了チェック"
+  },
+  "jstrial06": {
+    "source": "fa1e5fd3e74ac602",
+    "text": "どちらのリストもまだ同じ順序です。"
+  },
+  "jstrial07": {
+    "source": "35edafc44e0378e7",
+    "text": "両方のリストが一致しています。最初のタスクのみを確認してください。"
+  },
+  "jstrial08": {
+    "source": "200722116b6851b1",
+    "text": "完了したタスクは同じです。順番が変わったのは B だけです。"
+  },
+  "jstrial09": {
+    "source": "2fb929143c1d0bb9",
+    "text": "「メールに返信」のチェックを外す"
+  },
+  "jstrial10": {
+    "source": "f709c7b1b2b17401",
+    "text": "「メールに返信」にチェックを入れる"
+  },
+  "jstrial11": {
+    "source": "eac516f37d66c492",
+    "text": "完了したタスクは、そのまま残しておきます。そうすれば、再びそれらを見つけることができます。テキストのサイズは後で決めます。"
+  },
+  "jstrial12": {
+    "source": "d6420495e3f0c7c2",
+    "text": "完了したタスクを、まだ完了していないタスクの下に移動させておきます。そうすれば、すぐに次のタスクを開始できます。テキストのサイズは後で決めます。"
+  },
+  "jstrial13": {
+    "source": "7cb69f333fa10970",
+    "text": "もう少し両方を試すよ。並び順のルールはまだ仕様に追加しないで。"
+  },
+  "jstrial14": {
+    "source": "c6e9a293e1bcd892",
+    "text": "ルールと例が追加されました。"
+  },
+  "jstrial15": {
+    "source": "7d66a6056754330f",
+    "text": "未決定"
+  },
+  "jstrial16": {
+    "source": "460541e0fae0ead9",
+    "text": "{version} は選んだ順序と一致します。文字の大きさと色はまだ決めていません。"
+  },
+  "jstrial17": {
+    "source": "9798a4fcaaf4373c",
+    "text": "並び順は未定です。両方の結果だけを表示します。"
+  },
+  "jstutorial01": {
+    "source": "08030927f23013bc",
+    "text": "プロジェクト名"
+  },
+  "jstutorial02": {
+    "source": "792a4e6d237387fe",
+    "text": "プロジェクトまたは機能の目標"
+  },
+  "jstutorial03": {
+    "source": "1dd65ac23d464c7e",
+    "text": "構築するための機能"
+  },
+  "jstutorial04": {
+    "source": "2480478e2baa272c",
+    "text": "機能やシナリオの名前"
+  },
+  "jstutorial05": {
+    "source": "c65f991fca694588",
+    "text": "必要とされる動作および制約事項"
+  },
+  "jstutorial06": {
+    "source": "f6fe8948a582b39b",
+    "text": "入力と期待する結果を組にした例"
+  },
+  "jstutorial07": {
+    "source": "90043ef08d022bd3",
+    "text": "テストの入力"
+  },
+  "jstutorial08": {
+    "source": "5ecb5eadf9f23f77",
+    "text": "その入力に対して期待する結果"
+  },
+  "jstutorial09": {
+    "source": "0179673360d30248",
+    "text": "動作を確認するためのシナリオ"
+  },
+  "jstutorial10": {
+    "source": "c34f8fb438610b09",
+    "text": "開始時の状態や条件"
+  },
+  "jstutorial11": {
+    "source": "fd32da8a5a70a0e3",
+    "text": "ユーザーの操作やイベント"
+  },
+  "jstutorial12": {
+    "source": "aa3fa536878e9239",
+    "text": "観測可能な結果"
+  },
+  "jstutorial13": {
+    "source": "71424f2128d5136a",
+    "text": "<div class=\"between\"><b>この仕様におけるフィールド</b><a href=\"spec.html#yaml-fields\">YAMLフィールドの参照 →</a></div><dl></dl>"
+  },
+  "jstutorial14": {
+    "source": "65289d01ddb4d4f3",
+    "text": "ここで、<code>items</code>は初期のタスクを、<code>done</code>は完了したタスクを表示しています。"
+  },
+  "jstutorial15": {
+    "source": "b49d2cb5e7cdba10",
+    "text": "このゲームでは、<code>gates</code>は、猫が通過した障害物の数を表します。"
+  },
+  "jswalk01": {
+    "source": "4e19f4c5fe318799",
+    "text": "ルールとケースが追加されました。"
+  }
+}

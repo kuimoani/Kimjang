@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>kjlint CLI · Kimjang</title>
+<meta name="description" content="使用 Flappy Cat 规范，比较 Python 和 Node.js 的命令以及 kjlint 的测试结果。">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<script defer src="assets/tools.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/kjlint.html">
+<link rel="alternate" hreflang="ko" href="../ko/kjlint.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/kjlint.html">
+<link rel="alternate" hreflang="ja" href="../ja/kjlint.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/kjlint.html">
+<link rel="alternate" hreflang="es" href="../es/kjlint.html">
+<link rel="alternate" hreflang="ru" href="../ru/kjlint.html">
+<link rel="alternate" hreflang="fr" href="../fr/kjlint.html">
+<link rel="alternate" hreflang="de" href="../de/kjlint.html">
+<link rel="alternate" hreflang="x-default" href="../en/kjlint.html">
+</head>
+<body>
+<a href="#article" class="skip">跳到正文</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang 规范 v0.1">v0.1</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/kjlint.html">English</option><option value="ko" lang="ko" data-page="../ko/kjlint.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/kjlint.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/kjlint.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/kjlint.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/kjlint.html">Español</option><option value="ru" lang="ru" data-page="../ru/kjlint.html">Русский</option><option value="fr" lang="fr" data-page="../fr/kjlint.html">Français</option><option value="de" lang="de" data-page="../de/kjlint.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="文档目录">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI 编程与规范的作用</a>
+<a href="concepts.html#iteration">增量开发与反馈</a>
+<a href="concepts.html#markdown-and-yaml">Markdown 与 YAML</a>
+<a href="concepts.html#maturity">规范成熟度与实现验证</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">全部示例</a>
+<a href="tasks.html">今日待办</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">像素画板</a>
+<a href="grove.html">幼苗生存战</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">在 outputs/ 中管理版本</a>
+<a href="guides.html#compare">比较多个版本</a>
+<a href="guides.html#existing">在现有项目中使用 Kimjang</a>
+<a href="guides.html#handoff">在新对话中继续开发</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">project.yml 的结构</a>
+<a href="spec.html#maturity">各功能的规范成熟度</a>
+<a href="spec.html#yaml-fields">YAML 字段说明</a>
+<a href="spec.html#files">拆分和引用文件</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html" aria-current="page">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay">
+<div class="intro">
+<h1>kjlint命令及其结果</h1>
+<p>您已经有了关于评分的测试，但仍然在探索飞行控制方面的问题。是否可以针对单独的评分进行更严格的检查呢？对同一规范执行五次检查，并选择适合您的终端和持续集成环境的命令。</p></div>
+<section id="lint"><h2>請檢查 Flappy Cat 的規格要求。</h2>
+<p>在 <a href="sky.html#first-spec">Flappy Cat 的初始规格</a>中，<code>Score</code> 有规则和输入输出示例。<code>Lift</code> 只描述了操作方式。</p>
+
+<div class="code"><div>Flappy Cat · project.yml<button data-copy>复制</button></div><pre id="lint-spec">project: Flappy Cat
+desc: &gt;
+  A single-player game for short sessions in a desktop
+  browser. Guide a flying cat through gaps and pass
+  as many gates as possible before crashing.
+rules:
+  - Play without installation or sign-in.
+  - A collision ends the run. Allow an immediate retry.
+features:
+  - name: Score
+    rules:
+      - Award one point for each gate cleared.
+      - Reset the score to zero on retry.
+    examples:
+      - input: {gates: 3}
+        expected: 3
+  - name: Lift
+    desc: Click the game or press Space to lift the cat.</pre></div>
+<p>将上述文本保存为 <code>project.yml</code> 文件，并存放在一个单独的文件夹中。当 <a href="installation.html#skills">Kimjang Skill 已安装</a> 时，请让你的代理来比较这两个功能。</p>
+<div class="agent-prompt"><blockquote>请检查 project.yml 中 Score 和 Lift 的规范成熟度。请解释为什么它们之间存在差异。</blockquote></div>
+<p><strong>“A Level”指的是某个功能被具体定义到何种程度。</strong>请单独测试游戏本身。</p>
+<p>Level 0 没有规则，Level 1 有规则，Level 2 还需要至少一个完整场景或输入输出示例。<a href="spec.html#maturity">查看 YAML 示例</a></p>
+<p><code>--feature</code> 选择功能，<code>--target</code> 指定最低要求。第五个命令 <code>--feature Score --target case</code> 只要求 Score 达到 Level 2。</p>
+<h3>在终端中运行</h3>
+<p>在项目根目录下运行。以下示例假设已在项目中为 Codex 安装 Skill。如果使用 Claude Code，请将 <code>.agents/</code> 替换为 <code>.claude/</code>。如果按用户安装，请使用绝对路径。</p>
+<div class="palette" aria-label="kjlint 输出颜色"><span class="ansi-36">Level 0 feature</span><span class="ansi-33">Level 1 rule</span><span class="ansi-35">Level 2 case</span><span class="ansi-32">PASS</span><span class="ansi-31">FAIL</span></div>
+<p class="note">默认值为 <code>--color auto</code>。使用 <code>--color never</code> 可以禁用颜色显示，或者使用 <code>--color always</code> 可以在管道操作中保留颜色显示。</p>
+<div role="tablist" aria-label="kjlint 运行时间"><button id="py" role="tab" aria-controls="commands" aria-selected="true">Python 3.10+</button><button role="tab" id="node" aria-controls="commands" aria-selected="false" tabindex="-1">Node.js 20+</button></div>
+<div id="commands" role="tabpanel" aria-labelledby="py"><div class="code"><div><span id="setup">安装 Python 包只需一次即可</span><button data-copy>复制</button></div><pre>python -m pip install -r .agents/skills/kimjang/scripts/requirements.txt</pre></div><div class="command"><h3>01　检查整个规范内容</h3><p>未指定目标。Score 有规则和示例，达到 Level 2。Lift 只有说明，仍是 Level 0。结构有效，检查通过。</p><div class="code"><div>命令<button data-copy>复制</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml</pre><div class="out">输出<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
+<span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
+<span class="ansi-32">PASS</span> (2 features)</pre></div></div>
+<div class="command"><h3>02　仅检查 Lift 部分</h3><p>在比较各种控制选项的同时，继续构建相关的内容。将输出结果过滤为单一特性时，仍然需要检查整个文件的结构。</p><div class="code"><div>命令<button data-copy>复制</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --feature Lift</pre><div class="out">输出<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
+<span class="ansi-32">PASS</span> (1 features)</pre></div></div>
+<div class="command"><h3>03　所有功能都要求 Level 2</h3><p>每个功能都需要相应的规则，以及完整的用例或输入/输出示例。Lift功能在这方面有所不足，因此退出代码为 1。</p><div class="code"><div>命令<button data-copy>复制</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --target case</pre><div class="out">输出<span class="fail">exit 1</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
+<span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
+project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an agreed behavior to rules. Complete given, when and then or add an input/expected pair to examples.
+<span class="ansi-31">FAIL</span> (2 features)</pre></div></div>
+<div class="command"><h3>04　仅要求 Lift 达到 Level 2</h3><p>位置 <code>17:5</code> 表示第 17 行，第 5 列。一旦你选择了提升速度，就需要添加一个规则，以及针对下降过程中进行敲击的情况的处理方式，以符合目标要求。</p><div class="code"><div>命令<button data-copy>复制</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --feature Lift --target case</pre><div class="out">输出<span class="fail">exit 1</span></div><pre class="out"><span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
+project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an agreed behavior to rules. Complete given, when and then or add an input/expected pair to examples.
+<span class="ansi-31">FAIL</span> (1 features)</pre></div></div>
+<div class="command"><h3>05　仅要求 Score 达到 Level 2</h3><p>仅检查 Score 的目标。即使 Lift 仍是 Level 0，Score 也能通过。游戏的计分逻辑需要另行测试。</p><div class="code"><div>命令<button data-copy>复制</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --feature Score --target case</pre><div class="out">输出<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
+<span class="ansi-32">PASS</span> (1 features)</pre></div></div></div>
+<h3>在 CI 中解读退出码</h3>
+<p>将第五条命令加入 CI，在调整操作手感时检查计分规则和场景是否仍然完整。将项目的 Skill 提交到 Git，并在 CI 中安装 <a href="installation.html#runtime">Node.js 或 Python 及其所需依赖</a>。</p>
+<table class="reference-grid"><thead><tr><th scope="col">退出码</th><th scope="col">含义</th></tr></thead><tbody>
+<tr><td>0</td><td>该结构是有效的，且满足所有要求的条件。</td></tr>
+<tr><td>1</td><td>该规范无效，或者没有设定合适的成熟目标。</td></tr>
+<tr><td>2</td><td>不支持的选项或无效的目标。</td></tr>
+</tbody></table><p>添加 <code>--json</code> 以输出不含颜色代码、可供程序读取的 JSON。</p>
+</section>
+</article>
+<!-- pager -->
+<div class="next"><a href="tools.html">← Tools</a><a href="faq.html">FAQs →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">返回顶部 ↑</a></div></footer>
+</body>
+</html>

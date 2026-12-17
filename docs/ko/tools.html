@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Tools · Kimjang</title>
+<meta name="description" content="Skill에 포함된 kjlint와 JSON Schema로 명세를 검사합니다.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/tools.html">
+<link rel="alternate" hreflang="ko" href="../ko/tools.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/tools.html">
+<link rel="alternate" hreflang="ja" href="../ja/tools.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/tools.html">
+<link rel="alternate" hreflang="es" href="../es/tools.html">
+<link rel="alternate" hreflang="ru" href="../ru/tools.html">
+<link rel="alternate" hreflang="fr" href="../fr/tools.html">
+<link rel="alternate" hreflang="de" href="../de/tools.html">
+<link rel="alternate" hreflang="x-default" href="../en/tools.html">
+</head>
+<body>
+<a href="#article" class="skip">본문으로 건너뛰기</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang 명세 v0.1">v0.1</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/tools.html">English</option><option value="ko" lang="ko" data-page="../ko/tools.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/tools.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/tools.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/tools.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/tools.html">Español</option><option value="ru" lang="ru" data-page="../ru/tools.html">Русский</option><option value="fr" lang="fr" data-page="../fr/tools.html">Français</option><option value="de" lang="de" data-page="../de/tools.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="문서 목차">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI 코딩과 명세의 역할</a>
+<a href="concepts.html#iteration">점진적 개발과 피드백</a>
+<a href="concepts.html#markdown-and-yaml">Markdown과 YAML</a>
+<a href="concepts.html#maturity">명세 성숙도와 구현 검증</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">전체 예제</a>
+<a href="tasks.html">오늘 할 일</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">픽셀 그림판</a>
+<a href="grove.html">새싹 서바이벌</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">outputs 폴더와 버전 관리</a>
+<a href="guides.html#compare">여러 버전 비교하기</a>
+<a href="guides.html#existing">기존 프로젝트에 적용하기</a>
+<a href="guides.html#handoff">새 대화에서 이어서 개발하기</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">project.yml 구조</a>
+<a href="spec.html#maturity">기능별 명세 성숙도</a>
+<a href="spec.html#yaml-fields">YAML 필드별 작성 방법</a>
+<a href="spec.html#files">파일 분리와 참조</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="#lint">kjlint</a>
+<a href="#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay">
+<div class="intro" id="lint"><h1>명세 검사와 편집 도구</h1>
+<p>필드 이름을 잘못 썼는지 편집 중에 확인하려면 JSON Schema를 연결하세요. 어느 기능에 검증 사례가 빠졌는지 살펴볼 때는 <code>kjlint</code>를 사용합니다. 두 도구 모두 <a href="installation.html#skills">Kimjang Skill</a>에 들어 있습니다.</p></div>
+<section>
+<h2>kjlint로 기능별 명세 검사하기</h2>
+<p>AI는 명세를 수정한 뒤 <code>kjlint</code>로 YAML 구조를 검사합니다. 결과에 표시되는 <a href="spec.html#maturity">Level</a>은 기능별로 명세가 얼마나 구체적인지를 나타냅니다.</p>
+<p>검사만 필요하면 Skill을 호출하고 “<code>project.yml</code>을 검사하고 결과만 알려 줘”라고 요청하세요.</p>
+<p>예를 들어 <a href="sky.html#first-spec">Flappy Cat의 첫 명세</a>에서 점수 계산과 고양이의 상승 동작은 얼마나 구체적으로 정해졌을까요? <a href="installation.html#runtime">Node.js</a>로 아래 명령을 실행하면 두 기능의 차이를 볼 수 있습니다.</p>
+<div class="code"><div>프로젝트 루트에서 실행 · Codex Skill을 프로젝트에 설치한 경우<button data-copy>복사</button></div><pre>node .agents/skills/kimjang/scripts/kjlint.mjs project.yml</pre>
+<div class="out">실행 결과 예시 · Flappy Cat</div>
+<!-- lint-preview --><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
+<span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
+<span class="ansi-32">PASS</span> (2 features)</pre><!-- /lint-preview -->
+</div>
+<p>점수(<code>Score</code>)에는 규칙 두 개와 예시 한 개가 있고, 상승 동작(<code>Lift</code>)에는 아직 규칙이 없습니다. 두 기능의 단계가 다른데도 <strong>PASS</strong>인 이유는 이 명령이 명세의 구조만 검사하기 때문입니다. 특정 기능에 사례까지 요구하려면 <code>--target case</code>와 <code>--feature</code>를 함께 사용하세요.</p>
+<a class="link" href="kjlint.html">Python과 Node.js 명령어 및 실행 결과 →</a>
+</section>
+<section id="schema">
+<h2>편집기에서 YAML 구조 확인하기</h2>
+<p><code>rules</code>를 <code>rule</code>로 잘못 적어도 YAML 문법에는 문제가 없습니다. 편집기의 YAML 설정에서 <code>project.yml</code>에 아래 <a href="../assets/kimjang.schema.json">JSON Schema</a>를 연결하면 Kimjang에서 허용하는 필드인지도 확인할 수 있습니다.</p>
+<table class="reference-grid"><thead><tr><th scope="col">프로젝트에 설치한 Skill</th><th scope="col">프로젝트 루트 기준 Schema 경로</th></tr></thead><tbody>
+<tr><td>Codex</td><td><code>./.agents/skills/kimjang/scripts/schema/kimjang.schema.json</code></td></tr>
+<tr><td>Claude Code</td><td><code>./.claude/skills/kimjang/scripts/schema/kimjang.schema.json</code></td></tr>
+</tbody></table>
+<p>모든 프로젝트에 설치했다면 위 경로의 <code>./</code>를 사용자 홈 폴더의 경로로 바꿔 주세요.</p>
+</section>
+
+</article>
+<!-- pager -->
+<div class="next"><a href="spec.html">← Specification</a><a href="kjlint.html">CLI Reference →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">맨 위로 ↑</a></div></footer>
+</body>
+</html>

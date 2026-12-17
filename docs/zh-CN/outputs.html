@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>在 outputs/ 中管理版本 · Kimjang</title>
+<meta name="description" content="构建多个计时器，将它们保存在 outputs/ 目录下，并可以从任何版本继续运行。">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/outputs.html">
+<link rel="alternate" hreflang="ko" href="../ko/outputs.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/outputs.html">
+<link rel="alternate" hreflang="ja" href="../ja/outputs.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/outputs.html">
+<link rel="alternate" hreflang="es" href="../es/outputs.html">
+<link rel="alternate" hreflang="ru" href="../ru/outputs.html">
+<link rel="alternate" hreflang="fr" href="../fr/outputs.html">
+<link rel="alternate" hreflang="de" href="../de/outputs.html">
+<link rel="alternate" hreflang="x-default" href="../en/outputs.html">
+</head>
+<body>
+<a href="#article" class="skip">跳到正文</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang 规范 v0.1">v0.1</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/outputs.html">English</option><option value="ko" lang="ko" data-page="../ko/outputs.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/outputs.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/outputs.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/outputs.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/outputs.html">Español</option><option value="ru" lang="ru" data-page="../ru/outputs.html">Русский</option><option value="fr" lang="fr" data-page="../fr/outputs.html">Français</option><option value="de" lang="de" data-page="../de/outputs.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="文档目录">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI 编程与规范的作用</a>
+<a href="concepts.html#iteration">增量开发与反馈</a>
+<a href="concepts.html#markdown-and-yaml">Markdown 与 YAML</a>
+<a href="concepts.html#maturity">规范成熟度与实现验证</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">全部示例</a>
+<a href="tasks.html">今日待办</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">像素画板</a>
+<a href="grove.html">幼苗生存战</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html" aria-current="page">在 outputs/ 中管理版本</a>
+<a href="guides.html#compare">比较多个版本</a>
+<a href="guides.html#existing">在现有项目中使用 Kimjang</a>
+<a href="guides.html#handoff">在新对话中继续开发</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">project.yml 的结构</a>
+<a href="spec.html#maturity">各功能的规范成熟度</a>
+<a href="spec.html#yaml-fields">YAML 字段说明</a>
+<a href="spec.html#files">拆分和引用文件</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay">
+<div class="intro"><h1>在 outputs/ 中管理版本</h1>
+<p>如果您的代理每次都覆盖应用程序，那么就很难再次使用您昨天喜欢的行为了。请分享一个<code>project.yml</code>文件，并将每个构建结果分别存储在<code>outputs/</code>目录下。这样，您就可以同时运行多个构建，或者从较早的构建开始重新运行。</p></div>
+<section><h2>构建两个版本的计时器</h2>
+<p>对于五分钟的演讲来说，需要一个倒计时功能。倒计时必须停在零位上。是否应该只显示数字，或者显示一个不断缩小的条状指示器呢？在做出决定之前，请先尝试这两种方式。</p>
+<p>调用 <a href="installation.html#skills">Kimjang Skill</a>，指定每个版本的保存位置。</p>
+<div class="agent-prompt"><blockquote>做两个浏览器演示计时器，从 05:00 倒数到 00:00 就停止。A 只显示数字，放在 outputs/001-digits/。B 在数字下加剩余时间条，放在 outputs/002-bar/。都能通过 index.html 打开。</blockquote></div>
+<p>请分别在不同的窗口中打开每个<code>index.html</code>文件。这两个计时器必须运行相同的时长。我们还没有决定这个条形的东西是否真的很重要。</p>
+</section>
+<section id="branches"><h2>从喜欢的版本继续开发</h2>
+<p>在演讲过程中，B的条形图虽然容易一目了然，但数字在远处很难阅读。因此，建议分别使用更大的数字和更高的对比度来展示B的条形图。</p>
+<div class="agent-prompt"><blockquote>从 outputs/002-bar/ 派生两个新版本。003-bar-large 只放大数字，004-bar-dark 只调暗背景。都放在 outputs/ 下，保留 001 和 002。</blockquote></div>
+<p>现在，我们有了四个版本。我们还可以尝试使用与 001 不同的版本。重复这个过程，那么这个文件夹中的构建版本数量就可以达到几十个。</p>
+<figure class="output-tree">
+<figcaption><strong>timer/</strong><span>示例演示计时工作区</span></figcaption>
+<ul>
+<li class="file"><code>project.yml</code><span>已确认的需求</span></li>
+<li class="directory"><code>outputs/</code><span>每个文件夹中都包含一个独立的计时器。</span>
+<ul>
+<li><code>001-digits/</code><span><b>A</b> 以数字形式显示剩余时间。</span></li>
+<li><code>002-bar/</code><span><b>B</b> 在数字下方添加一个条形图。</span></li>
+<li><code>003-bar-large/</code><span><b>源自 002</b> 仅放大数字。</span></li>
+<li><code>004-bar-dark/</code><span><b>源自 002</b> 仅将背景颜色调暗即可。</span></li>
+<li><code>005-digits-keys/</code><span><b>源自 001</b> 添加键盘快捷键。</span></li>
+<li><code>006-digits-bell/</code><span><b>源自 001</b> 添加倒计时结束的提示音</span></li>
+<li class="omitted"><code>⋮</code><span>007到039的内容被省略了。</span></li>
+<li><code>040-bar-keys/</code><span><b>源自 003</b> 保留大号数字，添加快捷键</span></li>
+</ul></li></ul>
+</figure>
+<p>这里用 <code>sequence-display-change</code> 命名文件夹。最后创建的 <code>040-bar-keys</code> 是从 <code>003-bar-large</code> 派生的。<strong>命名方式和版本数量可以按项目需要决定。</strong></p>
+</section>
+<section><h2>在选择了版本之后，还需要填写哪些内容呢？</h2>
+<p>假设您希望从 003 开始继续下去，让这个条状元素在未来版本中仍然保留下来，同时继续尝试不同的数字大小设置。</p>
+<div class="agent-prompt"><blockquote>接着开发 outputs/003-bar-large/。以后都要在数字下显示剩余时间条。字号只在这个版本里继续调整。</blockquote></div>
+<p>该代理会在 <code>project.yml</code> 文件中记录该规则。之前的构建结果仍然有效。现在，基于 001 版本的新版本需要一个新的规则来满足当前的规范要求。</p>
+<a class="link" href="concepts.html#workflow">发展一个版本，或捕获一个共享的规则 →</a></section>
+</article>
+<!-- pager -->
+<div class="next"><a href="grove.html">← 幼苗生存战</a><a href="guides.html">Guides →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">返回顶部 ↑</a></div></footer>
+</body>
+</html>

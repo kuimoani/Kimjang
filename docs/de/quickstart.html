@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Quickstart · Bauen wir als Erstes einen Notizblock · Kimjang</title>
+<meta name="description" content="Vergleichen Sie manuelles und automatisches Speichern in einem Notizblock im Browser. Halten Sie Ihre Wahl in YAML fest und testen Sie beide Versionen.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/notepad.css">
+<script defer src="assets/notepad.js"></script>
+<script defer src="assets/tutorial.js"></script>
+<link rel="alternate" hreflang="en" href="../en/quickstart.html">
+<link rel="alternate" hreflang="ko" href="../ko/quickstart.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/quickstart.html">
+<link rel="alternate" hreflang="ja" href="../ja/quickstart.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/quickstart.html">
+<link rel="alternate" hreflang="es" href="../es/quickstart.html">
+<link rel="alternate" hreflang="ru" href="../ru/quickstart.html">
+<link rel="alternate" hreflang="fr" href="../fr/quickstart.html">
+<link rel="alternate" hreflang="de" href="../de/quickstart.html">
+<link rel="alternate" hreflang="x-default" href="../en/quickstart.html">
+</head>
+<body>
+<a href="#article" class="skip">Zum Inhalt</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang-Spezifikation v0.1">v0.1</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/quickstart.html">English</option><option value="ko" lang="ko" data-page="../ko/quickstart.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/quickstart.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/quickstart.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/quickstart.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/quickstart.html">Español</option><option value="ru" lang="ru" data-page="../ru/quickstart.html">Русский</option><option value="fr" lang="fr" data-page="../fr/quickstart.html">Français</option><option value="de" lang="de" data-page="../de/quickstart.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Inhalt">
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html" aria-current="page">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">KI und Spezifikation</a>
+<a href="concepts.html#iteration">Inkrementelle Entwicklung</a>
+<a href="concepts.html#markdown-and-yaml">Markdown und YAML</a>
+<a href="concepts.html#maturity">Reifegrad und Prüfung</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">Alle Beispiele</a>
+<a href="tasks.html">Heutige Aufgaben</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Pixeleditor</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Versionen in outputs/</a>
+<a href="guides.html#compare">Versionen vergleichen</a>
+<a href="guides.html#existing">In bestehenden Projekten</a>
+<a href="guides.html#handoff">Im neuen Chat fortfahren</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Aufbau von project.yml</a>
+<a href="spec.html#maturity">Reifegrad pro Funktion</a>
+<a href="spec.html#yaml-fields">YAML-Felder</a>
+<a href="spec.html#files">Dateien und Verweise</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay notepad-guide">
+<div class="intro">
+<h1>Bauen wir als Erstes einen Notizblock</h1>
+<p>Manchmal muss man in aller Eile eine Telefonnummer oder einen Termin notieren. Wie würde so ein Notizblock aussehen, den man direkt im Browser öffnen könnte?</p>
+<img class="notepad-vision" src="../assets/notepad/vision.webp" width="1740" height="696" alt="Eine Person am Laptop stellt sich einen Notizblock mit liniertem Papier vor.">
+</div>
+
+<section id="requirements" class="requirements" aria-label="Werkzeuge zur Erstellung Ihrer eigenen Version">
+<span class="tag" lang="en">Requirements</span>
+<p>Für Ihr eigenes Projekt benötigen Sie den <a href="installation.html#skills">Kimjang Skill</a> sowie <a href="installation.html#runtime">Node.js oder Python</a>.</p>
+</section>
+
+<section id="generate">
+<div class="sketch-step">
+  <div><div class="tag">01　/　Generate · Erste Version erstellen</div>
+    <h2>Schreiben wir die erste Zeile</h2>
+    <p>Stellen Sie sich eine leere Seite mit blinkendem Cursor vor. Für den Anfang genügt es, wenn Sie gleich nach dem Öffnen losschreiben können. Bitten wir den Agenten um diese erste Version.</p>
+  </div>
+  <img src="../assets/notepad/generate.webp" width="600" height="400" alt="Ein Stift schreibt die erste Zeile einer Notiz.">
+</div>
+<div class="agent-prompt"><blockquote>Erstelle einen einfachen Notizblock für den Browser.</blockquote></div>
+<p>Schreiben Sie <strong>Besprechung am Freitag um 15 Uhr</strong> und klicken Sie auf <strong>Erneut öffnen</strong>.</p>
+<div class="pad-demo" id="first-note">
+  <div class="pad-head"><label for="first-text">Erster Notizblock</label><span>Beim Neuladen der Seite werden die Demos zurückgesetzt.</span><button class="clear" type="button" id="sample-note">Beispiel einfügen</button></div>
+  <textarea id="first-text" rows="2" placeholder="Bitte geben Sie die Zeit der Besprechung hier ein." autocomplete="off"></textarea>
+  <div class="pad-bar"><output role="status">Noch keine Eingabe.</output><button class="button" type="button" data-reopen>Erneut öffnen</button></div>
+</div>
+<p>Die Seite ist wieder leer. Wir hatten die Uhrzeit extra notiert, um sie nicht zu vergessen. Beim Schließen ging die Notiz verloren.</p>
+</section>
+
+<section id="evolve">
+<div class="sketch-step">
+  <div><div class="tag">02　/　Evolve · Speichern ermöglichen</div>
+    <h2>Fügen wir nun einen „Speichern“-Button hinzu.</h2>
+    <p>Auch morgen wollen wir noch wissen, wann die Besprechung ist. Am einfachsten wäre es, nach dem Schreiben auf „Speichern“ zu klicken.</p>
+  </div>
+  <img src="../assets/notepad/save.webp" width="600" height="400" alt="Eine Hand drückt den neuen „Speichern“-Button.">
+</div>
+<div class="agent-prompt"><blockquote>Behalte den ersten Notizblock und erstelle eine zweite Version mit einer Schaltfläche „Speichern“. Speichere nur, wenn ich darauf klicke. Zeige beim erneuten Öffnen im selben Browser die zuletzt gespeicherte Notiz an.</blockquote></div>
+<p>Die Notiz ist schon eingetragen. Klicken Sie vor dem erneuten Öffnen auf <strong>Speichern</strong>.</p>
+<div class="pad-demo" id="saved-note">
+  <div class="pad-head"><label for="saved-text">Notizblock mit Schaltfläche „Speichern“</label><button class="clear" type="button" data-reset>↺ Zurücksetzen</button></div>
+  <textarea id="saved-text" rows="2" autocomplete="off">Besprechung am Freitag um 15 Uhr</textarea>
+  <div class="pad-bar"><output role="status">Ungespeicherte Änderungen</output><button class="button" type="button" data-save>Speichern</button><button class="capture" type="button" data-reopen>Erneut öffnen</button></div>
+</div>
+<p>Die Notiz bleibt erhalten. Die Besprechung wird um eine Stunde verschoben. Was passiert, wenn Sie 15 Uhr in 16 Uhr ändern und das Fenster ohne Speichern schließen?</p>
+</section>
+
+<section id="compare">
+<div class="sketch-step">
+  <div><div class="tag">03　/　Multiple Outputs · Vergleich der Versionen</div>
+    <h2>Müssen wir jedes Mal auf „Speichern“ klicken?</h2>
+    <p>Automatisches Speichern verhindert vergessene Änderungen, übernimmt aber auch versehentliche Löschungen. Probieren Sie beides aus.</p>
+  </div>
+  <img src="../assets/notepad/compare.webp" width="600" height="400" alt="Ein Notizblock hat einen Speicherknopf. Der andere speichert beim Tippen.">
+</div>
+<div class="agent-prompt"><blockquote>Behalte die Version mit manuellem Speichern als A. B soll automatisch beim Tippen speichern, ohne Schaltfläche. Speichere die Notizen beider Versionen getrennt.</blockquote></div>
+<p>Beide Felder zeigen dieselbe Eingabe, speichern aber getrennt. Wählen Sie <strong>Auf 16 Uhr ändern</strong> und dann <strong>Beide öffnen</strong>, ohne in A zu speichern.</p>
+<div class="pad-comparison" id="pair-notes">
+  <div class="pair">
+    <div class="pad-demo" id="manual-note">
+      <div class="pad-head"><label for="manual-text">A · Manuell</label><button type="button" class="button" data-save>Speichern</button></div>
+      <textarea id="manual-text" rows="2" autocomplete="off"></textarea>
+      <div class="pad-bar"><span data-stored></span></div>
+    </div>
+    <div class="pad-demo" id="auto-note">
+      <div class="pad-head"><label for="auto-text">B · Automatisch</label><span>Speichert automatisch beim Tippen</span></div>
+      <textarea id="auto-text" rows="2" autocomplete="off"></textarea>
+      <div class="pad-bar"><span data-stored></span></div>
+    </div>
+  </div>
+  <div class="pad-tools"><button class="capture" type="button" id="reschedule">Auf 16 Uhr ändern</button><button class="button" type="button" id="reopen-pair">Beide öffnen</button><button class="clear" type="button" data-reset>↺ Zurücksetzen</button></div>
+  <output role="status">Beide Versionen haben dieselbe Besprechung gespeichert.</output>
+</div>
+<p>A zeigt 15 Uhr, B dagegen 16 Uhr. Setzen Sie das Beispiel zurück, ändern Sie die Zeit und speichern Sie in A. Jetzt zeigen beide 16 Uhr.</p>
+</section>
+
+<section id="capture">
+<div class="sketch-step">
+  <div><div class="tag">04　/　Capture · Spezifikation aktualisieren</div>
+    <h2>Welche Variante gefällt Ihnen besser?</h2>
+    <p>Möchten Sie selbst entscheiden, welche Änderungen gespeichert werden? Dann wählen Sie manuelles Speichern. Soll immer der zuletzt eingegebene Text erhalten bleiben, wählen Sie automatisches Speichern. Sie können auch später entscheiden.</p>
+  </div>
+  <img src="../assets/notepad/capture.webp" width="600" height="400" alt="Ein Entwickler hält nach dem Ausprobieren des Notizblocks seine Entscheidung fest.">
+</div>
+<div class="pad-choices" role="group" aria-label="Wie sollen künftige Versionen Ihre Notizen speichern?">
+  <button class="capture" type="button" data-policy="manual" aria-pressed="false">A · Manuell</button>
+  <button class="capture" type="button" data-policy="auto" aria-pressed="true">B · Automatisch</button>
+  <button class="capture" type="button" data-policy="open" aria-pressed="false">Später entscheiden</button>
+</div>
+<p>Notieren wir, was Ihr Agent beim nächsten Mal bewahren sollte. Falls Sie die Entscheidung aufgeschoben haben, behalten Sie nur das, was die beiden Versionen gemeinsam haben.</p>
+<div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
+<p>Der Agent hält die Wahl in <code>project.yml</code> fest. Wechseln Sie den Modus und prüfen Sie, welche Zeit <strong>beim Schließen ohne Speichern</strong> erwartet wird.</p>
+<div class="code"><div>project.yml · Notizblock<button data-copy>Kopieren</button></div><pre id="chosen"></pre></div>
+</section>
+
+<section id="verify">
+<div class="sketch-step">
+  <div><div class="tag">05　/　Verify · Beide Versionen testen</div>
+    <h2>Hat das Notizbuch die richtige Zeit gespeichert?</h2>
+    <p>Direkt nach der Änderung zeigen beide 16 Uhr. Erst beim erneuten Öffnen sehen Sie, welche Zeit gespeichert wurde.</p>
+  </div>
+  <img src="../assets/notepad/verify.webp" width="600" height="400" alt="Eine Lupe über der gespeicherten Notiz im wieder geöffneten Notizblock.">
+</div>
+<div class="agent-prompt"><blockquote>Speichere „Besprechung am Freitag um 15 Uhr“ in A und B. Ändere 15 auf 16 Uhr und öffne beide ohne Speichern erneut. Prüfe nur, ob die Ergebnisse zu project.yml passen.</blockquote></div>
+<p>Hier sehen Sie denselben Test für beide Versionen. Wir verwenden eine separate Notiz, damit Ihre Änderungen erhalten bleiben.</p>
+<div id="checks" aria-live="polite">
+  <table class="reference-grid">
+    <thead><tr><th scope="col">Prüfung</th><th scope="col">Erwartung</th><th scope="col">A · Manuell</th><th scope="col">B · Automatisch</th></tr></thead>
+    <tbody id="test-rows"></tbody>
+  </table>
+  <p id="note-verdict"></p>
+</div>
+<p><a href="#capture">Wechseln Sie den Speichermodus</a>. Bei gleichem Code entscheidet die Anforderung, welche Version den Test besteht.</p>
+<p>Am Anfang stand eine leere Seite. Beim erneuten Öffnen merkten wir, dass wir die Notiz speichern müssen. Erst als sich die Besprechung verschob, wurde klar, dass es auch darauf ankommt, wann gespeichert wird. Darum geht es bei Kimjang. <strong>Was wir beim Ausprobieren lernen, halten wir für künftige Versionen fest.</strong></p>
+</section>
+</article>
+<!-- pager -->
+<div class="next"><a href="installation.html">← Installation</a><a href="concepts.html">Concepts →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Nach oben ↑</a></div></footer>
+</body>
+</html>

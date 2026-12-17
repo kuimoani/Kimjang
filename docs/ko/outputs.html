@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>outputs 폴더와 버전 관리 · Kimjang</title>
+<meta name="description" content="타이머를 여러 버전으로 만들어 보며 outputs/ 아래에 구현을 보관하고 원하는 버전에서 개발을 이어 가는 방법을 살펴봅니다.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/outputs.html">
+<link rel="alternate" hreflang="ko" href="../ko/outputs.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/outputs.html">
+<link rel="alternate" hreflang="ja" href="../ja/outputs.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/outputs.html">
+<link rel="alternate" hreflang="es" href="../es/outputs.html">
+<link rel="alternate" hreflang="ru" href="../ru/outputs.html">
+<link rel="alternate" hreflang="fr" href="../fr/outputs.html">
+<link rel="alternate" hreflang="de" href="../de/outputs.html">
+<link rel="alternate" hreflang="x-default" href="../en/outputs.html">
+</head>
+<body>
+<a href="#article" class="skip">본문으로 건너뛰기</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang 명세 v0.1">v0.1</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/outputs.html">English</option><option value="ko" lang="ko" data-page="../ko/outputs.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/outputs.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/outputs.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/outputs.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/outputs.html">Español</option><option value="ru" lang="ru" data-page="../ru/outputs.html">Русский</option><option value="fr" lang="fr" data-page="../fr/outputs.html">Français</option><option value="de" lang="de" data-page="../de/outputs.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="문서 목차">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI 코딩과 명세의 역할</a>
+<a href="concepts.html#iteration">점진적 개발과 피드백</a>
+<a href="concepts.html#markdown-and-yaml">Markdown과 YAML</a>
+<a href="concepts.html#maturity">명세 성숙도와 구현 검증</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">전체 예제</a>
+<a href="tasks.html">오늘 할 일</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">픽셀 그림판</a>
+<a href="grove.html">새싹 서바이벌</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html" aria-current="page">outputs 폴더와 버전 관리</a>
+<a href="guides.html#compare">여러 버전 비교하기</a>
+<a href="guides.html#existing">기존 프로젝트에 적용하기</a>
+<a href="guides.html#handoff">새 대화에서 이어서 개발하기</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">project.yml 구조</a>
+<a href="spec.html#maturity">기능별 명세 성숙도</a>
+<a href="spec.html#yaml-fields">YAML 필드별 작성 방법</a>
+<a href="spec.html#files">파일 분리와 참조</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay">
+<div class="intro"><h1>outputs 폴더와 버전 관리</h1>
+<p>AI가 새 버전을 만들 때마다 기존 앱을 덮어쓰면 어제 더 편했던 동작을 다시 확인하기 어렵습니다. 하나의 <code>project.yml</code>을 공유하면서 각 버전을 <code>outputs/</code> 아래에 따로 두면 두 앱을 나란히 실행하거나 예전 버전에서 다시 시작할 수 있습니다.</p></div>
+<section><h2>같은 타이머를 두 가지로 만들어 봅시다</h2>
+<p>발표 연습을 할 때 남은 시간을 보여 주는 타이머가 필요합니다. 발표는 5분이고, 시간이 다 되면 0에서 멈춰야 합니다. 남은 시간을 숫자로만 볼지, 줄어드는 막대도 함께 볼지는 두 가지를 다 써 보고 정하려 합니다.</p>
+<p><a href="installation.html#skills">Kimjang Skill</a>을 호출하고 저장할 위치까지 지정해 보세요.</p>
+<div class="agent-prompt"><blockquote>브라우저에서 쓸 5분짜리 발표 타이머를 두 가지로 만들어 줘. 시작을 누르면 05:00부터 줄어들다가 00:00에서 멈추게 해 줘. 숫자만 보이는 A는 outputs/001-digits/에, 숫자 아래에 남은 시간만큼 막대도 보이는 B는 outputs/002-bar/에 넣어 줘. 각각 index.html로 열 수 있게 해 줘.</blockquote></div>
+<p>각 폴더의 <code>index.html</code>을 서로 다른 창에서 열어 보세요. 두 버전 모두 같은 시간 동안 작동해야 하지만 막대가 꼭 필요한지는 아직 정하지 않았습니다.</p>
+</section>
+<section id="branches"><h2>마음에 드는 버전에서 다시 시작합니다</h2>
+<p>발표하면서 흘끗 볼 때는 막대가 있는 B가 편했습니다. 그런데 화면에서 조금만 떨어져도 글자가 잘 안 보입니다. B를 그대로 둔 채 숫자 크기와 명암을 각각 바꿔 보면 무엇이 더 효과적인지 알 수 있습니다.</p>
+<div class="agent-prompt"><blockquote>outputs/002-bar/에서 두 버전을 더 만들어 줘. 003-bar-large는 숫자만 키우고 004-bar-dark는 배경만 어둡게 해 줘. 둘 다 outputs/ 아래에 새로 만들고 001과 002는 남겨 둬.</blockquote></div>
+<p>이제 네 가지 버전이 생겼습니다. 001로 돌아가 다른 시도를 할 수도 있습니다. 이런 과정을 반복하면 작업 폴더에는 다음처럼 수십 개의 버전이 쌓입니다.</p>
+<figure class="output-tree">
+<figcaption><strong>timer/</strong><span>발표 타이머의 작업 폴더 예시</span></figcaption>
+<ul>
+<li class="file"><code>project.yml</code><span>현재 합의한 요구사항</span></li>
+<li class="directory"><code>outputs/</code><span>각 폴더에 따로 실행할 수 있는 타이머가 있습니다.</span>
+<ul>
+<li><code>001-digits/</code><span><b>A</b> 남은 시간을 숫자로 보여 줍니다.</span></li>
+<li><code>002-bar/</code><span><b>B</b> 숫자 아래에 막대도 표시합니다.</span></li>
+<li><code>003-bar-large/</code><span><b>002에서</b> 숫자만 키웁니다.</span></li>
+<li><code>004-bar-dark/</code><span><b>002에서</b> 배경만 어둡게 바꿉니다.</span></li>
+<li><code>005-digits-keys/</code><span><b>001에서</b> 키보드 단축키를 추가합니다.</span></li>
+<li><code>006-digits-bell/</code><span><b>001에서</b> 종료음을 추가합니다.</span></li>
+<li class="omitted"><code>⋮</code><span>007부터 039까지 생략</span></li>
+<li><code>040-bar-keys/</code><span><b>003에서</b> 큰 숫자를 유지하고 단축키를 추가합니다.</span></li>
+</ul></li></ul>
+</figure>
+<p>여기서는 폴더 이름을 <code>생성 순서-표시 방식-변경점</code>으로 정했습니다. <code>040-bar-keys</code>는 40번째로 만들었지만 출발점은 <code>003-bar-large</code>입니다. <strong>폴더 이름과 버전 수는 프로젝트에 맞게 정할 수 있습니다.</strong></p>
+</section>
+<section><h2>버전을 선택한 뒤 명세에는 무엇을 남길까요?</h2>
+<p>003에서 개발을 이어 가되, 막대는 앞으로도 계속 쓰고 숫자 크기는 좀 더 바꿔 보고 싶다면 이렇게 요청하세요.</p>
+<div class="agent-prompt"><blockquote>이제 outputs/003-bar-large/에서 작업하자. 앞으로도 숫자 아래에 남은 시간을 막대로 표시해 줘. 숫자 크기는 이 버전에서만 더 조절해 볼게.</blockquote></div>
+<p>AI는 <code>project.yml</code>에 막대 표시 규칙을 기록합니다. 기존 버전은 그대로 남습니다. 나중에 001을 바탕으로 새 버전을 만들면 그때는 숫자 아래에 막대도 있어야 현재 명세를 만족합니다.</p>
+<a class="link" href="concepts.html#workflow">한 버전을 개선하는 Evolve와 공통 규칙을 남기는 Capture의 차이 →</a></section>
+</article>
+<!-- pager -->
+<div class="next"><a href="grove.html">← 새싹 서바이벌</a><a href="guides.html">Guides →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">맨 위로 ↑</a></div></footer>
+</body>
+</html>

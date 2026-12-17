@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Flappy Cat · Kimjang</title>
+<meta name="description" content="猫を操作して障害物を抜けながら、2通りの上昇速度を比べて好みの操作感を選びます。">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="../assets/examples.css">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<script defer src="assets/common.js"></script>
+<script defer src="assets/walk.js"></script>
+<script defer src="assets/sky.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/sky.html">
+<link rel="alternate" hreflang="ko" href="../ko/sky.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/sky.html">
+<link rel="alternate" hreflang="ja" href="../ja/sky.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/sky.html">
+<link rel="alternate" hreflang="es" href="../es/sky.html">
+<link rel="alternate" hreflang="ru" href="../ru/sky.html">
+<link rel="alternate" hreflang="fr" href="../fr/sky.html">
+<link rel="alternate" hreflang="de" href="../de/sky.html">
+<link rel="alternate" hreflang="x-default" href="../en/sky.html">
+</head>
+<body>
+<a href="#article" class="skip">本文に移動</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang 仕様 v0.1">v0.1</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/sky.html">English</option><option value="ko" lang="ko" data-page="../ko/sky.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/sky.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/sky.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/sky.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/sky.html">Español</option><option value="ru" lang="ru" data-page="../ru/sky.html">Русский</option><option value="fr" lang="fr" data-page="../fr/sky.html">Français</option><option value="de" lang="de" data-page="../de/sky.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="ドキュメントの目次">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI コーディングと仕様の役割</a>
+<a href="concepts.html#iteration">段階的な開発とフィードバック</a>
+<a href="concepts.html#markdown-and-yaml">Markdown と YAML</a>
+<a href="concepts.html#maturity">仕様の成熟度と実装の検証</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">すべての例</a>
+<a href="tasks.html">今日のタスク</a>
+<a href="sky.html" aria-current="page">Flappy Cat</a>
+<a href="pixel.html">ピクセルペイント</a>
+<a href="grove.html">新芽のサバイバル</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">outputs/ でのバージョン管理</a>
+<a href="guides.html#compare">バージョンを比較する</a>
+<a href="guides.html#existing">既存のプロジェクトに導入する</a>
+<a href="guides.html#handoff">新しいチャットで作業を続ける</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">project.yml の構成</a>
+<a href="spec.html#maturity">機能ごとの仕様の成熟度</a>
+<a href="spec.html#yaml-fields">YAML フィールド一覧</a>
+<a href="spec.html#files">ファイルの分割と参照</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay" id="sky"><div class="intro"><div class="tag">02　基礎</div><h1>Flappy Cat</h1><p>クリックで猫を飛ばし、障害物のすき間を抜けるブラウザゲームを作ります。「もう少し高く」だけで、AI に好みの操作感が伝わるでしょうか。2つの版で遊んで、違いを数値にしてみましょう。</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Kimjang Skill のインストール</h2>
+<p>自分で作る場合は Codex または Claude Code に <a href="installation.html#skills">Kimjang Skill を導入</a>し、仕様の検査用に <a href="installation.html#runtime">Node.js または Python</a> を用意します。空のプロジェクトで新しいチャットを開き、順に依頼してください。</p>
+<p>このページの例を、何もインストールせずに試すことができます。</p>
+</section>
+<section data-index="0"><div class="tag">01　/　Generate · 最初の実装</div><h2>同じ高さの空白で始める</h2><p>まずは1回のクリックで猫がどれだけ上がるか試しましょう。通り道の高さが一定なら、同じ高さを保つリズムをつかみやすくなります。</p><div class="agent-prompt">
+<blockquote>クリックかスペースキーで猫が上昇するブラウザゲームを作って。通り道はすべて同じ高さにして、1つ抜けると1点。ぶつかったら0点からやり直せるようにして。</blockquote>
+</div>
+<p>ゲームをクリックするか、[Play]ボタンを押してください。その後、Spaceキーを使って飛行します。次の試みがゼロから始まることを確認してください。</p><div class="studio"><div class="build surface" data-variant="0"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。クリックかスペースキーで飛びます。"></canvas><div class="controls between"><button data-part="start" class="button">スタート</button><button data-part="pause" class="clear">一時停止</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>私たちが学んだこと</b><br>通り道が同じ高さなら一定のリズムで進めます。高さが変わっても操作しやすいでしょうか。</div></div>
+<p><code>Score</code>の下には、スコアやリスタートのルールが記載されています。<code>Lift</code>については、操作方法のみを説明しました。実際にコースを試してみて、速度を決定します。</p><div class="code" id="first-spec"><div>project.yml · 初期仕様<button data-copy>コピー</button></div><pre id="base">project: Flappy Cat
+desc: &gt;
+  A single-player game for short sessions in a desktop
+  browser. Guide a flying cat through gaps and pass
+  as many gates as possible before crashing.
+rules:
+  - Play without installation or sign-in.
+  - A collision ends the run. Allow an immediate retry.
+features:
+  - name: Score
+    rules:
+      - Award one point for each gate cleared.
+      - Reset the score to zero on retry.
+    examples:
+      - input: {gates: 3}
+        expected: 3
+  - name: Lift
+    desc: Click the game or press Space to lift the cat.</pre></div>
+</section><section data-index="1"><div class="tag">02　/　Evolve · 既存の実装を改良</div><h2>ギャップの高さが変わったとき、何が起こるでしょうか？</h2><p>通り道が高くなったり低くなったりしても、同じ操作で通れるでしょうか。上昇速度は変えず、高さだけを変えてみます。</p><div class="agent-prompt">
+<blockquote>最初のバージョンをそのまま保持し、異なる高さを持つギャップがあるコースを追加してください。重力、持ち上がる速度、ギャップの幅は同じに保ちます。</blockquote>
+</div>
+
+<p>今度は高い通り道を抜けるのに何回連続でクリックするか、見てみましょう。</p><div class="studio"><div class="build surface" data-variant="0"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。クリックかスペースキーで飛びます。"></canvas><div class="controls between"><button data-part="start" class="button">スタート</button><button data-part="pause" class="clear">一時停止</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>私たちが学んだこと</b><br>より強力なリフトは、より少ないタップで実現できますが、低いギャップに到達するのが難しくなります。選ぶ前に、どちらかを試してみましょう。</div></div></section><section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>同じコースで上昇速度だけを変更する</h2><p>コースも変えると、先に進めたのが配置のおかげか速度のおかげか分かりません。今回はクリック直後の上昇速度だけを変えます。</p><div class="agent-prompt">
+<blockquote>2つ目のコースを2通り作って。画面の高さを380単位として、クリック直後の上昇速度だけを A は毎秒165単位、B は224単位にして。最高得点は別々に記録して。</blockquote>
+</div>
+
+<p>どちらも画面の高さは380単位です。高い通り道まで何回クリックしましたか？ 低いところではどちらが操作しやすいでしょうか。片方を始めると、もう片方は一時停止します。</p><div class="studio pair"><div class="build surface" data-variant="0"><h4>A · 165 単位/秒</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。クリックかスペースキーで飛びます。"></canvas><div class="controls between"><button data-part="start" class="button">スタート</button><button data-part="pause" class="clear">一時停止</button><b data-part="score" aria-live="polite"></b></div></div><div class="build surface" data-variant="1"><h4>B · 224 単位/秒</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。クリックかスペースキーで飛びます。"></canvas><div class="controls between"><button data-part="start" class="button">スタート</button><button data-part="pause" class="clear">一時停止</button><b data-part="score" aria-live="polite"></b></div></div></div><div class="review"><b>私たちが学んだこと</b><br>どちらのバージョンにおいても、急激な落下がタップによって即座に逆転することがあります。そのような現象を再現するのに、単一の数字だけで十分でしょうか？</div></section><section data-index="3"><div class="tag">04　/　Capture · 仕様を更新</div><h2>タップが行われた直後に、その速度を記録してください。</h2>
+<p>静止中なら速度を224に<strong>設定</strong>しても224を<strong>加算</strong>しても同じです。移動中にクリックすると差が出ます。</p>
+<p>Bでは、秒速100単位で落下する際にタップします。224を足すと、<code>−100 + 224 = 124</code>になります。このように速度を設定することで、キャットは秒速224単位で上昇するようになります。落下の速度に関係なくです。</p>
+<div class="actions"><button class="capture" data-choice="0">A · 165 単位/秒</button><button class="capture" data-choice="1">B · 224 単位/秒</button><button class="clear" data-choice="-1">保留</button></div>
+<div class="agent-prompt"><blockquote id="decision-request"></blockquote></div>
+<p>タップが行われる直前に、スライダーを動かして落下の速度を変更します。猫が落ちる速度が速ければ速いほど、差も大きくなります。</p>
+<div id="check" class="velocity-check">
+<div class="regression"><h3>落下中にタップを行うことをテストします。</h3>
+<p>上向きの速度は正の値であり、下向きの速度は負の値です。値は秒単位で表されています。</p><label for="fall">クリック直前の下降速度　<b data-part="speed"></b></label><input id="fall" data-part="fall" type="range" min="0" max="250" step="5" value="100">
+<output data-part="testResult" aria-live="polite"></output></div>
+<figure class="velocity-plot" data-part="plot">
+<figcaption><span class="set-speed">速度を指定</span><span class="add-speed">現在の速度に加算</span></figcaption>
+<svg viewBox="0 0 416 250" role="img" aria-labelledby="v-title v-desc">
+<title id="v-title">タップする前の落下速度、そしてタップ直後の速度</title>
+<desc id="v-desc">速度を直接指定すれば毎回同じ速さで上昇します。加算すると、落下していた速度の分だけ上昇が遅くなります。</desc>
+<text x="6" y="17">クリック直後の速度</text>
+<path d="M48 48H392 M48 94H392 M48 186H392" stroke="#d7ded3" fill="none"/>
+<path d="M48 25V186 M48 140H392" stroke="#83988a" fill="none"/>
+<g text-anchor="end"><text x="39" y="53">200</text><text x="39" y="99">100</text><text x="39" y="145">0</text><text x="39" y="191">−100</text></g>
+<g text-anchor="middle"><text x="48" y="210">0</text><text x="116.8" y="210">50</text><text x="185.6" y="210">100</text><text x="254.4" y="210">150</text><text x="323.2" y="210">200</text><text x="392" y="210">250</text><text x="220" y="239">クリック直前の下降速度</text></g>
+<path data-part="cursor" stroke="#728a7d" stroke-dasharray="3 3"/>
+<path data-part="setLine" stroke="#157050" stroke-width="3.5" fill="none"/>
+<path data-part="addLine" stroke="#bd4d22" stroke-width="3" stroke-dasharray="7 4" fill="none"/>
+<circle data-part="setMarker" r="6" fill="#157050" stroke="#fff" stroke-width="1.5"/>
+<circle data-part="addMarker" r="4.5" fill="#fff9f3" stroke="#bd4d22" stroke-width="2.5"/>
+</svg></figure></div>
+<p>クリック前後の速度を記録すれば、次の版でも操作感を再現できます。AI が速度を加算する実装に変えても、落下中のテストで気づけます。保留ならルールもシナリオも追加しません。</p>
+<div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>コピー</button></div><pre id="updated"></pre></div></section></article>
+<!-- pager -->
+<div class="next"><a href="tasks.html">← 今日のタスク</a><a href="pixel.html">ピクセルペイント →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">先頭へ ↑</a></div></footer>
+</body>
+</html>

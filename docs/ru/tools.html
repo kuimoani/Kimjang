@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Tools · Kimjang</title>
+<meta name="description" content="Проверьте спецификации с помощью kjlint и JSON-схемы, включенной в файл Skill.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/tools.html">
+<link rel="alternate" hreflang="ko" href="../ko/tools.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/tools.html">
+<link rel="alternate" hreflang="ja" href="../ja/tools.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/tools.html">
+<link rel="alternate" hreflang="es" href="../es/tools.html">
+<link rel="alternate" hreflang="ru" href="../ru/tools.html">
+<link rel="alternate" hreflang="fr" href="../fr/tools.html">
+<link rel="alternate" hreflang="de" href="../de/tools.html">
+<link rel="alternate" hreflang="x-default" href="../en/tools.html">
+</head>
+<body>
+<a href="#article" class="skip">Перейти к содержанию</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Спецификация Kimjang v0.1">v0.1</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/tools.html">English</option><option value="ko" lang="ko" data-page="../ko/tools.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/tools.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/tools.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/tools.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/tools.html">Español</option><option value="ru" lang="ru" data-page="../ru/tools.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/tools.html">Français</option><option value="de" lang="de" data-page="../de/tools.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Содержание">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">ИИ и роль спецификации</a>
+<a href="concepts.html#iteration">Разработка и обратная связь</a>
+<a href="concepts.html#markdown-and-yaml">Markdown и YAML</a>
+<a href="concepts.html#maturity">Зрелость и проверка</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">Все примеры</a>
+<a href="tasks.html">Задачи на сегодня</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Пиксельный редактор</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Версии в outputs/</a>
+<a href="guides.html#compare">Сравнение версий</a>
+<a href="guides.html#existing">В существующем проекте</a>
+<a href="guides.html#handoff">Продолжить в новом чате</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Структура project.yml</a>
+<a href="spec.html#maturity">Зрелость по функциям</a>
+<a href="spec.html#yaml-fields">Поля YAML</a>
+<a href="spec.html#files">Разбиение и ссылки</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="#lint">kjlint</a>
+<a href="#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay">
+<div class="intro" id="lint"><h1>Спецификационные инструменты</h1>
+<p>Присоедините JSON-схему, чтобы выявлять ошибки в написании полей во время ввода данных. Используйте <code>kjlint</code> для выявления функциональных особенностей, у которых отсутствуют тестовые примеры. Оба инструмента поставляются вместе с <a href="installation.html#skills">Kimjang Skill</a>.</p></div>
+<section>
+<h2>Проверьте каждую особенность с помощью kjlint</h2>
+<p>После редактирования спецификации агент выполняет команду <code>kjlint</code> для проверки структуры YAML. Параметр <a href="spec.html#maturity">Level</a> показывает, насколько точно определены каждые функциональные возможности.</p>
+<p>Для проверки только вызывайте навык и спрашивайте «Проверка <code>project.yml</code> Просто сообщите о результатах».</p>
+<p>Как именно определяется процесс набора очков и подъема в первой версии спецификации <a href="sky.html#first-spec">Flappy Cat</a>? Выполните следующую команду в <a href="installation.html#runtime">Node.js</a>, чтобы сравнить их.</p>
+<div class="code"><div>Из корня проекта · Установка проекта для Codex<button data-copy>Копировать</button></div><pre>node .agents/skills/kimjang/scripts/kjlint.mjs project.yml</pre>
+<div class="out">Пример вывода · Flappy Cat</div>
+<!-- lint-preview --><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
+<span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
+<span class="ansi-32">PASS</span> (2 features)</pre><!-- /lint-preview -->
+</div>
+<p>У <code>Score</code> есть два правила и один пример использования. У <code>Lift</code> нет правил. Результатом является <strong>ПРОШИТЬ</strong>, потому что этот команда проверяет только структуру. Необходимо использовать параметр <code>--target case</code> вместе с <code>--feature</code>, чтобы требовать указания конкретного случая для определенной функциональности.</p>
+<a class="link" href="kjlint.html">Команды на Python и Node.js с результатами →</a>
+</section>
+<section id="schema">
+<h2>Проверьте YAML-файл в вашем редакторе.</h2>
+<p>Ошибка написания <code>rules</code> как <code>rule</code> является допустимой в YAML. В настройках YAML вашего редактора связайте файл <code>project.yml</code> с нижеприведенным <a href="../assets/kimjang.schema.json">JSON Schema</a>, чтобы проверить, какие поля принимает Kimjang.</p>
+<table class="reference-grid"><thead><tr><th scope="col">Проект «Skill»</th><th scope="col">Путь до шаблона из корня проекта</th></tr></thead><tbody>
+<tr><td>Codex</td><td><code>./.agents/skills/kimjang/scripts/schema/kimjang.schema.json</code></td></tr>
+<tr><td>Claude Code</td><td><code>./.claude/skills/kimjang/scripts/schema/kimjang.schema.json</code></td></tr>
+</tbody></table>
+<p>Для установки на всю систему пользователя замените <code>./</code> на свой домашний каталог.</p>
+</section>
+
+</article>
+<!-- pager -->
+<div class="next"><a href="spec.html">← Specification</a><a href="kjlint.html">CLI Reference →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Наверх ↑</a></div></footer>
+</body>
+</html>

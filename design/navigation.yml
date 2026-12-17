@@ -1,0 +1,12 @@
+rules:
+  - A single project.yml can hold the entire specification. Splitting a large feature into a detail file is optional.
+  - Resolve paths relative to the file containing each reference.
+  - Read relevant files and shared constraints. A link alone does not imply inheritance.
+  - Keep historical snapshots separate from current requirements.
+  - Follow only relevant references, stop at cycles and check incoming links after a move.
+
+cases:
+  - name: Read a self-contained project
+    given: All features and subfeatures are nested in project.yml.
+    when: An agent reads the current requirements.
+    then: It can use the nested features directly without scanning output folders or requiring extra files.

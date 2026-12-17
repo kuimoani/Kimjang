@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Specification · Kimjang</title>
+<meta name="description" content="project.yml での機能の整理、成熟度、フィールド、ファイル参照について説明します。">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/spec.html">
+<link rel="alternate" hreflang="ko" href="../ko/spec.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/spec.html">
+<link rel="alternate" hreflang="ja" href="../ja/spec.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/spec.html">
+<link rel="alternate" hreflang="es" href="../es/spec.html">
+<link rel="alternate" hreflang="ru" href="../ru/spec.html">
+<link rel="alternate" hreflang="fr" href="../fr/spec.html">
+<link rel="alternate" hreflang="de" href="../de/spec.html">
+<link rel="alternate" hreflang="x-default" href="../en/spec.html">
+</head>
+<body>
+<a href="#article" class="skip">本文に移動</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang 仕様 v0.1">v0.1</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/spec.html">English</option><option value="ko" lang="ko" data-page="../ko/spec.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html">Français</option><option value="de" lang="de" data-page="../de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="ドキュメントの目次">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI コーディングと仕様の役割</a>
+<a href="concepts.html#iteration">段階的な開発とフィードバック</a>
+<a href="concepts.html#markdown-and-yaml">Markdown と YAML</a>
+<a href="concepts.html#maturity">仕様の成熟度と実装の検証</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">すべての例</a>
+<a href="tasks.html">今日のタスク</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">ピクセルペイント</a>
+<a href="grove.html">新芽のサバイバル</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">outputs/ でのバージョン管理</a>
+<a href="guides.html#compare">バージョンを比較する</a>
+<a href="guides.html#existing">既存のプロジェクトに導入する</a>
+<a href="guides.html#handoff">新しいチャットで作業を続ける</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="#structure">project.yml の構成</a>
+<a href="#maturity">機能ごとの仕様の成熟度</a>
+<a href="#yaml-fields">YAML フィールド一覧</a>
+<a href="#files">ファイルの分割と参照</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay">
+<div id="structure" class="intro"><h1>project.yml の構成</h1>
+<p>人々やエージェントは、要件をまとめて<code>project.yml</code>に記録しています。ここでは、短いプロフィール用のキャラクターカウンターを作成し、ある要求がルールやテストケースへと進化する過程を見てみましょう。</p></div>
+<section><h2>すべてのフィールドを事前に記載する必要がありますか？</h2>
+<p><a href="installation.html#skills">Kimjang Skill</a>を呼び出し、その機能について説明してください。文字数の計算方法をまだ決めていない場合は、<code>desc</code>に単純に目標を記述してください。</p>
+<div class="agent-prompt"><blockquote>私が私のバイオを入力するときに文字を数えるWebアプリを作成します。</blockquote></div>
+<div class="code"><div>project.yml<button data-copy>コピー</button></div><pre>desc: Count characters as I type my bio.</pre></div></section>
+<section id="maturity"><h2>成熟度は、機能によって異なります。</h2>
+<p><strong>仕様の成熟度</strong>とは、機能をどれだけ正確に記述しているかを示すものです。文字数を数えることはできるかもしれませんが、ユーザーに制限について警告する方法については、まだ検討中かもしれません。</p>
+<p><strong>レベル</strong>とは、その成熟度を表します。<a href="concepts.html#maturity">kjlintスペックチェッカー</a>は、各機能のルールやケースを評価します。どのレベルからでも構築を始めることができます。</p>
+<h3>Level 0 · 機能に名前を付ける</h3>
+<p>プロジェクトの説明だけでは評価する機能がありません。<code>features</code> に Count characters を追加すると Level 0 になります。</p>
+<div class="code"><div>project.yml</div><pre>project: Character counter
+desc: Count characters as I type my bio.
+features:
+  - name: Count characters</pre></div>
+<p>最初の版で「A B」と入力すると2文字と表示されます。投稿先では空白も数えるので3文字です。</p>
+<h3>Level 1 · ルールを追加する</h3>
+<p>「各スペースを1文字としてカウントする」という要求は明確です。したがって、エージェントはこの機能にルールを追加し、実装も修正します。</p>
+<div class="code"><div>フィーチャーリスト内の文字数を数えてください。</div><pre>  - name: Count characters
+    rules:
+      - Count each space as one character.</pre></div>
+<h3>Level 2 · シナリオや入出力例を追加する</h3>
+<p>同じ不具合を再発させないため、「A B」が常に3文字になるか確認するよう AI に依頼します。AI は <code>cases</code> を <code>rules</code> と同じ深さに置きます。</p>
+<div class="code"><div>文字数を計測するように</div><pre>    cases:
+      - name: Space between two letters
+        given: The field is empty.
+        when: Type “A B”.
+        then: The count is 3.</pre></div>
+<p>ルールと、完全なシナリオまたは入出力例が1つ以上あれば Level 2 です。改行や絵文字の数え方はまだ未定です。</p>
+<p>AI は <code>kjlint</code> で構造を検査し、実際に「A B」と入力して3文字になるかも確かめます。</p>
+</section>
+<section><h2>1つのファイルで、複数の機能を管理することができます。</h2>
+<p>文字数の計算は Level 2、ルールだけのリセットは Level 1、名前だけの上限通知は Level 0 です。<code>level</code> はファイルに書きません。</p>
+<div class="code"><div>project.yml の全体 <button data-copy>コピー</button></div><pre id="full">project: Character counter
+desc: Count characters as I type my bio.
+features:
+  - name: Count characters
+    rules:
+      - Count each space as one character.
+    cases:
+      - name: Space between two letters
+        given: The field is empty.
+        when: Type “A B”.
+        then: The count is 3.
+  - name: Reset input
+    rules:
+      - Reset clears the field and sets the count to zero.
+  - name: Character limit warning</pre></div>
+<p>ユーザーが行う操作を記述するには、<code>cases</code>を使用します。関数の入力値や返り値については、<code>examples</code>を使う方が簡潔です。各条件を一度だけ記録すれば十分です。</p>
+<div class="code"><div>入力/出力の例と同じ動作です。</div><pre>    examples:
+      - input: "A B"
+        expected: 3</pre></div>
+<p>名前だけでも有効ですが、<code>given</code>、<code>when</code>、<code>then</code> が揃って初めて完全なシナリオになります。機能自体にルールがなければ Level 0 です。</p>
+</section>
+<section id="yaml-fields"><h2>YAML フィールド一覧</h2>
+<p>変更内容を確認する際は、<code>rules</code>内で保持される動作が失われないかを確認してください。もし<code>cases</code>や<code>examples</code>内のチェックがなくなったら、どのように動作するでしょうか？</p>
+<p>以下の英語のキーを使用して、チームの言語で説明やルールを記述してください。ファイルの保存形式はUTF-8にしてください。空のリストは省略し、数字や日付として解釈される可能性のある文字列は引用符で囲んでください。</p>
+<dl class="lines">
+<dt>project</dt><dd>プロジェクト名です。<code>project</code>、<code>desc</code>、<code>rules</code>、<code>features</code>から、少なくとも1つのトップレベルフィールドを含める必要があります。</dd>
+<dt>desc</dt><dd>プロジェクトや機能、ルール、ケースの目的や背景を明確にしてください。公式や疑似コードも歓迎します。仕様書に記載されているコードは、自動的に実行されることはありません。</dd>
+<dt>features</dt><dd>機能の一覧。より小さな機能をまとめるために、<code>features</code>要素内にグループ化します。</dd>
+<dt>name · id</dt><dd>フィーチャーやケースには、<code>name</code>が必要です。<code>id</code>を使用するのは、フィーチャーを名前で管理する必要がある場合のみです。</dd>
+<dt>rules</dt><dd>一致した振る舞いや制約は、文字列として記述します。ルールを説明する場合は、<code>text</code>と<code>desc</code>を区別してください。共有されるルールは、プロジェクトレベルで一度だけ記述します。</dd>
+<dt>cases</dt><dd>与えられた初期状態、行動、そして観察可能な結果について説明してください。この形式は、<a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">ガーキン</a>シナリオを参考にしています。</dd>
+<dt>examples</dt><dd><code>input</code>と、その期待される結果を<code>expected</code>として対応させてください。そのビルドにおける実際の結果は、テストレポートに記録してください。</dd>
+<dt>file</dt><dd>長い機能定義を別の .yml ファイルに分けた場合の相対パスです。v0.1 では試験的な機能です。</dd>
+</dl>
+</section>
+<section id="files"><h2>ファイルの分割と参照</h2>
+<p>もし、ケース数を数えることで他の機能が見つけにくくなる場合は、その機能だけを別のファイルに移してください。その機能のルールやケースは、そのまま保持してください。親ファイルでは、<code>name</code>と<code>file</code>を使って参照してください。また、オプションとして<code>id</code>や<code>desc</code>も指定できます。</p>
+<div class="code"><div>project.yml 内の参照</div><pre>features:
+  - name: Count characters
+    id: character-count
+    file: features/count.yml</pre></div>
+<div class="code"><div>features/count.yml</div><pre>rules:
+  - Count each space as one character.
+cases:
+  - name: Space between two letters
+    given: The field is empty.
+    when: Type “A B”.
+    then: The count is 3.</pre></div>
+<p>参照元のファイルを基準に、<code>project.yml</code> のあるフォルダ内で指定します。拡張子は <code>.yml</code>、区切りは <code>/</code> とし、循環参照を避けます。</p>
+<p>子機能は、親機能のルールを自動的に継承しません。子機能の内容そのものが、その成熟度を決定します。</p>
+</section>
+
+</article>
+<!-- pager -->
+<div class="next"><a href="guides.html">← Guides</a><a href="tools.html">Tools →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">先頭へ ↑</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Tarefas de hoje · Kimjang</title>
+<meta name="description" content="Compare duas listas de tarefas. Escolha uma regra de ordenação e veja como isso afeta o YAML e os resultados dos testes.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<script defer src="assets/common.js"></script>
+
+<script defer src="assets/trial.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/tasks.html">
+<link rel="alternate" hreflang="ko" href="../ko/tasks.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/tasks.html">
+<link rel="alternate" hreflang="ja" href="../ja/tasks.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/tasks.html">
+<link rel="alternate" hreflang="es" href="../es/tasks.html">
+<link rel="alternate" hreflang="ru" href="../ru/tasks.html">
+<link rel="alternate" hreflang="fr" href="../fr/tasks.html">
+<link rel="alternate" hreflang="de" href="../de/tasks.html">
+<link rel="alternate" hreflang="x-default" href="../en/tasks.html">
+</head>
+<body>
+<a href="#article" class="skip">Ir para o conteúdo</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Especificação Kimjang v0.1">v0.1</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Escolher idioma"><option value="en" lang="en" data-page="../en/tasks.html">English</option><option value="ko" lang="ko" data-page="../ko/tasks.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/tasks.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/tasks.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/tasks.html" selected>Português (Brasil)</option><option value="es" lang="es" data-page="../es/tasks.html">Español</option><option value="ru" lang="ru" data-page="../ru/tasks.html">Русский</option><option value="fr" lang="fr" data-page="../fr/tasks.html">Français</option><option value="de" lang="de" data-page="../de/tasks.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Sumário">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">IA e especificações</a>
+<a href="concepts.html#iteration">Desenvolvimento incremental</a>
+<a href="concepts.html#markdown-and-yaml">Markdown e YAML</a>
+<a href="concepts.html#maturity">Maturidade e verificação</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">Todos os exemplos</a>
+<a href="tasks.html" aria-current="page">Tarefas de hoje</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Editor de pixel art</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Versões em outputs/</a>
+<a href="guides.html#compare">Comparar versões</a>
+<a href="guides.html#existing">Usar em um projeto existente</a>
+<a href="guides.html#handoff">Continuar em outro chat</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Estrutura do project.yml</a>
+<a href="spec.html#maturity">Maturidade por recurso</a>
+<a href="spec.html#yaml-fields">Campos YAML</a>
+<a href="spec.html#files">Separação e referências</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="essay focus"><div class="intro"><div class="tag">01　Introdução</div><h1>Tarefas de hoje</h1>
+<p>Mover as tarefas concluídas para o final torna mais fácil iniciar a próxima tarefa. Mas e se você selecionar uma tarefa por engano? Tente usar duas listas e escolha uma regra de ordenação adequada.</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Instalar o Kimjang Skill</h2>
+<p>Para desenvolver, <a href="installation.html#skills">instale o Kimjang Skill</a> no Codex ou Claude Code e use <a href="installation.html#runtime">Node.js ou Python</a> para validar a especificação. Abra um chat em um projeto vazio e envie os pedidos em ordem.</p>
+<p>Você pode experimentar os exemplos desta página sem precisar instalar nada.</p>
+</section>
+<section id="experiment">
+<div class="tag">01　/　Generate · Criar a primeira versão</div>
+<h2>É preciso definir a ordem para marcar uma tarefa como concluída?</h2>
+<p>Vamos criar um aplicativo web que mostre as tarefas de hoje e permita marcá-las como concluídas. Criar uma versão a partir dos requisitos atuais é a etapa <strong>Generate</strong>.</p>
+<div class="agent-prompt">
+<blockquote>Crie uma lista de tarefas com caixas de seleção. Mostre Responder ao e-mail, Revisar código e Preparar reunião, nessa ordem.</blockquote>
+</div>
+<p>Ainda não decidimos onde devem ficar as tarefas concluídas. Se o agente perguntar sobre a ordem de priorização, peça duas versões da mesma lista. Marque a mesma tarefa em ambas as versões, para ver quando a ordem mudará.</p>
+<div class="agent-prompt"><blockquote>Crie duas versões com as mesmas tarefas. Em A, mantenha as tarefas concluídas na posição original. Em B, mova-as para o fim da lista.</blockquote></div>
+<div class="lab" id="trial">
+<div class="labhead"><b>Executar com a mesma entrada</b><button id="reset" class="clear" type="button">↺ Reiniciar</button></div>
+<p>Marque “Responder ao e-mail”. A tarefa será concluída nas duas listas.</p>
+<div class="pair"><div class="todo"><h4>A <span>Manter posição</span></h4><div id="todo-a"></div></div>
+<div class="todo"><h4>B <span>Concluídas no fim</span></h4><div id="todo-b"></div></div></div>
+<button class="button" id="toggle" type="button">Conclua a primeira tarefa.</button>
+<p id="observation" aria-live="polite"></p>
+<h4>As duas versões marcaram a tarefa correta?</h4>
+<p>Por enquanto, verifique apenas se a tarefa selecionada está marcada como concluída. Ainda não definimos nenhuma regra de ordem para as tarefas.</p>
+<p id="baseline" aria-live="polite"></p>
+</div>
+<p>Compare a primeira linha de cada lista. Clique de novo no mesmo lugar. Em A, você desmarca “Responder ao e-mail”. Em B, marca “Revisar código”.</p>
+
+<p>Na primeira especificação, o <code>desc</code> descreve o objetivo de verificar a conclusão das tarefas. A funcionalidade <code>Completed task order</code> possui apenas um nome, pois ainda não decidimos onde as tarefas concluídas serão colocadas.</p>
+<div class="code"><div>project.yml · Especificação inicial<button data-copy>Copiar</button></div><pre id="base">project: Today
+desc: Check off completed tasks in a browser.
+features:
+  - name: Completed task order</pre></div></section>
+<section id="evolve">
+<div class="tag">02　/　Evolve · Aperfeiçoar uma versão</div>
+<h2>Ao aumentar a fonte de B, também estamos escolhendo a ordem dessa versão?</h2>
+<p>O B torna mais fácil marcar várias tarefas de uma só vez. Vamos tentar usar texto em maior tamanho. Para isolar essa mudança, mantenha o B e peça uma nova versão.</p>
+<div class="agent-prompt">
+<blockquote>Faça o B.1, aumentando apenas o tamanho do texto em B. Mantenha A e B intactos.</blockquote>
+</div>
+<p>Melhorar uma versão selecionada é chamado de <strong>Evolve</strong>. Compare as mesmas tarefas que você verificou acima nas duas versões abaixo.</p>
+<div class="lab pair"><div class="todo"><h4>B <span>Tamanho do texto original</span></h4><div id="todo-original"></div></div><div class="todo"><h4>B.1 <span>Fonte maior</span></h4><div id="todo-larger"></div></div></div>
+<p>B.1 continua movendo as tarefas concluídas para o fim. Pedir uma fonte maior não torna essa ordem obrigatória para todas as versões.</p></section>
+<section id="capture"><div class="tag">03　/　Capture · Atualize as especificações</div><h2>Escolha o que as versões futuras devem manter.</h2><p>Registrar regras e exemplos em <code>project.yml</code> é o passo <strong>Capture</strong>. Você pode gostar da fonte de B.1 e escolher a ordem de A.</p>
+<div class="lab" id="decision">
+<div class="labhead"><b>O comportamento a ser mantido:</b></div>
+<div class="actions"><button class="capture" data-rule="A">A · Manter posição</button><button class="capture" data-rule="B" aria-pressed="true">B · Mover ao fim</button><button class="clear" data-rule="">Decidir depois</button></div>
+<p>Escolha uma ordem para atualizar o prompt, as especificações e os testes abaixo. Essa escolha permanece na página.</p>
+<div class="agent-prompt"><blockquote id="decision-request"></blockquote></div>
+<div class="code"><div>project.yml <span id="stage"></span><button data-copy>Copiar</button></div><pre id="chosen"></pre></div>
+<h4>Teste novamente ambas as versões com as mesmas entradas.</h4>
+<p>Cada execução começa com a lista original e verifica apenas a opção “Responder por e-mail”, independentemente das seleções feitas anteriormente.</p>
+<div id="reports" aria-live="polite"></div>
+<p id="verdict"></p>
+</div>
+<p>Alterne entre “Manter posição” e “Mover ao fim”. O código continua igual, mas muda a versão que passa no teste. Escolha “Decidir depois” para comparar sem avaliar a ordem.</p>
+</section>
+</article>
+<!-- pager -->
+<div class="next"><a href="examples.html">← Todos os exemplos</a><a href="sky.html">Flappy Cat →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Voltar ao topo ↑</a></div></footer>
+</body>
+</html>

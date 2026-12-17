@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Quickstart · Créons un bloc-notes pour commencer · Kimjang</title>
+<meta name="description" content="Comparez l’enregistrement manuel et automatique dans un bloc-notes en ligne. Consignez votre choix en YAML et testez les deux versions.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/notepad.css">
+<script defer src="assets/notepad.js"></script>
+<script defer src="assets/tutorial.js"></script>
+<link rel="alternate" hreflang="en" href="../en/quickstart.html">
+<link rel="alternate" hreflang="ko" href="../ko/quickstart.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/quickstart.html">
+<link rel="alternate" hreflang="ja" href="../ja/quickstart.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/quickstart.html">
+<link rel="alternate" hreflang="es" href="../es/quickstart.html">
+<link rel="alternate" hreflang="ru" href="../ru/quickstart.html">
+<link rel="alternate" hreflang="fr" href="../fr/quickstart.html">
+<link rel="alternate" hreflang="de" href="../de/quickstart.html">
+<link rel="alternate" hreflang="x-default" href="../en/quickstart.html">
+</head>
+<body>
+<a href="#article" class="skip">Aller au contenu</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Spécification Kimjang v0.1">v0.1</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choisir la langue"><option value="en" lang="en" data-page="../en/quickstart.html">English</option><option value="ko" lang="ko" data-page="../ko/quickstart.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/quickstart.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/quickstart.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/quickstart.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/quickstart.html">Español</option><option value="ru" lang="ru" data-page="../ru/quickstart.html">Русский</option><option value="fr" lang="fr" data-page="../fr/quickstart.html" selected>Français</option><option value="de" lang="de" data-page="../de/quickstart.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Sommaire">
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html" aria-current="page">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">IA et rôle de la spécification</a>
+<a href="concepts.html#iteration">Développement incrémental</a>
+<a href="concepts.html#markdown-and-yaml">Markdown et YAML</a>
+<a href="concepts.html#maturity">Maturité et vérification</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">Tous les exemples</a>
+<a href="tasks.html">Tâches du jour</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Dessin en pixels</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Versions dans outputs/</a>
+<a href="guides.html#compare">Comparer les versions</a>
+<a href="guides.html#existing">Sur un projet existant</a>
+<a href="guides.html#handoff">Reprendre dans un autre chat</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Structure de project.yml</a>
+<a href="spec.html#maturity">Maturité par fonctionnalité</a>
+<a href="spec.html#yaml-fields">Champs YAML</a>
+<a href="spec.html#files">Fichiers et références</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay notepad-guide">
+<div class="intro">
+<h1>Créons un bloc-notes pour commencer</h1>
+<p>Un numéro de téléphone ou l’heure d’une réunion à noter au vol ? Imaginons un bloc-notes qui s’ouvre directement dans le navigateur.</p>
+<img class="notepad-vision" src="../assets/notepad/vision.webp" width="1740" height="696" alt="Une personne devant son ordinateur portable imagine un bloc-notes qui ressemble à une feuille de papier ligné.">
+</div>
+
+<section id="requirements" class="requirements" aria-label="Outils pour créer votre propre version">
+<span class="tag" lang="en">Requirements</span>
+<p>Pour travailler dans votre projet, installez le <a href="installation.html#skills">Skill Kimjang</a> et <a href="installation.html#runtime">Node.js ou Python</a>.</p>
+</section>
+
+<section id="generate">
+<div class="sketch-step">
+  <div><div class="tag">01　/　Generate · Créer la première version</div>
+    <h2>Commençons par écrire une ligne</h2>
+    <p>Imaginez une page blanche avec un curseur qui clignote. Pour commencer, il suffit de pouvoir écrire dès l’ouverture. Demandons à l’agent de créer cette première version.</p>
+  </div>
+  <img src="../assets/notepad/generate.webp" width="600" height="400" alt="Un crayon écrit la première ligne d’une note.">
+</div>
+<div class="agent-prompt"><blockquote>Crée un bloc-notes simple à utiliser dans mon navigateur.</blockquote></div>
+<p>Saisissez <strong>Réunion vendredi à 15 h</strong> dans le premier bloc-notes et cliquez sur <strong>Rouvrir</strong>.</p>
+<div class="pad-demo" id="first-note">
+  <div class="pad-head"><label for="first-text">Premier bloc-notes</label><span>Recharger la page réinitialise les démos.</span><button class="clear" type="button" id="sample-note">Insérer un exemple</button></div>
+  <textarea id="first-text" rows="2" placeholder="Saisissez ici l’heure de la réunion." autocomplete="off"></textarea>
+  <div class="pad-bar"><output role="status">Aucun texte saisi.</output><button class="button" type="button" data-reopen>Rouvrir</button></div>
+</div>
+<p>La page est de nouveau vide. Nous avions noté l’heure pour ne pas l’oublier, mais la note a disparu à la fermeture.</p>
+</section>
+
+<section id="evolve">
+<div class="sketch-step">
+  <div><div class="tag">02　/　Evolve · Ajouter l’enregistrement</div>
+    <h2>Ajoutons un bouton “Enregistrer”.</h2>
+    <p>Demain, nous aurons encore besoin de l’heure de la réunion. Le plus simple serait de cliquer sur « Enregistrer » une fois la note rédigée.</p>
+  </div>
+  <img src="../assets/notepad/save.webp" width="600" height="400" alt="Une main appuie sur le nouveau bouton “Enregistrer”.">
+</div>
+<div class="agent-prompt"><blockquote>Garde le premier bloc-notes et crée une autre version avec un bouton Enregistrer. N’enregistre la note que si je clique dessus. Quand je rouvre le bloc-notes dans le même navigateur, affiche la dernière note enregistrée.</blockquote></div>
+<p>La note est déjà saisie. Cliquez sur <strong>Enregistrer</strong> avant de rouvrir le bloc-notes.</p>
+<div class="pad-demo" id="saved-note">
+  <div class="pad-head"><label for="saved-text">Bloc-notes avec bouton Enregistrer</label><button class="clear" type="button" data-reset>↺ Réinitialiser</button></div>
+  <textarea id="saved-text" rows="2" autocomplete="off">Réunion vendredi à 15 h</textarea>
+  <div class="pad-bar"><output role="status">Modifications non enregistrées</output><button class="button" type="button" data-save>Enregistrer</button><button class="capture" type="button" data-reopen>Rouvrir</button></div>
+</div>
+<p>La note est toujours là. La réunion est décalée d’une heure. Que se passe-t-il si vous remplacez 15 h par 16 h et fermez sans enregistrer ?</p>
+</section>
+
+<section id="compare">
+<div class="sketch-step">
+  <div><div class="tag">03　/　Multiple Outputs · Comparaison des versions</div>
+    <h2>Devons-nous toujours appuyer sur le bouton « Enregistrer » ?</h2>
+    <p>Avec l’enregistrement automatique, plus d’oubli. Mais une suppression accidentelle est aussi enregistrée. Essayez les deux options.</p>
+  </div>
+  <img src="../assets/notepad/compare.webp" width="600" height="400" alt="Un bloc-notes a un bouton Enregistrer. L’autre enregistre au fil de la saisie.">
+</div>
+<div class="agent-prompt"><blockquote>Garde la version manuelle en A. Crée une version B qui enregistre pendant que je tape, sans bouton Enregistrer. Conserve les notes des deux versions séparément.</blockquote></div>
+<p>La saisie est synchronisée mais chaque version enregistre sa copie. Cliquez sur <strong>Passer à 16 h</strong> puis sur <strong>Rouvrir les deux</strong> sans enregistrer dans A.</p>
+<div class="pad-comparison" id="pair-notes">
+  <div class="pair">
+    <div class="pad-demo" id="manual-note">
+      <div class="pad-head"><label for="manual-text">A · Manuel</label><button type="button" class="button" data-save>Enregistrer</button></div>
+      <textarea id="manual-text" rows="2" autocomplete="off"></textarea>
+      <div class="pad-bar"><span data-stored></span></div>
+    </div>
+    <div class="pad-demo" id="auto-note">
+      <div class="pad-head"><label for="auto-text">B · Automatique</label><span>Enregistrement automatique à la saisie</span></div>
+      <textarea id="auto-text" rows="2" autocomplete="off"></textarea>
+      <div class="pad-bar"><span data-stored></span></div>
+    </div>
+  </div>
+  <div class="pad-tools"><button class="capture" type="button" id="reschedule">Passer à 16 h</button><button class="button" type="button" id="reopen-pair">Rouvrir les deux</button><button class="clear" type="button" data-reset>↺ Réinitialiser</button></div>
+  <output role="status">Les deux versions ont enregistré la même réunion.</output>
+</div>
+<p>A affiche 15 h et B, 16 h. Réinitialisez, changez l’heure et enregistrez dans A. Les deux affichent alors 16 h à la réouverture.</p>
+</section>
+
+<section id="capture">
+<div class="sketch-step">
+  <div><div class="tag">04　/　Capture · Mettre à jour la spécification</div>
+    <h2>Quel mode préférez-vous ?</h2>
+    <p>Préférez-vous décider quelles modifications enregistrer, ou retrouver systématiquement le dernier texte saisi ? Choisissez l’enregistrement manuel ou automatique. Vous pouvez aussi décider plus tard.</p>
+  </div>
+  <img src="../assets/notepad/capture.webp" width="600" height="400" alt="Un développeur note son choix après avoir essayé le bloc-notes.">
+</div>
+<div class="pad-choices" role="group" aria-label="Comment les prochaines versions doivent-elles enregistrer vos notes ?">
+  <button class="capture" type="button" data-policy="manual" aria-pressed="false">A · Manuel</button>
+  <button class="capture" type="button" data-policy="auto" aria-pressed="true">B · Automatique</button>
+  <button class="capture" type="button" data-policy="open" aria-pressed="false">Décider plus tard</button>
+</div>
+<p>Enregistrons donc ce que votre agent devrait conserver la prochaine fois. Si vous avez retardé la décision, conservez uniquement ce qui est commun aux deux versions.</p>
+<div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
+<p>L’agent met à jour <code>project.yml</code>. Changez le mode pour voir l’heure attendue <strong>après fermeture sans enregistrer</strong>.</p>
+<div class="code"><div>project.yml · Bloc-notes<button data-copy>Copier</button></div><pre id="chosen"></pre></div>
+</section>
+
+<section id="verify">
+<div class="sketch-step">
+  <div><div class="tag">05　/　Verify · Tester les deux versions</div>
+    <h2>Le bloc-notes a-t-il enregistré la bonne heure ?</h2>
+    <p>Après la modification, les deux affichent 16 h. Rouvrez-les pour vérifier l’heure enregistrée.</p>
+  </div>
+  <img src="../assets/notepad/verify.webp" width="600" height="400" alt="Une loupe sur une note enregistrée après la réouverture du bloc-notes.">
+</div>
+<div class="agent-prompt"><blockquote>Enregistre « Réunion vendredi à 15 h » dans A et B. Passe à 16 h et rouvre sans enregistrer. Quelle heure s’affiche ? Vérifie seulement la conformité à project.yml.</blockquote></div>
+<p>Voici le même test sur les deux versions. Nous utilisons une note distincte pour préserver vos modifications.</p>
+<div id="checks" aria-live="polite">
+  <table class="reference-grid">
+    <thead><tr><th scope="col">Vérification</th><th scope="col">Résultat attendu</th><th scope="col">A · Manuel</th><th scope="col">B · Automatique</th></tr></thead>
+    <tbody id="test-rows"></tbody>
+  </table>
+  <p id="note-verdict"></p>
+</div>
+<p><a href="#capture">Changez le mode d’enregistrement</a>. Le code reste identique, mais la version qui réussit le test dépend du résultat attendu.</p>
+<p>Nous sommes partis d’une page blanche. En la rouvrant, nous avons compris qu’il fallait enregistrer la note. En modifiant l’heure de la réunion, nous avons découvert que le moment de l’enregistrement comptait aussi. C’est le principe de Kimjang : <strong>conserver pour les prochaines versions ce que l’usage nous apprend</strong>.</p>
+</section>
+</article>
+<!-- pager -->
+<div class="next"><a href="installation.html">← Installation</a><a href="concepts.html">Concepts →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Haut de page ↑</a></div></footer>
+</body>
+</html>

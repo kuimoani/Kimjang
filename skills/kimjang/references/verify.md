@@ -1,0 +1,11 @@
+# Verify
+
+Use only the current YAML, requested outputs and user constraints as the basis for this check. Do not delegate further. Leave the builds and specification intact. Respect any limit on writing tests.
+
+1. Read the current project and feature rules, cases and examples including nested features. Resolve file references relative to each YAML file and stop cycles. Split compound rules into observable checks. Derive expectations from the specification before examining outputs.
+2. **Run a test on real application logic first.** Load every Example input and expected value from YAML at test time. Run each Case with the stated conditions and action. Check additional inputs and boundaries derived from rules. Start from a clean state for independent cases. Check repeated use separately where relevant.
+3. Exercise each version. Use the actual entry point or import the real module. If the UI is unavailable, use a runtime with minimal substitutes for unavailable dependencies. Do not reimplement the application as the test subject. Assert expected results, exit nonzero on failure and confirm the test detects a wrong result using an isolated control.
+4. Verify visible and audible effects directly when required. Compare what is happening with what is displayed at two or more points in time. A label alone proves only its own text. If a tool fails, finish all independent checks.
+5. Return a concise report per version and requirement with expected result, observation, command or steps, and status. Include test paths when available.
+
+PASS requires an observed match. FAIL means a mismatch or confirmed missing required behavior. NOT TESTED means insufficient evidence. Give the reason and the missing check. A description with no agreed criteria gets no score. Lint, syntax checks and the existence of UI elements do not prove behavior.

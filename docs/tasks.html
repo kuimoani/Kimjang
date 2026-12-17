@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Comparing to-do lists · Kimjang</title>
+<meta name="description" content="Compare two to-do lists. Choose an ordering rule and see how it changes the YAML and test results.">
+<link rel="icon" href="assets/mark.svg">
+
+<link rel="stylesheet" href="assets/book.css">
+<link rel="stylesheet" href="assets/edition.css">
+<script defer src="assets/common.js"></script>
+
+<script defer src="assets/trial.js"></script>
+<link rel="stylesheet" href="assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="assets/documentation.css">
+<link rel="alternate" hreflang="en" href="en/tasks.html">
+<link rel="alternate" hreflang="ko" href="ko/tasks.html">
+<link rel="alternate" hreflang="zh-CN" href="zh-CN/tasks.html">
+<link rel="alternate" hreflang="ja" href="ja/tasks.html">
+<link rel="alternate" hreflang="pt-BR" href="pt-BR/tasks.html">
+<link rel="alternate" hreflang="es" href="es/tasks.html">
+<link rel="alternate" hreflang="ru" href="ru/tasks.html">
+<link rel="alternate" hreflang="fr" href="fr/tasks.html">
+<link rel="alternate" hreflang="de" href="de/tasks.html">
+<link rel="alternate" hreflang="x-default" href="en/tasks.html">
+</head>
+<body>
+<a href="#article" class="skip">Skip to content</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang specification v0.1">v0.1</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="en/tasks.html" selected>English</option><option value="ko" lang="ko" data-page="ko/tasks.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="zh-CN/tasks.html">简体中文</option><option value="ja" lang="ja" data-page="ja/tasks.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="pt-BR/tasks.html">Português (Brasil)</option><option value="es" lang="es" data-page="es/tasks.html">Español</option><option value="ru" lang="ru" data-page="ru/tasks.html">Русский</option><option value="fr" lang="fr" data-page="fr/tasks.html">Français</option><option value="de" lang="de" data-page="de/tasks.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Documentation contents">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI coding and specifications</a>
+<a href="concepts.html#iteration">Incremental development and feedback</a>
+<a href="concepts.html#markdown-and-yaml">Markdown and YAML</a>
+<a href="concepts.html#maturity">Maturity and verification</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">All examples</a>
+<a href="tasks.html" aria-current="page">Today&#x27;s tasks</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Pixel Paint</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Managing versions in outputs/</a>
+<a href="guides.html#compare">Compare versions</a>
+<a href="guides.html#existing">Adopt Kimjang in an existing project</a>
+<a href="guides.html#handoff">Continue in a new chat</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Structure of project.yml</a>
+<a href="spec.html#maturity">Maturity by feature</a>
+<a href="spec.html#yaml-fields">YAML field reference</a>
+<a href="spec.html#files">Split and reference files</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="essay focus"><div class="intro"><div class="tag">01　Beginner</div><h1>Today's tasks</h1>
+<p>Moving completed tasks to the bottom makes it easy to start the next one. But what if you checked a task by mistake? Try two lists and choose an ordering rule.</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Install the Kimjang Skill</h2>
+<p>To build along, <a href="installation.html#skills">install the Kimjang Skill</a> for Codex or Claude Code and set up <a href="installation.html#runtime">Node.js or Python</a> for validation. Start a new chat in an empty project and send the prompts in order.</p>
+<p>You can try the examples on this page without installing anything.</p>
+</section>
+<section id="experiment">
+<div class="tag">01　/　Generate · First build</div>
+<h2>Do we need an ordering rule just to check off tasks?</h2>
+<p>Let’s build a web app that shows today’s tasks and lets us check them off. Creating a version from the current requirements is called <strong>Generate</strong>.</p>
+<div class="agent-prompt">
+<blockquote>Build a web app where I can list today's tasks and check them off. Show Reply to email, Review code, and Prepare for meeting in that order.</blockquote>
+</div>
+<p>We haven’t decided where completed tasks belong. If the agent asks about ordering, request two versions of the same list. Check off the same task in both to see when the order changes.</p>
+<div class="agent-prompt"><blockquote>Make two versions with the same tasks. In A, keep checked tasks in place. In B, move them below unfinished tasks.</blockquote></div>
+<div class="lab" id="trial">
+<div class="labhead"><b>Run with the same input</b><button id="reset" class="clear" type="button">↺ Reset</button></div>
+<p>Check “Reply to email.” Checking an item in one list checks it in both.</p>
+<div class="pair"><div class="todo"><h4>A <span>Keep in place</span></h4><div id="todo-a"></div></div>
+<div class="todo"><h4>B <span>Completed tasks last</span></h4><div id="todo-b"></div></div></div>
+<button class="button" id="toggle" type="button">Complete the first task</button>
+<p id="observation" aria-live="polite"></p>
+<h4>Did both versions mark the right task?</h4>
+<p>For now, check only that the selected task is marked complete. We haven’t set an ordering rule.</p>
+<p id="baseline" aria-live="polite"></p>
+</div>
+<p>Compare the first item in each list. Click the same spot again. In A, that unchecks “Reply to email.” In B, it checks “Review code.”</p>
+
+<p>In the first specification, <code>desc</code> describes the goal of checking off tasks. The <code>Completed task order</code> feature has only a name because we haven’t decided where completed tasks go.</p>
+<div class="code"><div>project.yml · Initial specification<button data-copy>Copy</button></div><pre id="base">project: Today
+desc: Check off completed tasks in a browser.
+features:
+  - name: Completed task order</pre></div></section>
+<section id="evolve">
+<div class="tag">02　/　Evolve · Refine a version</div>
+<h2>Does enlarging the text in B also commit us to its ordering?</h2>
+<p>B makes it easy to check off several tasks in a row. Let’s try larger text. To isolate that change, keep B and request a new version.</p>
+<div class="agent-prompt">
+<blockquote>Make B.1 by increasing just the font size in B. Keep A and B intact.</blockquote>
+</div>
+<p>Improving a selected version is called <strong>Evolve</strong>. Compare the same tasks you checked above in the two builds below.</p>
+<div class="lab pair"><div class="todo"><h4>B <span>Original text size</span></h4><div id="todo-original"></div></div><div class="todo"><h4>B.1 <span>Larger text</span></h4><div id="todo-larger"></div></div></div>
+<p>B.1 still moves completed tasks down. Requesting larger text doesn’t make the ordering a rule for every version.</p></section>
+<section id="capture"><div class="tag">03　/　Capture · Update the specification</div><h2>Choose what future versions should keep</h2><p>Recording rules and examples in <code>project.yml</code> is called <strong>Capture</strong>. You can choose A’s order even if you prefer the font size in B.1.</p>
+<div class="lab" id="decision">
+<div class="labhead"><b>Behavior to keep</b></div>
+<div class="actions"><button class="capture" data-rule="A">A · Keep in place</button><button class="capture" data-rule="B" aria-pressed="true">B · Move to bottom</button><button class="clear" data-rule="">Decide later</button></div>
+<p>Choose an order to update the prompt, specification and tests below. This choice stays on the page.</p>
+<div class="agent-prompt"><blockquote id="decision-request"></blockquote></div>
+<div class="code"><div>project.yml <span id="stage"></span><button data-copy>Copy</button></div><pre id="chosen"></pre></div>
+<h4>Retest both versions with the same input</h4>
+<p>Each run starts with the original list and checks only “Reply to email,” regardless of your earlier selections.</p>
+<div id="reports" aria-live="polite"></div>
+<p id="verdict"></p>
+</div>
+<p>Switch between “Keep in place” and “Move to bottom.” The code stays the same, but which version passes changes. Choose “Decide later” to compare results without judging the order.</p>
+</section>
+</article>
+<!-- pager -->
+<div class="next"><a href="examples.html">← All examples</a><a href="sky.html">Flappy Cat →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="assets/LICENSE.txt">MIT License</a><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

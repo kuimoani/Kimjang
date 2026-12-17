@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Introduction · Kimjang</title>
+<meta name="description" content="Descubra os requisitos ao desenvolver com IA. Registre em YAML o comportamento acordado para preservá-lo em todas as versões.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/introduction.html">
+<link rel="alternate" hreflang="ko" href="../ko/introduction.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/introduction.html">
+<link rel="alternate" hreflang="ja" href="../ja/introduction.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/introduction.html">
+<link rel="alternate" hreflang="es" href="../es/introduction.html">
+<link rel="alternate" hreflang="ru" href="../ru/introduction.html">
+<link rel="alternate" hreflang="fr" href="../fr/introduction.html">
+<link rel="alternate" hreflang="de" href="../de/introduction.html">
+<link rel="alternate" hreflang="x-default" href="../en/introduction.html">
+</head>
+<body>
+<a href="#article" class="skip">Ir para o conteúdo</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Especificação Kimjang v0.1">v0.1</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Escolher idioma"><option value="en" lang="en" data-page="../en/introduction.html">English</option><option value="ko" lang="ko" data-page="../ko/introduction.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/introduction.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/introduction.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/introduction.html" selected>Português (Brasil)</option><option value="es" lang="es" data-page="../es/introduction.html">Español</option><option value="ru" lang="ru" data-page="../ru/introduction.html">Русский</option><option value="fr" lang="fr" data-page="../fr/introduction.html">Français</option><option value="de" lang="de" data-page="../de/introduction.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Sumário">
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html" aria-current="page">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">IA e especificações</a>
+<a href="concepts.html#iteration">Desenvolvimento incremental</a>
+<a href="concepts.html#markdown-and-yaml">Markdown e YAML</a>
+<a href="concepts.html#maturity">Maturidade e verificação</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">Todos os exemplos</a>
+<a href="tasks.html">Tarefas de hoje</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Editor de pixel art</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Versões em outputs/</a>
+<a href="guides.html#compare">Comparar versões</a>
+<a href="guides.html#existing">Usar em um projeto existente</a>
+<a href="guides.html#handoff">Continuar em outro chat</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Estrutura do project.yml</a>
+<a href="spec.html#maturity">Maturidade por recurso</a>
+<a href="spec.html#yaml-fields">Campos YAML</a>
+<a href="spec.html#files">Separação e referências</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay introduction">
+<div class="intro">
+<h1>Precisamos mesmo criar um recurso por vez?</h1>
+<p>Com a redução do custo de escrever código com IA, podemos experimentar um produto quase pronto e manter só o que faz sentido.</p>
+<figure class="house-comparison">
+<img src="../assets/intro/development-approaches.png" width="800" height="735" alt="O Waterfall começa com materiais de construção e uma base sólida. O Agile começa com uma tenda, e a IA começa com um castelo. Todos os três terminam com a mesma “casa azul”.">
+<figcaption>Ilustração · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7538631887972401153/" target="_blank" rel="noopener noreferrer">Publicação no LinkedIn</a></figcaption>
+</figure>
+<p>O Kimjang é uma forma de desenvolver com IA em etapas e <strong>registrar os requisitos descobertos ao experimentar o software</strong>.</p>
+</div>
+
+<section id="compiler">
+<h2>Se a IA é o compilador, qual é o nosso código-fonte?</h2>
+<p>Você descreve o recurso e a IA interpreta o pedido e escreve o código. Na analogia com a compilação, <strong>os prompts e a especificação YAML são o código-fonte</strong>.</p>
+<img class="compiler-sketch" src="../assets/intro/compiler.webp" width="1764" height="721" alt="A IA atua como compilador. Recebe prompts e a especificação YAML e salva diferentes versões em outputs/.">
+<p id="prompt">Basta uma frase para começar. O <strong>prompt</strong> diz o que fazer agora. A <strong>especificação YAML</strong> registra o comportamento a preservar em cada recurso.</p>
+<p id="structure">Novos integrantes e agentes encontram as regras atuais e os testes em <a href="spec.html#structure"><code>project.yml</code></a> sem reler toda a conversa.</p>
+</section>
+
+<section id="alternatives">
+<h2>Por que criar versões da mesma especificação?</h2>
+<div class="review-sketch">
+<div>
+<p>As decisões em aberto permitem soluções diferentes. Para compará-las, o Kimjang <a href="outputs.html">guarda cada versão separadamente em <code>outputs/</code></a>.</p>
+<p id="test">Use os mesmos dados em cada versão e confira se os resultados são os esperados. Se as duas passarem no teste, experimente ambas e veja qual prefere.</p>
+</div>
+<img src="../assets/intro/review.webp" width="840" height="560" alt="O desenvolvedor compara duas versões e anota quais comportamentos devem ser mantidos.">
+</div>
+<p>Continue na versão que preferir. Decida o que manter e o agente usará o <a href="installation.html#skills">Kimjang Skill</a> para atualizar a especificação que orientará a próxima versão.</p>
+</section>
+<div class="inspiration" role="note" id="inspiration-title">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21 3.5 12.4A5.7 5.7 0 0 1 12 4.8a5.7 5.7 0 0 1 8.5 7.6Z"/></svg>
+<p>O Kimjang nasceu da inspiração em <a href="https://cucumber.io/docs/" target="_blank" rel="noopener noreferrer">Cucumber</a> e <a href="https://cucumber.io/docs/gherkin/reference/" target="_blank" rel="noopener noreferrer">Gherkin</a>.</p>
+</div>
+</article>
+<!-- pager -->
+<div class="next"><a href="index.html">← Home</a><a href="installation.html">Installation →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Voltar ao topo ↑</a></div></footer>
+</body>
+</html>

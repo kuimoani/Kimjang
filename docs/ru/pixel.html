@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Пиксельный редактор · Kimjang</title>
+<meta name="description" content="Создайте инструмент для работы в браузере, предназначенный для рисования маленьких иконок. Нарисуйте линию, отмените её, а затем снова нарисуйте линию, чтобы определить, что считается одной редакцией.">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/lessons.css">
+<script defer src="assets/common.js"></script>
+<script defer src="assets/pixel.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/pixel.html">
+<link rel="alternate" hreflang="ko" href="../ko/pixel.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/pixel.html">
+<link rel="alternate" hreflang="ja" href="../ja/pixel.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/pixel.html">
+<link rel="alternate" hreflang="es" href="../es/pixel.html">
+<link rel="alternate" hreflang="ru" href="../ru/pixel.html">
+<link rel="alternate" hreflang="fr" href="../fr/pixel.html">
+<link rel="alternate" hreflang="de" href="../de/pixel.html">
+<link rel="alternate" hreflang="x-default" href="../en/pixel.html">
+</head>
+<body>
+<a href="#article" class="skip">Перейти к содержанию</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Спецификация Kimjang v0.1">v0.1</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/pixel.html">English</option><option value="ko" lang="ko" data-page="../ko/pixel.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pixel.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pixel.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pixel.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pixel.html">Español</option><option value="ru" lang="ru" data-page="../ru/pixel.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/pixel.html">Français</option><option value="de" lang="de" data-page="../de/pixel.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Содержание">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">ИИ и роль спецификации</a>
+<a href="concepts.html#iteration">Разработка и обратная связь</a>
+<a href="concepts.html#markdown-and-yaml">Markdown и YAML</a>
+<a href="concepts.html#maturity">Зрелость и проверка</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">Все примеры</a>
+<a href="tasks.html">Задачи на сегодня</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html" aria-current="page">Пиксельный редактор</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Версии в outputs/</a>
+<a href="guides.html#compare">Сравнение версий</a>
+<a href="guides.html#existing">В существующем проекте</a>
+<a href="guides.html#handoff">Продолжить в новом чате</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Структура project.yml</a>
+<a href="spec.html#maturity">Зрелость по функциям</a>
+<a href="spec.html#yaml-fields">Поля YAML</a>
+<a href="spec.html#files">Разбиение и ссылки</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay lesson">
+<div class="intro">
+<div class="tag">03　Практика</div>
+<h1>Пиксельный редактор</h1><p>Вы нарисовали непонятную линию на маленькой иконке. Следует ли удалить последнюю ячейку или всю эту линию? Чтобы воспроизвести этот различий, необходимо указать, как вы это сделали.</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Установка Kimjang Skill</h2>
+<p>Для разработки <a href="installation.html#skills">установите Kimjang Skill</a> в Codex или Claude Code и подготовьте <a href="installation.html#runtime">Node.js или Python</a> для проверки спецификации. Начните чат в пустом проекте и отправляйте запросы по порядку.</p>
+<p>Вы можете протестировать примеры на этой странице, не устанавливая ничего.</p>
+</section>
+
+<section><div class="tag">01　/　Generate · Первая версия</div>
+<h2>Можно ли вернуть исходный рисунок ластиком?</h2>
+<p>Начнём с холста, палитры и ластика. На пустом холсте стирание линии похоже на отмену действия. Сравним их на цветном рисунке.</p>
+<div class="agent-prompt">
+<blockquote>Сделай браузерный редактор иконок с сеткой 12 × 12. Хочу выбирать цвет, рисовать мышью и стирать. Добавь рисунок клубники для примера.</blockquote>
+</div>
+<div class="lab paint-first"><canvas class="gridpaint" width="360" height="360" id="first" tabindex="0" aria-label="Первый рабочий этап. Двигайтесь с помощью клавиш стрелок, а для рисования используйте клавишу Space."></canvas><div><h4>12 × 12 пикселей</h4>
+<p>Выберите синий цвет, нарисуйте линию через красную часть клубники, а затем снимите эту линию.</p>
+<div class="ink-palette" id="colors1"></div><div class="actions"><button class="clear" id="blank">Чистый холст</button><button class="clear" id="berry">Загрузить клубнику</button></div>
+<p class="note">Используя клавиатуру, двигайтесь с помощью стрелок, а также нажимайте клавишу Space, чтобы рисовать одну ячейку.</p></div></div>
+<p>Удаление синей линии также означает удаление и оригинального красного цвета. Нам нужно использовать функцию <strong>Отмена</strong>, чтобы вернуть предыдущие цвета.</p></section>
+<section><div class="tag">02　/　Evolve · Улучшение версии</div><h2>Сколько необходимо отменить?</h2>
+<p>Обе политики дают одинаковый результат, если вы рисуете одну ячейку. Удерживайте кнопку мыши и рисуйте пять ячеек за один раз, чтобы увидеть разницу.</p>
+<div class="agent-prompt">
+<blockquote>Добавь отмену и повтор действий. В одной версии отменяй по клетке, в другой — по штриху. Хочу сравнить результат после синей линии поверх пяти красных клеток.</blockquote>
+</div>
+<p>Пока что в файле <code>History</code> указано лишь необходимость использования функций отмены и повторной выполнения операций. Мы решим, какую единицу изменений использовать, после того, как протестируем обе версии.</p>
+<div class="code"><div>project.yml · Первоначальные спецификации<button data-copy>Копировать</button></div><pre id="base">project: Pixel Paint
+desc: Draw a small icon on a 12 by 12 grid in a browser.
+features:
+  - name: Drawing
+    rules:
+      - Drag to color cells or erase them.
+  - name: History
+    desc: Undo an edit and redo it.</pre></div>
+<div class="lab">
+<div class="labhead"><b>Изменять обе версии одинаково</b><button class="clear" id="import">Взять рисунок выше</button></div>
+<p>Мы нарисовали синюю линию над пятью красными клетками за один шаг. Нажмите кнопку <strong>Отмена</strong>. Рисование на любой из полос изменяет обе полосы одновременно.</p>
+<div class="ink-palette" id="colors2"></div>
+<div class="pair canvases">
+<div><h4>A · Клетка</h4><canvas class="gridpaint" width="360" height="360" id="cells" tabindex="0" aria-label="Операция “undo” выполняется по одной клетке за раз. Двигайтесь с помощью клавиш стрелок, а для рисования используйте клавишу Space."></canvas></div>
+<div><h4>B · Штрих</h4><canvas class="gridpaint" width="360" height="360" id="stroke" tabindex="0" aria-label="Отмена по одному штриху. Стрелки перемещают курсор, пробел закрашивает клетку."></canvas></div></div>
+<div class="actions"><button id="undo" class="button">↶ Undo</button><button id="redo" class="capture">↷ Redo</button><button id="sample" class="clear">Верните в исходное состояние пять ячеек.</button></div>
+<output class="result" id="edits" aria-live="polite"></output></div>
+<p>Только последняя ячейка в A окрашена в красный цвет. Все пять ячеек в B также окрашены в красный цвет. Теперь необходимо нарисовать еще одну ячейку сразу после действия „Отмена“. Ни одна из версий не позволяет повторно выполнить предыдущую операцию редактирования.</p></section>
+<section><div class="tag">03　/　Capture · Обновление спецификации</div><h2>Почему мы не можем протестировать функцию отмены только на готовом изображении?</h2>
+<p>Один штрих через пять клеток выглядит так же, как пять отдельных щелчков. При отмене одного штриха в первом случае восстановятся пять клеток, во втором — одна. Штрих начинается при нажатии кнопки мыши и заканчивается при отпускании.</p>
+<p>Выберите единицу отмены и посмотрите, как в спецификации связаны <strong>исходное состояние, последовательность действий и ожидаемый результат</strong>.</p>
+<div class="actions"><button class="capture" data-pick="cell">A · Клетка</button><button class="capture" data-pick="stroke">B · Штрих</button><button class="clear" data-pick="">Решить позже</button></div>
+<div class="agent-prompt"><blockquote id="decision-request"></blockquote></div>
+<div class="code"><div>project.yml · История изменений<button data-copy>Копировать</button></div><pre id="updated"></pre></div>
+<h3>Начните с той же картинки и измените последовательность элементов.</h3>
+<p>Первый тест подсчитывает красные клетки, восстановленные Undo. Следующие два сравнивают Redo сразу после Undo с Redo после нового редактирования.</p>
+<div class="checklist" id="checks" aria-live="polite"></div>
+<p>Функция “Поддержка отмены” описывает оба варианта. Указание длины линии и цветов для восстановления позволяет повторять одни и те же тесты даже после изменения логики работы программы.</p></section>
+
+</article>
+<!-- pager -->
+<div class="next"><a href="sky.html">← Flappy Cat</a><a href="grove.html">Sprout Guard →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Наверх ↑</a></div></footer>
+</body>
+</html>

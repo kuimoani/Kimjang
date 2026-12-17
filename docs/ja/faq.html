@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>FAQs · Kimjang</title>
+<meta name="description" content="インストール、仕様、以前のバージョン、および検証に関する回答。">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/faq.html">
+<link rel="alternate" hreflang="ko" href="../ko/faq.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/faq.html">
+<link rel="alternate" hreflang="ja" href="../ja/faq.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/faq.html">
+<link rel="alternate" hreflang="es" href="../es/faq.html">
+<link rel="alternate" hreflang="ru" href="../ru/faq.html">
+<link rel="alternate" hreflang="fr" href="../fr/faq.html">
+<link rel="alternate" hreflang="de" href="../de/faq.html">
+<link rel="alternate" hreflang="x-default" href="../en/faq.html">
+</head>
+<body>
+<a href="#article" class="skip">本文に移動</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang 仕様 v0.1">v0.1</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/faq.html">English</option><option value="ko" lang="ko" data-page="../ko/faq.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/faq.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/faq.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/faq.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/faq.html">Español</option><option value="ru" lang="ru" data-page="../ru/faq.html">Русский</option><option value="fr" lang="fr" data-page="../fr/faq.html">Français</option><option value="de" lang="de" data-page="../de/faq.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="ドキュメントの目次">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI コーディングと仕様の役割</a>
+<a href="concepts.html#iteration">段階的な開発とフィードバック</a>
+<a href="concepts.html#markdown-and-yaml">Markdown と YAML</a>
+<a href="concepts.html#maturity">仕様の成熟度と実装の検証</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">すべての例</a>
+<a href="tasks.html">今日のタスク</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">ピクセルペイント</a>
+<a href="grove.html">新芽のサバイバル</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">outputs/ でのバージョン管理</a>
+<a href="guides.html#compare">バージョンを比較する</a>
+<a href="guides.html#existing">既存のプロジェクトに導入する</a>
+<a href="guides.html#handoff">新しいチャットで作業を続ける</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">project.yml の構成</a>
+<a href="spec.html#maturity">機能ごとの仕様の成熟度</a>
+<a href="spec.html#yaml-fields">YAML フィールド一覧</a>
+<a href="spec.html#files">ファイルの分割と参照</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html" aria-current="page">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay">
+<div class="intro"><h1>よくある質問</h1>
+</div>
+
+<section id="setup"><h2>インストールと、初回の使用方法</h2>
+<h3>なぜ、私のエージェントはSkillを見つけることができないのでしょうか？</h3>
+<p><a href="installation.html#skills">インストール先</a>の直下に <code>kimjang/SKILL.md</code> があることを確認してください。<code>kimjang/kimjang/</code> のように二重に配置しないでください。確認後、プロジェクトで新しいチャットを開きます。</p>
+<h3>Node.jsとPythonの両方が必要ですか？</h3>
+<p>どちらか一方で十分です。Node.js 20 以降ならそのまま使えます。Python 3.10 以降は<a href="installation.html#runtime">必要なパッケージ</a>を入れてください。</p>
+<h3>YAMLを先に学ぶべきかどうか、考えてみましょう。</h3>
+<p>まず、その機能について説明してください。エージェントが仕様を記述する際には、将来のビルドで保持すべき内容を正確に記録しているかを確認してください。<a href="quickstart.html#capture">Quickstartでの「Capture」ステップ</a>は、選択した内容がYAMLにどのように反映されるかを示しています。</p></section>
+<section><h2>開発および検証</h2>
+<h3>なぜ、同じ仕様で作られたビルドが異なるのか？</h3>
+<p>この仕様では、共通の振る舞いが定義されています。エージェントは、未決定の詳細を異なる方法で処理することができます。もし違いがある場合は、適用可能なルールを探してください。もしルールが存在する場合は、同じ条件の下で各ビルドをテストしてください。</p>
+<h3>コードを変更するたびに、仕様を修正する必要がありますか？</h3>
+<p>既存のルールを満たすためにバグを修正する場合、仕様はそのまま保持されます。望ましい動作が変わった場合は、エージェントにそのことを伝えます。Kimjang Skillが、その機能のルールやテストケースを共に更新する手助けをします。</p>
+<h3>あるバージョンを選ぶことで、すべての詳細が要件になるのでしょうか？</h3>
+<p>ご選択された内容が、今後の作業の出発点となります。保持したい動作のみを仕様に含めます。もし不明な点がある場合は、エージェントが尋ねます。<a href="concepts.html#workflow">進化し、捕獲する</a></p>
+<h3>スペックを更新する際に、古いバージョンが変わるのでしょうか？</h3>
+<p>古いバージョンはそのまま残ります。改善したいバージョンを指定してください。変更なしで比較する場合は、「コードや仕様はそのままにして、検証結果のみを報告してください」と言ってください。</p>
+<h3>なぜ、kjlintが通過した後でもアプリにバグが残るのでしょうか？</h3>
+<p><a href="tools.html#lint"><code>kjlint</code></a>は、YAMLの構造や要求される成熟度の目標をチェックします。アプリを実行し、実際の動作と期待値を比較してください。<code>NOT TESTED</code>という表示は、チェックが実行できなかったり、結果が確認できなかったことを意味します。</p></section>
+</article>
+<!-- pager -->
+<div class="next"><a href="kjlint.html">← CLI Reference</a><a href="index.html">Home →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">先頭へ ↑</a></div></footer>
+</body>
+</html>

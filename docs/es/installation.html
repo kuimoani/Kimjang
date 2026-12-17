@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Installation · Kimjang</title>
+<meta name="description" content="Instala Kimjang Skill en Codex y Claude Code.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/installation.html">
+<link rel="alternate" hreflang="ko" href="../ko/installation.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/installation.html">
+<link rel="alternate" hreflang="ja" href="../ja/installation.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/installation.html">
+<link rel="alternate" hreflang="es" href="../es/installation.html">
+<link rel="alternate" hreflang="ru" href="../ru/installation.html">
+<link rel="alternate" hreflang="fr" href="../fr/installation.html">
+<link rel="alternate" hreflang="de" href="../de/installation.html">
+<link rel="alternate" hreflang="x-default" href="../en/installation.html">
+</head>
+<body>
+<a href="#article" class="skip">Saltar al contenido</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Especificación de Kimjang v0.1">v0.1</a></div><nav aria-label="Menú principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html" aria-current="page">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Elegir idioma"><option value="en" lang="en" data-page="../en/installation.html">English</option><option value="ko" lang="ko" data-page="../ko/installation.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/installation.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/installation.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/installation.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/installation.html" selected>Español</option><option value="ru" lang="ru" data-page="../ru/installation.html">Русский</option><option value="fr" lang="fr" data-page="../fr/installation.html">Français</option><option value="de" lang="de" data-page="../de/installation.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Índice">
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html" aria-current="page">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">IA y especificaciones</a>
+<a href="concepts.html#iteration">Desarrollo incremental</a>
+<a href="concepts.html#markdown-and-yaml">Markdown y YAML</a>
+<a href="concepts.html#maturity">Madurez y verificación</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">Todos los ejemplos</a>
+<a href="tasks.html">Tareas de hoy</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Editor de píxeles</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Versiones en outputs/</a>
+<a href="guides.html#compare">Comparar versiones</a>
+<a href="guides.html#existing">Usar en un proyecto existente</a>
+<a href="guides.html#handoff">Continuar en otro chat</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Estructura de project.yml</a>
+<a href="spec.html#maturity">Madurez por función</a>
+<a href="spec.html#yaml-fields">Campos de YAML</a>
+<a href="spec.html#files">Archivos y referencias</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay">
+<div class="intro"><h1>Instalar Kimjang Skill</h1>
+<p>Con Kimjang Skill no tienes que explicar en cada chat cómo redactar y verificar la especificación. Incluye las instrucciones y el linter. Instálalo una vez y pide al agente lo que necesitas como de costumbre.</p></div>
+<section id="skills">
+<h2>1. Elige el agente y la carpeta de instalación</h2>
+<p>Elige tu carpeta personal (<code>~</code>) para todos los proyectos o la raíz del proyecto (<code>./</code>) para compartir la versión con tu equipo. Extrae allí el ZIP de tu agente.</p>
+<div class="pair installs">
+<div class="surface"><h3>Codex</h3>
+<a class="button" href="../assets/kimjang-codex.zip" download>Descargar para Codex <span>↓</span></a>
+<dl class="install-paths">
+<dt>Todos los proyectos</dt><dd><code>~/.agents/skills/</code></dd>
+<dt>Solo este proyecto</dt><dd><code>./.agents/skills/</code></dd>
+</dl>
+<p>Modelo recomendado　<strong>GPT 6 Sol (low) o superior</strong></p></div>
+<div class="surface"><h3>Claude Code</h3>
+<a class="button" href="../assets/kimjang-claude-code.zip" download>Descargar para Claude Code <span>↓</span></a>
+<dl class="install-paths">
+<dt>Todos los proyectos</dt><dd><code>~/.claude/skills/</code></dd>
+<dt>Solo este proyecto</dt><dd><code>./.claude/skills/</code></dd>
+</dl>
+<p>Modelo recomendado　<strong>Sonnet 5.5 (low) o superior</strong></p></div>
+</div>
+<p class="note">Comprueba que <code>kimjang/SKILL.md</code> esté directamente en la carpeta elegida. Para compartir la instalación del proyecto con tu equipo, incluye la carpeta <code>kimjang/</code> en un commit de Git.</p>
+</section><section id="runtime"><h2>2. Comprueba el entorno de ejecución</h2>
+<p>El linter necesita uno de los siguientes entornos. Si ya tienes uno, comprueba la versión. El Skill no instala estos entornos automáticamente.</p>
+<ul class="runtimes">
+<li>Con <strong>Node.js 20 o posterior</strong> no necesitas instalar paquetes npm adicionales.</li>
+<li>Con <strong>Python 3.10 o posterior</strong>, ejecuta el siguiente comando para instalar PyYAML y jsonschema.</li>
+</ul>
+<div class="code"><div>Para Python, ejecuta este comando desde la carpeta kimjang/ que extrajiste.<button data-copy>Copiar</button></div><pre>python -m pip install -r scripts/requirements.txt</pre></div>
+</section>
+<section><h2>3. Invoca el Skill en un chat nuevo</h2>
+<p>Abre un chat en la carpeta del proyecto y envía el siguiente mensaje. Prueba el bloc de notas y busca <code>project.yml</code> en la raíz. <a href="quickstart.html#generate">Sigue el proceso en Quickstart</a>.</p>
+<div class="agent-prompt"><blockquote>Crea un bloc de notas sencillo que pueda usar en el navegador.</blockquote></div>
+<p>Si no aparece el Skill, <a href="faq.html#setup">revisa las carpetas de instalación y del chat</a>.</p></section>
+</article>
+<!-- pager -->
+<div class="next"><a href="introduction.html">← Introduction</a><a href="quickstart.html">Quickstart →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Volver arriba ↑</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>幼苗生存战 · Kimjang</title>
+<meta name="description" content="在单屏浏览器游戏中存活 30 秒。收集宝石，并比较两种升级方案在不同敌人数量下的效果。">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/lessons.css">
+<script defer src="assets/common.js"></script>
+<script defer src="assets/grove.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/grove.html">
+<link rel="alternate" hreflang="ko" href="../ko/grove.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/grove.html">
+<link rel="alternate" hreflang="ja" href="../ja/grove.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/grove.html">
+<link rel="alternate" hreflang="es" href="../es/grove.html">
+<link rel="alternate" hreflang="ru" href="../ru/grove.html">
+<link rel="alternate" hreflang="fr" href="../fr/grove.html">
+<link rel="alternate" hreflang="de" href="../de/grove.html">
+<link rel="alternate" hreflang="x-default" href="../en/grove.html">
+</head>
+<body>
+<a href="#article" class="skip">跳到正文</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang 规范 v0.1">v0.1</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/grove.html">English</option><option value="ko" lang="ko" data-page="../ko/grove.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/grove.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/grove.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/grove.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/grove.html">Español</option><option value="ru" lang="ru" data-page="../ru/grove.html">Русский</option><option value="fr" lang="fr" data-page="../fr/grove.html">Français</option><option value="de" lang="de" data-page="../de/grove.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="文档目录">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI 编程与规范的作用</a>
+<a href="concepts.html#iteration">增量开发与反馈</a>
+<a href="concepts.html#markdown-and-yaml">Markdown 与 YAML</a>
+<a href="concepts.html#maturity">规范成熟度与实现验证</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">全部示例</a>
+<a href="tasks.html">今日待办</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">像素画板</a>
+<a href="grove.html" aria-current="page">幼苗生存战</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">在 outputs/ 中管理版本</a>
+<a href="guides.html#compare">比较多个版本</a>
+<a href="guides.html#existing">在现有项目中使用 Kimjang</a>
+<a href="guides.html#handoff">在新对话中继续开发</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">project.yml 的结构</a>
+<a href="spec.html#maturity">各功能的规范成熟度</a>
+<a href="spec.html#yaml-fields">YAML 字段说明</a>
+<a href="spec.html#files">拆分和引用文件</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay lesson">
+<div class="intro">
+<div class="tag">04　进阶</div>
+<h1>幼苗生存战</h1><p>控制幼苗躲开黑影，坚持 30 秒。第二局坚持得更久，是因为强化更有效，还是因为闪避更熟练了？先玩一玩，再单独比较攻击效果。</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>安装 Kimjang Skill</h2>
+<p>要自己开发，请在 Codex 或 Claude Code 中<a href="installation.html#skills">安装 Kimjang Skill</a>，并准备 <a href="installation.html#runtime">Node.js 或 Python</a> 检查规范。在空项目中新建对话，依次发送以下请求。</p>
+<p>您可以尝试使用本页面上的示例，而无需安装任何软件。</p>
+</section>
+
+<section><div class="tag">01　/　Generate · 做出第一版</div>
+<h2>你能否仅仅通过移动自己就能在 30 秒内存活下来呢？</h2>
+<p>让幼苗自动攻击，先专心躲开敌人。留意什么时候开始觉得攻击力不够。</p>
+<div class="agent-prompt">
+<blockquote>做个浏览器游戏，让我控制幼苗躲开黑影，坚持 30 秒。我只控制移动，幼苗会自动攻击最近的敌人。</blockquote>
+</div>
+<p>开局有五颗心。每次碰撞损失一颗。看清黑影靠近的方向，往空旷处移动。</p>
+<div class="lab grove" id="basic">
+<div class="labhead"><b>基础版</b><span class="score"></span></div>
+<div class="arena">
+<canvas tabindex="0" width="1440" height="800" aria-label="基础游戏。使用箭头键或 WASD 键进行移动，使用空格键暂停游戏。"></canvas>
+<div class="decision" role="group" aria-label="请选择升级方案。" hidden>
+<strong>宝石集齐了！请选择强化</strong>
+<div><button data-up="fast">提高攻速<span></span></button><button data-up="extra">多目标攻击<span></span></button></div>
+</div></div>
+<div class="actions"><button class="button toggle">开始游戏</button><button class="clear restart">重新开始</button><span class="stats"></span></div>
+<p>可以使用箭头键或 WASD 键来移动。你也可以按住鼠标按钮来向指针所在的方向移动。</p>
+</div>
+<p>随着时间的推移，敌人出现的频率会越来越高，但“芽”仍然每0.8秒攻击一个敌人。空间越来越拥挤了。如果击败敌人也能让“芽”变得更强大呢？</p></section>
+<section><div class="tag">02　/　Evolve · 改进现有版本</div>
+<h2>收集宝石以升级你的攻击手段</h2>
+<p><code>Survival</code>描述了移动、自动攻击以及时间限制。而<code>Upgrades</code>目前只有一个目标：利用敌人掉落的小宝石来提升攻击能力。</p>
+<div class="code"><div>project.yml · 初始规范<button data-copy>复制</button></div><pre id="base">project: Sprout Guard
+desc: Survive a swarm of shadows in a single-screen browser game.
+features:
+  - name: Survival
+    rules:
+      - Let the player move while the sprout automatically attacks nearby enemies.
+      - Survive for 30 seconds without losing all health.
+  - name: Upgrades
+    desc: Collect gems dropped by defeated enemies to improve attacks.</pre></div>
+<div class="agent-prompt">
+<blockquote>保留第一版，再做一版让敌人掉落宝石。集齐宝石时暂停游戏，让我选择提高攻速或同时攻击多个敌人。选完从暂停处继续。</blockquote>
+</div>
+<p>靠近那些青绿色宝石，以便收集它们。当你收集到三个时，升级菜单就会打开。请稍等片刻。计时器和敌人的位置是否会保持不动呢？</p>
+<div class="lab grove" id="enhanced">
+<div class="labhead"><b>强化版</b><span class="score"></span></div>
+<div class="arena">
+<canvas tabindex="0" width="1440" height="800" aria-label="升级后的游戏。可以使用箭头键或 WASD 键来移动，使用空格键来暂停游戏。"></canvas>
+<div class="decision" role="group" aria-label="请选择升级方案。" hidden>
+<strong>宝石集齐了！请选择强化</strong>
+<div><button data-up="fast">提高攻速<span></span></button><button data-up="extra">多目标攻击<span></span></button></div>
+</div></div>
+<div class="actions"><button class="button toggle">开始游戏</button><button class="clear restart">重新开始</button><span class="stats"></span></div>
+<p>在第一次运行时，选择更快的攻击方式；在接下来的运行中，则可以选择多个目标。第二次升级需要花费六颗宝石。</p>
+</div>
+<p>哪次通关的时间更长呢？也许在第二次尝试时，你能够更顺利地避开障碍物，或者更快地收集到宝石。仅仅两次通关并不能完全反映升级带来的效果。</p></section>
+<section><div class="tag">03　/　Verify · 在相同条件下比较</div>
+<h2>更快的攻击方式，还是更多的目标？</h2>
+<p>单独运行攻击逻辑，以消除移动和拾取时间的影响。给这两种升级相同的处理时间，只是每次攻击时可使用的敌人数量有所不同。</p>
+<div class="agent-prompt"><blockquote>用游戏的攻击逻辑比较两种强化。提高攻速后每 0.6 秒攻击 1 个敌人，同时攻击则每 0.8 秒最多攻击 2 个。等一个完整间隔再发动第一次攻击。每次有 1 个敌人和每次有 2 个敌人时，分别算算到 2.4 秒为止能击败多少敌人。</blockquote></div>
+<p>为什么是 2.4 秒呢？因为这是第一次，两个攻击周期同时发生。再加上最后一次攻击，那么就有四次攻击机会，而针对多个目标的情况则会有三次攻击机会。</p>
+<div class="lab grove-compare">
+<div class="labhead"><b>每次攻击时可攻击的敌人数量</b></div>
+<div class="actions"><button class="capture" data-count="1">每次 1 个</button><button class="capture" data-count="2">每次 2 个</button></div>
+<p>在每次攻击之前，重新计算敌人数。每个星星代表一个被击败的敌人。</p>
+<div class="timing" id="fast"><span>提高攻速</span><div class="lane"></div><b></b></div>
+<div class="timing" id="extra"><span>多目标攻击</span><div class="lane"></div><b></b></div>
+<div class="timing"><span></span><div class="ticks"><span>0 s</span><span>1.2 s</span><span>2.4 s</span></div></div>
+<output class="result" id="insight"></output></div>
+</section>
+<section><div class="tag">04　/　Capture &amp; Verify · 记录并测试</div>
+<h2>在您进行选择时，应该暂停什么？</h2>
+<p>每次只有一个敌人时，提高攻速更有利。每次有两个敌人时，同时攻击更有利。两种强化都保留，攻击间隔和所需宝石数还可以继续调整。</p>
+<p>有一个决定是明确的。如果生存计时器继续运行，你可以通过在菜单中等待来获胜。如果敌人移动，你可以在选择过程中承受伤害。那么，究竟有什么东西需要停止，才能避免这两种情况的发生呢？</p>
+<div class="agent-prompt">
+<blockquote>保留两种强化。同一次攻击不能命中同一个敌人两次。检查一下，选择强化期间角色移动、敌人移动、自动攻击和计时都要暂停，选完立即恢复。</blockquote>
+</div>
+<div class="code"><div>project.yml · 升级和暂停行为<button data-copy>复制</button></div><pre id="updated"></pre></div>
+<h3>区分通用规则和当前参数下的测试结果</h3>
+<p>该测试会收集最后一颗宝石，并尝试使用游戏代码在兩秒內移动。前兩行代码用于检查暂停和恢复操作。最后兩行代码则用于统计在当前攻击间隔内所击杀的敌人数量。</p>
+<div class="checklist" id="checks"></div>
+<p>改变这些间隔意味着需要重新计算预期的击杀数。在做出选择时暂停的规则仍然适用。</p></section>
+
+</article>
+<!-- pager -->
+<div class="next"><a href="pixel.html">← 像素画板</a><a href="outputs.html">在 outputs/ 中管理版本 →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">返回顶部 ↑</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Specification · Kimjang</title>
+<meta name="description" content="So strukturiert project.yml Funktionen, Reifegrade, Felder und Dateiverweise.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/spec.html">
+<link rel="alternate" hreflang="ko" href="../ko/spec.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/spec.html">
+<link rel="alternate" hreflang="ja" href="../ja/spec.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/spec.html">
+<link rel="alternate" hreflang="es" href="../es/spec.html">
+<link rel="alternate" hreflang="ru" href="../ru/spec.html">
+<link rel="alternate" hreflang="fr" href="../fr/spec.html">
+<link rel="alternate" hreflang="de" href="../de/spec.html">
+<link rel="alternate" hreflang="x-default" href="../en/spec.html">
+</head>
+<body>
+<a href="#article" class="skip">Zum Inhalt</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang-Spezifikation v0.1">v0.1</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/spec.html">English</option><option value="ko" lang="ko" data-page="../ko/spec.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html">Français</option><option value="de" lang="de" data-page="../de/spec.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Inhalt">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">KI und Spezifikation</a>
+<a href="concepts.html#iteration">Inkrementelle Entwicklung</a>
+<a href="concepts.html#markdown-and-yaml">Markdown und YAML</a>
+<a href="concepts.html#maturity">Reifegrad und Prüfung</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">Alle Beispiele</a>
+<a href="tasks.html">Heutige Aufgaben</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Pixeleditor</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Versionen in outputs/</a>
+<a href="guides.html#compare">Versionen vergleichen</a>
+<a href="guides.html#existing">In bestehenden Projekten</a>
+<a href="guides.html#handoff">Im neuen Chat fortfahren</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="#structure">Aufbau von project.yml</a>
+<a href="#maturity">Reifegrad pro Funktion</a>
+<a href="#yaml-fields">YAML-Felder</a>
+<a href="#files">Dateien und Verweise</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay">
+<div id="structure" class="intro"><h1>Aufbau von project.yml</h1>
+<p>Menschen und Agenten bearbeiten die Anforderungen gemeinsam in der Datei <code>project.yml</code>. Lassen Sie uns einen Charakterzähler für eine kurze Biografie erstellen und folgen wir einem Request, wie er sich zu Regeln und Testfällen entwickelt.</p></div>
+<section><h2>Brauchen wir alle Felder bereits im Voraus?</h2>
+<p>Führen Sie die <a href="installation.html#skills">Kimjang-Fähigkeit</a> aus und beschreiben Sie die Funktion. Falls Sie noch nicht entschieden haben, wie Sie die Anzahl der Zeichen berechnen sollen, beginnen Sie einfach mit einem Ziel in <code>desc</code>.</p>
+<div class="agent-prompt"><blockquote>Erstellen Sie eine Webapp, die die Zeichen zählt, während ich meine Biografie eingebe.</blockquote></div>
+<div class="code"><div>project.yml<button data-copy>Kopieren</button></div><pre>desc: Count characters as I type my bio.</pre></div></section>
+<section id="maturity"><h2>Die Reifegrad variiert je nach Funktion.</h2>
+<p><strong>Spezifikationsreife</strong> zeigt an, wie genau eine Funktion beschrieben wurde. Man mag zwar wissen, wie man Zeichenzahl berechnet, aber man versucht immer noch, Nutzern Warnungen vor einem Limit zu geben.</p>
+<p>Ein <strong>Level</strong> beschreibt die Reifegradierung. Der <a href="concepts.html#maturity">kjlint-Spezifikationsprüfer</a> bewertet die Regeln und Fälle jeder Funktion. Sie können zu jedem Reifegrad beginnen, um weiterzuarbeiten.</p>
+<h3>Level 0 · Funktion benennen</h3>
+<p>Die Beschreibung allein definiert noch keine Funktion. Mit Count characters unter <code>features</code> beginnt sie auf Level 0.</p>
+<div class="code"><div>project.yml</div><pre>project: Character counter
+desc: Count characters as I type my bio.
+features:
+  - name: Count characters</pre></div>
+<p>Die erste Version zählt in „A B“ zwei Zeichen. Die Zielseite zählt auch das Leerzeichen und zeigt daher 3 an.</p>
+<h3>Level 1 · Regel ergänzen</h3>
+<p>„Jeden Raum als einen einzigen Zeichen zu zählen.“ Die Anfrage ist klar, daher fügt der Agent eine Regel zur Funktion hinzu und bereitet die Implementierung vor.</p>
+<div class="code"><div>Zählen Sie die Zeichen in der Liste der Funktionen.</div><pre>  - name: Count characters
+    rules:
+      - Count each space as one character.</pre></div>
+<h3>Level 2 · Fall oder Beispiel ergänzen</h3>
+<p>Bitten Sie die KI, „A B“ stets auf 3 Zeichen zu prüfen. So fällt der Fehler später wieder auf. Der Fall steht unter <code>cases</code> auf derselben Ebene wie <code>rules</code>.</p>
+<div class="code"><div>Fügen Sie die Anzahl der Zeichen hinzu.</div><pre>    cases:
+      - name: Space between two letters
+        given: The field is empty.
+        when: Type “A B”.
+        then: The count is 3.</pre></div>
+<p>Regeln und mindestens ein vollständiger Fall oder ein Beispiel ergeben Level 2. Zeilenumbrüche und Emojis bleiben offen.</p>
+<p>Die KI prüft die Struktur mit <code>kjlint</code> und testet in der App, ob „A B“ den Wert 3 ergibt.</p>
+</section>
+<section><h2>Mehrere Funktionen in einem einzigen Dateien verwalten</h2>
+<p>Die Zählung erreicht Level 2. Zurücksetzen hat nur eine Regel (Level 1), die Warnung nur einen Namen (Level 0). Das Feld <code>level</code> entfällt.</p>
+<div class="code"><div>Vollständige project.yml <button data-copy>Kopieren</button></div><pre id="full">project: Character counter
+desc: Count characters as I type my bio.
+features:
+  - name: Count characters
+    rules:
+      - Count each space as one character.
+    cases:
+      - name: Space between two letters
+        given: The field is empty.
+        when: Type “A B”.
+        then: The count is 3.
+  - name: Reset input
+    rules:
+      - Reset clears the field and sets the count to zero.
+  - name: Character limit warning</pre></div>
+<p>Verwenden Sie die <code>cases</code>-Elemente, um zu beschreiben, was die Benutzer tun. Für die Eingabewerte und Rückgabewerte einer Funktion können die <code>examples</code>-Elemente einfacher sein. Sie müssen jeden Bedingungsfall nur einmal aufzeichnen.</p>
+<div class="code"><div>Das gleiche Verhalten wie in einem Eingabe/Ausgabe-Beispiel.</div><pre>    examples:
+      - input: "A B"
+        expected: 3</pre></div>
+<p>Ein benannter Fall ist gültig. Vollständig wird er mit <code>given</code>, <code>when</code> und <code>then</code>. Ohne eigene Regeln bleibt die Funktion trotz Fällen und gemeinsamen Regeln auf Level 0.</p>
+</section>
+<section id="yaml-fields"><h2>YAML-Felder</h2>
+<p>Beim Überprüfen einer Änderung sollte darauf geachtet werden, dass das Verhalten in den <code>rules</code> konstant bleibt. Würde eine Überprüfung in den <code>cases</code> oder <code>examples</code> fehlschlagen, wenn diese Funktionen nicht mehr vorhanden wären?</p>
+<p>Verwenden Sie die untenstehenden englischen Schlüssel und schreiben Sie Beschreibungen sowie Regeln in der Sprache Ihres Teams. Speichern Sie die Datei im UTF-8-Format. Vergessen Sie leere Listen und zitieren Sie Zeichen, die als Zahlen oder Daten interpretiert werden könnten.</p>
+<dl class="lines">
+<dt>project</dt><dd>Projektname. Bitte enthalten Sie mindestens einen Oberbereich aus den Feldern <code>project</code>, <code>desc</code>, <code>rules</code> und <code>features</code>.</dd>
+<dt>desc</dt><dd>Zweck oder Kontext eines Projekts, einer Funktion, einer Regel oder eines Falles. Formeln und Pseudocode sind willkommen. Der Code in der Spezifikation läuft niemals automatisch ab.</dd>
+<dt>features</dt><dd>Liste der Funktionen. Verwenden Sie die Schlagzeile <code>features</code> zur Gruppierung kleinerer Funktionen.</dd>
+<dt>name · id</dt><dd>Funktionen und Fälle benötigen einen <code>name</code>. Verwenden Sie einen <code>id</code> nur dann, wenn Sie eine Funktion über einen Neuanfang oder eine Verschiebung hinweg verfolgen müssen.</dd>
+<dt>rules</dt><dd>Geeignete Verhaltensweisen oder Einschränkungen werden als Zeichenketten angegeben. Um eine Regel zu erklären, trennen Sie <code>text</code> und <code>desc</code> separat. Die gemeinsamen Regeln sollten einmal auf Projektebene festgelegt werden.</dd>
+<dt>cases</dt><dd>Beschreiben Sie die Anfangsbedingungen (gegeben), Aktion (wenn) und beobachtbares Ergebnis (danach). <a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">Gherkin</a> Die Szenarien.</dd>
+<dt>examples</dt><dd>Paaren Sie eine Eingabe (<code>input</code>) mit ihrem erwarteten Ergebnis (<code>expected</code>). Die tatsächlichen Ergebnisse sollten in dem Testbericht für diese Builds erhalten bleiben.</dd>
+<dt>file</dt><dd>Relativer Pfad zu einer separaten .yml-Datei für eine umfangreiche Funktion. In v0.1 experimentell.</dd>
+</dl>
+</section>
+<section id="files"><h2>Dateien und Verweise</h2>
+<p>Wenn die Zählung der Fälle andere Funktionen erschwert, soll diese Funktion einfach in eine separate Datei verlegt werden. Die Regeln und Beispiele dieser Funktion sollten weiterhin in dieser Datei erhalten bleiben. Referenzieren Sie diese Datei mit <code>name</code> und <code>file</code> – optional auch mit <code>id</code> und <code>desc</code>.</p>
+<div class="code"><div>Verweis in project.yml</div><pre>features:
+  - name: Count characters
+    id: character-count
+    file: features/count.yml</pre></div>
+<div class="code"><div>features/count.yml</div><pre>rules:
+  - Count each space as one character.
+cases:
+  - name: Space between two letters
+    given: The field is empty.
+    when: Type “A B”.
+    then: The count is 3.</pre></div>
+<p>Pfade gelten relativ zur verweisenden Datei und bleiben im Ordner von <code>project.yml</code>. Nutzen Sie die Endung <code>.yml</code> und als Trennzeichen <code>/</code>. Vermeiden Sie Zyklen.</p>
+<p>Die Eigenschaften der Kinderkategorien erben nicht automatisch die Regeln der Elterskategorie. Nur der Inhalt der jeweiligen Kategorie bestimmt deren Reifegrad.</p>
+</section>
+
+</article>
+<!-- pager -->
+<div class="next"><a href="guides.html">← Guides</a><a href="tools.html">Tools →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Nach oben ↑</a></div></footer>
+</body>
+</html>

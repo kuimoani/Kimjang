@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>kjlint CLI · Kimjang</title>
+<meta name="description" content="Flappy Cat 명세로 Python과 Node.js의 kjlint 사용법과 검사 결과를 비교합니다.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<script defer src="assets/tools.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/kjlint.html">
+<link rel="alternate" hreflang="ko" href="../ko/kjlint.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/kjlint.html">
+<link rel="alternate" hreflang="ja" href="../ja/kjlint.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/kjlint.html">
+<link rel="alternate" hreflang="es" href="../es/kjlint.html">
+<link rel="alternate" hreflang="ru" href="../ru/kjlint.html">
+<link rel="alternate" hreflang="fr" href="../fr/kjlint.html">
+<link rel="alternate" hreflang="de" href="../de/kjlint.html">
+<link rel="alternate" hreflang="x-default" href="../en/kjlint.html">
+</head>
+<body>
+<a href="#article" class="skip">본문으로 건너뛰기</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang 명세 v0.1">v0.1</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/kjlint.html">English</option><option value="ko" lang="ko" data-page="../ko/kjlint.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/kjlint.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/kjlint.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/kjlint.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/kjlint.html">Español</option><option value="ru" lang="ru" data-page="../ru/kjlint.html">Русский</option><option value="fr" lang="fr" data-page="../fr/kjlint.html">Français</option><option value="de" lang="de" data-page="../de/kjlint.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="문서 목차">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI 코딩과 명세의 역할</a>
+<a href="concepts.html#iteration">점진적 개발과 피드백</a>
+<a href="concepts.html#markdown-and-yaml">Markdown과 YAML</a>
+<a href="concepts.html#maturity">명세 성숙도와 구현 검증</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">전체 예제</a>
+<a href="tasks.html">오늘 할 일</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">픽셀 그림판</a>
+<a href="grove.html">새싹 서바이벌</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">outputs 폴더와 버전 관리</a>
+<a href="guides.html#compare">여러 버전 비교하기</a>
+<a href="guides.html#existing">기존 프로젝트에 적용하기</a>
+<a href="guides.html#handoff">새 대화에서 이어서 개발하기</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">project.yml 구조</a>
+<a href="spec.html#maturity">기능별 명세 성숙도</a>
+<a href="spec.html#yaml-fields">YAML 필드별 작성 방법</a>
+<a href="spec.html#files">파일 분리와 참조</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html" aria-current="page">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay">
+<div class="intro">
+<h1>kjlint 명령어와 실행 결과</h1>
+<p>게임의 점수 계산은 테스트 사례까지 갖췄지만 조작감은 아직 실험 중입니다. 점수 계산에만 더 엄격한 검사 기준을 적용하려면 어떻게 해야 할까요? 같은 명세를 다섯 가지 조건으로 검사해 보고 터미널과 CI에서 쓸 명령을 골라 보세요.</p></div>
+<section id="lint"><h2>Flappy Cat 명세로 검사하기</h2>
+<p><a href="sky.html#first-spec">Flappy Cat의 첫 명세</a>에서 점수(<code>Score</code>)에는 규칙과 입출력 예시가 있습니다. 상승 동작(<code>Lift</code>)에는 조작 방법만 적혀 있습니다.</p>
+
+<div class="code"><div>Flappy Cat · project.yml<button data-copy>복사</button></div><pre id="lint-spec">project: Flappy Cat
+desc: &gt;
+  A single-player game for short sessions in a desktop
+  browser. Guide a flying cat through gaps and pass
+  as many gates as possible before crashing.
+rules:
+  - Play without installation or sign-in.
+  - A collision ends the run. Allow an immediate retry.
+features:
+  - name: Score
+    rules:
+      - Award one point for each gate cleared.
+      - Reset the score to zero on retry.
+    examples:
+      - input: {gates: 3}
+        expected: 3
+  - name: Lift
+    desc: Click the game or press Space to lift the cat.</pre></div>
+<p>별도 폴더에 위 내용을 <code>project.yml</code>로 저장하세요. <a href="installation.html#skills">Kimjang Skill을 설치</a>했다면 먼저 AI에게 두 기능의 차이를 물어볼 수 있습니다.</p>
+<div class="agent-prompt"><blockquote>project.yml에서 Score와 Lift의 명세 성숙도를 각각 검사해 줘. 두 결과가 왜 다른지도 알려 줘.</blockquote></div>
+<p><strong>Level은 기능별 명세가 얼마나 구체적인지 나타내는 단계입니다.</strong> 게임의 동작은 따로 테스트합니다.</p>
+<p>규칙이 없으면 Level 0, 규칙만 있으면 Level 1입니다. 규칙에 완성된 사례나 입출력 예시가 하나 이상 있으면 Level 2입니다. <a href="spec.html#maturity">단계별 YAML 예시</a></p>
+<p><code>--feature</code>는 어떤 기능을 검사할지, <code>--target</code>은 어느 단계부터 통과시킬지 정합니다. 예를 들어 <code>--feature Score --target case</code>를 함께 쓰면 점수 계산에만 Level 2를 요구합니다. 아래 다섯 번째 실행 결과에서 확인할 수 있습니다.</p>
+<h3>터미널에서 직접 실행하려면</h3>
+<p>프로젝트 루트에서 실행하세요. 예시는 프로젝트에 설치한 Codex Skill 기준입니다. Claude Code는 <code>.agents/</code>를 <code>.claude/</code>로 바꾸고, 사용자 홈에 설치했다면 절대 경로를 쓰세요.</p>
+<div class="palette" aria-label="kjlint 출력 색상"><span class="ansi-36">Level 0 feature</span><span class="ansi-33">Level 1 rule</span><span class="ansi-35">Level 2 case</span><span class="ansi-32">PASS</span><span class="ansi-31">FAIL</span></div>
+<p class="note">기본값은 <code>--color auto</code>입니다. 색상을 끄려면 <code>--color never</code>, 파이프에서도 유지하려면 <code>--color always</code>를 사용하세요.</p>
+<div role="tablist" aria-label="kjlint 실행 환경"><button id="py" role="tab" aria-controls="commands" aria-selected="true">Python 3.10+</button><button role="tab" id="node" aria-controls="commands" aria-selected="false" tabindex="-1">Node.js 20+</button></div>
+<div id="commands" role="tabpanel" aria-labelledby="py"><div class="code"><div><span id="setup">Python 패키지 설치 · 최초 1회</span><button data-copy>복사</button></div><pre>python -m pip install -r .agents/skills/kimjang/scripts/requirements.txt</pre></div><div class="command"><h3>01　전체 명세 검사</h3><p>목표를 지정하지 않았습니다. 점수 규칙과 예시가 있는 Score는 Level 2이고, 설명만 있는 Lift는 Level 0입니다. 구조가 유효하므로 통과합니다.</p><div class="code"><div>실행 명령<button data-copy>복사</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml</pre><div class="out">실행 결과<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
+<span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
+<span class="ansi-32">PASS</span> (2 features)</pre></div></div>
+<div class="command"><h3>02　Lift만 확인</h3><p>아직 조작감을 비교하는 중이라면 이 상태로 계속 개발할 수 있습니다. 출력은 한 기능으로 좁혀도 전체 파일의 구조는 검사합니다.</p><div class="code"><div>실행 명령<button data-copy>복사</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --feature Lift</pre><div class="out">실행 결과<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
+<span class="ansi-32">PASS</span> (1 features)</pre></div></div>
+<div class="command"><h3>03　모든 기능에 Level 2 요구</h3><p>모든 기능에 규칙과 완성된 사례 또는 입출력 예시가 있어야 합니다. Lift가 조건을 충족하지 못해 종료 코드 1을 반환합니다.</p><div class="code"><div>실행 명령<button data-copy>복사</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --target case</pre><div class="out">실행 결과<span class="fail">exit 1</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
+<span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
+project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an agreed behavior to rules. Complete given, when and then or add an input/expected pair to examples.
+<span class="ansi-31">FAIL</span> (2 features)</pre></div></div>
+<div class="command"><h3>04　Lift에만 Level 2 요구</h3><p>진단에 표시된 <code>17:5</code>는 명세의 17번째 줄, 5번째 열을 가리킵니다. 상승 속도를 결정한 뒤 규칙과 하강 중 클릭 사례를 추가하면 이 목표를 충족할 수 있습니다.</p><div class="code"><div>실행 명령<button data-copy>복사</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --feature Lift --target case</pre><div class="out">실행 결과<span class="fail">exit 1</span></div><pre class="out"><span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
+project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an agreed behavior to rules. Complete given, when and then or add an input/expected pair to examples.
+<span class="ansi-31">FAIL</span> (1 features)</pre></div></div>
+<div class="command"><h3>05　Score에만 Level 2 요구</h3><p>Score에만 목표를 지정했습니다. Lift가 Level 0이어도 Score의 명세는 검사를 통과합니다. 실제 게임의 점수 계산은 별도로 확인해야 합니다.</p><div class="code"><div>실행 명령<button data-copy>복사</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --feature Score --target case</pre><div class="out">실행 결과<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
+<span class="ansi-32">PASS</span> (1 features)</pre></div></div></div>
+<h3>CI에서 종료 코드 해석하기</h3>
+<p>조작감을 실험하는 동안에도 점수 규칙과 사례는 실수로 빠지지 않게 하고 싶다면 다섯 번째 명령을 CI에 추가하세요. 프로젝트에 설치한 Skill을 Git으로 공유하고, 실행 환경에 <a href="installation.html#runtime">Node.js 또는 Python과 필요한 패키지</a>를 준비합니다.</p>
+<table class="reference-grid"><thead><tr><th scope="col">종료 코드</th><th scope="col">의미</th></tr></thead><tbody>
+<tr><td>0</td><td>명세의 구조가 유효하고 지정한 조건을 충족합니다.</td></tr>
+<tr><td>1</td><td>명세에 오류가 있거나 지정한 목표 단계에 도달하지 못했습니다.</td></tr>
+<tr><td>2</td><td>지원하지 않는 옵션이나 잘못된 목표 값을 지정했습니다.</td></tr>
+</tbody></table><p>검사 결과를 다른 프로그램에서 읽으려면 <code>--json</code>을 붙이세요. 색상 코드 없이 JSON으로 출력합니다.</p>
+</section>
+</article>
+<!-- pager -->
+<div class="next"><a href="tools.html">← Tools</a><a href="faq.html">FAQs →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">맨 위로 ↑</a></div></footer>
+</body>
+</html>

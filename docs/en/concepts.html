@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Concepts · Kimjang</title>
+<meta name="description" content="Discover requirements as you build with AI, record them in YAML, and test multiple implementations.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<script defer src="assets/common.js"></script>
+
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/concepts.html">
+<link rel="alternate" hreflang="ko" href="../ko/concepts.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/concepts.html">
+<link rel="alternate" hreflang="ja" href="../ja/concepts.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/concepts.html">
+<link rel="alternate" hreflang="es" href="../es/concepts.html">
+<link rel="alternate" hreflang="ru" href="../ru/concepts.html">
+<link rel="alternate" hreflang="fr" href="../fr/concepts.html">
+<link rel="alternate" hreflang="de" href="../de/concepts.html">
+<link rel="alternate" hreflang="x-default" href="../en/concepts.html">
+</head>
+<body>
+<a href="#article" class="skip">Skip to content</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang specification v0.1">v0.1</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="../en/concepts.html" selected>English</option><option value="ko" lang="ko" data-page="../ko/concepts.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/concepts.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/concepts.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/concepts.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/concepts.html">Español</option><option value="ru" lang="ru" data-page="../ru/concepts.html">Русский</option><option value="fr" lang="fr" data-page="../fr/concepts.html">Français</option><option value="de" lang="de" data-page="../de/concepts.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Documentation contents">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="#context">AI coding and specifications</a>
+<a href="#iteration">Incremental development and feedback</a>
+<a href="#markdown-and-yaml">Markdown and YAML</a>
+<a href="#maturity">Maturity and verification</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">All examples</a>
+<a href="tasks.html">Today&#x27;s tasks</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Pixel Paint</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Managing versions in outputs/</a>
+<a href="guides.html#compare">Compare versions</a>
+<a href="guides.html#existing">Adopt Kimjang in an existing project</a>
+<a href="guides.html#handoff">Continue in a new chat</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Structure of project.yml</a>
+<a href="spec.html#maturity">Maturity by feature</a>
+<a href="spec.html#yaml-fields">YAML field reference</a>
+<a href="spec.html#files">Split and reference files</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="manuscript">
+<h1 class="visually-hidden">How Kimjang works</h1>
+<section class="unit" id="context" data-toc="AI coding and specifications">
+<div class="locator"><span>01</span> AI coding and specifications</div>
+<h2>Why do we keep repeating ourselves in new chats?</h2>
+<div class="prose">
+<p>An agent can read the code in a new chat and see what it does. The code alone rarely tells it which behaviors the team agreed to keep and which were just experiments.</p>
+<p>Even with <a target="_blank" rel="noopener noreferrer" href="https://github.com/github/spec-kit/blob/main/spec-driven.md">spec-driven development (SDD)</a>, people and agents can lose track of requirements when plans and feature documents disagree and the final decision lives only in chat.</p>
+<p id="source">Kimjang records agreed behavior by feature in <code>project.yml</code>. This YAML specification is the <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Single_source_of_truth">single source of truth (SSOT)</a> for requirements.</p>
+<figure><img src="assets/requirements.svg" width="800" height="270" alt="Decisions from chats and planning documents go into project.yml. Both A and B face the same tests."></figure>
+<h3>Code is disposable</h3>
+<p>Once the specification defines the behavior and how to test it, even a complete rewrite can face the same tests. <a href="outputs.html">Keep builds separate under <code>outputs/</code></a> and you can continue from any of them.</p>
+</div></section>
+
+<section class="unit" id="iteration" data-toc="Incremental development and feedback">
+<div class="locator"><span>02</span> Incremental development and feedback</div>
+<h2>Some requirements only emerge through use</h2>
+<div class="prose">
+<p>Suppose you ask an agent to build a chat box for your team messenger. Pressing Enter to send is handy for quick replies. But when you send the first line of your meeting notes by accident, you might wish Enter started a new line.</p>
+<blockquote>Building software helps us discover requirements.</blockquote>
+<p>That’s why Kimjang uses <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Iterative_and_incremental_development">incremental development</a>. Build the feature, try it, then refine it as needed. You can stop at the first version if it already works for you.</p>
+<figure><img src="assets/cycle.svg" width="680" height="336" alt="Generate builds and tests a feature. Try it, improve it with Evolve, and use Capture to record the behavior worth keeping."></figure>
+<h3 id="workflow">Does the change apply to one build or all future builds?</h3>
+<table><thead><tr><th scope="col">Action</th><th scope="col">Refining the chat box</th></tr></thead><tbody>
+<tr><td>Generate</td><td>Compare A, where Enter sends, with B, where Enter inserts a line break.</td></tr>
+<tr><td>Evolve</td><td>Create B.1 with a larger Send button. Keep the original B.</td></tr>
+<tr><td>Capture</td><td>If you choose only the line break, record that rule. The larger button stays specific to B.1.</td></tr>
+</tbody></table>
+<p id="decisions">With the <a href="installation.html#skills">Kimjang Skill</a>, your agent asks before making a choice that changes how you use the app. If your feedback leaves room for doubt, it asks what to keep after you’ve tried it.</p>
+<blockquote class="talk"><p><strong>You</strong>　B.1 feels better.</p><p><strong>AI</strong>　Should I keep both the line break on Enter and the larger Send button?</p><p><strong>You</strong>　Keep Enter for line breaks and only send when I click Send. I’ll decide on the button size later.</p></blockquote>
+<p>If you’re already clear about what you want, the agent records it directly.</p>
+</div></section>
+
+<section class="unit" id="markdown-and-yaml" data-toc="Markdown and YAML">
+<div class="locator"><span>03</span> Markdown and YAML</div>
+<h2>Why write requirements in YAML?</h2>
+<div class="prose">
+<p>“Make Enter insert a line break” is clear enough. But with dozens of features, how will agents and tools find the rules and test conditions for each one?</p>
+<div class="pair samples">
+<div class="code"><div>Markdown</div><pre>## Compose a message
+
+Enter starts a new line.
+Only the Send button sends a message.
+
+Type “Hi” and press Enter.
+
+- The field has two lines.
+- No messages are sent.</pre></div>
+<div class="code"><div>YAML · project.yml<button data-copy>Copy</button></div><pre>features:
+  - name: Compose a message
+    rules:
+      - Enter starts a new line.
+      - Only the Send button sends a message.
+    examples:
+      - input:
+          text: Hi
+          key: Enter
+        expected:
+          lines: 2
+          sent: 0</pre></div>
+</div>
+<p>People can tell rules from examples by reading Markdown headings and context. Kimjang uses separate YAML fields for <code>rules</code> and <code>examples</code>. Agents and tools can find them by name even when wording or order changes.</p>
+<a class="link" href="spec.html#yaml-fields">See the YAML field reference →</a>
+</div></section>
+
+<section class="unit" id="maturity" data-toc="Maturity and verification">
+<div class="locator"><span>04</span> Maturity and verification</div>
+<h2>Does a precise specification guarantee a correct build?</h2>
+<div class="prose">
+<p>You might know how line breaks should work but still be discussing when to send notifications. <strong>Specification maturity</strong> describes how precisely you’ve defined each feature.</p>
+<p>The Kimjang Skill includes <a href="tools.html#lint"><code>kjlint</code></a>. It checks the YAML structure and assigns one of three maturity levels based on rules, cases and examples.</p>
+<table><thead><tr><th scope="col">Level</th><th scope="col">Criteria</th><th scope="col">Compose a message</th></tr></thead><tbody>
+<tr><td>Level 0</td><td>No rules yet.</td><td>Write a message in a chat box.</td></tr>
+<tr><td>Level 1</td><td>Rules, but no complete case or input/output example.</td><td>Enter starts a new line. Only Send submits the message.</td></tr>
+<tr><td>Level 2</td><td>Rules and at least one complete case or input/output example.</td><td>Type “Hi” and press Enter. A new line appears and no message is sent.</td></tr>
+</tbody></table>
+<p><strong>You can build at any level.</strong> A structurally valid specification passes the default check even at Level 0. Set a <a href="kjlint.html">target for a feature</a> only when needed.</p>
+<h3 id="verification">Test the behavior of each version</h3>
+<p>To check the line break rule, type “Hi” in both chat boxes and press Enter.</p>
+<table><thead><tr><th scope="col">Expected behavior</th><th scope="col">A · Enter sends</th><th scope="col">B · Enter adds a line</th></tr></thead><tbody>
+<tr><td>The cursor moves to the second line.</td><td><b class="fail">FAIL</b> · Empty field</td><td><b class="pass">PASS</b> · Second line</td></tr>
+<tr><td>No message is sent.</td><td><b class="fail">FAIL</b> · 1 sent</td><td><b class="pass">PASS</b> · 0 sent</td></tr>
+</tbody></table>
+<p>When implementing, the agent fixes rule violations and reruns the tests. When asked only to verify, it leaves code and specifications untouched. It marks checks it couldn’t run as <code>NOT TESTED</code> and explains why.</p>
+<p>In a new chat, the agent can read the same specification. You won’t have to explain Enter again.</p>
+</div></section>
+</article>
+<!-- pager -->
+<div class="next"><a href="quickstart.html">← Quickstart</a><a href="examples.html">All examples →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

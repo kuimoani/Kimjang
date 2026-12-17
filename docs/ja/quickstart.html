@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Quickstart · 最初のプロジェクトはメモ帳にしましょう · Kimjang</title>
+<meta name="description" content="ブラウザで使えるメモ帳で、手動保存と自動保存を比べます。選んだ動作を YAML に記録し、両方の実装を同じ条件でテストします。">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/notepad.css">
+<script defer src="assets/notepad.js"></script>
+<script defer src="assets/tutorial.js"></script>
+<link rel="alternate" hreflang="en" href="../en/quickstart.html">
+<link rel="alternate" hreflang="ko" href="../ko/quickstart.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/quickstart.html">
+<link rel="alternate" hreflang="ja" href="../ja/quickstart.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/quickstart.html">
+<link rel="alternate" hreflang="es" href="../es/quickstart.html">
+<link rel="alternate" hreflang="ru" href="../ru/quickstart.html">
+<link rel="alternate" hreflang="fr" href="../fr/quickstart.html">
+<link rel="alternate" hreflang="de" href="../de/quickstart.html">
+<link rel="alternate" hreflang="x-default" href="../en/quickstart.html">
+</head>
+<body>
+<a href="#article" class="skip">本文に移動</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang 仕様 v0.1">v0.1</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/quickstart.html">English</option><option value="ko" lang="ko" data-page="../ko/quickstart.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/quickstart.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/quickstart.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/quickstart.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/quickstart.html">Español</option><option value="ru" lang="ru" data-page="../ru/quickstart.html">Русский</option><option value="fr" lang="fr" data-page="../fr/quickstart.html">Français</option><option value="de" lang="de" data-page="../de/quickstart.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="ドキュメントの目次">
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html" aria-current="page">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI コーディングと仕様の役割</a>
+<a href="concepts.html#iteration">段階的な開発とフィードバック</a>
+<a href="concepts.html#markdown-and-yaml">Markdown と YAML</a>
+<a href="concepts.html#maturity">仕様の成熟度と実装の検証</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">すべての例</a>
+<a href="tasks.html">今日のタスク</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">ピクセルペイント</a>
+<a href="grove.html">新芽のサバイバル</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">outputs/ でのバージョン管理</a>
+<a href="guides.html#compare">バージョンを比較する</a>
+<a href="guides.html#existing">既存のプロジェクトに導入する</a>
+<a href="guides.html#handoff">新しいチャットで作業を続ける</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">project.yml の構成</a>
+<a href="spec.html#maturity">機能ごとの仕様の成熟度</a>
+<a href="spec.html#yaml-fields">YAML フィールド一覧</a>
+<a href="spec.html#files">ファイルの分割と参照</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay notepad-guide">
+<div class="intro">
+<h1>最初のプロジェクトはメモ帳にしましょう</h1>
+<p>電話番号や会議の時間をさっと書き留めたいとき、ブラウザですぐ使えるメモ帳があると便利です。どんな画面を思い浮かべますか？</p>
+<img class="notepad-vision" src="../assets/notepad/vision.webp" width="1740" height="696" alt="ノートパソコンの前で、罫線の入った紙のようなメモ帳を思い描く人。">
+</div>
+
+<section id="requirements" class="requirements" aria-label="自分でバージョンを構築するためのツール">
+<span class="tag" lang="en">Requirements</span>
+<p>自分のプロジェクトで開発する場合は、<a href="installation.html#skills">Kimjang Skill</a> と <a href="installation.html#runtime">Node.js または Python</a> を用意してください。</p>
+</section>
+
+<section id="generate">
+<div class="sketch-step">
+  <div><div class="tag">01　/　Generate · 最初の実装</div>
+    <h2>まずは一行書いてみましょう</h2>
+    <p>白い画面にカーソルが点滅しています。ひとまず、開いたらすぐに書ければ十分そうです。AI に頼んでみましょう。</p>
+  </div>
+  <img src="../assets/notepad/generate.webp" width="600" height="400" alt="鉛筆がメモの最初の行を書いています。">
+</div>
+<div class="agent-prompt"><blockquote>ブラウザで使えるシンプルなメモ帳を作って。</blockquote></div>
+<p>最初のメモ帳に<strong>金曜の会議は15時</strong>と入力し、<strong>メモ帳を開き直す</strong>を押してください。</p>
+<div class="pad-demo" id="first-note">
+  <div class="pad-head"><label for="first-text">最初のメモ帳</label><span>ページを再読み込みするとデモがリセットされます。</span><button class="clear" type="button" id="sample-note">例を入力</button></div>
+  <textarea id="first-text" rows="2" placeholder="ここに、会議の時間を入力してください。" autocomplete="off"></textarea>
+  <div class="pad-bar"><output role="status">まだ何も入力されていません。</output><button class="button" type="button" data-reopen>メモ帳を開き直す</button></div>
+</div>
+<p>また白紙に戻ってしまいました。会議の時間を忘れないように書いたのに、ウィンドウを閉じるとメモが消えてしまいます。</p>
+</section>
+
+<section id="evolve">
+<div class="sketch-step">
+  <div><div class="tag">02　/　Evolve · 保存機能を追加</div>
+    <h2>次に、「保存」ボタンを追加しましょう。</h2>
+    <p>明日も会議の時間を確認できるようにしたいですね。まずは、書き終えたらボタンを押して保存する方法を試します。</p>
+  </div>
+  <img src="../assets/notepad/save.webp" width="600" height="400" alt="新しい「保存」ボタンが押されました。">
+</div>
+<div class="agent-prompt"><blockquote>最初のメモ帳は残して、保存ボタン付きの版をもう一つ作って。ボタンを押したときだけ保存して、同じブラウザで開き直したら、最後に保存した内容を表示して。</blockquote></div>
+<p>先ほどのメモを入力してあります。今度は<strong>保存</strong>を押してから開き直してください。</p>
+<div class="pad-demo" id="saved-note">
+  <div class="pad-head"><label for="saved-text">保存ボタン付きのメモ帳</label><button class="clear" type="button" data-reset>↺ リセット</button></div>
+  <textarea id="saved-text" rows="2" autocomplete="off">金曜の会議は15時</textarea>
+  <div class="pad-bar"><output role="status">未保存の変更があります。</output><button class="button" type="button" data-save>保存</button><button class="capture" type="button" data-reopen>メモ帳を開き直す</button></div>
+</div>
+<p>今度は会議の時刻が残っています。では、会議が1時間遅くなり、15時を16時に書き換えた後、保存を忘れて閉じたらどうなるでしょうか？</p>
+</section>
+
+<section id="compare">
+<div class="sketch-step">
+  <div><div class="tag">03　/　Multiple Outputs · 使い比べる</div>
+    <h2>毎回「保存」を押す必要があるでしょうか？</h2>
+    <p>自動保存なら保存し忘れませんが、誤って消した内容もそのまま消えてしまいます。両方を試してから決めましょう。</p>
+  </div>
+  <img src="../assets/notepad/compare.webp" width="600" height="400" alt="一方のメモ帳には保存ボタンがあり、もう一方は入力中に自動で保存します。">
+</div>
+<div class="agent-prompt"><blockquote>手動で保存する A はそのまま残して。B は保存ボタンなしで、入力するたびに自動保存してほしい。A と B のメモは別々に保存してね。</blockquote></div>
+<p>どちらに入力しても両方に反映されますが、保存先は別です。<strong>両方を16時に変更</strong>を押し、A で保存せずに<strong>両方を開き直す</strong>を押してください。</p>
+<div class="pad-comparison" id="pair-notes">
+  <div class="pair">
+    <div class="pad-demo" id="manual-note">
+      <div class="pad-head"><label for="manual-text">A · 手動保存</label><button type="button" class="button" data-save>保存</button></div>
+      <textarea id="manual-text" rows="2" autocomplete="off"></textarea>
+      <div class="pad-bar"><span data-stored></span></div>
+    </div>
+    <div class="pad-demo" id="auto-note">
+      <div class="pad-head"><label for="auto-text">B · 自動保存</label><span>入力中に自動保存</span></div>
+      <textarea id="auto-text" rows="2" autocomplete="off"></textarea>
+      <div class="pad-bar"><span data-stored></span></div>
+    </div>
+  </div>
+  <div class="pad-tools"><button class="capture" type="button" id="reschedule">両方を16時に変更</button><button class="button" type="button" id="reopen-pair">両方を開き直す</button><button class="clear" type="button" data-reset>↺ リセット</button></div>
+  <output role="status">どちらのバージョンも、同じ会議を保存しています。</output>
+</div>
+<p>A は15時、B は16時です。リセットしてもう一度時刻を変え、今度は A でも保存すると、両方とも16時になります。</p>
+</section>
+
+<section id="capture">
+<div class="sketch-step">
+  <div><div class="tag">04　/　Capture · 仕様を更新</div>
+    <h2>どちらが使いやすかったですか？</h2>
+    <p>うっかり書き換えた内容を破棄したければ手動保存、常に最新の内容を残したければ自動保存が便利です。今は決めずにおくこともできます。</p>
+  </div>
+  <img src="../assets/notepad/capture.webp" width="600" height="400" alt="メモ帳を試し、残すと決めた動作を書き留める開発者。">
+</div>
+<div class="pad-choices" role="group" aria-label="将来のバージョンでは、どのような保存ポリシーを採用すべきでしょうか？">
+  <button class="capture" type="button" data-policy="manual" aria-pressed="false">A · 手動保存</button>
+  <button class="capture" type="button" data-policy="auto" aria-pressed="true">B · 自動保存</button>
+  <button class="capture" type="button" data-policy="open" aria-pressed="false">保留</button>
+</div>
+<p>次の実装にも引き継ぎたい動作を AI に伝えます。迷っている場合は、両方に共通する動作だけを記録します。</p>
+<div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
+<p>AI は決定を <code>project.yml</code> に記録します。保存方法を切り替えて、<strong>保存を押さずに閉じた場合</strong>の時刻を確認してください。</p>
+<div class="code"><div>project.yml · メモ帳<button data-copy>コピー</button></div><pre id="chosen"></pre></div>
+</section>
+
+<section id="verify">
+<div class="sketch-step">
+  <div><div class="tag">05　/　Verify · 両方の実装をテスト</div>
+    <h2>開き直したとき、期待した時刻が表示されますか？</h2>
+    <p>編集直後は両方とも16時です。実際に保存された時刻は、閉じて開き直すと分かります。</p>
+  </div>
+  <img src="../assets/notepad/verify.webp" width="600" height="400" alt="開き直したメモ帳に保存された内容を虫眼鏡で確認する様子。">
+</div>
+<div class="agent-prompt"><blockquote>A と B に「金曜の会議は15時」を保存し、16時に変えて保存せずに開き直して。それぞれの時刻が project.yml どおりか確認だけして。</blockquote></div>
+<p>両方のバージョンに同じテストを実行した結果です。テストには別のメモを使うので、入力した内容はそのまま残ります。</p>
+<div id="checks" aria-live="polite">
+  <table class="reference-grid">
+    <thead><tr><th scope="col">確認項目</th><th scope="col">期待結果</th><th scope="col">A · 手動保存</th><th scope="col">B · 自動保存</th></tr></thead>
+    <tbody id="test-rows"></tbody>
+  </table>
+  <p id="note-verdict"></p>
+</div>
+<p><a href="#capture">保存方法を切り替え</a>てみましょう。コードは同じでも期待する動作が変われば、テストに通る版も変わります。</p>
+<p>白紙のメモ帳を試して、保存機能が必要だと分かりました。会議の時間を変更してみると、いつ保存するかも大事だと気づきます。<strong>使って気づいた要件を次の実装に生かす</strong>。これが Kimjang の考え方です。</p>
+</section>
+</article>
+<!-- pager -->
+<div class="next"><a href="installation.html">← Installation</a><a href="concepts.html">Concepts →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">先頭へ ↑</a></div></footer>
+</body>
+</html>

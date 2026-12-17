@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Guides · Kimjang</title>
+<meta name="description" content="Practical guides to comparing builds, adopting Kimjang and switching agents.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/guides.html">
+<link rel="alternate" hreflang="ko" href="../ko/guides.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/guides.html">
+<link rel="alternate" hreflang="ja" href="../ja/guides.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/guides.html">
+<link rel="alternate" hreflang="es" href="../es/guides.html">
+<link rel="alternate" hreflang="ru" href="../ru/guides.html">
+<link rel="alternate" hreflang="fr" href="../fr/guides.html">
+<link rel="alternate" hreflang="de" href="../de/guides.html">
+<link rel="alternate" hreflang="x-default" href="../en/guides.html">
+</head>
+<body>
+<a href="#article" class="skip">Skip to content</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang specification v0.1">v0.1</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="../en/guides.html" selected>English</option><option value="ko" lang="ko" data-page="../ko/guides.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/guides.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/guides.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/guides.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/guides.html">Español</option><option value="ru" lang="ru" data-page="../ru/guides.html">Русский</option><option value="fr" lang="fr" data-page="../fr/guides.html">Français</option><option value="de" lang="de" data-page="../de/guides.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Documentation contents">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI coding and specifications</a>
+<a href="concepts.html#iteration">Incremental development and feedback</a>
+<a href="concepts.html#markdown-and-yaml">Markdown and YAML</a>
+<a href="concepts.html#maturity">Maturity and verification</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">All examples</a>
+<a href="tasks.html">Today&#x27;s tasks</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Pixel Paint</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Managing versions in outputs/</a>
+<a href="#compare">Compare versions</a>
+<a href="#existing">Adopt Kimjang in an existing project</a>
+<a href="#handoff">Continue in a new chat</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Structure of project.yml</a>
+<a href="spec.html#maturity">Maturity by feature</a>
+<a href="spec.html#yaml-fields">YAML field reference</a>
+<a href="spec.html#files">Split and reference files</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay">
+<div class="intro" id="compare"><h1>Compare versions</h1>
+<p>Imagine a photo picker. You enlarge the thumbnails and change how selection works. Your team likes the new screen. Is it easier to recognize the photos or easier to select them?</p></div>
+<section><h2>Change one thing at a time</h2>
+<p>To compare selection methods, keep the photo size and order identical. Invoke the <a href="installation.html#skills">Kimjang Skill</a> and try this.</p>
+<div class="agent-prompt"><blockquote>Build two browser photo pickers with multiple selection. In A, only the checkbox selects a photo. In B, clicking anywhere on a photo selects it. Click again to deselect. Keep photo size and order identical.</blockquote></div>
+<p>Select the same three photos on both screens. Deselect just the middle one. Compare how easily you select the right photos and how often you click the wrong one.</p>
+<p>Now keep the selection method and vary only thumbnail size. Can you distinguish similar photos more easily? How many still fit on one screen?</p>
+<h3>Tell the agent where your decision applies</h3>
+<p>“Enlarge the photos in B” changes one version. “Always let me click anywhere on a photo to select it” sets a rule for future builds. Kimjang calls these actions <a href="concepts.html#workflow">Evolve and Capture</a>.</p></section>
+<section id="existing"><h2>Adopt Kimjang in an existing project</h2>
+<p>If you copy every existing behavior into the specification, bugs can become requirements. Start with one feature you want to change.</p>
+<p>Before replacing a photo picker, check how the current one works.</p>
+<div class="agent-prompt"><blockquote>Select three test photos in order, then click the middle one again. Which photos stay selected? Compare with any relevant rules in project.yml. Leave the code and specification untouched.</blockquote></div>
+<p>If all three become unselected, ask whether that’s intentional. If your team agrees the first and third should stay selected, record that rule and repeat the steps after replacing the picker.</p></section>
+<section id="handoff"><h2>Continue in a new chat</h2>
+<p>In a new chat, give the agent the specification and <a href="outputs.html">the path to the build you want to change</a>. Several versions may satisfy the same specification. The files alone won’t tell it which one to edit.</p>
+<p>To show a selection count, try the prompt below. Substitute the folder for your chosen version.</p>
+<div class="agent-prompt"><blockquote>Read project.yml and work in outputs/photo-grid/. Show the number of selected photos at the top. Run the selection case before and after the change and compare results.</blockquote></div>
+<p>After deselecting the middle photo, the first and third should stay selected and the count should be 2. Check both the existing behavior and the new count.</p></section>
+</article>
+<!-- pager -->
+<div class="next"><a href="outputs.html">← Managing versions in outputs/</a><a href="spec.html">Specification →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

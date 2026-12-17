@@ -1,0 +1,197 @@
+#!/usr/bin/env node
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
+import { LineCounter, parseDocument, isMap, isSeq, isAlias, isScalar } from 'yaml';
+import Ajv from 'ajv/dist/2020.js';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+// Portable builds embed the version and keep the schema next to the executable.
+const portable = typeof KJLINT_BUNDLE_VERSION !== 'undefined';
+const version = portable ? KJLINT_BUNDLE_VERSION : JSON.parse(fs.readFileSync(path.join(here, 'package.json'))).version;
+const levels = ['feature', 'rule', 'case'];
+const schemaPath = portable ? path.join(here, 'kimjang.schema.json') :
+  ['..', '../..'].map(dir => path.resolve(here, dir, 'schema/kimjang.schema.json')).find(p => fs.existsSync(p));
+const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
+const ajv = new Ajv({ allErrors: true, strictRequired: false, ownProperties: true });
+const project = ajv.compile(schema);
+const detail = ajv.compile({ $defs: schema.$defs, $ref: '#/$defs/detail' });
+const escape = s => s.replaceAll('~', '~0').replaceAll('/', '~1');
+
+function parse(text, marks) {
+  const lines = new LineCounter();
+  const doc = parseDocument(text, {
+    lineCounter: lines, prettyErrors: false, schema: 'yaml-1.1', merge: false,
+    // PyYAML treats single-letter Y and N as strings.
+    customTags: tags => tags.map(tag => tag.tag.endsWith(':bool') && tag.test
+      ? { ...tag, test: new RegExp('^(?![ynYN]$)' + tag.test.source) } : tag)
+  });
+  function fail(message, offset = 0) {
+    throw Object.assign(new Error(message), lines.linePos(offset));
+  }
+  const error = doc.errors[0] ?? doc.warnings[0];
+  if (error) fail(error.message, error.pos[0]);
+  if (!doc.contents) fail('Empty document. Start with a desc field.');
+  function index(node, ptr) {
+    if (!node) return;
+    const offset = node.range[0];
+    marks.set(ptr, lines.linePos(offset));
+    if (isAlias(node)) fail('Replace the YAML alias with its value.', offset);
+    if (isScalar(node) && (node.value instanceof Date || Buffer.isBuffer(node.value)
+        || (typeof node.value === 'number' && !Number.isFinite(node.value)))) {
+      fail('Use a JSON-compatible value or quote this scalar.', offset);
+    }
+    if (isMap(node)) {
+      for (const { key, value } of node.items) {
+        if (!isScalar(key) || typeof key.value !== 'string') fail('Keys must be strings.', offset);
+        index(value, ptr + '/' + escape(key.value));
+      }
+    } else if (isSeq(node)) {
+      node.items.forEach((child, i) => index(child, ptr + '/' + i));
+    }
+  }
+  index(doc.contents, '');
+  return doc.toJS({ maxAliasCount: 0 });
+}
+
+function lint(entry, target, selector) {
+  if (fs.existsSync(entry)) entry = fs.realpathSync(entry);
+  const root = path.dirname(path.resolve(entry));
+  const cache = new Map(), marks = new Map(), diagnostics = [];
+  let features = [];
+  function location(file, ptr = '') {
+    const pos = marks.get(file)?.get(ptr);
+    return { file: path.relative(root, file).split(path.sep).join('/'), path: ptr,
+      line: pos?.line ?? 1, column: pos?.col ?? 1 };
+  }
+  function error(code, message, loc) {
+    diagnostics.push({ code, message, ...loc });
+  }
+  function read(file, validate) {
+    if (cache.has(file)) return cache.get(file);
+    cache.set(file, null);
+    marks.set(file, new Map());
+    let data;
+    try {
+      const text = new TextDecoder('utf-8', { fatal: true }).decode(fs.readFileSync(file));
+      data = parse(text, marks.get(file));
+    } catch (e) {
+      const io = e.syscall !== undefined;
+      error(io ? 'IO' : 'YAML', io ? 'Cannot read file (' + e.code + ').' : e.message,
+        { ...location(file), line: e.line ?? 1, column: e.col ?? 1 });
+      return null;
+    }
+    if (!validate(data)) {
+      for (const issue of validate.errors) {
+        if (issue.keyword === 'if') continue;
+        let ptr = issue.instancePath, message = issue.message;
+        if (issue.keyword === 'additionalProperties') {
+          const key = issue.params.additionalProperty;
+          ptr += '/' + escape(key);
+          message = 'Unknown key ' + key;
+        } else if (issue.keyword === 'pattern') {
+          message = ptr.endsWith('/file') ? 'Use a relative .yml path.' : 'Enter nonblank text.';
+        } else if (issue.keyword === 'required') {
+          message = "Missing field. '" + issue.params.missingProperty + "' is a required property";
+        }
+        error('SCHEMA', message, location(file, ptr));
+      }
+      return null;
+    }
+    cache.set(file, data);
+    return data;
+  }
+
+  function walk(file, doc, base = '', parents = [], stack = []) {
+    for (const [i, f] of (doc.features ?? []).entries()) {
+      const ptr = base + '/features/' + i, hierarchy = [...parents, f.name];
+      let src = file, key = ptr, body = f;
+      if (f.file) {
+        try {
+          src = path.resolve(path.dirname(file), f.file);
+          if (fs.existsSync(src)) src = fs.realpathSync(src);
+          const rel = path.relative(root, src);
+          if (path.isAbsolute(rel) || rel.split(path.sep)[0] === '..') {
+            throw new Error('Reference points outside the project directory.');
+          }
+          if (src === file || stack.includes(src)) throw new Error('Circular reference.');
+          if (!fs.statSync(src, { throwIfNoEntry: false })?.isFile()) throw new Error('Detail file not found.');
+        } catch (e) {
+          error('REF', f.file + ' — ' + e.message, location(file, ptr + '/file'));
+          continue;
+        }
+        body = read(src, detail);
+        if (!body) continue;
+        key = '';
+      }
+      const rules = body.rules?.length ?? 0, cases = body.cases ?? [];
+      const complete = cases.filter(c => c.given && c.when && c.then).length;
+      const evidence = complete + (body.examples?.length ?? 0);
+      const level = !rules ? 0 : evidence ? 2 : 1;
+      features.push({ name: f.name, id: f.id ?? null, hierarchy, level, stage: levels[level],
+        rules, evidence, incomplete: cases.length - complete, ...location(file, ptr),
+        definition: location(src, key) });
+      walk(src, body, key, hierarchy, [...stack, file]);
+    }
+  }
+
+  const doc = read(entry, project);
+  if (doc) walk(entry, doc);
+  if (!diagnostics.length && selector !== undefined) {
+    features = features.filter(f => [f.id, f.name, f.hierarchy.join('/')].includes(selector));
+    if (features.length !== 1) error('SELECT', 'Select one feature by name, parent/child path or id.', location(entry));
+  }
+  if (!diagnostics.length && target) {
+    if (!features.length) error('TARGET', 'Add a named feature to features.', location(entry));
+    for (const f of features) {
+      if (f.level >= levels.indexOf(target)) continue;
+      const tips = [];
+      if (!f.rules) tips.push('Add an agreed behavior to rules.');
+      if (target === 'case' && !f.evidence) tips.push('Complete given, when and then or add an input/expected pair to examples.');
+      error('TARGET', f.hierarchy.join('/') + ' — ' + tips.join(' '), f.definition);
+    }
+  }
+  return { version, spec: '0.1', ok: !diagnostics.length, target: target ?? null, features, diagnostics };
+}
+
+const usage = 'node kjlint.js [file] [--target feature|rule|case] [--feature name/path/id] [--color auto|always|never] [--json]';
+function main() {
+  let args;
+  try {
+    args = parseArgs({ allowPositionals: true, options: {
+      target: { type: 'string' }, feature: { type: 'string' }, json: { type: 'boolean' },
+      color: { type: 'string', default: 'auto' },
+      help: { type: 'boolean', short: 'h' }, version: { type: 'boolean' }
+    } });
+    if (!['auto', 'always', 'never'].includes(args.values.color) || args.positionals.length > 1 ||
+        (args.values.target !== undefined && !levels.includes(args.values.target))) {
+      throw new Error('Invalid arguments.');
+    }
+  } catch (e) {
+    console.error(e.message, usage);
+    return 2;
+  }
+  const { help, version: showVersion, json, target, feature, color } = args.values;
+  if (help || showVersion) {
+    console.log(help ? usage : 'kjlint ' + version);
+    return 0;
+  }
+  const report = lint(args.positionals[0] ?? 'project.yml', target, feature);
+  if (json) console.log(JSON.stringify(report, null, 2));
+  else {
+    const enabled = color === 'always' || (color === 'auto' && process.stdout.isTTY &&
+      !process.env.NO_COLOR && process.env.TERM !== 'dumb');
+    const paint = (text, code) => enabled ? '\x1b[1;' + code + 'm' + text + '\x1b[0m' : text;
+    for (const f of report.features) {
+      const label = paint('Level ' + f.level + ' ' + f.stage, [36, 33, 35][f.level]);
+      console.log(label + ' '.repeat(7 - f.stage.length), f.hierarchy.join(' / ') +
+        '  rules=' + f.rules + ' examples+cases=' + f.evidence + ' incomplete=' + f.incomplete);
+    }
+    for (const d of report.diagnostics) console.log([d.file, d.line, d.column].join(':'), paint(d.code, 31), d.path, d.message);
+    console.log(report.ok ? paint('PASS', 32) : paint('FAIL', 31), '(' + report.features.length + ' features)');
+  }
+  return report.ok ? 0 : 1;
+}
+
+process.exitCode = main();

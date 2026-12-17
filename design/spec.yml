@@ -1,0 +1,18 @@
+rules:
+  - Store specifications in YAML files with the .yml extension. Use Markdown for explanations and guidance.
+  - A single sentence in desc is a valid starting point. Add features as distinct behaviors emerge.
+  - Use a list of features. Each entry can start with just a name.
+  - A feature can contain a nested list of features.
+  - Add an id only when references or history require it. Keep the id stable across renames.
+  - Refine the same feature in place with rules for decisions and cases or examples for verification. No promotion or separate idea type is required.
+  - Use project for the project name and desc for context on the project, feature, rule or case it describes. A description does not introduce constraints.
+  - Keep current decisions in YAML. Keep deliberations and change history out of the rules.
+  - Use simple English keys that people and smaller models can understand. Authors may write values in their own language.
+  - Formulas, code and pseudocode communicate intent. Do not execute them merely because they appear in the specification.
+  - Use standard YAML syntax and draw on Gherkin for scenario structure.
+
+cases:
+  - name: Refine a feature without replacing it
+    given: A reading list has a Search feature with only a name.
+    when: The user specifies case-insensitive title search and confirms a matching example.
+    then: Add the rule and example to the same Search entry. No new feature, id or declared level is needed.

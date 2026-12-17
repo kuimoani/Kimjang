@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Flappy Cat · Kimjang</title>
+<meta name="description" content="Compare dos velocidades de elevación en un juego en el que se guía a un gato volador a través de obstáculos. Luego, verifique los controles que prefiere.">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="../assets/examples.css">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<script defer src="assets/common.js"></script>
+<script defer src="assets/walk.js"></script>
+<script defer src="assets/sky.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/sky.html">
+<link rel="alternate" hreflang="ko" href="../ko/sky.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/sky.html">
+<link rel="alternate" hreflang="ja" href="../ja/sky.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/sky.html">
+<link rel="alternate" hreflang="es" href="../es/sky.html">
+<link rel="alternate" hreflang="ru" href="../ru/sky.html">
+<link rel="alternate" hreflang="fr" href="../fr/sky.html">
+<link rel="alternate" hreflang="de" href="../de/sky.html">
+<link rel="alternate" hreflang="x-default" href="../en/sky.html">
+</head>
+<body>
+<a href="#article" class="skip">Saltar al contenido</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Especificación de Kimjang v0.1">v0.1</a></div><nav aria-label="Menú principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Elegir idioma"><option value="en" lang="en" data-page="../en/sky.html">English</option><option value="ko" lang="ko" data-page="../ko/sky.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/sky.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/sky.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/sky.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/sky.html" selected>Español</option><option value="ru" lang="ru" data-page="../ru/sky.html">Русский</option><option value="fr" lang="fr" data-page="../fr/sky.html">Français</option><option value="de" lang="de" data-page="../de/sky.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Índice">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">IA y especificaciones</a>
+<a href="concepts.html#iteration">Desarrollo incremental</a>
+<a href="concepts.html#markdown-and-yaml">Markdown y YAML</a>
+<a href="concepts.html#maturity">Madurez y verificación</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">Todos los ejemplos</a>
+<a href="tasks.html">Tareas de hoy</a>
+<a href="sky.html" aria-current="page">Flappy Cat</a>
+<a href="pixel.html">Editor de píxeles</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Versiones en outputs/</a>
+<a href="guides.html#compare">Comparar versiones</a>
+<a href="guides.html#existing">Usar en un proyecto existente</a>
+<a href="guides.html#handoff">Continuar en otro chat</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Estructura de project.yml</a>
+<a href="spec.html#maturity">Madurez por función</a>
+<a href="spec.html#yaml-fields">Campos de YAML</a>
+<a href="spec.html#files">Archivos y referencias</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay" id="sky"><div class="intro"><div class="tag">02　Básico</div><h1>Flappy Cat</h1><p>Vamos a crear un juego de navegador en el que cada clic hace que un gato suba para pasar entre obstáculos. ¿Cómo le explicamos al agente qué significa «un poco más alto»? Prueba dos versiones y expresa la diferencia en números.</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Instalar Kimjang Skill</h2>
+<p>Para desarrollar el ejemplo, <a href="installation.html#skills">instala Kimjang Skill</a> en Codex o Claude Code y prepara <a href="installation.html#runtime">Node.js o Python</a> para validar la especificación. Abre un chat en un proyecto vacío y envía los mensajes en orden.</p>
+<p>Puede probar los ejemplos de esta página sin necesidad de instalar nada.</p>
+</section>
+<section data-index="0"><div class="tag">01　/　Generate · Crear la primera versión</div><h2>Comienza con espacios de la misma altura.</h2><p>Fíjate en cuánto sube el gato con un toque. Si todas las aberturas están a la misma altura, es más fácil encontrar el ritmo para mantenerlo en el aire.</p><div class="agent-prompt">
+<blockquote>Crea un juego de navegador en el que el gato suba al hacer clic o pulsar la barra espaciadora. Pon todas las aberturas a la misma altura. Suma un punto por cada abertura que atraviese y deja que reinicie desde cero tras chocar.</blockquote>
+</div>
+<p>Haga clic en el juego o presione “Play”. Luego, utilice el espacio para volar. Asegúrese de que su próximo intento comience desde cero.</p><div class="studio"><div class="build surface" data-variant="0"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Haz clic o pulsa la barra espaciadora para volar."></canvas><div class="controls between"><button data-part="start" class="button">Jugar</button><button data-part="pause" class="clear">Pausa</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>Lo que hemos aprendido</b><br>Con las diferencias de nivel, funciona un ritmo constante. ¿Los controles seguirán funcionando correctamente cuando cambien las alturas de los niveles?</div></div>
+<p>Hemos registrado las reglas de puntuación y reinicio en el área <code>Score</code>. En cuanto al <code>Lift</code>, solo hemos descrito los controles necesarios. Decidiremos la velocidad después de probar otro recorrido.</p><div class="code" id="first-spec"><div>project.yml · Especificaciones iniciales<button data-copy>Copiar</button></div><pre id="base">project: Flappy Cat
+desc: &gt;
+  A single-player game for short sessions in a desktop
+  browser. Guide a flying cat through gaps and pass
+  as many gates as possible before crashing.
+rules:
+  - Play without installation or sign-in.
+  - A collision ends the run. Allow an immediate retry.
+features:
+  - name: Score
+    rules:
+      - Award one point for each gate cleared.
+      - Reset the score to zero on retry.
+    examples:
+      - input: {gates: 3}
+        expected: 3
+  - name: Lift
+    desc: Click the game or press Space to lift the cat.</pre></div>
+</section><section data-index="1"><div class="tag">02　/　Evolve · Perfeccionar una versión</div><h2>¿Qué ocurre cuando la altura de los espacios entre los elementos cambia?</h2><p>¿Podemos alcanzar tanto las brechas altas como las bajas con los mismos controles? Cambiemos solo las alturas y mantengamos la velocidad de elevación.</p><div class="agent-prompt">
+<blockquote>Conserva la primera versión y añade un recorrido con aberturas a distintas alturas. Mantén la gravedad, la velocidad de ascenso y el ancho de las aberturas.</blockquote>
+</div>
+
+<p>Fíjate en cuántos toques rápidos necesitas para llegar a una abertura alta.</p><div class="studio"><div class="build surface" data-variant="0"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Haz clic o pulsa la barra espaciadora para volar."></canvas><div class="controls between"><button data-part="start" class="button">Jugar</button><button data-part="pause" class="clear">Pausa</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>Lo que hemos aprendido</b><br>Una mejor capacidad de levantar peso puede requerir menos intentos, pero también dificulta el alcanzar los espacios más bajos. Intentemos ambas opciones antes de elegir una de ellas.</div></div></section><section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>Solo cambie la velocidad de elevación en el mismo recorrido.</h2><p>Si cambiamos también el curso, no sabremos si fue el diseño o la velocidad lo que nos ayudó a avanzar más. Esta vez, solo variaremos la velocidad inmediatamente después de tocar el botón.</p><div class="agent-prompt">
+<blockquote>Crea dos versiones del segundo recorrido con una altura de pantalla de 380 unidades. Cambia solo la velocidad de ascenso tras cada toque. Usa 165 unidades por segundo en A y 224 en B. Guarda los récords por separado.</blockquote>
+</div>
+
+<p>En ambas versiones la pantalla mide 380 unidades de alto. ¿Cuántos toques necesitas para llegar a una abertura alta? ¿En qué versión es más fácil pasar por una baja? Al iniciar una partida, la otra se pausa.</p><div class="studio pair"><div class="build surface" data-variant="0"><h4>A · 165 unidades/s</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Haz clic o pulsa la barra espaciadora para volar."></canvas><div class="controls between"><button data-part="start" class="button">Jugar</button><button data-part="pause" class="clear">Pausa</button><b data-part="score" aria-live="polite"></b></div></div><div class="build surface" data-variant="1"><h4>B · 224 unidades/s</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Haz clic o pulsa la barra espaciadora para volar."></canvas><div class="controls between"><button data-part="start" class="button">Jugar</button><button data-part="pause" class="clear">Pausa</button><b data-part="score" aria-live="polite"></b></div></div></div><div class="review"><b>Lo que hemos aprendido</b><br>En ambas versiones, incluso una caída pronunciada se invierte instantáneamente al tocar el botón. ¿Es suficiente un solo número para reproducir ese efecto?</div></section><section data-index="3"><div class="tag">04　/　Capture · Actualizar la especificación</div><h2>Registre la velocidad inmediatamente después de un toque.</h2>
+<p>En reposo, <strong>fijar</strong> la velocidad en 224 o <strong>sumar</strong> 224 da el mismo resultado. Haz clic en movimiento para ver la diferencia.</p>
+<p>En B, presione mientras cae a una velocidad de 100 unidades por segundo. Al sumar 224, obtenemos <code>−100 + 224 = 124</code>. Al ajustar la velocidad, la gata se elevará a una velocidad de 224 unidades por segundo, independientemente de su caída.</p>
+<div class="actions"><button class="capture" data-choice="0">A · 165 unidades/s</button><button class="capture" data-choice="1">B · 224 unidades/s</button><button class="clear" data-choice="-1">Decidir luego</button></div>
+<div class="agent-prompt"><blockquote id="decision-request"></blockquote></div>
+<p>Mueva el deslizador para cambiar la velocidad de caída justo antes de que ocurra el golpe. Cuanto más rápido cae el gato, mayor será la diferencia entre los valores de caída.</p>
+<div id="check" class="velocity-check">
+<div class="regression"><h3>Pruebe a tocar durante una caída.</h3>
+<p>La velocidad hacia arriba es positiva, mientras que la velocidad hacia abajo es negativa. Los valores se expresan en unidades por segundo.</p><label for="fall">Velocidad de caída antes del clic　<b data-part="speed"></b></label><input id="fall" data-part="fall" type="range" min="0" max="250" step="5" value="100">
+<output data-part="testResult" aria-live="polite"></output></div>
+<figure class="velocity-plot" data-part="plot">
+<figcaption><span class="set-speed">Fijar velocidad</span><span class="add-speed">Sumar a la velocidad actual</span></figcaption>
+<svg viewBox="0 0 416 250" role="img" aria-labelledby="v-title v-desc">
+<title id="v-title">Velocidad de caída antes de un golpe y velocidad inmediatamente después de él</title>
+<desc id="v-desc">Al establecer una velocidad constante, se obtiene siempre el mismo efecto de elevación. Al añadir algo a esa velocidad, el efecto de elevación disminuye debido a la velocidad de caída.</desc>
+<text x="6" y="17">Velocidad tras el clic</text>
+<path d="M48 48H392 M48 94H392 M48 186H392" stroke="#d7ded3" fill="none"/>
+<path d="M48 25V186 M48 140H392" stroke="#83988a" fill="none"/>
+<g text-anchor="end"><text x="39" y="53">200</text><text x="39" y="99">100</text><text x="39" y="145">0</text><text x="39" y="191">−100</text></g>
+<g text-anchor="middle"><text x="48" y="210">0</text><text x="116.8" y="210">50</text><text x="185.6" y="210">100</text><text x="254.4" y="210">150</text><text x="323.2" y="210">200</text><text x="392" y="210">250</text><text x="220" y="239">Velocidad de caída antes del clic</text></g>
+<path data-part="cursor" stroke="#728a7d" stroke-dasharray="3 3"/>
+<path data-part="setLine" stroke="#157050" stroke-width="3.5" fill="none"/>
+<path data-part="addLine" stroke="#bd4d22" stroke-width="3" stroke-dasharray="7 4" fill="none"/>
+<circle data-part="setMarker" r="6" fill="#157050" stroke="#fff" stroke-width="1.5"/>
+<circle data-part="addMarker" r="4.5" fill="#fff9f3" stroke="#bd4d22" stroke-width="2.5"/>
+</svg></figure></div>
+<p>Registre las velocidades antes y después de un toque, para que la próxima versión se sienta igual. Si un agente cambia a la opción de añadir velocidad, el caso de caída lo capturará. Elegir decidirlo más adelante no añade ninguna regla o caso de elevación.</p>
+<div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>Copiar</button></div><pre id="updated"></pre></div></section></article>
+<!-- pager -->
+<div class="next"><a href="tasks.html">← Tareas de hoy</a><a href="pixel.html">Editor de píxeles →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Volver arriba ↑</a></div></footer>
+</body>
+</html>

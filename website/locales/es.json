@@ -1,0 +1,2738 @@
+{
+  "nav01": {
+    "source": "19f9d4a5680e7600",
+    "text": "Elegir idioma"
+  },
+  "nav02": {
+    "source": "f00fbf9861fc3d52",
+    "text": "Menú principal"
+  },
+  "nav03": {
+    "source": "70a3a93a74474000",
+    "text": "Especificación de Kimjang v0.1"
+  },
+  "nav04": {
+    "source": "387080a4443149f6",
+    "text": "Índice"
+  },
+  "nav05": {
+    "source": "0bb38a18242e1042",
+    "text": "Todos los ejemplos"
+  },
+  "nav06": {
+    "source": "3a761993d5e33624",
+    "text": "Tareas de hoy"
+  },
+  "nav07": {
+    "source": "3f1bd4a28bbc81b7",
+    "text": "Editor de píxeles"
+  },
+  "nav08": {
+    "source": "2d3b1207dbf3ddd0",
+    "text": "Sprout Guard"
+  },
+  "nav09": {
+    "source": "33a4e38b4fb696ae",
+    "text": "Versiones en outputs/"
+  },
+  "nav10": {
+    "source": "a9bd8fcf5f571bc6",
+    "text": "Comparar versiones"
+  },
+  "nav11": {
+    "source": "9afc79749d8a5a0f",
+    "text": "Usar en un proyecto existente"
+  },
+  "nav12": {
+    "source": "8d16a8074616a1db",
+    "text": "Continuar en otro chat"
+  },
+  "nav13": {
+    "source": "892d7ae5ee3ee354",
+    "text": "Estructura de project.yml"
+  },
+  "nav14": {
+    "source": "2d6d73eb8ec7bae2",
+    "text": "Madurez por función"
+  },
+  "nav15": {
+    "source": "84c2dc9d65521db4",
+    "text": "Campos de YAML"
+  },
+  "nav16": {
+    "source": "75e1b8228d8f6ab0",
+    "text": "Archivos y referencias"
+  },
+  "nav17": {
+    "source": "6f9405fb08e4c8f2",
+    "text": "Saltar al contenido"
+  },
+  "nav18": {
+    "source": "c92a6453a4ee0363",
+    "text": "Volver arriba ↑"
+  },
+  "index01": {
+    "source": "25dc34035c9ef81e",
+    "text": "Kimjang es un método de desarrollo incremental con IA. Registra en YAML los requisitos descubiertos al probar el software y verifica las siguientes versiones."
+  },
+  "index02": {
+    "source": "d844d97830ae05ea",
+    "text": "Un tarro de kimchi con col china y rábano."
+  },
+  "index03": {
+    "source": "cbf2dd70bb5f02e6",
+    "text": "Una especificación compartida guía el desarrollo (SDD) y establece los requisitos acordados (SSOT). La IA escribe el código (AI Coding). Se ejecutan y se comparan las versiones (Múltiples Salidas), se verifica la especificación y el comportamiento del software (Lint & Test), y se registran las decisiones tomadas (Capture). En cada ciclo de desarrollo, los requisitos se perfeccionan."
+  },
+  "index04": {
+    "source": "757cacd4fab5759b",
+    "text": "Si la IA es el compilador,<br>¿cuál es nuestro<br><em>código fuente</em>?"
+  },
+  "index05": {
+    "source": "6a5fe7a87dc7e547",
+    "text": "En Kimjang son <strong>tus prompts y la especificación en YAML</strong>."
+  },
+  "index06": {
+    "source": "0d81a7cee15f735a",
+    "text": "Describe la función que quieres y prueba varias versiones creadas por la IA. Decide qué comportamientos conservar. El agente los registra en YAML y aplica las mismas pruebas a las versiones futuras."
+  },
+  "index07": {
+    "source": "0997e09168c4a773",
+    "text": "<strong>Kimjang, 김장</strong> es la tradición coreana de preparar y compartir kimchi en comunidad. El nombre alude al trabajo en equipo y al tiempo que lleva la fermentación."
+  },
+  "index08": {
+    "source": "16a0c700dbbe6827",
+    "text": "De la especificación a la implementación y viceversa"
+  },
+  "index09": {
+    "source": "168d9b5d22f350b8",
+    "text": "Es difícil conocer todos los requisitos al principio. Kimjang propone un <a href=\"concepts.html#iteration\"><strong>desarrollo incremental con IA</strong></a> que incorpora lo aprendido al usar el software en la siguiente versión."
+  },
+  "index10": {
+    "source": "da759bda3a5140db",
+    "text": "<a href=\"introduction.html\">¿Qué papel tienen los prompts y la especificación? →</a>"
+  },
+  "index11": {
+    "source": "3042fbe815c5f918",
+    "text": "Si la IA es el compilador, ¿cuál es nuestro código fuente? · Kimjang"
+  },
+  "introduction01": {
+    "source": "a9c882452b9c3334",
+    "text": "Descubre los requisitos a medida que desarrollas con IA. Registra en YAML el comportamiento acordado para conservarlo en todas las versiones."
+  },
+  "introduction02": {
+    "source": "588025b7d861b87e",
+    "text": "Waterfall comienza con materiales de construcción y una base sólida; Agile, con una tienda; y AI, con un castillo. Las tres terminan con la misma “casa azul”."
+  },
+  "introduction03": {
+    "source": "4c2cd97a14b762e7",
+    "text": "La IA actúa como compilador. Toma los prompts y la especificación YAML y guarda las versiones en outputs/."
+  },
+  "introduction04": {
+    "source": "49e21712bd321d90",
+    "text": "Un desarrollador compara dos versiones y anota qué comportamientos deben mantenerse."
+  },
+  "introduction05": {
+    "source": "206b65fda07f6abb",
+    "text": "¿Hay que añadir las funciones una por una?"
+  },
+  "introduction06": {
+    "source": "57f5c76693efaa13",
+    "text": "Con la IA cuesta menos escribir código. Podemos probar un producto casi terminado y quedarnos con lo que necesitamos."
+  },
+  "introduction07": {
+    "source": "ce4fb44d0e3a947c",
+    "text": "Ilustración · <a href=\"https://www.linkedin.com/feed/update/urn:li:activity:7538631887972401153/\" target=\"_blank\" rel=\"noopener noreferrer\">Publicación en LinkedIn</a>"
+  },
+  "introduction08": {
+    "source": "ed0aa8bbaab6a656",
+    "text": "Kimjang propone un desarrollo incremental con IA que <strong>registra en la especificación lo que descubres al usar el programa</strong>."
+  },
+  "introduction09": {
+    "source": "0861a0947e6aa3ff",
+    "text": "Si la IA es el compilador, ¿cuál es nuestro código fuente?"
+  },
+  "introduction10": {
+    "source": "1fca18c09b7f72f4",
+    "text": "Describe la función que necesitas. La IA interpreta la petición y escribe el código. En esta analogía, <strong>los prompts y la especificación YAML son el código fuente</strong>."
+  },
+  "introduction11": {
+    "source": "dce8cc79797dc72d",
+    "text": "Puedes empezar con una frase. El <strong>prompt</strong> indica qué cambiar ahora. La <strong>especificación YAML</strong> recoge el comportamiento que hay que conservar en cada función."
+  },
+  "introduction12": {
+    "source": "0556f33088b52bc5",
+    "text": "Los nuevos colaboradores y agentes pueden consultar las reglas y sus pruebas en <a href=\"spec.html#structure\"><code>project.yml</code></a> sin leer todo el chat."
+  },
+  "introduction13": {
+    "source": "a987dee5afe02fff",
+    "text": "¿Por qué crear varias versiones con la misma especificación?"
+  },
+  "introduction14": {
+    "source": "377bf008390c1f88",
+    "text": "La IA puede resolver de distintas formas lo que aún no se ha decidido. Kimjang <a href=\"outputs.html\">guarda cada versión por separado en <code>outputs/</code></a> para que puedas compararlas."
+  },
+  "introduction15": {
+    "source": "698449328fcb7eee",
+    "text": "Usa los mismos datos en cada versión y comprueba si los resultados son los esperados. Si ambas pasan la prueba, compáralas en la práctica para decidir cuál prefieres."
+  },
+  "introduction16": {
+    "source": "2e394133a7600a28",
+    "text": "Continúa desde tu versión favorita. Cuando decidas qué conservar, el agente usará <a href=\"installation.html#skills\">Kimjang Skill</a> para actualizar la especificación de la próxima versión."
+  },
+  "introduction17": {
+    "source": "734d8ac7340f43be",
+    "text": "Kimjang nació de la inspiración de <a href=\"https://cucumber.io/docs/\" target=\"_blank\" rel=\"noopener noreferrer\">Cucumber</a> y <a href=\"https://cucumber.io/docs/gherkin/reference/\" target=\"_blank\" rel=\"noopener noreferrer\">Gherkin</a>."
+  },
+  "installation01": {
+    "source": "8a594d1e7e5a798e",
+    "text": "Instala Kimjang Skill en Codex y Claude Code."
+  },
+  "installation02": {
+    "source": "f6d72e186b1a87f1",
+    "text": "Instalar Kimjang Skill"
+  },
+  "installation03": {
+    "source": "d2713aa332667636",
+    "text": "Con Kimjang Skill no tienes que explicar en cada chat cómo redactar y verificar la especificación. Incluye las instrucciones y el linter. Instálalo una vez y pide al agente lo que necesitas como de costumbre."
+  },
+  "installation04": {
+    "source": "452104a9904c479f",
+    "text": "1. Elige el agente y la carpeta de instalación"
+  },
+  "installation05": {
+    "source": "8fee2f96e78fdac3",
+    "text": "Elige tu carpeta personal (<code>~</code>) para todos los proyectos o la raíz del proyecto (<code>./</code>) para compartir la versión con tu equipo. Extrae allí el ZIP de tu agente."
+  },
+  "installation06": {
+    "source": "61904709d942a6a4",
+    "text": "Modelo recomendado　<strong>GPT 6 Sol (low) o superior</strong>"
+  },
+  "installation07": {
+    "source": "35f6addea26b1b68",
+    "text": "Modelo recomendado　<strong>Sonnet 5.5 (low) o superior</strong>"
+  },
+  "installation08": {
+    "source": "21669c8d145258dc",
+    "text": "Comprueba que <code>kimjang/SKILL.md</code> esté directamente en la carpeta elegida. Para compartir la instalación del proyecto con tu equipo, incluye la carpeta <code>kimjang/</code> en un commit de Git."
+  },
+  "installation09": {
+    "source": "038c97f66b5aff76",
+    "text": "2. Comprueba el entorno de ejecución"
+  },
+  "installation10": {
+    "source": "4d0ba0016e326340",
+    "text": "El linter necesita uno de los siguientes entornos. Si ya tienes uno, comprueba la versión. El Skill no instala estos entornos automáticamente."
+  },
+  "installation11": {
+    "source": "abdd87ba066a4430",
+    "text": "Con <strong>Node.js 20 o posterior</strong> no necesitas instalar paquetes npm adicionales."
+  },
+  "installation12": {
+    "source": "1fbe8a04eca27272",
+    "text": "Con <strong>Python 3.10 o posterior</strong>, ejecuta el siguiente comando para instalar PyYAML y jsonschema."
+  },
+  "installation13": {
+    "source": "95ada72c1ac80a05",
+    "text": "3. Invoca el Skill en un chat nuevo"
+  },
+  "installation14": {
+    "source": "ca5129a42e29f9d2",
+    "text": "Abre un chat en la carpeta del proyecto y envía el siguiente mensaje. Prueba el bloc de notas y busca <code>project.yml</code> en la raíz. <a href=\"quickstart.html#generate\">Sigue el proceso en Quickstart</a>."
+  },
+  "installation15": {
+    "source": "3eebd5836a626072",
+    "text": "Crea un bloc de notas sencillo que pueda usar en el navegador."
+  },
+  "installation16": {
+    "source": "c79803406bfbfb21",
+    "text": "Si no aparece el Skill, <a href=\"faq.html#setup\">revisa las carpetas de instalación y del chat</a>."
+  },
+  "installation17": {
+    "source": "cdaeba35cb4c4d02",
+    "text": "Descargar para Codex"
+  },
+  "installation18": {
+    "source": "262366d27c18f509",
+    "text": "Todos los proyectos"
+  },
+  "installation19": {
+    "source": "1c844b8a7f0d2a45",
+    "text": "Solo este proyecto"
+  },
+  "installation20": {
+    "source": "4ee07cf0f3de4b40",
+    "text": "Descargar para Claude Code"
+  },
+  "installation21": {
+    "source": "f05ba5af84d7e7f0",
+    "text": "Para Python, ejecuta este comando desde la carpeta kimjang/ que extrajiste."
+  },
+  "installation22": {
+    "source": "37b3d3b11b2637f6",
+    "text": "Copiar"
+  },
+  "quickstart01": {
+    "source": "a479c8f8afa2a89a",
+    "text": "Compara el guardado manual y el automático en un bloc de notas para el navegador. Registra tu elección en YAML y prueba ambas versiones."
+  },
+  "quickstart02": {
+    "source": "8634ad0b563bb90d",
+    "text": "Una persona frente a un portátil imagina un bloc de notas con hojas rayadas."
+  },
+  "quickstart03": {
+    "source": "5a31c79cf11f1c32",
+    "text": "Herramientas para crear tu propia versión"
+  },
+  "quickstart04": {
+    "source": "5e92779b7101a108",
+    "text": "Un lápiz escribe la primera línea de una nota."
+  },
+  "quickstart05": {
+    "source": "ca328d3238f79b62",
+    "text": "Escribe aquí la hora de la reunión."
+  },
+  "quickstart06": {
+    "source": "96d3a0979a7511f0",
+    "text": "Una mano presiona el nuevo botón “Guardar”."
+  },
+  "quickstart07": {
+    "source": "cfcec46da3ea9860",
+    "text": "Un bloc de notas tiene un botón para guardar. El otro guarda mientras escribes."
+  },
+  "quickstart08": {
+    "source": "0296ff9943455275",
+    "text": "Un desarrollador registra una decisión tras probar el bloc de notas."
+  },
+  "quickstart09": {
+    "source": "4dd41934db0735ce",
+    "text": "¿Cómo quieres que se guarden las notas en las próximas versiones?"
+  },
+  "quickstart10": {
+    "source": "690e41a9a7923d8e",
+    "text": "Una lupa sobre una nota guardada en un bloc de notas que se reabre."
+  },
+  "quickstart11": {
+    "source": "174bcd2567abedce",
+    "text": "Empecemos con un bloc de notas"
+  },
+  "quickstart12": {
+    "source": "bae0328b02e284a7",
+    "text": "A veces hay que apuntar enseguida un teléfono o la hora de una reunión. ¿Y si pudiéramos abrir un bloc de notas directamente en el navegador?"
+  },
+  "quickstart13": {
+    "source": "86c717a8031509ab",
+    "text": "Para trabajar en tu proyecto, instala <a href=\"installation.html#skills\">Kimjang Skill</a> y <a href=\"installation.html#runtime\">Node.js o Python</a>."
+  },
+  "quickstart14": {
+    "source": "17a918b78b6e0cea",
+    "text": "¿Qué pasaría si escribiéramos solo una línea?"
+  },
+  "quickstart15": {
+    "source": "1bdd7c4ae39607de",
+    "text": "Imagina una hoja en blanco con el cursor parpadeando. Por ahora basta con poder escribir en cuanto abras la página. Pidámosle al agente esa primera versión."
+  },
+  "quickstart16": {
+    "source": "1d44103c1b523b8c",
+    "text": "Escribe <strong>Reunión del viernes a las 15 h</strong> en el primer bloc y pulsa <strong>Volver a abrir</strong>."
+  },
+  "quickstart17": {
+    "source": "bc87b057b959c923",
+    "text": "La página vuelve a estar en blanco. Anotamos la hora para recordarla, pero al cerrar la ventana perdimos la nota."
+  },
+  "quickstart18": {
+    "source": "1ed5db784002c32f",
+    "text": "Añadiremos un botón “Guardar”."
+  },
+  "quickstart19": {
+    "source": "db562f733c1fb8fe",
+    "text": "Mañana necesitaremos consultar la hora de la reunión. Lo más sencillo es pulsar «Guardar» al terminar de escribir."
+  },
+  "quickstart20": {
+    "source": "fe64485910172fc6",
+    "text": "Conserva el primer bloc de notas y crea otra versión con un botón «Guardar». Guarda la nota solo cuando pulse ese botón. Al volver a abrir el bloc en el mismo navegador, muéstrame la última nota guardada."
+  },
+  "quickstart21": {
+    "source": "cc4e5424a87f6645",
+    "text": "Ya hemos escrito la nota. Pulsa <strong>Guardar</strong> antes de volver a abrir el bloc."
+  },
+  "quickstart22": {
+    "source": "d7e921df506bfbfe",
+    "text": "Ahora se conserva la nota. La reunión se retrasa una hora. ¿Qué pasa si cambias las 15 h por las 16 h y cierras sin guardar?"
+  },
+  "quickstart23": {
+    "source": "639120acc3347abf",
+    "text": "¿Hace falta pulsar «Guardar» cada vez?"
+  },
+  "quickstart24": {
+    "source": "91ab9191ddc330c1",
+    "text": "Con el guardado automático no se te olvidará guardar, pero también quedarán guardados los borrados accidentales. Prueba las dos opciones."
+  },
+  "quickstart25": {
+    "source": "6ff6aa753c6676f1",
+    "text": "Deja la versión con guardado manual como A. Crea una versión B que guarde mientras escribo, sin botón «Guardar». Guarda las notas de cada versión por separado."
+  },
+  "quickstart26": {
+    "source": "9fa41c47c45b49bd",
+    "text": "Las ediciones se sincronizan, pero cada versión guarda por separado. Pulsa <strong>Cambiar a las 16 h</strong> y luego <strong>Reabrir ambos</strong> sin guardar en A."
+  },
+  "quickstart27": {
+    "source": "e108d5ff645e9043",
+    "text": "A muestra las 15 h y B las 16 h. Reinicia, cambia la hora y guarda en A. Al abrirlos, ambos muestran las 16 h."
+  },
+  "quickstart28": {
+    "source": "f11610f936653bef",
+    "text": "¿Qué opción te resultó más cómoda?"
+  },
+  "quickstart29": {
+    "source": "9b5e351d3fb67828",
+    "text": "Si prefieres descartar cambios accidentales, elige el guardado manual. Si quieres conservar siempre el último texto, elige el automático. También puedes decidirlo más adelante."
+  },
+  "quickstart30": {
+    "source": "e4200ac5d843c0bb",
+    "text": "Anotemos qué debe conservar el agente en la próxima versión. Si aún no te has decidido, basta con registrar lo que tienen en común A y B."
+  },
+  "quickstart31": {
+    "source": "2101b24124606446",
+    "text": "La IA registra la decisión en <code>project.yml</code>. Cambia la opción y revisa la hora esperada <strong>al cerrar sin guardar</strong>."
+  },
+  "quickstart32": {
+    "source": "d5207ad0ed2da3e4",
+    "text": "¿El bloc de notas guardó la hora correcta?"
+  },
+  "quickstart33": {
+    "source": "20f594f61ec2fad5",
+    "text": "Tras editar, ambos muestran las 16 h. Al volver a abrirlos veremos qué hora se guardó."
+  },
+  "quickstart34": {
+    "source": "1a0310f6379b0757",
+    "text": "Guarda «Reunión del viernes a las 15 h» en A y B. Cambia a las 16 h y vuelve a abrir sin guardar. ¿Qué hora aparece? Solo comprueba si coincide con project.yml."
+  },
+  "quickstart35": {
+    "source": "4a873686d1404b1b",
+    "text": "Esta es la misma prueba en ambas versiones. Usa una nota aparte para no alterar tus cambios."
+  },
+  "quickstart36": {
+    "source": "b8acf443c468b10a",
+    "text": "Comprobación"
+  },
+  "quickstart37": {
+    "source": "1d82a79ec4a393c2",
+    "text": "Esperado"
+  },
+  "quickstart38": {
+    "source": "eb2324b29cfc825c",
+    "text": "A · Manual"
+  },
+  "quickstart39": {
+    "source": "db444887efd2d3fc",
+    "text": "B · Automático"
+  },
+  "quickstart40": {
+    "source": "c1bf7dc8bbc10304",
+    "text": "<a href=\"#capture\">Cambia la regla</a> y vuelve a comparar. Cambia la versión que pasa la prueba, aunque el código sigue igual."
+  },
+  "quickstart41": {
+    "source": "2bf81042f9182e83",
+    "text": "Empezamos con una página en blanco. Al usarla vimos que hacía falta guardar las notas. Al cambiar la hora de la reunión descubrimos que también importaba cuándo se guardaban. Esa es la idea de Kimjang, <strong>conservar en las próximas versiones lo que descubrimos al usar el software</strong>."
+  },
+  "quickstart42": {
+    "source": "d75b7d5283bdffa3",
+    "text": "Quickstart · Empecemos con un bloc de notas · Kimjang"
+  },
+  "quickstart43": {
+    "source": "cd4148c37d27d382",
+    "text": "01　/　Generate · Crear la primera versión"
+  },
+  "quickstart44": {
+    "source": "034b2b97335a9279",
+    "text": "Primer bloc de notas"
+  },
+  "quickstart45": {
+    "source": "be2d7e3bd3cef354",
+    "text": "Al recargar la página, los ejemplos se reinician."
+  },
+  "quickstart46": {
+    "source": "37e608343472ba17",
+    "text": "Usar ejemplo"
+  },
+  "quickstart47": {
+    "source": "7a3cc3876e9ec445",
+    "text": "Aún no has escrito nada."
+  },
+  "quickstart48": {
+    "source": "71363364b08088f7",
+    "text": "Volver a abrir"
+  },
+  "quickstart49": {
+    "source": "01653eb32fb10879",
+    "text": "02　/　Evolve · Añadir la opción de guardado"
+  },
+  "quickstart50": {
+    "source": "e1c3506d2770d566",
+    "text": "Bloc de notas con botón «Guardar»"
+  },
+  "quickstart51": {
+    "source": "762853367f72709d",
+    "text": "↺ Reiniciar"
+  },
+  "quickstart52": {
+    "source": "6607769acd97d64f",
+    "text": "Reunión del viernes a las 15 h"
+  },
+  "quickstart53": {
+    "source": "ec1cf474e4766f7e",
+    "text": "Cambios sin guardar."
+  },
+  "quickstart54": {
+    "source": "5fb926229090001c",
+    "text": "Guardar"
+  },
+  "quickstart55": {
+    "source": "69a005236559a577",
+    "text": "03　/　Multiple Outputs · Comparación de versiones"
+  },
+  "quickstart56": {
+    "source": "8acd874c0567d9af",
+    "text": "Guarda mientras escribes"
+  },
+  "quickstart57": {
+    "source": "25891f51181f451b",
+    "text": "Cambiar a las 16 h"
+  },
+  "quickstart58": {
+    "source": "7ad2f9429361fe73",
+    "text": "Reabrir ambos"
+  },
+  "quickstart59": {
+    "source": "433eef463f20c37a",
+    "text": "Ambas versiones han guardado la misma reunión."
+  },
+  "quickstart60": {
+    "source": "525a608f2113c278",
+    "text": "04　/　Capture · Actualizar la especificación"
+  },
+  "quickstart61": {
+    "source": "24a8106b3da8aa33",
+    "text": "Decidir luego"
+  },
+  "quickstart62": {
+    "source": "9cce4b42d4374287",
+    "text": "project.yml · Bloc de notas"
+  },
+  "quickstart63": {
+    "source": "103cfb2fcd60fbfb",
+    "text": "05　/　Verify · Probar ambas versiones"
+  },
+  "concepts01": {
+    "source": "4c4166b0392b5287",
+    "text": "Descubre los requisitos al desarrollar con IA, regístralos en YAML y prueba varias implementaciones."
+  },
+  "concepts02": {
+    "source": "db088fd3da6af147",
+    "text": "IA y especificaciones"
+  },
+  "concepts03": {
+    "source": "55f3c504043ca29d",
+    "text": "Las decisiones de las conversaciones y los documentos de planificación se recogen en project.yml. A y B se someten a las mismas pruebas."
+  },
+  "concepts04": {
+    "source": "897041874f3c7097",
+    "text": "Desarrollo incremental"
+  },
+  "concepts05": {
+    "source": "0e1ee0b40b85b88c",
+    "text": "Crea versiones con Generate y pruébalas. Mejora la que elijas con Evolve y registra con Capture el comportamiento que quieras conservar."
+  },
+  "concepts06": {
+    "source": "0754348b0de9e084",
+    "text": "Markdown y YAML"
+  },
+  "concepts07": {
+    "source": "f77a921778e97be7",
+    "text": "Madurez y verificación"
+  },
+  "concepts08": {
+    "source": "448df5ae24ab16dc",
+    "text": "Cómo funciona Kimjang"
+  },
+  "concepts09": {
+    "source": "d2470ee92b069526",
+    "text": "¿Por qué tenemos que repetirnos en cada conversación nueva?"
+  },
+  "concepts10": {
+    "source": "23dddc873928cc2c",
+    "text": "En un chat nuevo, el agente puede leer el código para saber cómo funciona el programa. Lo difícil es distinguir qué comportamientos acordó conservar el equipo y cuáles eran solo experimentos."
+  },
+  "concepts11": {
+    "source": "a99e1d8d62b241ad",
+    "text": "Incluso con <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/github/spec-kit/blob/main/spec-driven.md\">desarrollo guiado por especificaciones (SDD)</a>, es fácil perder el hilo si los documentos discrepan y la última decisión solo está en el chat."
+  },
+  "concepts12": {
+    "source": "399bcd08977f3bc2",
+    "text": "Kimjang registra el comportamiento acordado por función en <code>project.yml</code>. Esta especificación YAML es la <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://en.wikipedia.org/wiki/Single_source_of_truth\">única fuente de verdad (SSOT)</a> de los requisitos."
+  },
+  "concepts13": {
+    "source": "4db36143662f55a4",
+    "text": "El código es reemplazable"
+  },
+  "concepts14": {
+    "source": "4f1b2f2fe4a4ccbb",
+    "text": "Si defines el comportamiento y las pruebas, puedes verificar incluso una reescritura completa. <a href=\"outputs.html\">Guarda cada versión en <code>outputs/</code></a> para continuar desde cualquiera de ellas."
+  },
+  "concepts15": {
+    "source": "9694992631cdc0bf",
+    "text": "Hay requisitos que solo descubrimos al usar el programa."
+  },
+  "concepts16": {
+    "source": "68793929c734ca3a",
+    "text": "Imagina que pides al agente un campo de texto para el chat de tu equipo. Enviar con Enter es práctico para responder rápido. Pero si envías por error solo la primera línea de las notas de una reunión, quizá prefieras que Enter inserte un salto de línea."
+  },
+  "concepts17": {
+    "source": "aeab87d6f748d269",
+    "text": "Implementar una función nos ayuda a descubrir sus requisitos."
+  },
+  "concepts18": {
+    "source": "d068c9b5c0286b3a",
+    "text": "Por eso Kimjang adopta el <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://en.wikipedia.org/wiki/Iterative_and_incremental_development\">desarrollo incremental</a>. Crea la función, pruébala y mejora lo necesario. Si la primera versión basta, puedes dejarla así."
+  },
+  "concepts19": {
+    "source": "36b0bdd6153950e7",
+    "text": "¿El cambio se aplica a una sola versión o a todas las versiones futuras?"
+  },
+  "concepts20": {
+    "source": "01dfd369cfa718dd",
+    "text": "Acción"
+  },
+  "concepts21": {
+    "source": "0c61333f0b3d391d",
+    "text": "Mejorar el cuadro de chat"
+  },
+  "concepts22": {
+    "source": "d7d06ee6b93d919d",
+    "text": "Compara A, donde Enter envía el mensaje, con B, donde Enter inserta un salto de línea."
+  },
+  "concepts23": {
+    "source": "627c8d74d2830202",
+    "text": "Crea B.1 con un botón «Enviar» más grande. Conserva el diseño de B."
+  },
+  "concepts24": {
+    "source": "7cd202ed3b5915e1",
+    "text": "Si solo quieres conservar el salto de línea, registra esa regla. El botón más grande se queda en B.1."
+  },
+  "concepts25": {
+    "source": "a2f84b8dca567ac5",
+    "text": "Con <a href=\"installation.html#skills\">Kimjang Skill</a>, el agente pregunta antes de cambiar la forma de uso. Si tras probarlo aún hay dudas, confirma qué conservar."
+  },
+  "concepts26": {
+    "source": "d113bf558ea584cd",
+    "text": "<strong>Tú</strong> Me gusta más B.1."
+  },
+  "concepts27": {
+    "source": "341435ac933057ef",
+    "text": "<strong>IA</strong> ¿Conservo tanto el salto de línea con Enter como el botón «Enviar» más grande?"
+  },
+  "concepts28": {
+    "source": "a42ceacd0ca3ebfa",
+    "text": "<strong>Tú</strong> Haz que Enter inserte un salto de línea. Envía el mensaje solo cuando pulse «Enviar». Decidiré el tamaño del botón más adelante."
+  },
+  "concepts29": {
+    "source": "3368ceedde8ff4fa",
+    "text": "Si ya tienes claro lo que deseas, el agente lo registra directamente."
+  },
+  "concepts30": {
+    "source": "97648238df5a96d2",
+    "text": "¿Por qué escribir los requisitos en YAML?"
+  },
+  "concepts31": {
+    "source": "b884627b3e36376e",
+    "text": "«Haz que Enter inserte un salto de línea» se entiende bien. Pero si hay decenas de funciones, ¿cómo encuentran los agentes y las herramientas las reglas y las pruebas de cada una?"
+  },
+  "concepts32": {
+    "source": "1104f55730341d91",
+    "text": "## Compose a message\n\nEnter starts a new line.\nOnly the Send button sends a message.\n\nType “Hi” and press Enter.\n\n- The field has two lines.\n- No messages are sent."
+  },
+  "concepts33": {
+    "source": "41f4d69d80e93462",
+    "text": "features:\n  - name: Compose a message\n    rules:\n      - Enter starts a new line.\n      - Only the Send button sends a message.\n    examples:\n      - input:\n          text: Hi\n          key: Enter\n        expected:\n          lines: 2\n          sent: 0"
+  },
+  "concepts34": {
+    "source": "896dfcc24ae56534",
+    "text": "En Markdown distinguimos reglas y ejemplos por el contexto. Kimjang usa los campos YAML <code>rules</code> y <code>examples</code> para que la IA y las herramientas los encuentren aunque cambie el texto o el orden."
+  },
+  "concepts35": {
+    "source": "405f78d46bd8d828",
+    "text": "¿Una especificación precisa garantiza una implementación correcta?"
+  },
+  "concepts36": {
+    "source": "b1a005e04625529f",
+    "text": "Quizá ya hayas definido cómo funcionan los saltos de línea y todavía estés decidiendo cuándo enviar las notificaciones. <strong>La madurez de la especificación</strong> indica con qué precisión se ha definido cada función."
+  },
+  "concepts37": {
+    "source": "3a38b9f449914725",
+    "text": "Kimjang Skill incluye <a href=\"tools.html#lint\"><code>kjlint</code></a>, que verifica la estructura del YAML y asigna uno de tres niveles de madurez a cada función según sus reglas, casos y ejemplos."
+  },
+  "concepts38": {
+    "source": "29ee1bb7ff289989",
+    "text": "Level"
+  },
+  "concepts39": {
+    "source": "0e82224a40ad1153",
+    "text": "Criterios"
+  },
+  "concepts40": {
+    "source": "2a9a89a8e0429cee",
+    "text": "Componer un mensaje"
+  },
+  "concepts41": {
+    "source": "bd7d98ccc5fcfe95",
+    "text": "Aún no hay reglas definidas."
+  },
+  "concepts42": {
+    "source": "cd7bc492ccd0b5e1",
+    "text": "Escribe un mensaje en el cuadro de chat."
+  },
+  "concepts43": {
+    "source": "746a0de50616b39a",
+    "text": "Hay reglas, pero ningún caso completo ni ejemplo."
+  },
+  "concepts44": {
+    "source": "d7ac17f7a1751d54",
+    "text": "Enter inserta un salto de línea. Solo el botón «Enviar» envía el mensaje."
+  },
+  "concepts45": {
+    "source": "f81ed882ca3cb43a",
+    "text": "Reglas y al menos un caso completo o ejemplo."
+  },
+  "concepts46": {
+    "source": "e7b5d166a2e1545a",
+    "text": "Escribe «Hi» y pulsa Enter. Aparece una nueva línea y no se envía ningún mensaje."
+  },
+  "concepts47": {
+    "source": "1986b1b3fe061d12",
+    "text": "<strong>Puedes implementar en cualquier etapa.</strong> Una estructura válida pasa el control básico incluso en Level 0. Fija un <a href=\"kjlint.html\">objetivo por función</a> cuando lo necesites."
+  },
+  "concepts48": {
+    "source": "8d75fc8b49c146c4",
+    "text": "Prueba el comportamiento de cada versión."
+  },
+  "concepts49": {
+    "source": "6bc7f29d9213894c",
+    "text": "Para comprobar la regla del salto de línea, escribe «Hi» en ambos campos de texto y pulsa Enter."
+  },
+  "concepts50": {
+    "source": "846b2e3eff675ac2",
+    "text": "Comportamiento esperado"
+  },
+  "concepts51": {
+    "source": "74892235506bec2d",
+    "text": "A · Enter envía"
+  },
+  "concepts52": {
+    "source": "176d3ebbc60cfc01",
+    "text": "B · Enter inserta un salto"
+  },
+  "concepts53": {
+    "source": "9725b9cd0a0e2418",
+    "text": "El cursor se mueve a la segunda línea."
+  },
+  "concepts54": {
+    "source": "d67a8d3ec4140010",
+    "text": "<b class=\"fail\">FAIL</b> · Campo vacío"
+  },
+  "concepts55": {
+    "source": "b5418349e8608008",
+    "text": "<b class=\"pass\">PASS</b> · Segunda línea"
+  },
+  "concepts56": {
+    "source": "d4cdd47191fd33d2",
+    "text": "No se envía ningún mensaje."
+  },
+  "concepts57": {
+    "source": "653a8640fa1b47c4",
+    "text": "<b class=\"fail\">FAIL</b> · 1 enviado"
+  },
+  "concepts58": {
+    "source": "fe6cdb61f8bff954",
+    "text": "<b class=\"pass\">PASS</b> · 0 enviados"
+  },
+  "concepts59": {
+    "source": "bbc3d496d0770de0",
+    "text": "Al implementar, el agente corrige las infracciones de las reglas y repite las pruebas. Si solo pides una verificación, deja intactos el código y la especificación. Marca como <code>NOT TESTED</code> las pruebas que no pudo ejecutar y explica el motivo."
+  },
+  "concepts60": {
+    "source": "fdba74524ca184d3",
+    "text": "En un nuevo chat, el agente puede leer la misma especificación. No será necesario explicarle nuevamente cómo utilizar “Enter”."
+  },
+  "concepts61": {
+    "source": "48c62a11c569ea07",
+    "text": "Consulta los campos de YAML →"
+  },
+  "examples01": {
+    "source": "6b0bb47b9ae3c69f",
+    "text": "Prueba Kimjang en cuatro proyectos, desde una lista de tareas hasta un juego de supervivencia."
+  },
+  "examples02": {
+    "source": "3356d421f3305814",
+    "text": "Construye dos versiones a partir de una misma especificación. Mejora la versión que más te guste y registra el comportamiento que elijas."
+  },
+  "examples03": {
+    "source": "7665b892a1ebece5",
+    "text": "Dos listas con elementos seleccionados en posiciones diferentes."
+  },
+  "examples04": {
+    "source": "3453eda5d2166629",
+    "text": "Un gato con alas"
+  },
+  "examples05": {
+    "source": "937d45620355db77",
+    "text": "Una fresa de píxeles y un lápiz sobre una cuadrícula"
+  },
+  "examples06": {
+    "source": "b1705dfdc1dd67dd",
+    "text": "Un brote brillante que lucha contra las sombras en un bosque"
+  },
+  "examples07": {
+    "source": "b70d049f5ab7a254",
+    "text": "Aprende Kimjang con cuatro ejemplos"
+  },
+  "examples08": {
+    "source": "efc8a60111fdfd69",
+    "text": "Si dos versiones cumplen los requisitos, ¿cómo eliges una? Prueba ambas y convierte las diferencias que te importen en reglas y pruebas."
+  },
+  "examples09": {
+    "source": "4e40d76daba72652",
+    "text": "Empieza por Tareas de hoy. Puedes probar los cuatro ejemplos aquí sin instalar nada. Para crearlos en tu proyecto, usa <a href=\"installation.html#skills\">Kimjang Skill</a>."
+  },
+  "examples10": {
+    "source": "fce8e4d3ee345198",
+    "text": "¿Deben las tareas completadas quedarse en su sitio o ir al final de la lista? Mira cómo una sola regla de ordenación cambia qué versión pasa la prueba."
+  },
+  "examples11": {
+    "source": "ef5151ffddd06b76",
+    "text": "¿Cómo se puede probar “un poco más alto”? Se comparan dos controles de vuelo y se decide qué tan rápido debe subir el gato después de un toque durante una caída."
+  },
+  "examples12": {
+    "source": "3aa55c8925eb6cbd",
+    "text": "Dibuja una línea y pulsa «Deshacer». ¿Cuántas celdas deberían recuperar su color original? Registra la secuencia y el resultado esperado en un caso."
+  },
+  "examples13": {
+    "source": "b96dbb857f1a4933",
+    "text": "¿Atacar más rápido o golpear a varios enemigos a la vez? Compara las mejoras cambiando solo el número de enemigos disponibles."
+  },
+  "examples14": {
+    "source": "63336f1f3f5afdd7",
+    "text": "Ejemplos interactivos · Kimjang"
+  },
+  "examples15": {
+    "source": "f4be5a4891467d7e",
+    "text": "01　Iniciación"
+  },
+  "examples16": {
+    "source": "d3dd561316e5912d",
+    "text": "Elige el orden de las tareas →"
+  },
+  "examples17": {
+    "source": "2b021df020e0e30c",
+    "text": "02　Básico"
+  },
+  "examples18": {
+    "source": "377552fad15c3550",
+    "text": "Compara las velocidades de ascenso →"
+  },
+  "examples19": {
+    "source": "b750a541170474a4",
+    "text": "03　Intermedio"
+  },
+  "examples20": {
+    "source": "77af5413fc5d6abd",
+    "text": "Dibuja con píxeles →"
+  },
+  "examples21": {
+    "source": "c08f227fa9799eca",
+    "text": "04　Avanzado"
+  },
+  "examples22": {
+    "source": "316528acc42e85d8",
+    "text": "Sobrevive 30 segundos →"
+  },
+  "tasks01": {
+    "source": "cfe84352bac844b3",
+    "text": "Compare dos listas de tareas. Elija una regla de ordenación y vea cómo esto cambia el YAML y los resultados de las pruebas."
+  },
+  "tasks02": {
+    "source": "525cc86294d4c309",
+    "text": "Al mover las tareas completadas hacia el final de la lista, es más fácil comenzar con la siguiente tarea. Pero, ¿qué pasa si se selecciona una tarea por error? Pruebe con dos listas y elija una regla de ordenación adecuada."
+  },
+  "tasks03": {
+    "source": "4bf6739b108e461d",
+    "text": "Para desarrollar el ejemplo, <a href=\"installation.html#skills\">instala Kimjang Skill</a> en Codex o Claude Code y prepara <a href=\"installation.html#runtime\">Node.js o Python</a> para validar la especificación. Abre un chat en un proyecto vacío y envía los mensajes en orden."
+  },
+  "tasks04": {
+    "source": "3f20bfea772a965b",
+    "text": "Puede probar los ejemplos de esta página sin necesidad de instalar nada."
+  },
+  "tasks05": {
+    "source": "5ee2898a4f4ef75b",
+    "text": "¿Hace falta decidir el orden para marcar una tarea como completada?"
+  },
+  "tasks06": {
+    "source": "63221024cdd2afac",
+    "text": "Vamos a crear una aplicación web que muestre las tareas de hoy y permita marcarlas como completadas. Crear una versión a partir de los requisitos actuales es el paso <strong>Generate</strong>."
+  },
+  "tasks07": {
+    "source": "1e06e14679137ebe",
+    "text": "Crea una lista web de tareas con casillas. Muestra Responder al correo, Revisar código y Preparar reunión, en ese orden."
+  },
+  "tasks08": {
+    "source": "8cb0b66f012bd94f",
+    "text": "Aún no hemos decidido dónde van las tareas completadas. Si el agente pregunta por el orden, pídele dos versiones de la misma lista. Marca la misma tarea en ambas y observa qué cambia."
+  },
+  "tasks09": {
+    "source": "2f6625aabf27befa",
+    "text": "Crea dos versiones con las mismas tareas. En A, conserva las tareas completadas en su posición original. En B, muévelas debajo de las pendientes."
+  },
+  "tasks10": {
+    "source": "f493848cb409bfd6",
+    "text": "Marca «Responder al correo». Se marcará en ambas listas."
+  },
+  "tasks11": {
+    "source": "898df5ba67f95a05",
+    "text": "¿Ambas versiones marcaron la tarea correcta?"
+  },
+  "tasks12": {
+    "source": "7e2025e5d97204bd",
+    "text": "Por ahora, asegúrese de que la tarea seleccionada esté marcada como completada. Todavía no hemos establecido ninguna regla de ordenación."
+  },
+  "tasks13": {
+    "source": "b2dcb822a6945221",
+    "text": "Compara la primera fila de ambas listas. Vuelve a pulsar en el mismo sitio. En A se desmarca «Responder al correo». En B se marca «Revisar código»."
+  },
+  "tasks14": {
+    "source": "98324088d370edc3",
+    "text": "En la primera especificación, <code>desc</code> describe el objetivo de verificar las tareas completadas. La función <code>Completed task order</code> solo tiene un nombre, ya que aún no hemos decidido dónde se ubicarán las tareas completadas."
+  },
+  "tasks15": {
+    "source": "c68613001bd49828",
+    "text": "Si agrandamos la letra de B, ¿también estamos eligiendo su orden?"
+  },
+  "tasks16": {
+    "source": "9af71aad475289a0",
+    "text": "B facilita la realización de varias tareas al mismo tiempo. Intentemos utilizar texto de mayor tamaño. Para aislar ese cambio, mantengamos B y solicitemos una nueva versión."
+  },
+  "tasks17": {
+    "source": "d69194d6fddf187e",
+    "text": "Crea B.1 a partir de B. Aumenta solo el tamaño de la letra. Deja A y B intactas."
+  },
+  "tasks18": {
+    "source": "8f6a273c1122f64e",
+    "text": "Mejorar una versión concreta es el paso <strong>Evolve</strong>. Marca en ambas versiones las mismas tareas que antes."
+  },
+  "tasks19": {
+    "source": "a2e497ab1b2c7c7c",
+    "text": "B.1 sigue colocando las tareas completadas al final. Pedir una letra más grande no convierte ese orden en una regla para todas las versiones."
+  },
+  "tasks20": {
+    "source": "988afa07e050a9f4",
+    "text": "Elige qué comportamiento conservar en las próximas versiones."
+  },
+  "tasks21": {
+    "source": "3395b05724f48375",
+    "text": "Registrar reglas y ejemplos en <code>project.yml</code> es el paso <strong>Capture</strong>. Puedes combinar el tamaño de texto de B.1 con el orden de A."
+  },
+  "tasks22": {
+    "source": "7025b12e2828a9ff",
+    "text": "Elija un orden para actualizar el prompt, las especificaciones y las pruebas a continuación. Esta elección se mantendrá en la página."
+  },
+  "tasks23": {
+    "source": "4696be031782bc4e",
+    "text": "Vuelva a probar ambas versiones con los mismos datos de entrada."
+  },
+  "tasks24": {
+    "source": "f27169220f7af136",
+    "text": "Cada ejecución comienza con la lista original y solo se verifica la opción “Responder por correo electrónico”, independientemente de las selecciones que haya hecho anteriormente."
+  },
+  "tasks25": {
+    "source": "0b553ea177b50f56",
+    "text": "Alterna entre «Mantener posición» y «Mover al final». El código no cambia, pero sí la versión que pasa la prueba. Elige «Decidir luego» para comparar sin evaluar el orden."
+  },
+  "tasks26": {
+    "source": "bac36dd65883ac0f",
+    "text": "Tareas de hoy · Kimjang"
+  },
+  "tasks27": {
+    "source": "012efb152175fac9",
+    "text": "Ejecutar con la misma entrada"
+  },
+  "tasks28": {
+    "source": "f9e4c5e779d46f25",
+    "text": "Mantener posición"
+  },
+  "tasks29": {
+    "source": "c5cef956febe1a41",
+    "text": "Completadas al final"
+  },
+  "tasks30": {
+    "source": "3acde938c67fe58b",
+    "text": "Complete la primera tarea."
+  },
+  "tasks31": {
+    "source": "0d072d39d6592c62",
+    "text": "project.yml · Especificaciones iniciales"
+  },
+  "tasks32": {
+    "source": "d83ddbd5e62e1daa",
+    "text": "02　/　Evolve · Perfeccionar una versión"
+  },
+  "tasks33": {
+    "source": "8ce8cab97f989c7d",
+    "text": "Tamaño del texto original"
+  },
+  "tasks34": {
+    "source": "cb95b7ddd758bf5e",
+    "text": "Letra más grande"
+  },
+  "tasks35": {
+    "source": "9f2c508a583d8294",
+    "text": "03　/　Capture · Actualice las especificaciones"
+  },
+  "tasks36": {
+    "source": "c5567a36ba8ef7c4",
+    "text": "El comportamiento debe mantenerse igual."
+  },
+  "tasks37": {
+    "source": "116bde0d9be66992",
+    "text": "A · Mantener posición"
+  },
+  "tasks38": {
+    "source": "d4ad8205ffc29d5d",
+    "text": "B · Mover al final"
+  },
+  "sky01": {
+    "source": "a9e2fa15a55b9b84",
+    "text": "Compare dos velocidades de elevación en un juego en el que se guía a un gato volador a través de obstáculos. Luego, verifique los controles que prefiere."
+  },
+  "sky02": {
+    "source": "ab3c3f8430335dd6",
+    "text": "Flappy Cat. Haz clic o pulsa la barra espaciadora para volar."
+  },
+  "sky03": {
+    "source": "1b10805f25039282",
+    "text": "Vamos a crear un juego de navegador en el que cada clic hace que un gato suba para pasar entre obstáculos. ¿Cómo le explicamos al agente qué significa «un poco más alto»? Prueba dos versiones y expresa la diferencia en números."
+  },
+  "sky04": {
+    "source": "8efe9df6837d37b2",
+    "text": "Comienza con espacios de la misma altura."
+  },
+  "sky05": {
+    "source": "646e637bfe033ec9",
+    "text": "Fíjate en cuánto sube el gato con un toque. Si todas las aberturas están a la misma altura, es más fácil encontrar el ritmo para mantenerlo en el aire."
+  },
+  "sky06": {
+    "source": "5922b1dcc7c43171",
+    "text": "Crea un juego de navegador en el que el gato suba al hacer clic o pulsar la barra espaciadora. Pon todas las aberturas a la misma altura. Suma un punto por cada abertura que atraviese y deja que reinicie desde cero tras chocar."
+  },
+  "sky07": {
+    "source": "3240448629284e4a",
+    "text": "Haga clic en el juego o presione “Play”. Luego, utilice el espacio para volar. Asegúrese de que su próximo intento comience desde cero."
+  },
+  "sky08": {
+    "source": "dc52cfcd709db8d1",
+    "text": "Hemos registrado las reglas de puntuación y reinicio en el área <code>Score</code>. En cuanto al <code>Lift</code>, solo hemos descrito los controles necesarios. Decidiremos la velocidad después de probar otro recorrido."
+  },
+  "sky09": {
+    "source": "123a130d90051cfb",
+    "text": "¿Qué ocurre cuando la altura de los espacios entre los elementos cambia?"
+  },
+  "sky10": {
+    "source": "8e4de95554d67bd9",
+    "text": "¿Podemos alcanzar tanto las brechas altas como las bajas con los mismos controles? Cambiemos solo las alturas y mantengamos la velocidad de elevación."
+  },
+  "sky11": {
+    "source": "62ec1afbc0d71fe4",
+    "text": "Conserva la primera versión y añade un recorrido con aberturas a distintas alturas. Mantén la gravedad, la velocidad de ascenso y el ancho de las aberturas."
+  },
+  "sky12": {
+    "source": "f5beba10a55482db",
+    "text": "Fíjate en cuántos toques rápidos necesitas para llegar a una abertura alta."
+  },
+  "sky13": {
+    "source": "c10b00dd1fb6b303",
+    "text": "Solo cambie la velocidad de elevación en el mismo recorrido."
+  },
+  "sky14": {
+    "source": "b50c298d59ecc975",
+    "text": "Si cambiamos también el curso, no sabremos si fue el diseño o la velocidad lo que nos ayudó a avanzar más. Esta vez, solo variaremos la velocidad inmediatamente después de tocar el botón."
+  },
+  "sky15": {
+    "source": "6e0a6aab872dbbc0",
+    "text": "Crea dos versiones del segundo recorrido con una altura de pantalla de 380 unidades. Cambia solo la velocidad de ascenso tras cada toque. Usa 165 unidades por segundo en A y 224 en B. Guarda los récords por separado."
+  },
+  "sky16": {
+    "source": "dc4f6646384b57d9",
+    "text": "En ambas versiones la pantalla mide 380 unidades de alto. ¿Cuántos toques necesitas para llegar a una abertura alta? ¿En qué versión es más fácil pasar por una baja? Al iniciar una partida, la otra se pausa."
+  },
+  "sky17": {
+    "source": "d26ce01a980a1d22",
+    "text": "A · 165 unidades/s"
+  },
+  "sky18": {
+    "source": "3209e2ba42abd343",
+    "text": "B · 224 unidades/s"
+  },
+  "sky19": {
+    "source": "4a8f2e6b1bab2af2",
+    "text": "Registre la velocidad inmediatamente después de un toque."
+  },
+  "sky20": {
+    "source": "f1cdfc6a54056e36",
+    "text": "En reposo, <strong>fijar</strong> la velocidad en 224 o <strong>sumar</strong> 224 da el mismo resultado. Haz clic en movimiento para ver la diferencia."
+  },
+  "sky21": {
+    "source": "f38f2221a4df70d6",
+    "text": "En B, presione mientras cae a una velocidad de 100 unidades por segundo. Al sumar 224, obtenemos <code>−100 + 224 = 124</code>. Al ajustar la velocidad, la gata se elevará a una velocidad de 224 unidades por segundo, independientemente de su caída."
+  },
+  "sky22": {
+    "source": "028c8a2cb2b4fbaf",
+    "text": "Mueva el deslizador para cambiar la velocidad de caída justo antes de que ocurra el golpe. Cuanto más rápido cae el gato, mayor será la diferencia entre los valores de caída."
+  },
+  "sky23": {
+    "source": "7c5e50034ffa64d0",
+    "text": "Pruebe a tocar durante una caída."
+  },
+  "sky24": {
+    "source": "9187d21441c287e7",
+    "text": "La velocidad hacia arriba es positiva, mientras que la velocidad hacia abajo es negativa. Los valores se expresan en unidades por segundo."
+  },
+  "sky25": {
+    "source": "59255e965ca144bf",
+    "text": "Registre las velocidades antes y después de un toque, para que la próxima versión se sienta igual. Si un agente cambia a la opción de añadir velocidad, el caso de caída lo capturará. Elegir decidirlo más adelante no añade ninguna regla o caso de elevación."
+  },
+  "sky26": {
+    "source": "b1f28cd21af730b2",
+    "text": "Jugar"
+  },
+  "sky27": {
+    "source": "dec330ec318c8cb3",
+    "text": "Pausa"
+  },
+  "sky28": {
+    "source": "dda15b55442c86bf",
+    "text": "Lo que hemos aprendido"
+  },
+  "sky29": {
+    "source": "fef99991299d49df",
+    "text": "Con las diferencias de nivel, funciona un ritmo constante. ¿Los controles seguirán funcionando correctamente cuando cambien las alturas de los niveles?"
+  },
+  "sky30": {
+    "source": "7695f2f2c02f674c",
+    "text": "Una mejor capacidad de levantar peso puede requerir menos intentos, pero también dificulta el alcanzar los espacios más bajos. Intentemos ambas opciones antes de elegir una de ellas."
+  },
+  "sky31": {
+    "source": "012915d1d6c6bc63",
+    "text": "En ambas versiones, incluso una caída pronunciada se invierte instantáneamente al tocar el botón. ¿Es suficiente un solo número para reproducir ese efecto?"
+  },
+  "sky32": {
+    "source": "d606527b2970c13d",
+    "text": "Velocidad de caída antes del clic"
+  },
+  "sky33": {
+    "source": "bbe7470d19bdf73a",
+    "text": "Fijar velocidad"
+  },
+  "sky34": {
+    "source": "e99b7af06d92104e",
+    "text": "Sumar a la velocidad actual"
+  },
+  "sky35": {
+    "source": "ed40934b5b914352",
+    "text": "Velocidad de caída antes de un golpe y velocidad inmediatamente después de él"
+  },
+  "sky36": {
+    "source": "7324503e033ca05a",
+    "text": "Al establecer una velocidad constante, se obtiene siempre el mismo efecto de elevación. Al añadir algo a esa velocidad, el efecto de elevación disminuye debido a la velocidad de caída."
+  },
+  "sky37": {
+    "source": "09b687e04fef14a4",
+    "text": "Velocidad tras el clic"
+  },
+  "pixel01": {
+    "source": "08ec3aa78556f2a8",
+    "text": "Crea una herramienta de navegador para dibujar pequeñas iconas. Dibuja una línea, deshazla y vuelve a dibujarla para determinar qué se considera como una única edición."
+  },
+  "pixel02": {
+    "source": "ea38873c6e358f50",
+    "text": "Primer lienzo. Mueve el ratón con las teclas de flecha y utiliza el espacio para pintar."
+  },
+  "pixel03": {
+    "source": "2f6f58a01d42f168",
+    "text": "Se deshace de una celda a la vez. Mueve utilizando las teclas de flecha y utiliza el espacio para pintar."
+  },
+  "pixel04": {
+    "source": "1a0dc9b279db419d",
+    "text": "B deshace todo lo que ha hecho. Mueve el personaje con las teclas de flecha y utiliza el espacio para pintar."
+  },
+  "pixel05": {
+    "source": "9bf774657603b2d7",
+    "text": "Has dibujado una línea en un pequeño icono. ¿Deberíamos deshacer el último celo o toda la línea? Para reproducir la diferencia, necesitamos indicar cómo la dibujaste."
+  },
+  "pixel06": {
+    "source": "55390d041236b0da",
+    "text": "¿Puede un borrador recuperar la imagen original?"
+  },
+  "pixel07": {
+    "source": "02d08d377294d462",
+    "text": "Comencemos con un lienzo, una paleta de colores y un borrador. Borrar una línea en un cuadro en blanco se parece mucho a realizar la operación de “deshacer”. Comparémoslos juntos en una imagen coloreada."
+  },
+  "pixel08": {
+    "source": "f013189224fbc11e",
+    "text": "Crea un editor de 12×12 píxeles para dibujar iconos con el ratón en el navegador. Permíteme elegir un color, dibujar líneas y borrarlas. Incluye también un tomate sobre el que pueda pintar."
+  },
+  "pixel09": {
+    "source": "d4becf2fab835aae",
+    "text": "12 × 12 píxeles"
+  },
+  "pixel10": {
+    "source": "25709d3ef9d191b2",
+    "text": "Seleccione el color azul, dibuje una línea a través de la parte roja de la fresa, y luego borre esa línea."
+  },
+  "pixel11": {
+    "source": "4fd4172611474aa1",
+    "text": "Con el teclado, utilice las teclas de flecha para moverse y presione Espacio para dibujar una celda."
+  },
+  "pixel12": {
+    "source": "845f8e3f8be60325",
+    "text": "<strong>Al eliminar la línea azul, también se elimina el color rojo original. Necesitamos utilizar la opción “Deshacer” para restaurar los colores anteriores.</strong>"
+  },
+  "pixel13": {
+    "source": "1517937357d93479",
+    "text": "¿Cuánto debería revertirse lo que se ha hecho?"
+  },
+  "pixel14": {
+    "source": "cbe3e0f659fd0cdf",
+    "text": "Ambas políticas producen el mismo resultado si se dibuja una sola celda. Mantén presionado el botón del mouse y dibuja cinco celdas de una sola vez para ver la diferencia."
+  },
+  "pixel15": {
+    "source": "b4dfb096e0e60413",
+    "text": "Añada la función de deshacer y volver a hacer. Quiero poder deshacer una celda y también una traza. Después de dibujar una línea azul a través de cinco celdas rojas, quiero poder comparar los resultados."
+  },
+  "pixel16": {
+    "source": "c9e94e3746e3927d",
+    "text": "Por ahora, <code>History</code> solo indica que necesitamos funcionalidades de deshacer y rehacer. Decidiremos cuál será la unidad de cambio después de probar ambas versiones."
+  },
+  "pixel17": {
+    "source": "d913cb6e04ef0787",
+    "text": "Hemos dibujado una línea azul sobre cinco celdas rojas en un solo paso. Presione <strong>Deshacer</strong> una vez. Al dibujar en cualquier área de la pantalla, ambas áreas se modifican."
+  },
+  "pixel18": {
+    "source": "bc142bfe1454c286",
+    "text": "A · Una celda"
+  },
+  "pixel19": {
+    "source": "4c27df93bca8b806",
+    "text": "B · Un trazo"
+  },
+  "pixel20": {
+    "source": "a7666ccf23bd1a4c",
+    "text": "Solo la última celda en A se vuelve roja. Las cinco celdas en B también se vuelven rojas. Ahora, dibuje otra celda justo después de realizar la operación de deshacer. Ninguna de las versiones permite volver a editar lo que se ha hecho anteriormente."
+  },
+  "pixel21": {
+    "source": "ca248fd0cbe8680d",
+    "text": "¿Por qué no podemos probar la función de “Deshacer” utilizando solo la imagen terminada?"
+  },
+  "pixel22": {
+    "source": "1c7fe808b6b047b6",
+    "text": "Un solo movimiento sobre cinco celdas parece igual que cinco clics separados. Deshacer ese movimiento restaura cinco celdas en el primer caso, y una célula en el segundo caso. Un movimiento se produce cuando se presiona el botón del mouse y luego se suelta el botón."
+  },
+  "pixel23": {
+    "source": "39e50edc4f450ed8",
+    "text": "Elija una unidad a continuación para ver cómo un caso agrupa el <strong>estado inicial, la secuencia de edición y el resultado esperado</strong> en la especificación."
+  },
+  "pixel24": {
+    "source": "3bbc5b016db8733c",
+    "text": "Comienza con la misma imagen y cambia la secuencia de las imágenes."
+  },
+  "pixel25": {
+    "source": "bf3d5acf41beca49",
+    "text": "La primera prueba cuenta las células rojas restauradas por Undo. Los dos siguientes comparten Redo inmediatamente después de Undo con Redo después de una nueva edición."
+  },
+  "pixel26": {
+    "source": "9f6693e5ae30937c",
+    "text": "“Suporta cancelación de cambios” describe ambas versiones. Al especificar la longitud del trazo y los colores que se desean restaurar, es posible repetir el mismo test, incluso después de reescribir la lógica de historia."
+  },
+  "pixel27": {
+    "source": "2dd36666a838dffd",
+    "text": "Editor de píxeles · Kimjang"
+  },
+  "pixel28": {
+    "source": "8c31ac9b1848716a",
+    "text": "Lienzo en blanco"
+  },
+  "pixel29": {
+    "source": "bb49796b2e58d429",
+    "text": "Cargar fresa"
+  },
+  "pixel30": {
+    "source": "315686d8bda95410",
+    "text": "Editar ambas versiones a la vez"
+  },
+  "pixel31": {
+    "source": "8d61c4700d9e716b",
+    "text": "Usar el dibujo de arriba"
+  },
+  "pixel32": {
+    "source": "6a70c7488abf7976",
+    "text": "Restablece cinco celdas."
+  },
+  "pixel33": {
+    "source": "c60e7482412fb124",
+    "text": "project.yml · Historial de ediciones"
+  },
+  "grove01": {
+    "source": "a20c0b7b1bfb933a",
+    "text": "Sobrevive durante 30 segundos en un juego de navegador de una sola pantalla. Recoja las gemas y compare dos mejoras en función del número de enemigos que se enfrenta."
+  },
+  "grove02": {
+    "source": "b788e56cf1e440e8",
+    "text": "Juego base. Utilice las teclas de flecha o WASD para moverse, y presione Espacio para pausar."
+  },
+  "grove03": {
+    "source": "87844ec304c4e979",
+    "text": "Elija una actualización."
+  },
+  "grove04": {
+    "source": "771aa1074c319795",
+    "text": "Juego actualizado. Utilice las teclas de flecha o WASD para moverse, y presione Espacio para pausar."
+  },
+  "grove05": {
+    "source": "37ad6d77b0697b3d",
+    "text": "Guíe al brote a través de las sombras durante 30 segundos. Si logras mantenerte en esa posición por más tiempo en tu segunda ronda, ¿acaso eliges un ataque mejor o simplemente te vuelves mejor a esquivar los ataques? Juega primero, luego analiza el efecto de cada ataque."
+  },
+  "grove06": {
+    "source": "5d7c053199c39f9b",
+    "text": "¿Puedes sobrevivir 30 segundos simplemente moviéndote?"
+  },
+  "grove07": {
+    "source": "6139ffabec3f0d8c",
+    "text": "Deje que el brote ataque por sí solo, y concéntrese en esquivar los ataques. Vea cuándo será necesario utilizar un ataque más potente."
+  },
+  "grove08": {
+    "source": "6dbff863af3dee45",
+    "text": "Construye un juego de navegador en el que yo muevo un brote para esquivar las sombras durante 30 segundos. Simplemente, guiaré al brote para que ataque al enemigo más cercano de forma automática."
+  },
+  "grove09": {
+    "source": "25ef90eb44dd3570",
+    "text": "Comienzas con cinco corazones. Cada colisión cuesta uno. Observa cómo las sombras se acercan y se deslizan hacia los espacios abiertos."
+  },
+  "grove10": {
+    "source": "e541b7a793fc9a4f",
+    "text": "Mueve utilizando las teclas de flecha o las teclas WASD. También puedes mantener presionado el botón del mouse para moverte hacia el punto indicado."
+  },
+  "grove11": {
+    "source": "ddd46f42388b8114",
+    "text": "Los enemigos aparecen con más frecuencia a lo largo del tiempo, pero el brote sigue atacando a uno de ellos cada 0.8 segundos. El espacio se vuelve cada vez más limitado. ¿Qué pasaría si derrotar a los enemigos también hiciera que el brote fuera más fuerte?"
+  },
+  "grove12": {
+    "source": "fc7d2f3af4090e34",
+    "text": "Recoge gemas para mejorar tus ataques."
+  },
+  "grove13": {
+    "source": "ae34bbbb7df853fe",
+    "text": "<code>Survival</code> describe el movimiento, los ataques automáticos y el límite de tiempo. <code>Upgrades</code> hasta ahora solo tiene un objetivo: utilizar las gemas que los enemigos dejan caer para mejorar los ataques."
+  },
+  "grove14": {
+    "source": "f3e244ea4a5d1c79",
+    "text": "Mantenga la primera versión. Crea una nueva versión en la que los enemigos dejen caer gemas. Cuando recupere suficientes gemas, pause el juego y permítame elegir entre ataques más rápidos o atacar múltiples objetivos. Continúe desde donde lo dejé después de elegir."
+  },
+  "grove15": {
+    "source": "cafbe641e6cd3a67",
+    "text": "Acércate a las gemas de color turquesa para recogerlas. Cuando tengas tres, se abrirá el menú de actualización. Espera un momento. ¿La posición del temporizador y de los enemigos se mantienen fijos?"
+  },
+  "grove16": {
+    "source": "09c0c2db7fed7c57",
+    "text": "Elija ataques más rápidos en tu primera run, y múltiples objetivos en la siguiente. La segunda actualización cuesta seis gemas."
+  },
+  "grove17": {
+    "source": "a115df2d8356c47f",
+    "text": "¿Qué intento duró más tiempo? Quizás lograste evitar los obstáculos mejor o recolectaste gemas más rápido en tu segundo intento. Dos intentos por separado no pueden determinar el efecto de una actualización."
+  },
+  "grove18": {
+    "source": "aebbdf705a37ffb7",
+    "text": "¿Ataques más rápidos o más objetivos?"
+  },
+  "grove19": {
+    "source": "042cd1e78c99ce7d",
+    "text": "Ejecute la lógica de ataque por separado, para eliminar los efectos de los tiempos de movimiento y recolección. Asigne el mismo tiempo a ambas mejoras, y varíe únicamente la cantidad de enemigos disponibles en cada ataque."
+  },
+  "grove20": {
+    "source": "a0ba21f156c385bb",
+    "text": "Compare ambas mejoras utilizando la lógica de ataque del juego. Los golpes rápidos atacan a un enemigo cada 0.6 segundos. Los golpes múltiples atacan a hasta dos enemigos cada 0.8 segundos. Se espera un intervalo completo antes del primer ataque. Se cuenta el número de muertos durante 2.4 segundos, con un enemigo disponible por ataque, y luego con dos enemigos."
+  },
+  "grove21": {
+    "source": "97a46f4fc1e84ddf",
+    "text": "¿Por qué 2.4 segundos? Es la primera vez que ambos ciclos de ataque coinciden. Si incluimos ese último ataque, tendremos cuatro ataques para la velocidad y tres ataques para el uso de múltiples objetivos."
+  },
+  "grove22": {
+    "source": "391523d76504bb2c",
+    "text": "Restablece el número de enemigos justo antes de cada ataque. Cada estrella representa un enemigo derrotado."
+  },
+  "grove23": {
+    "source": "3d204fc34c66ec68",
+    "text": "¿Qué debería detenerse mientras se elige?"
+  },
+  "grove24": {
+    "source": "138f68af4f7041e9",
+    "text": "La velocidad gana cuando hay un solo enemigo por ataque. Pero múltiples objetivos ganan cuando hay dos enemigos. Continuemos con ambas mejoras y seguiremos ajustando los intervalos y los costos de las gemas."
+  },
+  "grove25": {
+    "source": "3b510baeaf30371c",
+    "text": "Una cosa está clara: si el temporizador de supervivencia sigue funcionando, puedes ganar esperando en el menú. Si los enemigos se mueven, podrás soportar el daño mientras eliges tu camino. ¿Qué debe detener todo esto para evitar que ocurra ambas cosas?"
+  },
+  "grove26": {
+    "source": "102c02aec23e8a17",
+    "text": "Mantén las dos mejoras. Un ataque nunca debe golpear dos veces al mismo enemigo. Comprueba que el movimiento de los enemigos, los ataques automáticos y el reloj se detengan mientras elijo y se reanuden justo después."
+  },
+  "grove27": {
+    "source": "dadd2537bb254e65",
+    "text": "Distingue las reglas permanentes de los resultados que dependen de la configuración."
+  },
+  "grove28": {
+    "source": "3c7f4964bbc6e700",
+    "text": "La prueba recopila la última gema y intenta moverla durante dos segundos, utilizando el código del juego. Las dos primeras filas verifican si se pausa o se reanuda el proceso. Las dos filas siguientes contabilizan los asesinatos en los intervalos de ataque actuales."
+  },
+  "grove29": {
+    "source": "4f5cea96f9aa1b50",
+    "text": "Cambiar los intervalos significa calcular nuevamente las muertes esperadas. La regla y el caso de pausar durante una elección siguen aplicándose."
+  },
+  "grove30": {
+    "source": "dd56be47cdd31eb1",
+    "text": "Sprout Guard · Kimjang"
+  },
+  "grove31": {
+    "source": "eac74b50b1c8d128",
+    "text": "Juego básico"
+  },
+  "grove32": {
+    "source": "74c11b469f3b3aea",
+    "text": "¡Ya tienes suficientes gemas! Elige una mejora."
+  },
+  "grove33": {
+    "source": "59ab6b3c26972040",
+    "text": "Ataque rápido"
+  },
+  "grove34": {
+    "source": "72e2ef7bab4ce47d",
+    "text": "Varios objetivos"
+  },
+  "grove35": {
+    "source": "29d6e427ba417f0a",
+    "text": "Iniciar partida"
+  },
+  "grove36": {
+    "source": "0eef71c2ed575ffc",
+    "text": "Reiniciar"
+  },
+  "grove37": {
+    "source": "5ca4815045c72202",
+    "text": "Con mejoras"
+  },
+  "grove38": {
+    "source": "15f2dc9118ec093f",
+    "text": "03　/　Verify · Comparar en las mismas condiciones"
+  },
+  "grove39": {
+    "source": "d0939622dce3d1ad",
+    "text": "Enemigos disponibles por ataque"
+  },
+  "grove40": {
+    "source": "fe474c5ba5f78fde",
+    "text": "Siempre 1"
+  },
+  "grove41": {
+    "source": "379f07a4e2479e9e",
+    "text": "Siempre 2"
+  },
+  "grove42": {
+    "source": "7716cde0520ee0da",
+    "text": "0 s"
+  },
+  "grove43": {
+    "source": "3d5ea5a96e267ce8",
+    "text": "1.2 s"
+  },
+  "grove44": {
+    "source": "cad0aff3cbd22cf5",
+    "text": "2.4 s"
+  },
+  "grove45": {
+    "source": "8a1117dcb29dc805",
+    "text": "04　/　Capture & Verify · Registrar y probar"
+  },
+  "grove46": {
+    "source": "66840cdf703abc2b",
+    "text": "project.yml · Comportamiento de actualizaciones y pausas"
+  },
+  "outputs01": {
+    "source": "2f4e4e4b8ea100fb",
+    "text": "Construye varios temporizadores. Guárdalos en la carpeta outputs/. Continúa desde cualquier versión."
+  },
+  "outputs02": {
+    "source": "508f08f021fa0a18",
+    "text": "Si el agente sobrescribe la aplicación en cada cambio, cuesta recuperar lo que te gustó ayer. Usa un único <code>project.yml</code> y guarda cada versión por separado en <code>outputs/</code>. Así podrás compararlas en paralelo o retomar el trabajo desde una versión anterior."
+  },
+  "outputs03": {
+    "source": "aa1205c4964bfb13",
+    "text": "Construya dos versiones de un temporizador."
+  },
+  "outputs04": {
+    "source": "92c33407a1ca9bdd",
+    "text": "Se necesita un contador regresivo para una charla de cinco minutos. El contador debe detenerse en cero. ¿Debería mostrar solo números o también una barra que se va reduciendo a medida que pasa el tiempo? Pruebe ambas opciones antes de tomar una decisión."
+  },
+  "outputs05": {
+    "source": "8ae02037f76a02f9",
+    "text": "Invoca <a href=\"installation.html#skills\">Kimjang Skill</a> e indica dónde guardar cada versión."
+  },
+  "outputs06": {
+    "source": "6564079a51cbdce1",
+    "text": "Crea dos temporizadores para el navegador. Empieza en 05:00 y para en 00:00. Guarda A solo con números en outputs/001-digits/ y B con una barra de tiempo restante debajo en outputs/002-bar/. Cada uno se abre con index.html."
+  },
+  "outputs07": {
+    "source": "940ba5822a5d9874",
+    "text": "Abra cada archivo <code>index.html</code> en una ventana separada. Ambos temporizadores deben funcionar durante la misma duración. Todavía no hemos decidido si la barra de progreso es necesaria o no."
+  },
+  "outputs08": {
+    "source": "057aabd90425bd98",
+    "text": "Crea variantes a partir de tu versión favorita."
+  },
+  "outputs09": {
+    "source": "55bcbbaf2c2e5e58",
+    "text": "La barra de B es fácil de observar durante una conversación, pero los dígitos son difíciles de leer desde cierta distancia. Se recomienda utilizar dígitos más grandes y un contraste más alto para mejorar la legibilidad."
+  },
+  "outputs10": {
+    "source": "73327fa10c0da17a",
+    "text": "Parte de outputs/002-bar/. En 003-bar-large agranda solo los números y en 004-bar-dark oscurece solo el fondo. Guarda ambos en outputs/ y conserva 001 y 002."
+  },
+  "outputs11": {
+    "source": "235ad41aa4c32b41",
+    "text": "Ahora tenemos cuatro versiones. También podemos probar algo diferente a la versión 001. Repitamos este proceso, y la carpeta podrá crecer hasta alcanzar docenas de versiones."
+  },
+  "outputs12": {
+    "source": "6073a14614333e59",
+    "text": "Aquí utilizamos <code>sequence-display-change</code> para los nombres de las carpetas. Creamos <code>040-bar-keys</code>, pero esta carpeta se ramifica desde <code>003-bar-large</code>. <strong>Elija nombres y números de versiones que se adapten a su proyecto.</strong>"
+  },
+  "outputs13": {
+    "source": "1848288c7878d1e2",
+    "text": "¿Qué se incluye en la especificación después de elegir una versión?"
+  },
+  "outputs14": {
+    "source": "459f2b292d6639ab",
+    "text": "Supongamos que quieres continuar desde la versión 003. Quieres conservar la barra en las próximas versiones y seguir probando distintos tamaños de letra."
+  },
+  "outputs15": {
+    "source": "a0b51b90d1b2d4b6",
+    "text": "Trabaja en outputs/003-bar-large/. Mantén la barra debajo de los números en el futuro. Ajustaré el tamaño solo en esta versión."
+  },
+  "outputs16": {
+    "source": "4c07381d64a7c119",
+    "text": "El agente registra la regla de barra en el archivo <code>project.yml</code>. Las versiones anteriores se mantienen intactas. Una nueva versión basada en el número 001 necesitará una barra para cumplir con las especificaciones actuales."
+  },
+  "outputs17": {
+    "source": "fa41550444a2a7da",
+    "text": "Versiones en outputs/ · Kimjang"
+  },
+  "outputs18": {
+    "source": "c2360ff8255002b7",
+    "text": "Ejemplo de espacio de trabajo para el temporizador de presentación"
+  },
+  "outputs19": {
+    "source": "dd0ab506090fb1ed",
+    "text": "Requisitos acordados"
+  },
+  "outputs20": {
+    "source": "6bbf3cd3426f7fdf",
+    "text": "Cada carpeta contiene un temporizador independiente."
+  },
+  "outputs21": {
+    "source": "0b811d9474b0eac8",
+    "text": "Mostrar el tiempo restante en dígitos."
+  },
+  "outputs22": {
+    "source": "0630bf2d15346757",
+    "text": "Añada una barra debajo de los dígitos."
+  },
+  "outputs23": {
+    "source": "0068441e52d9b51f",
+    "text": "De 002"
+  },
+  "outputs24": {
+    "source": "77ed49b37e0c3acb",
+    "text": "Solo amplíe los dígitos."
+  },
+  "outputs25": {
+    "source": "3df21dd9266f8b66",
+    "text": "Solo hay que oscurecer el fondo del área."
+  },
+  "outputs26": {
+    "source": "51d4e2f0ba714102",
+    "text": "De 001"
+  },
+  "outputs27": {
+    "source": "fd98f54c5280c0b9",
+    "text": "Añada atajos de teclas."
+  },
+  "outputs28": {
+    "source": "5b71fc073109a656",
+    "text": "Añada un sonido de finalización."
+  },
+  "outputs29": {
+    "source": "ecd3921405e5d516",
+    "text": "Los puntos del 007 al 039 se han omitido."
+  },
+  "outputs30": {
+    "source": "62d02c927ec7e6b4",
+    "text": "De 003"
+  },
+  "outputs31": {
+    "source": "46bb37ce5c63ac68",
+    "text": "Conserva los números grandes y añade atajos de teclado."
+  },
+  "outputs32": {
+    "source": "958eba8a2923139e",
+    "text": "Evolucione una versión o capture una regla compartida →"
+  },
+  "guides01": {
+    "source": "23689bf55bcac046",
+    "text": "Guías prácticas para comparar versiones, adoptar Kimjang y cambiar de agente."
+  },
+  "guides02": {
+    "source": "336870a6cd1f04a5",
+    "text": "Imagínense un selector de fotos. Podrían agrandar las miniaturas y cambiar la forma en que se realiza la selección de las fotos. A su equipo le gusta esta nueva interfaz. ¿Es más fácil reconocer las fotos o seleccionarlas?"
+  },
+  "guides03": {
+    "source": "231351ae1589238d",
+    "text": "Cambie una cosa a la vez."
+  },
+  "guides04": {
+    "source": "e76eb47381a7a78d",
+    "text": "Para comparar los métodos de selección, mantenga el tamaño y el orden de las fotos iguales. Invoque el <a href=\"installation.html#skills\">Kimjang Skill</a> y pruebe esto."
+  },
+  "guides05": {
+    "source": "5ac68129137ad3bb",
+    "text": "Crea dos selectores de fotos para el navegador. Permite elegir varias fotos. En A, solo se puede seleccionar una foto con su casilla. En B, basta con pulsar en cualquier parte de la foto. Otro clic la desmarca. Mantén el mismo tamaño y orden en ambas versiones."
+  },
+  "guides06": {
+    "source": "b970c1657ea813a7",
+    "text": "Selecciona las mismas tres fotos en ambas versiones. Desmarca solo la del medio. Compara la facilidad para elegir las fotos correctas y la frecuencia con que pulsas por error en otra."
+  },
+  "guides07": {
+    "source": "ba5d9d59581bd9b9",
+    "text": "Ahora, mantengan el método de selección y cambien únicamente el tamaño de las miniaturas. ¿Es posible distinguir con más facilidad las fotos similares? ¿Cuántas fotos caben en una sola pantalla?"
+  },
+  "guides08": {
+    "source": "69db65545170abd0",
+    "text": "Indique al agente en qué área se aplica su decisión."
+  },
+  "guides09": {
+    "source": "86f0d294e7c283e9",
+    "text": "«Amplía las fotos de B» modifica una versión. «Quiero poder seleccionar siempre una foto al hacer clic en cualquier parte de ella» establece una regla para futuras versiones. En Kimjang estas acciones se llaman <a href=\"concepts.html#workflow\">Evolve y Capture</a>."
+  },
+  "guides10": {
+    "source": "1978a532c4f07c22",
+    "text": "Si copias todo el comportamiento existente en la especificación, los errores pueden convertirse en requisitos. Comienza por cambiar una sola función que deseas modificar."
+  },
+  "guides11": {
+    "source": "d66d25c3bb845424",
+    "text": "Antes de reemplazar el selector de fotos, verifique cómo funciona el actual."
+  },
+  "guides12": {
+    "source": "3632a203e829ea82",
+    "text": "Seleccione tres fotos de prueba, en orden. Luego, haga clic nuevamente en la foto que está en el medio. ¿Qué fotos se mantienen seleccionadas? Compare esto con cualquier regla relevante que esté definida en el archivo project.yml. No modifique el código ni las especificaciones."
+  },
+  "guides13": {
+    "source": "2acb2dea99684478",
+    "text": "Si se desmarcan las tres fotos, comprueba si era lo previsto. Si el equipo acuerda que la primera y la tercera deben seguir seleccionadas, registra esa regla y repite la prueba tras cambiar el selector."
+  },
+  "guides14": {
+    "source": "a414e58fc43d4e4a",
+    "text": "En una conversación nueva, dale al agente la especificación y <a href=\"outputs.html\">la ruta de la versión que quieres modificar</a>. Varias versiones pueden cumplir la misma especificación. Los archivos por sí solos no indican cuál debe editar."
+  },
+  "guides15": {
+    "source": "ef9dfc2cfc16637d",
+    "text": "Para mostrar cuántas fotos hay seleccionadas, prueba este prompt. Sustituye la ruta por la carpeta de la versión que elegiste."
+  },
+  "guides16": {
+    "source": "081d0f23d06bbafe",
+    "text": "Lea el archivo project.yml y trabaje en la carpeta outputs/photo-grid/. Muestre el número de fotos seleccionadas en la parte superior. Ejecute el caso de selección antes y después del cambio, y compare los resultados."
+  },
+  "guides17": {
+    "source": "243c25aeca3b920b",
+    "text": "Después de deseleccionar la foto del medio, la primera y la tercera deberían seguir seleccionadas, y el número de elementos debería ser 2. Compruebe tanto el comportamiento actual como el nuevo número de elementos."
+  },
+  "spec01": {
+    "source": "331c3d0be3e0ed29",
+    "text": "Descubre cómo project.yml organiza funciones, niveles de madurez, campos y referencias a archivos."
+  },
+  "spec02": {
+    "source": "76b15aa0caa0e948",
+    "text": "Las personas y los agentes mantienen los requisitos juntos en el archivo <code>project.yml</code>. Vamos a crear un contador de caracteres para una breve biografía, y a seguir una solicitud a medida que se convierte en reglas y casos de prueba."
+  },
+  "spec03": {
+    "source": "1d195d2c3bd74321",
+    "text": "¿Es necesario incluir todos los campos de antemano?"
+  },
+  "spec04": {
+    "source": "258d7bddded79327",
+    "text": "Invoca la <a href=\"installation.html#skills\">habilidad Kimjang</a> y describe esa función. Si aún no has decidido cómo contar los caracteres, comienza simplemente con un objetivo en <code>desc</code>."
+  },
+  "spec05": {
+    "source": "3952b77d4b9cfdea",
+    "text": "Crea una aplicación web que cuente los caracteres mientras escribo mi biografía."
+  },
+  "spec06": {
+    "source": "752631c7b65eb51c",
+    "text": "desc: Count characters as I type my bio."
+  },
+  "spec07": {
+    "source": "a4fa2cece42c5db8",
+    "text": "La madurez varía según la característica."
+  },
+  "spec08": {
+    "source": "ba12fb4d7e8632bb",
+    "text": "<strong>Madurez de la especificación</strong> mide cuán precisamente has descrito una función. Puedes saber cómo contar los caracteres, pero aún así puedes estar explorando cómo advertir a los usuarios sobre un límite."
+  },
+  "spec09": {
+    "source": "d93bae054212556c",
+    "text": "Un <strong>nivel</strong> describe el grado de madurez. El <a href=\"concepts.html#maturity\">compilador de especificaciones kjlint</a> evalúa las reglas y casos de cada función. Puedes comenzar a desarrollar en cualquier nivel."
+  },
+  "spec10": {
+    "source": "77249feda563e95c",
+    "text": "Level 0 · Nombra la función"
+  },
+  "spec11": {
+    "source": "af67b96441d031a5",
+    "text": "Con solo la descripción no hay función que evaluar. Añade Count characters a <code>features</code> para empezar en Level 0."
+  },
+  "spec12": {
+    "source": "c066fa59008bb341",
+    "text": "project: Character counter\ndesc: Count characters as I type my bio.\nfeatures:\n  - name: Count characters"
+  },
+  "spec13": {
+    "source": "7db4fc46a5815580",
+    "text": "La primera versión cuenta 2 caracteres en «A B». El sitio de publicación cuenta el espacio y muestra 3."
+  },
+  "spec14": {
+    "source": "c03ea26260270b72",
+    "text": "Level 1 · Añade una regla"
+  },
+  "spec15": {
+    "source": "bfcfc7b9e43ff263",
+    "text": "“Se considera que cada espacio se trata como un único carácter”. La solicitud es clara, por lo que el agente añade una regla a la función y arregla su implementación."
+  },
+  "spec16": {
+    "source": "481359511f788dd0",
+    "text": "- name: Count characters\n    rules:\n      - Count each space as one character."
+  },
+  "spec17": {
+    "source": "690210644e7c43a9",
+    "text": "Level 2 · Añade un caso o ejemplo"
+  },
+  "spec18": {
+    "source": "f0a69f43383aa628",
+    "text": "Para detectar regresiones, pide a la IA que compruebe que «A B» siempre cuenta como 3. Añadirá el caso en <code>cases</code>, al mismo nivel que <code>rules</code>."
+  },
+  "spec19": {
+    "source": "50f4cdfc8e30ba5a",
+    "text": "cases:\n      - name: Space between two letters\n        given: The field is empty.\n        when: Type “A B”.\n        then: The count is 3."
+  },
+  "spec20": {
+    "source": "cfc39e8defca9f04",
+    "text": "Con reglas y al menos un caso completo o ejemplo se alcanza el Level 2. Queda por decidir cómo contar saltos de línea y emojis."
+  },
+  "spec21": {
+    "source": "596ea5e8a3f25140",
+    "text": "La IA revisa la estructura con <code>kjlint</code> y comprueba en la aplicación que «A B» da 3."
+  },
+  "spec22": {
+    "source": "0e4f066c6c010fa5",
+    "text": "Gestionar varias características en un solo archivo"
+  },
+  "spec23": {
+    "source": "1a227016812a985a",
+    "text": "El recuento está en Level 2, el reinicio solo tiene una regla (Level 1) y el aviso solo un nombre (Level 0). No incluyas <code>level</code> en el archivo."
+  },
+  "spec24": {
+    "source": "815ee4d3dd52f747",
+    "text": "project: Character counter\ndesc: Count characters as I type my bio.\nfeatures:\n  - name: Count characters\n    rules:\n      - Count each space as one character.\n    cases:\n      - name: Space between two letters\n        given: The field is empty.\n        when: Type “A B”.\n        then: The count is 3.\n  - name: Reset input\n    rules:\n      - Reset clears the field and sets the count to zero.\n  - name: Character limit warning"
+  },
+  "spec25": {
+    "source": "62e149ba9248be2c",
+    "text": "Utilice <code>cases</code> para describir lo que hacen los usuarios. En cuanto a los valores de entrada y salida de una función, <code>examples</code> puede ser más sencillo. Solo es necesario registrar cada condición una vez."
+  },
+  "spec26": {
+    "source": "fe56ebe3d6becdbb",
+    "text": "examples:\n      - input: \"A B\"\n        expected: 3"
+  },
+  "spec27": {
+    "source": "7feef61dd31c8447",
+    "text": "Un caso con nombre es válido. Se completa con <code>given</code>, <code>when</code> y <code>then</code>. Sin reglas propias la función sigue en Level 0 aunque tenga casos o reglas globales."
+  },
+  "spec28": {
+    "source": "085671ddd1bdf3b7",
+    "text": "Al revisar un cambio, busque cómo se mantendrá el comportamiento en los <code>rules</code>. ¿Podría fallar alguna verificación en los <code>cases</code> o <code>examples</code> si ese elemento desapareciera?"
+  },
+  "spec29": {
+    "source": "38af6296eeebceef",
+    "text": "Utilice las teclas inglesas a continuación y escriba las descripciones y reglas en el idioma de su equipo. Guarde los archivos en formato UTF-8; omite las listas vacías y cite las cadenas de texto que podrían interpretarse como números o fechas."
+  },
+  "spec30": {
+    "source": "fe2fe8780b40dced",
+    "text": "Nombre del proyecto. Incluya al menos un campo de nivel superior de los siguientes: <code>project</code>, <code>desc</code>, <code>rules</code> y <code>features</code>."
+  },
+  "spec31": {
+    "source": "9212f27fca35c6f4",
+    "text": "Propósito o contexto de un proyecto, función, regla o caso. Los formuladores y el pseudocódigo son bienvenidos. El código contenido en la especificación nunca se ejecuta automáticamente."
+  },
+  "spec32": {
+    "source": "6876467000be9093",
+    "text": "Lista de características. Coloca los elementos <code>features</code> dentro de una etiqueta para agrupar las características más pequeñas."
+  },
+  "spec33": {
+    "source": "af792850e3bfe4c9",
+    "text": "Las características y los casos requieren un <code>name</code>. Utilice un <code>id</code> solo cuando sea necesario rastrear una característica después de un cambio de nombre o de movimiento."
+  },
+  "spec34": {
+    "source": "de2081b819425f2f",
+    "text": "El comportamiento o las restricciones acordadas se presentan en formato de cadena de texto. Para explicar una regla, separe <code>text</code> y <code>desc</code>. Escriba las reglas compartidas una sola vez, a nivel del proyecto."
+  },
+  "spec35": {
+    "source": "aad447aefb8f496e",
+    "text": "Describa las condiciones iniciales (dadas), la acción que se realiza (cuando ocurre) y el resultado observable (después de esa acción). El formato utilizado se basa en escenarios de tipo <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://cucumber.io/docs/gherkin/reference/\">Gherkin</a>."
+  },
+  "spec36": {
+    "source": "58d1c422f8b481f4",
+    "text": "Se debe relacionar una entrada (<code>input</code>) con su resultado esperado (<code>expected</code>). Los resultados reales deben quedar registrados en el informe de pruebas para esa construcción."
+  },
+  "spec37": {
+    "source": "1b8540b09cc313dd",
+    "text": "Ruta relativa a otro archivo .yml para una función extensa. Experimental en v0.1."
+  },
+  "spec38": {
+    "source": "85ce9a23364c8d7f",
+    "text": "Si el conteo de casos dificulta la identificación de otras características, mueva esa característica a un archivo separado. Mantén las reglas y los casos relacionados con esa característica en ese archivo. Reférela utilizando <code>name</code> y <code>file</code> en el archivo principal, con opcionalmente <code>id</code> y <code>desc</code>."
+  },
+  "spec39": {
+    "source": "c0f0e4ec421ceebf",
+    "text": "features:\n  - name: Count characters\n    id: character-count\n    file: features/count.yml"
+  },
+  "spec40": {
+    "source": "ab98a92246f66adc",
+    "text": "rules:\n  - Count each space as one character.\ncases:\n  - name: Space between two letters\n    given: The field is empty.\n    when: Type “A B”.\n    then: The count is 3."
+  },
+  "spec41": {
+    "source": "15b988c6144c6658",
+    "text": "Usa rutas relativas al archivo que hace la referencia dentro de la carpeta de <code>project.yml</code>. Utiliza <code>.yml</code> y el separador <code>/</code>. Evita ciclos."
+  },
+  "spec42": {
+    "source": "3cdbca4e13bbc977",
+    "text": "Las características secundarias no heredan automáticamente las reglas de la característica principal. Solo el contenido propio de la característica determina su madurez."
+  },
+  "spec43": {
+    "source": "7ba1ab060a6caf42",
+    "text": "Cuente los caracteres en la lista de características."
+  },
+  "spec44": {
+    "source": "3a307e256e329b0f",
+    "text": "Añada el número de caracteres."
+  },
+  "spec45": {
+    "source": "08b57640019ea0a9",
+    "text": "project.yml completo"
+  },
+  "spec46": {
+    "source": "56d6d26984792a46",
+    "text": "Se mantiene el mismo comportamiento que en un ejemplo de entrada/salida."
+  },
+  "spec47": {
+    "source": "c337b22b85004d0e",
+    "text": "Referencia en project.yml"
+  },
+  "tools01": {
+    "source": "5c67cedc341a5e46",
+    "text": "Consulte las especificaciones con kjlint y el esquema JSON que viene incluido en el archivo Skill."
+  },
+  "tools02": {
+    "source": "8d095445a2222a38",
+    "text": "Herramientas de especificación"
+  },
+  "tools03": {
+    "source": "035830f5ec4e8c61",
+    "text": "Conecte el esquema JSON para detectar campos que contengan errores de escritura mientras se escribe el código. Utilice <code>kjlint</code> para identificar características que carecen de casos de prueba. Ambos herramientas vienen incluidas con la <a href=\"installation.html#skills\">habilidad Kimjang</a>."
+  },
+  "tools04": {
+    "source": "621f397cad7a80a6",
+    "text": "Verifique cada función utilizando kjlint."
+  },
+  "tools05": {
+    "source": "c5f6b4337a2d1d20",
+    "text": "Después de editar una especificación, el agente ejecuta <code>kjlint</code> para verificar la estructura YAML. El <a href=\"spec.html#maturity\">Level</a> indica con qué precisión se especifican cada característica."
+  },
+  "tools06": {
+    "source": "4343593311dcab8d",
+    "text": "Solo para su verificación, ejecute la función Skill y pregunte: “Verifique <code>project.yml</code> y reporte los resultados”."
+  },
+  "tools07": {
+    "source": "f77985c84db0f531",
+    "text": "¿De qué manera exactamente define <a href=\"sky.html#first-spec\">la primera especificación de Flappy Cat</a> los aspectos relacionados con el puntuaje y el levantamiento? Ejecute este comando de <a href=\"installation.html#runtime\">Node.js</a> para compararlos."
+  },
+  "tools08": {
+    "source": "6bff39e3173867e9",
+    "text": "<code>Score</code> tiene dos reglas y un ejemplo. <code>Lift</code> no tiene reglas. El resultado es <strong>PASS</strong>, ya que esta orden solo verifica la estructura del código. Se recomienda combinar <code>--target case</code> con <code>--feature</code> para exigir que se especifique un caso para una característica específica."
+  },
+  "tools09": {
+    "source": "9a5844e9035491dc",
+    "text": "Verifica el archivo YAML en tu editor."
+  },
+  "tools10": {
+    "source": "01c43223dd34a977",
+    "text": "La ortografía incorrecta de <code>rules</code> como <code>rule</code> es válida en YAML. En la configuración de YAML de su editor, asocie <code>project.yml</code> con el <a href=\"assets/kimjang.schema.json\">JSON Schema</a> a continuación, para verificar qué campos acepta Kimjang."
+  },
+  "tools11": {
+    "source": "ebcab23579d34119",
+    "text": "Proyecto Skill"
+  },
+  "tools12": {
+    "source": "c014c33ac557c2eb",
+    "text": "Ruta del esquema desde la raíz del proyecto"
+  },
+  "tools13": {
+    "source": "cb974c412d939c00",
+    "text": "En una instalación que se realice en todo el sistema, reemplace <code>./</code> con su directorio personal."
+  },
+  "tools14": {
+    "source": "6695275d0166416f",
+    "text": "Desde la raíz del proyecto · Instalación del proyecto para Codex"
+  },
+  "tools15": {
+    "source": "591793cccaa71a1f",
+    "text": "Ejemplo de salida · Flappy Cat"
+  },
+  "tools16": {
+    "source": "bef148cdf76bdcc7",
+    "text": "Comandos en Python y Node.js, con los resultados correspondientes →"
+  },
+  "kjlint01": {
+    "source": "e0aff9ba0eec4820",
+    "text": "Compare las órdenes de Python y Node.js, así como los resultados obtenidos con kjlint, utilizando la especificación Flappy Cat."
+  },
+  "kjlint02": {
+    "source": "fd1d779d97ef37ec",
+    "text": "Colores de la salida de kjlint"
+  },
+  "kjlint03": {
+    "source": "10d07781a0db92f5",
+    "text": "kjlint ejecución en tiempo real"
+  },
+  "kjlint04": {
+    "source": "0d1f54c72da9dfda",
+    "text": "Comandos y resultados de kjlint"
+  },
+  "kjlint05": {
+    "source": "3fce775fb2990b24",
+    "text": "Ya tienes pruebas para el proceso de puntuación, pero todavía estás explorando los controles de vuelo. ¿Podrías exigir una verificación más estricta solo para la puntuación? Ejecuta cinco verificaciones con las mismas especificaciones y elige las órdenes adecuadas para tu terminal y CI."
+  },
+  "kjlint06": {
+    "source": "7636581a3815a560",
+    "text": "Compruebe las especificaciones de Flappy Cat."
+  },
+  "kjlint07": {
+    "source": "0ed265e5532a6641",
+    "text": "En <a href=\"sky.html#first-spec\">la especificación inicial de Flappy Cat</a>, <code>Score</code> tiene reglas y un ejemplo de entrada y salida. <code>Lift</code> solo describe los controles."
+  },
+  "kjlint08": {
+    "source": "03073115384de741",
+    "text": "Guarde el texto anterior como <code>project.yml</code> en una carpeta separada. Una vez que <a href=\"installation.html#skills\">Kimjang Skill esté instalado</a>, pídale a su agente que compare las dos características."
+  },
+  "kjlint09": {
+    "source": "545e12e9ca817884",
+    "text": "Verifique el estado de madurez de las especificaciones de Score y Lift en el archivo project.yml. Explique por qué difieren entre sí."
+  },
+  "kjlint10": {
+    "source": "20276071a3212f7f",
+    "text": "<strong>El nivel describe con qué precisión se especifica una característica del juego.</strong> Se debe probar el juego por separado."
+  },
+  "kjlint11": {
+    "source": "d01bdc1a26db025e",
+    "text": "Level 0 no tiene reglas. Level 1 tiene reglas. Level 2 también requiere un caso completo o ejemplo. <a href=\"spec.html#maturity\">Ejemplos YAML</a>"
+  },
+  "kjlint12": {
+    "source": "f33ebba8b6d755c8",
+    "text": "<code>--feature</code> elige la función y <code>--target</code> fija el mínimo. En el quinto comando, <code>--feature Score --target case</code> exige Level 2 solo a Score."
+  },
+  "kjlint13": {
+    "source": "e9f3d81a6fce2df3",
+    "text": "Ejecúle el programa desde el terminal."
+  },
+  "kjlint14": {
+    "source": "8716151769e6816a",
+    "text": "Ejecuta los comandos en la raíz del proyecto. Los ejemplos suponen una instalación de la Skill para Codex en el proyecto. Para Claude Code, sustituye <code>.agents/</code> por <code>.claude/</code>. Si la instalaste para tu usuario, usa rutas absolutas."
+  },
+  "kjlint15": {
+    "source": "7cb0585b78d0e6fb",
+    "text": "El valor por defecto es <code>--color auto</code>. Utilice <code>--color never</code> para desactivar el color, o <code>--color always</code> para mantener el color en las conexiones de tuberías."
+  },
+  "kjlint16": {
+    "source": "745ade3beabcc5bc",
+    "text": "01　Verifique toda la especificación."
+  },
+  "kjlint17": {
+    "source": "0a48dca5da523091",
+    "text": "Sin objetivo. Score tiene reglas y ejemplo (Level 2). Lift solo tiene descripción (Level 0). La estructura es válida y pasa."
+  },
+  "kjlint18": {
+    "source": "6843e8d1e9e52055",
+    "text": "02　Inspeccione solo Lift."
+  },
+  "kjlint19": {
+    "source": "b33bedf36f2a2790",
+    "text": "Seguir construyendo mientras se comparan los controles. Al filtrar el resultado en una sola característica, se verifica toda la estructura del archivo."
+  },
+  "kjlint20": {
+    "source": "52717fc08affaef4",
+    "text": "03　Exigir Level 2 a todas las funciones"
+  },
+  "kjlint21": {
+    "source": "b29f051bad8d81c7",
+    "text": "Cada función necesita reglas y un ejemplo completo de cómo se utiliza. La función “Lift” no cumple con estos requisitos; por lo tanto, el código de salida es 1."
+  },
+  "kjlint22": {
+    "source": "74fc51ff867a75d2",
+    "text": "04　Exigir Level 2 solo a Lift"
+  },
+  "kjlint23": {
+    "source": "7bbd5d4832d78f00",
+    "text": "La ubicación <code>17:5</code> significa que se trata de la línea 17, la columna 5. Una vez que seleccione una velocidad de elevación, debe agregar una regla y un caso para el proceso de toque durante la caída, con el fin de cumplir con el objetivo deseado."
+  },
+  "kjlint24": {
+    "source": "f362c57adcc38da6",
+    "text": "05　Exigir Level 2 solo a Score"
+  },
+  "kjlint25": {
+    "source": "34c730bc0ffc8a9b",
+    "text": "Solo Score tiene objetivo y pasa aunque Lift siga en Level 0. Comprueba la puntuación por separado."
+  },
+  "kjlint26": {
+    "source": "1851c7e1ad22d2c2",
+    "text": "Interpretar los códigos de salida en CI"
+  },
+  "kjlint27": {
+    "source": "b17a5493d789633b",
+    "text": "Añade el quinto comando a la CI para conservar las reglas y los casos de puntuación mientras ajustas los controles. Guarda la Skill del proyecto en Git e instala <a href=\"installation.html#runtime\">Node.js o Python con sus dependencias</a>."
+  },
+  "kjlint28": {
+    "source": "d0b0db881a951e80",
+    "text": "Código de salida"
+  },
+  "kjlint29": {
+    "source": "adfc8cc897bfb433",
+    "text": "Significado"
+  },
+  "kjlint30": {
+    "source": "57c4137868b27ac1",
+    "text": "La estructura es válida y se cumplen todas las condiciones requeridas."
+  },
+  "kjlint31": {
+    "source": "be52975344861525",
+    "text": "La especificación es inválida o no cumple con los objetivos de madurez establecidos."
+  },
+  "kjlint32": {
+    "source": "ca07064f0fa4a343",
+    "text": "Opción no compatible o destino no válido."
+  },
+  "kjlint33": {
+    "source": "65b3d140d913d135",
+    "text": "Usa <code>--json</code> para obtener JSON procesable sin códigos de color."
+  },
+  "kjlint34": {
+    "source": "6398879845436d05",
+    "text": "Instale los paquetes de Python una vez."
+  },
+  "kjlint35": {
+    "source": "4197758e68919e62",
+    "text": "Comando"
+  },
+  "kjlint36": {
+    "source": "baa914cf283d32d2",
+    "text": "Salida"
+  },
+  "faq01": {
+    "source": "38a7fc1f2539adc8",
+    "text": "Respuestas relacionadas con la instalación, las especificaciones, las versiones anteriores y la verificación."
+  },
+  "faq02": {
+    "source": "bbba9886c4201ac1",
+    "text": "Preguntas frecuentes"
+  },
+  "faq03": {
+    "source": "85318507e5e675ee",
+    "text": "Instalación y primer uso"
+  },
+  "faq04": {
+    "source": "c1155ac3e357e2ad",
+    "text": "¿Por qué mi agente no puede encontrar la Skill?"
+  },
+  "faq05": {
+    "source": "e929e7b732a86937",
+    "text": "Comprueba que <a href=\"installation.html#skills\">el directorio de instalación</a> contenga directamente <code>kimjang/SKILL.md</code>. Evita duplicar la carpeta como en <code>kimjang/kimjang/</code>. Después, abre una nueva conversación en el proyecto."
+  },
+  "faq06": {
+    "source": "ae62f19707a90b97",
+    "text": "¿Necesito tener tanto Node.js como Python?"
+  },
+  "faq07": {
+    "source": "66dc40e63087b1d5",
+    "text": "Basta uno. Node.js 20 o posterior funciona directamente. Para Python 3.10 o posterior instala los <a href=\"installation.html#runtime\">paquetes necesarios</a>."
+  },
+  "faq08": {
+    "source": "f0200e56e8b2b121",
+    "text": "¿Debería aprender YAML primero?"
+  },
+  "faq09": {
+    "source": "5ffd5cef0e92dc55",
+    "text": "Comienza describiendo la función. Cuando el agente escriba las especificaciones, asegúrate de que estas capturen lo que las futuras versiones deben mantener. <a href=\"quickstart.html#capture\">La etapa “Capture” en el Quickstart</a> muestra cómo tu elección afecta el YAML."
+  },
+  "faq10": {
+    "source": "9d296650220f4872",
+    "text": "Desarrollo y verificación"
+  },
+  "faq11": {
+    "source": "615aa0e3595ac0bd",
+    "text": "¿Por qué las construcciones que tienen la misma especificación difieren entre sí?"
+  },
+  "faq12": {
+    "source": "89adf924f9c52c5f",
+    "text": "La especificación define el comportamiento compartido entre los agentes. Los agentes pueden completar los detalles pendientes de manera diferente. Si encuentra alguna diferencia, busque una regla aplicable. Si existe tal regla, pruebe cada versión bajo las mismas condiciones."
+  },
+  "faq13": {
+    "source": "69e9260c3d2c9bf5",
+    "text": "¿Necesito editar las especificaciones después de cada cambio en el código?"
+  },
+  "faq14": {
+    "source": "f203ad0820aadf53",
+    "text": "Corregir un error para cumplir con una regla existente no afecta la especificación del sistema. Cuando el comportamiento deseado cambia, hay que informar al agente. La habilidad Kimjang guía al agente para que actualice las reglas y los casos de prueba del feature."
+  },
+  "faq15": {
+    "source": "5e2c147ae2d0f062",
+    "text": "¿Acaso elegir una versión hace que cada detalle se convierta en un requisito?"
+  },
+  "faq16": {
+    "source": "4e8e3ad418b54559",
+    "text": "Tu elección determina el punto de partida para el trabajo futuro. Solo aquellos comportamientos que estés dispuesto a preservar, deben quedar registrados en las especificaciones. Si algo no está claro, el agente lo preguntará. <a href=\"concepts.html#workflow\">Evolve and Capture</a>"
+  },
+  "faq17": {
+    "source": "8522ccf270040fe3",
+    "text": "¿Cambian las versiones antiguas cuando actualizo las especificaciones?"
+  },
+  "faq18": {
+    "source": "64309fca5c1fbb76",
+    "text": "Las versiones anteriores se mantienen intactas. Denomínense a la versión que desean mejorar. Para comparar sin cambios, digan “Dejen el código y las especificaciones tal como están, y solo informen los resultados de la verificación”."
+  },
+  "faq19": {
+    "source": "b0d6cae49be4e98b",
+    "text": "¿Por qué la aplicación puede tener errores después de que kjlint pasa la verificación?"
+  },
+  "faq20": {
+    "source": "cc1952f16501ae09",
+    "text": "<a href=\"tools.html#lint\"><code>kjlint</code></a> verifica la estructura del archivo YAML y los objetivos de madurez requeridos. Ejecute la aplicación y compare el comportamiento real con las expectativas. <code>NOT TESTED</code> significa que la verificación no pudo realizarse o que los resultados no pudieron ser confirmados."
+  },
+  "svgcycle01": {
+    "source": "ecfc73ff88f0e8b5",
+    "text": "Función"
+  },
+  "svgcycle02": {
+    "source": "3139141199f3bd6a",
+    "text": "Crear y probar"
+  },
+  "svgcycle03": {
+    "source": "27cf7b026c07d328",
+    "text": "Probar la app"
+  },
+  "svgcycle04": {
+    "source": "a6302f69d3ca8a3d",
+    "text": "Especificación"
+  },
+  "svgcycle05": {
+    "source": "bee245e322cce945",
+    "text": "Mejorar"
+  },
+  "svgcycle06": {
+    "source": "86d28a22cca6b84c",
+    "text": "Qué conservar"
+  },
+  "svgkimjangloop01": {
+    "source": "60c19a804896c3d7",
+    "text": "De una especificación a varias versiones y de vuelta"
+  },
+  "svgkimjangloop02": {
+    "source": "1ca24d4cd52de333",
+    "text": "El agente crea varias versiones. Pruebelas, intente utilizarlas y anote qué versiones deben mantenerse. Repita este proceso a medida que avanza el aprendizaje."
+  },
+  "svgkimjangloop03": {
+    "source": "0cb572ca5ca748ee",
+    "text": "Reúne los requisitos acordados"
+  },
+  "svgkimjangloop04": {
+    "source": "8f26364b135a36af",
+    "text": "y úsalos como base del desarrollo."
+  },
+  "svgkimjangloop05": {
+    "source": "8d091bbfcfef6333",
+    "text": "La IA lee la especificación"
+  },
+  "svgkimjangloop06": {
+    "source": "851d9521276e3274",
+    "text": "y genera un programa funcional."
+  },
+  "svgkimjangloop07": {
+    "source": "9168f74acbb3a0a2",
+    "text": "Prueba y compara versiones"
+  },
+  "svgkimjangloop08": {
+    "source": "056c8758ccc17092",
+    "text": "de la misma especificación."
+  },
+  "svgkimjangloop09": {
+    "source": "b06eeffed8c2074d",
+    "text": "Registra qué comportamiento"
+  },
+  "svgkimjangloop10": {
+    "source": "a742c8e1262299cf",
+    "text": "quieres conservar."
+  },
+  "svgkimjangloop11": {
+    "source": "876be427f1396714",
+    "text": "Crea, prueba y ajusta"
+  },
+  "svgkimjangloop12": {
+    "source": "2e8c907b154791a9",
+    "text": "los requisitos en cada ciclo."
+  },
+  "svgkimjangloop13": {
+    "source": "de8d708dbc53fb6c",
+    "text": "Lint revisa la especificación."
+  },
+  "svgkimjangloop14": {
+    "source": "5d86baf3c154731b",
+    "text": "Test comprueba cada versión."
+  },
+  "svgrequirements01": {
+    "source": "36f42b56fb6e66ed",
+    "text": "Una especificación única, con verificaciones independientes"
+  },
+  "svgrequirements02": {
+    "source": "5b01321f21052646",
+    "text": "Se deben registrar únicamente las decisiones y planes actuales de los chat. Se deben probar ambas versiones con las mismas entradas y expectativas."
+  },
+  "svgrequirements03": {
+    "source": "2ecea9bd24c78217",
+    "text": "Registros previos"
+  },
+  "svgrequirements04": {
+    "source": "3c8af65c57914721",
+    "text": "Mismas pruebas"
+  },
+  "svgrequirements05": {
+    "source": "48ba0701635190a8",
+    "text": "Conversaciones"
+  },
+  "svgrequirements06": {
+    "source": "23731d6c7f7076ab",
+    "text": "Planes"
+  },
+  "svgrequirements07": {
+    "source": "b7df8557437b67f5",
+    "text": "Versión A"
+  },
+  "svgrequirements08": {
+    "source": "c095cc9195436d40",
+    "text": "Versión B"
+  },
+  "svgrequirements09": {
+    "source": "3173a2ae5703bf6f",
+    "text": "Entrada y resultado"
+  },
+  "jscommon01": {
+    "source": "523a9b53b5444f5f",
+    "text": "Usa <code>$kimjang</code> en Codex y <code>/kimjang</code> en Claude Code. Al cambiar de pestaña solo cambia el comando."
+  },
+  "jscommon02": {
+    "source": "e96ab8fc39ee1964",
+    "text": "Agente para el prompt {n}"
+  },
+  "jscommon03": {
+    "source": "92e825d2066bd126",
+    "text": "Copiado"
+  },
+  "jscommon04": {
+    "source": "93e87916058284f0",
+    "text": "Seleccionado · Copia manualmente"
+  },
+  "jsgrove01": {
+    "source": "4c582f3e02216f16",
+    "text": "Inténtalo de nuevo"
+  },
+  "jsgrove02": {
+    "source": "2aa371f97be4eda0",
+    "text": "Sobreviviste 30 segundos."
+  },
+  "jsgrove03": {
+    "source": "8512b88aec67cc10",
+    "text": "Bajas"
+  },
+  "jsgrove04": {
+    "source": "5dfd3b2bc49d9944",
+    "text": "Continuar"
+  },
+  "jsgrove05": {
+    "source": "13f08bee2b1fe464",
+    "text": "Volver a jugar"
+  },
+  "jsgrove06": {
+    "source": "a1453aa2234e2531",
+    "text": "Elegir una actualización"
+  },
+  "jsgrove07": {
+    "source": "40fe55a59f815974",
+    "text": "Intervalo {ms} ms · Máx. {n} objetivos"
+  },
+  "jsgrove08": {
+    "source": "d6d2a9c950429ca5",
+    "text": "Bajas extra con ataque rápido — {n}. No hay segundo objetivo."
+  },
+  "jsgrove09": {
+    "source": "c494eefdbd234170",
+    "text": "Bajas extra con varios objetivos — {n}. Cada ataque alcanza a dos enemigos."
+  },
+  "jsgrove10": {
+    "source": "fa2fc7323aaf862b",
+    "text": "El estado permanece congelado durante dos segundos."
+  },
+  "jsgrove11": {
+    "source": "2e29887c195d129c",
+    "text": "El temporizador se reanuda inmediatamente después de la selección."
+  },
+  "jsgrove12": {
+    "source": "89952dd8797c0594",
+    "text": "1 enemigo · Esperado 4 / 3"
+  },
+  "jsgrove13": {
+    "source": "0b324eea38629a18",
+    "text": "2 enemigos · Esperado 4 / 6"
+  },
+  "jsnotepad01": {
+    "source": "bbb19c97f27c6441",
+    "text": "Reunión del viernes a las 16 h"
+  },
+  "jsnotepad02": {
+    "source": "93063743ae329ed8",
+    "text": "Guarda solo cuando pulse Guardar. Si vuelvo a abrir el bloc sin guardar, muestra la última nota guardada."
+  },
+  "jsnotepad03": {
+    "source": "38a3ba2ac6156cc0",
+    "text": "Guardar solo cuando el usuario pulse Guardar."
+  },
+  "jsnotepad04": {
+    "source": "c484884147964aa2",
+    "text": "Guarda cada cambio automáticamente. Si cierro sin pulsar Guardar, muestra el último cambio cuando vuelva a abrir."
+  },
+  "jsnotepad05": {
+    "source": "ed736bee7f4de5a7",
+    "text": "Guardar automáticamente después de cada cambio."
+  },
+  "jsnotepad06": {
+    "source": "4d9234f64d1f7926",
+    "text": "Conserva solo el requisito de poder volver a abrir una nota guardada. Decidiré más adelante cuándo guardarla."
+  },
+  "jsnotepad07": {
+    "source": "68635c6b12050638",
+    "text": "Al volver a abrir el cuaderno de notas, se muestra la nota guardada."
+  },
+  "jsnotepad08": {
+    "source": "38483cd0484195e7",
+    "text": "Volver a abrir el bloc tras cambiar la hora de la reunión"
+  },
+  "jsnotepad09": {
+    "source": "aa158552c9bac433",
+    "text": "«{note}» está guardado."
+  },
+  "jsnotepad10": {
+    "source": "1ab71cd094d1fd02",
+    "text": "Cambiar a «{note}» y abrir sin guardar."
+  },
+  "jsnotepad11": {
+    "source": "02518268c3e6ad1c",
+    "text": "Se muestra «{note}»."
+  },
+  "jsnotepad12": {
+    "source": "042b108de2ce7843",
+    "text": "Solo actualice el archivo project.yml. Deje el código correspondiente a A y B sin cambiar."
+  },
+  "jsnotepad13": {
+    "source": "645684146f05f37c",
+    "text": "Volver a abrir la nota guardada"
+  },
+  "jsnotepad14": {
+    "source": "679951c63a4c5b87",
+    "text": "Pantalla después de la edición"
+  },
+  "jsnotepad15": {
+    "source": "364d8280007a7ab0",
+    "text": "Se almacena después de la edición."
+  },
+  "jsnotepad16": {
+    "source": "f6c52112466ca147",
+    "text": "Pantalla después de volver a abrirla"
+  },
+  "jsnotepad17": {
+    "source": "fca89c32bafe8121",
+    "text": "Sus cambios no se han guardado."
+  },
+  "jsnotepad18": {
+    "source": "6caa18a4e1c34815",
+    "text": "Se ajusta a la nota guardada."
+  },
+  "jsnotepad19": {
+    "source": "1e54bce79e38297b",
+    "text": "La nota desapareció porque esta versión aún no permite guardar."
+  },
+  "jsnotepad20": {
+    "source": "8b9713e6705b65dd",
+    "text": "Ingrese primero la hora de la reunión."
+  },
+  "jsnotepad21": {
+    "source": "32602fee183c172d",
+    "text": "Abrí la última nota que se había guardado."
+  },
+  "jsnotepad22": {
+    "source": "654fe996db773fe4",
+    "text": "No hay notas guardadas. Reinicie y luego guarde los cambios."
+  },
+  "jsnotepad23": {
+    "source": "e466a7e9eddbeb24",
+    "text": "Tu nota guardada sigue estando aquí."
+  },
+  "jsnotepad24": {
+    "source": "0b5c00bddfd3964f",
+    "text": "Se abrió un cuaderno en blanco."
+  },
+  "jsnotepad25": {
+    "source": "4e049062cd0a0ff3",
+    "text": "Nota guardada."
+  },
+  "jsnotepad26": {
+    "source": "34fd28312a3bfcf7",
+    "text": "Nota en blanco guardada."
+  },
+  "jsnotepad27": {
+    "source": "15ce73cf37de1b7b",
+    "text": "Guardado"
+  },
+  "jsnotepad28": {
+    "source": "7be84f525536eeba",
+    "text": "(vacío)"
+  },
+  "jsnotepad29": {
+    "source": "2fe049de01aa7429",
+    "text": "Ambas versiones guardaron el mismo texto."
+  },
+  "jsnotepad30": {
+    "source": "0f03daca892f6f8a",
+    "text": "El texto sigue siendo el mismo, pero las notas guardadas son diferentes. Ábralen ambos archivos nuevamente."
+  },
+  "jsnotepad31": {
+    "source": "55384c73d409c23e",
+    "text": "Se guardó el texto de A."
+  },
+  "jsnotepad32": {
+    "source": "1e9657b04b61e9d6",
+    "text": "Ambos mostran el mismo texto. ¿Qué pasa si vuelves a abrir la página sin guardar los cambios?"
+  },
+  "jsnotepad33": {
+    "source": "04608ec06fdba2f4",
+    "text": "A conservó el último texto guardado a mano. B conservó la última edición."
+  },
+  "jsnotepad34": {
+    "source": "659bac1b91963dc2",
+    "text": "Aún no has elegido cómo guardar. Las dos últimas filas solo muestran lo que ocurrió."
+  },
+  "jsnotepad35": {
+    "source": "6005eea858b79a4b",
+    "text": "Según tu regla, al volver a abrir debe aparecer «{note}». Compara la última fila de A y B."
+  },
+  "jspixel01": {
+    "source": "91515f9862243a0c",
+    "text": "Rojo"
+  },
+  "jspixel02": {
+    "source": "ff334bb94e6c3983",
+    "text": "Carmesí"
+  },
+  "jspixel03": {
+    "source": "abfa58fa6970af91",
+    "text": "Amarillo"
+  },
+  "jspixel04": {
+    "source": "04631d74f90fa591",
+    "text": "Verde"
+  },
+  "jspixel05": {
+    "source": "5751d675c232e47a",
+    "text": "Azul"
+  },
+  "jspixel06": {
+    "source": "523e89d39cef8708",
+    "text": "Negro"
+  },
+  "jspixel07": {
+    "source": "d8ce7221b93e9fea",
+    "text": "Borrador"
+  },
+  "jspixel08": {
+    "source": "f8147603f36299c4",
+    "text": "Haz que Undo restaure los colores originales de {unit}. Si pinto otra celda después de deshacer, borra el historial de Redo."
+  },
+  "jspixel09": {
+    "source": "ffc297e18752347a",
+    "text": "solo la última celda modificada"
+  },
+  "jspixel10": {
+    "source": "6158119b96a65db4",
+    "text": "todo el último trazo"
+  },
+  "jspixel11": {
+    "source": "3ed81ce4ccd59651",
+    "text": "Voy a probar las dos versiones un poco más. Aún no añadas reglas ni casos al historial de edición."
+  },
+  "jspixel12": {
+    "source": "00da1ce082443a8b",
+    "text": "Celdas que volvieron a ser rojas con Undo"
+  },
+  "jspixel13": {
+    "source": "8ddf0af384965f45",
+    "text": "¿Todas las cinco celdas son de color azul después de Redo?"
+  },
+  "jspixel14": {
+    "source": "f6432a481aeb8d6a",
+    "text": "¿El nuevo cambio borró el historial de Redo?"
+  },
+  "jspixel15": {
+    "source": "2eb73fba696e2fe4",
+    "text": "Sí"
+  },
+  "jspixel16": {
+    "source": "9474acc7539b7e2c",
+    "text": "No"
+  },
+  "jspixel17": {
+    "source": "9e52339415ddb18f",
+    "text": "· Esperado"
+  },
+  "jspixel18": {
+    "source": "a98f51efdfc6077b",
+    "text": "Pendiente"
+  },
+  "jssky01": {
+    "source": "021ef454d28f8bbf",
+    "text": "¿Listo para volar?"
+  },
+  "jssky02": {
+    "source": "46085d587539100c",
+    "text": "Fin de partida"
+  },
+  "jssky03": {
+    "source": "77bc50f3dbd8b0a6",
+    "text": "Clic para continuar"
+  },
+  "jssky04": {
+    "source": "3dbfc9669bb15ce5",
+    "text": "Clic o barra espaciadora"
+  },
+  "jssky05": {
+    "source": "150f775e0bc0e78f",
+    "text": "Clic para reintentar"
+  },
+  "jssky06": {
+    "source": "276516218c1cd127",
+    "text": "Puntos"
+  },
+  "jssky07": {
+    "source": "26fd40716d668b20",
+    "text": "· Récord"
+  },
+  "jssky08": {
+    "source": "c0128255dc47e432",
+    "text": "Reiniciar"
+  },
+  "jssky09": {
+    "source": "0223cff4cca04cba",
+    "text": "Voy a comparar un poco más las velocidades. Conserva las reglas de puntuación y deja pendiente la velocidad de ascenso."
+  },
+  "jssky10": {
+    "source": "c1a19984f5c699de",
+    "text": "Conserva los controles de {version}. Por rápido que caiga el gato, haz que suba a {speed} unidades por segundo en cuanto haga clic o pulse la barra espaciadora. No cambies la puntuación."
+  },
+  "jssky11": {
+    "source": "8dce146bd5e6d822",
+    "text": "Elija una velocidad de elevación para ver los resultados del test."
+  },
+  "jssky12": {
+    "source": "d8f0a8a8e082ac3d",
+    "text": "Esperado"
+  },
+  "jssky13": {
+    "source": "8bfb4afcb29e40ef",
+    "text": "Sumar"
+  },
+  "jssky14": {
+    "source": "d413c300b1b534f1",
+    "text": "Aumente la velocidad a 224 unidades por segundo. Intente utilizar intervalos más largos entre los toques."
+  },
+  "jssky15": {
+    "source": "4ab153e2fd9989e3",
+    "text": "Se eleva a 165 unidades por segundo. Toque con más frecuencia para un control más preciso."
+  },
+  "jstools01": {
+    "source": "468bfc8317edfdf0",
+    "text": "Comprobar Node.js · versión 20 o superior"
+  },
+  "jstrial01": {
+    "source": "8d28428d47a66f07",
+    "text": "Responder al correo"
+  },
+  "jstrial02": {
+    "source": "9d4082fe6e7d4e8d",
+    "text": "Revisar código"
+  },
+  "jstrial03": {
+    "source": "857cd8a0a6ce862c",
+    "text": "Preparar reunión"
+  },
+  "jstrial04": {
+    "source": "43304d5921a7c670",
+    "text": "B original"
+  },
+  "jstrial05": {
+    "source": "b77bd12a368f2b7e",
+    "text": "Comprobación de completitud"
+  },
+  "jstrial06": {
+    "source": "fa1e5fd3e74ac602",
+    "text": "Las dos listas siguen en el mismo orden."
+  },
+  "jstrial07": {
+    "source": "35edafc44e0378e7",
+    "text": "Ambas listas coinciden. Solo se verifica la primera tarea."
+  },
+  "jstrial08": {
+    "source": "200722116b6851b1",
+    "text": "Se completaron las mismas tareas. Solo B cambió el orden."
+  },
+  "jstrial09": {
+    "source": "2fb929143c1d0bb9",
+    "text": "Desmarcar «Responder al correo»"
+  },
+  "jstrial10": {
+    "source": "f709c7b1b2b17401",
+    "text": "Marcar «Responder al correo»"
+  },
+  "jstrial11": {
+    "source": "eac516f37d66c492",
+    "text": "Se deben mantener las tareas completadas en su estado actual, para que pueda encontrarlas nuevamente en cualquier momento. Decidiré el tamaño del texto más adelante."
+  },
+  "jstrial12": {
+    "source": "d6420495e3f0c7c2",
+    "text": "Mueva las tareas completadas debajo de las tareas inacabadas, para que pueda comenzar la siguiente tarea de inmediato. Decidiré el tamaño del texto más adelante."
+  },
+  "jstrial13": {
+    "source": "7cb69f333fa10970",
+    "text": "Seguiré probando ambas versiones. No agregue ninguna regla de ordenamiento por ahora."
+  },
+  "jstrial14": {
+    "source": "c6e9a293e1bcd892",
+    "text": "Se han añadido reglas y ejemplos."
+  },
+  "jstrial15": {
+    "source": "7d66a6056754330f",
+    "text": "Sin decidir"
+  },
+  "jstrial16": {
+    "source": "460541e0fae0ead9",
+    "text": "La versión {version} sigue el orden elegido. El tamaño y el color del texto siguen sin decidirse."
+  },
+  "jstrial17": {
+    "source": "9798a4fcaaf4373c",
+    "text": "Todavía no hay reglas de ordenación. Compare los dos resultados."
+  },
+  "jstutorial01": {
+    "source": "08030927f23013bc",
+    "text": "Nombre del proyecto"
+  },
+  "jstutorial02": {
+    "source": "792a4e6d237387fe",
+    "text": "Objetivo del proyecto o función"
+  },
+  "jstutorial03": {
+    "source": "1dd65ac23d464c7e",
+    "text": "Características para la construcción"
+  },
+  "jstutorial04": {
+    "source": "2480478e2baa272c",
+    "text": "Nombre de característica o caso"
+  },
+  "jstutorial05": {
+    "source": "c65f991fca694588",
+    "text": "Comportamiento y restricciones requeridos"
+  },
+  "jstutorial06": {
+    "source": "f6fe8948a582b39b",
+    "text": "Pares de entrada y resultado esperado"
+  },
+  "jstutorial07": {
+    "source": "90043ef08d022bd3",
+    "text": "Entrada de prueba"
+  },
+  "jstutorial08": {
+    "source": "5ecb5eadf9f23f77",
+    "text": "Resultado esperado para esa entrada:"
+  },
+  "jstutorial09": {
+    "source": "0179673360d30248",
+    "text": "Escenarios para verificar el comportamiento"
+  },
+  "jstutorial10": {
+    "source": "c34f8fb438610b09",
+    "text": "Estado o condiciones iniciales"
+  },
+  "jstutorial11": {
+    "source": "fd32da8a5a70a0e3",
+    "text": "Acción o evento del usuario"
+  },
+  "jstutorial12": {
+    "source": "aa3fa536878e9239",
+    "text": "Resultado observable"
+  },
+  "jstutorial13": {
+    "source": "71424f2128d5136a",
+    "text": "<div class=\"between\"><b>Las áreas de contenido en esta especificación</b><a href=\"spec.html#yaml-fields\">Referencia de campo YAML →</a></div><dl></dl>"
+  },
+  "jstutorial14": {
+    "source": "65289d01ddb4d4f3",
+    "text": "Aquí, <code>items</code> enumera las tareas iniciales, mientras que <code>done</code> enumera las tareas completadas."
+  },
+  "jstutorial15": {
+    "source": "b49d2cb5e7cdba10",
+    "text": "En este juego, <code>gates</code> cuenta los obstáculos que la gata ha superado."
+  },
+  "jswalk01": {
+    "source": "4e19f4c5fe318799",
+    "text": "Se han añadido reglas y casos."
+  }
+}

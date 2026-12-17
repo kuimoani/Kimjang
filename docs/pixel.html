@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Pixel Paint · Kimjang</title>
+<meta name="description" content="Build a browser tool for drawing small icons. Draw a line, undo it and draw again to decide what counts as one edit.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/book.css">
+<link rel="stylesheet" href="assets/edition.css">
+<link rel="stylesheet" href="assets/lessons.css">
+<script defer src="assets/common.js"></script>
+<script defer src="assets/pixel.js"></script>
+<link rel="stylesheet" href="assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="assets/documentation.css">
+<link rel="alternate" hreflang="en" href="en/pixel.html">
+<link rel="alternate" hreflang="ko" href="ko/pixel.html">
+<link rel="alternate" hreflang="zh-CN" href="zh-CN/pixel.html">
+<link rel="alternate" hreflang="ja" href="ja/pixel.html">
+<link rel="alternate" hreflang="pt-BR" href="pt-BR/pixel.html">
+<link rel="alternate" hreflang="es" href="es/pixel.html">
+<link rel="alternate" hreflang="ru" href="ru/pixel.html">
+<link rel="alternate" hreflang="fr" href="fr/pixel.html">
+<link rel="alternate" hreflang="de" href="de/pixel.html">
+<link rel="alternate" hreflang="x-default" href="en/pixel.html">
+</head>
+<body>
+<a href="#article" class="skip">Skip to content</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang specification v0.1">v0.1</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="en/pixel.html" selected>English</option><option value="ko" lang="ko" data-page="ko/pixel.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="zh-CN/pixel.html">简体中文</option><option value="ja" lang="ja" data-page="ja/pixel.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="pt-BR/pixel.html">Português (Brasil)</option><option value="es" lang="es" data-page="es/pixel.html">Español</option><option value="ru" lang="ru" data-page="ru/pixel.html">Русский</option><option value="fr" lang="fr" data-page="fr/pixel.html">Français</option><option value="de" lang="de" data-page="de/pixel.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Documentation contents">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI coding and specifications</a>
+<a href="concepts.html#iteration">Incremental development and feedback</a>
+<a href="concepts.html#markdown-and-yaml">Markdown and YAML</a>
+<a href="concepts.html#maturity">Maturity and verification</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">All examples</a>
+<a href="tasks.html">Today&#x27;s tasks</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html" aria-current="page">Pixel Paint</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Managing versions in outputs/</a>
+<a href="guides.html#compare">Compare versions</a>
+<a href="guides.html#existing">Adopt Kimjang in an existing project</a>
+<a href="guides.html#handoff">Continue in a new chat</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Structure of project.yml</a>
+<a href="spec.html#maturity">Maturity by feature</a>
+<a href="spec.html#yaml-fields">YAML field reference</a>
+<a href="spec.html#files">Split and reference files</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay lesson">
+<div class="intro">
+<div class="tag">03　Intermediate</div>
+<h1>Pixel Paint</h1><p>You’ve drawn a stray line on a small icon. Should Undo remove the last cell or the entire line? To reproduce the difference, we need to specify how you drew it.</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Install the Kimjang Skill</h2>
+<p>To build along, <a href="installation.html#skills">install the Kimjang Skill</a> for Codex or Claude Code and set up <a href="installation.html#runtime">Node.js or Python</a> for validation. Start a new chat in an empty project and send the prompts in order.</p>
+<p>You can try the examples on this page without installing anything.</p>
+</section>
+
+<section><div class="tag">01　/　Generate · First build</div>
+<h2>Does an eraser bring back the original picture?</h2>
+<p>Start with a canvas, a palette and an eraser. Erasing a line on a blank grid looks just like undoing it. Let’s compare the two on a colored picture.</p>
+<div class="agent-prompt">
+<blockquote>Make a 12×12 pixel editor for drawing icons with the mouse in a browser. Let me choose a color, draw lines and erase them. Include a strawberry I can paint over.</blockquote>
+</div>
+<div class="lab paint-first"><canvas class="gridpaint" width="360" height="360" id="first" tabindex="0" aria-label="First canvas. Move with the arrow keys and paint with Space."></canvas><div><h4>12 × 12 pixels</h4>
+<p>Select blue, draw a line across the red part of the strawberry, then erase it.</p>
+<div class="ink-palette" id="colors1"></div><div class="actions"><button class="clear" id="blank">Blank canvas</button><button class="clear" id="berry">Load strawberry</button></div>
+<p class="note">With the keyboard, move with the arrow keys and press Space to paint one cell.</p></div></div>
+<p>Erasing the blue line removes the original red too. We need <strong>Undo</strong> to restore the previous colors.</p></section>
+<section><div class="tag">02　/　Evolve · Refine a version</div><h2>How much should one Undo reverse?</h2>
+<p>Both policies give the same result if you paint one cell. Hold the mouse button down and paint five cells in a single stroke to see the difference.</p>
+<div class="agent-prompt">
+<blockquote>Add Undo and Redo. Have A undo one cell and B undo one stroke. I want to compare them after drawing one blue line across five red cells.</blockquote>
+</div>
+<p>For now, <code>History</code> just says we need Undo and Redo. We’ll decide on the unit of change after trying both versions.</p>
+<div class="code"><div>project.yml · Initial specification<button data-copy>Copy</button></div><pre id="base">project: Pixel Paint
+desc: Draw a small icon on a 12 by 12 grid in a browser.
+features:
+  - name: Drawing
+    rules:
+      - Drag to color cells or erase them.
+  - name: History
+    desc: Undo an edit and redo it.</pre></div>
+<div class="lab">
+<div class="labhead"><b>Edit both with the same input</b><button class="clear" id="import">Use picture above</button></div>
+<p>We’ve drawn a blue line over five red cells in one stroke. Press <strong>Undo</strong> once. Drawing on either canvas changes both.</p>
+<div class="ink-palette" id="colors2"></div>
+<div class="pair canvases">
+<div><h4>A · One cell</h4><canvas class="gridpaint" width="360" height="360" id="cells" tabindex="0" aria-label="A undoes one cell at a time. Move with the arrow keys and paint with Space."></canvas></div>
+<div><h4>B · One stroke</h4><canvas class="gridpaint" width="360" height="360" id="stroke" tabindex="0" aria-label="B undoes a whole stroke. Move with the arrow keys and paint with Space."></canvas></div></div>
+<div class="actions"><button id="undo" class="button">↶ Undo</button><button id="redo" class="capture">↷ Redo</button><button id="sample" class="clear">Reset five cells</button></div>
+<output class="result" id="edits" aria-live="polite"></output></div>
+<p>Only the last cell turns red in A. All five turn red in B. Now paint another cell right after Undo. Neither version lets you redo the earlier edit.</p></section>
+<section><div class="tag">03　/　Capture · Update the specification</div><h2>Why can’t we test Undo with just the finished picture?</h2>
+<p>A single stroke across five cells looks the same as five separate clicks. Undoing one stroke restores five cells in the first case and one in the second. A stroke runs from pressing the mouse button to releasing it.</p>
+<p>Choose a unit below to see how a case groups the <strong>starting state, editing sequence and expected result</strong> in the specification.</p>
+<div class="actions"><button class="capture" data-pick="cell">A · One cell</button><button class="capture" data-pick="stroke">B · One stroke</button><button class="clear" data-pick="">Decide later</button></div>
+<div class="agent-prompt"><blockquote id="decision-request"></blockquote></div>
+<div class="code"><div>project.yml · Edit history<button data-copy>Copy</button></div><pre id="updated"></pre></div>
+<h3>Start with the same picture and change the sequence</h3>
+<p>The first test counts red cells restored by Undo. The next two compare Redo immediately after Undo with Redo after a new edit.</p>
+<div class="checklist" id="checks" aria-live="polite"></div>
+<p>“Supports Undo” describes both versions. Specifying the stroke length and the colors to restore lets you repeat the same test even after rewriting the history logic.</p></section>
+
+</article>
+<!-- pager -->
+<div class="next"><a href="sky.html">← Flappy Cat</a><a href="grove.html">Sprout Guard →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="assets/LICENSE.txt">MIT License</a><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

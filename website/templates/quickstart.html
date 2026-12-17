@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>{{quickstart42}}</title>
+<meta name="description" content="{{quickstart01}}">
+<link rel="icon" href="assets/mark.svg">
+
+<link rel="stylesheet" href="assets/book.css">
+<link rel="stylesheet" href="assets/edition.css">
+<link rel="stylesheet" href="assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="assets/documentation.css">
+<link rel="stylesheet" href="assets/notepad.css">
+<script defer src="assets/notepad.js"></script>
+<script defer src="assets/tutorial.js"></script>
+</head>
+<body>
+<a href="#article" class="skip">{{nav17}}</a>
+<!-- header --><!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu --><!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay notepad-guide">
+<div class="intro">
+<h1>{{quickstart11}}</h1>
+<p>{{quickstart12}}</p>
+<img class="notepad-vision" src="assets/notepad/vision.webp" width="1740" height="696" alt="{{quickstart02}}">
+</div>
+
+<section id="requirements" class="requirements" aria-label="{{quickstart03}}">
+<span class="tag" lang="en">Requirements</span>
+<p>{{quickstart13}}</p>
+</section>
+
+<section id="generate">
+<div class="sketch-step">
+  <div><div class="tag">{{quickstart43}}</div>
+    <h2>{{quickstart14}}</h2>
+    <p>{{quickstart15}}</p>
+  </div>
+  <img src="assets/notepad/generate.webp" width="600" height="400" alt="{{quickstart04}}">
+</div>
+<div class="agent-prompt"><blockquote>{{installation15}}</blockquote></div>
+<p>{{quickstart16}}</p>
+<div class="pad-demo" id="first-note">
+  <div class="pad-head"><label for="first-text">{{quickstart44}}</label><span>{{quickstart45}}</span><button class="clear" type="button" id="sample-note">{{quickstart46}}</button></div>
+  <textarea id="first-text" rows="2" placeholder="{{quickstart05}}" autocomplete="off"></textarea>
+  <div class="pad-bar"><output role="status">{{quickstart47}}</output><button class="button" type="button" data-reopen>{{quickstart48}}</button></div>
+</div>
+<p>{{quickstart17}}</p>
+</section>
+
+<section id="evolve">
+<div class="sketch-step">
+  <div><div class="tag">{{quickstart49}}</div>
+    <h2>{{quickstart18}}</h2>
+    <p>{{quickstart19}}</p>
+  </div>
+  <img src="assets/notepad/save.webp" width="600" height="400" alt="{{quickstart06}}">
+</div>
+<div class="agent-prompt"><blockquote>{{quickstart20}}</blockquote></div>
+<p>{{quickstart21}}</p>
+<div class="pad-demo" id="saved-note">
+  <div class="pad-head"><label for="saved-text">{{quickstart50}}</label><button class="clear" type="button" data-reset>{{quickstart51}}</button></div>
+  <textarea id="saved-text" rows="2" autocomplete="off">{{quickstart52}}</textarea>
+  <div class="pad-bar"><output role="status">{{quickstart53}}</output><button class="button" type="button" data-save>{{quickstart54}}</button><button class="capture" type="button" data-reopen>{{quickstart48}}</button></div>
+</div>
+<p>{{quickstart22}}</p>
+</section>
+
+<section id="compare">
+<div class="sketch-step">
+  <div><div class="tag">{{quickstart55}}</div>
+    <h2>{{quickstart23}}</h2>
+    <p>{{quickstart24}}</p>
+  </div>
+  <img src="assets/notepad/compare.webp" width="600" height="400" alt="{{quickstart07}}">
+</div>
+<div class="agent-prompt"><blockquote>{{quickstart25}}</blockquote></div>
+<p>{{quickstart26}}</p>
+<div class="pad-comparison" id="pair-notes">
+  <div class="pair">
+    <div class="pad-demo" id="manual-note">
+      <div class="pad-head"><label for="manual-text">{{quickstart38}}</label><button type="button" class="button" data-save>{{quickstart54}}</button></div>
+      <textarea id="manual-text" rows="2" autocomplete="off"></textarea>
+      <div class="pad-bar"><span data-stored></span></div>
+    </div>
+    <div class="pad-demo" id="auto-note">
+      <div class="pad-head"><label for="auto-text">{{quickstart39}}</label><span>{{quickstart56}}</span></div>
+      <textarea id="auto-text" rows="2" autocomplete="off"></textarea>
+      <div class="pad-bar"><span data-stored></span></div>
+    </div>
+  </div>
+  <div class="pad-tools"><button class="capture" type="button" id="reschedule">{{quickstart57}}</button><button class="button" type="button" id="reopen-pair">{{quickstart58}}</button><button class="clear" type="button" data-reset>{{quickstart51}}</button></div>
+  <output role="status">{{quickstart59}}</output>
+</div>
+<p>{{quickstart27}}</p>
+</section>
+
+<section id="capture">
+<div class="sketch-step">
+  <div><div class="tag">{{quickstart60}}</div>
+    <h2>{{quickstart28}}</h2>
+    <p>{{quickstart29}}</p>
+  </div>
+  <img src="assets/notepad/capture.webp" width="600" height="400" alt="{{quickstart08}}">
+</div>
+<div class="pad-choices" role="group" aria-label="{{quickstart09}}">
+  <button class="capture" type="button" data-policy="manual" aria-pressed="false">{{quickstart38}}</button>
+  <button class="capture" type="button" data-policy="auto" aria-pressed="true">{{quickstart39}}</button>
+  <button class="capture" type="button" data-policy="open" aria-pressed="false">{{quickstart61}}</button>
+</div>
+<p>{{quickstart30}}</p>
+<div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
+<p>{{quickstart31}}</p>
+<div class="code"><div>{{quickstart62}}<button data-copy>{{installation22}}</button></div><pre id="chosen"></pre></div>
+</section>
+
+<section id="verify">
+<div class="sketch-step">
+  <div><div class="tag">{{quickstart63}}</div>
+    <h2>{{quickstart32}}</h2>
+    <p>{{quickstart33}}</p>
+  </div>
+  <img src="assets/notepad/verify.webp" width="600" height="400" alt="{{quickstart10}}">
+</div>
+<div class="agent-prompt"><blockquote>{{quickstart34}}</blockquote></div>
+<p>{{quickstart35}}</p>
+<div id="checks" aria-live="polite">
+  <table class="reference-grid">
+    <thead><tr><th scope="col">{{quickstart36}}</th><th scope="col">{{quickstart37}}</th><th scope="col">{{quickstart38}}</th><th scope="col">{{quickstart39}}</th></tr></thead>
+    <tbody id="test-rows"></tbody>
+  </table>
+  <p id="note-verdict"></p>
+</div>
+<p>{{quickstart40}}</p>
+<p>{{quickstart41}}</p>
+</section>
+</article>
+<!-- pager --><!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="assets/LICENSE.txt">MIT License</a><a href="#main">{{nav18}}</a></div></footer>
+</body>
+</html>

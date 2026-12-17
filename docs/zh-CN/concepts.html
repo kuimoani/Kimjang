@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Concepts · Kimjang</title>
+<meta name="description" content="在利用 AI 进行构建的过程中，了解相关要求，将这些要求记录到 YAML 文件中，并测试多种实现方式。">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<script defer src="assets/common.js"></script>
+
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/concepts.html">
+<link rel="alternate" hreflang="ko" href="../ko/concepts.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/concepts.html">
+<link rel="alternate" hreflang="ja" href="../ja/concepts.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/concepts.html">
+<link rel="alternate" hreflang="es" href="../es/concepts.html">
+<link rel="alternate" hreflang="ru" href="../ru/concepts.html">
+<link rel="alternate" hreflang="fr" href="../fr/concepts.html">
+<link rel="alternate" hreflang="de" href="../de/concepts.html">
+<link rel="alternate" hreflang="x-default" href="../en/concepts.html">
+</head>
+<body>
+<a href="#article" class="skip">跳到正文</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang 规范 v0.1">v0.1</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/concepts.html">English</option><option value="ko" lang="ko" data-page="../ko/concepts.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/concepts.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/concepts.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/concepts.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/concepts.html">Español</option><option value="ru" lang="ru" data-page="../ru/concepts.html">Русский</option><option value="fr" lang="fr" data-page="../fr/concepts.html">Français</option><option value="de" lang="de" data-page="../de/concepts.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="文档目录">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="#context">AI 编程与规范的作用</a>
+<a href="#iteration">增量开发与反馈</a>
+<a href="#markdown-and-yaml">Markdown 与 YAML</a>
+<a href="#maturity">规范成熟度与实现验证</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">全部示例</a>
+<a href="tasks.html">今日待办</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">像素画板</a>
+<a href="grove.html">幼苗生存战</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">在 outputs/ 中管理版本</a>
+<a href="guides.html#compare">比较多个版本</a>
+<a href="guides.html#existing">在现有项目中使用 Kimjang</a>
+<a href="guides.html#handoff">在新对话中继续开发</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">project.yml 的结构</a>
+<a href="spec.html#maturity">各功能的规范成熟度</a>
+<a href="spec.html#yaml-fields">YAML 字段说明</a>
+<a href="spec.html#files">拆分和引用文件</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="manuscript">
+<h1 class="visually-hidden">Kimjang 的工作原理</h1>
+<section class="unit" id="context" data-toc="AI 编程与规范的作用">
+<div class="locator"><span>01</span> AI 编程与规范的作用</div>
+<h2>为什么每次开始新对话都要重复说明需求？</h2>
+<div class="prose">
+<p>新对话里，AI 读代码就能知道程序如何运行。但仅凭代码，很难判断哪些行为是团队决定保留的，哪些只是一次尝试。</p>
+<p>即使采用<a target="_blank" rel="noopener noreferrer" href="https://github.com/github/spec-kit/blob/main/spec-driven.md">规范驱动开发（SDD）</a>，如果计划和功能文档不一致、最终决定只留在对话中，人和 AI 仍然很难判断该以什么为准。</p>
+<p id="source">Kimjang 按功能将约定的行为记录在 <code>project.yml</code> 中。这份 YAML 规范是需求的<a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Single_source_of_truth">唯一事实来源（SSOT）</a>。</p>
+<figure><img src="assets/requirements.svg" width="800" height="270" alt="将对话和设计文档中确定的需求写入 project.yml。A 和 B 都要通过相同的测试。"></figure>
+<h3>代码是消耗品</h3>
+<p>把行为和验收条件写进规范，即使重写全部代码也能运行相同的测试。<a href="outputs.html">把多个实现分别放在 <code>outputs/</code> 下</a>，就可以从任意一个版本继续开发。</p>
+</div></section>
+
+<section class="unit" id="iteration" data-toc="增量开发与反馈">
+<div class="locator"><span>02</span> 增量开发与反馈</div>
+<h2>有些要求，只有通过实际使用才能显现出来。</h2>
+<div class="prose">
+<p>假设你让 AI 为团队聊天工具做一个输入框。快速回复时，按 Enter 发送很方便。可写会议记录时，第一行就被误发出去了。这时你可能更希望按 Enter 能换行。</p>
+<blockquote>实现本身也是发现需求的手段。</blockquote>
+<p>因此 Kimjang 采用<a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Iterative_and_incremental_development">增量开发</a>。先把想要的功能做出来，试用后再按需改进。初版够用就可以停下来。</p>
+<figure><img src="assets/cycle.svg" width="680" height="336" alt="用 Generate 生成多个版本，试用并测试。用 Evolve 改进其中一个版本，用 Capture 记录要保留的行为。"></figure>
+<h3 id="workflow">只改这个版本，还是让以后的版本都遵守这条规则？</h3>
+<table><thead><tr><th scope="col">操作</th><th scope="col">改进聊天输入框</th></tr></thead><tbody>
+<tr><td>Generate</td><td>比较两个版本。A 按 Enter 发送，B 按 Enter 换行。</td></tr>
+<tr><td>Evolve</td><td>保留 B，再做一个只放大发送按钮的 B.1。</td></tr>
+<tr><td>Capture</td><td>如果只决定保留换行行为，就只记录这条规则。放大发送按钮仍然只是 B.1 的设计。</td></tr>
+</tbody></table>
+<p id="decisions">如果不同选择会改变使用方式，使用 <a href="installation.html#skills">Kimjang Skill</a> 的 AI 会先问你。试用后如果还不确定哪些行为应保留，它会再确认一次。</p>
+<blockquote class="talk"><p><strong>你</strong> B.1 用起来更舒服。</p><p><strong>AI</strong> 以后也要保留按 Enter 换行和加大的发送按钮吗？</p><p><strong>你</strong> Enter 就用来换行，只有点击发送按钮才能发送。按钮大小以后再定。</p></blockquote>
+<p>如果你已经明确知道自己想要什么，那么代理会直接记录下来。</p>
+</div></section>
+
+<section class="unit" id="markdown-and-yaml" data-toc="Markdown 与 YAML">
+<div class="locator"><span>03</span> Markdown 与 YAML</div>
+<h2>为什么要用 YAML来编写需求描述呢？</h2>
+<div class="prose">
+<p>“使 Enter 键能插入换行符”这个说明已经足够清晰了。但是，面对如此多的功能，代理程序和工具要如何找到每个功能的规则以及测试条件呢？</p>
+<div class="pair samples">
+<div class="code"><div>Markdown</div><pre>## Compose a message
+
+Enter starts a new line.
+Only the Send button sends a message.
+
+Type “Hi” and press Enter.
+
+- The field has two lines.
+- No messages are sent.</pre></div>
+<div class="code"><div>YAML · project.yml<button data-copy>复制</button></div><pre>features:
+  - name: Compose a message
+    rules:
+      - Enter starts a new line.
+      - Only the Send button sends a message.
+    examples:
+      - input:
+          text: Hi
+          key: Enter
+        expected:
+          lines: 2
+          sent: 0</pre></div>
+</div>
+<p>人可以根据 Markdown 的标题和上下文区分规则与示例。Kimjang 用 YAML 的 <code>rules</code> 和 <code>examples</code> 字段区分两者。即使改写或调整顺序，AI 和工具仍能按字段名查找。</p>
+<a class="link" href="spec.html#yaml-fields">请参阅 YAML 字段参考 →</a>
+</div></section>
+
+<section class="unit" id="maturity" data-toc="规范成熟度与实现验证">
+<div class="locator"><span>04</span> 规范成熟度与实现验证</div>
+<h2>规范写得清楚，就能保证实现正确吗？</h2>
+<div class="prose">
+<p>聊天框的换行方式已经确定，通知的发送时机还在讨论。<strong>规范成熟度</strong>反映每个功能定义得有多具体。</p>
+<p>Kimjang Skill包含<a href="tools.html#lint"><code>kjlint</code></a>。它负责检查YAML结构，并根据规则、案例和示例来判定其成熟度，将其分为三个等级之一。</p>
+<table><thead><tr><th scope="col">Level</th><th scope="col">判定标准</th><th scope="col">编写消息</th></tr></thead><tbody>
+<tr><td>Level 0</td><td>目前还没有任何规则。</td><td>在聊天框中输入一条消息。</td></tr>
+<tr><td>Level 1</td><td>已有规则，缺少完整场景或输入输出示例。</td><td>按 Enter 换行，只有点击发送按钮才能发送消息。</td></tr>
+<tr><td>Level 2</td><td>有规则和至少一个完整场景或输入输出示例。</td><td>输入“Hi”，然后按 Enter 键。此时会出现一条新行，但没有任何消息被发送出去。</td></tr>
+</tbody></table>
+<p><strong>任何阶段都可以开始实现。</strong> 即使是 Level 0，只要结构正确就能通过默认检查。需要时再为<a href="kjlint.html">单个功能设定目标</a>。</p>
+<h3 id="verification">测试每个版本的运作情况</h3>
+<p>在两个聊天框中分别输入“Hi”，按 Enter，检查是否按规则换行。</p>
+<table><thead><tr><th scope="col">预期的行为</th><th scope="col">A · Enter 发送</th><th scope="col">B · Enter 换行</th></tr></thead><tbody>
+<tr><td>光标移动到第二行。</td><td><b class="fail">FAIL</b> · 输入框为空</td><td><b class="pass">PASS</b> · 第二行</td></tr>
+<tr><td>没有发送任何消息。</td><td><b class="fail">FAIL</b> · 发送 1 条</td><td><b class="pass">PASS</b> · 发送 0 条</td></tr>
+</tbody></table>
+<p>在实施过程中，该代理会修复规则违反的情况，并重新运行测试。而当只需要进行验证时，它会保持代码和规格说明不变。对于那些无法运行的检查项，它会标记为“<code>NOT TESTED</code>”，并解释原因。</p>
+<p>新对话里的 AI 也会读取同一份规范。你不必每次都重新解释 Enter 键的行为。</p>
+</div></section>
+</article>
+<!-- pager -->
+<div class="next"><a href="quickstart.html">← Quickstart</a><a href="examples.html">全部示例 →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">返回顶部 ↑</a></div></footer>
+</body>
+</html>

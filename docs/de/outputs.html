@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Versionen in outputs/ · Kimjang</title>
+<meta name="description" content="Erstellen Sie unter outputs/ mehrere Varianten eines Timers und entwickeln Sie eine beliebige Version weiter.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/outputs.html">
+<link rel="alternate" hreflang="ko" href="../ko/outputs.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/outputs.html">
+<link rel="alternate" hreflang="ja" href="../ja/outputs.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/outputs.html">
+<link rel="alternate" hreflang="es" href="../es/outputs.html">
+<link rel="alternate" hreflang="ru" href="../ru/outputs.html">
+<link rel="alternate" hreflang="fr" href="../fr/outputs.html">
+<link rel="alternate" hreflang="de" href="../de/outputs.html">
+<link rel="alternate" hreflang="x-default" href="../en/outputs.html">
+</head>
+<body>
+<a href="#article" class="skip">Zum Inhalt</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang-Spezifikation v0.1">v0.1</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/outputs.html">English</option><option value="ko" lang="ko" data-page="../ko/outputs.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/outputs.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/outputs.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/outputs.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/outputs.html">Español</option><option value="ru" lang="ru" data-page="../ru/outputs.html">Русский</option><option value="fr" lang="fr" data-page="../fr/outputs.html">Français</option><option value="de" lang="de" data-page="../de/outputs.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Inhalt">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">KI und Spezifikation</a>
+<a href="concepts.html#iteration">Inkrementelle Entwicklung</a>
+<a href="concepts.html#markdown-and-yaml">Markdown und YAML</a>
+<a href="concepts.html#maturity">Reifegrad und Prüfung</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">Alle Beispiele</a>
+<a href="tasks.html">Heutige Aufgaben</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Pixeleditor</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html" aria-current="page">Versionen in outputs/</a>
+<a href="guides.html#compare">Versionen vergleichen</a>
+<a href="guides.html#existing">In bestehenden Projekten</a>
+<a href="guides.html#handoff">Im neuen Chat fortfahren</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Aufbau von project.yml</a>
+<a href="spec.html#maturity">Reifegrad pro Funktion</a>
+<a href="spec.html#yaml-fields">YAML-Felder</a>
+<a href="spec.html#files">Dateien und Verweise</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay">
+<div class="intro"><h1>Versionen in outputs/</h1>
+<p>Überschreibt der Agent bei jeder Änderung die App, lässt sich die Variante von gestern kaum wiederherstellen. Verwenden Sie eine gemeinsame <code>project.yml</code> und speichern Sie jede Version separat unter <code>outputs/</code>. So können Sie Varianten nebeneinander ausprobieren oder eine ältere weiterentwickeln.</p></div>
+<section><h2>Erstelle zwei Versionen eines Timers.</h2>
+<p>Für einen fünfminütigen Vortrag brauchen Sie einen Countdown, der bei null stoppt. Reichen Ziffern oder hilft ein Balken, der die verbleibende Zeit anzeigt? Probieren Sie beides aus.</p>
+<p>Rufen Sie den <a href="installation.html#skills">Kimjang Skill</a> auf und geben Sie die Speicherorte an.</p>
+<div class="agent-prompt"><blockquote>Baue zwei Browser-Timer, die von 05:00 bis 00:00 zählen und dort stoppen. Lege A nur mit Ziffern unter outputs/001-digits/ und B mit einem Balken für die Restzeit unter den Ziffern unter outputs/002-bar/ ab. Beide sollen sich per index.html öffnen lassen.</blockquote></div>
+<p>Öffnen Sie jede <code>index.html</code> in einem eigenen Fenster. Beide Timer müssen gleich lange laufen. Ob der Balken nötig ist, bleibt offen.</p>
+</section>
+<section id="branches"><h2>Entwickeln Sie Ihre Version aus der Version, die Ihnen gefällt.</h2>
+<p>Die Anzeige von B ist während eines Vortrags leicht zu lesen – doch die Zahlen sind aus der Ferne schwer zu erkennen. Versuchen Sie, mit größeren Zahlen und einem höheren Kontrast zu arbeiten.</p>
+<div class="agent-prompt"><blockquote>Erstelle aus outputs/002-bar/ zwei Varianten in outputs/. Vergrößere bei 003-bar-large nur die Ziffern und verdunkle bei 004-bar-dark nur den Hintergrund. Behalte 001 und 002.</blockquote></div>
+<p>Jetzt gibt es vier Versionen. Sie können auch von 001 aus eine andere Idee ausprobieren. So kommen schnell Dutzende von Versionen zusammen.</p>
+<figure class="output-tree">
+<figcaption><strong>timer/</strong><span>Beispiel für den Zeitraum im Präsentationsbereich</span></figcaption>
+<ul>
+<li class="file"><code>project.yml</code><span>Vereinbarte Anforderungen</span></li>
+<li class="directory"><code>outputs/</code><span>Jede Dateiordner enthält einen eigenständigen Timer.</span>
+<ul>
+<li><code>001-digits/</code><span><b>A</b> Zeigen Sie die verbleibende Zeit in Zahlen an.</span></li>
+<li><code>002-bar/</code><span><b>B</b> Fügen Sie unter den Zahlen eine Bar hinzu.</span></li>
+<li><code>003-bar-large/</code><span><b>Aus 002</b> Erweitern Sie nur die Ziffern.</span></li>
+<li><code>004-bar-dark/</code><span><b>Aus 002</b> Bereiten Sie nur den Hintergrund dunkel.</span></li>
+<li><code>005-digits-keys/</code><span><b>Aus 001</b> Fügen Sie auch Kurzwahlen hinzu.</span></li>
+<li><code>006-digits-bell/</code><span><b>Aus 001</b> Fügen Sie ein Endgeräusch hinzu.</span></li>
+<li class="omitted"><code>⋮</code><span>Die Zahlen von 007 bis 039 wurden weggelassen.</span></li>
+<li><code>040-bar-keys/</code><span><b>Aus 003</b> Halten Sie große Ziffern und fügen Sie Kurzanleitungen hinzu.</span></li>
+</ul></li></ul>
+</figure>
+<p>Die Ordnernamen folgen hier dem Muster <code>sequence-display-change</code>. Die zuletzt erstellte Version <code>040-bar-keys</code> geht auf <code>003-bar-large</code> zurück. <strong>Wählen Sie Namen und Anzahl der Versionen passend zu Ihrem Projekt.</strong></p>
+</section>
+<section><h2>Was wird in die Spezifikation eingefügt, nachdem Sie eine Version ausgewählt haben?</h2>
+<p>Sie möchten mit 003 weiterarbeiten, den Balken künftig beibehalten und weiter mit der Zifferngröße experimentieren.</p>
+<div class="agent-prompt"><blockquote>Arbeite in outputs/003-bar-large/ weiter. Zeige künftig den Balken unter den Ziffern. Die Größe möchte ich nur hier weiter ändern.</blockquote></div>
+<p>Der Agent hält die Regel zum Balken in <code>project.yml</code> fest. Bisherige Versionen bleiben unverändert. Eine neue Variante auf Basis von 001 braucht jetzt einen Balken, um die aktuelle Spezifikation zu erfüllen.</p>
+<a class="link" href="concepts.html#workflow">Eine Version entwickeln oder eine gemeinsame Regel erfassen →</a></section>
+</article>
+<!-- pager -->
+<div class="next"><a href="grove.html">← Sprout Guard</a><a href="guides.html">Guides →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Nach oben ↑</a></div></footer>
+</body>
+</html>

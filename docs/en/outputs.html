@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Managing versions in outputs/ · Kimjang</title>
+<meta name="description" content="Build several timers, keep them under outputs/ and continue from any version.">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/outputs.html">
+<link rel="alternate" hreflang="ko" href="../ko/outputs.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/outputs.html">
+<link rel="alternate" hreflang="ja" href="../ja/outputs.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/outputs.html">
+<link rel="alternate" hreflang="es" href="../es/outputs.html">
+<link rel="alternate" hreflang="ru" href="../ru/outputs.html">
+<link rel="alternate" hreflang="fr" href="../fr/outputs.html">
+<link rel="alternate" hreflang="de" href="../de/outputs.html">
+<link rel="alternate" hreflang="x-default" href="../en/outputs.html">
+</head>
+<body>
+<a href="#article" class="skip">Skip to content</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang specification v0.1">v0.1</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="../en/outputs.html" selected>English</option><option value="ko" lang="ko" data-page="../ko/outputs.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/outputs.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/outputs.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/outputs.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/outputs.html">Español</option><option value="ru" lang="ru" data-page="../ru/outputs.html">Русский</option><option value="fr" lang="fr" data-page="../fr/outputs.html">Français</option><option value="de" lang="de" data-page="../de/outputs.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Documentation contents">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI coding and specifications</a>
+<a href="concepts.html#iteration">Incremental development and feedback</a>
+<a href="concepts.html#markdown-and-yaml">Markdown and YAML</a>
+<a href="concepts.html#maturity">Maturity and verification</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">All examples</a>
+<a href="tasks.html">Today&#x27;s tasks</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">Pixel Paint</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html" aria-current="page">Managing versions in outputs/</a>
+<a href="guides.html#compare">Compare versions</a>
+<a href="guides.html#existing">Adopt Kimjang in an existing project</a>
+<a href="guides.html#handoff">Continue in a new chat</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Structure of project.yml</a>
+<a href="spec.html#maturity">Maturity by feature</a>
+<a href="spec.html#yaml-fields">YAML field reference</a>
+<a href="spec.html#files">Split and reference files</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay">
+<div class="intro"><h1>Managing versions in outputs/</h1>
+<p>If your agent overwrites the app every time, it’s hard to revisit a behavior you liked yesterday. Share one <code>project.yml</code> and store each build separately in <code>outputs/</code>. Then you can run builds side by side or start again from an older one.</p></div>
+<section><h2>Build two versions of one timer</h2>
+<p>You need a countdown for a five-minute talk. It must stop at zero. Should it show just digits or a shrinking bar as well? Try both before deciding.</p>
+<p>Invoke the <a href="installation.html#skills">Kimjang Skill</a> and tell it where to put each version.</p>
+<div class="agent-prompt"><blockquote>Build two five-minute presentation timers for the browser. Start at 05:00 and stop at 00:00. Put A with digits only in outputs/001-digits/ and B with a bar below the digits showing time left in outputs/002-bar/. Make each open from index.html.</blockquote></div>
+<p>Open each <code>index.html</code> in a separate window. Both timers must run for the same duration. We haven’t decided whether the bar is essential.</p>
+</section>
+<section id="branches"><h2>Branch from the version you like</h2>
+<p>B’s bar is easy to glance at during a talk, but the digits are hard to read at a distance. Keep B and test larger digits and higher contrast separately.</p>
+<div class="agent-prompt"><blockquote>Make two more versions from outputs/002-bar/. Only enlarge the digits in 003-bar-large. Only darken the background in 004-bar-dark. Put both under outputs/ and keep 001 and 002.</blockquote></div>
+<p>Now we have four versions. We can also try something different from 001. Repeat this process and the folder can grow to dozens of builds.</p>
+<figure class="output-tree">
+<figcaption><strong>timer/</strong><span>Example presentation timer workspace</span></figcaption>
+<ul>
+<li class="file"><code>project.yml</code><span>Agreed requirements</span></li>
+<li class="directory"><code>outputs/</code><span>Each folder contains a standalone timer.</span>
+<ul>
+<li><code>001-digits/</code><span><b>A</b> Show time left in digits.</span></li>
+<li><code>002-bar/</code><span><b>B</b> Add a bar below the digits.</span></li>
+<li><code>003-bar-large/</code><span><b>From 002</b> Enlarge digits only.</span></li>
+<li><code>004-bar-dark/</code><span><b>From 002</b> Darken the background only.</span></li>
+<li><code>005-digits-keys/</code><span><b>From 001</b> Add keyboard shortcuts.</span></li>
+<li><code>006-digits-bell/</code><span><b>From 001</b> Add an end sound.</span></li>
+<li class="omitted"><code>⋮</code><span>007 through 039 omitted</span></li>
+<li><code>040-bar-keys/</code><span><b>From 003</b> Keep large digits and add shortcuts.</span></li>
+</ul></li></ul>
+</figure>
+<p>Here we use <code>sequence-display-change</code> for folder names. We created <code>040-bar-keys</code> last, but it branches from <code>003-bar-large</code>. <strong>Choose names and version counts that suit your project.</strong></p>
+</section>
+<section><h2>What goes into the specification after you pick a version?</h2>
+<p>Suppose you want to continue from 003, keep the bar in future builds and keep experimenting with digit size.</p>
+<div class="agent-prompt"><blockquote>Work in outputs/003-bar-large/ now. Always show a bar under the digits for the time left. I’ll keep adjusting the digit size just in this version.</blockquote></div>
+<p>The agent records the bar rule in <code>project.yml</code>. Previous builds stay intact. A new version based on 001 will now need a bar to meet the current specification.</p>
+<a class="link" href="concepts.html#workflow">Evolve one version or Capture a shared rule →</a></section>
+</article>
+<!-- pager -->
+<div class="next"><a href="grove.html">← Sprout Guard</a><a href="guides.html">Guides →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

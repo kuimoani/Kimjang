@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Flappy Cat · Kimjang</title>
+<meta name="description" content="{{sky01}}">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/examples.css">
+<link rel="stylesheet" href="assets/book.css">
+<link rel="stylesheet" href="assets/edition.css">
+<script defer src="assets/common.js"></script>
+<script defer src="assets/walk.js"></script>
+<script defer src="assets/sky.js"></script>
+<link rel="stylesheet" href="assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="assets/documentation.css">
+</head>
+<body>
+<a href="#article" class="skip">{{nav17}}</a>
+<!-- header --><!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu --><!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay" id="sky"><div class="intro"><div class="tag">{{examples17}}</div><h1>Flappy Cat</h1><p>{{sky03}}</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>{{installation02}}</h2>
+<p>{{tasks03}}</p>
+<p>{{tasks04}}</p>
+</section>
+<section data-index="0"><div class="tag">{{quickstart43}}</div><h2>{{sky04}}</h2><p>{{sky05}}</p><div class="agent-prompt">
+<blockquote>{{sky06}}</blockquote>
+</div>
+<p>{{sky07}}</p><div class="studio"><div class="build surface" data-variant="0"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="{{sky02}}"></canvas><div class="controls between"><button data-part="start" class="button">{{sky26}}</button><button data-part="pause" class="clear">{{sky27}}</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>{{sky28}}</b><br>{{sky29}}</div></div>
+<p>{{sky08}}</p><div class="code" id="first-spec"><div>{{tasks31}}<button data-copy>{{installation22}}</button></div><pre id="base"><!-- example:sky --></pre></div>
+</section><section data-index="1"><div class="tag">{{tasks32}}</div><h2>{{sky09}}</h2><p>{{sky10}}</p><div class="agent-prompt">
+<blockquote>{{sky11}}</blockquote>
+</div>
+
+<p>{{sky12}}</p><div class="studio"><div class="build surface" data-variant="0"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="{{sky02}}"></canvas><div class="controls between"><button data-part="start" class="button">{{sky26}}</button><button data-part="pause" class="clear">{{sky27}}</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>{{sky28}}</b><br>{{sky30}}</div></div></section><section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>{{sky13}}</h2><p>{{sky14}}</p><div class="agent-prompt">
+<blockquote>{{sky15}}</blockquote>
+</div>
+
+<p>{{sky16}}</p><div class="studio pair"><div class="build surface" data-variant="0"><h4>{{sky17}}</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="{{sky02}}"></canvas><div class="controls between"><button data-part="start" class="button">{{sky26}}</button><button data-part="pause" class="clear">{{sky27}}</button><b data-part="score" aria-live="polite"></b></div></div><div class="build surface" data-variant="1"><h4>{{sky18}}</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="{{sky02}}"></canvas><div class="controls between"><button data-part="start" class="button">{{sky26}}</button><button data-part="pause" class="clear">{{sky27}}</button><b data-part="score" aria-live="polite"></b></div></div></div><div class="review"><b>{{sky28}}</b><br>{{sky31}}</div></section><section data-index="3"><div class="tag">{{quickstart60}}</div><h2>{{sky19}}</h2>
+<p>{{sky20}}</p>
+<p>{{sky21}}</p>
+<div class="actions"><button class="capture" data-choice="0">{{sky17}}</button><button class="capture" data-choice="1">{{sky18}}</button><button class="clear" data-choice="-1">{{quickstart61}}</button></div>
+<div class="agent-prompt"><blockquote id="decision-request"></blockquote></div>
+<p>{{sky22}}</p>
+<div id="check" class="velocity-check">
+<div class="regression"><h3>{{sky23}}</h3>
+<p>{{sky24}}</p><label for="fall">{{sky32}}　<b data-part="speed"></b></label><input id="fall" data-part="fall" type="range" min="0" max="250" step="5" value="100">
+<output data-part="testResult" aria-live="polite"></output></div>
+<figure class="velocity-plot" data-part="plot">
+<figcaption><span class="set-speed">{{sky33}}</span><span class="add-speed">{{sky34}}</span></figcaption>
+<svg viewBox="0 0 416 250" role="img" aria-labelledby="v-title v-desc">
+<title id="v-title">{{sky35}}</title>
+<desc id="v-desc">{{sky36}}</desc>
+<text x="6" y="17">{{sky37}}</text>
+<path d="M48 48H392 M48 94H392 M48 186H392" stroke="#d7ded3" fill="none"/>
+<path d="M48 25V186 M48 140H392" stroke="#83988a" fill="none"/>
+<g text-anchor="end"><text x="39" y="53">200</text><text x="39" y="99">100</text><text x="39" y="145">0</text><text x="39" y="191">−100</text></g>
+<g text-anchor="middle"><text x="48" y="210">0</text><text x="116.8" y="210">50</text><text x="185.6" y="210">100</text><text x="254.4" y="210">150</text><text x="323.2" y="210">200</text><text x="392" y="210">250</text><text x="220" y="239">{{sky32}}</text></g>
+<path data-part="cursor" stroke="#728a7d" stroke-dasharray="3 3"/>
+<path data-part="setLine" stroke="#157050" stroke-width="3.5" fill="none"/>
+<path data-part="addLine" stroke="#bd4d22" stroke-width="3" stroke-dasharray="7 4" fill="none"/>
+<circle data-part="setMarker" r="6" fill="#157050" stroke="#fff" stroke-width="1.5"/>
+<circle data-part="addMarker" r="4.5" fill="#fff9f3" stroke="#bd4d22" stroke-width="2.5"/>
+</svg></figure></div>
+<p>{{sky25}}</p>
+<div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>{{installation22}}</button></div><pre id="updated"></pre></div></section></article>
+<!-- pager --><!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="assets/LICENSE.txt">MIT License</a><a href="#main">{{nav18}}</a></div></footer>
+</body>
+</html>

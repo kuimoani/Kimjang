@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>交互式示例 · Kimjang</title>
+<meta name="description" content="在四个项目中尝试使用 Kimjang。从待办事项列表到生存游戏，都有应用。">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<script defer src="assets/common.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/examples.html">
+<link rel="alternate" hreflang="ko" href="../ko/examples.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/examples.html">
+<link rel="alternate" hreflang="ja" href="../ja/examples.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/examples.html">
+<link rel="alternate" hreflang="es" href="../es/examples.html">
+<link rel="alternate" hreflang="ru" href="../ru/examples.html">
+<link rel="alternate" hreflang="fr" href="../fr/examples.html">
+<link rel="alternate" hreflang="de" href="../de/examples.html">
+<link rel="alternate" hreflang="x-default" href="../en/examples.html">
+</head>
+<body>
+<a href="#article" class="skip">跳到正文</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang 规范 v0.1">v0.1</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/examples.html">English</option><option value="ko" lang="ko" data-page="../ko/examples.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/examples.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/examples.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/examples.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/examples.html">Español</option><option value="ru" lang="ru" data-page="../ru/examples.html">Русский</option><option value="fr" lang="fr" data-page="../fr/examples.html">Français</option><option value="de" lang="de" data-page="../de/examples.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="文档目录">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI 编程与规范的作用</a>
+<a href="concepts.html#iteration">增量开发与反馈</a>
+<a href="concepts.html#markdown-and-yaml">Markdown 与 YAML</a>
+<a href="concepts.html#maturity">规范成熟度与实现验证</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html" aria-current="page">全部示例</a>
+<a href="tasks.html">今日待办</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">像素画板</a>
+<a href="grove.html">幼苗生存战</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">在 outputs/ 中管理版本</a>
+<a href="guides.html#compare">比较多个版本</a>
+<a href="guides.html#existing">在现有项目中使用 Kimjang</a>
+<a href="guides.html#handoff">在新对话中继续开发</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">project.yml 的结构</a>
+<a href="spec.html#maturity">各功能的规范成熟度</a>
+<a href="spec.html#yaml-fields">YAML 字段说明</a>
+<a href="spec.html#files">拆分和引用文件</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<div class="examples-hub">
+<div class="intro overview"><div><h1>通过四个示例学习 Kimjang</h1>
+<p>有两种实现方式都可以正常工作。那么，该如何选择呢？可以尝试这两种方式，然后将那些重要的差异转化为规则和测试。</p>
+<p class="note">从“今日待办”开始吧。四个示例都可以直接在页面里试用。想亲手开发，请先安装 <a href="installation.html#skills">Kimjang Skill</a>。</p></div><img src="../assets/iteration.png" width="360" height="240" alt="从同一个规范中构建两个版本，改进你最喜欢的版本，并记录你选择的版本的行为表现。"></div>
+<div class="pair discover course">
+<a class="card" href="tasks.html"><div class="art list-art"><img src="../assets/choices.svg" alt="两个列表，其中一些项目被选中了，且这些项目的位置各不相同。"></div><div class="copy"><div class="tag">01　入门</div><h2>今日待办</h2><p>那些已完成的任务应该保持原样，还是应该移动到底部呢？看看单一排序规则是如何改变哪些版本能够通过的。</p><span class="link">选择任务排序方式 →</span></div></a>
+<a class="card" href="sky.html"><div class="art"><img src="../assets/flappy-cat.png" alt="有翅膀的猫"></div><div class="copy"><div class="tag">02　基础</div><h2>Flappy Cat</h2><p>“再高一点”该怎么测试？试试两种手感，决定猫在下落时被点击后应以多快的速度上升。</p><span class="link">比较上升速度 →</span></div></a>
+<a class="card" href="pixel.html"><div class="art pixel-art"><img src="../assets/pixel.svg" alt="一颗像素草莓和一支铅笔在网格上"></div><div class="copy"><div class="tag">03　应用</div><h2>像素画板</h2><p>画一条线，然后点击“撤销”按钮。有多少单元格应该恢复到原来的颜色呢？将编辑过程以及预期的结果记录下来，作为案例保存起来。</p><span class="link">绘制像素画 →</span></div></a>
+<a class="card" href="grove.html"><div class="art grove-art"><img src="../assets/grove.svg" alt="一株正在冒出新芽的植物，在森林中与阴影作斗争"></div><div class="copy"><div class="tag">04　进阶</div><h2>幼苗生存战</h2><p>提高攻速，还是同时攻击多个敌人？只改变敌人的数量，比较两种强化效果。</p><span class="link">生存 30 秒 →</span></div></a>
+</div></div>
+<!-- pager -->
+<div class="next"><a href="concepts.html">← Concepts</a><a href="tasks.html">今日待办 →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">返回顶部 ↑</a></div></footer>
+</body>
+</html>

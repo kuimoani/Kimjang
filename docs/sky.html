@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>Flappy Cat · Kimjang</title>
+<meta name="description" content="Compare two lift speeds in a game about guiding a flying cat through obstacles, then verify the controls you prefer.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/examples.css">
+<link rel="stylesheet" href="assets/book.css">
+<link rel="stylesheet" href="assets/edition.css">
+<script defer src="assets/common.js"></script>
+<script defer src="assets/walk.js"></script>
+<script defer src="assets/sky.js"></script>
+<link rel="stylesheet" href="assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="assets/documentation.css">
+<link rel="alternate" hreflang="en" href="en/sky.html">
+<link rel="alternate" hreflang="ko" href="ko/sky.html">
+<link rel="alternate" hreflang="zh-CN" href="zh-CN/sky.html">
+<link rel="alternate" hreflang="ja" href="ja/sky.html">
+<link rel="alternate" hreflang="pt-BR" href="pt-BR/sky.html">
+<link rel="alternate" hreflang="es" href="es/sky.html">
+<link rel="alternate" hreflang="ru" href="ru/sky.html">
+<link rel="alternate" hreflang="fr" href="fr/sky.html">
+<link rel="alternate" hreflang="de" href="de/sky.html">
+<link rel="alternate" hreflang="x-default" href="en/sky.html">
+</head>
+<body>
+<a href="#article" class="skip">Skip to content</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang specification v0.1">v0.1</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="en/sky.html" selected>English</option><option value="ko" lang="ko" data-page="ko/sky.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="zh-CN/sky.html">简体中文</option><option value="ja" lang="ja" data-page="ja/sky.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="pt-BR/sky.html">Português (Brasil)</option><option value="es" lang="es" data-page="es/sky.html">Español</option><option value="ru" lang="ru" data-page="ru/sky.html">Русский</option><option value="fr" lang="fr" data-page="fr/sky.html">Français</option><option value="de" lang="de" data-page="de/sky.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="Documentation contents">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI coding and specifications</a>
+<a href="concepts.html#iteration">Incremental development and feedback</a>
+<a href="concepts.html#markdown-and-yaml">Markdown and YAML</a>
+<a href="concepts.html#maturity">Maturity and verification</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">All examples</a>
+<a href="tasks.html">Today&#x27;s tasks</a>
+<a href="sky.html" aria-current="page">Flappy Cat</a>
+<a href="pixel.html">Pixel Paint</a>
+<a href="grove.html">Sprout Guard</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">Managing versions in outputs/</a>
+<a href="guides.html#compare">Compare versions</a>
+<a href="guides.html#existing">Adopt Kimjang in an existing project</a>
+<a href="guides.html#handoff">Continue in a new chat</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">Structure of project.yml</a>
+<a href="spec.html#maturity">Maturity by feature</a>
+<a href="spec.html#yaml-fields">YAML field reference</a>
+<a href="spec.html#files">Split and reference files</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="focus essay" id="sky"><div class="intro"><div class="tag">02　Basic</div><h1>Flappy Cat</h1><p>Let’s build a browser game where you click to fly a cat through gaps. Can an agent reproduce the feel you want from “a little higher”? Play two versions and describe the difference in numbers.</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Install the Kimjang Skill</h2>
+<p>To build along, <a href="installation.html#skills">install the Kimjang Skill</a> for Codex or Claude Code and set up <a href="installation.html#runtime">Node.js or Python</a> for validation. Start a new chat in an empty project and send the prompts in order.</p>
+<p>You can try the examples on this page without installing anything.</p>
+</section>
+<section data-index="0"><div class="tag">01　/　Generate · First build</div><h2>Start with gaps at the same height</h2><p>First, get a feel for how far one tap lifts the cat. Level gaps make it easier to find a rhythm that keeps the cat at that height.</p><div class="agent-prompt">
+<blockquote>Build a browser game where clicking or pressing Space lifts a cat. Put all the gaps at the same height. Give me one point per gap and let me restart from zero after a collision.</blockquote>
+</div>
+<p>Click the game or press Play, then use Space to fly. Check that your next attempt starts at zero.</p><div class="studio"><div class="build surface" data-variant="0"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Click or press Space to fly."></canvas><div class="controls between"><button data-part="start" class="button">Play</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>What we learned</b><br>With level gaps, a steady rhythm works. Will the controls still feel right when the gaps change height?</div></div>
+<p>We’ve recorded scoring and restart rules under <code>Score</code>. For <code>Lift</code>, we’ve only described the controls. We’ll decide on a speed after trying another course.</p><div class="code" id="first-spec"><div>project.yml · Initial specification<button data-copy>Copy</button></div><pre id="base">project: Flappy Cat
+desc: &gt;
+  A single-player game for short sessions in a desktop
+  browser. Guide a flying cat through gaps and pass
+  as many gates as possible before crashing.
+rules:
+  - Play without installation or sign-in.
+  - A collision ends the run. Allow an immediate retry.
+features:
+  - name: Score
+    rules:
+      - Award one point for each gate cleared.
+      - Reset the score to zero on retry.
+    examples:
+      - input: {gates: 3}
+        expected: 3
+  - name: Lift
+    desc: Click the game or press Space to lift the cat.</pre></div>
+</section><section data-index="1"><div class="tag">02　/　Evolve · Refine a version</div><h2>What happens when the gaps change height?</h2><p>Can we reach both high and low gaps with the same controls? Let’s change only the heights and keep the lift speed.</p><div class="agent-prompt">
+<blockquote>Keep the first version and add a course with gaps at different heights. Keep gravity, lift speed and gap width the same.</blockquote>
+</div>
+
+<p>Notice how many quick taps it takes to reach a high gap.</p><div class="studio"><div class="build surface" data-variant="0"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Click or press Space to fly."></canvas><div class="controls between"><button data-part="start" class="button">Play</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>What we learned</b><br>A stronger lift may take fewer taps but make it harder to reach a low gap. Let’s try both before choosing.</div></div></section><section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>Change only the lift speed on the same course</h2><p>If we change the course too, we won’t know whether the layout or the speed helped us get farther. This time we’ll vary only the speed immediately after a tap.</p><div class="agent-prompt">
+<blockquote>Build two versions of the second course. Use a screen height of 380 units. Change only the upward speed after a tap. Set A to 165 units per second and B to 224. Track high scores separately.</blockquote>
+</div>
+
+<p>Both games use a height of 380 units. How many taps does a high gap take? Which version is easier to steer through a low one? Starting one game pauses the other.</p><div class="studio pair"><div class="build surface" data-variant="0"><h4>A · 165 units/s</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Click or press Space to fly."></canvas><div class="controls between"><button data-part="start" class="button">Play</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="build surface" data-variant="1"><h4>B · 224 units/s</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Click or press Space to fly."></canvas><div class="controls between"><button data-part="start" class="button">Play</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div></div><div class="review"><b>What we learned</b><br>In both versions, even a steep fall reverses instantly on a tap. Is a single number enough to reproduce that?</div></section><section data-index="3"><div class="tag">04　/　Capture · Update the specification</div><h2>Record the speed immediately after a tap</h2>
+<p>When the cat is stationary, <strong>setting</strong> its speed to 224 and <strong>adding</strong> 224 give the same result. Tap while the cat is moving and the difference becomes clear.</p>
+<p>In B, tap while falling at 100 units per second. Adding 224 gives <code>−100 + 224 = 124</code>. Setting the speed makes the cat rise at 224 units per second regardless of the fall.</p>
+<div class="actions"><button class="capture" data-choice="0">A · 165 units/s</button><button class="capture" data-choice="1">B · 224 units/s</button><button class="clear" data-choice="-1">Decide later</button></div>
+<div class="agent-prompt"><blockquote id="decision-request"></blockquote></div>
+<p>Move the slider to change the speed of the fall just before a tap. The faster the cat falls, the larger the difference.</p>
+<div id="check" class="velocity-check">
+<div class="regression"><h3>Test a tap during a fall</h3>
+<p>Upward velocity is positive and downward velocity is negative. Values are in units per second.</p><label for="fall">Fall speed before tap　<b data-part="speed"></b></label><input id="fall" data-part="fall" type="range" min="0" max="250" step="5" value="100">
+<output data-part="testResult" aria-live="polite"></output></div>
+<figure class="velocity-plot" data-part="plot">
+<figcaption><span class="set-speed">Set velocity</span><span class="add-speed">Add to velocity</span></figcaption>
+<svg viewBox="0 0 416 250" role="img" aria-labelledby="v-title v-desc">
+<title id="v-title">Fall speed before a tap and velocity immediately after it</title>
+<desc id="v-desc">Setting the velocity always gives the same lift. Adding to it reduces lift by the speed of the fall.</desc>
+<text x="6" y="17">Velocity after tap</text>
+<path d="M48 48H392 M48 94H392 M48 186H392" stroke="#d7ded3" fill="none"/>
+<path d="M48 25V186 M48 140H392" stroke="#83988a" fill="none"/>
+<g text-anchor="end"><text x="39" y="53">200</text><text x="39" y="99">100</text><text x="39" y="145">0</text><text x="39" y="191">−100</text></g>
+<g text-anchor="middle"><text x="48" y="210">0</text><text x="116.8" y="210">50</text><text x="185.6" y="210">100</text><text x="254.4" y="210">150</text><text x="323.2" y="210">200</text><text x="392" y="210">250</text><text x="220" y="239">Fall speed before tap</text></g>
+<path data-part="cursor" stroke="#728a7d" stroke-dasharray="3 3"/>
+<path data-part="setLine" stroke="#157050" stroke-width="3.5" fill="none"/>
+<path data-part="addLine" stroke="#bd4d22" stroke-width="3" stroke-dasharray="7 4" fill="none"/>
+<circle data-part="setMarker" r="6" fill="#157050" stroke="#fff" stroke-width="1.5"/>
+<circle data-part="addMarker" r="4.5" fill="#fff9f3" stroke="#bd4d22" stroke-width="2.5"/>
+</svg></figure></div>
+<p>Record the velocities before and after a tap so the next version feels the same. If an agent switches to adding velocity, the falling case will catch it. Choosing to decide later adds no lift rule or case.</p>
+<div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>Copy</button></div><pre id="updated"></pre></div></section></article>
+<!-- pager -->
+<div class="next"><a href="tasks.html">← Today&#x27;s tasks</a><a href="pixel.html">Pixel Paint →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="assets/LICENSE.txt">MIT License</a><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

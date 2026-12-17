@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1240">
+<title>今日のタスク · Kimjang</title>
+<meta name="description" content="2つのタスクリストを比較してください。どのような順序付けルールを選ぶかを決めて、それがYAMLやテスト結果にどのような影響を与えるかを確認してください。">
+<link rel="icon" href="../assets/mark.svg">
+
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<script defer src="assets/common.js"></script>
+
+<script defer src="assets/trial.js"></script>
+<link rel="stylesheet" href="../assets/tutorial.css">
+<script defer src="assets/tutorial.js"></script>
+<link rel="stylesheet" href="../assets/documentation.css">
+<link rel="alternate" hreflang="en" href="../en/tasks.html">
+<link rel="alternate" hreflang="ko" href="../ko/tasks.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/tasks.html">
+<link rel="alternate" hreflang="ja" href="../ja/tasks.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/tasks.html">
+<link rel="alternate" hreflang="es" href="../es/tasks.html">
+<link rel="alternate" hreflang="ru" href="../ru/tasks.html">
+<link rel="alternate" hreflang="fr" href="../fr/tasks.html">
+<link rel="alternate" hreflang="de" href="../de/tasks.html">
+<link rel="alternate" hreflang="x-default" href="../en/tasks.html">
+</head>
+<body>
+<a href="#article" class="skip">本文に移動</a>
+<!-- header -->
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="spec.html" aria-label="Kimjang 仕様 v0.1">v0.1</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/tasks.html">English</option><option value="ko" lang="ko" data-page="../ko/tasks.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/tasks.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/tasks.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/tasks.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/tasks.html">Español</option><option value="ru" lang="ru" data-page="../ru/tasks.html">Русский</option><option value="fr" lang="fr" data-page="../fr/tasks.html">Français</option><option value="de" lang="de" data-page="../de/tasks.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<!-- /header -->
+<main id="main" class="frame docs-layout">
+<!-- menu -->
+<aside class="doc-menu" aria-label="ドキュメントの目次">
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0ZM12 6v14"/></svg>Getting Started</summary><div>
+<a href="introduction.html">Introduction</a>
+<a href="installation.html">Installation</a>
+<a href="quickstart.html">Quickstart</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Zm1 4h4"/></svg>Concepts</summary><div>
+<a href="concepts.html#context">AI コーディングと仕様の役割</a>
+<a href="concepts.html#iteration">段階的な開発とフィードバック</a>
+<a href="concepts.html#markdown-and-yaml">Markdown と YAML</a>
+<a href="concepts.html#maturity">仕様の成熟度と実装の検証</a>
+</div></details>
+<details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
+<a href="examples.html">すべての例</a>
+<a href="tasks.html" aria-current="page">今日のタスク</a>
+<a href="sky.html">Flappy Cat</a>
+<a href="pixel.html">ピクセルペイント</a>
+<a href="grove.html">新芽のサバイバル</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
+<a href="outputs.html">outputs/ でのバージョン管理</a>
+<a href="guides.html#compare">バージョンを比較する</a>
+<a href="guides.html#existing">既存のプロジェクトに導入する</a>
+<a href="guides.html#handoff">新しいチャットで作業を続ける</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
+<a href="spec.html#structure">project.yml の構成</a>
+<a href="spec.html#maturity">機能ごとの仕様の成熟度</a>
+<a href="spec.html#yaml-fields">YAML フィールド一覧</a>
+<a href="spec.html#files">ファイルの分割と参照</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
+<a href="tools.html#lint">kjlint</a>
+<a href="tools.html#schema">JSON Schema</a>
+<a href="kjlint.html">CLI Reference</a>
+</div></details>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v18M8 3v18M12 5l5-1 4 16-5 1Z"/></svg>Resources</summary><div>
+<a href="faq.html">FAQs</a>
+</div></details>
+</aside>
+<!-- /menu -->
+<div id="article" class="doc-body">
+<article class="essay focus"><div class="intro"><div class="tag">01　入門</div><h1>今日のタスク</h1>
+<p>完了したタスクを一番下に移動させることで、次のタスクを簡単に開始できます。しかし、もし誤ってあるタスクをチェックしてしまったらどうでしょう？2つのリストを使って、どのような順序で並べるかを選びましょう。</p>
+</div>
+<section id="requirements" class="requirements">
+<div class="tag" lang="en">Requirements</div>
+<h2>Kimjang Skill のインストール</h2>
+<p>自分で作る場合は Codex または Claude Code に <a href="installation.html#skills">Kimjang Skill を導入</a>し、仕様の検査用に <a href="installation.html#runtime">Node.js または Python</a> を用意します。空のプロジェクトで新しいチャットを開き、順に依頼してください。</p>
+<p>このページの例を、何もインストールせずに試すことができます。</p>
+</section>
+<section id="experiment">
+<div class="tag">01　/　Generate · 最初の実装</div>
+<h2>タスクをチェックするために、何らかの順序付けルールが必要なのでしょうか？</h2>
+<p>今日のタスクを一覧にし、完了したらチェックできる Web アプリを作ります。今の要件から実装を作ることを <strong>Generate</strong> と呼びます。</p>
+<div class="agent-prompt">
+<blockquote>今日のタスクを書いて完了したらチェックできる Web アプリを作って。メールに返信、コードレビュー、会議の準備の順に並べて。</blockquote>
+</div>
+<p>完了したタスクをどこに置くかは未定です。AI に並び順を聞かれたら、同じリストで2通り作ってもらいましょう。同じタスクにチェックを入れて、並び順の変化を比べます。</p>
+<div class="agent-prompt"><blockquote>同じタスクで2つ作って。A はチェックしても元の位置に残し、B は未完了のタスクの下に移動して。</blockquote></div>
+<div class="lab" id="trial">
+<div class="labhead"><b>同じ入力で実行</b><button id="reset" class="clear" type="button">↺ リセット</button></div>
+<p>「メールに返信」にチェックを入れると、両方のリストで完了になります。</p>
+<div class="pair"><div class="todo"><h4>A <span>位置を維持</span></h4><div id="todo-a"></div></div>
+<div class="todo"><h4>B <span>完了分を末尾へ</span></h4><div id="todo-b"></div></div></div>
+<button class="button" id="toggle" type="button">最初のタスクを完了してください。</button>
+<p id="observation" aria-live="polite"></p>
+<h4>どちらのバージョンも、正しいタスクをマークしていましたか？</h4>
+<p>今のところ、選択されたタスクが完了したかどうかだけを確認してください。まだ、順序付けのルールは設定していません。</p>
+<p id="baseline" aria-live="polite"></p>
+</div>
+<p>両方の先頭を比べ、もう一度同じ位置を押してみましょう。A では「メールに返信」のチェックが外れ、B では「コードレビュー」にチェックが入ります。</p>
+
+<p>最初の仕様では、<code>desc</code>はタスクを完了するための目的を記述しています。<code>Completed task order</code>という機能は、名前のみであり、完了したタスクがどこに配置されるかはまだ決定していません。</p>
+<div class="code"><div>project.yml · 初期仕様<button data-copy>コピー</button></div><pre id="base">project: Today
+desc: Check off completed tasks in a browser.
+features:
+  - name: Completed task order</pre></div></section>
+<section id="evolve">
+<div class="tag">02　/　Evolve · 既存の実装を改良</div>
+<h2>Bのテキストを拡大すると、その順序も変わってしまうのでしょうか？</h2>
+<p>Bを使うと、複数のタスクを一気にチェックすることができます。では、もっと大きなテキストを使ってみましょう。その変更点を明確にするために、Bを保持しつつ、新しいバージョンをリクエストしましょう。</p>
+<div class="agent-prompt">
+<blockquote>B の文字だけを大きくして B.1 を作って。A と B は残してね。</blockquote>
+</div>
+<p>選んだ実装を改良するのが <strong>Evolve</strong> です。先ほどチェックしたタスクを下の2つの実装で比べましょう。</p>
+<div class="lab pair"><div class="todo"><h4>B <span>オリジナルテキストサイズ</span></h4><div id="todo-original"></div></div><div class="todo"><h4>B.1 <span>より大きなテキスト</span></h4><div id="todo-larger"></div></div></div>
+<p>B.1 でも完了したタスクは下に移動します。文字を大きくしてほしいと頼んでも、すべての版でこの並び順を採用すると決めたわけではありません。</p></section>
+<section id="capture"><div class="tag">03　/　Capture · 仕様に反映</div><h2>将来のバージョンで何を保持すべきかを選んでください。</h2><p>次の版でも守るルールや例を <code>project.yml</code> に記録するのが <strong>Capture</strong> です。B.1 の文字サイズと A の並び順を選んでも構いません。</p>
+<div class="lab" id="decision">
+<div class="labhead"><b>維持するための行動</b></div>
+<div class="actions"><button class="capture" data-rule="A">A · 位置を維持</button><button class="capture" data-rule="B" aria-pressed="true">B · 末尾に移動</button><button class="clear" data-rule="">保留</button></div>
+<p>並び順を選ぶと、下のプロンプト、仕様、テストが切り替わります。選択はこのページ内でのみ有効です。</p>
+<div class="agent-prompt"><blockquote id="decision-request"></blockquote></div>
+<div class="code"><div>project.yml <span id="stage"></span><button data-copy>コピー</button></div><pre id="chosen"></pre></div>
+<h4>同じ入力値で、両方のバージョンを再テストしてください。</h4>
+<p>先ほどの操作にかかわらず、テストでは毎回最初のリストから始め、「メールに返信」だけにチェックを入れます。</p>
+<div id="reports" aria-live="polite"></div>
+<p id="verdict"></p>
+</div>
+<p>並び順を切り替えてみましょう。コードは同じでも、テストに通る版は変わります。保留にすると順番の合否は判定せず、結果だけを比較できます。</p>
+</section>
+</article>
+<!-- pager -->
+<div class="next"><a href="examples.html">← すべての例</a><a href="sky.html">Flappy Cat →</a></div>
+<!-- /pager -->
+</div>
+</main>
+<footer><div class="frame bar"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a href="../assets/LICENSE.txt">MIT License</a><a href="#main">先頭へ ↑</a></div></footer>
+</body>
+</html>
