@@ -1,0 +1,10 @@
+name: Quickstart
+rules:
+  - Start Installation and Quickstart with the same browser notepad request. Let readers try the entire Quickstart on the page without installing a Skill.
+  - In Quickstart, explain the reason for each step and show its result. Generate a temporary notepad, add saving, compare manual and automatic saving, capture the chosen behavior in YAML and verify both versions against it.
+  - Start the notepad Quickstart with a large sketch of the reader imagining an app and a smaller sketch for each step. Use conversational headings and introduce the situation before giving instructions.
+cases:
+  - name: Compare save policies in Quickstart
+    given: Both notepads contain a saved meeting at 3 PM.
+    when: Change it to 4 PM without pressing Save and reopen both.
+    then: Manual saving restores 3 PM and automatic saving restores 4 PM. Switching the selected policy changes the YAML and which version passes the same test.

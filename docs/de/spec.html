@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Specification · Kimjang</title>
-<meta name="description" content="So strukturiert project.yml Funktionen, Reifegrade, Felder und Dateiverweise.">
+<meta name="description" content="Erfahren Sie, wie project.yml aufgebaut ist, wie sich der Reifegrad einer Funktion ergibt und wie Sie die Spezifikation in specs/ aufteilen.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -60,7 +60,7 @@
 <a href="#structure">Aufbau von project.yml</a>
 <a href="#maturity">Reifegrad pro Funktion</a>
 <a href="#yaml-fields">YAML-Felder</a>
-<a href="#files">Dateien und Verweise</a>
+<a href="#files">Funktionen auf Dateien verteilen</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -139,25 +139,35 @@ features:
 <dt>rules</dt><dd>Geeignete Verhaltensweisen oder Einschränkungen werden als Zeichenketten angegeben. Um eine Regel zu erklären, trennen Sie <code>text</code> und <code>desc</code> separat. Die gemeinsamen Regeln sollten einmal auf Projektebene festgelegt werden.</dd>
 <dt>cases</dt><dd>Beschreiben Sie die Anfangsbedingungen (gegeben), Aktion (wenn) und beobachtbares Ergebnis (danach). <a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">Gherkin</a> Die Szenarien.</dd>
 <dt>examples</dt><dd>Paaren Sie eine Eingabe (<code>input</code>) mit ihrem erwarteten Ergebnis (<code>expected</code>). Die tatsächlichen Ergebnisse sollten in dem Testbericht für diese Builds erhalten bleiben.</dd>
-<dt>file</dt><dd>Relativer Pfad zu einer separaten .yml-Datei für eine umfangreiche Funktion. In v0.1 experimentell.</dd>
 </dl>
 </section>
-<section id="files"><h2>Dateien und Verweise</h2>
-<p>Wenn die Zählung der Fälle andere Funktionen erschwert, soll diese Funktion einfach in eine separate Datei verlegt werden. Die Regeln und Beispiele dieser Funktion sollten weiterhin in dieser Datei erhalten bleiben. Referenzieren Sie diese Datei mit <code>name</code> und <code>file</code> – optional auch mit <code>id</code> und <code>desc</code>.</p>
-<div class="code"><div>Verweis in project.yml</div><pre>features:
-  - name: Count characters
-    id: character-count
-    file: features/count.yml</pre></div>
-<div class="code"><div>features/count.yml</div><pre>rules:
+<section id="files"><h2>Funktionen auf Dateien verteilen</h2>
+<p>Je mehr Fälle zur Zeichenzählung hinzukommen, desto schwerer finden Sie die anderen Funktionen. Verschieben Sie die gesamte Zeichenzählung aus dem Beispiel oben in eine eigene Datei. Die übrigen zwei Funktionen bleiben an ihrem Platz.</p>
+<div class="code"><div>project.yml</div><pre>project: Character counter
+desc: Count characters as I type my bio.
+features:
+  - name: Reset input
+    rules:
+      - Reset clears the field and sets the count to zero.
+  - name: Character limit warning</pre></div>
+<div class="code"><div>specs/count.yml</div><pre>name: Count characters
+rules:
   - Count each space as one character.
 cases:
   - name: Space between two letters
     given: The field is empty.
     when: Type “A B”.
     then: The count is 3.</pre></div>
-<p>Pfade gelten relativ zur verweisenden Datei und bleiben im Ordner von <code>project.yml</code>. Nutzen Sie die Endung <code>.yml</code> und als Trennzeichen <code>/</code>. Vermeiden Sie Zyklen.</p>
+<p>Jede <code>.yml</code>-Datei in <code>specs/</code> definiert eine Funktion. Die Dateien werden automatisch erkannt. Bleibt der Eintrag auf derselben Ebene stehen, meldet kjlint einen doppelten Namen.</p>
+<p>Funktionen in <code>specs/count/</code> sind der Funktion in <code>specs/count.yml</code> untergeordnet. Jeder Ordner braucht eine gleichnamige Datei für die übergeordnete Funktion.</p>
+<div class="code"><pre>project.yml
+specs/
+├── count.yml
+└── count/
+    └── spaces.yml</pre></div>
+<p>Bitten Sie den Skill „Verschiebe die Zeichenzählung in eine eigene Datei und behalte das Verhalten bei.“ Der Agent vergleicht beide Spezifikationen. Bei einem reinen Dateiumzug erscheint <code>Spec Diff: 0 changes</code>.</p>
 <p>Die Eigenschaften der Kinderkategorien erben nicht automatisch die Regeln der Elterskategorie. Nur der Inhalt der jeweiligen Kategorie bestimmt deren Reifegrad.</p>
-<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/design/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang-Spezifikation v0.1 ↗</a>
+<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/design/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang-Spezifikation v0.2 ↗</a>
 </section>
 
 </article>

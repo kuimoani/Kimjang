@@ -1,0 +1,21 @@
+name: Project navigation
+desc: Keep a small specification in one file and split it as it grows.
+rules:
+  - Start at project.yml. Allow inline features alongside an optional specs/ directory. Ignore unrelated project files, other projects and outputs/.
+  - Load one named feature per .yml file in specs/. Match a folder to the sibling .yml with the same stem. The feature name comes from its contents. Only the directory defines the parent of a separate file.
+  - Resolve inline children first and files in filename order. Report the source file and location for each feature. Read relevant parents without inferring rule inheritance.
+  - Reject missing parent files, links in specs/ and duplicate sibling names. Recommend a different name or parent for a duplicate. Allow repeated names under different parents.
+  - Reject file references in the current specification. Support old linked snapshots only on the baseline side of --compare. Never rewrite a snapshot.
+cases:
+  - name: Start small
+    given: Only project.yml contains features. Other directories hold unrelated YAML and snapshots.
+    when: The agent reads the current requirements.
+    then: Only project.yml supplies the specification.
+  - name: Discover nested features
+    given: specs/trading.yml defines Trading and specs/trading/buy.yml defines Buy.
+    when: The agent selects Trading/Buy.
+    then: Resolve Buy under Trading without a link. Removing trading.yml reports an orphan directory.
+  - name: Prevent an ambiguous merge
+    given: An inline feature and a discovered file both define Search under the same parent.
+    when: The user checks the specification.
+    then: Report a duplicate name and ask the author to rename or relocate the feature. Never silently combine the two.

@@ -1,15 +1,17 @@
-"""Read-only Kimjang v0.1 validator and feature maturity report."""
+"""Read-only Kimjang v0.2 validator and feature maturity report."""
 import argparse
+from copy import deepcopy
 import json
 import os
 from pathlib import Path
+import stat
 import sys
 
 import yaml
 from jsonschema import Draft202012Validator
 
-VERSION = "0.2.0"
-SPEC = "0.1"
+VERSION = "0.3.0-alpha.3"
+SPEC = "0.2"
 LEVELS = ("feature", "rule", "case")
 HERE = Path(__file__).resolve().parent
 SCHEMA = (HERE if (HERE / "schema").is_dir() else HERE.parents[1]) / "schema" / "kimjang.schema.json"
@@ -74,8 +76,21 @@ def equal(a, b):
     return a == b
 
 
-def changes(before, after, path=()):
-    """Compare resolved content. Keep order in lists and ignore mapping key order."""
+def changes(before, after, path=(), old_path=()):
+    """Align sibling features by name. All other arrays retain their order."""
+    if (isinstance(before, list) and isinstance(after, list) and len(path) % 2
+            and all(k == "features" for k in path[::2])):
+        old = {item["name"]: (i, item) for i, item in enumerate(before)}
+        for i, item in enumerate(after):
+            previous = old.pop(item["name"], None)
+            field = path + (i,)
+            if previous is None:
+                yield dict(kind="add", path=pointer(field), after=item)
+            else:
+                yield from changes(previous[1], item, field, old_path + (previous[0],))
+        for i, item in old.values():
+            yield dict(kind="remove", path=pointer(old_path + (i,)), before=item)
+        return
     if isinstance(before, list) and isinstance(after, list):
         before, after = dict(enumerate(before)), dict(enumerate(after))
     if isinstance(before, dict) and isinstance(after, dict):
@@ -84,9 +99,9 @@ def changes(before, after, path=()):
             if key not in before:
                 yield dict(kind="add", path=pointer(field), after=after[key])
             elif key not in after:
-                yield dict(kind="remove", path=pointer(field), before=before[key])
+                yield dict(kind="remove", path=pointer(old_path + (key,)), before=before[key])
             else:
-                yield from changes(before[key], after[key], field)
+                yield from changes(before[key], after[key], field, old_path + (key,))
     elif not equal(before, after):
         yield dict(kind="change", path=pointer(path), before=before, after=after)
 
@@ -108,12 +123,25 @@ def advice_for(body):
 
 
 class Lint:
-    def __init__(self, entry):
+    def __init__(self, entry, baseline=False):
         self.entry = Path(entry).resolve()
         self.root = self.entry.parent
         schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
+        self.baseline = baseline
+        self.legacy = False
+        defs = schema["$defs"]
+        self.feature = Draft202012Validator({"$defs": defs, "$ref": "#/$defs/feature"})
+        if baseline:
+            # Only --compare may load the previous format. Keep it out of the authoring schema.
+            defs = schema["$defs"] = deepcopy(defs)
+            feature = defs["feature"]
+            content = {k: feature["properties"][k] for k in ("features", "rules", "cases", "examples")}
+            feature["properties"]["file"] = {"type": "string", "pattern": r"^(?!/)(?!.*[:\\])[^\r\n]+\.yml$"}
+            feature["if"] = {"required": ["file"]}
+            feature["then"] = {"properties": dict.fromkeys(content, False)}
+            self.detail = Draft202012Validator({"$defs": defs, "type": "object", "minProperties": 1,
+                                                 "additionalProperties": False, "properties": content})
         self.project = Draft202012Validator(schema)
-        self.detail = Draft202012Validator({"$defs": schema["$defs"], "$ref": "#/$defs/detail"})
         self.marks = {}
         self.features = []
         self.errors = []
@@ -153,6 +181,8 @@ class Lint:
                 unknown = sorted(set(e.instance) - set(e.schema["properties"]))
                 path += (unknown[0],)
                 message = "Unknown key " + ", ".join(unknown)
+                if unknown == ["file"]:
+                    message = "Move the complete named feature into specs/ and remove file."
             elif e.validator == "required":
                 message = "Missing field. " + e.message
             elif e.validator == "pattern":
@@ -163,17 +193,66 @@ class Lint:
         self.cache[file] = data
         return data
 
-    def walk(self, file, doc, base=(), names=(), stack=(), advise=False):
+    def directory(self, folder):
+        """Yield named feature files and their matching child directories. Never follow links."""
+        if folder is None:
+            return
+        try:
+            info = folder.lstat()
+            if not stat.S_ISDIR(info.st_mode) or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+                self.error("DIR", "Use a regular specs directory without links.", folder)
+                return
+            paths = sorted(folder.iterdir(), key=lambda p: p.name)
+        except FileNotFoundError:
+            if folder != self.root / "specs":
+                self.error("IO", "Cannot read specs directory.", folder)
+            return
+        except OSError:
+            self.error("IO", "Cannot read specs directory.", folder)
+            return
+        files, dirs = {}, {}
+        for path in paths:
+            try:
+                info = path.lstat()
+            except OSError:
+                self.error("IO", "Cannot inspect path.", path)
+                continue
+            if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+                self.error("DIR", "Links are not allowed in specs/.", path)
+            elif stat.S_ISDIR(info.st_mode):
+                dirs[path.name] = path
+            elif path.name.endswith(".yml"):
+                if stat.S_ISREG(info.st_mode) and len(path.name) > 4:
+                    files[path.name[:-4]] = path
+                else:
+                    self.error("DIR", "Use a named regular .yml file.", path)
+        for stem, path in dirs.items():
+            if stem not in files:
+                self.error("DIR", f"Missing sibling {stem}.yml for this folder.", path)
+        for stem, path in files.items():
+            body = self.read(path, self.feature)
+            if body is not None:
+                yield path, (), body, dirs.get(stem)
+
+    def walk(self, source, doc, base=(), names=(), stack=(), advise=False, folder=None):
         resolved = {k: v for k, v in doc.items() if k not in ("features", "file")}
         if advise:
             for suffix, code, message in advice_for(doc):
-                self.advice.append(dict(code=code, message=message, **self.location(file, base + suffix)))
-        if "features" in doc:
-            resolved["features"] = []
-        for i, feature in enumerate(doc.get("features", [])):
-            p = base + ("features", i)
+                self.advice.append(dict(code=code, message=message, **self.location(source, base + suffix)))
+        children = [(source, base + ("features", i), f, None) for i, f in enumerate(doc.get("features", []))]
+        children.extend(self.directory(folder))
+        seen = set()
+        for file, p, feature, subdir in children:
             label = names + (feature["name"],)
+            if feature["name"] in seen:
+                self.error("DUPLICATE", "Duplicate sibling feature " + feature["name"] +
+                           ". Rename it or move it under another parent.", file, p + ("name",))
+                continue
+            seen.add(feature["name"])
             src, body, key = file, feature, p
+            if "file" in feature and not self.legacy:
+                self.error("SCHEMA", "Move the complete named feature into specs/ and remove file.", file, p + ("file",))
+                continue
             if "file" in feature:
                 try:
                     src = (file.parent / feature["file"]).resolve()
@@ -200,16 +279,21 @@ class Lint:
                 level=level, stage=LEVELS[level], rules=rules, evidence=evidence,
                 incomplete=len(cases) - complete, **self.location(file, p),
                 definition=self.location(src, key)))
-            child = self.walk(src, body, key, label, stack + (file,), advise)
+            child = self.walk(src, body, key, label, stack + (file,), advise, subdir)
             if "file" in feature:
                 child = {**{k: v for k, v in feature.items() if k != "file"}, **child}
-            resolved["features"].append(child)
+            resolved.setdefault("features", []).append(child)
         return resolved
 
     def run(self, target=None, selector=None, compare=None, advise=False):
         doc = self.read(self.entry, self.project)
         if doc is not None:
-            self.resolved = self.walk(self.entry, doc, advise=advise)
+            def has_links(node):
+                return any("file" in f or has_links(f) for f in node.get("features", []))
+
+            self.legacy = self.baseline and has_links(doc)
+            folder = self.root / "specs" if self.entry.name == "project.yml" and not self.legacy else None
+            self.resolved = self.walk(self.entry, doc, advise=advise, folder=folder)
         extra = {}
         if advise:
             extra["advice"] = self.advice
@@ -234,7 +318,7 @@ class Lint:
                 self.errors.append(dict(code="TARGET", message="/".join(f["hierarchy"]) + " — " + " ".join(tips),
                                         **f["definition"]))
         if compare is not None:
-            old = Lint(compare)
+            old = Lint(compare, baseline=True)
             previous = old.run()
             for problem in previous["diagnostics"]:
                 self.errors.append(dict(problem, source="baseline", message="Baseline: " + problem["message"]))

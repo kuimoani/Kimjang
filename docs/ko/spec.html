@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Specification · Kimjang</title>
-<meta name="description" content="project.yml의 구조, 기능별 명세 성숙도, 필드와 파일 참조를 설명합니다.">
+<meta name="description" content="project.yml의 구조와 필드, 기능별 명세 성숙도, specs/로 파일을 나누는 방법을 설명합니다.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -60,7 +60,7 @@
 <a href="#structure">project.yml 구조</a>
 <a href="#maturity">기능별 명세 성숙도</a>
 <a href="#yaml-fields">YAML 필드별 작성 방법</a>
-<a href="#files">파일 분리와 참조</a>
+<a href="#files">기능별로 파일 나누기</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -139,25 +139,35 @@ features:
 <dt>rules</dt><dd>합의한 동작이나 제약을 문자열로 적습니다. 설명이 필요하면 <code>text</code>와 <code>desc</code>로 나눕니다. 공통 규칙은 프로젝트에 한 번만 적습니다.</dd>
 <dt>cases</dt><dd>시작 조건(given), 행동(when), 관찰 가능한 기대 결과(then)를 적습니다. <a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">Gherkin</a>의 시나리오 구조를 참고했습니다.</dd>
 <dt>examples</dt><dd>입력(<code>input</code>)과 기대 결과(<code>expected</code>)를 쌍으로 적습니다. 실제 결과는 해당 구현의 테스트 기록에 남깁니다.</dd>
-<dt>file</dt><dd>길어진 기능 명세를 별도의 .yml 파일로 분리할 때 상대 경로를 적습니다. v0.1에서 실험 중인 기능입니다.</dd>
 </dl>
 </section>
-<section id="files"><h2>파일 분리와 참조</h2>
-<p>글자 수 계산 사례가 많아져 다른 기능을 찾기 어려워지면 이 기능만 별도 파일로 옮길 수 있습니다. 규칙과 사례는 한곳에 두고 상위 파일에서는 <code>name</code>과 <code>file</code>로 연결합니다. 필요한 경우 <code>id</code>와 <code>desc</code>를 함께 쓸 수 있습니다.</p>
-<div class="code"><div>project.yml의 참조 예시</div><pre>features:
-  - name: 글자 수 계산
-    id: character-count
-    file: features/count.yml</pre></div>
-<div class="code"><div>features/count.yml</div><pre>rules:
+<section id="files"><h2>기능별로 파일 나누기</h2>
+<p>글자 수 계산 사례가 많아지면 다른 기능을 찾기가 어려워집니다. 위 명세에서 글자 수 계산 항목만 통째로 옮겨 보겠습니다. 나머지 두 기능은 그대로 둡니다.</p>
+<div class="code"><div>project.yml</div><pre>project: 글자 수 계산기
+desc: 소개 글을 쓰면서 글자 수를 확인합니다.
+features:
+  - name: 입력 초기화
+    rules:
+      - 초기화 버튼을 누르면 입력창이 비고 글자 수는 0이 됩니다.
+  - name: 글자 수 제한 알림</pre></div>
+<div class="code"><div>specs/count.yml</div><pre>name: 글자 수 계산
+rules:
   - 공백도 한 글자로 셉니다.
 cases:
   - name: 두 글자 사이의 공백
     given: 입력창이 비어 있습니다.
     when: ‘한 줄’을 입력합니다.
     then: 3자로 표시됩니다.</pre></div>
-<p>경로는 참조를 적은 파일 기준이며 <code>project.yml</code>이 있는 폴더 안에서만 연결할 수 있습니다. <code>.yml</code> 확장자와 구분자 <code>/</code>를 쓰고 순환 참조는 피하세요.</p>
+<p><code>specs/</code> 아래의 <code>.yml</code> 파일 하나가 기능 하나를 정의합니다. 파일은 자동으로 읽어 오므로 원래 위치에 같은 이름의 항목을 남겨 두면 중복 오류가 납니다.</p>
+<p>나중에 <code>specs/count/</code> 폴더를 만들면 그 안의 기능은 <code>specs/count.yml</code>의 하위 기능이 됩니다. 폴더와 같은 이름의 상위 파일이 있어야 합니다.</p>
+<div class="code"><pre>project.yml
+specs/
+├── count.yml
+└── count/
+    └── spaces.yml</pre></div>
+<p>파일을 나누는 일은 Skill에 맡겨도 됩니다. “동작은 그대로 두고 글자 수 계산만 별도 파일로 옮겨 줘.” AI는 분리 전후의 명세를 비교합니다. 파일 위치만 달라졌다면 <code>Spec Diff: 0 changes</code>가 나옵니다.</p>
 <p>상위 기능의 규칙은 하위 기능에 자동으로 적용되지 않습니다. 성숙도는 각 기능에 직접 적은 내용으로 판정합니다.</p>
-<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/design/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang 명세 v0.1 ↗</a>
+<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/design/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang 명세 v0.2 ↗</a>
 </section>
 
 </article>

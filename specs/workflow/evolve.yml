@@ -1,0 +1,37 @@
+name: Evolve
+rules:
+  - Use the Output identified by the user or clear context. Ask when unclear. Edit its app/ in place by default and preserve unrelated behavior, the creation Snapshot and other Outputs.
+  - Branch only to compare alternatives or preserve the original on request. Start each branch from the selected app/ and snapshot the current root specification.
+  - Before every edit or branch, compare the creation Snapshot to the current resolved specification and check the relevant app behavior.
+  - Follow explicit scope without asking again. Skip already satisfied differences. For unrelated differences, preserve the app behavior and briefly report what stayed different.
+  - Ask a focused question before proceeding only if the difference affects the request and scope is unclear, or its impact cannot be determined.
+  - A Snapshot difference does not prove a missing behavior. Respect the confirmed scope and never silently replace a missing Snapshot.
+cases:
+  - name: Edit in place
+    given: B is selected and its creation Snapshot matches the current specification.
+    when: Enlarge the digits in B.
+    then: Change only the app in B. Do not add an Output or edit the Snapshot.
+  - name: Unrelated difference
+    given: The Snapshot and app use five minutes and the current specification says ten.
+    when: Enlarge the digits.
+    then: Enlarge the digits without asking. Keep five minutes and briefly note the difference from ten.
+  - name: Already implemented
+    given: The Snapshot says five minutes but the app and current specification both use ten.
+    when: Create two visual variants.
+    then: Compare first, then branch without asking about the duration. Keep ten minutes in both.
+  - name: Explicit scope
+    given: The timer runs for five minutes and the current specification says ten.
+    when: The user asks to apply the latest specification.
+    then: Apply ten minutes without asking again. Preserve the creation Snapshot.
+  - name: Unclear scope
+    given: The app runs for five minutes and the current specification says ten.
+    when: The user asks to change how the timer resets without specifying its duration.
+    then: Ask whether Reset should restore five or ten minutes and wait before changing the timer.
+  - name: Unknown impact
+    given: A shared schedule rule changed and its effect on the requested branch cannot be established.
+    when: The user asks for a variant using that schedule.
+    then: Explain the uncertainty and ask for direction before branching.
+  - name: Branch from a selected output
+    given: A and B implement the same feature. The user chooses B for another experiment.
+    when: The user asks to compare two changes to B's ordering.
+    then: Keep A and B available. Both trials retain the rest of B's behavior and leave the shared ordering rule unchanged.

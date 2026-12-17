@@ -1,0 +1,6 @@
+name: Localization
+rules:
+  - Default to English and offer Korean, Simplified Chinese, Japanese, Brazilian Portuguese, Spanish, Russian, French and German across documentation and interactive examples.
+  - Remember the reader's language choice on return visits to the homepage. Always respect an explicit language in the URL, including shared links.
+  - Separate layout from Korean source messages. Track missing or outdated translations per message and support updating only changed messages before staging.
+  - Write Korean explanations and agent replies in natural, polite Korean. Use friendly informal Korean for all sample user prompts, including inline quotes and interactive variants. Introduce concepts in context and keep terminology and example results consistent across pages.

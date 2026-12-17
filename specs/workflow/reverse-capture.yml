@@ -1,0 +1,25 @@
+name: Reverse Capture
+desc: Discover requirements in existing software, including projects without a Kimjang specification.
+rules:
+  - Infer the scope from the request. A review is read-only. Adoption starts with a minimal outline and adds detail as work reaches each feature.
+  - Inspect only the requested behavior and necessary dependencies for a targeted request. For close reproduction, review a broader inventory in groups and identify coverage gaps.
+  - Compare available evidence from the app, source, tests and documentation with current decisions. Distinguish observed results from inferences and flag suspected defects.
+  - Record only confirmed behavior in the current specification. Clarify consequential ambiguity without reopening explicit decisions or recording implementation details as requirements.
+  - Preserve unrelated behavior and files. Extraction alone never changes the implementation, creates an Output or edits a Snapshot.
+cases:
+  - name: Adopt an existing app
+    given: A timer has no specification and uses a five-minute break.
+    when: The user wants to start managing it with Kimjang without choosing durations.
+    then: Create a minimal feature outline. Leave durations out of all fields and keep the app in place.
+  - name: Inspect without writing
+    given: The app and tests use 25 minutes while the current shared rule says 50.
+    when: Review the gaps between the implementation and the specification.
+    then: Report 25 versus 50 for the same input and leave every file unchanged.
+  - name: Keep one behavior
+    given: Undo restores the five original colors after painting five cells in one stroke. The canvas is blue.
+    when: Keep the existing stroke-based Undo behavior in the spec and defer other choices.
+    then: Record the agreed Undo behavior without asking again. Keep colors and unrelated features out of the change.
+  - name: Reproduce existing behavior
+    given: The user wants a close recreation of an app. Only some flows can be run.
+    when: Extract the requirements for reproduction.
+    then: Group candidates by workflow, distinguish observations from inferences and disclose untested flows. Ask about important open decisions before promoting candidates.

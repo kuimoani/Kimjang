@@ -1,0 +1,18 @@
+name: Specification Refactoring
+desc: Improve readability without changing agreed behavior.
+rules:
+  - During Capture, update the owning rule and avoid exact duplicates. Suggest broader restructuring when it would help. Wait for a request before doing it.
+  - Preview the scope of structural edits. Use a temporary baseline of the complete current specification. Keep apps and creation snapshots untouched.
+  - Preserve names, ids, descriptions, conditions, exceptions and evidence when splitting files. Require an empty resolved diff for layout-only work.
+  - For rewrites, consolidation or regrouping, account for each original requirement and its scope. Retain uncertain distinctions. Treat disputed outcomes as separate Capture decisions.
+  - Check the proposed specification with kjlint, --compare and --advice. Review meaning and per-feature maturity separately. Do not apply unverified or unintended changes.
+  - Report affected features, rules, cases, examples, maturity changes and remaining questions. Keep review notes outside YAML.
+cases:
+  - name: Reorganize a long specification
+    given: A feature has rules and cases in project.yml.
+    when: The user asks to move it into specs/ without changing its meaning.
+    then: The resolved comparison is empty. The same feature has the same maturity.
+  - name: Similar wording can describe separate events
+    given: Starting and restarting have separate rules. Two examples also disagree about the same input.
+    when: The user requests a cleanup.
+    then: Preserve both events and show the conflicting outcomes for a decision. Do not select a new requirement.

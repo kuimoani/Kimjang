@@ -12,26 +12,18 @@ rules:
   - Before Kimjang 1.0, prefer a better design even when it breaks compatibility with an earlier 0.x release.
 
 features:
-  - name: YAML specification
-    desc: Start with one sentence and refine the same feature over time.
-    file: design/spec.yml
-
-  - name: Project navigation
-    desc: Read the overview before exploring relevant features.
-    file: design/navigation.yml
-
   - name: kjlint
     desc: Help people and agents identify the next useful improvement.
     rules:
       - Infer maturity per feature without requiring a declared level.
-      - In v0.1, use Level 0 for no rules, Level 1 for rules without a complete case or example, and Level 2 for rules with at least one complete case or example.
+      - Use Level 0 for no rules, Level 1 for rules without a complete case or example, and Level 2 for rules with at least one complete case or example.
       - A valid specification can pass without a target at any level. An unmet target fails that check and leaves implementation available.
       - Report specification maturity separately from implementation test results. A passing lint check cannot establish correctness or user acceptance.
       - For an unmet target, report the location, missing condition and suggested fix.
       - Award a level only when its checks pass.
       - Validate YAML and JSON Schema and provide human-readable diagnostics and a JSON report.
       - Provide independent Python and Node.js implementations with the same maturity rules.
-      - List the entry and all referenced specification files in JSON. Compare a baseline to the current resolved document with --compare, ignoring file layout alone.
+      - List the entry and all discovered feature files in JSON. Compare resolved specifications with --compare. Match siblings by name independent of file layout and feature order. Keep order significant for rules, cases, examples and input data.
       - With --advice, flag repeated rule text and conflicting results for identical example inputs within a feature. Advice and differences alone never change the exit code.
       - Color maturity labels, diagnostics and pass or fail results in the terminal and in the Tools page examples. Preserve plain JSON output.
     cases:
@@ -48,8 +40,8 @@ features:
         when: Check the document without a target.
         then: Pass with Search at Level 2 and Sort at Level 0.
       - name: Move a rule to a detail file
-        given: A snapshot has an inline rule and the current project references an identical rule in a detail file.
-        when: Compare the snapshot with the project, then change the rule in the detail file and compare again.
+        given: A snapshot has an inline rule and the current project stores the same feature in specs/.
+        when: Compare the snapshot with the project, then change the rule in the feature file and compare again.
         then: Report no changes first, then show the old and new rule. An unreadable baseline must never produce an empty diff.
 
   - name: Agent workflow
@@ -59,7 +51,7 @@ features:
       - When a request and an existing rule conflict and the intended change is unclear, show both outcomes for the same input and defer only the disputed choice.
       - Start with a desired feature, build it, use it and improve it repeatedly. Capture decisions as they become clear through use.
       - Use the Kimjang Skill for user-wide and project-scoped installations. Let the agent run kjlint after specification changes.
-      - Ship Kimjang Skill v0.3.0-alpha.2 as kimjang with one shared SKILL.md and five references for Codex and Claude Code. Keep installation paths and invocation syntax specific to each agent.
+      - Ship Kimjang Skill v0.3.0-alpha.3 as kimjang with one shared SKILL.md and five references for Codex and Claude Code. Keep installation paths and invocation syntax specific to each agent.
       - Delegate verification to one independent subagent when supported and allowed. If delegation is unavailable or incomplete, run the remaining checks in the current agent.
       - Use reversible defaults for an initial trial. Ask before changing an established workflow when the user has not resolved the trade-off.
       - After users try the result, ask only about consequential choices that remain open for future versions. Respect explicit deferrals. Apply the Capture rules regardless of lint status.
@@ -109,171 +101,8 @@ features:
             when: A user asks the agent to check project.yml.
             then: Explain the setup options and report the check as NOT TESTED.
 
-  - name: Implementation and experiments
-    desc: Use working implementations to discover requirements. Users can repeat Generate, Evolve and Capture as needed.
-    rules:
-      - Keep implementation results separate from the requirements. Report what each output actually did against the agreed expectations and identify untested behavior.
-      - Keep each Output directly under outputs/. Default to a free sequence number and short label such as 001-piano. Store the runnable project in app/.
-      - At creation, preserve project.yml and all referenced YAML beside app/ with relative paths intact. Keep this creation Snapshot immutable.
-      - Use the current root project.yml for agreed requirements. Do not add an Output registry, parent or selection fields, or verification records to YAML.
-    features:
-      - name: Generate
-        rules:
-          - Start from the stated goal. Keep agent-chosen defaults and one-off build instructions out of all shared YAML, including descriptions and examples.
-          - Let users try the implementation before asking which important defaults to keep. Record only their decisions.
-          - Generate and compare multiple implementations of the same specification.
-          - Create a fresh directory per requested alternative. Never reuse an existing Output for Generate.
-          - When comparing a specific behavior, use the same inputs and keep unrelated conditions stable.
-        cases:
-          - name: Try a timer before choosing durations
-            given: The user asks for three Pomodoro designs without specifying durations.
-            when: Build the timers using provisional focus and rest periods.
-            then: Keep the timer purpose in YAML. Leave the three-design request and assumed durations out. After the trial, ask which durations to keep if still open.
-          - name: Isolate one difference
-            given: A player is comparing two lift speeds in a one-tap game.
-            when: Generate the two trials.
-            then: Keep the course and gravity identical so the player can compare the effect of lift speed.
-      - name: Evolve
-        rules:
-          - Use the Output identified by the user or clear context. Ask when unclear. Edit its app/ in place by default and preserve unrelated behavior, the creation Snapshot and other Outputs.
-          - Branch only to compare alternatives or preserve the original on request. Start each branch from the selected app/ and snapshot the current root specification.
-          - Before every edit or branch, compare the creation Snapshot to the current resolved specification and check the relevant app behavior.
-          - Follow explicit scope without asking again. Skip already satisfied differences. For unrelated differences, preserve the app behavior and briefly report what stayed different.
-          - Ask a focused question before proceeding only if the difference affects the request and scope is unclear, or its impact cannot be determined.
-          - A Snapshot difference does not prove a missing behavior. Respect the confirmed scope and never silently replace a missing Snapshot.
-        cases:
-          - name: Edit in place
-            given: B is selected and its creation Snapshot matches the current specification.
-            when: Enlarge the digits in B.
-            then: Change only the app in B. Do not add an Output or edit the Snapshot.
-          - name: Unrelated difference
-            given: The Snapshot and app use five minutes and the current specification says ten.
-            when: Enlarge the digits.
-            then: Enlarge the digits without asking. Keep five minutes and briefly note the difference from ten.
-          - name: Already implemented
-            given: The Snapshot says five minutes but the app and current specification both use ten.
-            when: Create two visual variants.
-            then: Compare first, then branch without asking about the duration. Keep ten minutes in both.
-          - name: Explicit scope
-            given: The timer runs for five minutes and the current specification says ten.
-            when: The user asks to apply the latest specification.
-            then: Apply ten minutes without asking again. Preserve the creation Snapshot.
-          - name: Unclear scope
-            given: The app runs for five minutes and the current specification says ten.
-            when: The user asks to change how the timer resets without specifying its duration.
-            then: Ask whether Reset should restore five or ten minutes and wait before changing the timer.
-          - name: Unknown impact
-            given: A shared schedule rule changed and its effect on the requested branch cannot be established.
-            when: The user asks for a variant using that schedule.
-            then: Explain the uncertainty and ask for direction before branching.
-          - name: Branch from a selected output
-            given: A and B implement the same feature. The user chooses B for another experiment.
-            when: The user asks to compare two changes to B's ordering.
-            then: Keep A and B available. Both trials retain the rest of B's behavior and leave the shared ordering rule unchanged.
-      - name: Selective Merge
-        desc: Combine the parts the user values from multiple implementations.
-        rules:
-          - Edit an explicitly targeted app in place by default. Create a fresh Output for a combination of peers, preservation or comparison. Never infer permission to overwrite an app from the choice of a technical base.
-          - Inspect each selected app and compare its available Snapshot with the resolved current spec. Identify the behavior behind subjective feedback before deciding how to combine it.
-          - Prefer a suitable base. Preserve selected details, reuse compatible code and recreate behavior where needed. Keep the result independent of its sources.
-          - In a new combination of peers use current rules for unselected behavior. For a targeted edit or its preserved copy, follow Evolve for unrelated differences. Respect explicit exceptions and clarify unresolved conflicts before affected changes.
-          - Give a concise Merge Preview on request or for important unresolved trade-offs. A preview alone is read-only. Proceed directly with clear implementation requests.
-          - Keep a merge local unless the user explicitly confirms lasting behavior. Apply such decisions before creating the new Snapshot. Keep merge history out of YAML.
-          - Verify each selected behavior, their interactions and retained behavior. Preserve all other apps and all existing Snapshots.
-        cases:
-          - name: Add a feature to a named target
-            given: A has a local 25-minute timer. B has keyboard controls. The current spec says 50 minutes.
-            when: Add only the keyboard controls from B to A.
-            then: Edit only A, keep 25 minutes, mention the difference and verify that pausing by keyboard freezes the display.
-          - name: Combine peers
-            given: The current duration is 50 minutes. A has a circular layout and a 25-minute timer. B has shortcuts.
-            when: Combine the layout of A with the shortcuts of B.
-            then: Create a new 50-minute timer with both parts and a current Snapshot. Preserve A, B and shared requirements.
-          - name: Ambiguous scope
-            given: A uses 25 minutes and the current spec says 50 minutes.
-            when: Combine the timer behavior of A with the chart from B.
-            then: Preview the conflict and ask which duration to use before writing.
-          - name: Preview only
-            given: Two compatible apps have different controls.
-            when: Preview adding the controls of B to A.
-            then: Show the proposed target and source behavior without creating or editing files.
-          - name: Keep the original and capture one change
-            given: A has a timer and B supports keyboard shortcuts and a different theme.
-            when: Keep A, add the shortcuts to a copy and require Space to pause for all future versions.
-            then: Record only the lasting shortcut rule before taking the new Snapshot. Leave the theme out and preserve the originals.
-      - name: Reverse Capture
-        desc: Discover requirements in existing software, including projects without a Kimjang specification.
-        rules:
-          - Infer the scope from the request. A review is read-only. Adoption starts with a minimal outline and adds detail as work reaches each feature.
-          - Inspect only the requested behavior and necessary dependencies for a targeted request. For close reproduction, review a broader inventory in groups and identify coverage gaps.
-          - Compare available evidence from the app, source, tests and documentation with current decisions. Distinguish observed results from inferences and flag suspected defects.
-          - Record only confirmed behavior in the current specification. Clarify consequential ambiguity without reopening explicit decisions or recording implementation details as requirements.
-          - Preserve unrelated behavior and files. Extraction alone never changes the implementation, creates an Output or edits a Snapshot.
-        cases:
-          - name: Adopt an existing app
-            given: A timer has no specification and uses a five-minute break.
-            when: The user wants to start managing it with Kimjang without choosing durations.
-            then: Create a minimal feature outline. Leave durations out of all fields and keep the app in place.
-          - name: Inspect without writing
-            given: The app and tests use 25 minutes while the current referenced rule says 50.
-            when: Review the gaps between the implementation and the specification.
-            then: Report 25 versus 50 for the same input and leave every file unchanged.
-          - name: Keep one behavior
-            given: Undo restores the five original colors after painting five cells in one stroke. The canvas is blue.
-            when: Keep the existing stroke-based Undo behavior in the spec and defer other choices.
-            then: Record the agreed Undo behavior without asking again. Keep colors and unrelated features out of the change.
-          - name: Reproduce existing behavior
-            given: The user wants a close recreation of an app. Only some flows can be run.
-            when: Extract the requirements for reproduction.
-            then: Group candidates by workflow, distinguish observations from inferences and disclose untested flows. Ask about important open decisions before promoting candidates.
-      - name: Capture
-        desc: Preserve decisions so another developer or agent can reproduce them without guessing.
-        rules:
-          - Record a clear requirement with a clear scope in the relevant feature without asking for a separate Capture request.
-          - Skip questions and new rules for ordinary details that already follow from the request without guessing.
-          - For a distinctive behavior or an unclear scope, ask what to preserve before recording it unless the user has already made that decision explicit.
-          - Keep experiments local to the selected output. Leave undecided behavior open.
-          - Selecting a base version does not make its details mandatory across versions.
-          - Update the existing rule when a decision changes. Favor clarity and readability over a short specification.
-          - Review each part of the feedback against the current specification. Check the actual changes for omitted decisions, accidental requirements and unrelated edits.
-          - Show a brief Capture Review only for mixed scopes or a decision that needs judgment. Report the actual outcome for each relevant part. Do not require approval for clear decisions.
-          - Leave files unchanged when the user asks only for a review. Distinguish proposed changes from applied ones.
-        cases:
-          - name: Explicit requirement
-            given: The site has no rule for external links.
-            when: The user asks for all external links to open in a new tab.
-            then: Record that rule for the site without asking again. Leave internal navigation unchanged.
-          - name: Ordinary detail
-            given: The user wants a table of contents linked to each section.
-            when: The agent chooses names for the HTML anchors.
-            then: Choose the names locally without asking or adding a naming rule.
-          - name: Distinctive behavior
-            given: Version B moves completed tasks to the bottom and dims them.
-            when: The user likes B but has not said which changes should carry over.
-            then: Ask about position and appearance. If the user confirms only dimming, record only dimming.
-          - name: Trial
-            given: The user is comparing designs.
-            when: The user wants to try a blue background in B for now.
-            then: Change only B and leave the shared specification unchanged.
-          - name: Mixed feedback
-            given: A photo picker requires clicking a checkbox. Clicking again deselects the photo.
-            when: Make the whole photo clickable in all versions, try larger previews only in B and leave the selection limit undecided.
-            then: Replace the checkbox requirement, preserve deselection and briefly distinguish all three outcomes. A new agent reading only the YAML must find no size or count constraint.
-          - name: One clear change
-            given: The user has already chosen the scope of one new requirement.
-            when: Apply the change and then receive the same request again.
-            then: Keep one rule. Do not show a Capture Review or ask for confirmation.
-          - name: Review without edits
-            given: A proposed change is clear but the user asks only what would be recorded.
-            when: Review the proposal.
-            then: Explain the proposed change without editing files or reporting that the change was applied.
-
   - name: Tool ecosystem
     desc: Anyone can build tools around the published YAML structure and improve them independently.
     rules:
       - The specification describes desired behavior. Agents generate and evolve implementations, kjlint checks specifications, and tests check each implementation.
       - Allow independent tools and agent integrations to evolve on their own release schedules and identify the specification version they support.
-
-  - name: GitHub Pages
-    desc: Explain how software engineers can discover and preserve requirements while working with AI coding agents.
-    file: design/pages.yml

@@ -60,7 +60,7 @@
 <a href="spec.html#structure">Aufbau von project.yml</a>
 <a href="spec.html#maturity">Reifegrad pro Funktion</a>
 <a href="spec.html#yaml-fields">YAML-Felder</a>
-<a href="spec.html#files">Dateien und Verweise</a>
+<a href="spec.html#files">Funktionen auf Dateien verteilen</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -80,7 +80,7 @@
 <p>Für einen fünfminütigen Vortrag brauchen Sie einen Countdown, der bei null stoppt. Reichen Ziffern oder hilft ein Balken, der die verbleibende Zeit anzeigt? Probieren Sie beides aus.</p>
 <p>Rufen Sie den <a href="installation.html#skills">Kimjang Skill</a> auf und geben Sie die Speicherorte an.</p>
 <div class="agent-prompt"><blockquote>Baue zwei Browser-Timer, die von 05:00 bis 00:00 zählen und dort stoppen. Lege A nur mit Ziffern unter outputs/001-digits/ und B mit einem Balken für die Restzeit unter den Ziffern unter outputs/002-bar/ ab. Beide sollen sich per app/index.html öffnen lassen.</blockquote></div>
-<p>Beim Erstellen jeder Version kopiert die KI die aktuelle Spezifikation und alle referenzierten Dateien. Diese Kopie ist der Snapshot. Der Code für Ausführung und Deployment liegt in <code>app/</code>.</p>
+<p>Für jede neue Version kopiert der Agent <code>project.yml</code> und die Spezifikationen aus <code>specs/</code>. Diese Kopie ist der Snapshot zum Zeitpunkt der Erstellung. Der ausführbare Code für die Bereitstellung liegt in <code>app/</code>.</p>
 <p>Öffnen Sie jede <code>app/index.html</code> in einem eigenen Fenster. Beide Timer müssen gleich lange laufen. Ob der Balken nötig ist, bleibt offen.</p>
 </section>
 <section id="branches"><h2>Entwickeln Sie Ihre Version aus der Version, die Ihnen gefällt.</h2>

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Kimjang Project v0.1",
+  "title": "Kimjang Project v0.2",
   "type": "object",
   "additionalProperties": false,
   "minProperties": 1,
@@ -22,25 +22,6 @@
         "id": { "$ref": "#/$defs/text", "description": "Optional stable identifier for references and change tracking" },
         "features": { "$ref": "#/$defs/features" },
         "desc": { "$ref": "#/$defs/text" },
-        "file": {
-          "type": "string",
-          "description": "Relative path to feature details",
-          "pattern": "^(?!/)(?!.*[:\\\\])[^\\r\\n]+\\.yml$"
-        },
-        "rules": { "$ref": "#/$defs/rules" },
-        "cases": { "$ref": "#/$defs/cases" },
-        "examples": { "$ref": "#/$defs/examples" }
-      },
-      "if": { "required": ["file"] },
-      "then": { "properties": { "rules": false, "cases": false, "examples": false, "features": false } }
-    },
-    "detail": {
-      "title": "Kimjang Feature Detail v0.1 (experimental)",
-      "type": "object",
-      "additionalProperties": false,
-      "minProperties": 1,
-      "properties": {
-        "features": { "$ref": "#/$defs/features" },
         "rules": { "$ref": "#/$defs/rules" },
         "cases": { "$ref": "#/$defs/cases" },
         "examples": { "$ref": "#/$defs/examples" }

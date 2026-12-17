@@ -1,0 +1,41 @@
+name: Capture
+desc: Preserve decisions so another developer or agent can reproduce them without guessing.
+rules:
+  - Record a clear requirement with a clear scope in the relevant feature without asking for a separate Capture request.
+  - Skip questions and new rules for ordinary details that already follow from the request without guessing.
+  - For a distinctive behavior or an unclear scope, ask what to preserve before recording it unless the user has already made that decision explicit.
+  - Keep experiments local to the selected output. Leave undecided behavior open.
+  - Selecting a base version does not make its details mandatory across versions.
+  - Update the existing rule when a decision changes. Favor clarity and readability over a short specification.
+  - Review each part of the feedback against the current specification. Check the actual changes for omitted decisions, accidental requirements and unrelated edits.
+  - Show a brief Capture Review only for mixed scopes or a decision that needs judgment. Report the actual outcome for each relevant part. Do not require approval for clear decisions.
+  - Leave files unchanged when the user asks only for a review. Distinguish proposed changes from applied ones.
+cases:
+  - name: Explicit requirement
+    given: The site has no rule for external links.
+    when: The user asks for all external links to open in a new tab.
+    then: Record that rule for the site without asking again. Leave internal navigation unchanged.
+  - name: Ordinary detail
+    given: The user wants a table of contents linked to each section.
+    when: The agent chooses names for the HTML anchors.
+    then: Choose the names locally without asking or adding a naming rule.
+  - name: Distinctive behavior
+    given: Version B moves completed tasks to the bottom and dims them.
+    when: The user likes B but has not said which changes should carry over.
+    then: Ask about position and appearance. If the user confirms only dimming, record only dimming.
+  - name: Trial
+    given: The user is comparing designs.
+    when: The user wants to try a blue background in B for now.
+    then: Change only B and leave the shared specification unchanged.
+  - name: Mixed feedback
+    given: A photo picker requires clicking a checkbox. Clicking again deselects the photo.
+    when: Make the whole photo clickable in all versions, try larger previews only in B and leave the selection limit undecided.
+    then: Replace the checkbox requirement, preserve deselection and briefly distinguish all three outcomes. A new agent reading only the YAML must find no size or count constraint.
+  - name: One clear change
+    given: The user has already chosen the scope of one new requirement.
+    when: Apply the change and then receive the same request again.
+    then: Keep one rule. Do not show a Capture Review or ask for confirmation.
+  - name: Review without edits
+    given: A proposed change is clear but the user asks only what would be recorded.
+    when: Review the proposal.
+    then: Explain the proposed change without editing files or reporting that the change was applied.

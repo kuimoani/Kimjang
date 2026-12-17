@@ -60,8 +60,8 @@
     "text": "YAML フィールド一覧"
   },
   "nav16": {
-    "source": "75e1b8228d8f6ab0",
-    "text": "ファイルの分割と参照"
+    "source": "e904012b03b81a25",
+    "text": "機能ごとにファイルを分ける"
   },
   "nav17": {
     "source": "6f9405fb08e4c8f2",
@@ -1692,8 +1692,8 @@
     "text": "中央の写真を選択肢から外した後、最初の写真と第三の写真は引き続き選択されている状態になります。そして、その数は2になります。既存の動作と新しい数値の両方を確認してください。"
   },
   "spec01": {
-    "source": "331c3d0be3e0ed29",
-    "text": "project.yml での機能の整理、成熟度、フィールド、ファイル参照について説明します。"
+    "source": "74da18968019d7c2",
+    "text": "project.yml の構造と項目、機能ごとの仕様の成熟度、specs/ への分割方法を説明します。"
   },
   "spec02": {
     "source": "76b15aa0caa0e948",
@@ -1836,24 +1836,24 @@
     "text": "<code>input</code>と、その期待される結果を<code>expected</code>として対応させてください。そのビルドにおける実際の結果は、テストレポートに記録してください。"
   },
   "spec37": {
-    "source": "011e46fb27386f97",
-    "text": "長い機能定義を別の .yml ファイルに分けた場合の相対パスです。{specversion} では試験的な機能です。"
+    "source": "7ace8bf37e711174",
+    "text": "<code>specs/</code> 内の <code>.yml</code> ファイルごとに機能を1つ定義します。自動で読み込まれるため、元の場所に同じ名前を残すと重複エラーになります。"
   },
   "spec38": {
-    "source": "85ce9a23364c8d7f",
-    "text": "もし、ケース数を数えることで他の機能が見つけにくくなる場合は、その機能だけを別のファイルに移してください。その機能のルールやケースは、そのまま保持してください。親ファイルでは、<code>name</code>と<code>file</code>を使って参照してください。また、オプションとして<code>id</code>や<code>desc</code>も指定できます。"
+    "source": "770e7796e46f882c",
+    "text": "文字数を数えるケースが増えると、ほかの機能を探しにくくなります。上の例から文字数のカウントだけを丸ごと移し、残りの2つはそのままにします。"
   },
   "spec39": {
-    "source": "c0f0e4ec421ceebf",
-    "text": "features:\n  - name: Count characters\n    id: character-count\n    file: features/count.yml"
+    "source": "7d19589d420c3658",
+    "text": "project: Character counter\ndesc: Count characters as I type my bio.\nfeatures:\n  - name: Reset input\n    rules:\n      - Reset clears the field and sets the count to zero.\n  - name: Character limit warning"
   },
   "spec40": {
-    "source": "ab98a92246f66adc",
-    "text": "rules:\n  - Count each space as one character.\ncases:\n  - name: Space between two letters\n    given: The field is empty.\n    when: Type “A B”.\n    then: The count is 3."
+    "source": "f4a4e2eff1aede9a",
+    "text": "name: Count characters\nrules:\n  - Count each space as one character.\ncases:\n  - name: Space between two letters\n    given: The field is empty.\n    when: Type “A B”.\n    then: The count is 3."
   },
   "spec41": {
-    "source": "15b988c6144c6658",
-    "text": "参照元のファイルを基準に、<code>project.yml</code> のあるフォルダ内で指定します。拡張子は <code>.yml</code>、区切りは <code>/</code> とし、循環参照を避けます。"
+    "source": "a0bbf47606a2ac3c",
+    "text": "<code>specs/count/</code> に置いた機能は <code>specs/count.yml</code> の子になります。各フォルダーには同名の親ファイルが必要です。"
   },
   "spec42": {
     "source": "3cdbca4e13bbc977",
@@ -1876,8 +1876,8 @@
     "text": "入力/出力の例と同じ動作です。"
   },
   "spec47": {
-    "source": "c337b22b85004d0e",
-    "text": "project.yml 内の参照"
+    "source": "c296040f61ece883",
+    "text": "Skill に「動作を変えずに文字数のカウントだけを別ファイルに移して」と頼んでみましょう。AI が分割前後の仕様を比較します。場所だけが変わった場合は <code>Spec Diff: 0 changes</code> と表示されます。"
   },
   "tools01": {
     "source": "5c67cedc341a5e46",
@@ -2760,8 +2760,8 @@
     "text": "ルールとケースが追加されました。"
   },
   "outputs33": {
-    "source": "ee029e4c36af2c15",
-    "text": "AI は各バージョンを作成するときに、その時点の仕様と参照先のファイルをコピーします。これが Snapshot です。実行やデプロイに必要なコードは <code>app/</code> にまとめます。"
+    "source": "f57848f95a068d2d",
+    "text": "新しいバージョンを作るたびに、AI はその時点の <code>project.yml</code> と <code>specs/</code> 内の仕様をコピーします。これが Snapshot です。実行や配布に必要なコードは <code>app/</code> にまとめます。"
   },
   "outputs34": {
     "source": "06222f21910b704f",

@@ -60,8 +60,8 @@
     "text": "Champs YAML"
   },
   "nav16": {
-    "source": "75e1b8228d8f6ab0",
-    "text": "Fichiers et références"
+    "source": "e904012b03b81a25",
+    "text": "Répartir les fonctionnalités par fichier"
   },
   "nav17": {
     "source": "6f9405fb08e4c8f2",
@@ -1692,8 +1692,8 @@
     "text": "Après désélection de la photo du milieu, la première et la troisième doivent rester sélectionnées et le compteur doit afficher 2. Vérifiez à la fois la sélection et le nouveau compteur."
   },
   "spec01": {
-    "source": "331c3d0be3e0ed29",
-    "text": "Découvrez comment project.yml organise les fonctionnalités, les niveaux de maturité, les champs et les références aux fichiers."
+    "source": "74da18968019d7c2",
+    "text": "Découvrez la structure de project.yml, la maturité de chaque fonctionnalité et le découpage de la spécification dans specs/."
   },
   "spec02": {
     "source": "76b15aa0caa0e948",
@@ -1836,24 +1836,24 @@
     "text": "Associez une entrée (<code>input</code>) avec son résultat attendu (<code>expected</code>). Conservez les résultats réels dans le rapport de test pour cette build."
   },
   "spec37": {
-    "source": "011e46fb27386f97",
-    "text": "Chemin relatif vers un fichier .yml distinct pour une description longue. Expérimental en {specversion}."
+    "source": "7ace8bf37e711174",
+    "text": "Chaque fichier <code>.yml</code> de <code>specs/</code> définit une fonctionnalité. Les fichiers sont détectés automatiquement. Si vous gardez le même nom au même niveau, kjlint signale un doublon."
   },
   "spec38": {
-    "source": "85ce9a23364c8d7f",
-    "text": "Si le fait de compter les cas rend les autres fonctionnalités difficiles à trouver, alors déplacez cette fonctionnalité dans un fichier séparé. Conservez les règles et les cas associés à cette fonctionnalité dans ce fichier. Pour y faire référence, utilisez le <code>name</code> et le <code>file</code> dans le fichier parent, avec optionnellement <code>id</code> et <code>desc</code>."
+    "source": "770e7796e46f882c",
+    "text": "À mesure que les cas de comptage de caractères se multiplient, les autres fonctionnalités deviennent difficiles à repérer. Déplacez tout le bloc de comptage de l’exemple précédent et laissez les deux autres en place."
   },
   "spec39": {
-    "source": "c0f0e4ec421ceebf",
-    "text": "features:\n  - name: Count characters\n    id: character-count\n    file: features/count.yml"
+    "source": "7d19589d420c3658",
+    "text": "project: Character counter\ndesc: Count characters as I type my bio.\nfeatures:\n  - name: Reset input\n    rules:\n      - Reset clears the field and sets the count to zero.\n  - name: Character limit warning"
   },
   "spec40": {
-    "source": "ab98a92246f66adc",
-    "text": "rules:\n  - Count each space as one character.\ncases:\n  - name: Space between two letters\n    given: The field is empty.\n    when: Type “A B”.\n    then: The count is 3."
+    "source": "f4a4e2eff1aede9a",
+    "text": "name: Count characters\nrules:\n  - Count each space as one character.\ncases:\n  - name: Space between two letters\n    given: The field is empty.\n    when: Type “A B”.\n    then: The count is 3."
   },
   "spec41": {
-    "source": "15b988c6144c6658",
-    "text": "Résolvez les chemins depuis le fichier de référence, dans le dossier de <code>project.yml</code>. Utilisez l’extension <code>.yml</code> et le séparateur <code>/</code>. Évitez les cycles."
+    "source": "a0bbf47606a2ac3c",
+    "text": "Les fonctionnalités de <code>specs/count/</code> dépendent de la fonctionnalité définie dans <code>specs/count.yml</code>. Chaque dossier doit avoir un fichier parent du même nom."
   },
   "spec42": {
     "source": "3cdbca4e13bbc977",
@@ -1876,8 +1876,8 @@
     "text": "Le comportement est le même que celui d’un exemple d’entrée/sortie."
   },
   "spec47": {
-    "source": "c337b22b85004d0e",
-    "text": "Référence dans project.yml"
+    "source": "c296040f61ece883",
+    "text": "Demandez à la Skill « Déplace le comptage des caractères dans un fichier séparé sans modifier le comportement. » L’agent compare les spécifications. Si seul l’emplacement change, vous verrez <code>Spec Diff: 0 changes</code>."
   },
   "tools01": {
     "source": "5c67cedc341a5e46",
@@ -2760,8 +2760,8 @@
     "text": "Des règles et des cas ont été ajoutés."
   },
   "outputs33": {
-    "source": "ee029e4c36af2c15",
-    "text": "À la création de chaque version, l’IA copie la spécification en vigueur et les fichiers référencés. Cette copie constitue le Snapshot. Le code à exécuter et à déployer se trouve dans <code>app/</code>."
+    "source": "f57848f95a068d2d",
+    "text": "Pour chaque nouvelle version, l’agent copie <code>project.yml</code> et les spécifications de <code>specs/</code>. Cette copie constitue le Snapshot initial. Le code à exécuter et à déployer se trouve dans <code>app/</code>."
   },
   "outputs34": {
     "source": "06222f21910b704f",

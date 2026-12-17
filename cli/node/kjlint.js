@@ -16,7 +16,22 @@ const schemaPath = portable ? path.join(here, 'kimjang.schema.json') :
 const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
 const ajv = new Ajv({ allErrors: true, strictRequired: false, ownProperties: true });
 const project = ajv.compile(schema);
-const detail = ajv.compile({ $defs: schema.$defs, $ref: '#/$defs/detail' });
+const feature = ajv.compile({ $defs: schema.$defs, $ref: '#/$defs/feature' });
+
+// Keep the old linked format isolated to the read-only --compare side.
+function snapshotValidators() {
+  const copy = structuredClone(schema);
+  const def = copy.$defs.feature;
+  const fields = ['features', 'rules', 'cases', 'examples'];
+  def.properties.file = { type: 'string', pattern: '^(?!/)(?!.*[:\\\\])[^\\r\\n]+\\.yml$' };
+  def.if = { required: ['file'] };
+  def.then = { properties: Object.fromEntries(fields.map(k => [k, false])) };
+  return {
+    project: ajv.compile(copy),
+    detail: ajv.compile({ $defs: copy.$defs, type: 'object', minProperties: 1, additionalProperties: false,
+      properties: Object.fromEntries(fields.map(k => [k, def.properties[k]])) })
+  };
+}
 const escape = s => s.replaceAll('~', '~0').replaceAll('/', '~1');
 
 function parse(text, marks) {
@@ -55,15 +70,26 @@ function parse(text, marks) {
   return doc.toJS({ maxAliasCount: 0 });
 }
 
-function changes(before, after, ptr = '', result = []) {
-  // Spec paths use array positions. YAML mapping order and file layout are immaterial.
+function changes(before, after, ptr = '', result = [], oldPtr = '') {
+  // Match siblings by name only in the feature tree, never inside example data.
+  if (Array.isArray(before) && Array.isArray(after) && /^(?:\/features\/\d+)*\/features$/.test(ptr)) {
+    const old = new Map(before.map((item, i) => [item.name, { item, i }]));
+    after.forEach((item, i) => {
+      const previous = old.get(item.name);
+      if (previous) changes(previous.item, item, ptr + '/' + i, result, oldPtr + '/' + previous.i);
+      else result.push({ kind: 'add', path: ptr + '/' + i, after: item });
+      old.delete(item.name);
+    });
+    for (const { item, i } of old.values()) result.push({ kind: 'remove', path: oldPtr + '/' + i, before: item });
+    return result;
+  }
   if (before && after && typeof before === 'object' && typeof after === 'object' &&
       Array.isArray(before) === Array.isArray(after)) {
     for (const k of new Set([...Object.keys(before), ...Object.keys(after)])) {
       const field = ptr + '/' + escape(k);
       if (!Object.hasOwn(before, k)) result.push({ kind: 'add', path: field, after: after[k] });
-      else if (!Object.hasOwn(after, k)) result.push({ kind: 'remove', path: field, before: before[k] });
-      else changes(before[k], after[k], field, result);
+      else if (!Object.hasOwn(after, k)) result.push({ kind: 'remove', path: oldPtr + '/' + escape(k), before: before[k] });
+      else changes(before[k], after[k], field, result, oldPtr + '/' + escape(k));
     }
   } else if (before !== after) {
     result.push({ kind: 'change', path: ptr, before, after });
@@ -89,7 +115,8 @@ function adviceFor(doc, add) {
   }
 }
 
-function lint(entry, target, selector, advise = false) {
+function lint(entry, target, selector, advise = false, baseline = false) {
+  const snapshot = baseline && snapshotValidators();
   if (fs.existsSync(entry)) entry = fs.realpathSync(entry);
   const root = path.dirname(path.resolve(entry));
   const cache = new Map(), marks = new Map(), diagnostics = [], advice = [];
@@ -123,7 +150,7 @@ function lint(entry, target, selector, advise = false) {
         if (issue.keyword === 'additionalProperties') {
           const key = issue.params.additionalProperty;
           ptr += '/' + escape(key);
-          message = 'Unknown key ' + key;
+          message = key === 'file' ? 'Move the complete named feature into specs/ and remove file.' : 'Unknown key ' + key;
         } else if (issue.keyword === 'pattern') {
           message = ptr.endsWith('/file') ? 'Use a relative .yml path.' : 'Enter nonblank text.';
         } else if (issue.keyword === 'required') {
@@ -137,15 +164,63 @@ function lint(entry, target, selector, advise = false) {
     return data;
   }
 
-  function walk(file, doc, base = '', parents = [], stack = []) {
+  function directory(folder) {
+    if (!folder) return [];
+    let paths;
+    try {
+      const info = fs.lstatSync(folder, { throwIfNoEntry: false });
+      if (!info && folder === path.join(root, 'specs')) return [];
+      if (!info?.isDirectory() || info.isSymbolicLink()) {
+        error('DIR', 'Use a regular specs directory without links.', location(folder));
+        return [];
+      }
+      paths = fs.readdirSync(folder, { withFileTypes: true })
+        .sort((a, b) => Buffer.compare(Buffer.from(a.name), Buffer.from(b.name)));
+    } catch {
+      error('IO', 'Cannot read specs directory.', location(folder));
+      return [];
+    }
+    const files = new Map(), dirs = new Map(), children = [];
+    for (const item of paths) {
+      const file = path.join(folder, item.name);
+      if (item.isSymbolicLink()) error('DIR', 'Links are not allowed in specs/.', location(file));
+      else if (item.isDirectory()) dirs.set(item.name, file);
+      else if (item.name.endsWith('.yml')) {
+        if (item.isFile() && item.name.length > 4) files.set(item.name.slice(0, -4), file);
+        else error('DIR', 'Use a named regular .yml file.', location(file));
+      }
+    }
+    for (const [stem, dir] of dirs) {
+      if (!files.has(stem)) error('DIR', 'Missing sibling ' + stem + '.yml for this folder.', location(dir));
+    }
+    for (const [stem, file] of files) {
+      const body = read(file, feature);
+      if (body) children.push([file, '', body, dirs.get(stem)]);
+    }
+    return children;
+  }
+
+  function walk(source, doc, base = '', parents = [], stack = [], folder) {
     const resolved = { ...doc };
     delete resolved.file;
-    if (doc.features) resolved.features = [];
+    delete resolved.features;
     if (advise) adviceFor(doc, (suffix, code, message) =>
-      advice.push({ code, message, ...location(file, base + suffix) }));
-    for (const [i, f] of (doc.features ?? []).entries()) {
-      const ptr = base + '/features/' + i, hierarchy = [...parents, f.name];
+      advice.push({ code, message, ...location(source, base + suffix) }));
+    const children = (doc.features ?? []).map((f, i) => [source, base + '/features/' + i, f]);
+    const seen = new Set();
+    for (const [file, ptr, f, subdir] of children.concat(directory(folder))) {
+      const hierarchy = [...parents, f.name];
+      if (seen.has(f.name)) {
+        error('DUPLICATE', 'Duplicate sibling feature ' + f.name + '. Rename it or move it under another parent.',
+          location(file, ptr + '/name'));
+        continue;
+      }
+      seen.add(f.name);
       let src = file, key = ptr, body = f;
+      if (f.file && !legacy) {
+        error('SCHEMA', 'Move the complete named feature into specs/ and remove file.', location(file, ptr + '/file'));
+        continue;
+      }
       if (f.file) {
         try {
           src = path.resolve(path.dirname(file), f.file);
@@ -160,7 +235,7 @@ function lint(entry, target, selector, advise = false) {
           error('REF', f.file + ' — ' + e.message, location(file, ptr + '/file'));
           continue;
         }
-        body = read(src, detail);
+        body = read(src, snapshot.detail);
         if (!body) continue;
         key = '';
       }
@@ -171,7 +246,8 @@ function lint(entry, target, selector, advise = false) {
       features.push({ name: f.name, id: f.id ?? null, hierarchy, level, stage: levels[level],
         rules, evidence, incomplete: cases.length - complete, ...location(file, ptr),
         definition: location(src, key) });
-      const child = walk(src, body, key, hierarchy, [...stack, file]);
+      const child = walk(src, body, key, hierarchy, [...stack, file], subdir);
+      resolved.features ??= [];
       if (f.file) {
         const { file: ignored, ...header } = f;
         resolved.features.push({ ...header, ...child });
@@ -180,8 +256,11 @@ function lint(entry, target, selector, advise = false) {
     return resolved;
   }
 
-  const doc = read(entry, project);
-  const resolved = doc && walk(entry, doc);
+  const doc = read(entry, snapshot ? snapshot.project : project);
+  const hasLinks = node => node.features?.some(f => f.file || hasLinks(f));
+  const legacy = baseline && doc && hasLinks(doc);
+  const folder = path.basename(entry) === 'project.yml' && !legacy ? path.join(root, 'specs') : undefined;
+  const resolved = doc && walk(entry, doc, '', [], [], folder);
   const valid = diagnostics.length === 0;
   if (!diagnostics.length && selector !== undefined) {
     features = features.filter(f => [f.id, f.name, f.hierarchy.join('/')].includes(selector));
@@ -198,7 +277,7 @@ function lint(entry, target, selector, advise = false) {
     }
   }
   const files = [...cache.keys()].map(file => path.relative(root, file).split(path.sep).join('/'));
-  const report = { version, spec: '0.1', ok: !diagnostics.length, target: target ?? null, features, diagnostics, files };
+  const report = { version, spec: '0.2', ok: !diagnostics.length, target: target ?? null, features, diagnostics, files };
   if (advise) report.advice = advice;
   return { report, resolved, valid };
 }
@@ -228,7 +307,7 @@ function main() {
   }
   const { report, resolved, valid } = lint(args.positionals[0] ?? 'project.yml', target, feature, args.values.advice);
   if (args.values.compare !== undefined) {
-    const old = lint(args.values.compare);
+    const old = lint(args.values.compare, undefined, undefined, false, true);
     for (const item of old.report.diagnostics) {
       report.diagnostics.push({ ...item, source: 'baseline', message: 'Baseline: ' + item.message });
     }

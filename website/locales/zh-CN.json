@@ -60,8 +60,8 @@
     "text": "YAML 字段说明"
   },
   "nav16": {
-    "source": "75e1b8228d8f6ab0",
-    "text": "拆分和引用文件"
+    "source": "e904012b03b81a25",
+    "text": "按功能拆分文件"
   },
   "nav17": {
     "source": "6f9405fb08e4c8f2",
@@ -1692,8 +1692,8 @@
     "text": "在取消选择中间的照片之后，第一张和第三张照片应该仍然被选中，而数量则应该是 2。请检查现有的行为以及新的数量是否正确。"
   },
   "spec01": {
-    "source": "331c3d0be3e0ed29",
-    "text": "了解 project.yml 如何组织功能、成熟度等级、字段和文件引用。"
+    "source": "74da18968019d7c2",
+    "text": "了解 project.yml 的结构和字段、各功能的规格成熟度，以及如何将规格拆分到 specs/ 中。"
   },
   "spec02": {
     "source": "76b15aa0caa0e948",
@@ -1836,24 +1836,24 @@
     "text": "将输入部分 (<code>input</code>) 与其预期结果 (<code>expected</code>) 进行配对。请在该构建的测试报告中保留实际的结果。"
   },
   "spec37": {
-    "source": "011e46fb27386f97",
-    "text": "较长的功能定义可拆分到另一个 .yml 文件中。此处填写相对路径。该功能在 {specversion} 中处于实验阶段。"
+    "source": "7ace8bf37e711174",
+    "text": "<code>specs/</code> 下的每个 <code>.yml</code> 文件定义一个功能。系统会自动读取文件，如果原位置还保留同名功能，就会报重复错误。"
   },
   "spec38": {
-    "source": "85ce9a23364c8d7f",
-    "text": "如果通过列举案例来使其他功能难以找到，那么就把该功能单独放在一个文件中吧。保持其规则和案例的完整性。在父文件中，可以通过<code>name</code>和<code>file</code>来引用该文件，也可以选择使用<code>id</code>和<code>desc</code>进行引用。"
+    "source": "770e7796e46f882c",
+    "text": "字符计数的案例多了，其他功能就不容易找了。把上例中的字符计数功能整体移到单独的文件中，其他两个功能保留在原处。"
   },
   "spec39": {
-    "source": "c0f0e4ec421ceebf",
-    "text": "features:\n  - name: Count characters\n    id: character-count\n    file: features/count.yml"
+    "source": "7d19589d420c3658",
+    "text": "project: Character counter\ndesc: Count characters as I type my bio.\nfeatures:\n  - name: Reset input\n    rules:\n      - Reset clears the field and sets the count to zero.\n  - name: Character limit warning"
   },
   "spec40": {
-    "source": "ab98a92246f66adc",
-    "text": "rules:\n  - Count each space as one character.\ncases:\n  - name: Space between two letters\n    given: The field is empty.\n    when: Type “A B”.\n    then: The count is 3."
+    "source": "f4a4e2eff1aede9a",
+    "text": "name: Count characters\nrules:\n  - Count each space as one character.\ncases:\n  - name: Space between two letters\n    given: The field is empty.\n    when: Type “A B”.\n    then: The count is 3."
   },
   "spec41": {
-    "source": "15b988c6144c6658",
-    "text": "路径相对于引用所在的文件，且不能超出 <code>project.yml</code> 所在目录。使用 <code>.yml</code> 扩展名和 <code>/</code> 分隔符，避免循环引用。"
+    "source": "a0bbf47606a2ac3c",
+    "text": "放在 <code>specs/count/</code> 中的功能会成为 <code>specs/count.yml</code> 的子功能。每个文件夹都需要一个同名的父功能文件。"
   },
   "spec42": {
     "source": "3cdbca4e13bbc977",
@@ -1876,8 +1876,8 @@
     "text": "與輸入/輸出示例相同的行為"
   },
   "spec47": {
-    "source": "c337b22b85004d0e",
-    "text": "project.yml 中的引用"
+    "source": "c296040f61ece883",
+    "text": "可以直接请 Skill 帮忙：“把字符计数单独放到一个文件里，保持原来的行为。” AI 会对比拆分前后的规格。如果只有文件位置发生变化，结果就是 <code>Spec Diff: 0 changes</code>。"
   },
   "tools01": {
     "source": "5c67cedc341a5e46",
@@ -2760,8 +2760,8 @@
     "text": "已添加规则与案例"
   },
   "outputs33": {
-    "source": "ee029e4c36af2c15",
-    "text": "每次创建版本时，AI 都会复制当时的规格及其引用的文件。这份副本称为快照（Snapshot）。运行和部署所需的代码放在 <code>app/</code> 中。"
+    "source": "f57848f95a068d2d",
+    "text": "每次创建新版本时，AI 都会复制当时的 <code>project.yml</code> 和 <code>specs/</code> 中的规格，形成 Snapshot。运行和部署所需的代码放在 <code>app/</code> 中。"
   },
   "outputs34": {
     "source": "06222f21910b704f",

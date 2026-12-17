@@ -1,0 +1,31 @@
+name: Selective Merge
+desc: Combine the parts the user values from multiple implementations.
+rules:
+  - Edit an explicitly targeted app in place by default. Create a fresh Output for a combination of peers, preservation or comparison. Never infer permission to overwrite an app from the choice of a technical base.
+  - Inspect each selected app and compare its available Snapshot with the resolved current spec. Identify the behavior behind subjective feedback before deciding how to combine it.
+  - Prefer a suitable base. Preserve selected details, reuse compatible code and recreate behavior where needed. Keep the result independent of its sources.
+  - In a new combination of peers use current rules for unselected behavior. For a targeted edit or its preserved copy, follow Evolve for unrelated differences. Respect explicit exceptions and clarify unresolved conflicts before affected changes.
+  - Give a concise Merge Preview on request or for important unresolved trade-offs. A preview alone is read-only. Proceed directly with clear implementation requests.
+  - Keep a merge local unless the user explicitly confirms lasting behavior. Apply such decisions before creating the new Snapshot. Keep merge history out of YAML.
+  - Verify each selected behavior, their interactions and retained behavior. Preserve all other apps and all existing Snapshots.
+cases:
+  - name: Add a feature to a named target
+    given: A has a local 25-minute timer. B has keyboard controls. The current spec says 50 minutes.
+    when: Add only the keyboard controls from B to A.
+    then: Edit only A, keep 25 minutes, mention the difference and verify that pausing by keyboard freezes the display.
+  - name: Combine peers
+    given: The current duration is 50 minutes. A has a circular layout and a 25-minute timer. B has shortcuts.
+    when: Combine the layout of A with the shortcuts of B.
+    then: Create a new 50-minute timer with both parts and a current Snapshot. Preserve A, B and shared requirements.
+  - name: Ambiguous scope
+    given: A uses 25 minutes and the current spec says 50 minutes.
+    when: Combine the timer behavior of A with the chart from B.
+    then: Preview the conflict and ask which duration to use before writing.
+  - name: Preview only
+    given: Two compatible apps have different controls.
+    when: Preview adding the controls of B to A.
+    then: Show the proposed target and source behavior without creating or editing files.
+  - name: Keep the original and capture one change
+    given: A has a timer and B supports keyboard shortcuts and a different theme.
+    when: Keep A, add the shortcuts to a copy and require Space to pause for all future versions.
+    then: Record only the lasting shortcut rule before taking the new Snapshot. Leave the theme out and preserve the originals.

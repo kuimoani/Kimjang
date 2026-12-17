@@ -56,6 +56,14 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
             return defects;
           });
           if(problems.length)sizes.push([lang,name,problems.slice(0,5)]);
+          if(name==='spec.html'){
+            const blocks=await page.locator('#files pre').allTextContents();
+            assert.equal(blocks[0],msg('spec39'));
+            assert.equal(blocks[1],msg('spec40'));
+            assert.ok(blocks[2].includes('spaces.yml'));
+            assert.ok((await text('#files')).includes('Spec Diff: 0 changes'));
+            assert.ok(!(await text('#yaml-fields')).includes('file:'));
+          }
           if(name==='quickstart.html'){
             await click('#sample-note');assert.equal(await value('#first-text'),msg('quickstart52'));
             await click('#first-note [data-reopen]');assert.equal(await value('#first-text'),'');

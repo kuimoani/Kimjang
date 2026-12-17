@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Specification · Kimjang</title>
-<meta name="description" content="Veja como project.yml organiza funcionalidades, níveis de maturidade, campos e referências a arquivos.">
+<meta name="description" content="Conheça a estrutura de project.yml, a maturidade de cada funcionalidade e como dividir a especificação em specs/.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -60,7 +60,7 @@
 <a href="#structure">Estrutura do project.yml</a>
 <a href="#maturity">Maturidade por recurso</a>
 <a href="#yaml-fields">Campos YAML</a>
-<a href="#files">Separação e referências</a>
+<a href="#files">Separar funcionalidades em arquivos</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -139,25 +139,35 @@ features:
 <dt>rules</dt><dd>O comportamento ou as restrições aceitos devem ser indicados como strings. Para explicar uma regra, separe o <code>text</code> e o <code>desc</code>. Escreva as regras compartilhadas apenas uma vez, no nível do projeto.</dd>
 <dt>cases</dt><dd>Descreva as condições iniciais (dadas), a ação (quando realizada) e o resultado observável (então). O formato utilizado baseia-se em cenários do tipo <a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">Gherkin</a>.</dd>
 <dt>examples</dt><dd>Associe uma entrada (<code>input</code>) com o seu resultado esperado (<code>expected</code>). Mantenha os resultados reais no relatório de teste para aquela construção.</dd>
-<dt>file</dt><dd>Caminho relativo para um arquivo .yml separado com uma definição extensa. Experimental na v0.1.</dd>
 </dl>
 </section>
-<section id="files"><h2>Separação e referências</h2>
-<p>Se o contagem de casos tornar outros recursos difíceis de encontrar, mova apenas esse recurso para um arquivo separado. Mantenha as regras e os casos juntos. Refira-o por <code>name</code> e <code>file</code> no arquivo principal, com opcionalmente <code>id</code> e <code>desc</code>.</p>
-<div class="code"><div>Referência em project.yml</div><pre>features:
-  - name: Count characters
-    id: character-count
-    file: features/count.yml</pre></div>
-<div class="code"><div>features/count.yml</div><pre>rules:
+<section id="files"><h2>Separar funcionalidades em arquivos</h2>
+<p>À medida que os casos de contagem de caracteres se acumulam, fica mais difícil encontrar as outras funcionalidades. Mova a contagem de caracteres inteira para um arquivo próprio e mantenha as outras duas onde estão.</p>
+<div class="code"><div>project.yml</div><pre>project: Character counter
+desc: Count characters as I type my bio.
+features:
+  - name: Reset input
+    rules:
+      - Reset clears the field and sets the count to zero.
+  - name: Character limit warning</pre></div>
+<div class="code"><div>specs/count.yml</div><pre>name: Count characters
+rules:
   - Count each space as one character.
 cases:
   - name: Space between two letters
     given: The field is empty.
     when: Type “A B”.
     then: The count is 3.</pre></div>
-<p>Use caminhos relativos ao arquivo de origem, dentro da pasta de <code>project.yml</code>. Use a extensão <code>.yml</code> e o separador <code>/</code>. Evite ciclos.</p>
+<p>Cada arquivo <code>.yml</code> em <code>specs/</code> define uma funcionalidade. A detecção é automática. Manter o mesmo nome no nível original gera um erro de duplicidade.</p>
+<p>As funcionalidades em <code>specs/count/</code> ficam subordinadas a <code>specs/count.yml</code>. Cada pasta precisa de um arquivo com o mesmo nome que defina a funcionalidade principal.</p>
+<div class="code"><pre>project.yml
+specs/
+├── count.yml
+└── count/
+    └── spaces.yml</pre></div>
+<p>Peça à Skill “Mova a contagem de caracteres para outro arquivo sem alterar o comportamento”. O agente compara as especificações. Se apenas o local mudou, você verá <code>Spec Diff: 0 changes</code>.</p>
 <p>As características das crianças não herdam automaticamente as regras do pai. Apenas o conteúdo da própria característica determina sua maturidade.</p>
-<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/design/SPEC.md" target="_blank" rel="noopener noreferrer">Especificação Kimjang v0.1 ↗</a>
+<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/design/SPEC.md" target="_blank" rel="noopener noreferrer">Especificação Kimjang v0.2 ↗</a>
 </section>
 
 </article>

@@ -31,6 +31,21 @@ class LintTests(unittest.TestCase):
         for example in examples:
             self.assertTrue(self.lint(example)["ok"], example)
 
+    def test_published_splits_keep_the_same_requirements(self):
+        (self.root / "specs").mkdir()
+        baseline = self.root / "before/project.yml"
+        baseline.parent.mkdir()
+        for path in (ROOT / "website/locales").glob("*.json"):
+            with self.subTest(language=path.stem):
+                messages = json.loads(path.read_text(encoding="utf-8"))
+                def text(key):
+                    return messages[key] if path.stem == "ko" else messages[key]["text"]
+                baseline.write_text(text("spec24"), encoding="utf-8")
+                (self.root / "specs/count.yml").write_text(text("spec40"), encoding="utf-8")
+                report = self.lint(text("spec39"), compare=baseline)
+                self.assertTrue(report["ok"], report["diagnostics"])
+                self.assertEqual(report["changes"], [])
+
     def test_self(self):
         result = kjlint.Lint(ROOT / "project.yml").run("case", "kjlint")
         self.assertTrue(result["ok"], result)
@@ -73,24 +88,25 @@ class LintTests(unittest.TestCase):
             ("features: [{name: A, rulse: [X]}]", "SCHEMA"),
             ("features: [{name: A, examples: [{input: 1}]}]", "SCHEMA"),
             ("features: [{name: A, file: a.yml, rules: [A]}]", "SCHEMA"),
-            ("features: [{name: A, file: missing.yml}]", "REF"),
-            ("features: [{name: A, file: ../outside.yml}]", "REF"),
-            ("features: [{name: A, file: project.yml}]", "REF")
+            ("features: [{name: A, file: missing.yml}]", "SCHEMA"),
+            ("features: [{name: A, file: ../outside.yml}]", "SCHEMA"),
+            ("features: [{name: A, file: project.yml}]", "SCHEMA")
         ]:
             with self.subTest(text=text):
                 self.assertEqual(self.lint(text)["diagnostics"][0]["code"], code)
 
     def test_detail_and_selector(self):
-        text = "features: [{name: A, file: a.yml}, {name: B, features: [{name: search}]}]"
-        detail = self.root / "a.yml"
-        detail.write_text("features: [{name: search, id: query, rules: [R]}]")
+        text = "features: [{name: B, features: [{name: search}]}]"
+        detail = self.root / "specs/a.yml"
+        detail.parent.mkdir()
+        detail.write_text("name: A\nfeatures: [{name: search, id: query, rules: [R]}]")
         for selector in ("A/search", "query"):
             result = self.lint(text, target="rule", selector=selector)
             self.assertTrue(result["ok"])
-            self.assertEqual(result["features"][0]["file"], "a.yml")
+            self.assertEqual(result["features"][0]["file"], "specs/a.yml")
         self.assertEqual(self.lint(text, selector="search")["diagnostics"][0]["code"], "SELECT")
-        detail.write_text("features: [{name: inner, file: project.yml}]")
-        self.assertEqual(self.lint(text)["diagnostics"][0]["code"], "REF")
+        detail.write_text("name: A\nfeatures: [{name: inner, file: project.yml}]")
+        self.assertEqual(self.lint(text)["diagnostics"][0]["code"], "SCHEMA")
 
     def test_cli(self):
         self.path.write_text("features: [{name: Search}]", encoding="utf-8")

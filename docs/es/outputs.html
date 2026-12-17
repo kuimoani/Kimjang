@@ -60,7 +60,7 @@
 <a href="spec.html#structure">Estructura de project.yml</a>
 <a href="spec.html#maturity">Madurez por función</a>
 <a href="spec.html#yaml-fields">Campos de YAML</a>
-<a href="spec.html#files">Archivos y referencias</a>
+<a href="spec.html#files">Separar funciones en archivos</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -80,7 +80,7 @@
 <p>Se necesita un contador regresivo para una charla de cinco minutos. El contador debe detenerse en cero. ¿Debería mostrar solo números o también una barra que se va reduciendo a medida que pasa el tiempo? Pruebe ambas opciones antes de tomar una decisión.</p>
 <p>Invoca <a href="installation.html#skills">Kimjang Skill</a> e indica dónde guardar cada versión.</p>
 <div class="agent-prompt"><blockquote>Crea dos temporizadores para el navegador. Empieza en 05:00 y para en 00:00. Guarda A solo con números en outputs/001-digits/ y B con una barra de tiempo restante debajo en outputs/002-bar/. Cada uno se abre con app/index.html.</blockquote></div>
-<p>Al crear cada versión, la IA copia la especificación vigente y los archivos a los que hace referencia. Esa copia es el Snapshot. El código que ejecutas y despliegas está en <code>app/</code>.</p>
+<p>Al crear una versión, el agente copia <code>project.yml</code> y las especificaciones de <code>specs/</code>. Esa copia es el Snapshot inicial. El código que se ejecuta y se despliega está en <code>app/</code>.</p>
 <p>Abra cada archivo <code>app/index.html</code> en una ventana separada. Ambos temporizadores deben funcionar durante la misma duración. Todavía no hemos decidido si la barra de progreso es necesaria o no.</p>
 </section>
 <section id="branches"><h2>Crea variantes a partir de tu versión favorita.</h2>

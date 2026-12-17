@@ -81,6 +81,19 @@ class PortableTests(unittest.TestCase):
                 for link in ("specification.md#reverse-capture", "specification.md#spec-diff", "specification.md#capture-review", "../SKILL.md#verify-each-implementation"):
                     self.assertIn(link + ")", build.split("## Selective Merge", 1)[1].split("## Before every Evolve", 1)[0])
 
+    def test_spec_refactoring_in_both_skills(self):
+        for agent in AGENTS:
+            with self.subTest(agent=agent), ZipFile(ROOT / f"kits/kimjang-{agent}.zip") as kit:
+                entry = kit.read("kimjang/SKILL.md").decode()
+                spec = kit.read("kimjang/references/specification.md").decode()
+                build = kit.read("kimjang/references/generate.md").decode()
+                self.assertIn("specification.md#specification-refactoring)", entry)
+                self.assertIn("## Specification Refactoring", spec)
+                self.assertIn("## Feature files", spec)
+                self.assertIn("changes: []", spec)
+                self.assertIn("specification.md#feature-files)", build)
+                self.assertIn("specs/", build)
+
     def test_skill_archives(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

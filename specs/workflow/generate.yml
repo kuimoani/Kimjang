@@ -1,0 +1,16 @@
+name: Generate
+rules:
+  - Start from the stated goal. Keep agent-chosen defaults and one-off build instructions out of all shared YAML, including descriptions and examples.
+  - Let users try the implementation before asking which important defaults to keep. Record only their decisions.
+  - Generate and compare multiple implementations of the same specification.
+  - Create a fresh directory per requested alternative. Never reuse an existing Output for Generate.
+  - When comparing a specific behavior, use the same inputs and keep unrelated conditions stable.
+cases:
+  - name: Try a timer before choosing durations
+    given: The user asks for three Pomodoro designs without specifying durations.
+    when: Build the timers using provisional focus and rest periods.
+    then: Keep the timer purpose in YAML. Leave the three-design request and assumed durations out. After the trial, ask which durations to keep if still open.
+  - name: Isolate one difference
+    given: A player is comparing two lift speeds in a one-tap game.
+    when: Generate the two trials.
+    then: Keep the course and gravity identical so the player can compare the effect of lift speed.

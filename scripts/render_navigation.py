@@ -174,8 +174,7 @@ def render(site, check=False):
                  for path in TEMPLATES.rglob('*') if path.is_file()}
     # The product, Skill and YAML specification have independent versions.
     for messages in catalogs.values():
-        for key in ("nav03", "spec37"):
-            messages[key] = messages[key].replace("{specversion}", SPEC_VERSION)
+        messages["nav03"] = messages["nav03"].replace("{specversion}", SPEC_VERSION)
     skill = (ROOT / "skills/kimjang/SKILL.md").read_text(encoding="utf-8")
     skill_title = re.search(r"^# (Kimjang Skill v\S+)$", skill, re.M)[1]
     install = Path("installation.html")

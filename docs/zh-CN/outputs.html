@@ -60,7 +60,7 @@
 <a href="spec.html#structure">project.yml 的结构</a>
 <a href="spec.html#maturity">各功能的规范成熟度</a>
 <a href="spec.html#yaml-fields">YAML 字段说明</a>
-<a href="spec.html#files">拆分和引用文件</a>
+<a href="spec.html#files">按功能拆分文件</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -80,7 +80,7 @@
 <p>对于五分钟的演讲来说，需要一个倒计时功能。倒计时必须停在零位上。是否应该只显示数字，或者显示一个不断缩小的条状指示器呢？在做出决定之前，请先尝试这两种方式。</p>
 <p>调用 <a href="installation.html#skills">Kimjang Skill</a>，指定每个版本的保存位置。</p>
 <div class="agent-prompt"><blockquote>做两个浏览器演示计时器，从 05:00 倒数到 00:00 就停止。A 只显示数字，放在 outputs/001-digits/。B 在数字下加剩余时间条，放在 outputs/002-bar/。都能通过 app/index.html 打开。</blockquote></div>
-<p>每次创建版本时，AI 都会复制当时的规格及其引用的文件。这份副本称为快照（Snapshot）。运行和部署所需的代码放在 <code>app/</code> 中。</p>
+<p>每次创建新版本时，AI 都会复制当时的 <code>project.yml</code> 和 <code>specs/</code> 中的规格，形成 Snapshot。运行和部署所需的代码放在 <code>app/</code> 中。</p>
 <p>请分别在不同的窗口中打开每个<code>app/index.html</code>文件。这两个计时器必须运行相同的时长。我们还没有决定这个条形的东西是否真的很重要。</p>
 </section>
 <section id="branches"><h2>从喜欢的版本继续开发</h2>

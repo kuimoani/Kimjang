@@ -45,8 +45,8 @@ For example, if the root says 50 minutes and A uses 25, a new timer combining Aâ
 For Generate, requested branches and merges with a new destination:
 
 1. Use a fresh directory directly under `outputs/`. Default to the next unused number and a short label, such as `001-piano`. Never overwrite or merge into an existing destination.
-2. Copy the root `project.yml` and **only** its reachable detail files beside `app/`. Keep their exact contents and relative paths. Use the validated `files` list from [Lint](specification.md#lint). If unavailable, follow explicit links from each containing file. Check for missing files, cycles, paths escaping the root, symlinks and collisions with `app/` before writing. Resolve problems with the user instead of skipping files.
-3. Verify the copy against the root, including references. Keep it unchanged even after in-place edits. It records the shared spec at creation, not the exact code or branch exceptions.
+2. Copy project.yml and every discovered feature file in specs/ alongside app/. Preserve exact bytes and relative paths. Use the validated JSON files list from [Lint](specification.md#lint). Without the CLI, follow [Feature files](specification.md#feature-files). Stop on an invalid tree or links. Do not copy unrelated YAML, docs or other Outputs.
+3. Verify the copy against the root, including the complete specs/ tree. Keep it unchanged even after in-place edits. It records the shared spec at creation, not the exact code or branch exceptions.
 4. Put the runnable project and its tests in `app/`. For a branch, start from the selected app, never its old Snapshot. Keep deployment independent of the surrounding files. Do not create an output index, lineage fields, selected-version file or verification YAML.
 
 ## Implement and check

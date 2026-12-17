@@ -1,4 +1,4 @@
-# Kimjang Specification v0.1
+# Kimjang Specification v0.2
 
 [JSON Schema](../schema/kimjang.schema.json) checks the parsed document. See [CLI usage](../README.md) for options. The specification uses major.minor versions. During 0.x, document breaking changes and increment the minor version. Tools version independently and report their supported specification. YAML files need no version field.
 
@@ -38,8 +38,6 @@ Write UTF-8 YAML in .yml files. The entry point is project.yml. Use a list for f
 | Rule | A string or an object with text | Optional desc on objects |
 | Case | name | desc, given, when, then |
 | Example | input and expected | Any JSON values, including arrays and objects |
-| External feature | name and file | id, desc |
-| Detail file | At least one field | rules, cases, examples, features |
 
 Text fields must contain a non-space character. Omit unused lists. Structural lists must contain at least one item. Data values may include empty arrays, false, zero and null. Unknown keys fail validation.
 
@@ -69,11 +67,34 @@ features:
       - name: Search
 ```
 
-Use Orders/Search to distinguish the second search. Keep product-search stable when renaming or moving the first. Only add an id for references or history. The schema checks that it is a nonblank string. Uniqueness scope, reference syntax, inheritance and aggregation are deferred.
+Use Orders/Search to distinguish the second search. Keep product-search stable when renaming or moving the first. Only add an id for references or history. The schema checks that it is a nonblank string. ID uniqueness scope, reference syntax, inheritance and aggregation are deferred.
 
-### External files (experimental)
+### Feature files
 
-Keep name and optional id and desc in the parent. Use file with a relative path ending in .yml and forward slashes. Resolve it from the containing file. Place all rules, cases, examples and children in the detail file. Keep references inside the entry directory and avoid cycles. The schema root validates the project and #/$defs/detail validates each detail file.
+Start with `project.yml`. Its optional sibling `specs/` is the only discovery directory. A project can mix inline features and files. Loading a different entry filename reads that document alone.
+
+```text
+project.yml                   project: Shop
+specs/
+  orders.yml                  name: Orders
+  orders/
+    search.yml                name: Search
+    search/
+      filters.yml             name: Filters
+  products.yml                name: Products
+```
+
+Each `.yml` inside `specs/` contains one complete feature at the top level, including its name and any inline children. Validate it against `#/$defs/feature`. Validate `project.yml` against the schema root. No extra fields or links are needed.
+
+- A folder belongs to the sibling file with the same stem. For example, `orders/search.yml` defines a child of `orders.yml`. A directory without a matching file is an error. Use ordinary files and directories, without symbolic links or junctions.
+- The YAML name determines the logical path, such as `Orders/Search/Filters`. Siblings must have distinct names, even with different ids. Resolve collisions by changing the name or parent. Keep the same name under different parents when useful.
+- Read inline children first, then files in UTF-8 filename order. Files with other extensions do not contribute features. No project-wide search is performed. Keep other projects and output directories outside `specs/`.
+
+### Migrating a linked v0.1 specification
+
+Make an isolated copy of the complete current specification. Combine each old header (name, id, desc) with its body. Move the complete feature into `specs/` or keep it inline. Remove the old `file` key and check for incoming links. To split a nested feature into a file, give its parent a file too. Compare the migrated project with the copy before making other changes. A layout-only migration must yield `changes: []`.
+
+Never rewrite old creation Snapshots. Only the baseline of `--compare` accepts the old format. If it contains a `file` reference, only explicitly linked files belong to that Snapshot, even when a directory was named `specs/`. Paths remain relative to the containing file and within the entry directory. Do not mix linked and auto-discovered formats.
 
 ## Maturity
 
@@ -83,18 +104,18 @@ Keep name and optional id and desc in the parent. Use file with a relative path 
 | Level 1 | rule | At least one rule and no complete evidence |
 | Level 2 | case | At least one rule and one complete case or example |
 
-A complete case has name, given, when and then. Evidence counts complete cases plus example rows. Evidence without rules still leaves a feature at Level 0. Project rules and children do not increase a feature's level. Detail files supply the feature's own content. Without a target, low maturity does not cause failure.
+A complete case has name, given, when and then. Evidence counts complete cases plus example rows. Evidence without rules still leaves a feature at Level 0. Project rules and children do not increase a feature's level. Without a target, low maturity does not cause failure.
 
 ## Validation boundaries
 
 Use JSON-compatible data, unique string keys and finite numbers. Avoid YAML aliases. Quote dates and ambiguous strings such as yes, no, on and off. Use plain decimal numbers and lowercase true, false and null for portability. Python uses PyYAML and jsonschema. Node.js uses yaml and Ajv. Parser-specific scalars and diagnostics can differ.
 
-The schema checks field names, types and structure. kjlint resolves references and scores features. People and agents assess meaning and conflicts. Tests compare actual behavior against expectations. Level 2 does not establish correctness or test coverage.
+The schema checks field names, types and structure. kjlint resolves the feature tree and scores features. People and agents assess meaning and conflicts. Tests compare actual behavior against expectations. Level 2 does not establish correctness or test coverage.
 
 ## Comparing specifications
 
-Run `kjlint project.yml --compare outputs/001-editor/project.yml --json` to compare the creation snapshot with the current project. Each side resolves its own references. A successful report lists the current root and reachable files in `files`. The Skill copies those files when creating an Output. The CLI is read-only.
+Run `kjlint project.yml --compare outputs/001-editor/project.yml --json` to compare the creation snapshot with the current project. Each side resolves its own specification. A successful report lists the current root and discovered files in `files`. The Skill copies those files when creating an Output. The CLI is read-only.
 
-- `changes` lists additions, removals and edits from the snapshot to the current spec. Paths use JSON Pointer and zero-based list indices. Mapping order, comments and moving identical content into a detail file do not count as changes. Reordering a list can produce multiple changes.
+- `changes` lists additions, removals and edits from the snapshot to the current spec. Paths use JSON Pointer and zero-based list indices. An edit or addition uses the current index. A removal uses the old index, including its ancestors. Siblings match by name. Reordering features, moving intact features between inline and file storage, comments and mapping order do not affect the comparison. Other arrays remain ordered. Renaming or reparenting a feature changes its logical path.
 - An empty list means equal content. Invalid input on either side yields `null` and exit code 1. Diagnostics from the snapshot carry `source: baseline`. Feature selection and maturity targets do not narrow the comparison.
 - `--advice` adds suggestions for repeated rule text and conflicting expected values for identical example inputs within a feature. Differences and suggestions alone do not change the exit code.

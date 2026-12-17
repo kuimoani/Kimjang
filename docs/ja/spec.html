@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Specification · Kimjang</title>
-<meta name="description" content="project.yml での機能の整理、成熟度、フィールド、ファイル参照について説明します。">
+<meta name="description" content="project.yml の構造と項目、機能ごとの仕様の成熟度、specs/ への分割方法を説明します。">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -60,7 +60,7 @@
 <a href="#structure">project.yml の構成</a>
 <a href="#maturity">機能ごとの仕様の成熟度</a>
 <a href="#yaml-fields">YAML フィールド一覧</a>
-<a href="#files">ファイルの分割と参照</a>
+<a href="#files">機能ごとにファイルを分ける</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -139,25 +139,35 @@ features:
 <dt>rules</dt><dd>一致した振る舞いや制約は、文字列として記述します。ルールを説明する場合は、<code>text</code>と<code>desc</code>を区別してください。共有されるルールは、プロジェクトレベルで一度だけ記述します。</dd>
 <dt>cases</dt><dd>与えられた初期状態、行動、そして観察可能な結果について説明してください。この形式は、<a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">ガーキン</a>シナリオを参考にしています。</dd>
 <dt>examples</dt><dd><code>input</code>と、その期待される結果を<code>expected</code>として対応させてください。そのビルドにおける実際の結果は、テストレポートに記録してください。</dd>
-<dt>file</dt><dd>長い機能定義を別の .yml ファイルに分けた場合の相対パスです。v0.1 では試験的な機能です。</dd>
 </dl>
 </section>
-<section id="files"><h2>ファイルの分割と参照</h2>
-<p>もし、ケース数を数えることで他の機能が見つけにくくなる場合は、その機能だけを別のファイルに移してください。その機能のルールやケースは、そのまま保持してください。親ファイルでは、<code>name</code>と<code>file</code>を使って参照してください。また、オプションとして<code>id</code>や<code>desc</code>も指定できます。</p>
-<div class="code"><div>project.yml 内の参照</div><pre>features:
-  - name: Count characters
-    id: character-count
-    file: features/count.yml</pre></div>
-<div class="code"><div>features/count.yml</div><pre>rules:
+<section id="files"><h2>機能ごとにファイルを分ける</h2>
+<p>文字数を数えるケースが増えると、ほかの機能を探しにくくなります。上の例から文字数のカウントだけを丸ごと移し、残りの2つはそのままにします。</p>
+<div class="code"><div>project.yml</div><pre>project: Character counter
+desc: Count characters as I type my bio.
+features:
+  - name: Reset input
+    rules:
+      - Reset clears the field and sets the count to zero.
+  - name: Character limit warning</pre></div>
+<div class="code"><div>specs/count.yml</div><pre>name: Count characters
+rules:
   - Count each space as one character.
 cases:
   - name: Space between two letters
     given: The field is empty.
     when: Type “A B”.
     then: The count is 3.</pre></div>
-<p>参照元のファイルを基準に、<code>project.yml</code> のあるフォルダ内で指定します。拡張子は <code>.yml</code>、区切りは <code>/</code> とし、循環参照を避けます。</p>
+<p><code>specs/</code> 内の <code>.yml</code> ファイルごとに機能を1つ定義します。自動で読み込まれるため、元の場所に同じ名前を残すと重複エラーになります。</p>
+<p><code>specs/count/</code> に置いた機能は <code>specs/count.yml</code> の子になります。各フォルダーには同名の親ファイルが必要です。</p>
+<div class="code"><pre>project.yml
+specs/
+├── count.yml
+└── count/
+    └── spaces.yml</pre></div>
+<p>Skill に「動作を変えずに文字数のカウントだけを別ファイルに移して」と頼んでみましょう。AI が分割前後の仕様を比較します。場所だけが変わった場合は <code>Spec Diff: 0 changes</code> と表示されます。</p>
 <p>子機能は、親機能のルールを自動的に継承しません。子機能の内容そのものが、その成熟度を決定します。</p>
-<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/design/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang 仕様 v0.1 ↗</a>
+<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/design/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang 仕様 v0.2 ↗</a>
 </section>
 
 </article>

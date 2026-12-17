@@ -1,19 +1,21 @@
 ---
 name: kimjang
-description: Use Kimjang to build and verify software, combine features from different versions (Selective Merge), discover requirements in existing apps (Reverse Capture), or write and lint project.yml.
+description: Use Kimjang to build and verify software, combine features from different versions (Selective Merge), discover requirements in existing apps (Reverse Capture), or write, refactor and lint project.yml and specs/.
 metadata:
-  version: "0.3.0-alpha.2"
+  version: "0.3.0-alpha.3"
 ---
 
-# Kimjang Skill v0.3.0-alpha.2
+# Kimjang Skill v0.3.0-alpha.3
 
-Read the root project.yml for agreed behavior when present. A project.yml inside an Output is its creation Snapshot. Never edit it. Write project files in English by default and reply in the user's language. Resolve skill resources from this SKILL.md directory.
+Read the root project.yml and discover its optional [specs/ tree](references/specification.md#feature-files) for agreed behavior when present. A project.yml inside an Output is its creation Snapshot. Never edit it. Write project files in English by default and reply in the user's language. Resolve skill resources from this SKILL.md directory.
 
 For feedback on requirements or a working version, follow [Capture Review](references/specification.md#capture-review) even during a build. Check scope before editing and check the resulting changes before reporting. A request to discuss, review or verify alone is read-only.
 
 On first use in a workspace, check the [kjlint runtime](references/specification.md#lint) before relying on it. Reuse a working setup for this session. Do not install software automatically. Missing tools never block prototyping.
 
 ## Choose the task
+
+- **Specification Refactoring**. To split, consolidate or reorganize requirements, follow [Refactor](references/specification.md#specification-refactoring). Review alone is read-only. Keep apps and creation Snapshots intact.
 
 - **Selective Merge**. To combine parts of several versions, follow [Selective Merge](references/generate.md#selective-merge) first. Edit a named target in place. If the request combines peers or asks for a separate version, keep the originals and create a new Output. Preview alone is read-only.
 

@@ -60,7 +60,7 @@
 <a href="spec.html#structure">Structure of project.yml</a>
 <a href="spec.html#maturity">Maturity by feature</a>
 <a href="spec.html#yaml-fields">YAML field reference</a>
-<a href="spec.html#files">Split and reference files</a>
+<a href="spec.html#files">Split features into files</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -80,7 +80,7 @@
 <p>You need a countdown for a five-minute talk. It must stop at zero. Should it show just digits or a shrinking bar as well? Try both before deciding.</p>
 <p>Invoke the <a href="installation.html#skills">Kimjang Skill</a> and tell it where to put each version.</p>
 <div class="agent-prompt"><blockquote>Build two five-minute presentation timers for the browser. Start at 05:00 and stop at 00:00. Put A with digits only in outputs/001-digits/ and B with a bar below the digits showing time left in outputs/002-bar/. Make each open from app/index.html.</blockquote></div>
-<p>When creating a version, the AI copies the current specification and its referenced files. This copy is the Snapshot. The code you run and deploy lives in <code>app/</code>.</p>
+<p>For each new version the agent copies <code>project.yml</code> and the specifications in <code>specs/</code>. This is the creation Snapshot. The runnable, deployable code lives in <code>app/</code>.</p>
 <p>Open each <code>app/index.html</code> in a separate window. Both timers must run for the same duration. We haven’t decided whether the bar is essential.</p>
 </section>
 <section id="branches"><h2>Branch from the version you like</h2>

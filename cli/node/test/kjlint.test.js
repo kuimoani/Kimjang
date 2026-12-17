@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +11,7 @@ function check(t, text, args = [], files = {}) {
   const cwd = mkdtempSync(join(tmpdir(), 'kjlint-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   writeFileSync(join(cwd, 'project.yml'), text);
+  mkdirSync(join(cwd, 'specs'));
   for (const [name, content] of Object.entries(files)) writeFileSync(join(cwd, name), content);
   const result = spawnSync(process.execPath, [cli, '--json', ...args], { cwd, encoding: 'utf8' });
   assert.equal(result.stderr, '');
@@ -30,10 +31,10 @@ test('nested features have independent maturity', t => {
 });
 
 test('incomplete case reports a gap at the detail file', t => {
-  const result = check(t, 'features: [{name: Search, id: q, file: search.yml}]',
-    ['--feature', 'q', '--target', 'case'], { 'search.yml': 'rules: [R]\ncases: [{name: Empty}]' });
+  const result = check(t, 'project: Example',
+    ['--feature', 'q', '--target', 'case'], { 'specs/search.yml': 'name: Search\nid: q\nrules: [R]\ncases: [{name: Empty}]' });
   assert.equal(result.features[0].incomplete, 1);
-  assert.equal(result.diagnostics[0].file, 'search.yml');
+  assert.equal(result.diagnostics[0].file, 'specs/search.yml');
   assert.equal(result.diagnostics[0].code, 'TARGET');
 });
 
@@ -41,8 +42,8 @@ test('bad input produces structured diagnostics', t => {
   for (const [text, code] of [
     ['project: A\nproject: B', 'YAML'], ['features: [', 'YAML'],
     ['features: [{name: A, cases: [{}]}]', 'SCHEMA'],
-    ['features: [{name: A, file: missing.yml}]', 'REF'],
-    ['features: [{name: A, file: project.yml}]', 'REF'],
-    ['features: [{name: A, file: ../outside.yml}]', 'REF'],
+    ['features: [{name: A, file: missing.yml}]', 'SCHEMA'],
+    ['features: [{name: A, file: project.yml}]', 'SCHEMA'],
+    ['features: [{name: A, file: ../outside.yml}]', 'SCHEMA'],
   ]) assert.equal(check(t, text).diagnostics[0].code, code);
 });

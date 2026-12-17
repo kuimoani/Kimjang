@@ -60,8 +60,8 @@
     "text": "Поля YAML"
   },
   "nav16": {
-    "source": "75e1b8228d8f6ab0",
-    "text": "Разбиение и ссылки"
+    "source": "e904012b03b81a25",
+    "text": "Разделение по файлам"
   },
   "nav17": {
     "source": "6f9405fb08e4c8f2",
@@ -1692,8 +1692,8 @@
     "text": "После отключения выбора средней фотографии, первую и третью фотографии следует оставить выбранными, а их количество должно составлять 2. Проверьте как существующее поведение, так и новое количество выбранных фотографий."
   },
   "spec01": {
-    "source": "331c3d0be3e0ed29",
-    "text": "Как в project.yml устроены функции, уровни зрелости, поля и ссылки на файлы."
+    "source": "74da18968019d7c2",
+    "text": "Структура project.yml, зрелость спецификации каждой функции и распределение функций по файлам в specs/."
   },
   "spec02": {
     "source": "76b15aa0caa0e948",
@@ -1836,24 +1836,24 @@
     "text": "Соедините входное значение (<code>input</code>) с ожидаемым результатом (<code>expected</code>). Фактические результаты должны быть указаны в отчете о тестировании для данной версии проекта."
   },
   "spec37": {
-    "source": "011e46fb27386f97",
-    "text": "Относительный путь к отдельному файлу .yml с подробным описанием функции. В {specversion} это экспериментальная возможность."
+    "source": "7ace8bf37e711174",
+    "text": "Каждый файл <code>.yml</code> в <code>specs/</code> определяет одну функцию. Файлы обнаруживаются автоматически. Если оставить на том же уровне функцию с таким же именем, kjlint сообщит о дубликате."
   },
   "spec38": {
-    "source": "85ce9a23364c8d7f",
-    "text": "Если подсчет случаев делает другие функции сложными для понимания, то эту функцию следует разместить в отдельном файле. Правила и примеры использования этой функции должны оставаться в этом файле. В качестве ссылки на эту функцию используются <code>name</code> и <code>file</code>. Также можно указать <code>id</code> и <code>desc</code>."
+    "source": "770e7796e46f882c",
+    "text": "Когда примеров подсчёта символов становится много, за ними трудно найти остальные функции. Вынесите подсчёт символов из примера выше целиком в отдельный файл. Остальные две функции оставьте на месте."
   },
   "spec39": {
-    "source": "c0f0e4ec421ceebf",
-    "text": "features:\n  - name: Count characters\n    id: character-count\n    file: features/count.yml"
+    "source": "7d19589d420c3658",
+    "text": "project: Character counter\ndesc: Count characters as I type my bio.\nfeatures:\n  - name: Reset input\n    rules:\n      - Reset clears the field and sets the count to zero.\n  - name: Character limit warning"
   },
   "spec40": {
-    "source": "ab98a92246f66adc",
-    "text": "rules:\n  - Count each space as one character.\ncases:\n  - name: Space between two letters\n    given: The field is empty.\n    when: Type “A B”.\n    then: The count is 3."
+    "source": "f4a4e2eff1aede9a",
+    "text": "name: Count characters\nrules:\n  - Count each space as one character.\ncases:\n  - name: Space between two letters\n    given: The field is empty.\n    when: Type “A B”.\n    then: The count is 3."
   },
   "spec41": {
-    "source": "15b988c6144c6658",
-    "text": "Пути задаются относительно ссылающегося файла в пределах папки <code>project.yml</code>. Используйте расширение <code>.yml</code> и разделитель <code>/</code>. Избегайте циклов."
+    "source": "a0bbf47606a2ac3c",
+    "text": "Функции в <code>specs/count/</code> становятся дочерними для функции из <code>specs/count.yml</code>. Для каждой папки нужен одноимённый файл родительской функции."
   },
   "spec42": {
     "source": "3cdbca4e13bbc977",
@@ -1876,8 +1876,8 @@
     "text": "При этом сохраняется то же самое поведение, что и в примере ввода/вывода данных."
   },
   "spec47": {
-    "source": "c337b22b85004d0e",
-    "text": "Ссылка в project.yml"
+    "source": "c296040f61ece883",
+    "text": "Попросите Skill «Вынеси подсчёт символов в отдельный файл, сохранив поведение». Агент сравнит обе спецификации. Если изменилось только расположение, вы увидите <code>Spec Diff: 0 changes</code>."
   },
   "tools01": {
     "source": "5c67cedc341a5e46",
@@ -2760,8 +2760,8 @@
     "text": "Добавлены правила и случаи."
   },
   "outputs33": {
-    "source": "ee029e4c36af2c15",
-    "text": "При создании каждой версии ИИ копирует текущую спецификацию и файлы, на которые она ссылается. Это исходный снимок (Snapshot). Код для запуска и развёртывания находится в <code>app/</code>."
+    "source": "f57848f95a068d2d",
+    "text": "Для каждой новой версии агент копирует <code>project.yml</code> и спецификации из <code>specs/</code>. Эта копия служит исходным Snapshot. Код для запуска и развёртывания находится в <code>app/</code>."
   },
   "outputs34": {
     "source": "06222f21910b704f",

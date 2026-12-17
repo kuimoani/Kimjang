@@ -1,0 +1,15 @@
+name: Concepts
+rules:
+  - Address software engineers using AI coding agents. Explain context loss, competing specifications, the requirements SSOT and replaceable implementations in Concepts.
+  - Illustrate incremental development with an image and playable iterations showing how requirements change.
+  - Organize the documentation around the decisions developers face. Explain why each step matters and show how Kimjang helps resolve it.
+  - Show how many independent builds can accumulate under outputs/, how to name and compare them and how a selected build can branch again. Distinguish example paths from required behavior.
+  - Teach the workflow from an initial feature request through a usable build, feedback, revision and Capture. Cover adoption in existing repositories only after the basic workflow.
+  - Use a diagram and linked technical terms in Concepts to show how a shared specification guides multiple implementations.
+  - Compare equivalent Markdown and YAML specifications side by side.
+  - Explain specification maturity before the first numbered level or example on each page.
+cases:
+  - name: First encounter with maturity levels
+    given: A developer opens Concepts or Specification directly.
+    when: They reach the first maturity label.
+    then: They have already read what Level measures and how specification maturity differs from implementation correctness.

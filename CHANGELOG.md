@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Breaking change in YAML Specification v0.2.** Replace `file` links with complete features in `specs/` or inline. A folder needs a sibling feature file with the same stem. Sibling names must be unique. [Migration steps](design/SPEC.md#migrating-a-linked-v01-specification).
+- Both kjlint implementations resolve the directory tree and match sibling features by name. Only the baseline of `--compare` can read older linked Snapshots.
+- Ask the Skill for Specification Refactoring to preview structural changes, compare with the pre-edit specification and review meaning and maturity.
+
 - Combine selected behaviors across versions with Selective Merge. Review conflicts before editing, preserve unrelated versions and verify the combined behavior. Only explicit lasting decisions change the shared spec.
 - Add Reverse Capture to the shared Skill. Start from an existing app, inspect selected behavior and capture decisions without turning defaults or suspected bugs into requirements.
 

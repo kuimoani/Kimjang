@@ -60,8 +60,8 @@
     "text": "Campos YAML"
   },
   "nav16": {
-    "source": "75e1b8228d8f6ab0",
-    "text": "Separação e referências"
+    "source": "e904012b03b81a25",
+    "text": "Separar funcionalidades em arquivos"
   },
   "nav17": {
     "source": "6f9405fb08e4c8f2",
@@ -1692,8 +1692,8 @@
     "text": "Depois de desmarcar a foto do meio, a primeira e a terceira fotos devem permanecer marcadas, e o número de fotos deve ser 2. Verifique tanto o comportamento atual quanto o novo número de fotos."
   },
   "spec01": {
-    "source": "331c3d0be3e0ed29",
-    "text": "Veja como project.yml organiza funcionalidades, níveis de maturidade, campos e referências a arquivos."
+    "source": "74da18968019d7c2",
+    "text": "Conheça a estrutura de project.yml, a maturidade de cada funcionalidade e como dividir a especificação em specs/."
   },
   "spec02": {
     "source": "76b15aa0caa0e948",
@@ -1836,24 +1836,24 @@
     "text": "Associe uma entrada (<code>input</code>) com o seu resultado esperado (<code>expected</code>). Mantenha os resultados reais no relatório de teste para aquela construção."
   },
   "spec37": {
-    "source": "011e46fb27386f97",
-    "text": "Caminho relativo para um arquivo .yml separado com uma definição extensa. Experimental na {specversion}."
+    "source": "7ace8bf37e711174",
+    "text": "Cada arquivo <code>.yml</code> em <code>specs/</code> define uma funcionalidade. A detecção é automática. Manter o mesmo nome no nível original gera um erro de duplicidade."
   },
   "spec38": {
-    "source": "85ce9a23364c8d7f",
-    "text": "Se o contagem de casos tornar outros recursos difíceis de encontrar, mova apenas esse recurso para um arquivo separado. Mantenha as regras e os casos juntos. Refira-o por <code>name</code> e <code>file</code> no arquivo principal, com opcionalmente <code>id</code> e <code>desc</code>."
+    "source": "770e7796e46f882c",
+    "text": "À medida que os casos de contagem de caracteres se acumulam, fica mais difícil encontrar as outras funcionalidades. Mova a contagem de caracteres inteira para um arquivo próprio e mantenha as outras duas onde estão."
   },
   "spec39": {
-    "source": "c0f0e4ec421ceebf",
-    "text": "features:\n  - name: Count characters\n    id: character-count\n    file: features/count.yml"
+    "source": "7d19589d420c3658",
+    "text": "project: Character counter\ndesc: Count characters as I type my bio.\nfeatures:\n  - name: Reset input\n    rules:\n      - Reset clears the field and sets the count to zero.\n  - name: Character limit warning"
   },
   "spec40": {
-    "source": "ab98a92246f66adc",
-    "text": "rules:\n  - Count each space as one character.\ncases:\n  - name: Space between two letters\n    given: The field is empty.\n    when: Type “A B”.\n    then: The count is 3."
+    "source": "f4a4e2eff1aede9a",
+    "text": "name: Count characters\nrules:\n  - Count each space as one character.\ncases:\n  - name: Space between two letters\n    given: The field is empty.\n    when: Type “A B”.\n    then: The count is 3."
   },
   "spec41": {
-    "source": "15b988c6144c6658",
-    "text": "Use caminhos relativos ao arquivo de origem, dentro da pasta de <code>project.yml</code>. Use a extensão <code>.yml</code> e o separador <code>/</code>. Evite ciclos."
+    "source": "a0bbf47606a2ac3c",
+    "text": "As funcionalidades em <code>specs/count/</code> ficam subordinadas a <code>specs/count.yml</code>. Cada pasta precisa de um arquivo com o mesmo nome que defina a funcionalidade principal."
   },
   "spec42": {
     "source": "3cdbca4e13bbc977",
@@ -1876,8 +1876,8 @@
     "text": "O comportamento é o mesmo que no exemplo de entrada/saída."
   },
   "spec47": {
-    "source": "c337b22b85004d0e",
-    "text": "Referência em project.yml"
+    "source": "c296040f61ece883",
+    "text": "Peça à Skill “Mova a contagem de caracteres para outro arquivo sem alterar o comportamento”. O agente compara as especificações. Se apenas o local mudou, você verá <code>Spec Diff: 0 changes</code>."
   },
   "tools01": {
     "source": "5c67cedc341a5e46",
@@ -2760,8 +2760,8 @@
     "text": "Foram adicionados regras e casos de uso."
   },
   "outputs33": {
-    "source": "ee029e4c36af2c15",
-    "text": "Ao criar cada versão, a IA copia a especificação atual e os arquivos referenciados. Essa cópia é o Snapshot. O código que você executa e publica fica em <code>app/</code>."
+    "source": "f57848f95a068d2d",
+    "text": "A cada nova versão, o agente copia <code>project.yml</code> e as especificações de <code>specs/</code>. Essa cópia é o Snapshot inicial. O código para execução e implantação fica em <code>app/</code>."
   },
   "outputs34": {
     "source": "06222f21910b704f",

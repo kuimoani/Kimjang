@@ -60,8 +60,8 @@
     "text": "YAML field reference"
   },
   "nav16": {
-    "source": "75e1b8228d8f6ab0",
-    "text": "Split and reference files"
+    "source": "e904012b03b81a25",
+    "text": "Split features into files"
   },
   "nav17": {
     "source": "6f9405fb08e4c8f2",
@@ -1692,8 +1692,8 @@
     "text": "After deselecting the middle photo, the first and third should stay selected and the count should be 2. Check both the existing behavior and the new count."
   },
   "spec01": {
-    "source": "331c3d0be3e0ed29",
-    "text": "Learn how project.yml organizes features, maturity levels, fields and file references."
+    "source": "74da18968019d7c2",
+    "text": "Learn how project.yml is structured, how feature maturity works and when to move features into specs/."
   },
   "spec02": {
     "source": "76b15aa0caa0e948",
@@ -1836,24 +1836,24 @@
     "text": "Pair an input (<code>input</code>) with its expected result (<code>expected</code>). Keep actual results in the test report for that build."
   },
   "spec37": {
-    "source": "011e46fb27386f97",
-    "text": "Relative path to a separate .yml file for a long feature. Experimental in {specversion}."
+    "source": "7ace8bf37e711174",
+    "text": "Each <code>.yml</code> file under <code>specs/</code> defines one feature. Discovery is automatic. Leaving the same name at the original level causes a duplicate error."
   },
   "spec38": {
-    "source": "85ce9a23364c8d7f",
-    "text": "If counting cases make other features hard to find, move just that feature to a file. Keep its rules and cases together. Reference it by <code>name</code> and <code>file</code> in the parent, with optional <code>id</code> and <code>desc</code>."
+    "source": "770e7796e46f882c",
+    "text": "As the list of character-counting cases grows, the other features get harder to find. Move the entire counting feature out of the example above. Leave the other two in place."
   },
   "spec39": {
-    "source": "c0f0e4ec421ceebf",
-    "text": "features:\n  - name: Count characters\n    id: character-count\n    file: features/count.yml"
+    "source": "7d19589d420c3658",
+    "text": "project: Character counter\ndesc: Count characters as I type my bio.\nfeatures:\n  - name: Reset input\n    rules:\n      - Reset clears the field and sets the count to zero.\n  - name: Character limit warning"
   },
   "spec40": {
-    "source": "ab98a92246f66adc",
-    "text": "rules:\n  - Count each space as one character.\ncases:\n  - name: Space between two letters\n    given: The field is empty.\n    when: Type “A B”.\n    then: The count is 3."
+    "source": "f4a4e2eff1aede9a",
+    "text": "name: Count characters\nrules:\n  - Count each space as one character.\ncases:\n  - name: Space between two letters\n    given: The field is empty.\n    when: Type “A B”.\n    then: The count is 3."
   },
   "spec41": {
-    "source": "15b988c6144c6658",
-    "text": "Resolve paths relative to the referring file. Stay within the folder containing <code>project.yml</code>. Use the <code>.yml</code> extension and <code>/</code> separator. Avoid cycles."
+    "source": "a0bbf47606a2ac3c",
+    "text": "Features in <code>specs/count/</code> become children of <code>specs/count.yml</code>. Each folder needs a matching parent file."
   },
   "spec42": {
     "source": "3cdbca4e13bbc977",
@@ -1876,8 +1876,8 @@
     "text": "The same behavior as an input/output example"
   },
   "spec47": {
-    "source": "c337b22b85004d0e",
-    "text": "Reference in project.yml"
+    "source": "c296040f61ece883",
+    "text": "Try asking the Skill, “Move character counting to a separate file without changing behavior.” The agent compares the two specifications. Moving files alone yields <code>Spec Diff: 0 changes</code>."
   },
   "tools01": {
     "source": "5c67cedc341a5e46",
@@ -2760,8 +2760,8 @@
     "text": "rule and case added"
   },
   "outputs33": {
-    "source": "ee029e4c36af2c15",
-    "text": "When creating a version, the AI copies the current specification and its referenced files. This copy is the Snapshot. The code you run and deploy lives in <code>app/</code>."
+    "source": "f57848f95a068d2d",
+    "text": "For each new version the agent copies <code>project.yml</code> and the specifications in <code>specs/</code>. This is the creation Snapshot. The runnable, deployable code lives in <code>app/</code>."
   },
   "outputs34": {
     "source": "06222f21910b704f",

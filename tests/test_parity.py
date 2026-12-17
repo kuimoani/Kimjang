@@ -72,10 +72,10 @@ class ParityTests(unittest.TestCase):
             for text, code in [
                 ("features: [", "YAML"),
                 ("desc: first\ndesc: second", "YAML"),
-                ("features: [{name: X, file: missing.yml}]", "REF"),
+                ("features: [{name: X, file: missing.yml}]", "SCHEMA"),
                 ("features: [{name: X, unknown: true}]", "SCHEMA"),
                 ("features: [{name: X, rules: [false]}]", "SCHEMA"),
-                ("features: [{name: X, file: project.yml}]", "REF"),
+                ("features: [{name: X, file: project.yml}]", "SCHEMA"),
             ]:
                 file.write_text(text, encoding="utf-8")
                 for r in run_both(file, "--json"):

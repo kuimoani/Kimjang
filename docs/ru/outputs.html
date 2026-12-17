@@ -60,7 +60,7 @@
 <a href="spec.html#structure">Структура project.yml</a>
 <a href="spec.html#maturity">Зрелость по функциям</a>
 <a href="spec.html#yaml-fields">Поля YAML</a>
-<a href="spec.html#files">Разбиение и ссылки</a>
+<a href="spec.html#files">Разделение по файлам</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -80,7 +80,7 @@
 <p>Для пятиминутного выступления нужен таймер с обратным отсчётом до нуля. Достаточно цифр или нужна ещё и полоска оставшегося времени? Попробуйте оба варианта.</p>
 <p>Вызовите <a href="installation.html#skills">Kimjang Skill</a> и укажите пути версий.</p>
 <div class="agent-prompt"><blockquote>Сделай два таймера для браузера с обратным отсчётом от 05:00 до остановки на 00:00. Сохрани A только с цифрами в outputs/001-digits/, а B с полосой оставшегося времени под цифрами в outputs/002-bar/. Каждый открывается через app/index.html.</blockquote></div>
-<p>При создании каждой версии ИИ копирует текущую спецификацию и файлы, на которые она ссылается. Это исходный снимок (Snapshot). Код для запуска и развёртывания находится в <code>app/</code>.</p>
+<p>Для каждой новой версии агент копирует <code>project.yml</code> и спецификации из <code>specs/</code>. Эта копия служит исходным Snapshot. Код для запуска и развёртывания находится в <code>app/</code>.</p>
 <p>Откройте каждый <code>app/index.html</code> в отдельном окне. Оба таймера должны отсчитать одинаковое время. Нужна ли полоска, мы пока не решили.</p>
 </section>
 <section id="branches"><h2>Выберите версию, которая вам нравится.</h2>

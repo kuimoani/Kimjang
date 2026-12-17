@@ -1,0 +1,17 @@
+name: Navigation
+rules:
+  - Separate the landing page from the documentation. Start with a brief introduction, installation and a short hands-on tutorial before the deeper concepts.
+  - Use English top navigation, a collapsible two-level documentation sidebar and separate topic pages. Keep Concepts on one continuous page with four concise chapters covering shared requirements, incremental development, structured specifications and verification. List their titles in reading order without numbers in the sidebar. Keep only FAQs in Resources.
+  - Open external web links in a new tab.
+  - Keep the home introduction and illustration together. Put specification and tools under Documentation.
+  - Show Home, Documentation, Install and Examples in this order. Use the Getting Started installation page and the same example gallery from both navigation menus.
+  - Show the latest Kimjang release beside the brand on every page. Link it to the changelog. Show the supported YAML specification version separately on the Specification page.
+cases:
+  - name: Follow an external reference
+    given: A reader is viewing the documentation.
+    when: They follow an external technical reference.
+    then: The reference opens in a new tab and the documentation remains in the current tab.
+  - name: Navigate the documentation
+    given: A reader opens Documentation from the homepage.
+    when: They expand Concepts and choose a chapter.
+    then: The requested chapter is visible on the continuous Concepts page and the reader can scroll through all four chapters. Only navigation groups collapse.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Specification · Kimjang</title>
-<meta name="description" content="Découvrez comment project.yml organise les fonctionnalités, les niveaux de maturité, les champs et les références aux fichiers.">
+<meta name="description" content="Découvrez la structure de project.yml, la maturité de chaque fonctionnalité et le découpage de la spécification dans specs/.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -60,7 +60,7 @@
 <a href="#structure">Structure de project.yml</a>
 <a href="#maturity">Maturité par fonctionnalité</a>
 <a href="#yaml-fields">Champs YAML</a>
-<a href="#files">Fichiers et références</a>
+<a href="#files">Répartir les fonctionnalités par fichier</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -139,25 +139,35 @@ features:
 <dt>rules</dt><dd>Les comportements ou contraintes acceptés sont indiqués sous forme de chaînes de caractères. Pour expliquer une règle, séparez les éléments <code>text</code> et <code>desc</code>. Écrivez les règles communes une seule fois au niveau du projet.</dd>
 <dt>cases</dt><dd>Décrivez les conditions de départ données, l’action qui sera effectuée et le résultat observable. Le format utilisé est basé sur les scénarios de type <a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">Gherkin</a>.</dd>
 <dt>examples</dt><dd>Associez une entrée (<code>input</code>) avec son résultat attendu (<code>expected</code>). Conservez les résultats réels dans le rapport de test pour cette build.</dd>
-<dt>file</dt><dd>Chemin relatif vers un fichier .yml distinct pour une description longue. Expérimental en v0.1.</dd>
 </dl>
 </section>
-<section id="files"><h2>Fichiers et références</h2>
-<p>Si le fait de compter les cas rend les autres fonctionnalités difficiles à trouver, alors déplacez cette fonctionnalité dans un fichier séparé. Conservez les règles et les cas associés à cette fonctionnalité dans ce fichier. Pour y faire référence, utilisez le <code>name</code> et le <code>file</code> dans le fichier parent, avec optionnellement <code>id</code> et <code>desc</code>.</p>
-<div class="code"><div>Référence dans project.yml</div><pre>features:
-  - name: Count characters
-    id: character-count
-    file: features/count.yml</pre></div>
-<div class="code"><div>features/count.yml</div><pre>rules:
+<section id="files"><h2>Répartir les fonctionnalités par fichier</h2>
+<p>À mesure que les cas de comptage de caractères se multiplient, les autres fonctionnalités deviennent difficiles à repérer. Déplacez tout le bloc de comptage de l’exemple précédent et laissez les deux autres en place.</p>
+<div class="code"><div>project.yml</div><pre>project: Character counter
+desc: Count characters as I type my bio.
+features:
+  - name: Reset input
+    rules:
+      - Reset clears the field and sets the count to zero.
+  - name: Character limit warning</pre></div>
+<div class="code"><div>specs/count.yml</div><pre>name: Count characters
+rules:
   - Count each space as one character.
 cases:
   - name: Space between two letters
     given: The field is empty.
     when: Type “A B”.
     then: The count is 3.</pre></div>
-<p>Résolvez les chemins depuis le fichier de référence, dans le dossier de <code>project.yml</code>. Utilisez l’extension <code>.yml</code> et le séparateur <code>/</code>. Évitez les cycles.</p>
+<p>Chaque fichier <code>.yml</code> de <code>specs/</code> définit une fonctionnalité. Les fichiers sont détectés automatiquement. Si vous gardez le même nom au même niveau, kjlint signale un doublon.</p>
+<p>Les fonctionnalités de <code>specs/count/</code> dépendent de la fonctionnalité définie dans <code>specs/count.yml</code>. Chaque dossier doit avoir un fichier parent du même nom.</p>
+<div class="code"><pre>project.yml
+specs/
+├── count.yml
+└── count/
+    └── spaces.yml</pre></div>
+<p>Demandez à la Skill « Déplace le comptage des caractères dans un fichier séparé sans modifier le comportement. » L’agent compare les spécifications. Si seul l’emplacement change, vous verrez <code>Spec Diff: 0 changes</code>.</p>
 <p>Les caractéristiques enfants ne héritent pas automatiquement des règles de la caractéristique parent. Seul le contenu propre de la caractéristique détermine son niveau de maturité.</p>
-<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/design/SPEC.md" target="_blank" rel="noopener noreferrer">Spécification Kimjang v0.1 ↗</a>
+<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/design/SPEC.md" target="_blank" rel="noopener noreferrer">Spécification Kimjang v0.2 ↗</a>
 </section>
 
 </article>

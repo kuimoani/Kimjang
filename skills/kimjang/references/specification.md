@@ -1,8 +1,17 @@
 # Specification and Capture
 
-Start with a project name or a single desc. Use a list of named features. Each can have an id, desc, rules, cases, examples and nested features. Use ids for stable references when needed. Resolve file links relative to their containing YAML. Stop cycles and report missing files. Project rules apply across outputs. Read relevant parents without assuming rule inheritance.
+Start with a project name or a single desc. Use a list of named features. Each can have an id, desc, rules, cases, examples and nested features. Use ids for stable references when needed. Read the [feature files](#feature-files) alongside inline features. Project rules apply across outputs. Read relevant parents without assuming rule inheritance.
 
 Write a rule as text or as an object with text and optional desc. A complete named case has given, when and then. An example has input and expected. Treat embedded code as explanatory text. See the installed schema at `scripts/schema/kimjang.schema.json`.
+
+## Feature files
+
+Start with project.yml alone. If needed, discover only its sibling specs/ tree. Use the CLI JSON files list and feature locations. Without a CLI, follow the same rules:
+
+- Each specs/**/*.yml file holds **one** named feature, including any id, desc, rules, cases, examples and inline children. No file key or wrapper. Ignore unrelated YAML, other projects and outputs/.
+- specs/editor.yml owns specs/editor/. A nested specs/editor/count.yml defines its child. Use the name inside each file for selection. A folder needs a same-stem sibling file. Never follow symlinks.
+- Combine inline children and file children at the same level. Sibling names must be unique. Report missing parents and duplicates. Never silently skip, merge or rename a feature.
+- When migrating a current linked spec, take a complete isolated copy first. Combine each old header and its detail under the same logical parent, remove the link and compare against the old copy. Only the baseline of --compare reads old file links.
 
 ## Capture decisions
 
@@ -13,7 +22,7 @@ Before changing how people use the software, ask about unresolved changes to an 
 ### Capture Review
 
 1. Check the requested action. For discussion, review or verification alone, leave files unchanged and describe any proposal as a proposal.
-2. Split the feedback into individual decisions. Compare each with the relevant YAML, including referenced files.
+2. Split the feedback into individual decisions. Compare each with the relevant YAML, including files in specs/. Avoid exact duplicates. Suggest substantial reorganization separately and wait for a request.
    - **Confirmed** — Apply the agreed behavior at its stated scope without asking again.
    - **Trial** — Keep a one-off change in the requested output only.
    - **Open** — Keep undecided choices out of the spec. Respect an explicit deferral. If the scope is ambiguous, ask one focused question about that part. For conflicting decisions, show both outcomes for the same input. Continue independent work.
@@ -39,7 +48,7 @@ Use an existing app to discover candidate requirements. The current root spec ho
 
 ### Check and record
 
-1. Identify the intended app or Output. Resolve the current root and relevant detail files. Treat a broken reference as missing evidence, not permission to replace the spec. Inspect the selected app even if a Snapshot exists. Never edit a Snapshot, move code or create an Output for extraction alone.
+1. Identify the intended app or Output. Resolve the current root and relevant feature files. Treat an invalid tree as missing evidence, not permission to replace the spec. Inspect the selected app even if a Snapshot exists. Never edit a Snapshot, move code or create an Output for extraction alone.
 2. Check docs, code, tests and prior decisions where available. Use a safe example on the real app when possible. Distinguish observed results from source-only inferences. Avoid real transactions or writes to user data. Say what you could not run.
 3. Compare the same input against the current spec. Skip matches. Flag suspected defects and contradictions separately. If a relevant choice is unclear, show both outcomes and ask only about that choice. Preserve the current rule until the user explicitly changes it. Other confirmed work can proceed.
 4. Use [Capture Review](#capture-review). Write confirmed changes in their owning files, including affected cases or examples. Keep incidental details, hypotheses, untested assumptions and deferred choices out of every YAML field. Leave unrelated features alone. After edits run [lint](#lint) and check the diff. Report observations and remaining gaps in chat.
@@ -56,9 +65,18 @@ Use the available [CLI](#lint) with the current root first and the creation Snap
 node "<SKILL_DIR>/scripts/kjlint.mjs" project.yml --compare outputs/001-piano/project.yml --json
 ```
 
-Use the same arguments with Python. Compare from Snapshot to root. Map array indices in `changes` to names in the expanded spec. An empty list means equal content. Missing or null changes mean the result is unavailable. If the CLI is unavailable, compare the complete YAML manually, resolving references recursively. Never assume a match.
+Use the same arguments with Python. Compare from Snapshot to root. Map array indices in `changes` to names in the expanded spec. An empty list means equal content. Missing or null changes mean the result is unavailable. If the CLI is unavailable, compare the complete YAML manually, reading each side’s own specs/ tree and following old links only within an older Snapshot. Never assume a match.
 
-When splitting a specification, keep a temporary copy of the original and all references. Preserve names, ids, order, rules, cases, examples and descriptions. Run the comparison with `--advice`. Expect zero changes for a layout-only refactor. Review duplicate rules and conflicting examples without blocking on advice alone.
+Feature order is immaterial. A removal uses the old index and an addition or edit uses the current index. Moving to another parent changes scope. Review both sides of a move before interpreting it as new behavior.
+
+## Specification Refactoring
+
+1. For a review, suggest changes without editing. During Capture, update the owning rule in place and avoid exact duplicates. Start a wider cleanup only when requested. Briefly preview affected features, moves and likely Level changes. Ask only about unresolved decisions.
+2. Make an isolated temporary baseline of the **current** project.yml and its entire spec tree. Use a separate working copy outside specs/ and outputs/. Preserve user edits, comments, names, ids, descriptions and evidence. Never edit an app or its creation Snapshot.
+3. Apply layout changes first. Move the whole named feature and its children together. Check incoming references in docs, commands and tests. Run kjlint on the candidate with --compare against the temporary baseline, --advice and --json. Require ok and changes: [] for layout alone. A successful exit does not imply an empty diff.
+4. For requested rewrites or regrouping, map every affected rule, case and example from old to new. Check scope, exceptions, inputs and expected results, including what each parent still covers. Preserve order within rules, cases, examples and data. Keep uncertain duplicates. A repeated sentence with a different description needs review. Never resolve conflicting requirements by deleting one. Show competing outcomes and handle that decision separately through Capture.
+5. Rerun the comparison and review every intentional difference and per-feature Level. Advice alone is nonblocking. If a baseline or check is unavailable, the source has changed, or an unintended difference remains, do not apply the affected edits. Otherwise apply the reviewed edits, check again and report counts, Level changes and open questions. Leave temporary reports out of the spec.
+
 
 ## Lint
 

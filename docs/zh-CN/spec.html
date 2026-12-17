@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Specification · Kimjang</title>
-<meta name="description" content="了解 project.yml 如何组织功能、成熟度等级、字段和文件引用。">
+<meta name="description" content="了解 project.yml 的结构和字段、各功能的规格成熟度，以及如何将规格拆分到 specs/ 中。">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -60,7 +60,7 @@
 <a href="#structure">project.yml 的结构</a>
 <a href="#maturity">各功能的规范成熟度</a>
 <a href="#yaml-fields">YAML 字段说明</a>
-<a href="#files">拆分和引用文件</a>
+<a href="#files">按功能拆分文件</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -139,25 +139,35 @@ features:
 <dt>rules</dt><dd>同意的行为或约束条件以字符串形式表示。为了说明某个规则，需要将<code>text</code>和<code>desc</code>分开书写。在项目级别，只需编写一次共享规则即可。</dd>
 <dt>cases</dt><dd>描述给定的起始条件、行动（何时进行）以及可观察到的结果（之后）。该格式借鉴了 <a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">Gherkin</a> 场景的描述方式。</dd>
 <dt>examples</dt><dd>将输入部分 (<code>input</code>) 与其预期结果 (<code>expected</code>) 进行配对。请在该构建的测试报告中保留实际的结果。</dd>
-<dt>file</dt><dd>较长的功能定义可拆分到另一个 .yml 文件中。此处填写相对路径。该功能在 v0.1 中处于实验阶段。</dd>
 </dl>
 </section>
-<section id="files"><h2>拆分和引用文件</h2>
-<p>如果通过列举案例来使其他功能难以找到，那么就把该功能单独放在一个文件中吧。保持其规则和案例的完整性。在父文件中，可以通过<code>name</code>和<code>file</code>来引用该文件，也可以选择使用<code>id</code>和<code>desc</code>进行引用。</p>
-<div class="code"><div>project.yml 中的引用</div><pre>features:
-  - name: Count characters
-    id: character-count
-    file: features/count.yml</pre></div>
-<div class="code"><div>features/count.yml</div><pre>rules:
+<section id="files"><h2>按功能拆分文件</h2>
+<p>字符计数的案例多了，其他功能就不容易找了。把上例中的字符计数功能整体移到单独的文件中，其他两个功能保留在原处。</p>
+<div class="code"><div>project.yml</div><pre>project: Character counter
+desc: Count characters as I type my bio.
+features:
+  - name: Reset input
+    rules:
+      - Reset clears the field and sets the count to zero.
+  - name: Character limit warning</pre></div>
+<div class="code"><div>specs/count.yml</div><pre>name: Count characters
+rules:
   - Count each space as one character.
 cases:
   - name: Space between two letters
     given: The field is empty.
     when: Type “A B”.
     then: The count is 3.</pre></div>
-<p>路径相对于引用所在的文件，且不能超出 <code>project.yml</code> 所在目录。使用 <code>.yml</code> 扩展名和 <code>/</code> 分隔符，避免循环引用。</p>
+<p><code>specs/</code> 下的每个 <code>.yml</code> 文件定义一个功能。系统会自动读取文件，如果原位置还保留同名功能，就会报重复错误。</p>
+<p>放在 <code>specs/count/</code> 中的功能会成为 <code>specs/count.yml</code> 的子功能。每个文件夹都需要一个同名的父功能文件。</p>
+<div class="code"><pre>project.yml
+specs/
+├── count.yml
+└── count/
+    └── spaces.yml</pre></div>
+<p>可以直接请 Skill 帮忙：“把字符计数单独放到一个文件里，保持原来的行为。” AI 会对比拆分前后的规格。如果只有文件位置发生变化，结果就是 <code>Spec Diff: 0 changes</code>。</p>
 <p>子功能不会自动继承父功能的规则。只有子功能自身的內容才決定其成熟度。</p>
-<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/design/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang 规范 v0.1 ↗</a>
+<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/design/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang 规范 v0.2 ↗</a>
 </section>
 
 </article>

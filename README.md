@@ -26,7 +26,7 @@
 
 You discover what you want by trying the software. When you start a new chat, how does the next coding agent know which behavior to preserve?
 
-In Kimjang, your prompt describes what to build next. **`project.yml` records what every version must do.** Together they give the agent its source code.
+In Kimjang, your prompt describes what to build next. **The specification starts in `project.yml` and records what every version must do.** Together they give the agent its source code.
 
 Use the [Kimjang Skill](skills/kimjang/SKILL.md) with Codex or Claude Code to build alternatives in `outputs/`. Try them side by side, then capture the behavior you want to keep. The next agent can test a new implementation against those same requirements.
 
@@ -91,11 +91,13 @@ We recommend GPT 6 Sol (low) or higher for Codex and Sonnet 5.5 (low) or higher 
 | **Generate** | Builds alternatives from the same requirements. The agent tries defaults in the app, leaves them out of YAML and asks about important open choices after you try the result. |
 | **Evolve** | “Add a save indicator to B” edits B in place. Ask to preserve B or compare alternatives to create a separate version. |
 | **[Selective Merge](https://kuimoani.github.io/Kimjang/en/guides.html#selective-merge)** | “Add B’s shortcuts to A” edits A. “Combine A’s layout and B’s shortcuts” creates a new Output and keeps both originals. Ask for a Merge Preview to see the plan without edits. |
-| **Capture** | Records confirmed requirements in `project.yml`. “Always save as I type” becomes a rule for future builds. |
+| **Capture** | Records confirmed requirements in the owning feature. “Always save as I type” becomes a rule for future builds. |
+
+**[Specification Refactoring](skills/kimjang/references/specification.md#specification-refactoring)** keeps a growing spec readable. Start with one file. Ask “Move the editor feature into its own file and preserve the behavior.” The Skill checks that the resolved spec stays the same. A file such as `specs/editor.yml` owns the features in `specs/editor/`. See [feature files and migration](design/SPEC.md#feature-files).
 
 **[Reverse Capture](skills/kimjang/references/specification.md#reverse-capture)** works with existing projects, even without a spec. Ask “Start using Kimjang here” for a small feature outline, or “Check how Undo works and compare it with the spec. Don't edit files” for a read-only review. Confirm the behavior you want future builds to preserve. Current behavior alone does not establish intent.
 
-Each new [Output](skills/kimjang/references/generate.md) has a runnable project in `outputs/001-editor/app/` and a snapshot of the original `project.yml` and its referenced files alongside it. The root spec holds current decisions. Before every edit or branch, the agent compares the two and checks the app. It follows explicit instructions, skips changes already in place and briefly notes unrelated differences left untouched. It asks only when the impact or scope of a relevant change is unclear. The original snapshot stays intact.
+Each new [Output](skills/kimjang/references/generate.md) has a runnable project in `outputs/001-editor/app/` and a snapshot of the original `project.yml` and its optional `specs/` tree alongside it. The root spec holds current decisions. Before every edit or branch, the agent compares the two and checks the app. It follows explicit instructions, skips changes already in place and briefly notes unrelated differences left untouched. It asks only when the impact or scope of a relevant change is unclear. The original snapshot stays intact.
 
 **[Capture Review](https://kuimoani.github.io/Kimjang/en/guides.html#capture-review)** checks that the spec matches your feedback. If you mix a lasting decision with an experiment or leave a choice unclear, the agent briefly separates the outcomes. A single clear decision can go straight into the spec. Ask for a review only to preview a change without editing files.
 

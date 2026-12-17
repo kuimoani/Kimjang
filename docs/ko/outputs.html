@@ -60,7 +60,7 @@
 <a href="spec.html#structure">project.yml 구조</a>
 <a href="spec.html#maturity">기능별 명세 성숙도</a>
 <a href="spec.html#yaml-fields">YAML 필드별 작성 방법</a>
-<a href="spec.html#files">파일 분리와 참조</a>
+<a href="spec.html#files">기능별로 파일 나누기</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -80,7 +80,7 @@
 <p>발표 연습을 할 때 남은 시간을 보여 주는 타이머가 필요합니다. 발표는 5분이고, 시간이 다 되면 0에서 멈춰야 합니다. 남은 시간을 숫자로만 볼지, 줄어드는 막대도 함께 볼지는 두 가지를 다 써 보고 정하려 합니다.</p>
 <p><a href="installation.html#skills">Kimjang Skill</a>을 호출하고 저장할 위치까지 지정해 보세요.</p>
 <div class="agent-prompt"><blockquote>브라우저에서 쓸 5분짜리 발표 타이머를 두 가지로 만들어 줘. 시작을 누르면 05:00부터 줄어들다가 00:00에서 멈추게 해 줘. 숫자만 보이는 A는 outputs/001-digits/에, 숫자 아래에 남은 시간만큼 막대도 보이는 B는 outputs/002-bar/에 넣어 줘. 각각 app/index.html로 열 수 있게 해 줘.</blockquote></div>
-<p>AI는 각 버전을 만들 때 그 시점의 명세와 참조 파일을 함께 복사합니다. 이 사본을 Snapshot이라고 합니다. 실행과 배포에 필요한 코드는 <code>app/</code>에 모아 둡니다.</p>
+<p>새 버전을 만들 때 AI는 그 시점의 <code>project.yml</code>과 <code>specs/</code>에 있는 명세를 함께 복사합니다. 이 사본이 Snapshot입니다. 실행과 배포에 필요한 코드는 <code>app/</code>에 모아 둡니다.</p>
 <p>각 폴더의 <code>app/index.html</code>을 서로 다른 창에서 열어 보세요. 두 버전 모두 같은 시간 동안 작동해야 하지만 막대가 꼭 필요한지는 아직 정하지 않았습니다.</p>
 </section>
 <section id="branches"><h2>마음에 드는 버전에서 다시 시작합니다</h2>
