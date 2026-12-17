@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/tasks.html">
 <link rel="alternate" hreflang="ko" href="../ko/tasks.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/tasks.html">
@@ -135,6 +136,23 @@ features:
 <p id="verdict"></p>
 </div>
 <p>Alterna entre «Mantener posición» y «Mover al final». El código no cambia, pero sí la versión que pasa la prueba. Elige «Decidir luego» para comparar sin evaluar el orden.</p>
+</section>
+
+<section class="finish" id="result">
+<div class="tag">04　/　Versión final</div>
+<h2>Anota tus tareas de hoy</h2>
+<div class="result-app task-sheet">
+<div class="result-bar"><strong>Tareas de hoy</strong><output id="task-count"></output></div>
+<div class="task-progress"><div></div></div>
+<form id="task-entry"><input id="task-name" required maxlength="160" placeholder="Nueva tarea" aria-label="Nueva tarea" autocomplete="off"><button class="button">Añadir</button></form>
+<ul id="task-list" data-remove="Eliminar"></ul>
+<output class="result-setting" id="result-setting" data-a="A · Mantener posición" data-b="B · Mover al final" data-trial="A prueba"></output></div>
+
+<dl class="recap">
+<div><dt>Petición inicial</dt><dd>Crea una lista web de tareas con casillas. Muestra Responder al correo, Revisar código y Preparar reunión, en ese orden.</dd></div>
+<div><dt>Resultado actual</dt><dd><span id="task-now" data-a="Cada tarea completada conserva su posición. Si te equivocas, pulsa en el mismo sitio para desmarcarla. La especificación conserva este orden para futuras versiones." data-b="Las tareas completadas bajan y la siguiente queda arriba. La especificación conserva este orden para futuras versiones." data-later="La decisión sigue abierta. Puedes seguir probando este ajuste. La especificación solo recoge los requisitos comunes."></span></dd></div>
+</dl>
+<p class="takeaway">Si la lista ya te sirve, puedes dejarlo aquí. Cuando necesites fechas de entrega, retoma el proyecto. La IA encontrará tus decisiones en la especificación.</p>
 </section>
 </article>
 <!-- pager -->

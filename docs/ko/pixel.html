@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/pixel.html">
 <link rel="alternate" hreflang="ko" href="../ko/pixel.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/pixel.html">
@@ -133,6 +134,26 @@ features:
 <div class="checklist" id="checks" aria-live="polite"></div>
 <p>“Undo를 지원합니다”만으로는 A와 B를 구분할 수 없습니다. 한 번에 그은 선의 길이와 복원할 색을 적으면 편집 기록을 저장하는 코드를 바꾼 뒤에도 같은 조건으로 검사할 수 있습니다.</p></section>
 
+
+<section class="finish" id="result">
+<div class="tag">04　/　완성된 버전</div>
+<h2>내가 그린 아이콘을 저장해 봅시다</h2>
+<div class="result-app paint-desk">
+<div class="result-bar"><strong>픽셀 그림판</strong><output class="result-setting" id="result-setting" data-a="A · 한 칸" data-b="B · 한 획" data-trial="임시 설정"></output></div>
+<div class="paint-tools">
+<canvas id="artwork" class="gridpaint" width="360" height="360" tabindex="0" aria-label="픽셀 그림판"></canvas>
+<div><div class="ink-palette" id="colors3"></div>
+<div class="actions"><button class="clear" id="undo-art">↶ Undo</button><button class="clear" id="redo-art">↷ Redo</button></div>
+<div class="actions"><button class="clear" id="empty-art">빈 그림</button><button class="clear" id="berry-art">딸기 불러오기</button></div>
+<div class="paint-export"><canvas id="art-preview" width="384" height="384" aria-hidden="true"></canvas><button class="button" id="save-art">PNG로 저장</button></div>
+</div></div></div>
+
+<dl class="recap">
+<div><dt>처음 요청</dt><dd>브라우저에서 마우스로 작은 아이콘을 그릴 수 있는 12×12 픽셀 그림판을 만들어 줘. 색을 골라 선을 긋고 지울 수 있으면 돼. 덧칠해 볼 수 있게 딸기 그림도 하나 넣어 줘.</dd></div>
+<div><dt>지금은</dt><dd><span id="paint-now" data-a="다섯 칸을 한 번에 칠하고 Undo를 누르면 마지막 한 칸만 원래 색으로 돌아옵니다." data-b="다섯 칸을 한 번에 칠하고 Undo를 누르면 한 획 전체가 원래 색으로 돌아옵니다." data-later="아직 어느 쪽을 쓸지 정하지 않았습니다. 지금 설정으로 더 써 보셔도 됩니다. 명세에는 두 버전이 함께 지킬 내용만 남아 있습니다."></span></dd></div>
+</dl>
+<p class="takeaway">이미지 파일에는 완성된 그림이 남습니다. 명세에 편집 순서와 복원할 색까지 남겨 두면, 편집 기록을 저장하는 코드를 바꾼 뒤에도 같은 그림으로 Undo를 검사할 수 있습니다.</p>
+</section>
 </article>
 <!-- pager -->
 <div class="next"><a href="sky.html">← Flappy Cat</a><a href="grove.html">새싹 서바이벌 →</a></div>

@@ -16,6 +16,7 @@
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
 <link rel="stylesheet" href="../assets/pomodoro.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/pomodoro.html">
 <link rel="alternate" hreflang="ko" href="../ko/pomodoro.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/pomodoro.html">
@@ -130,8 +131,8 @@ features:
 </table>
 <p>Судя по спецификациям, оба таймера нужно перевести с 25 на 50 минут. Но Orbit уже обновлён. Только Bar по-прежнему показывает 25.</p>
 </section>
-<section id="scope">
-<div class="tag">04　Evolve</div>
+<section id="scope" class="finish">
+<div class="tag">04　/　Evolve · Готовая версия</div>
 <h2>Сколько минут отсчитывать после сброса Bar?</h2>
 <div class="agent-prompt"><blockquote>Сделай так, чтобы в Bar после сброса сразу начинался следующий рабочий период, без повторного нажатия кнопки запуска.</blockquote></div>
 <p>ИИ спросит «В Bar пока 25 минут, а в текущей спецификации — 50. Сколько минут отсчитывать после сброса?» Выберите время и сбросьте оба таймера.</p>
@@ -156,7 +157,13 @@ features:
 <button data-skip data-rest="Отдых" data-focus="Работа">Отдых</button>
 </div>
 </div>
-<p>Выбор влияет только на Bar. Orbit и корневая спецификация не меняются. В обоих снимках остаются исходные 25 минут.</p>
+
+
+<dl class="recap">
+<div><dt>Первый запрос</dt><dd>Сделай таймер Pomodoro для браузера. На работу отведём 25 минут, а для отдыха пока попробуем 5 минут. Сделай два варианта с разными индикаторами оставшегося времени. В Orbit будет кольцо, в Bar — полоска. При сбросе возвращай полное время работы.</dd></div>
+<div><dt>Результат</dt><dd><span id="timer-now" data-25="Теперь после сброса Bar сразу начинает отсчёт с прежних 25 минут." data-50="Теперь после сброса Bar сразу начинает отсчёт с текущих 50 минут.">До изменения после сброса Orbit показывает 50 минут, а Bar — 25.</span> Изначально в спецификации обеих версий было 25 минут. Теперь в общей спецификации указано 50.</dd></div>
+</dl>
+<p class="takeaway">В новом чате не нужно пересказывать всю историю. Сравните исходную и текущую спецификации и запустите приложения. Останется решить, что изменить на этот раз.</p>
 </section>
 </article>
 <!-- pager -->

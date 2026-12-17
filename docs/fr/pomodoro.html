@@ -16,6 +16,7 @@
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
 <link rel="stylesheet" href="../assets/pomodoro.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/pomodoro.html">
 <link rel="alternate" hreflang="ko" href="../ko/pomodoro.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/pomodoro.html">
@@ -130,8 +131,8 @@ features:
 </table>
 <p>À lire les spécifications, les deux minuteurs semblent devoir passer de 25 à 50 minutes. Orbit a déjà été mis à jour. Seul Bar est encore à 25.</p>
 </section>
-<section id="scope">
-<div class="tag">04　Evolve</div>
+<section id="scope" class="finish">
+<div class="tag">04　/　Evolve · Version finale</div>
 <h2>Sur quelle durée faut-il réinitialiser Bar ?</h2>
 <div class="agent-prompt"><blockquote>Dans Bar, fais démarrer la séance suivante dès la réinitialisation, sans que j’aie à appuyer à nouveau sur le bouton de démarrage.</blockquote></div>
 <p>L’IA demande « Bar est encore à 25 minutes, mais la spécification actuelle en prévoit 50. Quelle durée utiliser à la réinitialisation ? » Choisissez une durée et réinitialisez les deux minuteurs.</p>
@@ -156,7 +157,13 @@ features:
 <button data-skip data-rest="Repos" data-focus="Travail">Repos</button>
 </div>
 </div>
-<p>Votre choix ne modifie que Bar. Orbit et la spécification à la racine restent inchangés. Les deux Snapshots conservent les 25 minutes d’origine.</p>
+
+
+<dl class="recap">
+<div><dt>Demande initiale</dt><dd>Crée un minuteur Pomodoro pour le navigateur. Fixons le travail à 25 minutes et essayons des pauses de 5 minutes. Fais deux versions pour afficher le temps restant, Orbit avec un cercle et Bar avec une barre. La réinitialisation doit rétablir la durée complète de travail.</dd></div>
+<div><dt>Résultat</dt><dd><span id="timer-now" data-25="Après réinitialisation, Bar démarre aussitôt avec les 25 minutes d’origine." data-50="Après réinitialisation, Bar démarre aussitôt avec les 50 minutes actuelles.">Avant la modification, la réinitialisation affiche 50 minutes dans Orbit et 25 dans Bar.</span> Les deux versions ont débuté avec 25 minutes. La spécification commune en prévoit maintenant 50.</dd></div>
+</dl>
+<p class="takeaway">Dans une nouvelle conversation, pas besoin de raconter tout l’historique. Comparez la spécification initiale à la version actuelle et lancez les applications. Il reste à décider quoi modifier cette fois.</p>
 </section>
 </article>
 <!-- pager -->

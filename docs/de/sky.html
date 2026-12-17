@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/sky.html">
 <link rel="alternate" hreflang="ko" href="../ko/sky.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/sky.html">
@@ -141,7 +142,21 @@ features:
 <circle data-part="addMarker" r="4.5" fill="#fff9f3" stroke="#bd4d22" stroke-width="2.5"/>
 </svg></figure></div>
 <p>Halten Sie die Geschwindigkeit vor und nach dem Klick fest, damit sich die nächste Version genauso steuert. Falls der Agent die Geschwindigkeiten addiert, fällt das im Test während des Sinkflugs auf. Wenn Sie später entscheiden, kommen weder Regel noch Testfall für den Aufstieg hinzu.</p>
-<div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>Kopieren</button></div><pre id="updated"></pre></div></section></article>
+<div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>Kopieren</button></div><pre id="updated"></pre></div></section>
+<section class="finish" id="result">
+<div class="tag">05　/　Fertige Version</div>
+<h2>Wie viele Tore schaffst du?</h2>
+<div class="result-app cat-console" id="final-flight">
+<div class="result-bar"><strong>Flappy Cat</strong><output class="result-setting" id="result-setting" data-a="A · 165 Einheiten/s" data-b="B · 224 Einheiten/s" data-trial="Zum Ausprobieren"></output></div>
+<canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Klicken oder Leertaste drücken, um zu fliegen."></canvas><div class="controls between"><button data-part="start" class="button">Start</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div>
+
+<dl class="recap">
+<div><dt>Erste Anfrage</dt><dd>Erstelle ein Browserspiel, in dem eine Katze per Klick oder Leertaste aufsteigt. Platziere alle Lücken auf derselben Höhe. Gib mir für jede durchflogene Lücke einen Punkt und lass mich nach einem Zusammenstoß bei null neu starten.</dd></div>
+<div><dt>Ergebnis</dt><dd><span id="flight-now" data-done="Die Durchflüge sind unterschiedlich hoch. Egal wie schnell die Katze fällt, ein Klick setzt ihre Steiggeschwindigkeit auf {speed} Einheiten pro Sekunde." data-later="Die Entscheidung ist noch offen. Du kannst diese Einstellung weiter ausprobieren. In der Spezifikation stehen nur gemeinsame Anforderungen."></span></dd></div>
+</dl>
+<p class="takeaway">Die Geschwindigkeit nach einem Klick im Fall macht das Fluggefühl messbar. Mit diesem Wert in der Spezifikation kannst du die Steuerung auch nach einer Änderung der Schwerkraft prüfen.</p>
+</section>
+</article>
 <!-- pager -->
 <div class="next"><a href="tasks.html">← Heutige Aufgaben</a><a href="pixel.html">Pixeleditor →</a></div>
 <!-- /pager -->

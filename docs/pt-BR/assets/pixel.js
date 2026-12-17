@@ -9,19 +9,41 @@ class History {
     this.past=[];
     this.future=[];
   }
+  // Store both cell boundaries and stroke boundaries so the reader can
+  // change the undo unit without discarding their drawing or edit history.
   change(indices,color){
-    const start=this.picture;
+    const states=[];
     for(const i of indices){
       if(this.picture[i]===color)continue;
-      if(this.unit==='cell')this.past.push(this.picture);
+      states.push(this.picture);
       this.picture=this.picture.slice(0,i)+color+this.picture.slice(i+1);
     }
-    if(start===this.picture)return;
-    if(this.unit==='stroke')this.past.push(start);
+    if(!states.length)return;
+    this.past.push({id:Symbol(),states});
     this.future.length=0;
   }
-  undo(){if(this.past.length){this.future.push(this.picture);this.picture=this.past.pop()}}
-  redo(){if(this.future.length){this.past.push(this.picture);this.picture=this.future.pop()}}
+  replace(picture){
+    if(this.picture===picture)return;
+    this.past.push({id:Symbol(),states:[this.picture]});
+    this.picture=picture;
+    this.future.length=0;
+  }
+  count(stack){
+    return this.unit==='stroke'?stack.length:stack.reduce((n,group)=>n+group.states.length,0);
+  }
+  transfer(from,to){
+    const group=from.at(-1);
+    if(!group)return;
+    if(to.at(-1)?.id!==group.id)to.push({id:group.id,states:[]});
+    const reverse=to.at(-1).states;
+    do{
+      reverse.push(this.picture);
+      this.picture=group.states.pop();
+    }while(this.unit==='stroke'&&group.states.length);
+    if(!group.states.length)from.pop();
+  }
+  undo(){this.transfer(this.past,this.future)}
+  redo(){this.transfer(this.future,this.past)}
 }
 function line(start,end){
   const x=start%cells,y=Math.floor(start/cells);
@@ -46,13 +68,43 @@ function assess(unit){
 function startEditor(){
   let first=berry,versions=[];
   const all=()=>[el('cells'),el('stroke')];
-  const color=['b','b'];
+  const color=['b','b','r'];
+  const art=new History('stroke',berry);
+  const preview=el('art-preview');
+  function renderArt(){
+    paint(el('artwork'),art.picture);
+    el('undo-art').disabled=!art.past.length;
+    el('redo-art').disabled=!art.future.length;
+    const ctx=preview.getContext('2d');
+    ctx.clearRect(0,0,384,384);
+    for(let i=0;i<art.picture.length;i++){
+      const hex=inks[art.picture[i]][1];
+      if(!hex)continue;
+      ctx.fillStyle=hex;
+      ctx.fillRect((i%12)*32,Math.floor(i/12)*32,32,32);
+    }
+  }
+  function loadArt(picture){
+    art.replace(picture);
+    renderArt();
+  }
+  el('undo-art').onclick=()=>{art.undo();renderArt()};
+  el('redo-art').onclick=()=>{art.redo();renderArt()};
+  el('empty-art').onclick=()=>loadArt('.'.repeat(144));
+  el('berry-art').onclick=()=>loadArt(berry);
+  el('save-art').onclick=()=>{
+    const link=document.createElement('a');
+    link.href=preview.toDataURL('image/png');
+    link.download='pixel-art.png';
+    link.click();
+  };
   function refresh(){
+    renderArt();
     paint(el('first'),first);
     all().forEach((node,i)=>paint(node,versions[i].picture));
     el('undo').disabled=versions.every(h=>!h.past.length);
     el('redo').disabled=versions.every(h=>!h.future.length);
-    el('edits').textContent=versions.map((h,i)=>(i?'B':'A')+'　Undo × '+h.past.length+' · Redo × '+h.future.length).join('　 /　 ');
+    el('edits').textContent=versions.map((h,i)=>(i?'B':'A')+'　Undo × '+h.count(h.past)+' · Redo × '+h.count(h.future)).join('　 /　 ');
   }
   function reset(fromDemo){
     versions=['cell','stroke'].map(unit=>new History(unit,fromDemo?berry:first));
@@ -75,7 +127,7 @@ function startEditor(){
       ctx.strokeRect(i%12*30+2,Math.floor(i/12)*30+2,26,26);
     }
   }
-  for(const [i,id] of ['colors1','colors2'].entries()){
+  for(const [i,id] of ['colors1','colors2','colors3'].entries()){
     for(const [key,[name,hex]] of Object.entries(inks)){
       const btn=document.createElement('button');
       btn.title=name;btn.setAttribute('aria-label',name);btn.setAttribute('aria-pressed',String(key===color[i]));
@@ -88,10 +140,11 @@ function startEditor(){
     }
   }
   let active=null;
-  for(const node of [el('first'),...all()]){
-    const group=node.id==='first'?0:1;
+  for(const node of [el('first'),...all(),el('artwork')]){
+    const group=node.id==='first'?0:node.id==='artwork'?2:1;
     const commit=(path,ink)=>{
-      if(group)versions.forEach(h=>h.change(path,ink));
+      if(group===2)art.change(path,ink);
+      else if(group===1)versions.forEach(h=>h.change(path,ink));
       else first=Array.from(first,(c,i)=>path.has(i)?ink:c).join('');
       refresh();
     };
@@ -105,7 +158,8 @@ function startEditor(){
       const next=locate(e);
       line(active.last,next).forEach(i=>active.path.add(i));
       active.last=next;
-      if(group)all().forEach((n,i)=>paint(n,versions[i].picture,active.path,active.ink));
+      if(group===2)paint(node,art.picture,active.path,active.ink);
+      else if(group===1)all().forEach((n,i)=>paint(n,versions[i].picture,active.path,active.ink));
       else paint(node,first,active.path,active.ink);
     };
     node.onpointerdown=e=>{
@@ -141,6 +195,9 @@ function startEditor(){
   el('sample').onclick=()=>reset(true);
   for(const op of ['undo','redo'])el(op).onclick=()=>{versions.forEach(h=>h[op]());refresh()};
   function choose(pick){
+    if(pick)art.unit=pick;
+    const side=art.unit==='cell'?'a':'b';
+    showResult('paint-now',pick?side:'',side);
     const each=pick==='cell';
     el('decision-request').textContent=pick
       ? 'Quero que Undo restaure as cores de {unit}. Se eu pintar outra célula depois de desfazer, limpa o histórico de Redo.'.replace('{unit}',each?'apenas a última célula alterada':'toda a última pincelada')

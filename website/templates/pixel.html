@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="assets/documentation.css">
+<link rel="stylesheet" href="assets/finish.css">
 </head>
 <body>
 <a href="#article" class="skip">{{nav17}}</a>
@@ -72,6 +73,26 @@
 <div class="checklist" id="checks" aria-live="polite"></div>
 <p>{{pixel26}}</p></section>
 
+
+<section class="finish" id="result">
+<div class="tag">04　/　{{endResult}}</div>
+<h2>{{endPaintTitle}}</h2>
+<div class="result-app paint-desk">
+<div class="result-bar"><strong>{{nav07}}</strong><output class="result-setting" id="result-setting" data-a="{{pixel18}}" data-b="{{pixel19}}" data-trial="{{endTrial}}"></output></div>
+<div class="paint-tools">
+<canvas id="artwork" class="gridpaint" width="360" height="360" tabindex="0" aria-label="{{nav07}}"></canvas>
+<div><div class="ink-palette" id="colors3"></div>
+<div class="actions"><button class="clear" id="undo-art">↶ Undo</button><button class="clear" id="redo-art">↷ Redo</button></div>
+<div class="actions"><button class="clear" id="empty-art">{{pixel28}}</button><button class="clear" id="berry-art">{{pixel29}}</button></div>
+<div class="paint-export"><canvas id="art-preview" width="384" height="384" aria-hidden="true"></canvas><button class="button" id="save-art">{{endSave}}</button></div>
+</div></div></div>
+
+<dl class="recap">
+<div><dt>{{endBefore}}</dt><dd>{{pixel08}}</dd></div>
+<div><dt>{{endNow}}</dt><dd><span id="paint-now" data-a="{{endPaintA}}" data-b="{{endPaintB}}" data-later="{{endLater}}"></span></dd></div>
+</dl>
+<p class="takeaway">{{endPaint}}</p>
+</section>
 </article>
 <!-- pager --><!-- /pager -->
 </div>

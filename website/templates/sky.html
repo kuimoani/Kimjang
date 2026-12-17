@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="assets/documentation.css">
+<link rel="stylesheet" href="assets/finish.css">
 </head>
 <body>
 <a href="#article" class="skip">{{nav17}}</a>
@@ -70,7 +71,21 @@
 <circle data-part="addMarker" r="4.5" fill="#fff9f3" stroke="#bd4d22" stroke-width="2.5"/>
 </svg></figure></div>
 <p>{{sky25}}</p>
-<div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>{{installation22}}</button></div><pre id="updated"></pre></div></section></article>
+<div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>{{installation22}}</button></div><pre id="updated"></pre></div></section>
+<section class="finish" id="result">
+<div class="tag">05　/　{{endResult}}</div>
+<h2>{{endSkyTitle}}</h2>
+<div class="result-app cat-console" id="final-flight">
+<div class="result-bar"><strong>Flappy Cat</strong><output class="result-setting" id="result-setting" data-a="{{sky17}}" data-b="{{sky18}}" data-trial="{{endTrial}}"></output></div>
+<canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="{{sky02}}"></canvas><div class="controls between"><button data-part="start" class="button">{{sky26}}</button><button data-part="pause" class="clear">{{sky27}}</button><b data-part="score" aria-live="polite"></b></div></div>
+
+<dl class="recap">
+<div><dt>{{endBefore}}</dt><dd>{{sky06}}</dd></div>
+<div><dt>{{endNow}}</dt><dd><span id="flight-now" data-done="{{endSkyNow}}" data-later="{{endLater}}"></span></dd></div>
+</dl>
+<p class="takeaway">{{endSky}}</p>
+</section>
+</article>
 <!-- pager --><!-- /pager -->
 </div>
 </main>

@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/grove.html">
 <link rel="alternate" hreflang="ko" href="../ko/grove.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/grove.html">
@@ -161,6 +162,27 @@ features:
 <div class="checklist" id="checks"></div>
 <p>間隔を変更するということは、予想されるキル数を再計算するということです。選択を行う際に中断するというルールやケースは、依然として適用されます。</p></section>
 
+
+<section class="finish" id="result">
+<div class="tag">05　/　完成版</div>
+<h2>2種類の強化を使い分けて30秒生き残りましょう</h2>
+<div class="grove result-app forest" id="final-grove">
+<div class="labhead"><b>新芽のサバイバル</b><span class="score"></span></div>
+<div class="arena">
+<canvas tabindex="0" width="1440" height="800" aria-label="アップグレードされたゲームです。矢印キーやWASDキーを使って移動し、スペースキーを押して一時停止します。"></canvas>
+<div class="decision" role="group" aria-label="アップグレードを選んでください。" hidden>
+<strong>宝石が集まりました！ 強化を選びましょう</strong>
+<div><button data-up="fast">攻撃速度アップ<span></span></button><button data-up="extra">同時攻撃<span></span></button></div>
+</div></div>
+<div class="actions"><button class="button toggle">ゲーム開始</button><button class="clear restart">最初から</button><span class="stats"></span></div>
+<small>アップ矢印キーやWASDキーを使って移動します。また、マウスボタンを押し続けることで、指標の方向に沿って移動できます。</small></div>
+
+<dl class="recap">
+<div><dt>最初の依頼</dt><dd>新芽を動かして影を避け、30秒間生き延びるブラウザゲームを作って。操作は移動だけで、一番近い敵を自動で攻撃するようにして。</dd></div>
+<div><dt>現在の動作</dt><dd>敵が多ければ同時攻撃、1体ずつなら攻撃速度を選べます。選択中は敵も生存タイマーも止まります。</dd></div>
+</dl>
+<p class="takeaway">両方の強化に出番があります。攻撃間隔は今後も調整できます。選ぶ時間が勝敗に影響しないよう、一時停止のルールを仕様に残しました。</p>
+</section>
 </article>
 <!-- pager -->
 <div class="next"><a href="pixel.html">← ピクセルペイント</a><a href="pomodoro.html">Pomodoro Timer →</a></div>

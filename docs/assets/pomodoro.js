@@ -78,6 +78,8 @@ function mountPomodoro(panel) {
     for (const button of choices) button.onclick = () => {
       for (const option of choices) option.setAttribute('aria-pressed', String(option === button));
       timer.choose(Number(button.dataset.choice));
+      const summary = document.getElementById('timer-now');
+      summary.textContent = summary.dataset[button.dataset.choice];
       update();
     };
   }

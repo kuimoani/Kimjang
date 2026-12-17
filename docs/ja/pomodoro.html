@@ -16,6 +16,7 @@
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
 <link rel="stylesheet" href="../assets/pomodoro.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/pomodoro.html">
 <link rel="alternate" hreflang="ko" href="../ko/pomodoro.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/pomodoro.html">
@@ -130,8 +131,8 @@ features:
 </table>
 <p>仕様だけを見ると両方とも25分から50分への変更が必要に見えます。実際には Orbit はすでに50分で、25分のままなのは Bar だけです。</p>
 </section>
-<section id="scope">
-<div class="tag">04　Evolve</div>
+<section id="scope" class="finish">
+<div class="tag">04　/　Evolve · 完成版</div>
 <h2>Bar をリセットしたら何分から始めますか？</h2>
 <div class="agent-prompt"><blockquote>Bar でリセットしたら、開始ボタンをもう一度押さなくても次の集中時間がすぐ始まるようにして。</blockquote></div>
 <p>AI が「Bar は今も25分で、現在の仕様は50分です。リセットしたら何分から始めますか？」と確認します。時間を選んで、両方のタイマーをリセットしてみましょう。</p>
@@ -156,7 +157,13 @@ features:
 <button data-skip data-rest="休憩" data-focus="集中">休憩</button>
 </div>
 </div>
-<p>どちらを選んでも変わるのは Bar だけです。Orbit とルートの仕様は変わらず、両方の Snapshot には最初の25分が残ります。</p>
+
+
+<dl class="recap">
+<div><dt>最初の依頼</dt><dd>ブラウザで使えるポモドーロタイマーを作って。集中は25分に決めて、休憩はひとまず5分で試したい。残り時間を円で示す Orbit と、バーで示す Bar の2種類を作って。リセットしたら集中時間を最初の長さに戻して。</dd></div>
+<div><dt>現在の動作</dt><dd><span id="timer-now" data-25="Bar をリセットすると、従来の25分ですぐに始まります。" data-50="Bar をリセットすると、今の仕様どおり50分ですぐに始まります。">変更前はリセットすると Orbit は50分、Bar は25分を表示します。</span> 作成時の仕様はどちらも25分で、現在の共通仕様は50分です。</dd></div>
+</dl>
+<p class="takeaway">新しいチャットでも経緯をすべて説明する必要はありません。作成時と現在の仕様を比べてアプリを動かせば、あとは今回の変更範囲を決めるだけです。</p>
 </section>
 </article>
 <!-- pager -->

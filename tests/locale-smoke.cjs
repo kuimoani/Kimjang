@@ -78,12 +78,60 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
             assert.ok((await text('#commands')).includes('node --version'));
           }else if(name==='sky.html'){
             await click('[data-choice="0"]');assert.ok((await text('[data-part=testResult]')).includes('165'));
+            assert.ok((await text('#flight-now')).includes('165'));
             await click('[data-choice="1"]');assert.ok((await text('[data-part=testResult]')).includes('224'));
+            assert.ok((await text('#flight-now')).includes('224'));
+            await click('#final-flight [data-part=start]');
+            await click('#final-flight [data-part=pause]');
+            assert.equal(await text('#final-flight [data-part=pause]'),msg('jsgrove04'));
+            await click('[data-choice="-1"]');
+            assert.equal(await text('#flight-now'),msg('endLater'));
           }else if(name==='tasks.html'){
             await click('#toggle');assert.equal(await page.locator('#todo-b input').last().isChecked(),true);
             await click('[data-rule=A]');assert.ok((await text('#reports')).includes('PASS'));
+            await page.fill('#task-name','Design review');
+            await click('#task-entry button');
+            await click('#task-list input');
+            assert.ok(await page.locator('#task-list input').first().isChecked());
+            await click('[data-rule=B]');
+            assert.ok(await page.locator('#task-list input').last().isChecked());
+            assert.equal(await text('#task-now'),msg('endTaskB'));
+            await click('[data-rule=""]');
+            assert.equal(await text('#task-now'),msg('endLater'));
+            assert.ok(!(await text('#chosen')).includes('rules:'));
+            await click('#task-list li:last-child button');
+            assert.equal(await text('#task-count'),'0 / 3');
+            assert.ok((await text('#task-list')).includes('Design review'));
           }else if(name==='pixel.html'){
             await click('[data-pick=cell]');assert.ok((await text('#checks')).includes('PASS'));await click('[data-pick=stroke]');assert.ok((await text('#checks')).includes('FAIL'));
+            const art=page.locator('#artwork');
+            const paint=async()=>{
+              await art.scrollIntoViewIfNeeded();
+              const {x,y}=await art.boundingBox();
+              await page.mouse.move(x+15,y+15);await page.mouse.down();
+              await page.mouse.move(x+135,y+15,{steps:6});await page.mouse.up();
+            };
+            const filled=()=>page.locator('#art-preview').evaluate(c=>{
+              const ctx=c.getContext('2d');
+              return [0,1,2,3,4].filter(i=>ctx.getImageData(16+i*32,16,1,1).data[3]).length;
+            });
+            for(const unit of ['cell','stroke']){
+              await click('[data-pick='+unit+']');
+              await click('#empty-art');
+              await paint();
+              assert.equal(await filled(),5);
+              await click('#undo-art');
+              assert.equal(await filled(),unit==='cell'?4:0);
+              await click('#redo-art');
+              assert.equal(await filled(),5);
+            }
+            await click('[data-pick=cell]');
+            await click('#undo-art');
+            assert.equal(await filled(),4);
+            await click('#redo-art');
+            await click('[data-pick=""]');
+            assert.equal(await text('#paint-now'),msg('endLater'));
+            assert.equal(await filled(),5);
           }else if(name==='pomodoro.html'){
             const digits=id=>text('#'+id+' [role=timer]');
             const snapshot=await text('.pomo-diff');
@@ -99,6 +147,7 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
             for(const minutes of ['50','25']){
               await click('[data-choice="'+minutes+'"]');
               assert.equal(await text('#Bar [data-toggle]'),msg('sky27'));
+              assert.equal(await text('#timer-now'),msg('endTime'+minutes));
               await click('#Bar [data-skip]');
               await click('#Bar [data-reset]');
               assert.equal(await digits('Bar'),minutes+':00');
@@ -111,6 +160,10 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
           }else if(name==='grove.html'){
             await click('[data-count="1"]');assert.equal(await text('#fast b'),'4');assert.equal(await text('#extra b'),'3');
             await click('[data-count="2"]');assert.equal(await text('#extra b'),'6');
+            await click('#final-grove .toggle');
+            await page.waitForFunction(()=>!document.querySelector('#final-grove .score').textContent.includes('30.0 s'));
+            await click('#final-grove .toggle');
+            assert.equal(await text('#final-grove .toggle'),msg('jsgrove04'));
           }
         }
         console.log('checked',lang);

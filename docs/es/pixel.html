@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/pixel.html">
 <link rel="alternate" hreflang="ko" href="../ko/pixel.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/pixel.html">
@@ -133,6 +134,26 @@ features:
 <div class="checklist" id="checks" aria-live="polite"></div>
 <p>“Suporta cancelación de cambios” describe ambas versiones. Al especificar la longitud del trazo y los colores que se desean restaurar, es posible repetir el mismo test, incluso después de reescribir la lógica de historia.</p></section>
 
+
+<section class="finish" id="result">
+<div class="tag">04　/　Versión final</div>
+<h2>Dibuja y guarda tu propio icono</h2>
+<div class="result-app paint-desk">
+<div class="result-bar"><strong>Editor de píxeles</strong><output class="result-setting" id="result-setting" data-a="A · Una celda" data-b="B · Un trazo" data-trial="A prueba"></output></div>
+<div class="paint-tools">
+<canvas id="artwork" class="gridpaint" width="360" height="360" tabindex="0" aria-label="Editor de píxeles"></canvas>
+<div><div class="ink-palette" id="colors3"></div>
+<div class="actions"><button class="clear" id="undo-art">↶ Undo</button><button class="clear" id="redo-art">↷ Redo</button></div>
+<div class="actions"><button class="clear" id="empty-art">Lienzo en blanco</button><button class="clear" id="berry-art">Cargar fresa</button></div>
+<div class="paint-export"><canvas id="art-preview" width="384" height="384" aria-hidden="true"></canvas><button class="button" id="save-art">Guardar PNG</button></div>
+</div></div></div>
+
+<dl class="recap">
+<div><dt>Petición inicial</dt><dd>Crea un editor de 12×12 píxeles para dibujar iconos con el ratón en el navegador. Permíteme elegir un color, dibujar líneas y borrarlas. Incluye también un tomate sobre el que pueda pintar.</dd></div>
+<div><dt>Resultado actual</dt><dd><span id="paint-now" data-a="Pinta cinco celdas de un trazo y pulsa Undo. Solo la última recupera su color." data-b="Pinta cinco celdas de un trazo y pulsa Undo. Las cinco recuperan su color." data-later="La decisión sigue abierta. Puedes seguir probando este ajuste. La especificación solo recoge los requisitos comunes."></span></dd></div>
+</dl>
+<p class="takeaway">La imagen conserva el icono terminado. Guardar los pasos y los colores esperados en la especificación permite comprobar que Undo sigue funcionando igual tras reescribirlo.</p>
+</section>
 </article>
 <!-- pager -->
 <div class="next"><a href="sky.html">← Flappy Cat</a><a href="grove.html">Sprout Guard →</a></div>

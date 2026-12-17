@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/grove.html">
 <link rel="alternate" hreflang="ko" href="../ko/grove.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/grove.html">
@@ -161,6 +162,27 @@ features:
 <div class="checklist" id="checks"></div>
 <p>Ändern sich die Intervalle, berechnen Sie die erwartete Anzahl besiegter Gegner neu. Die Pausenregel und der zugehörige Testfall gelten weiterhin.</p></section>
 
+
+<section class="finish" id="result">
+<div class="tag">05　/　Fertige Version</div>
+<h2>Überlebe 30 Sekunden mit beiden Verbesserungen zur Wahl</h2>
+<div class="grove result-app forest" id="final-grove">
+<div class="labhead"><b>Sprout Guard</b><span class="score"></span></div>
+<div class="arena">
+<canvas tabindex="0" width="1440" height="800" aria-label="Verwenden Sie die Pfeiltasten oder WASD, um zu bewegen und Space, um zu pausen."></canvas>
+<div class="decision" role="group" aria-label="Wählen Sie eine Upgrades aus." hidden>
+<strong>Genug Edelsteine! Wählen Sie eine Verbesserung aus.</strong>
+<div><button data-up="fast">Schnellangriff<span></span></button><button data-up="extra">Mehrere Ziele<span></span></button></div>
+</div></div>
+<div class="actions"><button class="button toggle">Spiel starten</button><button class="clear restart">Neustart</button><span class="stats"></span></div>
+<small>Bewegen Sie sich mit den Pfeiltasten oder den Tasten WASD. Sie können auch die Maustaste gedrückt halten, um in Richtung des Zeigers zu bewegen.</small></div>
+
+<dl class="recap">
+<div><dt>Erste Anfrage</dt><dd>Erstelle ein Browserspiel, in dem ich einen Keimling 30 Sekunden lang an Schatten vorbeisteuere. Ich kümmere mich nur um die Bewegung. Der Keimling soll automatisch den nächsten Gegner angreifen.</dd></div>
+<div><dt>Ergebnis</dt><dd>Triff mehrere Gegner auf einmal oder greife schneller an, wenn sie einzeln kommen. Gegner und Uhr stehen während der Auswahl still.</dd></div>
+</dl>
+<p class="takeaway">Beide Verbesserungen sind nützlich. Den Angriffsabstand kannst du weiter anpassen. Die Pause bleibt in der Spezifikation, damit die Bedenkzeit das Spiel nicht entscheidet.</p>
+</section>
 </article>
 <!-- pager -->
 <div class="next"><a href="pixel.html">← Pixeleditor</a><a href="pomodoro.html">Pomodoro Timer →</a></div>

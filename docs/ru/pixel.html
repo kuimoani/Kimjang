@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/pixel.html">
 <link rel="alternate" hreflang="ko" href="../ko/pixel.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/pixel.html">
@@ -133,6 +134,26 @@ features:
 <div class="checklist" id="checks" aria-live="polite"></div>
 <p>Функция “Поддержка отмены” описывает оба варианта. Указание длины линии и цветов для восстановления позволяет повторять одни и те же тесты даже после изменения логики работы программы.</p></section>
 
+
+<section class="finish" id="result">
+<div class="tag">04　/　Готовая версия</div>
+<h2>Нарисуйте и сохраните свой значок</h2>
+<div class="result-app paint-desk">
+<div class="result-bar"><strong>Пиксельный редактор</strong><output class="result-setting" id="result-setting" data-a="A · Клетка" data-b="B · Штрих" data-trial="Пробный режим"></output></div>
+<div class="paint-tools">
+<canvas id="artwork" class="gridpaint" width="360" height="360" tabindex="0" aria-label="Пиксельный редактор"></canvas>
+<div><div class="ink-palette" id="colors3"></div>
+<div class="actions"><button class="clear" id="undo-art">↶ Undo</button><button class="clear" id="redo-art">↷ Redo</button></div>
+<div class="actions"><button class="clear" id="empty-art">Чистый холст</button><button class="clear" id="berry-art">Загрузить клубнику</button></div>
+<div class="paint-export"><canvas id="art-preview" width="384" height="384" aria-hidden="true"></canvas><button class="button" id="save-art">Сохранить PNG</button></div>
+</div></div></div>
+
+<dl class="recap">
+<div><dt>Первый запрос</dt><dd>Сделай браузерный редактор иконок с сеткой 12 × 12. Хочу выбирать цвет, рисовать мышью и стирать. Добавь рисунок клубники для примера.</dd></div>
+<div><dt>Результат</dt><dd><span id="paint-now" data-a="Закрасьте пять клеток одним штрихом и нажмите Undo. Только последняя клетка вернёт исходный цвет." data-b="Закрасьте пять клеток одним штрихом и нажмите Undo. Все пять клеток вернут исходные цвета." data-later="Выбор пока открыт. Можно продолжить с этой настройкой. В спецификации остались только общие требования."></span></dd></div>
+</dl>
+<p class="takeaway">Изображение сохранит готовый значок. Записав действия и ожидаемые цвета в спецификации, вы сможете проверить, что после переработки Undo работает как прежде.</p>
+</section>
 </article>
 <!-- pager -->
 <div class="next"><a href="sky.html">← Flappy Cat</a><a href="grove.html">Sprout Guard →</a></div>

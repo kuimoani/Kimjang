@@ -289,7 +289,7 @@ if(typeof document!=='undefined'){
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
     games.push(pause);refresh();
   }
-  setup('basic',false);setup('enhanced',true);
+  setup('basic',false);setup('enhanced',true);setup('final-grove',true);
   function compare(available){
     for(const b of document.querySelectorAll('[data-count]'))
       b.setAttribute('aria-pressed',String(+b.dataset.count===available));

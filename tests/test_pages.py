@@ -176,6 +176,16 @@ class PagesTests(unittest.TestCase):
             self.assertIn('href="installation.html#runtime"', first)
             self.assertLess(html.index(first), html.index('class="agent-prompt"'))
 
+    def test_tutorials_close_with_a_usable_result_and_recap(self):
+        site = Path(__file__).resolve().parents[1] / "docs"
+        for name in ("tasks", "sky", "pixel", "grove", "pomodoro"):
+            html = (site / f"{name}.html").read_text(encoding="utf-8")
+            last = html.split("</article>")[0].rsplit("<section", 1)[1]
+            self.assertIn('class="finish"', last)
+            self.assertLess(last.index("<button"), last.index('class="recap"'))
+            self.assertIn('class="takeaway"', last)
+            self.assertEqual(last.count("<dt>"), 2)
+
     def test_outputs_guide_is_reachable_from_concepts_and_introduction(self):
         site = Path(__file__).resolve().parents[1] / "docs"
         for name in ("introduction", "concepts"):

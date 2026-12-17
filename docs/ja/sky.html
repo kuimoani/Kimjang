@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/sky.html">
 <link rel="alternate" hreflang="ko" href="../ko/sky.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/sky.html">
@@ -141,7 +142,21 @@ features:
 <circle data-part="addMarker" r="4.5" fill="#fff9f3" stroke="#bd4d22" stroke-width="2.5"/>
 </svg></figure></div>
 <p>クリック前後の速度を記録すれば、次の版でも操作感を再現できます。AI が速度を加算する実装に変えても、落下中のテストで気づけます。保留ならルールもシナリオも追加しません。</p>
-<div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>コピー</button></div><pre id="updated"></pre></div></section></article>
+<div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>コピー</button></div><pre id="updated"></pre></div></section>
+<section class="finish" id="result">
+<div class="tag">05　/　完成版</div>
+<h2>いくつの通路を通り抜けられるでしょうか？</h2>
+<div class="result-app cat-console" id="final-flight">
+<div class="result-bar"><strong>Flappy Cat</strong><output class="result-setting" id="result-setting" data-a="A · 165 単位/秒" data-b="B · 224 単位/秒" data-trial="お試し設定"></output></div>
+<canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。クリックかスペースキーで飛びます。"></canvas><div class="controls between"><button data-part="start" class="button">スタート</button><button data-part="pause" class="clear">一時停止</button><b data-part="score" aria-live="polite"></b></div></div>
+
+<dl class="recap">
+<div><dt>最初の依頼</dt><dd>クリックかスペースキーで猫が上昇するブラウザゲームを作って。通り道はすべて同じ高さにして、1つ抜けると1点。ぶつかったら0点からやり直せるようにして。</dd></div>
+<div><dt>現在の動作</dt><dd><span id="flight-now" data-done="通路の高さは変わります。どれほど速く落下していても、クリック直後の上昇速度は毎秒{speed}単位です。" data-later="まだ決めていないので、この設定でもう少し試せます。仕様には両方に共通する要件だけが残っています。"></span></dd></div>
+</dl>
+<p class="takeaway">落下中にクリックしたときの速度が、好みの操作感を表す目安になりました。仕様に残せば、重力を調整した後も同じ条件で確認できます。</p>
+</section>
+</article>
 <!-- pager -->
 <div class="next"><a href="tasks.html">← 今日のタスク</a><a href="pixel.html">ピクセルペイント →</a></div>
 <!-- /pager -->

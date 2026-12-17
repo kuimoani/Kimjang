@@ -1,0 +1,51 @@
+.finish .result-app {
+  margin:28px auto 36px;
+  padding:26px;
+  border:1px solid #c6d7c9;
+  border-radius:22px;
+  background:#fffef8;
+  box-shadow:0 5px 0 #173d3212,0 15px 36px #173d3209;
+}
+.finish .result-bar,.finish .labhead {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;margin-bottom:22px;
+}
+.finish .result-bar strong,.finish .labhead b {font-size:21px;color:inherit}
+.finish .result-setting {font-weight:650;font-size:14px;color:#245e4b}
+.finish .task-sheet {max-width:640px;padding:32px}
+.task-sheet .result-bar {margin-bottom:12px}
+#task-count {font:600 16px ui-monospace,monospace;color:#24755e}
+.task-progress {background:#e7efe7;border-radius:8px;overflow:hidden}
+.task-progress div {height:6px;background:#27886d;transition:width .2s}
+#task-entry {display:flex;gap:10px;margin:24px 0 12px}
+#task-entry input {font:inherit;min-width:0;flex:1;background:white;border:1px solid #a5baad;border-radius:10px;padding:10px 14px}
+#task-entry .button {padding:10px 22px}
+#task-list {padding:0;margin:0 0 18px;list-style:none}
+#task-list li {display:flex;align-items:center;gap:12px;padding:10px 0;margin:0;border-bottom:1px solid #e1e7dd}
+#task-list label {display:flex;align-items:center;gap:14px;flex:1;cursor:pointer;font-size:20px;overflow-wrap:anywhere}
+#task-list input {flex:none;width:21px;height:21px;cursor:pointer;accent-color:#186350}
+#task-list :checked + span {color:#61776d;text-decoration:line-through}
+#task-list button {font:24px/1 sans-serif;color:#6a7c6c;border:0;background:transparent;cursor:pointer;padding:8px}
+#task-list button:hover {color:#b13b27}
+.finish .cat-console,.finish .forest {background:#103b34;color:#fffcef;border-color:#103b34}
+.finish .cat-console {max-width:710px;background:#193e50}
+.finish .cat-console .result-setting,.finish .forest .score {color:#ffedb7}
+.cat-console canvas,.forest canvas {display:block;width:100%;border-radius:14px}
+.cat-console canvas {cursor:pointer}
+.finish .controls {display:flex;align-items:center}
+.finish .controls b {margin-left:auto;color:#ffedb7}
+.finish .forest .stats,.finish .forest small {color:#d6f0df}
+.finish .forest small {display:block;font-size:14px;line-height:1.6}
+.finish :is(.cat-console,.forest) .clear {color:#fff;background:transparent;border-color:#aecbb9}
+.finish :is(.cat-console,.forest) .button {color:#112f2a;background:#f9d47e}
+.finish .paint-desk {background:#f5edda;border-color:#d5c9b3}
+.paint-tools {display:grid;grid-template-columns:360px 1fr;align-items:center;gap:32px}
+.paint-tools .gridpaint {display:block;width:360px}
+.paint-tools .actions,.paint-export {display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0 0}
+.paint-export canvas {width:88px;height:88px;image-rendering:pixelated;border:1px solid #d5c9b3;background:#fffcf3;border-radius:8px}
+.finish .recap {margin:38px 0 20px;padding:0;line-height:1.75;font-size:17px}
+.recap div {display:grid;grid-template-columns:160px 1fr;gap:20px;border-top:1px solid #d4ded1;padding:18px 0}
+.recap dt {font-weight:750;color:#336052}
+.recap dd {margin:0}
+.recap div:first-child dd {color:#50645a}
+.finish .takeaway {border-left:4px solid #e9764f;padding:0 0 0 20px;font-size:18px;font-weight:600;line-height:1.8}

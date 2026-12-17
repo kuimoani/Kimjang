@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/tasks.html">
 <link rel="alternate" hreflang="ko" href="../ko/tasks.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/tasks.html">
@@ -135,6 +136,23 @@ features:
 <p id="verdict"></p>
 </div>
 <p>切换两种排序方式。代码没变，通过测试的版本却变了。如果暂不决定，就只比较结果，不评判顺序。</p>
+</section>
+
+<section class="finish" id="result">
+<div class="tag">04　/　完成版</div>
+<h2>写下今天的待办事项吧</h2>
+<div class="result-app task-sheet">
+<div class="result-bar"><strong>今日待办</strong><output id="task-count"></output></div>
+<div class="task-progress"><div></div></div>
+<form id="task-entry"><input id="task-name" required maxlength="160" placeholder="新增待办" aria-label="新增待办" autocomplete="off"><button class="button">添加</button></form>
+<ul id="task-list" data-remove="删除"></ul>
+<output class="result-setting" id="result-setting" data-a="A · 保留原位" data-b="B · 移至末尾" data-trial="试用设置"></output></div>
+
+<dl class="recap">
+<div><dt>最初的请求</dt><dd>做一个能列出今日待办并勾选完成的网页应用。依次显示回复邮件、代码审查、准备会议。</dd></div>
+<div><dt>现在的效果</dt><dd><span id="task-now" data-a="完成的事项留在原位。误勾后，点击同一位置就能取消。规格已记录这一排序规则，供后续版本沿用。" data-b="已完成的事项移到底部，下一项排在最上面。规格已记录这一排序规则，供后续版本沿用。" data-later="还没做决定，可以按当前设置继续试用。规格里只保留了两个版本共有的要求。"></span></dd></div>
+</dl>
+<p class="takeaway">如果这份清单已经好用，开发就可以先告一段落。以后需要截止日期时再继续，AI 可以从规格中了解之前定下的规则。</p>
 </section>
 </article>
 <!-- pager -->

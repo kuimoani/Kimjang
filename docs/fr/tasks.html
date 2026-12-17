@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/tasks.html">
 <link rel="alternate" hreflang="ko" href="../ko/tasks.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/tasks.html">
@@ -135,6 +136,23 @@ features:
 <p id="verdict"></p>
 </div>
 <p>Essayez les deux règles de tri. Le code reste identique, mais la version qui réussit le test change. Si vous décidez plus tard, vous pouvez comparer les résultats sans évaluer l’ordre.</p>
+</section>
+
+<section class="finish" id="result">
+<div class="tag">04　/　Version finale</div>
+<h2>Notez vos tâches du jour</h2>
+<div class="result-app task-sheet">
+<div class="result-bar"><strong>Tâches du jour</strong><output id="task-count"></output></div>
+<div class="task-progress"><div></div></div>
+<form id="task-entry"><input id="task-name" required maxlength="160" placeholder="Nouvelle tâche" aria-label="Nouvelle tâche" autocomplete="off"><button class="button">Ajouter</button></form>
+<ul id="task-list" data-remove="Supprimer"></ul>
+<output class="result-setting" id="result-setting" data-a="A · Garder en place" data-b="B · Placer en bas" data-trial="À l’essai"></output></div>
+
+<dl class="recap">
+<div><dt>Demande initiale</dt><dd>Crée une liste de tâches à cocher dans le navigateur. Affiche dans l’ordre Répondre au courriel, Relire le code et Préparer la réunion.</dd></div>
+<div><dt>Résultat</dt><dd><span id="task-now" data-a="Une tâche cochée reste à sa place. Un second clic au même endroit suffit pour la décocher. La spécification conserve cet ordre pour les prochaines versions." data-b="Les tâches terminées descendent et la prochaine apparaît en tête. La spécification conserve cet ordre pour les prochaines versions." data-later="Le choix reste ouvert. Vous pouvez continuer à essayer ce réglage. Seules les exigences communes figurent dans la spécification."></span></dd></div>
+</dl>
+<p class="takeaway">Si cette liste vous convient, vous pouvez vous arrêter ici. Reprenez le projet quand vous aurez besoin de dates limites. L’IA retrouvera vos décisions dans la spécification.</p>
 </section>
 </article>
 <!-- pager -->

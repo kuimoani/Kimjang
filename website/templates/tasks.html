@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="assets/documentation.css">
+<link rel="stylesheet" href="assets/finish.css">
 </head>
 <body>
 <a href="#article" class="skip">{{nav17}}</a>
@@ -78,6 +79,23 @@
 <p id="verdict"></p>
 </div>
 <p>{{tasks25}}</p>
+</section>
+
+<section class="finish" id="result">
+<div class="tag">04　/　{{endResult}}</div>
+<h2>{{endTaskTitle}}</h2>
+<div class="result-app task-sheet">
+<div class="result-bar"><strong>{{nav06}}</strong><output id="task-count"></output></div>
+<div class="task-progress"><div></div></div>
+<form id="task-entry"><input id="task-name" required maxlength="160" placeholder="{{endNew}}" aria-label="{{endNew}}" autocomplete="off"><button class="button">{{endAdd}}</button></form>
+<ul id="task-list" data-remove="{{endRemove}}"></ul>
+<output class="result-setting" id="result-setting" data-a="{{tasks37}}" data-b="{{tasks38}}" data-trial="{{endTrial}}"></output></div>
+
+<dl class="recap">
+<div><dt>{{endBefore}}</dt><dd>{{tasks07}}</dd></div>
+<div><dt>{{endNow}}</dt><dd><span id="task-now" data-a="{{endTaskA}}" data-b="{{endTaskB}}" data-later="{{endLater}}"></span></dd></div>
+</dl>
+<p class="takeaway">{{endTask}}</p>
 </section>
 </article>
 <!-- pager --><!-- /pager -->

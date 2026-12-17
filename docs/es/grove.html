@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/grove.html">
 <link rel="alternate" hreflang="ko" href="../ko/grove.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/grove.html">
@@ -161,6 +162,27 @@ features:
 <div class="checklist" id="checks"></div>
 <p>Cambiar los intervalos significa calcular nuevamente las muertes esperadas. La regla y el caso de pausar durante una elección siguen aplicándose.</p></section>
 
+
+<section class="finish" id="result">
+<div class="tag">05　/　Versión final</div>
+<h2>Sobrevive 30 segundos con las dos mejoras</h2>
+<div class="grove result-app forest" id="final-grove">
+<div class="labhead"><b>Sprout Guard</b><span class="score"></span></div>
+<div class="arena">
+<canvas tabindex="0" width="1440" height="800" aria-label="Juego actualizado. Utilice las teclas de flecha o WASD para moverse, y presione Espacio para pausar."></canvas>
+<div class="decision" role="group" aria-label="Elija una actualización." hidden>
+<strong>¡Ya tienes suficientes gemas! Elige una mejora.</strong>
+<div><button data-up="fast">Ataque rápido<span></span></button><button data-up="extra">Varios objetivos<span></span></button></div>
+</div></div>
+<div class="actions"><button class="button toggle">Iniciar partida</button><button class="clear restart">Reiniciar</button><span class="stats"></span></div>
+<small>Mueve utilizando las teclas de flecha o las teclas WASD. También puedes mantener presionado el botón del mouse para moverte hacia el punto indicado.</small></div>
+
+<dl class="recap">
+<div><dt>Petición inicial</dt><dd>Construye un juego de navegador en el que yo muevo un brote para esquivar las sombras durante 30 segundos. Simplemente, guiaré al brote para que ataque al enemigo más cercano de forma automática.</dd></div>
+<div><dt>Resultado actual</dt><dd>Ataca a varios enemigos cuando se agrupen o aumenta la velocidad si llegan de uno en uno. Los enemigos y el reloj se detienen mientras eliges.</dd></div>
+</dl>
+<p class="takeaway">Las dos mejoras tienen su momento. Puedes seguir ajustando el intervalo de ataque. La pausa queda en la especificación para que el tiempo que tardes en elegir no decida la partida.</p>
+</section>
 </article>
 <!-- pager -->
 <div class="next"><a href="pixel.html">← Editor de píxeles</a><a href="pomodoro.html">Pomodoro Timer →</a></div>

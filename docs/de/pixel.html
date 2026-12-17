@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/pixel.html">
 <link rel="alternate" hreflang="ko" href="../ko/pixel.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/pixel.html">
@@ -133,6 +134,26 @@ features:
 <div class="checklist" id="checks" aria-live="polite"></div>
 <p>„Supports Undo“ beschreibt beide Versionen. Durch die Angabe der Strichlänge sowie der Farben, die wiederhergestellt werden sollen, kann man denselben Test erneut durchführen – auch nachdem die historische Logik neu geschrieben wurde.</p></section>
 
+
+<section class="finish" id="result">
+<div class="tag">04　/　Fertige Version</div>
+<h2>Zeichne und speichere dein eigenes Symbol</h2>
+<div class="result-app paint-desk">
+<div class="result-bar"><strong>Pixeleditor</strong><output class="result-setting" id="result-setting" data-a="A · Ein Feld" data-b="B · Ein Strich" data-trial="Zum Ausprobieren"></output></div>
+<div class="paint-tools">
+<canvas id="artwork" class="gridpaint" width="360" height="360" tabindex="0" aria-label="Pixeleditor"></canvas>
+<div><div class="ink-palette" id="colors3"></div>
+<div class="actions"><button class="clear" id="undo-art">↶ Undo</button><button class="clear" id="redo-art">↷ Redo</button></div>
+<div class="actions"><button class="clear" id="empty-art">Leere Fläche</button><button class="clear" id="berry-art">Erdbeere laden</button></div>
+<div class="paint-export"><canvas id="art-preview" width="384" height="384" aria-hidden="true"></canvas><button class="button" id="save-art">PNG speichern</button></div>
+</div></div></div>
+
+<dl class="recap">
+<div><dt>Erste Anfrage</dt><dd>Erstelle einen Pixeleditor im Browser, mit dem ich per Maus Symbole auf einem Raster von 12 × 12 Pixeln zeichnen kann. Lass mich Farben wählen, Linien zeichnen und radieren. Gib mir eine Erdbeere als Vorlage zum Übermalen.</dd></div>
+<div><dt>Ergebnis</dt><dd><span id="paint-now" data-a="Male fünf Felder in einem Zug aus. Undo gibt nur dem letzten Feld seine ursprüngliche Farbe zurück." data-b="Male fünf Felder in einem Zug aus. Undo stellt alle fünf Farben wieder her." data-later="Die Entscheidung ist noch offen. Du kannst diese Einstellung weiter ausprobieren. In der Spezifikation stehen nur gemeinsame Anforderungen."></span></dd></div>
+</dl>
+<p class="takeaway">Das Bild zeigt das fertige Symbol. Mit den Arbeitsschritten und erwarteten Farben in der Spezifikation kannst du auch eine neue Undo-Implementierung prüfen.</p>
+</section>
 </article>
 <!-- pager -->
 <div class="next"><a href="sky.html">← Flappy Cat</a><a href="grove.html">Sprout Guard →</a></div>

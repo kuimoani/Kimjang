@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/pixel.html">
 <link rel="alternate" hreflang="ko" href="../ko/pixel.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/pixel.html">
@@ -133,6 +134,26 @@ features:
 <div class="checklist" id="checks" aria-live="polite"></div>
 <p>「Supports Undo」というのは、どちらのバージョンに対しても適用可能です。ストロークの長さや復元する色を指定することで、歴史ロジックを書き換えても、同じテストを繰り返すことができます。</p></section>
 
+
+<section class="finish" id="result">
+<div class="tag">04　/　完成版</div>
+<h2>自分で描いたアイコンを保存しましょう</h2>
+<div class="result-app paint-desk">
+<div class="result-bar"><strong>ピクセルペイント</strong><output class="result-setting" id="result-setting" data-a="A · 1マス" data-b="B · 1ストローク" data-trial="お試し設定"></output></div>
+<div class="paint-tools">
+<canvas id="artwork" class="gridpaint" width="360" height="360" tabindex="0" aria-label="ピクセルペイント"></canvas>
+<div><div class="ink-palette" id="colors3"></div>
+<div class="actions"><button class="clear" id="undo-art">↶ Undo</button><button class="clear" id="redo-art">↷ Redo</button></div>
+<div class="actions"><button class="clear" id="empty-art">空のキャンバス</button><button class="clear" id="berry-art">イチゴを読み込む</button></div>
+<div class="paint-export"><canvas id="art-preview" width="384" height="384" aria-hidden="true"></canvas><button class="button" id="save-art">PNG で保存</button></div>
+</div></div></div>
+
+<dl class="recap">
+<div><dt>最初の依頼</dt><dd>ブラウザ内で、マウスを使ってアイコンを描くための12×12ピクセルのエディターを作成します。色を選んだり、線を引いたり、消したりすることができます。また、絵を描くためのイチゴの形も含まれています。</dd></div>
+<div><dt>現在の動作</dt><dd><span id="paint-now" data-a="一筆で5マス塗って Undo を押すと、最後の1マスだけ元の色に戻ります。" data-b="一筆で5マス塗って Undo を押すと、5マスすべてが元の色に戻ります。" data-later="まだ決めていないので、この設定でもう少し試せます。仕様には両方に共通する要件だけが残っています。"></span></dd></div>
+</dl>
+<p class="takeaway">画像には完成した絵が残ります。編集手順と戻るはずの色を仕様に残せば、Undo を作り直しても同じ操作で確認できます。</p>
+</section>
 </article>
 <!-- pager -->
 <div class="next"><a href="sky.html">← Flappy Cat</a><a href="grove.html">新芽のサバイバル →</a></div>

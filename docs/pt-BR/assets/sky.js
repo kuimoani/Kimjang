@@ -13,7 +13,7 @@ function mount(el,iteration,variant){
   const heights=[190,145,213,242,158,120,186,220];
 
   const records=[0,0];
-  const lift=liftSpeeds[variant];
+  let lift=liftSpeeds[variant];
   let y,velocity,state,distance,score,frame,last;
   g.scale(2,2);
   function rect(x,y,w,h,color,r=0){
@@ -132,7 +132,16 @@ function mount(el,iteration,variant){
   cat.onload=draw;
   window.addEventListener('languageupdate',sync);
   reset();
+  return next=>{
+    if(variant===next)return;
+    variant=next;
+    lift=liftSpeeds[next];
+    reset();
+  };
 }
+const finalPanel=document.getElementById('final-flight');
+let preview=1;
+const switchFlight=mount(key=>finalPanel.querySelector('[data-part="'+key+'"]'),3,preview);
 // Compare the game's signed velocity with the alternative calculation.
 function plotSpeeds(el,fall,speed){
   const x=value=>48+344*value/250;
@@ -152,6 +161,9 @@ function plotSpeeds(el,fall,speed){
   series('add',value=>speed-value);
 }
 function runCheck(el,chosen){
+  if(chosen>=0)preview=chosen;
+  switchFlight(preview);
+  showResult('flight-now',chosen<0?'':(chosen?'b':'a'),preview?'b':'a',liftSpeeds[preview]);
   el('fall').oninput=()=>runCheck(el,chosen);
   const fall=Number(el('fall').value);
   el('speed').textContent=fall;

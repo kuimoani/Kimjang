@@ -16,6 +16,7 @@
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
 <link rel="stylesheet" href="../assets/pomodoro.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/pomodoro.html">
 <link rel="alternate" hreflang="ko" href="../ko/pomodoro.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/pomodoro.html">
@@ -130,8 +131,8 @@ features:
 </table>
 <p>只看规格，两个版本似乎都得从 25 分钟改成 50 分钟。实际一试，Orbit 已经改好了，只有 Bar 还是 25 分钟。</p>
 </section>
-<section id="scope">
-<div class="tag">04　Evolve</div>
+<section id="scope" class="finish">
+<div class="tag">04　/　Evolve · 完成版</div>
 <h2>Bar 重置后从几分钟开始？</h2>
 <div class="agent-prompt"><blockquote>帮我改一下 Bar，重置后直接开始下一轮专注，不用再点一次开始。</blockquote></div>
 <p>AI 会先问你：“Bar 还是 25 分钟，当前规格是 50 分钟。重置后从几分钟开始？”选好时间后，分别重置两个计时器试试。</p>
@@ -156,7 +157,13 @@ features:
 <button data-skip data-rest="休息" data-focus="专注">休息</button>
 </div>
 </div>
-<p>无论怎么选，这次只会改动 Bar。Orbit 和根目录中的规格保持原样，两份快照也仍然保留最初的 25 分钟。</p>
+
+
+<dl class="recap">
+<div><dt>最初的请求</dt><dd>帮我做一个浏览器里用的番茄钟。专注时间定为 25 分钟，休息先试试 5 分钟。做两个版本，Orbit 用圆环显示剩余时间，Bar 用进度条。重置时恢复完整的专注时长。</dd></div>
+<div><dt>现在的效果</dt><dd><span id="timer-now" data-25="现在重置 Bar 就会立即从原来的 25 分钟开始倒计时。" data-50="现在重置 Bar 就会按当前规格立即从 50 分钟开始倒计时。">修改前，重置后 Orbit 显示 50 分钟，Bar 显示 25 分钟。</span> 两个版本创建时的规格都是 25 分钟，目前的共同规格是 50 分钟。</dd></div>
+</dl>
+<p class="takeaway">新对话里不必重述整个开发过程。对比最初和现在的规格，再实际运行两个应用，接下来只需决定这次要改什么。</p>
 </section>
 </article>
 <!-- pager -->

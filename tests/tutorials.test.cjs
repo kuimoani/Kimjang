@@ -111,6 +111,28 @@ test('A cell and a stroke undo different amounts, both restore actual colors', (
     assert.equal(h.future.length, 0);
   }
 });
+test('A finished drawing can switch undo units without losing its history', () => {
+  const h = new paint.History('stroke', '.'.repeat(144));
+  h.change(paint.line(0,4), 'b');
+  h.unit='cell';
+  h.undo();
+  assert.equal(h.picture.slice(0,5),'bbbb.');
+  h.unit='stroke';
+  h.undo();
+  assert.equal(h.picture.slice(0,5),'.....');
+  h.redo();
+  assert.equal(h.picture.slice(0,5),'bbbbb');
+  h.undo();
+  h.unit='cell';
+  h.redo();
+  assert.equal(h.picture.slice(0,5),'b....');
+  h.replace(paint.berry);
+  h.undo();
+  assert.equal(h.picture.slice(0,5),'b....');
+  h.redo();
+  assert.equal(h.picture,paint.berry);
+});
+
 test('Erasing a diagonal stroke restores the original on undo', () => {
   const h = new paint.History('stroke', paint.berry);
   const diagonal = paint.line(0,143);

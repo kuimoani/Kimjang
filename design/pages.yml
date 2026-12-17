@@ -6,6 +6,7 @@ rules:
   - Remember the reader's language choice on return visits to the homepage. Always respect an explicit language in the URL, including shared links.
   - Separate layout from Korean source messages. Track missing or outdated translations per message and support updating only changed messages before staging.
   - Show each example as an interactive sequence with its own development process.
+  - End every tutorial with a usable result that reflects the reader's choices. Compare the initial request with the outcome and explain what carries forward. Keep deferred decisions out of the shared spec.
   - Allow more examples and agent integrations to be added.
   - Let readers switch kjlint commands between Python and Node.js using tabs.
   - Separate the landing page from the documentation. Start with a brief introduction, installation and a short hands-on tutorial before the deeper concepts.
@@ -55,6 +56,10 @@ rules:
   - Keep detailed kjlint usage in a linked reference with actual output for full checks, feature selection, maturity targets and combined flags.
   - Keep Skill downloads limited to what users need to apply Kimjang. Exclude the development workspace, alternate sites and contributor files.
 cases:
+  - name: Use the resulting task list
+    given: A reader compares the two completion orders.
+    when: They select an order, add a task, check it and remove it in the final app.
+    then: The app respects the selected order, and removing a task leaves the others intact. Deferring the choice keeps the preview usable without recording an order.
   - name: Resume an older timer in a new conversation
     given: Both timers were created for 25 minutes. The shared requirement is now 50 minutes and only one timer has been updated.
     when: A reader chooses which duration to use when changing the older timer's reset behavior.

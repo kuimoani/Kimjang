@@ -16,6 +16,7 @@
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
 <link rel="stylesheet" href="../assets/pomodoro.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/pomodoro.html">
 <link rel="alternate" hreflang="ko" href="../ko/pomodoro.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/pomodoro.html">
@@ -130,8 +131,8 @@ features:
 </table>
 <p>The specs alone suggest both timers need the change from 25 to 50 minutes. Orbit already has it. Only Bar still uses 25.</p>
 </section>
-<section id="scope">
-<div class="tag">04　Evolve</div>
+<section id="scope" class="finish">
+<div class="tag">04　/　Evolve · Finished build</div>
 <h2>How long should Bar run after Reset?</h2>
 <div class="agent-prompt"><blockquote>In Bar, make Reset start the next focus session immediately so I don’t have to start it manually.</blockquote></div>
 <p>The AI asks, “Bar still uses 25 minutes, but the current spec says 50. Which duration should Reset use?” Choose a duration below and try Reset on both timers.</p>
@@ -156,7 +157,13 @@ features:
 <button data-skip data-rest="Break" data-focus="Focus">Break</button>
 </div>
 </div>
-<p>Either choice changes only Bar. Orbit and the root spec stay as they were. Both Snapshots still show the original 25 minutes.</p>
+
+
+<dl class="recap">
+<div><dt>First request</dt><dd>Build a browser-based Pomodoro timer. Set focus sessions to 25 minutes and try 5-minute breaks for now. Show the remaining time as a ring in Orbit and as a bar in Bar. Make both versions. Reset should restore the full focus time.</dd></div>
+<div><dt>What changed</dt><dd><span id="timer-now" data-25="Reset now starts Bar immediately at its original 25 minutes." data-50="Reset now starts Bar immediately at the current 50 minutes.">Before the change, Reset shows 50 minutes in Orbit and 25 in Bar.</span> Both versions started with a 25-minute spec. The shared spec now says 50.</dd></div>
+</dl>
+<p class="takeaway">In a fresh chat, you can skip retelling the whole story. Compare the original and current specs and run the apps. All that’s left is deciding what to change this time.</p>
 </section>
 </article>
 <!-- pager -->

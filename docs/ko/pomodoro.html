@@ -16,6 +16,7 @@
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
 <link rel="stylesheet" href="../assets/pomodoro.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/pomodoro.html">
 <link rel="alternate" hreflang="ko" href="../ko/pomodoro.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/pomodoro.html">
@@ -130,8 +131,8 @@ features:
 </table>
 <p>명세만 비교하면 두 버전 모두 25분에서 50분으로 바뀌어야 할 것 같습니다. 실제로는 Orbit에 이미 반영돼 있고 Bar만 예전대로입니다.</p>
 </section>
-<section id="scope">
-<div class="tag">04　Evolve</div>
+<section id="scope" class="finish">
+<div class="tag">04　/　Evolve · 완성된 버전</div>
 <h2>Bar를 초기화하면 몇 분부터 다시 셀까요?</h2>
 <div class="agent-prompt"><blockquote>Bar에서 초기화를 누르면 시작 버튼을 또 누르지 않아도 바로 다음 집중 시간이 시작되게 해 줘.</blockquote></div>
 <p>AI가 묻습니다. “Bar는 아직 25분이고 현재 명세는 50분입니다. 초기화하면 몇 분부터 시작할까요?” 아래에서 시간을 고른 뒤 두 타이머를 각각 초기화해 보세요.</p>
@@ -156,7 +157,13 @@ features:
 <button data-skip data-rest="휴식" data-focus="집중">휴식</button>
 </div>
 </div>
-<p>어느 쪽을 골라도 이번에 바뀌는 건 Bar뿐입니다. Orbit의 동작과 루트 명세는 그대로이고 두 Snapshot에도 처음 정했던 25분이 남습니다.</p>
+
+
+<dl class="recap">
+<div><dt>처음 요청</dt><dd>브라우저에서 쓸 뽀모도로 타이머를 만들어 줘. 집중 시간은 25분으로 하고, 휴식은 일단 5분으로 해 보자. 남은 시간을 원으로 보여 주는 Orbit이랑 막대로 보여 주는 Bar, 두 버전으로 만들어 줘. 초기화하면 집중 시간을 처음부터 다시 표시해 줘.</dd></div>
+<div><dt>지금은</dt><dd><span id="timer-now" data-25="Bar에서 초기화 버튼을 누르면 바로 25분부터 다시 시작합니다." data-50="Bar에서 초기화 버튼을 누르면 바로 50분부터 다시 시작합니다.">시간을 고르기 전에는 초기화 버튼을 누르면 Orbit은 50분, Bar는 25분에서 멈춥니다.</span> 두 버전의 최초 명세는 25분, 현재 공통 명세는 50분입니다.</dd></div>
+</dl>
+<p class="takeaway">새 대화에서도 지난 작업을 일일이 설명할 필요가 없었습니다. 처음 명세와 현재 명세를 비교하고 두 앱을 실행해 보니, Orbit은 이미 수정이 끝났고 Bar를 몇 분으로 시작할지만 정하면 됐습니다.</p>
 </section>
 </article>
 <!-- pager -->

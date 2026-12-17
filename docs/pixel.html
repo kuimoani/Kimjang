@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="assets/documentation.css">
+<link rel="stylesheet" href="assets/finish.css">
 <link rel="alternate" hreflang="en" href="en/pixel.html">
 <link rel="alternate" hreflang="ko" href="ko/pixel.html">
 <link rel="alternate" hreflang="zh-CN" href="zh-CN/pixel.html">
@@ -133,6 +134,26 @@ features:
 <div class="checklist" id="checks" aria-live="polite"></div>
 <p>“Supports Undo” describes both versions. Specifying the stroke length and the colors to restore lets you repeat the same test even after rewriting the history logic.</p></section>
 
+
+<section class="finish" id="result">
+<div class="tag">04　/　Finished build</div>
+<h2>Draw and save your own icon</h2>
+<div class="result-app paint-desk">
+<div class="result-bar"><strong>Pixel Paint</strong><output class="result-setting" id="result-setting" data-a="A · One cell" data-b="B · One stroke" data-trial="Trial setting"></output></div>
+<div class="paint-tools">
+<canvas id="artwork" class="gridpaint" width="360" height="360" tabindex="0" aria-label="Pixel Paint"></canvas>
+<div><div class="ink-palette" id="colors3"></div>
+<div class="actions"><button class="clear" id="undo-art">↶ Undo</button><button class="clear" id="redo-art">↷ Redo</button></div>
+<div class="actions"><button class="clear" id="empty-art">Blank canvas</button><button class="clear" id="berry-art">Load strawberry</button></div>
+<div class="paint-export"><canvas id="art-preview" width="384" height="384" aria-hidden="true"></canvas><button class="button" id="save-art">Save PNG</button></div>
+</div></div></div>
+
+<dl class="recap">
+<div><dt>First request</dt><dd>Make a 12×12 pixel editor for drawing icons with the mouse in a browser. Let me choose a color, draw lines and erase them. Include a strawberry I can paint over.</dd></div>
+<div><dt>What changed</dt><dd><span id="paint-now" data-a="Paint five cells in one stroke and Undo restores only the last cell’s original color." data-b="Paint five cells in one stroke and Undo restores the original colors of all five." data-later="The choice is still open. Keep using this setting for now. Only shared requirements are in the spec."></span></dd></div>
+</dl>
+<p class="takeaway">The image preserves the finished icon. Recording the editing steps and expected colors in the spec lets you check that a new Undo implementation still works the same way.</p>
+</section>
 </article>
 <!-- pager -->
 <div class="next"><a href="sky.html">← Flappy Cat</a><a href="grove.html">Sprout Guard →</a></div>

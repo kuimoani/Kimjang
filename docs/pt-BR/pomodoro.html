@@ -16,6 +16,7 @@
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
 <link rel="stylesheet" href="../assets/pomodoro.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/pomodoro.html">
 <link rel="alternate" hreflang="ko" href="../ko/pomodoro.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/pomodoro.html">
@@ -130,8 +131,8 @@ features:
 </table>
 <p>Só pelas especificações, parece que ambos precisam passar de 25 para 50 minutos. Orbit já foi atualizado. Só Bar ainda usa 25.</p>
 </section>
-<section id="scope">
-<div class="tag">04　Evolve</div>
+<section id="scope" class="finish">
+<div class="tag">04　/　Evolve · Versão final</div>
 <h2>Com quantos minutos Bar deve reiniciar?</h2>
 <div class="agent-prompt"><blockquote>Em Bar, faça o próximo período de foco começar assim que eu reiniciar, sem precisar clicar em iniciar de novo.</blockquote></div>
 <p>A IA pergunta “Bar ainda usa 25 minutos, mas a especificação atual indica 50. Qual duração devo usar ao reiniciar?” Escolha o tempo e reinicie os dois temporizadores.</p>
@@ -156,7 +157,13 @@ features:
 <button data-skip data-rest="Descanso" data-focus="Foco">Descanso</button>
 </div>
 </div>
-<p>A escolha só altera Bar. Orbit e a especificação da raiz continuam iguais. Os dois Snapshots conservam os 25 minutos originais.</p>
+
+
+<dl class="recap">
+<div><dt>Pedido inicial</dt><dd>Crie um temporizador Pomodoro para o navegador. Fixe o foco em 25 minutos e vamos experimentar pausas de 5 minutos. Faça duas versões que mostrem o tempo restante, Orbit com um círculo e Bar com uma barra. Ao reiniciar, restaure a duração total do período de foco.</dd></div>
+<div><dt>Resultado atual</dt><dd><span id="timer-now" data-25="Ao reiniciar, Bar começa imediatamente com os 25 minutos originais." data-50="Ao reiniciar, Bar começa imediatamente com os 50 minutos atuais.">Antes da mudança, ao reiniciar, Orbit mostra 50 minutos e Bar mostra 25.</span> As duas versões começaram com 25 minutos. A especificação compartilhada agora define 50.</dd></div>
+</dl>
+<p class="takeaway">Em uma nova conversa, você pode pular o histórico. Compare a especificação inicial com a atual e execute os apps. Só falta decidir o que mudar desta vez.</p>
 </section>
 </article>
 <!-- pager -->

@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/sky.html">
 <link rel="alternate" hreflang="ko" href="../ko/sky.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/sky.html">
@@ -141,7 +142,21 @@ features:
 <circle data-part="addMarker" r="4.5" fill="#fff9f3" stroke="#bd4d22" stroke-width="2.5"/>
 </svg></figure></div>
 <p>Запишите скорость до и после нажатия. Если в следующей версии агент начнёт прибавлять скорость, тест с падением обнаружит ошибку. При выборе «Решить позже» правила и сценарии не изменятся.</p>
-<div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>Копировать</button></div><pre id="updated"></pre></div></section></article>
+<div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>Копировать</button></div><pre id="updated"></pre></div></section>
+<section class="finish" id="result">
+<div class="tag">05　/　Готовая версия</div>
+<h2>Сколько ворот удастся пролететь?</h2>
+<div class="result-app cat-console" id="final-flight">
+<div class="result-bar"><strong>Flappy Cat</strong><output class="result-setting" id="result-setting" data-a="A · 165 ед/с" data-b="B · 224 ед/с" data-trial="Пробный режим"></output></div>
+<canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Щёлкните мышью или нажмите пробел, чтобы взлететь."></canvas><div class="controls between"><button data-part="start" class="button">Играть</button><button data-part="pause" class="clear">Пауза</button><b data-part="score" aria-live="polite"></b></div></div>
+
+<dl class="recap">
+<div><dt>Первый запрос</dt><dd>Сделай браузерную игру, в которой кот взлетает по щелчку или нажатию пробела. Расположи все проходы на одной высоте. За каждый пройденный проход начисляй очко. После столкновения дай начать заново с нуля.</dd></div>
+<div><dt>Результат</dt><dd><span id="flight-now" data-done="Высота проходов меняется. Как бы быстро ни падал кот, после щелчка он взлетает со скоростью {speed} единиц в секунду." data-later="Выбор пока открыт. Можно продолжить с этой настройкой. В спецификации остались только общие требования."></span></dd></div>
+</dl>
+<p class="takeaway">Скорость сразу после щелчка при падении помогает описать, какое управление вам понравилось. С этим значением в спецификации можно повторить проверку после изменения силы тяжести.</p>
+</section>
+</article>
 <!-- pager -->
 <div class="next"><a href="tasks.html">← Задачи на сегодня</a><a href="pixel.html">Пиксельный редактор →</a></div>
 <!-- /pager -->

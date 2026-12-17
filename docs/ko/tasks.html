@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/tasks.html">
 <link rel="alternate" hreflang="ko" href="../ko/tasks.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/tasks.html">
@@ -135,6 +136,23 @@ features:
 <p id="verdict"></p>
 </div>
 <p>‘제자리 유지’와 ‘아래로 이동’을 번갈아 선택해 보세요. 코드는 그대로인데 통과하는 버전이 바뀝니다. ‘결정 보류’를 고르면 아직 정렬 기준이 없으므로 두 결과만 비교합니다.</p>
+</section>
+
+<section class="finish" id="result">
+<div class="tag">04　/　완성된 버전</div>
+<h2>오늘 할 일을 직접 적어 봅시다</h2>
+<div class="result-app task-sheet">
+<div class="result-bar"><strong>오늘 할 일</strong><output id="task-count"></output></div>
+<div class="task-progress"><div></div></div>
+<form id="task-entry"><input id="task-name" required maxlength="160" placeholder="새로 할 일" aria-label="새로 할 일" autocomplete="off"><button class="button">추가</button></form>
+<ul id="task-list" data-remove="삭제"></ul>
+<output class="result-setting" id="result-setting" data-a="A · 제자리 유지" data-b="B · 아래로 이동" data-trial="임시 설정"></output></div>
+
+<dl class="recap">
+<div><dt>처음 요청</dt><dd>오늘 할 일을 적어 두고 끝낸 일에 체크할 수 있는 웹 앱을 만들어 줘. 메일 답장, 코드 리뷰, 회의 준비 순으로 보여 줘.</dd></div>
+<div><dt>지금은</dt><dd><span id="task-now" data-a="완료한 일은 원래 자리에 남습니다. 실수로 체크해도 같은 자리를 다시 누르면 됩니다. 이 순서를 다음 버전에서도 지키도록 명세에 남겼습니다." data-b="완료한 일이 아래로 이동해 다음 할 일이 맨 위에 보입니다. 이 순서를 다음 버전에서도 지키도록 명세에 남겼습니다." data-later="아직 어느 쪽을 쓸지 정하지 않았습니다. 지금 설정으로 더 써 보셔도 됩니다. 명세에는 두 버전이 함께 지킬 내용만 남아 있습니다."></span></dd></div>
+</dl>
+<p class="takeaway">지금 쓰기에 충분하다면 여기서 개발을 마쳐도 됩니다. 나중에 마감일을 추가하고 싶을 때 AI는 그동안 정해 둔 규칙을 명세에서 확인할 수 있습니다.</p>
 </section>
 </article>
 <!-- pager -->

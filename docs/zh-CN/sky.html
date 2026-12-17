@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/sky.html">
 <link rel="alternate" hreflang="ko" href="../ko/sky.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/sky.html">
@@ -141,7 +142,21 @@ features:
 <circle data-part="addMarker" r="4.5" fill="#fff9f3" stroke="#bd4d22" stroke-width="2.5"/>
 </svg></figure></div>
 <p>记录点击前后的速度，后续版本才能保留同样的手感。如果 AI 把速度改成叠加，下降时点击的测试就能发现问题。暂不决定时，不添加规则和场景。</p>
-<div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>复制</button></div><pre id="updated"></pre></div></section></article>
+<div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>复制</button></div><pre id="updated"></pre></div></section>
+<section class="finish" id="result">
+<div class="tag">05　/　完成版</div>
+<h2>你能飞过几道关卡？</h2>
+<div class="result-app cat-console" id="final-flight">
+<div class="result-bar"><strong>Flappy Cat</strong><output class="result-setting" id="result-setting" data-a="A · 165 单位/秒" data-b="B · 224 单位/秒" data-trial="试用设置"></output></div>
+<canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。点击或按空格键飞行。"></canvas><div class="controls between"><button data-part="start" class="button">开始</button><button data-part="pause" class="clear">暂停</button><b data-part="score" aria-live="polite"></b></div></div>
+
+<dl class="recap">
+<div><dt>最初的请求</dt><dd>做个浏览器游戏，点击或按空格键，猫就会向上飞。所有通道都在同一高度，每通过一个得 1 分。撞到障碍物后可以从 0 分重新开始。</dd></div>
+<div><dt>现在的效果</dt><dd><span id="flight-now" data-done="通道高度会变化。无论猫咪下落有多快，点击后都会立刻以每秒 {speed} 个单位的速度上升。" data-later="还没做决定，可以按当前设置继续试用。规格里只保留了两个版本共有的要求。"></span></dd></div>
+</dl>
+<p class="takeaway">你喜欢的手感有了一个可测的标准。把下落时点击后的上升速度写进规格，以后调整重力时也能用同样的操作来检查。</p>
+</section>
+</article>
 <!-- pager -->
 <div class="next"><a href="tasks.html">← 今日待办</a><a href="pixel.html">像素画板 →</a></div>
 <!-- /pager -->

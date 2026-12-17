@@ -16,6 +16,7 @@
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
 <link rel="stylesheet" href="../assets/pomodoro.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/pomodoro.html">
 <link rel="alternate" hreflang="ko" href="../ko/pomodoro.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/pomodoro.html">
@@ -130,8 +131,8 @@ features:
 </table>
 <p>Nach den Spezifikationen müssten beide Timer von 25 auf 50 Minuten wechseln. Orbit ist aber schon aktualisiert. Nur Bar steht noch auf 25.</p>
 </section>
-<section id="scope">
-<div class="tag">04　Evolve</div>
+<section id="scope" class="finish">
+<div class="tag">04　/　Evolve · Fertige Version</div>
 <h2>Mit welcher Dauer soll Bar neu starten?</h2>
 <div class="agent-prompt"><blockquote>Starte in Bar die nächste Fokuszeit direkt nach dem Zurücksetzen, damit ich nicht noch mal auf Start drücken muss.</blockquote></div>
 <p>Die KI fragt „Bar läuft noch 25 Minuten, in der aktuellen Spezifikation stehen 50. Welche Dauer soll nach dem Zurücksetzen gelten?“ Wähle eine Dauer und setze beide Timer zurück.</p>
@@ -156,7 +157,13 @@ features:
 <button data-skip data-rest="Erholung" data-focus="Fokus">Erholung</button>
 </div>
 </div>
-<p>Deine Wahl ändert nur Bar. Orbit und die Spezifikation im Projektstamm bleiben gleich. Beide Snapshots enthalten weiterhin die ursprünglichen 25 Minuten.</p>
+
+
+<dl class="recap">
+<div><dt>Erste Anfrage</dt><dd>Erstelle einen Pomodoro-Timer für den Browser. Die Fokuszeit beträgt 25 Minuten. Für Pausen probieren wir erst mal 5 Minuten aus. Zeig die Restzeit in zwei Versionen an, in Orbit als Ring und in Bar als Balken. Beim Zurücksetzen soll wieder die volle Fokuszeit erscheinen.</dd></div>
+<div><dt>Ergebnis</dt><dd><span id="timer-now" data-25="Nach dem Zurücksetzen startet Bar sofort mit den ursprünglichen 25 Minuten." data-50="Nach dem Zurücksetzen startet Bar sofort mit den aktuellen 50 Minuten.">Vor der Änderung zeigt Orbit nach dem Zurücksetzen 50 Minuten und Bar 25.</span> Beide Versionen begannen mit 25 Minuten. Die gemeinsame Spezifikation sieht jetzt 50 vor.</dd></div>
+</dl>
+<p class="takeaway">In einem neuen Chat musst du die Vorgeschichte nicht nacherzählen. Vergleiche die ursprüngliche mit der aktuellen Spezifikation und probiere beide Apps aus. Dann entscheidest du nur noch, was sich diesmal ändern soll.</p>
 </section>
 </article>
 <!-- pager -->

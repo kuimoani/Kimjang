@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="assets/documentation.css">
+<link rel="stylesheet" href="assets/finish.css">
 <link rel="alternate" hreflang="en" href="en/tasks.html">
 <link rel="alternate" hreflang="ko" href="ko/tasks.html">
 <link rel="alternate" hreflang="zh-CN" href="zh-CN/tasks.html">
@@ -135,6 +136,23 @@ features:
 <p id="verdict"></p>
 </div>
 <p>Switch between “Keep in place” and “Move to bottom.” The code stays the same, but which version passes changes. Choose “Decide later” to compare results without judging the order.</p>
+</section>
+
+<section class="finish" id="result">
+<div class="tag">04　/　Finished build</div>
+<h2>Make a list for today</h2>
+<div class="result-app task-sheet">
+<div class="result-bar"><strong>Today's tasks</strong><output id="task-count"></output></div>
+<div class="task-progress"><div></div></div>
+<form id="task-entry"><input id="task-name" required maxlength="160" placeholder="New task" aria-label="New task" autocomplete="off"><button class="button">Add</button></form>
+<ul id="task-list" data-remove="Delete"></ul>
+<output class="result-setting" id="result-setting" data-a="A · Keep in place" data-b="B · Move to bottom" data-trial="Trial setting"></output></div>
+
+<dl class="recap">
+<div><dt>First request</dt><dd>Build a web app where I can list today's tasks and check them off. Show Reply to email, Review code, and Prepare for meeting in that order.</dd></div>
+<div><dt>What changed</dt><dd><span id="task-now" data-a="Completed tasks stay in place. Click the same spot to undo a check. The spec keeps this order for future versions." data-b="Completed tasks move down so the next task is at the top. The spec keeps this order for future versions." data-later="The choice is still open. Keep using this setting for now. Only shared requirements are in the spec."></span></dd></div>
+</dl>
+<p class="takeaway">If this list works for you, you can stop here. Come back when you need due dates. The AI can read the decisions you’ve already made in the spec.</p>
 </section>
 </article>
 <!-- pager -->

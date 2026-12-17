@@ -16,6 +16,7 @@
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
 <link rel="stylesheet" href="../assets/pomodoro.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/pomodoro.html">
 <link rel="alternate" hreflang="ko" href="../ko/pomodoro.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/pomodoro.html">
@@ -130,8 +131,8 @@ features:
 </table>
 <p>Si solo miramos las especificaciones, parece que ambos deben pasar de 25 a 50 minutos. Orbit ya está actualizado. Solo Bar sigue en 25.</p>
 </section>
-<section id="scope">
-<div class="tag">04　Evolve</div>
+<section id="scope" class="finish">
+<div class="tag">04　/　Evolve · Versión final</div>
 <h2>¿Desde cuántos minutos debe reiniciarse Bar?</h2>
 <div class="agent-prompt"><blockquote>En Bar, haz que al reiniciar empiece la siguiente sesión de inmediato, sin tener que pulsar otra vez el botón de inicio.</blockquote></div>
 <p>La IA pregunta «Bar sigue usando 25 minutos y la especificación actual indica 50. ¿Qué duración debe tener la sesión al reiniciar?». Elige una opción y reinicia ambos temporizadores.</p>
@@ -156,7 +157,13 @@ features:
 <button data-skip data-rest="Descanso" data-focus="Concentración">Descanso</button>
 </div>
 </div>
-<p>Tu elección solo cambia Bar. Orbit y la especificación de la raíz siguen igual. Ambos Snapshots conservan los 25 minutos iniciales.</p>
+
+
+<dl class="recap">
+<div><dt>Petición inicial</dt><dd>Crea un temporizador Pomodoro para el navegador. Fija la concentración en 25 minutos y probemos descansos de 5 minutos. Haz dos versiones que muestren el tiempo restante, Orbit con un círculo y Bar con una barra. Al reiniciar, vuelve a mostrar el tiempo completo de concentración.</dd></div>
+<div><dt>Resultado actual</dt><dd><span id="timer-now" data-25="Al reiniciar, Bar arranca de inmediato con sus 25 minutos originales." data-50="Al reiniciar, Bar arranca de inmediato con los 50 minutos actuales.">Antes del cambio, al reiniciar, Orbit muestra 50 minutos y Bar muestra 25.</span> Ambas versiones nacieron con 25 minutos. La especificación común ahora indica 50.</dd></div>
+</dl>
+<p class="takeaway">En otro chat puedes ahorrarte contar toda la historia. Compara la especificación inicial con la actual y prueba las aplicaciones. Solo queda decidir qué cambiar esta vez.</p>
 </section>
 </article>
 <!-- pager -->

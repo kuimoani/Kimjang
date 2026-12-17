@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/sky.html">
 <link rel="alternate" hreflang="ko" href="../ko/sky.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/sky.html">
@@ -141,7 +142,21 @@ features:
 <circle data-part="addMarker" r="4.5" fill="#fff9f3" stroke="#bd4d22" stroke-width="2.5"/>
 </svg></figure></div>
 <p>Registre las velocidades antes y después de un toque, para que la próxima versión se sienta igual. Si un agente cambia a la opción de añadir velocidad, el caso de caída lo capturará. Elegir decidirlo más adelante no añade ninguna regla o caso de elevación.</p>
-<div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>Copiar</button></div><pre id="updated"></pre></div></section></article>
+<div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>Copiar</button></div><pre id="updated"></pre></div></section>
+<section class="finish" id="result">
+<div class="tag">05　/　Versión final</div>
+<h2>¿Cuántos pasos puedes atravesar?</h2>
+<div class="result-app cat-console" id="final-flight">
+<div class="result-bar"><strong>Flappy Cat</strong><output class="result-setting" id="result-setting" data-a="A · 165 unidades/s" data-b="B · 224 unidades/s" data-trial="A prueba"></output></div>
+<canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Haz clic o pulsa la barra espaciadora para volar."></canvas><div class="controls between"><button data-part="start" class="button">Jugar</button><button data-part="pause" class="clear">Pausa</button><b data-part="score" aria-live="polite"></b></div></div>
+
+<dl class="recap">
+<div><dt>Petición inicial</dt><dd>Crea un juego de navegador en el que el gato suba al hacer clic o pulsar la barra espaciadora. Pon todas las aberturas a la misma altura. Suma un punto por cada abertura que atraviese y deja que reinicie desde cero tras chocar.</dd></div>
+<div><dt>Resultado actual</dt><dd><span id="flight-now" data-done="Los pasos cambian de altura. Por muy rápido que caiga el gato, al pulsar sube a {speed} unidades por segundo." data-later="La decisión sigue abierta. Puedes seguir probando este ajuste. La especificación solo recoge los requisitos comunes."></span></dd></div>
+</dl>
+<p class="takeaway">La velocidad al pulsar durante una caída permite medir la respuesta que te gustó. Al registrarla puedes repetir la prueba aunque ajustes la gravedad.</p>
+</section>
+</article>
 <!-- pager -->
 <div class="next"><a href="tasks.html">← Tareas de hoy</a><a href="pixel.html">Editor de píxeles →</a></div>
 <!-- /pager -->

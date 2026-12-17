@@ -39,7 +39,56 @@ const decisions={
   A:{rule:'Keep completed tasks in their original positions.',expected:['E-Mail beantworten','Code prüfen','Besprechung vorbereiten']},
   B:{rule:'Move completed tasks below unfinished tasks.',expected:['Code prüfen','Besprechung vorbereiten','E-Mail beantworten']}
 };
+// Each task has its own identity, even if the same text is entered twice.
+const items=tasks.map(name=>({name}));
+const complete=new Set();
+let order='B';
+function renderApp(){
+  const list=el('task-list');
+  const focus=document.activeElement;
+  list.replaceChildren();
+  for(const task of versions[order](items,complete)){
+    const li=document.createElement('li');
+    const label=document.createElement('label');
+    const check=document.createElement('input');
+    const remove=document.createElement('button');
+    check.type='checkbox';
+    check.checked=complete.has(task);
+    check.onchange=()=>{
+      if(check.checked)complete.add(task);else complete.delete(task);
+      renderApp();
+    };
+    const span=document.createElement('span');
+    span.textContent=task.name;
+    label.append(check,span);
+    remove.textContent='×';
+    remove.setAttribute('aria-label',list.dataset.remove+' · '+task.name);
+    remove.onclick=()=>{
+      complete.delete(task);
+      items.splice(items.indexOf(task),1);
+      renderApp();
+      el('task-name').focus({preventScroll:true});
+    };
+    li.append(label,remove);
+    list.append(li);
+    if(task.check===focus)check.focus({preventScroll:true});
+    task.check=check;
+  }
+  el('task-count').textContent=complete.size+' / '+items.length;
+  document.querySelector('.task-progress div').style.width=100*complete.size/(items.length||1)+'%';
+}
+el('task-entry').onsubmit=e=>{
+  e.preventDefault();
+  const field=el('task-name');
+  if(field.value.trim())items.push({name:field.value.trim()});
+  field.value='';
+  renderApp();
+  field.focus();
+};
 function choose(key){
+  if(key)order=key;
+  showResult('task-now',key.toLowerCase(),order.toLowerCase());
+  renderApp();
   document.querySelectorAll('[data-rule]').forEach(b=>b.setAttribute('aria-pressed',String(key===b.dataset.rule)));
   const selected=decisions[key];
   el('decision-request').textContent=key==='A'

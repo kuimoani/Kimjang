@@ -16,6 +16,7 @@
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="assets/documentation.css">
 <link rel="stylesheet" href="assets/pomodoro.css">
+<link rel="stylesheet" href="assets/finish.css">
 </head>
 <body>
 <a href="#article" class="skip">{{nav17}}</a>
@@ -67,8 +68,8 @@
 </table>
 <p>{{pomoReason}}</p>
 </section>
-<section id="scope">
-<div class="tag">04　Evolve</div>
+<section id="scope" class="finish">
+<div class="tag">04　/　Evolve · {{endResult}}</div>
 <h2>{{pomoFourth}}</h2>
 <div class="agent-prompt"><blockquote>{{pomoEdit}}</blockquote></div>
 <p>{{pomoAsk}}</p>
@@ -93,7 +94,13 @@
 <button data-skip data-rest="{{pomoRest}}" data-focus="{{pomoFocus}}">{{pomoRest}}</button>
 </div>
 </div>
-<p>{{pomoEnd}}</p>
+
+
+<dl class="recap">
+<div><dt>{{endBefore}}</dt><dd>{{pomoBuild}}</dd></div>
+<div><dt>{{endNow}}</dt><dd><span id="timer-now" data-25="{{endTime25}}" data-50="{{endTime50}}">{{endTimeBefore}}</span> {{pomoEnd}}</dd></div>
+</dl>
+<p class="takeaway">{{endTime}}</p>
 </section>
 </article>
 <!-- pager --><!-- /pager -->

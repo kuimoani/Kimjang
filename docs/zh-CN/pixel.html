@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/pixel.html">
 <link rel="alternate" hreflang="ko" href="../ko/pixel.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/pixel.html">
@@ -133,6 +134,26 @@ features:
 <div class="checklist" id="checks" aria-live="polite"></div>
 <p>“支持撤销操作”描述了这两种版本的功能。通过指定笔画长度和恢复的颜色，即使重新编写历史逻辑，你也可以重复进行相同的测试。</p></section>
 
+
+<section class="finish" id="result">
+<div class="tag">04　/　完成版</div>
+<h2>画一个自己的图标并保存</h2>
+<div class="result-app paint-desk">
+<div class="result-bar"><strong>像素画板</strong><output class="result-setting" id="result-setting" data-a="A · 一格" data-b="B · 一笔" data-trial="试用设置"></output></div>
+<div class="paint-tools">
+<canvas id="artwork" class="gridpaint" width="360" height="360" tabindex="0" aria-label="像素画板"></canvas>
+<div><div class="ink-palette" id="colors3"></div>
+<div class="actions"><button class="clear" id="undo-art">↶ Undo</button><button class="clear" id="redo-art">↷ Redo</button></div>
+<div class="actions"><button class="clear" id="empty-art">清空画布</button><button class="clear" id="berry-art">加载草莓</button></div>
+<div class="paint-export"><canvas id="art-preview" width="384" height="384" aria-hidden="true"></canvas><button class="button" id="save-art">保存为 PNG</button></div>
+</div></div></div>
+
+<dl class="recap">
+<div><dt>最初的请求</dt><dd>请创建一个 12×12 像素的编辑器，使用鼠标在浏览器中绘制图标。用户可以选择颜色，绘制线条，并擦除这些线条。此外，还可以绘制草莓图案。</dd></div>
+<div><dt>现在的效果</dt><dd><span id="paint-now" data-a="一笔涂满五格后按 Undo，只有最后一格恢复原色。" data-b="一笔涂满五格后按 Undo，整笔的五格都恢复原色。" data-later="还没做决定，可以按当前设置继续试用。规格里只保留了两个版本共有的要求。"></span></dd></div>
+</dl>
+<p class="takeaway">图片保存了画好的图标。把操作顺序和应恢复的颜色写进规格，以后重写 Undo 时也能检查操作效果是否一致。</p>
+</section>
 </article>
 <!-- pager -->
 <div class="next"><a href="sky.html">← Flappy Cat</a><a href="grove.html">幼苗生存战 →</a></div>

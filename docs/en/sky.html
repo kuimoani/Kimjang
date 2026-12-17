@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/sky.html">
 <link rel="alternate" hreflang="ko" href="../ko/sky.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/sky.html">
@@ -141,7 +142,21 @@ features:
 <circle data-part="addMarker" r="4.5" fill="#fff9f3" stroke="#bd4d22" stroke-width="2.5"/>
 </svg></figure></div>
 <p>Record the velocities before and after a tap so the next version feels the same. If an agent switches to adding velocity, the falling case will catch it. Choosing to decide later adds no lift rule or case.</p>
-<div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>Copy</button></div><pre id="updated"></pre></div></section></article>
+<div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>Copy</button></div><pre id="updated"></pre></div></section>
+<section class="finish" id="result">
+<div class="tag">05　/　Finished build</div>
+<h2>How many gates can you clear?</h2>
+<div class="result-app cat-console" id="final-flight">
+<div class="result-bar"><strong>Flappy Cat</strong><output class="result-setting" id="result-setting" data-a="A · 165 units/s" data-b="B · 224 units/s" data-trial="Trial setting"></output></div>
+<canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Click or press Space to fly."></canvas><div class="controls between"><button data-part="start" class="button">Play</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div>
+
+<dl class="recap">
+<div><dt>First request</dt><dd>Build a browser game where clicking or pressing Space lifts a cat. Put all the gaps at the same height. Give me one point per gap and let me restart from zero after a collision.</dd></div>
+<div><dt>What changed</dt><dd><span id="flight-now" data-done="The gates vary in height. However fast the cat is falling, a tap sets its upward speed to {speed} units per second." data-later="The choice is still open. Keep using this setting for now. Only shared requirements are in the spec."></span></dd></div>
+</dl>
+<p class="takeaway">A click during a fall captures how the controls feel. With that speed in the spec, you can check the same maneuver after adjusting gravity.</p>
+</section>
+</article>
 <!-- pager -->
 <div class="next"><a href="tasks.html">← Today&#x27;s tasks</a><a href="pixel.html">Pixel Paint →</a></div>
 <!-- /pager -->

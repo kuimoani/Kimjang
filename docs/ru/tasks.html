@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/tasks.html">
 <link rel="alternate" hreflang="ko" href="../ko/tasks.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/tasks.html">
@@ -135,6 +136,23 @@ features:
 <p id="verdict"></p>
 </div>
 <p>Переключайтесь между «На месте» и «В конец». Код останется прежним, но проверку пройдёт другая версия. Выберите «Решить позже», чтобы сравнить результаты без оценки порядка.</p>
+</section>
+
+<section class="finish" id="result">
+<div class="tag">04　/　Готовая версия</div>
+<h2>Запишите дела на сегодня</h2>
+<div class="result-app task-sheet">
+<div class="result-bar"><strong>Задачи на сегодня</strong><output id="task-count"></output></div>
+<div class="task-progress"><div></div></div>
+<form id="task-entry"><input id="task-name" required maxlength="160" placeholder="Новая задача" aria-label="Новая задача" autocomplete="off"><button class="button">Добавить</button></form>
+<ul id="task-list" data-remove="Удалить"></ul>
+<output class="result-setting" id="result-setting" data-a="A · На месте" data-b="B · В конец" data-trial="Пробный режим"></output></div>
+
+<dl class="recap">
+<div><dt>Первый запрос</dt><dd>Создай веб-приложение со списком дел и отметками выполнения. Порядок задач — «Ответить на письмо», «Проверить код», «Подготовить встречу».</dd></div>
+<div><dt>Результат</dt><dd><span id="task-now" data-a="Выполненная задача остаётся на месте. Повторный щелчок там же снимает отметку. Порядок закреплён в спецификации для следующих версий." data-b="Выполненные задачи перемещаются вниз, а следующая оказывается наверху. Порядок закреплён в спецификации для следующих версий." data-later="Выбор пока открыт. Можно продолжить с этой настройкой. В спецификации остались только общие требования."></span></dd></div>
+</dl>
+<p class="takeaway">Если список вас устраивает, на этом можно закончить. Вернитесь к проекту, когда понадобятся сроки. ИИ найдёт принятые решения в спецификации.</p>
 </section>
 </article>
 <!-- pager -->

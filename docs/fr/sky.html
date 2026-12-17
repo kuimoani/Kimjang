@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/tutorial.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/finish.css">
 <link rel="alternate" hreflang="en" href="../en/sky.html">
 <link rel="alternate" hreflang="ko" href="../ko/sky.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/sky.html">
@@ -141,7 +142,21 @@ features:
 <circle data-part="addMarker" r="4.5" fill="#fff9f3" stroke="#bd4d22" stroke-width="2.5"/>
 </svg></figure></div>
 <p>Consignez les vitesses avant et après un clic pour retrouver les mêmes sensations dans la prochaine version. Si l’agent se met à additionner les vitesses, le test en chute le révélera. En reportant votre choix, vous n’ajoutez ni règle ni scénario de montée.</p>
-<div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>Copier</button></div><pre id="updated"></pre></div></section></article>
+<div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>Copier</button></div><pre id="updated"></pre></div></section>
+<section class="finish" id="result">
+<div class="tag">05　/　Version finale</div>
+<h2>Combien de passages franchirez-vous ?</h2>
+<div class="result-app cat-console" id="final-flight">
+<div class="result-bar"><strong>Flappy Cat</strong><output class="result-setting" id="result-setting" data-a="A · 165 unités/s" data-b="B · 224 unités/s" data-trial="À l’essai"></output></div>
+<canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Cliquez ou appuyez sur la barre d’espace pour voler."></canvas><div class="controls between"><button data-part="start" class="button">Jouer</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div>
+
+<dl class="recap">
+<div><dt>Demande initiale</dt><dd>Crée un jeu dans le navigateur où un clic ou la barre d’espace fait monter un chat. Place tous les passages à la même hauteur. Donne-moi un point par passage franchi et laisse-moi recommencer à zéro après une collision.</dd></div>
+<div><dt>Résultat</dt><dd><span id="flight-now" data-done="La hauteur des passages varie. Quelle que soit la vitesse de chute, un clic fait remonter le chat à {speed} unités par seconde." data-later="Le choix reste ouvert. Vous pouvez continuer à essayer ce réglage. Seules les exigences communes figurent dans la spécification."></span></dd></div>
+</dl>
+<p class="takeaway">La vitesse juste après un clic en pleine chute traduit la sensation que vous avez préférée. Avec cette valeur dans la spécification, vous pouvez refaire le test après avoir ajusté la gravité.</p>
+</section>
+</article>
 <!-- pager -->
 <div class="next"><a href="tasks.html">← Tâches du jour</a><a href="pixel.html">Dessin en pixels →</a></div>
 <!-- /pager -->

@@ -1,5 +1,12 @@
 'use strict';
 const el=id=>document.getElementById(id);
+// Keep the trial build usable when the reader defers a permanent rule.
+function showResult(summaryId, choice, preview, speed) {
+  const setting=el('result-setting'), summary=el(summaryId);
+  setting.textContent=(choice ? '' : setting.dataset.trial+' · ')+setting.dataset[preview];
+  const text=choice ? (summary.dataset[choice] || summary.dataset.done) : summary.dataset.later;
+  summary.textContent=speed ? text.replace('{speed}',speed) : text;
+}
 const links=[...document.querySelectorAll('aside a[href^="#"]')];
 function progress(){
   const range=document.documentElement.scrollHeight-innerHeight;
