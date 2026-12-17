@@ -1,12 +1,12 @@
 # Build
 
-Read the current specification using [Specification](specification.md). Respect agreed behavior. Ask before changing an established workflow if a trade-off remains unresolved.
+Read the current specification using [Specification](specification.md). Apply [Stack](specification.md#stack) at the project and relevant feature scopes. Respect agreed behavior. Ask before changing an established workflow if a trade-off remains unresolved.
 
 ## First build
 
 1. If there is no spec, write the user's goal in the root `project.yml`. A single `desc` is enough. Keep this run's instructions (such as how many alternatives to build) out of the product description.
-2. Choose reversible defaults in the app so the user can try it now. Keep assumptions out of every YAML field, including rules, cases and examples. Even a common default shared by every version is still a trial.
-3. Show the result first. After the user tries it, ask one focused question only if changing a default in future versions would matter to them. For example, “I used 25 minutes of focus and 5 minutes of rest. Which times should future versions keep?” Skip minor details and decisions already made or deferred. Capture only what they confirm.
+2. Choose reversible defaults in the app so the user can try it now. Keep assumptions out of shared YAML, including rules, cases and examples. Even a common default shared by every version is still a trial.
+3. Show the result first. Follow [Capture Checkpoint](specification.md#capture-checkpoint) for pending choices. After the user tries it, ask one focused question only if changing a default in future versions would matter to them. For example, “I used 25 minutes of focus and 5 minutes of rest. Which times should future versions keep?” Skip minor details and decisions already made or deferred. Capture only what they confirm.
 
 ## Choose the operation
 
@@ -40,14 +40,17 @@ For example, if the root says 50 minutes and A uses 25, a new timer combining A�
    - **Unclear** — If a difference affects the request and the intended scope is unclear, or you cannot tell whether it affects the work, explain the relevant alternatives and **wait** for an answer before the affected edit or branch.
 4. With no unresolved decision, proceed immediately. Keep all Snapshots and other Outputs intact. Tell the verifier which differences are outside the request. Do not repair them or change the root to remove them.
 
+Keep the selected app’s actual technology for edits and branches unless a change is requested. Widen gaps in a Godot build without asking to switch to the shared Phaser default. If “bring everything up to date” could imply a migration, clarify that scope first. After a requested in-place migration, the existing Snapshot still describes the original build.
+
 ## Create an Output
 
 For Generate, requested branches and merges with a new destination:
 
 1. Use a fresh directory directly under `outputs/`. Default to the next unused number and a short label, such as `001-piano`. Never overwrite or merge into an existing destination.
-2. Copy project.yml and every discovered feature file in specs/ alongside app/. Preserve exact bytes and relative paths. Use the validated JSON files list from [Lint](specification.md#lint). Without the CLI, follow [Feature files](specification.md#feature-files). Stop on an invalid tree or links. Do not copy unrelated YAML, docs or other Outputs.
-3. Verify the copy against the root, including the complete specs/ tree. Keep it unchanged even after in-place edits. It records the shared spec at creation, not the exact code or branch exceptions.
-4. Put the runnable project and its tests in `app/`. For a branch, start from the selected app, never its old Snapshot. Keep deployment independent of the surrounding files. Do not create an output index, lineage fields, selected-version file or verification YAML.
+2. Start from the current project.yml and every discovered feature file in specs/. Use the validated JSON files list from [Lint](specification.md#lint). Without the CLI, follow [Feature files](specification.md#feature-files). Stop on an invalid tree or links. Preserve relative paths. Exclude unrelated files.
+3. Build the runnable project and tests in `app/`. For a branch, start from the selected app, never its old Snapshot. Keep deployment independent of the surrounding files.
+4. Before sealing this new Output, write its creation Snapshot alongside app/. Preserve all shared requirements. Only project and feature `stack` fields may differ. Record the technologies actually used, including agent choices when the root had no stack. Replace incompatible defaults for this variant, keep compatible choices, and avoid listing transitive dependencies. Never write trial choices to the shared project.
+5. Lint the Snapshot and compare it with the current project. Account for every technology difference against the new app. Verify all other fields and the complete spec file tree are unchanged. Avoid reformatting unrelated content. Freeze the Snapshot. Never rewrite it during Evolve or Capture. Do not add a registry, lineage fields, selected-version file or verification YAML.
 
 ## Implement and check
 

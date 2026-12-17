@@ -81,7 +81,7 @@
 <p>Se necesita un contador regresivo para una charla de cinco minutos. El contador debe detenerse en cero. ¿Debería mostrar solo números o también una barra que se va reduciendo a medida que pasa el tiempo? Pruebe ambas opciones antes de tomar una decisión.</p>
 <p>Invoca <a href="installation.html#skills">Kimjang Skill</a> e indica dónde guardar cada versión.</p>
 <div class="agent-prompt"><blockquote>Crea dos temporizadores para el navegador. Empieza en 05:00 y para en 00:00. Guarda A solo con números en outputs/001-digits/ y B con una barra de tiempo restante debajo en outputs/002-bar/. Cada uno se abre con app/index.html.</blockquote></div>
-<p>Al crear una versión, el agente copia <code>project.yml</code> y las especificaciones de <code>specs/</code>. Esa copia es el Snapshot inicial. El código que se ejecuta y se despliega está en <code>app/</code>.</p>
+<p>La carpeta de cada versión conserva la especificación que se usó para crearla. La llamamos Snapshot. El archivo <code>project.yml</code> y los archivos correspondientes de <code>specs/</code> recogen los requisitos de ese momento y las tecnologías que se usaron en la práctica. El código que se ejecuta está en <code>app/</code>.</p>
 <p>Abra cada archivo <code>app/index.html</code> en una ventana separada. Ambos temporizadores deben funcionar durante la misma duración. Todavía no hemos decidido si la barra de progreso es necesaria o no.</p>
 </section>
 <section id="branches"><h2>Crea variantes a partir de tu versión favorita.</h2>
@@ -117,6 +117,26 @@
 <p>La IA registra la regla de la barra en el <code>project.yml</code> de la raíz. Como la versión 003 ya tiene barra, solo ajusta el tamaño de los dígitos sin volver a preguntar.</p>
 <p>Antes de editar o crear una variante, la IA siempre compara el Snapshot inicial con la especificación actual. Si solo pides dígitos más grandes en la 001, los amplía y te avisa de que no añadió la barra. Solo pregunta antes si no está claro cómo afecta la diferencia a tu petición o qué cambios relacionados debe aplicar.</p>
 <a class="link" href="concepts.html#workflow">Evolucione una versión o capture una regla compartida →</a></section>
+<section id="stack">
+<h2>¿Y si quiero probar distintas tecnologías para el mismo juego?</h2>
+<p>Imagina que te gustan las reglas del juego, pero aún no sabes con qué motor seguir desarrollándolo. Aunque la especificación compartida indique Phaser, puedes comparar esa versión con otras creadas con distintos motores.</p>
+<div class="agent-prompt"><blockquote>Crea tres versiones del mismo juego, una con Phaser, otra con Godot y otra con Unity. Mantén las mismas reglas de puntuación y el mismo recorrido. Esta vez solo quiero compararlas, así que deja la especificación compartida como está.</blockquote></div>
+<p>El campo <code>stack</code> de cada Snapshot recoge las tecnologías que se usaron para crear esa versión, incluidas las que eligió la IA. A continuación puedes ver solo la lista de tecnologías de cada una de las tres especificaciones.</p>
+<div class="stack-builds">
+<div class="code"><div>001-phaser/project.yml</div><pre>stack:
+  - Phaser
+  - TypeScript</pre></div>
+<div class="code"><div>002-godot/project.yml</div><pre>stack:
+  - Godot
+  - GDScript</pre></div>
+<div class="code"><div>003-unity/project.yml</div><pre>stack:
+  - Unity
+  - C#</pre></div>
+</div>
+<p>Si luego pides que solo se aumente la distancia entre obstáculos en la versión de Godot, la IA seguirá usando Godot. Aunque Spec Diff muestre que la especificación compartida indica Phaser, la IA mantendrá el motor y dejará intacto el Snapshot inicial.</p>
+<p>Si decides «A partir de ahora, usemos Godot también en las nuevas versiones», la IA actualizará el campo <code>stack</code> de la especificación compartida. Si solo quieres conservar la respuesta de los controles de la versión de Godot, la IA no añadirá el motor a la especificación compartida.</p>
+<a class="link" href="guides.html#checkpoint">Capture Checkpoint →</a>
+</section>
 </article>
 <!-- pager -->
 <div class="next"><a href="grove.html">← Sprout Guard</a><a href="guides.html">Guides →</a></div>

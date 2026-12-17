@@ -170,3 +170,7 @@ header .edition {font-family:var(--mono)}
 .course-map.score-check td {font:600 17px var(--mono)}
 .spec-trees {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .spec-trees .code {margin-block:12px}
+
+.stack-builds {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stack-builds .code {margin:8px 0 18px}
+.stack-builds .code>div {font-size:13px;padding-inline:14px}

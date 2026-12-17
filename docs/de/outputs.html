@@ -81,7 +81,7 @@
 <p>Für einen fünfminütigen Vortrag brauchen Sie einen Countdown, der bei null stoppt. Reichen Ziffern oder hilft ein Balken, der die verbleibende Zeit anzeigt? Probieren Sie beides aus.</p>
 <p>Rufen Sie den <a href="installation.html#skills">Kimjang Skill</a> auf und geben Sie die Speicherorte an.</p>
 <div class="agent-prompt"><blockquote>Baue zwei Browser-Timer, die von 05:00 bis 00:00 zählen und dort stoppen. Lege A nur mit Ziffern unter outputs/001-digits/ und B mit einem Balken für die Restzeit unter den Ziffern unter outputs/002-bar/ ab. Beide sollen sich per app/index.html öffnen lassen.</blockquote></div>
-<p>Für jede neue Version kopiert der Agent <code>project.yml</code> und die Spezifikationen aus <code>specs/</code>. Diese Kopie ist der Snapshot zum Zeitpunkt der Erstellung. Der ausführbare Code für die Bereitstellung liegt in <code>app/</code>.</p>
+<p>Im Ordner jeder Version liegt die Spezifikation, nach der sie ursprünglich entwickelt wurde. Diese Fassung heißt Snapshot. In <code>project.yml</code> und den zugehörigen Dateien unter <code>specs/</code> stehen die damaligen Anforderungen und die tatsächlich verwendeten Technologien. Der ausführbare Code liegt in <code>app/</code>.</p>
 <p>Öffnen Sie jede <code>app/index.html</code> in einem eigenen Fenster. Beide Timer müssen gleich lange laufen. Ob der Balken nötig ist, bleibt offen.</p>
 </section>
 <section id="branches"><h2>Entwickeln Sie Ihre Version aus der Version, die Ihnen gefällt.</h2>
@@ -117,6 +117,26 @@
 <p>Die KI trägt die Regel für den Balken in die <code>project.yml</code> im Stammverzeichnis ein. Da 003 bereits einen Balken hat, passt sie nur die Zifferngröße an, ohne erneut zu fragen.</p>
 <p>Vor jeder Änderung oder Verzweigung vergleicht die KI den ursprünglichen Snapshot mit der aktuellen Spezifikation. Wenn du in 001 nur größere Ziffern möchtest, vergrößert sie die Ziffern und erwähnt, dass sie keinen Balken hinzugefügt hat. Sie fragt nur dann vorher nach, wenn unklar ist, wie sich ein Unterschied auf deinen Auftrag auswirkt oder welche damit verbundenen Änderungen sie übernehmen soll.</p>
 <a class="link" href="concepts.html#workflow">Eine Version entwickeln oder eine gemeinsame Regel erfassen →</a></section>
+<section id="stack">
+<h2>Wie lässt sich dasselbe Spiel mit verschiedenen Technologien ausprobieren?</h2>
+<p>Die Spielregeln gefallen Ihnen, aber Sie sind noch unsicher, mit welcher Engine Sie weiterarbeiten möchten. Auch wenn die gemeinsame Spezifikation Phaser nennt, können Sie diese Version mit Varianten vergleichen, die andere Engines verwenden.</p>
+<div class="agent-prompt"><blockquote>Erstelle je eine Version desselben Spiels mit Phaser, Godot und Unity. Verwende jeweils dieselbe Strecke und dieselben Punkteregeln. Ich möchte die Versionen nur vergleichen. Lass die gemeinsame Spezifikation unverändert.</blockquote></div>
+<p>Unter <code>stack</code> verzeichnet jeder Snapshot die Technologien, mit denen die jeweilige Version erstellt wurde. Dazu gehören auch die Technologien, die die KI ausgewählt hat. Die folgenden Auszüge zeigen nur die Technologielisten der drei Spezifikationen.</p>
+<div class="stack-builds">
+<div class="code"><div>001-phaser/project.yml</div><pre>stack:
+  - Phaser
+  - TypeScript</pre></div>
+<div class="code"><div>002-godot/project.yml</div><pre>stack:
+  - Godot
+  - GDScript</pre></div>
+<div class="code"><div>003-unity/project.yml</div><pre>stack:
+  - Unity
+  - C#</pre></div>
+</div>
+<p>Wenn Sie später in der Godot-Version nur den Abstand zwischen den Hindernissen vergrößern lassen, bleibt die KI bei Godot. Auch wenn Spec Diff die Abweichung von Phaser anzeigt, wechselt die KI die Engine nicht. Der ursprüngliche Snapshot bleibt erhalten.</p>
+<p>Wenn Sie künftig auch neue Versionen mit Godot entwickeln möchten, aktualisiert die KI <code>stack</code> in der gemeinsamen Spezifikation. Möchten Sie nur das Spielgefühl der Godot-Version übernehmen, trägt die KI die Engine dort nicht ein.</p>
+<a class="link" href="guides.html#checkpoint">Capture Checkpoint →</a>
+</section>
 </article>
 <!-- pager -->
 <div class="next"><a href="grove.html">← Sprout Guard</a><a href="guides.html">Guides →</a></div>

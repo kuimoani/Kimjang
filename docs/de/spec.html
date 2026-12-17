@@ -137,10 +137,28 @@ features:
 <dt>desc</dt><dd>Zweck oder Kontext eines Projekts, einer Funktion, einer Regel oder eines Falles. Formeln und Pseudocode sind willkommen. Der Code in der Spezifikation läuft niemals automatisch ab.</dd>
 <dt>features</dt><dd>Liste der Funktionen. Verwenden Sie die Schlagzeile <code>features</code> zur Gruppierung kleinerer Funktionen.</dd>
 <dt>name · id</dt><dd>Funktionen und Fälle benötigen einen <code>name</code>. Verwenden Sie einen <code>id</code> nur dann, wenn Sie eine Funktion über einen Neuanfang oder eine Verschiebung hinweg verfolgen müssen.</dd>
+<dt>stack</dt><dd>Listen Sie die gewünschten Technologien auf. Tragen Sie projektweite Technologien einmal im Projektstamm ein. Technologien für einzelne Funktionen gehören zur jeweiligen Funktion.</dd>
 <dt>rules</dt><dd>Geeignete Verhaltensweisen oder Einschränkungen werden als Zeichenketten angegeben. Um eine Regel zu erklären, trennen Sie <code>text</code> und <code>desc</code> separat. Die gemeinsamen Regeln sollten einmal auf Projektebene festgelegt werden.</dd>
 <dt>cases</dt><dd>Beschreiben Sie die Anfangsbedingungen (gegeben), Aktion (wenn) und beobachtbares Ergebnis (danach). <a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">Gherkin</a> Die Szenarien.</dd>
 <dt>examples</dt><dd>Paaren Sie eine Eingabe (<code>input</code>) mit ihrem erwarteten Ergebnis (<code>expected</code>). Die tatsächlichen Ergebnisse sollten in dem Testbericht für diese Builds erhalten bleiben.</dd>
 </dl>
+</section>
+<section id="stack">
+<h2>Muss die Wahl der Technologien schon zu Beginn feststehen?</h2>
+<p>Wenn Sie sich bereits für bestimmte Technologien entschieden haben, tragen Sie diese unter <code>stack</code> ein. Bei einem Browserspiel können Sie etwa die Technologien für Server und Benutzeroberfläche auf Projektebene angeben. Phaser brauchen Sie nur bei der Funktion einzutragen, die das Spiel zeichnet.</p>
+<div class="code"><div>project.yml</div><pre>project: Arcade
+stack:
+  - Deno
+  - Hono
+  - SQLite for server storage
+  - Lit
+features:
+  - name: Game view
+    stack:
+      - Phaser</pre></div>
+<p>Ist der Zweck offensichtlich, genügt der Name der Technologie. Hängt die Architektur vom Einsatzzweck ab, etwa bei SQLite, geben Sie ihn dazu an. Wenn eine wichtige Entscheidung unklar ist oder Technologien nicht zusammenpassen, fragt die KI zuerst nach.</p>
+<p>Wenn Sie noch keine Technologien festgelegt haben, lassen Sie <code>stack</code> weg. Die KI wählt dann die benötigten Technologien aus. Verbindliche Vorgaben stehen unter <code>rules</code>. Die Technologieliste hat keinen Einfluss auf das Level einer Funktion.</p>
+<a class="link" href="outputs.html#stack">Dasselbe Spiel mit verschiedenen Technologien umsetzen und vergleichen →</a>
 </section>
 <section id="files"><h2>Funktionen auf Dateien verteilen</h2>
 <p>Je mehr Fälle zur Zeichenzählung hinzukommen, desto schwerer finden Sie die anderen Funktionen. Verschieben Sie die gesamte Zeichenzählung aus dem Beispiel oben in eine eigene Datei. Die übrigen zwei Funktionen bleiben an ihrem Platz.</p>

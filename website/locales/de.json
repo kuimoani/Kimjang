@@ -2752,8 +2752,8 @@
     "text": "Regeln und Fälle wurden hinzugefügt."
   },
   "outputs33": {
-    "source": "f57848f95a068d2d",
-    "text": "Für jede neue Version kopiert der Agent <code>project.yml</code> und die Spezifikationen aus <code>specs/</code>. Diese Kopie ist der Snapshot zum Zeitpunkt der Erstellung. Der ausführbare Code für die Bereitstellung liegt in <code>app/</code>."
+    "source": "b089a562c33be152",
+    "text": "Im Ordner jeder Version liegt die Spezifikation, nach der sie ursprünglich entwickelt wurde. Diese Fassung heißt Snapshot. In <code>project.yml</code> und den zugehörigen Dateien unter <code>specs/</code> stehen die damaligen Anforderungen und die tatsächlich verwendeten Technologien. Der ausführbare Code liegt in <code>app/</code>."
   },
   "outputs34": {
     "source": "06222f21910b704f",
@@ -2836,8 +2836,8 @@
     "text": "Vergleiche die ursprünglichen Spezifikationen von Orbit und Bar mit der aktuellen. Setze beide Timer zurück und prüfe, wie viele Minuten sie anzeigen. Ändere noch nichts."
   },
   "pomoSnapshot": {
-    "source": "8021162d85762d72",
-    "text": "Jede Version enthält einen Snapshot, eine Kopie der Spezifikation zum Zeitpunkt der Erstellung. Die Tabelle zeigt beide Snapshots, die aktuelle Spezifikation im Projektstamm und die Anzeige nach dem Zurücksetzen."
+    "source": "72021aca3b66661c",
+    "text": "Der Snapshot jeder Version enthält die Spezifikation, nach der der Timer ursprünglich entwickelt wurde. Die Tabelle zeigt den Vergleich beider Snapshots mit der aktuellen Spezifikation im Projektstamm und das Ergebnis nach dem Zurücksetzen beider Apps."
   },
   "pomoActual": {
     "source": "00fa62c317da78ef",
@@ -3382,5 +3382,65 @@
   "groveReady": {
     "source": "150147f94c7c7361",
     "text": "Vor der Auswahl"
+  },
+  "stackField": {
+    "source": "eb8237725e85dbe7",
+    "text": "Listen Sie die gewünschten Technologien auf. Tragen Sie projektweite Technologien einmal im Projektstamm ein. Technologien für einzelne Funktionen gehören zur jeweiligen Funktion."
+  },
+  "stackTitle": {
+    "source": "616ba20b06d61a40",
+    "text": "Muss die Wahl der Technologien schon zu Beginn feststehen?"
+  },
+  "stackIntro": {
+    "source": "4a5ba6c0ac5ef1fa",
+    "text": "Wenn Sie sich bereits für bestimmte Technologien entschieden haben, tragen Sie diese unter <code>stack</code> ein. Bei einem Browserspiel können Sie etwa die Technologien für Server und Benutzeroberfläche auf Projektebene angeben. Phaser brauchen Sie nur bei der Funktion einzutragen, die das Spiel zeichnet."
+  },
+  "stackUsage": {
+    "source": "ff76377001926f6a",
+    "text": "Ist der Zweck offensichtlich, genügt der Name der Technologie. Hängt die Architektur vom Einsatzzweck ab, etwa bei SQLite, geben Sie ihn dazu an. Wenn eine wichtige Entscheidung unklar ist oder Technologien nicht zusammenpassen, fragt die KI zuerst nach."
+  },
+  "stackRules": {
+    "source": "f9e764d96abbe9dc",
+    "text": "Wenn Sie noch keine Technologien festgelegt haben, lassen Sie <code>stack</code> weg. Die KI wählt dann die benötigten Technologien aus. Verbindliche Vorgaben stehen unter <code>rules</code>. Die Technologieliste hat keinen Einfluss auf das Level einer Funktion."
+  },
+  "stackMore": {
+    "source": "0ae96b601e988efa",
+    "text": "Dasselbe Spiel mit verschiedenen Technologien umsetzen und vergleichen →"
+  },
+  "outputsStack": {
+    "source": "6442a3246009407c",
+    "text": "Wie lässt sich dasselbe Spiel mit verschiedenen Technologien ausprobieren?"
+  },
+  "outputsStackIntro": {
+    "source": "6d102f6abc8f478d",
+    "text": "Die Spielregeln gefallen Ihnen, aber Sie sind noch unsicher, mit welcher Engine Sie weiterarbeiten möchten. Auch wenn die gemeinsame Spezifikation Phaser nennt, können Sie diese Version mit Varianten vergleichen, die andere Engines verwenden."
+  },
+  "outputsStackAsk": {
+    "source": "e5fe28e243ba82ad",
+    "text": "Erstelle je eine Version desselben Spiels mit Phaser, Godot und Unity. Verwende jeweils dieselbe Strecke und dieselben Punkteregeln. Ich möchte die Versionen nur vergleichen. Lass die gemeinsame Spezifikation unverändert."
+  },
+  "outputsStackDiff": {
+    "source": "ee32ad0aff510ecf",
+    "text": "Unter <code>stack</code> verzeichnet jeder Snapshot die Technologien, mit denen die jeweilige Version erstellt wurde. Dazu gehören auch die Technologien, die die KI ausgewählt hat. Die folgenden Auszüge zeigen nur die Technologielisten der drei Spezifikationen."
+  },
+  "outputsStackKeep": {
+    "source": "81fb5f0f44a2239d",
+    "text": "Wenn Sie später in der Godot-Version nur den Abstand zwischen den Hindernissen vergrößern lassen, bleibt die KI bei Godot. Auch wenn Spec Diff die Abweichung von Phaser anzeigt, wechselt die KI die Engine nicht. Der ursprüngliche Snapshot bleibt erhalten."
+  },
+  "outputsStackCapture": {
+    "source": "2f66e2270c9ca7ae",
+    "text": "Wenn Sie künftig auch neue Versionen mit Godot entwickeln möchten, aktualisiert die KI <code>stack</code> in der gemeinsamen Spezifikation. Möchten Sie nur das Spielgefühl der Godot-Version übernehmen, trägt die KI die Engine dort nicht ein."
+  },
+  "checkpointIntro": {
+    "source": "fa93cea362522b5c",
+    "text": "Nach dem Vergleich mehrerer Entwürfe entscheiden Sie sich für eine Version, die Sie weiterentwickeln möchten. Was davon künftig für das gesamte Projekt gelten soll, ist vielleicht noch unklar. Die KI fragt dann nur kurz nach Entscheidungen, die für die nächsten Schritte relevant sind."
+  },
+  "checkpointQuestion": {
+    "source": "982a2abe4d2c677a",
+    "text": "„Die ausgewählte Version wurde mit Godot entwickelt. Möchten Sie Godot auch für neue Versionen verwenden oder nur für diese?“"
+  },
+  "checkpointQuiet": {
+    "source": "54db0c9d0a39c16a",
+    "text": "Die KI fragt bei bereits getroffenen Entscheidungen nicht erneut nach. Zurückgestellte Fragen greift sie erst wieder auf, wenn sich die Situation ändert. Die Zahl der Änderungen oder ein neues Level allein lösen keine Rückfrage aus."
   }
 }

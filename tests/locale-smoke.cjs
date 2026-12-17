@@ -56,7 +56,24 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
             return defects;
           });
           if(problems.length)sizes.push([lang,name,problems.slice(0,5)]);
+          if(name==='outputs.html'){
+            const stacks=await page.locator('#stack pre').allTextContents();
+            assert.equal(stacks.length,3);
+            ['Phaser','Godot','Unity'].forEach((engine,i)=>assert.ok(stacks[i].includes(engine)));
+            const target=new URL(await page.getAttribute('#stack a.link','href'),page.url());
+            assert.ok(target.pathname.endsWith('/'+lang+'/guides.html'));
+            assert.equal(target.hash,'#checkpoint');
+            await click('#stack a.link');
+            await page.waitForURL(target.href);
+            assert.equal(await text('#checkpoint h2'),'Capture Checkpoint');
+          }
+          if(name==='guides.html'){
+            assert.equal(await text('#checkpoint h2'),'Capture Checkpoint');
+            assert.ok((await text('#checkpoint .capture-reply')).includes('Godot'));
+          }
           if(name==='spec.html'){
+            assert.ok((await text('#yaml-fields')).includes('stack'));
+            assert.match(await text('#stack pre'),/stack:[\s\S]+Deno[\s\S]+stack:[\s\S]+Phaser/);
             const blocks=await page.locator('#files pre').allTextContents();
             assert.equal(blocks[0],msg('spec39'));
             assert.equal(blocks[1],msg('spec40'));

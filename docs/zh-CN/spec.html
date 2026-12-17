@@ -137,10 +137,28 @@ features:
 <dt>desc</dt><dd>项目的目的或背景。欢迎提供公式和伪代码。规范中的代码不会自动运行。</dd>
 <dt>features</dt><dd>功能列表。将较小的功能分组到<code>features</code>标签内。</dd>
 <dt>name · id</dt><dd>功能和案例需要有一个<code>name</code>。只有在需要通过重命名或移动来跟踪某个功能时，才使用<code>id</code>。</dd>
+<dt>stack</dt><dd>列出要使用的技术。整个项目共用的技术只需在根级别写一次，特定功能需要的技术则写在对应的 Feature 里。</dd>
 <dt>rules</dt><dd>同意的行为或约束条件以字符串形式表示。为了说明某个规则，需要将<code>text</code>和<code>desc</code>分开书写。在项目级别，只需编写一次共享规则即可。</dd>
 <dt>cases</dt><dd>描述给定的起始条件、行动（何时进行）以及可观察到的结果（之后）。该格式借鉴了 <a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">Gherkin</a> 场景的描述方式。</dd>
 <dt>examples</dt><dd>将输入部分 (<code>input</code>) 与其预期结果 (<code>expected</code>) 进行配对。请在该构建的测试报告中保留实际的结果。</dd>
 </dl>
+</section>
+<section id="stack">
+<h2>一开始就得选好技术栈吗？</h2>
+<p>如果已经选好了技术，就写在 <code>stack</code> 里。以浏览器游戏为例，服务端和界面用到的技术可以写在项目层级，只负责绘制游戏画面的 Phaser 则写在对应的功能下。</p>
+<div class="code"><div>project.yml</div><pre>project: Arcade
+stack:
+  - Deno
+  - Hono
+  - SQLite for server storage
+  - Lit
+features:
+  - name: Game view
+    stack:
+      - Phaser</pre></div>
+<p>如果从名称就能看出用途，只写技术名称即可。像 SQLite 这样会因用途不同而影响设计的技术，还要说明准备用在哪里。遇到关键选择不明确或技术之间有冲突时，AI 会先向你确认。</p>
+<p>还没选好技术就省略 <code>stack</code>，由 AI 选择实现所需的技术。必须遵守的限制写在 <code>rules</code> 里。技术清单不影响 Feature 的 Level。</p>
+<a class="link" href="outputs.html#stack">用不同的技术实现同一款游戏并比较 →</a>
 </section>
 <section id="files"><h2>按功能拆分文件</h2>
 <p>字符计数的案例多了，其他功能就不容易找了。把上例中的字符计数功能整体移到单独的文件中，其他两个功能保留在原处。</p>

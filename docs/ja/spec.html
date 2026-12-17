@@ -137,10 +137,28 @@ features:
 <dt>desc</dt><dd>プロジェクトや機能、ルール、ケースの目的や背景を明確にしてください。公式や疑似コードも歓迎します。仕様書に記載されているコードは、自動的に実行されることはありません。</dd>
 <dt>features</dt><dd>機能の一覧。より小さな機能をまとめるために、<code>features</code>要素内にグループ化します。</dd>
 <dt>name · id</dt><dd>フィーチャーやケースには、<code>name</code>が必要です。<code>id</code>を使用するのは、フィーチャーを名前で管理する必要がある場合のみです。</dd>
+<dt>stack</dt><dd>使用する技術をリストにします。プロジェクト全体で使う技術はルートに一度だけ書き、特定の機能に必要な技術は該当する Feature に追加します。</dd>
 <dt>rules</dt><dd>一致した振る舞いや制約は、文字列として記述します。ルールを説明する場合は、<code>text</code>と<code>desc</code>を区別してください。共有されるルールは、プロジェクトレベルで一度だけ記述します。</dd>
 <dt>cases</dt><dd>与えられた初期状態、行動、そして観察可能な結果について説明してください。この形式は、<a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">ガーキン</a>シナリオを参考にしています。</dd>
 <dt>examples</dt><dd><code>input</code>と、その期待される結果を<code>expected</code>として対応させてください。そのビルドにおける実際の結果は、テストレポートに記録してください。</dd>
 </dl>
+</section>
+<section id="stack">
+<h2>使う技術も最初から決めておく必要がありますか？</h2>
+<p>使う技術が決まっていれば、<code>stack</code> に書きましょう。たとえばブラウザゲームなら、サーバーや画面に使う技術はプロジェクト全体の設定に、ゲームの描画だけに使う Phaser はその機能の設定に書けます。</p>
+<div class="code"><div>project.yml</div><pre>project: Arcade
+stack:
+  - Deno
+  - Hono
+  - SQLite for server storage
+  - Lit
+features:
+  - name: Game view
+    stack:
+      - Phaser</pre></div>
+<p>名前だけで用途がわかる技術は、名前だけで十分です。SQLite のように使い道によって設計が変わる場合は、用途も添えましょう。重要な判断に迷う点があるときや、選んだ技術が互いに競合するときは、AI が先に確認します。</p>
+<p>まだ技術を決めていなければ、<code>stack</code> は省略できます。実装に必要な技術は AI が選びます。必ず守るべき制約は <code>rules</code> に書きましょう。技術の一覧は Feature の Level に影響しません。</p>
+<a class="link" href="outputs.html#stack">同じゲームを異なる技術で作って比べる →</a>
 </section>
 <section id="files"><h2>機能ごとにファイルを分ける</h2>
 <p>文字数を数えるケースが増えると、ほかの機能を探しにくくなります。上の例から文字数のカウントだけを丸ごと移し、残りの2つはそのままにします。</p>

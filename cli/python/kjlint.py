@@ -185,6 +185,10 @@ class Lint:
                     message = "Move the complete named feature into specs/ and remove file."
             elif e.validator == "required":
                 message = "Missing field. " + e.message
+            elif path[-1:] == ("stack",) and e.validator in ("type", "minItems"):
+                message = "Use a nonempty list of technologies or omit stack."
+            elif path[-2:-1] == ("stack",) and e.validator in ("type", "pattern"):
+                message = "Write each technology as nonblank text, optionally including its use."
             elif e.validator == "pattern":
                 message = "Use a relative .yml path." if path[-1:] == ("file",) else "Enter nonblank text."
             self.error("SCHEMA", message, file, path)

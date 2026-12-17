@@ -33,13 +33,34 @@ Write UTF-8 YAML in .yml files. The entry point is project.yml. Use a list for f
 
 | Location | Required | Available fields |
 | --- | --- | --- |
-| Project | At least one field | project, desc, rules, features |
-| Feature | name | id, desc, rules, cases, examples, features |
+| Project | At least one field | project, desc, stack, rules, features |
+| Feature | name | id, desc, stack, rules, cases, examples, features |
 | Rule | A string or an object with text | Optional desc on objects |
 | Case | name | desc, given, when, then |
 | Example | input and expected | Any JSON values, including arrays and objects |
 
 Text fields must contain a non-space character. Omit unused lists. Structural lists must contain at least one item. Data values may include empty arrays, false, zero and null. Unknown keys fail validation.
+
+### Technology stack
+
+`stack` is an optional list of nonblank strings. Use a technology name or describe how it is used. Omit the key when undecided. A project stack supplies defaults for the project. A feature can add technologies at its own scope, including in nested features or files under `specs/`.
+
+```yaml
+project: Arcade
+stack:
+  - Deno
+  - Hono
+  - SQLite for server storage
+  - Lit
+features:
+  - name: Game view
+    stack:
+      - Phaser
+```
+
+The agent chooses unspecified technologies. Resolve incompatible choices or consequential ambiguity with the user. An explicit trial can use a different stack. Put hard requirements in `rules`. Stack entries have no effect on maturity. The linter checks the list and its entries. It cannot infer technical compatibility.
+
+A new Output preserves all shared content and paths except that its project and feature stacks describe the technologies actually used for this build, including agent choices. Keep each creation Snapshot immutable. Spec Diff reports stack differences as ordinary data. When continuing an app, preserve its actual stack unless the user requests a change. Ask before a migration if the intended scope is unclear. Treat the same key in example inputs and expected values as ordinary application data.
 
 ### Incomplete cases
 
@@ -114,7 +135,7 @@ The schema checks field names, types and structure. kjlint resolves the feature 
 
 ## Comparing specifications
 
-Run `kjlint project.yml --compare outputs/001-editor/project.yml --json` to compare the creation snapshot with the current project. Each side resolves its own specification. A successful report lists the current root and discovered files in `files`. The Skill copies those files when creating an Output. The CLI is read-only.
+Run `kjlint project.yml --compare outputs/001-editor/project.yml --json` to compare the creation snapshot with the current project. Each side resolves its own specification. A successful report lists the current root and discovered files in `files`. The Skill uses that file list to preserve paths and requirements in a new Output, recording the actual [stack](#technology-stack) at creation. The CLI is read-only.
 
 - `changes` lists additions, removals and edits from the snapshot to the current spec. Paths use JSON Pointer and zero-based list indices. An edit or addition uses the current index. A removal uses the old index, including its ancestors. Siblings match by name. Reordering features, moving intact features between inline and file storage, comments and mapping order do not affect the comparison. Other arrays remain ordered. Renaming or reparenting a feature changes its logical path.
 - An empty list means equal content. Invalid input on either side yields `null` and exit code 1. Diagnostics from the snapshot carry `source: baseline`. Feature selection and maturity targets do not narrow the comparison.

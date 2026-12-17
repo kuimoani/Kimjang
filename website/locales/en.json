@@ -2752,8 +2752,8 @@
     "text": "rule and case added"
   },
   "outputs33": {
-    "source": "f57848f95a068d2d",
-    "text": "For each new version the agent copies <code>project.yml</code> and the specifications in <code>specs/</code>. This is the creation Snapshot. The runnable, deployable code lives in <code>app/</code>."
+    "source": "b089a562c33be152",
+    "text": "Each version keeps a Snapshot of the spec used for its first build. Its <code>project.yml</code> and any related <code>specs/</code> files record the requirements at that point and the technologies actually used. The runnable code lives in <code>app/</code>."
   },
   "outputs34": {
     "source": "06222f21910b704f",
@@ -2836,8 +2836,8 @@
     "text": "Compare the original specs for Orbit and Bar with the current spec. Run Reset in both and tell me the times. Don’t change anything yet."
   },
   "pomoSnapshot": {
-    "source": "8021162d85762d72",
-    "text": "Each version keeps a Snapshot, a copy of the spec at creation. Here’s what we found by comparing both Snapshots with the root spec and pressing Reset in each app."
+    "source": "72021aca3b66661c",
+    "text": "Each timer’s Snapshot records the spec used for its first build. We compared both Snapshots to the current root spec, then tried Reset in each app."
   },
   "pomoActual": {
     "source": "00fa62c317da78ef",
@@ -3382,5 +3382,65 @@
   "groveReady": {
     "source": "150147f94c7c7361",
     "text": "Before choosing"
+  },
+  "stackField": {
+    "source": "eb8237725e85dbe7",
+    "text": "List the technologies you plan to use. Put shared choices at the root and add a technology to a feature when only that feature needs it."
+  },
+  "stackTitle": {
+    "source": "616ba20b06d61a40",
+    "text": "Do I need to choose a stack up front?"
+  },
+  "stackIntro": {
+    "source": "4a5ba6c0ac5ef1fa",
+    "text": "If you already have a stack in mind, list it under <code>stack</code>. In this browser game, the project specifies the server and UI technologies. Only the game view needs Phaser."
+  },
+  "stackUsage": {
+    "source": "ff76377001926f6a",
+    "text": "A name is enough when the role is clear. Add a few words when the choice matters, such as where SQLite stores data. The AI asks before making a consequential assumption or choosing between incompatible technologies."
+  },
+  "stackRules": {
+    "source": "f9e764d96abbe9dc",
+    "text": "Omit <code>stack</code> to let the AI choose. Put mandatory constraints in <code>rules</code>. The stack has no effect on a feature’s Level."
+  },
+  "stackMore": {
+    "source": "0ae96b601e988efa",
+    "text": "Compare different engines for the same game →"
+  },
+  "outputsStack": {
+    "source": "6442a3246009407c",
+    "text": "What if you want to try the same game in different engines?"
+  },
+  "outputsStackIntro": {
+    "source": "6d102f6abc8f478d",
+    "text": "Suppose you like the game rules but you’re still deciding which engine to use. Even if the shared spec lists Phaser, you can compare builds in other engines."
+  },
+  "outputsStackAsk": {
+    "source": "e5fe28e243ba82ad",
+    "text": "Build the same game in Phaser, Godot and Unity. Use the same scoring rules and course in all three. Leave the shared spec alone while I compare them."
+  },
+  "outputsStackDiff": {
+    "source": "ee32ad0aff510ecf",
+    "text": "Each Snapshot lists the technologies used for that build under <code>stack</code>, including choices the AI made. Here are just the stack entries from the three specs."
+  },
+  "outputsStackKeep": {
+    "source": "81fb5f0f44a2239d",
+    "text": "If you ask for wider gaps in the Godot version, the AI keeps Godot. A difference from Phaser in Spec Diff doesn’t trigger an engine migration. The original Snapshot stays intact."
+  },
+  "outputsStackCapture": {
+    "source": "2f66e2270c9ca7ae",
+    "text": "“Use Godot for new builds from now on” updates the shared <code>stack</code>. Choosing the feel of the controls in the Godot version leaves the shared engine unchanged."
+  },
+  "checkpointIntro": {
+    "source": "fa93cea362522b5c",
+    "text": "Once you choose a prototype to develop further, it may be unclear which choices should apply to future builds. The AI can ask a short question about a decision that matters for the next step."
+  },
+  "checkpointQuestion": {
+    "source": "982a2abe4d2c677a",
+    "text": "“The version you chose uses Godot. Should we also use it for future builds or keep it local to this one?”"
+  },
+  "checkpointQuiet": {
+    "source": "54db0c9d0a39c16a",
+    "text": "Clear decisions need no further approval. Deferred questions wait until the situation changes. Edit counts and Level changes alone never trigger a checkpoint."
   }
 }

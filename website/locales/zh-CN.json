@@ -2752,8 +2752,8 @@
     "text": "已添加规则与案例"
   },
   "outputs33": {
-    "source": "f57848f95a068d2d",
-    "text": "每次创建新版本时，AI 都会复制当时的 <code>project.yml</code> 和 <code>specs/</code> 中的规格，形成 Snapshot。运行和部署所需的代码放在 <code>app/</code> 中。"
+    "source": "b089a562c33be152",
+    "text": "每个版本的目录里都保留着最初实现该版本时采用的规格，这就是 Snapshot。<code>project.yml</code> 和 <code>specs/</code> 下的相关文件记录了当时的需求和实际使用的技术。可运行的代码放在 <code>app/</code> 里。"
   },
   "outputs34": {
     "source": "06222f21910b704f",
@@ -2836,8 +2836,8 @@
     "text": "把 Orbit 和 Bar 创建时的规格跟现在的规格比一下。实际试试两个版本重置后分别显示几分钟。先别改。"
   },
   "pomoSnapshot": {
-    "source": "8021162d85762d72",
-    "text": "每个版本的目录都保留了创建时的规格副本，称为 Snapshot。下表对比了两份快照、根目录中的当前规格和实际重置结果。"
+    "source": "72021aca3b66661c",
+    "text": "每个版本的 Snapshot 都保留了最初制作该计时器时采用的规格。我们先把两份 Snapshot 分别与根目录中的当前规格做了对比，再在两个应用里实际按下重置按钮。结果如下。"
   },
   "pomoActual": {
     "source": "00fa62c317da78ef",
@@ -3382,5 +3382,65 @@
   "groveReady": {
     "source": "150147f94c7c7361",
     "text": "选择强化前"
+  },
+  "stackField": {
+    "source": "eb8237725e85dbe7",
+    "text": "列出要使用的技术。整个项目共用的技术只需在根级别写一次，特定功能需要的技术则写在对应的 Feature 里。"
+  },
+  "stackTitle": {
+    "source": "616ba20b06d61a40",
+    "text": "一开始就得选好技术栈吗？"
+  },
+  "stackIntro": {
+    "source": "4a5ba6c0ac5ef1fa",
+    "text": "如果已经选好了技术，就写在 <code>stack</code> 里。以浏览器游戏为例，服务端和界面用到的技术可以写在项目层级，只负责绘制游戏画面的 Phaser 则写在对应的功能下。"
+  },
+  "stackUsage": {
+    "source": "ff76377001926f6a",
+    "text": "如果从名称就能看出用途，只写技术名称即可。像 SQLite 这样会因用途不同而影响设计的技术，还要说明准备用在哪里。遇到关键选择不明确或技术之间有冲突时，AI 会先向你确认。"
+  },
+  "stackRules": {
+    "source": "f9e764d96abbe9dc",
+    "text": "还没选好技术就省略 <code>stack</code>，由 AI 选择实现所需的技术。必须遵守的限制写在 <code>rules</code> 里。技术清单不影响 Feature 的 Level。"
+  },
+  "stackMore": {
+    "source": "0ae96b601e988efa",
+    "text": "用不同的技术实现同一款游戏并比较 →"
+  },
+  "outputsStack": {
+    "source": "6442a3246009407c",
+    "text": "想用不同的技术做同一款游戏，怎么办？"
+  },
+  "outputsStackIntro": {
+    "source": "6d102f6abc8f478d",
+    "text": "假设你对游戏规则很满意，但还没想好接下来用哪个引擎开发。即使共用规格里写的是 Phaser，也可以用其他引擎做几个版本，放在一起比较。"
+  },
+  "outputsStackAsk": {
+    "source": "e5fe28e243ba82ad",
+    "text": "用 Phaser、Godot 和 Unity 各做一个版本，计分规则和路线都要一样。这次只想比较一下，别改共用规格。"
+  },
+  "outputsStackDiff": {
+    "source": "ee32ad0aff510ecf",
+    "text": "每份 Snapshot 的 <code>stack</code> 都记录了该版本实际使用的技术，包括 AI 自己选的技术。下面只摘录三个版本各自规格中的技术清单。"
+  },
+  "outputsStackKeep": {
+    "source": "81fb5f0f44a2239d",
+    "text": "之后，如果你只想把 Godot 版的障碍物间距调大，AI 会继续用 Godot。即使 Spec Diff 显示它与共用规格中的 Phaser 不一致，AI 也不会换引擎。已有的 Snapshot 仍保留创建时的内容。"
+  },
+  "outputsStackCapture": {
+    "source": "2f66e2270c9ca7ae",
+    "text": "如果你决定“以后新版本也用 Godot”，AI 就会更新共用规格里的 <code>stack</code>。如果你只选中了 Godot 版的操作手感，AI 就不会改动共用规格里的引擎选择。"
+  },
+  "checkpointIntro": {
+    "source": "fa93cea362522b5c",
+    "text": "比较几个原型、选定一个版本准备正式开发时，你可能还不确定哪些选择要写进共用规格。这时，AI 只会简短地确认影响后续工作的选择。"
+  },
+  "checkpointQuestion": {
+    "source": "982a2abe4d2c677a",
+    "text": "“你选的这个版本是用 Godot 做的。以后的新版本也用 Godot，还是只在这个版本里用？”"
+  },
+  "checkpointQuiet": {
+    "source": "54db0c9d0a39c16a",
+    "text": "已经决定的事，AI 不会再问。暂缓决定的问题会等到情况有变化时再提。AI 也不会因为修改了几次或 Level 发生变化就来问你。"
   }
 }

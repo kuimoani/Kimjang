@@ -137,10 +137,28 @@ features:
 <dt>desc</dt><dd>Purpose or context for a project, feature, rule or case. Formulas and pseudocode are welcome. Code in the specification never runs automatically.</dd>
 <dt>features</dt><dd>List of features. Nest <code>features</code> inside a feature to group smaller features.</dd>
 <dt>name · id</dt><dd>Features and cases require a <code>name</code>. Use an <code>id</code> only when you need to track a feature through a rename or move.</dd>
+<dt>stack</dt><dd>List the technologies you plan to use. Put shared choices at the root and add a technology to a feature when only that feature needs it.</dd>
 <dt>rules</dt><dd>Agreed behavior or constraints as strings. To explain a rule, separate <code>text</code> and <code>desc</code>. Write shared rules once at the project level.</dd>
 <dt>cases</dt><dd>Describe the starting conditions (given), action (when) and observable outcome (then). The format draws on <a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">Gherkin</a> scenarios.</dd>
 <dt>examples</dt><dd>Pair an input (<code>input</code>) with its expected result (<code>expected</code>). Keep actual results in the test report for that build.</dd>
 </dl>
+</section>
+<section id="stack">
+<h2>Do I need to choose a stack up front?</h2>
+<p>If you already have a stack in mind, list it under <code>stack</code>. In this browser game, the project specifies the server and UI technologies. Only the game view needs Phaser.</p>
+<div class="code"><div>project.yml</div><pre>project: Arcade
+stack:
+  - Deno
+  - Hono
+  - SQLite for server storage
+  - Lit
+features:
+  - name: Game view
+    stack:
+      - Phaser</pre></div>
+<p>A name is enough when the role is clear. Add a few words when the choice matters, such as where SQLite stores data. The AI asks before making a consequential assumption or choosing between incompatible technologies.</p>
+<p>Omit <code>stack</code> to let the AI choose. Put mandatory constraints in <code>rules</code>. The stack has no effect on a feature’s Level.</p>
+<a class="link" href="outputs.html#stack">Compare different engines for the same game →</a>
 </section>
 <section id="files"><h2>Split features into files</h2>
 <p>As the list of character-counting cases grows, the other features get harder to find. Move the entire counting feature out of the example above. Leave the other two in place.</p>

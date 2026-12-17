@@ -81,7 +81,7 @@
 <p>Você precisa de um contador de tempo para uma conversa de cinco minutos. O contador deve parar no zero. Será que seria melhor mostrar apenas os números ou uma barra que se encurta ao longo do tempo? Tente ambas as opções antes de decidir.</p>
 <p>Use o <a href="installation.html#skills">Kimjang Skill</a> e indique onde salvar cada versão.</p>
 <div class="agent-prompt"><blockquote>Crie dois temporizadores de apresentação para navegador. Comece em 05:00 e pare em 00:00. Salve A só com dígitos em outputs/001-digits/ e B com uma barra de tempo restante abaixo dos dígitos em outputs/002-bar/. Abra cada um por app/index.html.</blockquote></div>
-<p>A cada nova versão, o agente copia <code>project.yml</code> e as especificações de <code>specs/</code>. Essa cópia é o Snapshot inicial. O código para execução e implantação fica em <code>app/</code>.</p>
+<p>A pasta de cada versão guarda a especificação usada na criação daquela versão. Chamamos esse registro de Snapshot. O <code>project.yml</code> e os arquivos correspondentes em <code>specs/</code> registram os requisitos da época e as tecnologias de fato utilizadas. O código que você executa fica em <code>app/</code>.</p>
 <p>Abra cada arquivo <code>app/index.html</code> em uma janela separada. Os dois temporizadores devem funcionar por um período de tempo igual. Ainda não decidimos se a barra de progresso é essencial ou não.</p>
 </section>
 <section id="branches"><h2>Crie variações a partir da versão que você preferir.</h2>
@@ -117,6 +117,26 @@
 <p>A IA registra a regra da barra no <code>project.yml</code> da raiz. Como a versão 003 já tem uma barra, ela só ajusta o tamanho dos dígitos, sem perguntar de novo.</p>
 <p>Antes de editar ou criar uma variante, a IA sempre compara o Snapshot inicial com a especificação atual. Se você pedir apenas dígitos maiores na 001, ela os amplia e avisa que não adicionou a barra. Só pergunta antes se não estiver claro como a diferença afeta o pedido ou quais mudanças relacionadas aplicar.</p>
 <a class="link" href="concepts.html#workflow">Evoluir uma versão ou capturar uma regra compartilhada →</a></section>
+<section id="stack">
+<h2>E se eu quiser testar tecnologias diferentes no mesmo jogo?</h2>
+<p>Imagine que você gostou das regras do jogo, mas ainda não sabe qual motor usar para continuar o desenvolvimento. Mesmo que a especificação compartilhada indique o Phaser, você pode comparar essa versão lado a lado com outras feitas em motores diferentes.</p>
+<div class="agent-prompt"><blockquote>Crie três versões do mesmo jogo, uma com Phaser, outra com Godot e outra com Unity. Mantenha as mesmas regras de pontuação e o mesmo percurso. Desta vez só quero comparar as versões, então deixe a especificação compartilhada como está.</blockquote></div>
+<p>O campo <code>stack</code> de cada Snapshot registra as tecnologias usadas para criar aquela versão, inclusive as que a IA escolheu. Abaixo, mostramos apenas a lista de tecnologias de cada uma das três especificações.</p>
+<div class="stack-builds">
+<div class="code"><div>001-phaser/project.yml</div><pre>stack:
+  - Phaser
+  - TypeScript</pre></div>
+<div class="code"><div>002-godot/project.yml</div><pre>stack:
+  - Godot
+  - GDScript</pre></div>
+<div class="code"><div>003-unity/project.yml</div><pre>stack:
+  - Unity
+  - C#</pre></div>
+</div>
+<p>Se depois você pedir apenas para aumentar a distância entre os obstáculos na versão feita com Godot, a IA continuará usando o Godot. Mesmo que o Spec Diff mostre que a especificação compartilhada indica o Phaser, a IA manterá o motor e deixará o Snapshot original intacto.</p>
+<p>Se você decidir “Daqui em diante, vamos usar o Godot também nas novas versões”, a IA atualizará o campo <code>stack</code> da especificação compartilhada. Se quiser manter apenas a resposta dos controles da versão feita com Godot, a IA não incluirá o motor na especificação compartilhada.</p>
+<a class="link" href="guides.html#checkpoint">Capture Checkpoint →</a>
+</section>
 </article>
 <!-- pager -->
 <div class="next"><a href="grove.html">← Sprout Guard</a><a href="guides.html">Guides →</a></div>

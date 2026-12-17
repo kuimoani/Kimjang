@@ -7,11 +7,22 @@
   "properties": {
     "project": { "$ref": "#/$defs/text", "description": "Project name" },
     "desc": { "$ref": "#/$defs/text", "description": "Purpose or background" },
+    "stack": { "$ref": "#/$defs/stack" },
     "rules": { "$ref": "#/$defs/rules", "description": "Project-wide rules" },
     "features": { "$ref": "#/$defs/features" }
   },
   "$defs": {
     "text": { "type": "string", "pattern": "\\S" },
+    "stack": {
+      "description": "Technology choices in plain language. Include the intended use where helpful.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "$comment": "Include whitespace that Python and JavaScript classify differently.",
+        "pattern": "[^\\s\\u001c-\\u001f\\u0085\\ufeff]"
+      }
+    },
     "features": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/feature" } },
     "feature": {
       "type": "object",
@@ -22,6 +33,7 @@
         "id": { "$ref": "#/$defs/text", "description": "Optional stable identifier for references and change tracking" },
         "features": { "$ref": "#/$defs/features" },
         "desc": { "$ref": "#/$defs/text" },
+        "stack": { "$ref": "#/$defs/stack" },
         "rules": { "$ref": "#/$defs/rules" },
         "cases": { "$ref": "#/$defs/cases" },
         "examples": { "$ref": "#/$defs/examples" }

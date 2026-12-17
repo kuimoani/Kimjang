@@ -124,7 +124,7 @@ features:
 <h2>¿Cómo recuperas el contexto en otro chat?</h2>
 <p>Abre un chat nuevo en el mismo proyecto. Pide a la IA que revise ambas versiones antes de editar los archivos.</p>
 <div class="agent-prompt"><blockquote>Compara las especificaciones originales de Orbit y Bar con la actual. Reinicia cada temporizador y comprueba cuántos minutos aparecen. No cambies nada todavía.</blockquote></div>
-<p>Cada versión guarda un Snapshot, una copia de la especificación al crearla. La tabla compara ambos Snapshots con la especificación de la raíz y el resultado de reiniciar cada temporizador.</p>
+<p>El Snapshot de cada versión conserva la especificación con la que se creó el temporizador. Esta tabla muestra los resultados de comparar ambos Snapshots con la especificación actual de la raíz y probar el botón de reinicio en cada aplicación.</p>
 <table class="pomo-diff">
 <thead><tr><th>Output</th><th>Snapshot</th><th>project.yml</th><th>Al reiniciar</th></tr></thead>
 <tbody><tr><th>Orbit</th><td>25:00</td><td>50:00</td><td>50:00</td></tr>

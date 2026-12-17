@@ -81,7 +81,7 @@
 <p>Il vous faut un compte à rebours pour une présentation de cinq minutes. Le compte à rebours doit s’arrêter à zéro. Devrait-il afficher uniquement des chiffres, ou une barre qui diminue progressivement ? Essayez les deux avant de prendre une décision.</p>
 <p>Appelez le <a href="installation.html#skills">Skill Kimjang</a> et précisez où placer les versions.</p>
 <div class="agent-prompt"><blockquote>Crée deux minuteurs pour le navigateur, de 05:00 à 00:00 avec arrêt à zéro. Place A avec les chiffres seuls dans outputs/001-digits/ et B avec une barre de temps restant sous les chiffres dans outputs/002-bar/. Ouvre chacun avec app/index.html.</blockquote></div>
-<p>Pour chaque nouvelle version, l’agent copie <code>project.yml</code> et les spécifications de <code>specs/</code>. Cette copie constitue le Snapshot initial. Le code à exécuter et à déployer se trouve dans <code>app/</code>.</p>
+<p>Le dossier de chaque version conserve la spécification qui a servi à la créer. C’est son Snapshot. Le fichier <code>project.yml</code> et les fichiers correspondants de <code>specs/</code> indiquent les exigences de l’époque et les technologies réellement utilisées. Le code à exécuter se trouve dans <code>app/</code>.</p>
 <p>Ouvrez chaque fichier <code>app/index.html</code> dans une fenêtre distincte. Les deux minuteurs doivent décompter la même durée. La barre reste facultative pour l’instant.</p>
 </section>
 <section id="branches"><h2>Issué de la version que vous préférez.</h2>
@@ -117,6 +117,26 @@
 <p>L’IA inscrit la règle d’affichage de la barre dans le fichier <code>project.yml</code> à la racine. La version 003 affiche déjà la barre. L’IA ajuste donc uniquement la taille des chiffres sans vous redemander confirmation.</p>
 <p>Avant chaque modification ou création de variante, l’IA compare le Snapshot initial à la spécification actuelle. Si vous demandez seulement d’agrandir les chiffres de la version 001, elle le fait et précise qu’elle n’a pas ajouté la barre. Elle vous interroge au préalable uniquement si l’effet de l’écart sur votre demande ou la portée des changements concernés reste incertain.</p>
 <a class="link" href="concepts.html#workflow">Évoluer vers une seule version ou capturer une règle commune →</a></section>
+<section id="stack">
+<h2>Comment essayer plusieurs technologies pour un même jeu ?</h2>
+<p>Imaginez que les règles du jeu vous conviennent, mais que vous hésitiez encore sur le moteur à utiliser pour la suite. Même si la spécification commune indique Phaser, vous pouvez comparer cette version à celles réalisées avec d’autres moteurs.</p>
+<div class="agent-prompt"><blockquote>Crée trois versions du même jeu avec Phaser, Godot et Unity. Garde le même parcours et les mêmes règles de score. Je veux juste comparer les versions, donc laisse la spécification commune intacte.</blockquote></div>
+<p>Le champ <code>stack</code> de chaque Snapshot recense les technologies utilisées pour créer la version, y compris celles choisies par l’IA. Voici uniquement les listes de technologies extraites des trois spécifications.</p>
+<div class="stack-builds">
+<div class="code"><div>001-phaser/project.yml</div><pre>stack:
+  - Phaser
+  - TypeScript</pre></div>
+<div class="code"><div>002-godot/project.yml</div><pre>stack:
+  - Godot
+  - GDScript</pre></div>
+<div class="code"><div>003-unity/project.yml</div><pre>stack:
+  - Unity
+  - C#</pre></div>
+</div>
+<p>Si vous demandez ensuite d’espacer les obstacles dans la version Godot, l’IA garde Godot. Même si Spec Diff signale un écart avec Phaser, elle ne change pas de moteur. Le Snapshot initial reste intact.</p>
+<p>Vous décidez d’utiliser Godot pour toutes les prochaines versions ? L’IA met alors à jour le champ <code>stack</code> de la spécification commune. Si vous retenez seulement les sensations de jeu de la version Godot, l’IA n’inscrit pas ce moteur dans la spécification commune.</p>
+<a class="link" href="guides.html#checkpoint">Capture Checkpoint →</a>
+</section>
 </article>
 <!-- pager -->
 <div class="next"><a href="grove.html">← Sprout Guard</a><a href="guides.html">Guides →</a></div>

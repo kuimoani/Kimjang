@@ -10,6 +10,8 @@ rules:
   - Review each part of the feedback against the current specification. Check the actual changes for omitted decisions, accidental requirements and unrelated edits.
   - Show a brief Capture Review only for mixed scopes or a decision that needs judgment. Report the actual outcome for each relevant part. Do not require approval for clear decisions.
   - Leave files unchanged when the user asks only for a review. Distinguish proposed changes from applied ones.
+  - A Capture Checkpoint is a brief conversation at a meaningful transition, such as selecting a build for continued development. Ask only about consequential choices whose shared scope is still unclear. Never trigger it by edit count or Level alone.
+  - Capture explicit shared choices immediately at the relevant scope. Do not promote unrelated choices, repeat deferred questions without new context or store checkpoint metadata.
 cases:
   - name: Explicit requirement
     given: The site has no rule for external links.
@@ -39,3 +41,7 @@ cases:
     given: A proposed change is clear but the user asks only what would be recorded.
     when: Review the proposal.
     then: Explain the proposed change without editing files or reporting that the change was applied.
+  - name: Choose a version without adopting its stack
+    given: The user prefers the controls of a Godot trial.
+    when: Capture the chosen controls.
+    then: Keep the engine local unless the user also confirms it for future builds.

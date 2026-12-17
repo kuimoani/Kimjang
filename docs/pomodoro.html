@@ -124,7 +124,7 @@ features:
 <h2>How can a new chat recover the context?</h2>
 <p>Open a new chat in the same project. Ask the AI to inspect both versions before editing anything.</p>
 <div class="agent-prompt"><blockquote>Compare the original specs for Orbit and Bar with the current spec. Run Reset in both and tell me the times. Don’t change anything yet.</blockquote></div>
-<p>Each version keeps a Snapshot, a copy of the spec at creation. Here’s what we found by comparing both Snapshots with the root spec and pressing Reset in each app.</p>
+<p>Each timer’s Snapshot records the spec used for its first build. We compared both Snapshots to the current root spec, then tried Reset in each app.</p>
 <table class="pomo-diff">
 <thead><tr><th>Output</th><th>Snapshot</th><th>project.yml</th><th>After Reset</th></tr></thead>
 <tbody><tr><th>Orbit</th><td>25:00</td><td>50:00</td><td>50:00</td></tr>

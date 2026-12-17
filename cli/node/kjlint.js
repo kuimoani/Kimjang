@@ -151,6 +151,10 @@ function lint(entry, target, selector, advise = false, baseline = false) {
           const key = issue.params.additionalProperty;
           ptr += '/' + escape(key);
           message = key === 'file' ? 'Move the complete named feature into specs/ and remove file.' : 'Unknown key ' + key;
+        } else if (ptr.endsWith('/stack') && ['type', 'minItems'].includes(issue.keyword)) {
+          message = 'Use a nonempty list of technologies or omit stack.';
+        } else if (/\/stack\/\d+$/.test(ptr) && ['type', 'pattern'].includes(issue.keyword)) {
+          message = 'Write each technology as nonblank text, optionally including its use.';
         } else if (issue.keyword === 'pattern') {
           message = ptr.endsWith('/file') ? 'Use a relative .yml path.' : 'Enter nonblank text.';
         } else if (issue.keyword === 'required') {

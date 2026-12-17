@@ -2752,8 +2752,8 @@
     "text": "ルールとケースが追加されました。"
   },
   "outputs33": {
-    "source": "f57848f95a068d2d",
-    "text": "新しいバージョンを作るたびに、AI はその時点の <code>project.yml</code> と <code>specs/</code> 内の仕様をコピーします。これが Snapshot です。実行や配布に必要なコードは <code>app/</code> にまとめます。"
+    "source": "b089a562c33be152",
+    "text": "各バージョンのフォルダーには、最初に実装したときの仕様が残ります。これを Snapshot と呼びます。<code>project.yml</code> と <code>specs/</code> 内の関連ファイルには、当時の要件と実際に使った技術が記録されています。実行するコードは <code>app/</code> にあります。"
   },
   "outputs34": {
     "source": "06222f21910b704f",
@@ -2836,8 +2836,8 @@
     "text": "Orbit と Bar を作ったときの仕様を今の仕様と比べて。両方で実際にリセットして何分になるかも確認して。まだ修正はしないで。"
   },
   "pomoSnapshot": {
-    "source": "8021162d85762d72",
-    "text": "各バージョンのフォルダーには、作成時の仕様のコピーが Snapshot として残ります。両方の Snapshot をルートの仕様と比較し、それぞれでリセットした結果がこちらです。"
+    "source": "72021aca3b66661c",
+    "text": "各バージョンの Snapshot には、タイマーを最初に作ったときの仕様が残っています。両方の Snapshot を現在のルートの仕様と比較し、それぞれのアプリで実際にリセットしてみた結果がこちらです。"
   },
   "pomoActual": {
     "source": "00fa62c317da78ef",
@@ -3382,5 +3382,65 @@
   "groveReady": {
     "source": "150147f94c7c7361",
     "text": "強化を選ぶ前"
+  },
+  "stackField": {
+    "source": "eb8237725e85dbe7",
+    "text": "使用する技術をリストにします。プロジェクト全体で使う技術はルートに一度だけ書き、特定の機能に必要な技術は該当する Feature に追加します。"
+  },
+  "stackTitle": {
+    "source": "616ba20b06d61a40",
+    "text": "使う技術も最初から決めておく必要がありますか？"
+  },
+  "stackIntro": {
+    "source": "4a5ba6c0ac5ef1fa",
+    "text": "使う技術が決まっていれば、<code>stack</code> に書きましょう。たとえばブラウザゲームなら、サーバーや画面に使う技術はプロジェクト全体の設定に、ゲームの描画だけに使う Phaser はその機能の設定に書けます。"
+  },
+  "stackUsage": {
+    "source": "ff76377001926f6a",
+    "text": "名前だけで用途がわかる技術は、名前だけで十分です。SQLite のように使い道によって設計が変わる場合は、用途も添えましょう。重要な判断に迷う点があるときや、選んだ技術が互いに競合するときは、AI が先に確認します。"
+  },
+  "stackRules": {
+    "source": "f9e764d96abbe9dc",
+    "text": "まだ技術を決めていなければ、<code>stack</code> は省略できます。実装に必要な技術は AI が選びます。必ず守るべき制約は <code>rules</code> に書きましょう。技術の一覧は Feature の Level に影響しません。"
+  },
+  "stackMore": {
+    "source": "0ae96b601e988efa",
+    "text": "同じゲームを異なる技術で作って比べる →"
+  },
+  "outputsStack": {
+    "source": "6442a3246009407c",
+    "text": "同じゲームを別の技術でも作ってみたいときは？"
+  },
+  "outputsStackIntro": {
+    "source": "6d102f6abc8f478d",
+    "text": "ゲームのルールは気に入っているものの、今後どのエンジンで開発を続けるか迷っているとしましょう。共通の仕様に Phaser と書いてあっても、別のエンジンで作ったバージョンと並べて比較できます。"
+  },
+  "outputsStackAsk": {
+    "source": "e5fe28e243ba82ad",
+    "text": "同じゲームを Phaser、Godot、Unity でそれぞれ作って。得点のルールとコースは同じにしてね。今回は比べるだけだから、共通の仕様はそのままにして。"
+  },
+  "outputsStackDiff": {
+    "source": "ee32ad0aff510ecf",
+    "text": "各 Snapshot の <code>stack</code> には、そのバージョンで実際に使った技術が記録されます。AI が選んだ技術も含まれます。以下は3つのバージョンの仕様から、技術の一覧だけを抜き出したものです。"
+  },
+  "outputsStackKeep": {
+    "source": "81fb5f0f44a2239d",
+    "text": "後から Godot 版の障害物の間隔だけを広げてほしいと頼めば、AI は引き続き Godot を使います。Spec Diff に Phaser との差が出ても、エンジンは切り替えません。既存の Snapshot も作成時のまま残ります。"
+  },
+  "outputsStackCapture": {
+    "source": "2f66e2270c9ca7ae",
+    "text": "「今後の新しいバージョンも Godot で作ろう」と決めたら、AI が共通の仕様の <code>stack</code> を更新します。Godot 版の操作感だけを残すと決めた場合は、共通の仕様にあるエンジンの指定は変わりません。"
+  },
+  "checkpointIntro": {
+    "source": "fa93cea362522b5c",
+    "text": "いくつかの案を比べて1つを選び、本格的な開発に移るとき、どこまでを共通の仕様に残すか迷うことがあります。そんなときは、AI が次の作業に影響する選択だけを簡潔に確認します。"
+  },
+  "checkpointQuestion": {
+    "source": "982a2abe4d2c677a",
+    "text": "「今回選んだバージョンは Godot で作りました。今後の新しいバージョンでも Godot を使いますか？ それとも今回だけにしますか？」"
+  },
+  "checkpointQuiet": {
+    "source": "54db0c9d0a39c16a",
+    "text": "決まったことは聞き直しません。保留にしたことは、状況が変わるまでそのままにします。修正を何度か重ねたり、Level が変わったりしただけで、AI が質問することはありません。"
   }
 }

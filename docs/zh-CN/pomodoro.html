@@ -124,7 +124,7 @@ features:
 <h2>新对话如何了解之前的进展？</h2>
 <p>在同一个项目中开启新对话。请 AI 先检查两个版本，暂时别修改文件。</p>
 <div class="agent-prompt"><blockquote>把 Orbit 和 Bar 创建时的规格跟现在的规格比一下。实际试试两个版本重置后分别显示几分钟。先别改。</blockquote></div>
-<p>每个版本的目录都保留了创建时的规格副本，称为 Snapshot。下表对比了两份快照、根目录中的当前规格和实际重置结果。</p>
+<p>每个版本的 Snapshot 都保留了最初制作该计时器时采用的规格。我们先把两份 Snapshot 分别与根目录中的当前规格做了对比，再在两个应用里实际按下重置按钮。结果如下。</p>
 <table class="pomo-diff">
 <thead><tr><th>Output</th><th>Snapshot</th><th>project.yml</th><th>重置结果</th></tr></thead>
 <tbody><tr><th>Orbit</th><td>25:00</td><td>50:00</td><td>50:00</td></tr>

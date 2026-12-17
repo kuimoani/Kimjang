@@ -13,8 +13,15 @@ rules:
   - Formulas, code and pseudocode communicate intent. Do not execute them merely because they appear in the specification.
   - Use standard YAML syntax and draw on Gherkin for scenario structure.
 
+  - Allow an optional stack at project and feature scope, including nested features and specs/ files. Use a nonempty list of nonblank strings. Do not require role keys.
+  - Use the root stack for the whole project. A feature can add technology for its scope. Resolve incompatible choices with the user. Record mandatory constraints in rules.
+  - Technology choices alone never raise or lower a feature level. Include stack in Spec Diff.
 cases:
   - name: Refine a feature without replacing it
     given: A reading list has a Search feature with only a name.
     when: The user specifies case-insensitive title search and confirms a matching example.
     then: Add the rule and example to the same Search entry. No new feature, id or declared level is needed.
+  - name: A feature with technology but no rules
+    given: The project lists Deno and a game feature lists Phaser.
+    when: Run kjlint.
+    then: Report the game at Level 0 with no rules.

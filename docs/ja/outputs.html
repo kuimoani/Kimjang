@@ -81,7 +81,7 @@
 <p>5分間の講演の場合、カウントダウンが必要です。カウントダウンは0で止まる必要があります。数字だけを表示するか、または縮小していくバーを表示するかどうかも考えてみてください。どちらが適切かを決める前に、両方を試してみてください。</p>
 <p><a href="installation.html#skills">Kimjang Skill</a> を呼び出して、保存先も指定します。</p>
 <div class="agent-prompt"><blockquote>ブラウザ用に05:00から00:00で止まるタイマーを2つ作って。数字だけの A は outputs/001-digits/ に、数字の下に残り時間のバーも付けた B は outputs/002-bar/ に置いて。それぞれ app/index.html で開けるようにして。</blockquote></div>
-<p>新しいバージョンを作るたびに、AI はその時点の <code>project.yml</code> と <code>specs/</code> 内の仕様をコピーします。これが Snapshot です。実行や配布に必要なコードは <code>app/</code> にまとめます。</p>
+<p>各バージョンのフォルダーには、最初に実装したときの仕様が残ります。これを Snapshot と呼びます。<code>project.yml</code> と <code>specs/</code> 内の関連ファイルには、当時の要件と実際に使った技術が記録されています。実行するコードは <code>app/</code> にあります。</p>
 <p>各<code>app/index.html</code>ファイルを別々のウィンドウで開いてください。2つのタイマーは、同じ時間間隔で動作する必要があります。バーが必要かどうかは、まだ決めていません。</p>
 </section>
 <section id="branches"><h2>気に入った版から派生させる</h2>
@@ -117,6 +117,26 @@
 <p>AI はルートの <code>project.yml</code> にバーの表示ルールを記録します。003 にはすでにバーがあるので、再確認せずに数字の大きさだけを変えます。</p>
 <p>AI は編集や分岐の前に毎回、作成時の Snapshot と現在の仕様を比較します。001 の数字だけを大きくするよう頼むと、数字を大きくし、バーは追加しなかったと報告します。差分が依頼にどう影響するか、関連する変更をどこまで適用するかが曖昧なときだけ、先に確認します。</p>
 <a class="link" href="concepts.html#workflow">1つのバージョンを進化させるか、共通のルールをキャプチャする →</a></section>
+<section id="stack">
+<h2>同じゲームを別の技術でも作ってみたいときは？</h2>
+<p>ゲームのルールは気に入っているものの、今後どのエンジンで開発を続けるか迷っているとしましょう。共通の仕様に Phaser と書いてあっても、別のエンジンで作ったバージョンと並べて比較できます。</p>
+<div class="agent-prompt"><blockquote>同じゲームを Phaser、Godot、Unity でそれぞれ作って。得点のルールとコースは同じにしてね。今回は比べるだけだから、共通の仕様はそのままにして。</blockquote></div>
+<p>各 Snapshot の <code>stack</code> には、そのバージョンで実際に使った技術が記録されます。AI が選んだ技術も含まれます。以下は3つのバージョンの仕様から、技術の一覧だけを抜き出したものです。</p>
+<div class="stack-builds">
+<div class="code"><div>001-phaser/project.yml</div><pre>stack:
+  - Phaser
+  - TypeScript</pre></div>
+<div class="code"><div>002-godot/project.yml</div><pre>stack:
+  - Godot
+  - GDScript</pre></div>
+<div class="code"><div>003-unity/project.yml</div><pre>stack:
+  - Unity
+  - C#</pre></div>
+</div>
+<p>後から Godot 版の障害物の間隔だけを広げてほしいと頼めば、AI は引き続き Godot を使います。Spec Diff に Phaser との差が出ても、エンジンは切り替えません。既存の Snapshot も作成時のまま残ります。</p>
+<p>「今後の新しいバージョンも Godot で作ろう」と決めたら、AI が共通の仕様の <code>stack</code> を更新します。Godot 版の操作感だけを残すと決めた場合は、共通の仕様にあるエンジンの指定は変わりません。</p>
+<a class="link" href="guides.html#checkpoint">Capture Checkpoint →</a>
+</section>
 </article>
 <!-- pager -->
 <div class="next"><a href="grove.html">← 新芽のサバイバル</a><a href="guides.html">Guides →</a></div>

@@ -5,6 +5,8 @@ rules:
   - Generate and compare multiple implementations of the same specification.
   - Create a fresh directory per requested alternative. Never reuse an existing Output for Generate.
   - When comparing a specific behavior, use the same inputs and keep unrelated conditions stable.
+  - Apply the agreed project stack and relevant feature additions by default. Choose unspecified technologies freely. Ask before proceeding if unclear uses materially affect the result or technologies conflict.
+  - Record the actual stack of each new Output, including agent choices, only in its creation Snapshot unless the user explicitly confirms shared use. An explicit trial may replace a default for that Output.
 cases:
   - name: Try a timer before choosing durations
     given: The user asks for three Pomodoro designs without specifying durations.
@@ -14,3 +16,11 @@ cases:
     given: A player is comparing two lift speeds in a one-tap game.
     when: Generate the two trials.
     then: Keep the course and gravity identical so the player can compare the effect of lift speed.
+  - name: Compare engines
+    given: The shared stack lists Phaser.
+    when: Build a Phaser version and a Godot alternative.
+    then: Their Snapshots list Phaser and Godot respectively. Keep the shared stack, rules and cases unchanged.
+  - name: Try an unspecified stack
+    given: The shared specification has no stack.
+    when: The agent chooses a technology for a new Output.
+    then: Record the choice in that Snapshot and leave the shared specification without a stack.

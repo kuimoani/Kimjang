@@ -54,6 +54,26 @@ class PortableTests(unittest.TestCase):
                 for name in ["SKILL.md", *(f"references/{ref}.md" for ref in refs)]:
                     self.assertEqual(kit.read("kimjang/"+name), (source / name).read_bytes())
 
+    def test_stack_in_portable_skills(self):
+        for agent in AGENTS:
+            with self.subTest(agent=agent), tempfile.TemporaryDirectory() as tmp:
+                folder = Path(tmp)
+                with ZipFile(ROOT / f"kits/kimjang-{agent}.zip") as kit:
+                    kit.extractall(folder)
+                skill = folder / "kimjang"
+                self.assertIn("specification.md#capture-checkpoint", (skill / "SKILL.md").read_text(encoding="utf8"))
+                spec = folder / "project.yml"
+                spec.write_text("stack: [Deno]\nfeatures: [{name: View, stack: [Phaser]}]", encoding="utf8")
+                snapshot = folder / "trial.yml"
+                snapshot.write_text("stack: [Deno]\nfeatures: [{name: View, stack: [Godot]}]", encoding="utf8")
+                for runtime, script in (("node", "kjlint.mjs"), (sys.executable, "kjlint.py")):
+                    result = subprocess.run([runtime, skill / "scripts" / script, spec, "--compare", snapshot, "--json"],
+                                            cwd=folder, check=True, capture_output=True)
+                    report = json.loads(result.stdout)
+                    self.assertEqual(report["features"][0]["level"], 0)
+                    self.assertEqual(report["changes"], [dict(kind="change", path="/features/0/stack/0",
+                                                              before="Godot", after="Phaser")])
+
     def test_capture_review_entry_points(self):
         for agent in AGENTS:
             with self.subTest(agent=agent), ZipFile(ROOT / f"kits/kimjang-{agent}.zip") as kit:

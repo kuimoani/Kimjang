@@ -137,10 +137,28 @@ features:
 <dt>desc</dt><dd>Objetivo ou contexto de um projeto, funcionalidade, regra ou caso. Fórmulas e pseudocódigo são bem-vindos. O código especificado na especificação nunca será executado automaticamente.</dd>
 <dt>features</dt><dd>Lista de funcionalidades. Coloque os elementos <code>features</code> dentro de um elemento para agrupar funcionalidades menores.</dd>
 <dt>name · id</dt><dd>As funcionalidades e os casos de uso requerem um <code>name</code>. Use um <code>id</code> apenas quando for necessário rastrear uma funcionalidade após um renomeamento ou movimento.</dd>
+<dt>stack</dt><dd>Liste as tecnologias que você vai usar. Registre uma única vez na raiz as que valem para todo o projeto. Se uma tecnologia for necessária apenas para um recurso, inclua-a na Feature correspondente.</dd>
 <dt>rules</dt><dd>O comportamento ou as restrições aceitos devem ser indicados como strings. Para explicar uma regra, separe o <code>text</code> e o <code>desc</code>. Escreva as regras compartilhadas apenas uma vez, no nível do projeto.</dd>
 <dt>cases</dt><dd>Descreva as condições iniciais (dadas), a ação (quando realizada) e o resultado observável (então). O formato utilizado baseia-se em cenários do tipo <a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">Gherkin</a>.</dd>
 <dt>examples</dt><dd>Associe uma entrada (<code>input</code>) com o seu resultado esperado (<code>expected</code>). Mantenha os resultados reais no relatório de teste para aquela construção.</dd>
 </dl>
+</section>
+<section id="stack">
+<h2>Preciso escolher as tecnologias logo no início?</h2>
+<p>Se já escolheu alguma tecnologia, registre-a em <code>stack</code>. Em um jogo de navegador, por exemplo, você pode indicar no projeto as tecnologias do servidor e da interface. Se usar o Phaser só para renderizar o jogo, inclua-o no recurso correspondente.</p>
+<div class="code"><div>project.yml</div><pre>project: Arcade
+stack:
+  - Deno
+  - Hono
+  - SQLite for server storage
+  - Lit
+features:
+  - name: Game view
+    stack:
+      - Phaser</pre></div>
+<p>Se o nome da tecnologia já deixa claro para que ela serve, basta informar o nome. Quando a finalidade puder mudar a arquitetura, como no caso do SQLite, indique como pretende usá-la. Se houver dúvida sobre uma decisão importante ou um conflito entre tecnologias, a IA vai perguntar antes de prosseguir.</p>
+<p>Se ainda não escolheu nenhuma tecnologia, omita <code>stack</code>. A IA escolherá as tecnologias necessárias para a implementação. Registre em <code>rules</code> as restrições obrigatórias. A lista de tecnologias não altera o Level da Feature.</p>
+<a class="link" href="outputs.html#stack">Comparar versões do mesmo jogo feitas com tecnologias diferentes →</a>
 </section>
 <section id="files"><h2>Separar funcionalidades em arquivos</h2>
 <p>À medida que os casos de contagem de caracteres se acumulam, fica mais difícil encontrar as outras funcionalidades. Mova a contagem de caracteres inteira para um arquivo próprio e mantenha as outras duas onde estão.</p>

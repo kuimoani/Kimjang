@@ -2,6 +2,8 @@
 
 Use only the current YAML, requested outputs and user constraints as the basis for this check. Do not delegate further. Leave the builds and specification intact. Respect any limit on writing tests.
 
+For each new Output, check the actual runtime, frameworks and relevant feature technologies against its creation Snapshot. Compare with the shared spec at creation. Only project and feature `stack` fields may differ. A field named stack inside example data is ordinary data. Verify mandatory technology rules. For existing apps, report relevant technology differences without assuming a migration. Check that edits preserve historical Snapshots.
+
 For a [Selective Merge](generate.md#selective-merge), test the result against the applicable current requirements and the requested combination. Replay each source example on the result and exercise at least one path across the combined parts. Check retained target behavior, exclusions, untouched donors and Snapshots, and independence from donor files. For example, use a keyboard shortcut to pause the timer and check that the imported progress display also stops. Report any unavailable baseline separately.
 
 1. Read the current project and feature rules, cases and examples including nested features. Include the [specs/ tree](specification.md#feature-files) and report invalid or missing inputs. Split compound rules into observable checks. Derive expectations from the specification before examining outputs.

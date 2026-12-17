@@ -7,7 +7,7 @@ metadata:
 
 # Kimjang Skill v0.3.0
 
-Read the root project.yml and discover its optional [specs/ tree](references/specification.md#feature-files) for agreed behavior when present. A project.yml inside an Output is its creation Snapshot. Never edit it. Write project files in English by default and reply in the user's language. Resolve skill resources from this SKILL.md directory.
+Read the root project.yml and discover its optional [specs/ tree](references/specification.md#feature-files) for agreed behavior and the optional [stack](references/specification.md#stack) when present. A project.yml inside an Output is its creation Snapshot. Never edit it. Write project files in English by default and reply in the user's language. Resolve skill resources from this SKILL.md directory.
 
 For feedback on requirements or a working version, follow [Capture Review](references/specification.md#capture-review) even during a build. Check scope before editing and check the resulting changes before reporting. A request to discuss, review or verify alone is read-only.
 
@@ -21,7 +21,7 @@ On first use in a workspace, check the [kjlint runtime](references/specification
 
 - **Reverse Capture**. To adopt Kimjang in an existing app, find unrecorded behavior or extract requirements from code, follow [Reverse Capture](references/specification.md#reverse-capture). It works without project.yml. Review alone writes nothing. Never turn observed behavior into a rule without a user decision.
 
-- **Generate or Evolve**. Follow [Build](references/generate.md). Try reversible defaults in the app and keep them out of YAML. After the trial, ask only about important choices still open. Always compare before editing or branching. Ask about a difference only when its impact or the relevant scope is unclear. Verify the builds in the same request once scope is clear.
+- **Generate or Evolve**. Follow [Build](references/generate.md). Keep trials out of shared YAML. Record each new build’s actual stack in its creation Snapshot. Use a [Capture Checkpoint](references/specification.md#capture-checkpoint) only for important open choices. Always compare before editing or branching. Ask about a difference only when its impact or the relevant scope is unclear. Verify the builds in the same request once scope is clear.
 - **Review or verify only**. Follow the requested scope. Leave the implementation and specification unchanged. A review alone can stop after [Review](references/review.md).
 - **Write, Capture or lint**. Read [Specification](references/specification.md). Apply clear decisions without a separate approval step. Never require a maturity level before prototyping.
 

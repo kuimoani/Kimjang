@@ -1,11 +1,12 @@
 name: Evolve
 rules:
   - Use the Output identified by the user or clear context. Ask when unclear. Edit its app/ in place by default and preserve unrelated behavior, the creation Snapshot and other Outputs.
-  - Branch only to compare alternatives or preserve the original on request. Start each branch from the selected app/ and snapshot the current root specification.
+  - Branch only to compare alternatives or preserve the original on request. Start each branch from the selected app/ and snapshot current requirements with the new branch’s actual stack.
   - Before every edit or branch, compare the creation Snapshot to the current resolved specification and check the relevant app behavior.
   - Follow explicit scope without asking again. Skip already satisfied differences. For unrelated differences, preserve the app behavior and briefly report what stayed different.
   - Ask a focused question before proceeding only if the difference affects the request and scope is unclear, or its impact cannot be determined.
   - A Snapshot difference does not prove a missing behavior. Respect the confirmed scope and never silently replace a missing Snapshot.
+  - Keep the actual technology of the selected app unless a change is requested. A stack difference alone does not require a migration or a question. Clarify only an unresolved impact on the requested work.
 cases:
   - name: Edit in place
     given: B is selected and its creation Snapshot matches the current specification.
@@ -35,3 +36,7 @@ cases:
     given: A and B implement the same feature. The user chooses B for another experiment.
     when: The user asks to compare two changes to B's ordering.
     then: Keep A and B available. Both trials retain the rest of B's behavior and leave the shared ordering rule unchanged.
+  - name: Edit a different engine
+    given: The app uses Godot while the shared stack lists Phaser.
+    when: Widen the gaps between obstacles in the Godot version.
+    then: Keep Godot without asking about migration. Preserve the original Snapshot and shared stack.

@@ -32,6 +32,56 @@ class SpecDiffTests(unittest.TestCase):
             self.assertEqual(report, results[0])
         return results[0]
 
+    def test_stack_at_root_and_nested_feature_scopes(self):
+        self.current.write_text("""stack: [Deno, Hono, SQLite for server storage, Lit]
+features:
+  - name: Browser
+    stack: [TypeScript]
+    features:
+      - name: Play
+        stack: [Phaser]
+""", encoding='utf-8')
+        self.assertEqual([f['level'] for f in self.reports()['features']], [0, 0])
+        self.snapshot.write_bytes(self.current.read_bytes())
+        folder = self.root / 'specs/browser'
+        folder.mkdir(parents=True)
+        project = yaml.safe_load(self.current.read_bytes())
+        browser = project.pop('features')[0]
+        play = browser.pop('features')[0]
+        self.current.write_text(yaml.safe_dump(project), encoding='utf-8')
+        (folder.parent / 'browser.yml').write_text(yaml.safe_dump(browser), encoding='utf-8')
+        (folder / 'play.yml').write_text(yaml.safe_dump(play), encoding='utf-8')
+        self.assertEqual(self.reports('--compare', self.snapshot)['changes'], [])
+        play['stack'] = ['Canvas']
+        (folder / 'play.yml').write_text(yaml.safe_dump(play), encoding='utf-8')
+        self.assertEqual(self.reports('--compare', self.snapshot)['changes'],
+                         [dict(kind='change', path='/features/0/features/0/stack/0',
+                               before='Phaser', after='Canvas')])
+
+    def test_stack_variants_leave_shared_rules_and_levels_intact(self):
+        base = {'project': 'Trial', 'features': [{'name': 'Play', 'rules': ['Clear one gate.'],
+                'examples': [{'input': {'stack': [1]}, 'expected': 1}]}]}
+        self.current.write_text(yaml.safe_dump(base), encoding='utf-8')
+        for engine in ('Phaser', 'Godot', 'Unity'):
+            self.snapshot.write_text(yaml.safe_dump(dict(base, stack=[engine])), encoding='utf-8')
+            report = self.reports('--compare', self.snapshot, '--target', 'case')
+            self.assertEqual(report['features'][0]['level'], 2)
+            self.assertEqual(report['changes'], [dict(kind='remove', path='/stack', before=[engine])])
+        self.current.write_text(yaml.safe_dump(dict(base, stack=['Godot'])), encoding='utf-8')
+        changes = self.reports('--compare', self.snapshot)['changes']
+        self.assertEqual(changes, [dict(kind='change', path='/stack/0', before='Unity', after='Godot')])
+
+    def test_invalid_stack_diagnostics(self):
+        for value in ('[]', 'Deno', '{runtime: Deno}', '[null]', '[42]', '["  "]',
+                      r'["\ufeff"]', r'["\u0085"]', r'["\u001c"]', '[{engine: Godot}]'):
+            with self.subTest(stack=value):
+                self.current.write_text('stack: ' + value, encoding='utf-8')
+                report = self.reports(status=1)
+                self.assertFalse(report['ok'])
+                self.assertIn('technolog', report['diagnostics'][0]['message'])
+        self.current.write_text('features: [{name: Browser, stack: [false]}]', encoding='utf-8')
+        self.assertFalse(self.reports(status=1)['ok'])
+
     def test_nested_files_and_packaged_diff(self):
         (self.root / 'specs/timer').mkdir(parents=True)
         self.current.write_text('project: Clock')

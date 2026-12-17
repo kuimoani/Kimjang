@@ -124,7 +124,7 @@ features:
 <h2>Comment retrouver le contexte dans une nouvelle conversation ?</h2>
 <p>Ouvrez une nouvelle conversation dans le même projet. Demandez à l’IA de vérifier les deux versions avant de modifier les fichiers.</p>
 <div class="agent-prompt"><blockquote>Compare les spécifications initiales d’Orbit et de Bar à la spécification actuelle. Réinitialise chaque minuteur et vérifie la durée affichée. Ne modifie rien pour le moment.</blockquote></div>
-<p>Chaque version conserve un Snapshot, une copie de la spécification à sa création. Voici les deux copies, la spécification à la racine et le résultat de la réinitialisation des deux applications.</p>
+<p>Le Snapshot de chaque version conserve la spécification utilisée pour créer le minuteur. Voici les résultats de la comparaison des deux Snapshots avec la spécification actuelle à la racine du projet, puis de la réinitialisation des deux applications.</p>
 <table class="pomo-diff">
 <thead><tr><th>Output</th><th>Snapshot</th><th>project.yml</th><th>Après réinitialisation</th></tr></thead>
 <tbody><tr><th>Orbit</th><td>25:00</td><td>50:00</td><td>50:00</td></tr>

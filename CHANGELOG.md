@@ -4,6 +4,9 @@
 
 ## v0.3 · 2026-12-18 (KST)
 
+- List technologies in an optional [stack](SPEC.md#technology-stack) at project or feature scope. Both linters validate it without changing maturity.
+- Each new Snapshot records the stack used for that build. Keep existing technologies during edits unless a change is requested. A Capture Checkpoint can clarify which choices should carry over.
+
 - Follow six interactive tutorials in nine languages, from capturing a task ordering choice to refactoring a survival game. Try Brick Breaker to see how multiball and combos interact.
 - The shared Skill and both kjlint implementations ship as 0.3.0. The YAML specification has its own version.
 

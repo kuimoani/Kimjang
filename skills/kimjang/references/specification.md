@@ -1,32 +1,43 @@
 # Specification and Capture
 
-Start with a project name or a single desc. Use a list of named features. Each can have an id, desc, rules, cases, examples and nested features. Use ids for stable references when needed. Read the [feature files](#feature-files) alongside inline features. Project rules apply across outputs. Read relevant parents without assuming rule inheritance.
+Start with a project name or a single desc. Use a list of named features. Each can have an id, desc, stack, rules, cases, examples and nested features. Use ids for stable references when needed. Read the [feature files](#feature-files) alongside inline features. Project rules apply across outputs. Read relevant parents without assuming rule inheritance.
 
 Write a rule as text or as an object with text and optional desc. A complete named case has given, when and then. An example has input and expected. Treat embedded code as explanatory text. See the installed schema at `scripts/schema/kimjang.schema.json`.
+
+## Stack
+
+- Use an optional nonempty list of nonblank strings. Write a technology name alone when clear, or include its use, e.g. `SQLite for local storage`. Omit unused lists. Do not use a role map.
+- Apply the project stack by default. Read additions relevant to each feature, including nested and file-based features. No need to repeat project entries. Stack is independent of Level. Put mandatory restrictions in rules.
+- Choose unspecified technology freely. Ask before committing to a materially ambiguous use or an unresolved incompatibility. For example, ask whether SQLite belongs on the device or server if that changes where data lives. Skip obvious questions.
+- An explicit local alternative can replace defaults in its own Output. Do not change the shared stack. See [Create an Output](generate.md#create-an-output).
 
 ## Feature files
 
 Start with project.yml alone. If needed, discover only its sibling specs/ tree. Use the CLI JSON files list and feature locations. Without a CLI, follow the same rules:
 
-- Each specs/**/*.yml file holds **one** named feature, including any id, desc, rules, cases, examples and inline children. No file key or wrapper. Ignore unrelated YAML, other projects and outputs/.
+- Each specs/**/*.yml file holds **one** named feature, including any id, desc, stack, rules, cases, examples and inline children. No file key or wrapper. Ignore unrelated YAML, other projects and outputs/.
 - specs/editor.yml owns specs/editor/. A nested specs/editor/count.yml defines its child. Use the name inside each file for selection. A folder needs a same-stem sibling file. Never follow symlinks.
 - Combine inline children and file children at the same level. Sibling names must be unique. Report missing parents and duplicates. Never silently skip, merge or rename a feature.
 - When migrating a current linked spec, take a complete isolated copy first. Combine each old header and its detail under the same logical parent, remove the link and compare against the old copy. Only the baseline of --compare reads old file links.
+
+## Capture Checkpoint
+
+At a meaningful transition, such as choosing a prototype to develop further or starting another build, check whether a consequential choice should carry over. If unclear and relevant now, ask one short question, e.g. “Should future builds also use Godot, or just this one?” Apply clear decisions immediately to the shared project or relevant feature. Selecting controls does not select the engine. Leave trials local. Do not prompt on a schedule or Level change alone. Respect deferrals until the context changes. Keep checkpoints in conversation only.
 
 ## Capture decisions
 
 Record a clear requirement directly in the relevant feature. Update the existing rule in place, preserve ids and keep related cases and examples consistent. If the requirement already holds, leave it alone. Skip ordinary details. Choosing a version does not select every behavior in it.
 
-Before changing how people use the software, ask about unresolved changes to an established workflow. For a first build, let people try reversible defaults without recording them. After they try the result, ask only about important choices that remain open for future versions. A passing lint report cannot answer that question.
+Before changing how people use the software, ask about unresolved changes to an established workflow. For a first build, let people try reversible defaults without recording them in shared YAML. After they try the result, ask only about important choices that remain open for future versions. A passing lint report cannot answer that question.
 
 ### Capture Review
 
 1. Check the requested action. For discussion, review or verification alone, leave files unchanged and describe any proposal as a proposal.
 2. Split the feedback into individual decisions. Compare each with the relevant YAML, including files in specs/. Avoid exact duplicates. Suggest substantial reorganization separately and wait for a request.
-   - **Confirmed** — Apply the agreed behavior at its stated scope without asking again.
+   - **Confirmed** — Apply agreed behavior or technology choices at their stated scope without asking again. For a lasting technology choice, update only the relevant shared stack, including when a trial becomes the default.
    - **Trial** — Keep a one-off change in the requested output only.
    - **Open** — Keep undecided choices out of the spec. Respect an explicit deferral. If the scope is ambiguous, ask one focused question about that part. For conflicting decisions, show both outcomes for the same input. Continue independent work.
-3. Compare your edits with the starting files. Check for missing decisions, stale cases and unintended changes. Correct only your own mistakes. Keep trials, open questions and the review itself out of YAML. Run lint after YAML changes.
+3. Compare your edits with the starting files. Check for missing decisions, stale cases and unintended changes. Correct only your own mistakes. Keep trials, open questions and the review itself out of shared YAML. Run lint after YAML changes.
 4. Keep this check internal for a single clear scope. For mixed scopes or a decision requiring judgment, briefly report only the relevant outcomes in the user's language. Distinguish changes you verified from proposals or trials still to run. A focused question can be the whole review. Do not add a second approval step.
 
 Example after updating the rule and building the trial
@@ -65,7 +76,7 @@ Use the available [CLI](#lint) with the current root first and the creation Snap
 node "<SKILL_DIR>/scripts/kjlint.mjs" project.yml --compare outputs/001-piano/project.yml --json
 ```
 
-Use the same arguments with Python. Compare from Snapshot to root. Map array indices in `changes` to names in the expanded spec. An empty list means equal content. Missing or null changes mean the result is unavailable. If the CLI is unavailable, compare the complete YAML manually, reading each side’s own specs/ tree and following old links only within an older Snapshot. Never assume a match.
+Use the same arguments with Python. Compare from Snapshot to root. A stack difference may be an intentional variant. Check the app before inferring impact. Never trigger migration from a diff alone. Map array indices in `changes` to names in the expanded spec. An empty list means equal content. Missing or null changes mean the result is unavailable. If the CLI is unavailable, compare the complete YAML manually, reading each side’s own specs/ tree and following old links only within an older Snapshot. Never assume a match.
 
 Feature order is immaterial. A removal uses the old index and an addition or edit uses the current index. Moving to another parent changes scope. Review both sides of a move before interpreting it as new behavior.
 

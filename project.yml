@@ -5,7 +5,7 @@ rules:
   - The current YAML is the single source of truth for agreed requirements. Each output preserves its own implementation details.
   - Preserve agreed behavior across changes of implementation, programming language or AI model. Check replacements against the same agreed cases and examples.
   - Respect the user's goals, rules and constraints. Let the agent choose unspecified details.
-  - Record only the behavior the user selects. Keep other choices provisional.
+  - Keep shared YAML limited to agreed behavior and technology choices. Record the stack used for each new build in its creation Snapshot.
   - People can build, use and stop at a satisfactory implementation at any maturity level.
   - Write maturity labels in full as Level 0, Level 1 and Level 2 in human-readable messages, documentation and interfaces. Keep the JSON level numeric.
   - Write project artifacts, examples and tool messages in English by default.

@@ -2752,8 +2752,8 @@
     "text": "Des règles et des cas ont été ajoutés."
   },
   "outputs33": {
-    "source": "f57848f95a068d2d",
-    "text": "Pour chaque nouvelle version, l’agent copie <code>project.yml</code> et les spécifications de <code>specs/</code>. Cette copie constitue le Snapshot initial. Le code à exécuter et à déployer se trouve dans <code>app/</code>."
+    "source": "b089a562c33be152",
+    "text": "Le dossier de chaque version conserve la spécification qui a servi à la créer. C’est son Snapshot. Le fichier <code>project.yml</code> et les fichiers correspondants de <code>specs/</code> indiquent les exigences de l’époque et les technologies réellement utilisées. Le code à exécuter se trouve dans <code>app/</code>."
   },
   "outputs34": {
     "source": "06222f21910b704f",
@@ -2836,8 +2836,8 @@
     "text": "Compare les spécifications initiales d’Orbit et de Bar à la spécification actuelle. Réinitialise chaque minuteur et vérifie la durée affichée. Ne modifie rien pour le moment."
   },
   "pomoSnapshot": {
-    "source": "8021162d85762d72",
-    "text": "Chaque version conserve un Snapshot, une copie de la spécification à sa création. Voici les deux copies, la spécification à la racine et le résultat de la réinitialisation des deux applications."
+    "source": "72021aca3b66661c",
+    "text": "Le Snapshot de chaque version conserve la spécification utilisée pour créer le minuteur. Voici les résultats de la comparaison des deux Snapshots avec la spécification actuelle à la racine du projet, puis de la réinitialisation des deux applications."
   },
   "pomoActual": {
     "source": "00fa62c317da78ef",
@@ -3382,5 +3382,65 @@
   "groveReady": {
     "source": "150147f94c7c7361",
     "text": "Avant le choix"
+  },
+  "stackField": {
+    "source": "eb8237725e85dbe7",
+    "text": "Énumérez les technologies à utiliser. Indiquez une seule fois à la racine celles qui sont communes au projet. Ajoutez les autres à la fonctionnalité qui en a besoin."
+  },
+  "stackTitle": {
+    "source": "616ba20b06d61a40",
+    "text": "Faut-il choisir les technologies dès le départ ?"
+  },
+  "stackIntro": {
+    "source": "4a5ba6c0ac5ef1fa",
+    "text": "Si vous avez déjà choisi des technologies, indiquez-les dans <code>stack</code>. Pour un jeu par navigateur, vous pouvez par exemple préciser les technologies du serveur et de l’interface au niveau du projet, et réserver Phaser à la fonctionnalité qui assure le rendu du jeu."
+  },
+  "stackUsage": {
+    "source": "ff76377001926f6a",
+    "text": "Le nom d’une technologie suffit si son rôle est évident. Si son usage influence la conception, comme pour SQLite, précisez à quoi elle servira. L’IA vous consulte avant de poursuivre si un choix important reste ambigu ou si deux technologies sont incompatibles."
+  },
+  "stackRules": {
+    "source": "f9e764d96abbe9dc",
+    "text": "Si vous n’avez encore rien décidé, omettez <code>stack</code>. L’IA choisira les technologies nécessaires. Indiquez les contraintes impératives dans <code>rules</code>. La liste des technologies n’a aucune incidence sur le Level d’une fonctionnalité."
+  },
+  "stackMore": {
+    "source": "0ae96b601e988efa",
+    "text": "Comparer un même jeu réalisé avec plusieurs technologies →"
+  },
+  "outputsStack": {
+    "source": "6442a3246009407c",
+    "text": "Comment essayer plusieurs technologies pour un même jeu ?"
+  },
+  "outputsStackIntro": {
+    "source": "6d102f6abc8f478d",
+    "text": "Imaginez que les règles du jeu vous conviennent, mais que vous hésitiez encore sur le moteur à utiliser pour la suite. Même si la spécification commune indique Phaser, vous pouvez comparer cette version à celles réalisées avec d’autres moteurs."
+  },
+  "outputsStackAsk": {
+    "source": "e5fe28e243ba82ad",
+    "text": "Crée trois versions du même jeu avec Phaser, Godot et Unity. Garde le même parcours et les mêmes règles de score. Je veux juste comparer les versions, donc laisse la spécification commune intacte."
+  },
+  "outputsStackDiff": {
+    "source": "ee32ad0aff510ecf",
+    "text": "Le champ <code>stack</code> de chaque Snapshot recense les technologies utilisées pour créer la version, y compris celles choisies par l’IA. Voici uniquement les listes de technologies extraites des trois spécifications."
+  },
+  "outputsStackKeep": {
+    "source": "81fb5f0f44a2239d",
+    "text": "Si vous demandez ensuite d’espacer les obstacles dans la version Godot, l’IA garde Godot. Même si Spec Diff signale un écart avec Phaser, elle ne change pas de moteur. Le Snapshot initial reste intact."
+  },
+  "outputsStackCapture": {
+    "source": "2f66e2270c9ca7ae",
+    "text": "Vous décidez d’utiliser Godot pour toutes les prochaines versions ? L’IA met alors à jour le champ <code>stack</code> de la spécification commune. Si vous retenez seulement les sensations de jeu de la version Godot, l’IA n’inscrit pas ce moteur dans la spécification commune."
+  },
+  "checkpointIntro": {
+    "source": "fa93cea362522b5c",
+    "text": "Après avoir comparé plusieurs prototypes, vous en choisissez un pour poursuivre le développement. Il peut être difficile de savoir quoi conserver pour l’ensemble du projet. L’IA vous pose alors une brève question sur les seuls choix qui influent sur la suite."
+  },
+  "checkpointQuestion": {
+    "source": "982a2abe4d2c677a",
+    "text": "« La version que vous avez choisie utilise Godot. Souhaitez-vous aussi utiliser Godot pour les prochaines versions ou le réserver à celle-ci ? »"
+  },
+  "checkpointQuiet": {
+    "source": "54db0c9d0a39c16a",
+    "text": "L’IA ne revient pas sur les décisions prises. Les questions en suspens attendent que la situation évolue. Ni le nombre de modifications ni un changement de Level ne suffisent à déclencher une question."
   }
 }
