@@ -3,7 +3,8 @@
 ## Unreleased · v0.2
 
 - Add Capture Review to the shared Skill. Check feedback against the actual YAML changes and briefly explain mixed or ambiguous decisions. Keep one-off trials and deferred choices out of shared requirements.
-- Keep a creation snapshot and referenced files beside each runnable `app/`. Edit in place by default. Ask about every difference before editing or branching. Report verification evidence per build in the conversation.
+- Try defaults in the first build without turning them into requirements. After the trial, ask about important choices still open.
+- Keep a creation snapshot and referenced files beside each runnable `app/`. Compare before every edit or branch. Ask only when the impact or relevant scope is unclear. Edit in place by default and report verification evidence per build in the conversation.
 - Add `kjlint --compare` for resolved specifications, optional `--advice` for duplicate rules and conflicting examples, and a list of referenced files in JSON reports.
 - The Skill and kjlint are now v0.2. The YAML specification remains v0.1.
 

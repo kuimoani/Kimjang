@@ -620,8 +620,8 @@
     "text": "Wenn Sie sich nur für den Zeilenumbruch entscheiden, halten Sie nur diese Regel fest. Die größere Schaltfläche bleibt auf B.1 beschränkt."
   },
   "concepts25": {
-    "source": "a2f84b8dca567ac5",
-    "text": "Mit dem <a href=\"installation.html#skills\">Kimjang Skill</a> fragt der Agent vor einer Änderung der Bedienung nach. Bleibt nach dem Ausprobieren etwas offen, klärt er, was bleiben soll."
+    "source": "d18381b210cbca74",
+    "text": "Mit dem <a href=\"installation.html#skills\">Kimjang Skill</a> kann die KI vorläufige Werte in der ersten Version ausprobieren, ohne sie in die Spezifikation zu übernehmen. Nach dem Ausprobieren fragt sie nur nach, wenn noch unklar ist, welches wichtige Verhalten künftig erhalten bleiben soll."
   },
   "concepts26": {
     "source": "d113bf558ea584cd",
@@ -1532,8 +1532,8 @@
     "text": "Arbeite in outputs/003-bar-large/ weiter. Zeige künftig den Balken unter den Ziffern. Die Größe möchte ich nur hier weiter ändern."
   },
   "outputs16": {
-    "source": "278e4bea97007883",
-    "text": "Die KI trägt die Regel für den Balken in die <code>project.yml</code> im Stammverzeichnis ein. Beim Erstellen von 003 war der Balken optional, jetzt ist er Pflicht. Dieser Unterschied erscheint auch dann, wenn 003 bereits einen Balken hat."
+    "source": "4111e3853a2d267d",
+    "text": "Die KI trägt die Regel für den Balken in die <code>project.yml</code> im Stammverzeichnis ein. Da 003 bereits einen Balken hat, passt sie nur die Zifferngröße an, ohne erneut zu fragen."
   },
   "outputs17": {
     "source": "fa41550444a2a7da",
@@ -2776,8 +2776,8 @@
     "text": "Ausführbare App und Tests"
   },
   "outputs37": {
-    "source": "2df203fb5b0f15df",
-    "text": "Vor jeder Bearbeitung vergleicht die KI den ursprünglichen Snapshot mit der aktuellen Spezifikation. Bei Unterschieden zeigt sie die alten und neuen Werte und wartet auf deine Entscheidung, was übernommen werden soll. Der Snapshot bleibt unverändert, daher erscheinen auch bereits geprüfte Unterschiede erneut."
+    "source": "12fb65b68bf6f64e",
+    "text": "Vor jeder Änderung oder Verzweigung vergleicht die KI den ursprünglichen Snapshot mit der aktuellen Spezifikation. Wenn du in 001 nur größere Ziffern möchtest, vergrößert sie die Ziffern und erwähnt, dass sie keinen Balken hinzugefügt hat. Sie fragt nur dann vorher nach, wenn unklar ist, wie sich ein Unterschied auf deinen Auftrag auswirkt oder welche damit verbundenen Änderungen sie übernehmen soll."
   },
   "kjlintDiff": {
     "source": "e08e66b5ea7c4c5e",

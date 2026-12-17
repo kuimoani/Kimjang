@@ -620,8 +620,8 @@
     "text": "Si solo quieres conservar el salto de línea, registra esa regla. El botón más grande se queda en B.1."
   },
   "concepts25": {
-    "source": "a2f84b8dca567ac5",
-    "text": "Con <a href=\"installation.html#skills\">Kimjang Skill</a>, el agente pregunta antes de cambiar la forma de uso. Si tras probarlo aún hay dudas, confirma qué conservar."
+    "source": "d18381b210cbca74",
+    "text": "Con <a href=\"installation.html#skills\">Kimjang Skill</a>, la IA puede probar valores provisionales en la primera versión sin registrarlos en la especificación. Cuando ya la has probado, solo pregunta si aún quedan dudas sobre qué comportamientos importantes conservar en futuras versiones."
   },
   "concepts26": {
     "source": "d113bf558ea584cd",
@@ -1532,8 +1532,8 @@
     "text": "Trabaja en outputs/003-bar-large/. Mantén la barra debajo de los números en el futuro. Ajustaré el tamaño solo en esta versión."
   },
   "outputs16": {
-    "source": "278e4bea97007883",
-    "text": "La IA añade la regla de la barra al <code>project.yml</code> de la raíz. Cuando se creó la versión 003, la barra era opcional. Ahora es obligatoria. La diferencia aparece aunque la 003 ya tenga barra."
+    "source": "4111e3853a2d267d",
+    "text": "La IA registra la regla de la barra en el <code>project.yml</code> de la raíz. Como la versión 003 ya tiene barra, solo ajusta el tamaño de los dígitos sin volver a preguntar."
   },
   "outputs17": {
     "source": "fa41550444a2a7da",
@@ -2776,8 +2776,8 @@
     "text": "Aplicación ejecutable y pruebas"
   },
   "outputs37": {
-    "source": "2df203fb5b0f15df",
-    "text": "Antes de cada edición, la IA compara el Snapshot inicial con la especificación actual. Si hay diferencias, muestra el antes y el después y espera a que decidas qué aplicar. El Snapshot se conserva intacto, por lo que vuelven a aparecer incluso las diferencias ya revisadas."
+    "source": "12fb65b68bf6f64e",
+    "text": "Antes de editar o crear una variante, la IA siempre compara el Snapshot inicial con la especificación actual. Si solo pides dígitos más grandes en la 001, los amplía y te avisa de que no añadió la barra. Solo pregunta antes si no está claro cómo afecta la diferencia a tu petición o qué cambios relacionados debe aplicar."
   },
   "kjlintDiff": {
     "source": "e08e66b5ea7c4c5e",

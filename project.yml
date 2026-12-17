@@ -61,11 +61,11 @@ features:
       - Use the Kimjang Skill for user-wide and project-scoped installations. Let the agent run kjlint after specification changes.
       - Ship Kimjang Skill v0.2 as kimjang with one shared SKILL.md and five references for Codex and Claude Code. Keep installation paths and invocation syntax specific to each agent.
       - Delegate verification to one independent subagent when supported and allowed. If delegation is unavailable or incomplete, run the remaining checks in the current agent.
-      - Before changing a user workflow, describe the trade-off and ask which behavior to implement unless already specified.
-      - After users try the result, confirm any remaining choices about what to preserve. Apply the Capture rules regardless of lint status.
+      - Use reversible defaults for an initial trial. Ask before changing an established workflow when the user has not resolved the trade-off.
+      - After users try the result, ask only about consequential choices that remain open for future versions. Respect explicit deferrals. Apply the Capture rules regardless of lint status.
     cases:
       - name: Choosing how to display completed tasks
-        given: The specification passes lint and does not specify where to display completed tasks.
+        given: Users currently find completed tasks in their original positions. The specification passes lint and does not specify ordering.
         when: The agent proposes moving completed items to the bottom.
         then: Ask about ordering before changing it. After the user tries it, confirm which behavior belongs in the shared rules.
     features:
@@ -119,10 +119,16 @@ features:
     features:
       - name: Generate
         rules:
+          - Start from the stated goal. Keep agent-chosen defaults and one-off build instructions out of all shared YAML, including descriptions and examples.
+          - Let users try the implementation before asking which important defaults to keep. Record only their decisions.
           - Generate and compare multiple implementations of the same specification.
           - Create a fresh directory per requested alternative. Never reuse an existing Output for Generate.
           - When comparing a specific behavior, use the same inputs and keep unrelated conditions stable.
         cases:
+          - name: Try a timer before choosing durations
+            given: The user asks for three Pomodoro designs without specifying durations.
+            when: Build the timers using provisional focus and rest periods.
+            then: Keep the timer purpose in YAML. Leave the three-design request and assumed durations out. After the trial, ask which durations to keep if still open.
           - name: Isolate one difference
             given: A player is comparing two lift speeds in a one-tap game.
             when: Generate the two trials.
@@ -131,17 +137,35 @@ features:
         rules:
           - Use the Output identified by the user or clear context. Ask when unclear. Edit its app/ in place by default and preserve unrelated behavior, the creation Snapshot and other Outputs.
           - Branch only to compare alternatives or preserve the original on request. Start each branch from the selected app/ and snapshot the current root specification.
-          - Before every Evolve, compare the creation Snapshot to the current resolved specification. If they differ, always show the differences and wait for the user to choose which to apply before editing or branching.
+          - Before every edit or branch, compare the creation Snapshot to the current resolved specification and check the relevant app behavior.
+          - Follow explicit scope without asking again. Skip already satisfied differences. For unrelated differences, preserve the app behavior and briefly report what stayed different.
+          - Ask a focused question before proceeding only if the difference affects the request and scope is unclear, or its impact cannot be determined.
           - A Snapshot difference does not prove a missing behavior. Respect the confirmed scope and never silently replace a missing Snapshot.
         cases:
           - name: Edit in place
             given: B is selected and its creation Snapshot matches the current specification.
             when: Enlarge the digits in B.
             then: Change only the app in B. Do not add an Output or edit the Snapshot.
-          - name: Confirm scope
-            given: The Snapshot says five minutes and the current specification says ten.
-            when: The user requests a visual change to this Output.
-            then: Show the five-to-ten-minute change and wait for a scope decision. Check again on the next Evolve even if this difference was previously reviewed.
+          - name: Unrelated difference
+            given: The Snapshot and app use five minutes and the current specification says ten.
+            when: Enlarge the digits.
+            then: Enlarge the digits without asking. Keep five minutes and briefly note the difference from ten.
+          - name: Already implemented
+            given: The Snapshot says five minutes but the app and current specification both use ten.
+            when: Create two visual variants.
+            then: Compare first, then branch without asking about the duration. Keep ten minutes in both.
+          - name: Explicit scope
+            given: The timer runs for five minutes and the current specification says ten.
+            when: The user asks to apply the latest specification.
+            then: Apply ten minutes without asking again. Preserve the creation Snapshot.
+          - name: Unclear scope
+            given: The app runs for five minutes and the current specification says ten.
+            when: The user asks to change how the timer resets without specifying its duration.
+            then: Ask whether Reset should restore five or ten minutes and wait before changing the timer.
+          - name: Unknown impact
+            given: A shared schedule rule changed and its effect on the requested branch cannot be established.
+            when: The user asks for a variant using that schedule.
+            then: Explain the uncertainty and ask for direction before branching.
           - name: Branch from a selected output
             given: A and B implement the same feature. The user chooses B for another experiment.
             when: The user asks to compare two changes to B's ordering.

@@ -620,8 +620,8 @@
     "text": "Si vous retenez uniquement le saut de ligne, consignez cette règle. Le bouton agrandi reste propre à B.1."
   },
   "concepts25": {
-    "source": "a2f84b8dca567ac5",
-    "text": "Avec le <a href=\"installation.html#skills\">Skill Kimjang</a>, l’agent vous consulte avant de modifier l’usage. Après l’essai, il vous demande ce qu’il faut garder si un doute subsiste."
+    "source": "d18381b210cbca74",
+    "text": "Avec <a href=\"installation.html#skills\">Kimjang Skill</a>, l’IA peut essayer des valeurs provisoires dans la première version sans les inscrire dans la spécification. Après votre essai, elle ne pose de question que si un doute subsiste sur les comportements importants à conserver."
   },
   "concepts26": {
     "source": "d113bf558ea584cd",
@@ -1532,8 +1532,8 @@
     "text": "Continue dans outputs/003-bar-large/. Garde désormais la barre sous les chiffres. Je ne modifierai la taille que dans cette version."
   },
   "outputs16": {
-    "source": "278e4bea97007883",
-    "text": "L’IA ajoute la règle d’affichage de la barre au fichier <code>project.yml</code> à la racine. Facultative à la création de la version 003, la barre est désormais obligatoire. Cet écart apparaît même si la version 003 affiche déjà la barre."
+    "source": "4111e3853a2d267d",
+    "text": "L’IA inscrit la règle d’affichage de la barre dans le fichier <code>project.yml</code> à la racine. La version 003 affiche déjà la barre. L’IA ajuste donc uniquement la taille des chiffres sans vous redemander confirmation."
   },
   "outputs17": {
     "source": "fa41550444a2a7da",
@@ -2776,8 +2776,8 @@
     "text": "Application exécutable et tests"
   },
   "outputs37": {
-    "source": "2df203fb5b0f15df",
-    "text": "Avant chaque modification, l’IA compare le Snapshot initial à la spécification actuelle. En cas d’écart, elle présente les anciennes et les nouvelles valeurs et attend que vous indiquiez les changements à appliquer. Le Snapshot reste intact, donc les écarts déjà examinés réapparaissent."
+    "source": "12fb65b68bf6f64e",
+    "text": "Avant chaque modification ou création de variante, l’IA compare le Snapshot initial à la spécification actuelle. Si vous demandez seulement d’agrandir les chiffres de la version 001, elle le fait et précise qu’elle n’a pas ajouté la barre. Elle vous interroge au préalable uniquement si l’effet de l’écart sur votre demande ou la portée des changements concernés reste incertain."
   },
   "kjlintDiff": {
     "source": "e08e66b5ea7c4c5e",

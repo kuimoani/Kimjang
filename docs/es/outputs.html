@@ -112,8 +112,8 @@
 <section><h2>¿Qué se incluye en la especificación después de elegir una versión?</h2>
 <p>Supongamos que quieres continuar desde la versión 003. Quieres conservar la barra en las próximas versiones y seguir probando distintos tamaños de letra.</p>
 <div class="agent-prompt"><blockquote>Trabaja en outputs/003-bar-large/. Mantén la barra debajo de los números en el futuro. Ajustaré el tamaño solo en esta versión.</blockquote></div>
-<p>La IA añade la regla de la barra al <code>project.yml</code> de la raíz. Cuando se creó la versión 003, la barra era opcional. Ahora es obligatoria. La diferencia aparece aunque la 003 ya tenga barra.</p>
-<p>Antes de cada edición, la IA compara el Snapshot inicial con la especificación actual. Si hay diferencias, muestra el antes y el después y espera a que decidas qué aplicar. El Snapshot se conserva intacto, por lo que vuelven a aparecer incluso las diferencias ya revisadas.</p>
+<p>La IA registra la regla de la barra en el <code>project.yml</code> de la raíz. Como la versión 003 ya tiene barra, solo ajusta el tamaño de los dígitos sin volver a preguntar.</p>
+<p>Antes de editar o crear una variante, la IA siempre compara el Snapshot inicial con la especificación actual. Si solo pides dígitos más grandes en la 001, los amplía y te avisa de que no añadió la barra. Solo pregunta antes si no está claro cómo afecta la diferencia a tu petición o qué cambios relacionados debe aplicar.</p>
 <a class="link" href="concepts.html#workflow">Evolucione una versión o capture una regla compartida →</a></section>
 </article>
 <!-- pager -->

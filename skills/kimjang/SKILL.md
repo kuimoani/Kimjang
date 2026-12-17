@@ -15,7 +15,7 @@ On first use in a workspace, check the [kjlint runtime](references/specification
 
 ## Choose the task
 
-- **Generate or Evolve**. Follow [Build](references/generate.md). Before editing or branching an Output, show any Spec Diff and wait for the user to choose the scope. Verify the resulting builds in the same request once the scope is clear.
+- **Generate or Evolve**. Follow [Build](references/generate.md). Try reversible defaults in the app and keep them out of YAML. After the trial, ask only about important choices still open. Always compare before editing or branching. Ask about a difference only when its impact or the relevant scope is unclear. Verify the builds in the same request once scope is clear.
 - **Review or verify only**. Follow the requested scope. Leave the implementation and specification unchanged. A review alone can stop after [Review](references/review.md).
 - **Write, Capture or lint**. Read [Specification](references/specification.md). Apply clear decisions without a separate approval step. Never require a maturity level before prototyping.
 

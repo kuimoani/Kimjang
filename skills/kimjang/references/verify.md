@@ -9,3 +9,5 @@ Use only the current YAML, requested outputs and user constraints as the basis f
 5. Return evidence in the conversation. Identify the Output path, Rule, Case or Example, input or action, expected and observed results, command or method, and status. Include test paths when available. Separate differences deferred by the user from failures to repair. Do not write a verification file or reuse a previous pass after code or requirements change.
 
 PASS requires an observed match. FAIL means a mismatch or confirmed missing required behavior. NOT TESTED means insufficient evidence. Give the reason and the missing check. A description with no agreed criteria gets no score. Lint, syntax checks and the existence of UI elements do not prove behavior.
+
+Flag known differences outside the requested edit separately. Report the observed behavior and the current requirement briefly. Keep them out of automatic repair. A successful scoped edit does not imply full conformance.

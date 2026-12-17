@@ -112,8 +112,8 @@
 <section><h2>What goes into the specification after you pick a version?</h2>
 <p>Suppose you want to continue from 003, keep the bar in future builds and keep experimenting with digit size.</p>
 <div class="agent-prompt"><blockquote>Work in outputs/003-bar-large/ now. Always show a bar under the digits for the time left. I’ll keep adjusting the digit size just in this version.</blockquote></div>
-<p>The AI adds the bar rule to the root <code>project.yml</code>. The bar was optional when you created 003. It’s now required. This difference shows up even though 003 already has a bar.</p>
-<p>Before each edit, the AI compares the original Snapshot with the current specification. If they differ, it shows the old and new values and waits for you to choose what to apply. Previously reviewed differences appear again because the Snapshot stays unchanged.</p>
+<p>The AI records the bar requirement in the root <code>project.yml</code>. Version 003 already has a bar, so the AI resizes the digits without asking again.</p>
+<p>Before every edit or branch, the AI compares the original Snapshot with the current spec. Ask for larger digits in 001 and it resizes them, noting that it left the bar out. It asks first only if the impact on your request or the scope of a relevant change is unclear.</p>
 <a class="link" href="concepts.html#workflow">Evolve one version or Capture a shared rule →</a></section>
 </article>
 <!-- pager -->

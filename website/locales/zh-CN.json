@@ -620,8 +620,8 @@
     "text": "如果只决定保留换行行为，就只记录这条规则。放大发送按钮仍然只是 B.1 的设计。"
   },
   "concepts25": {
-    "source": "a2f84b8dca567ac5",
-    "text": "如果不同选择会改变使用方式，使用 <a href=\"installation.html#skills\">Kimjang Skill</a> 的 AI 会先问你。试用后如果还不确定哪些行为应保留，它会再确认一次。"
+    "source": "d18381b210cbca74",
+    "text": "使用 <a href=\"installation.html#skills\">Kimjang Skill</a> 时，AI 会先用临时默认值做出可体验的版本，不把这些值写入规格。等你试用后，只有在仍不清楚哪些重要行为需要保留到后续版本时，AI 才会询问。"
   },
   "concepts26": {
     "source": "d113bf558ea584cd",
@@ -1532,8 +1532,8 @@
     "text": "接着开发 outputs/003-bar-large/。以后都要在数字下显示剩余时间条。字号只在这个版本里继续调整。"
   },
   "outputs16": {
-    "source": "278e4bea97007883",
-    "text": "AI 会把进度条规则写入根目录的 <code>project.yml</code>。创建 003 时进度条是可选的，现在则是必需的。即使 003 已有进度条，比较时仍会显示这项差异。"
+    "source": "4111e3853a2d267d",
+    "text": "AI 将显示进度条的规则写入根目录的 <code>project.yml</code>。003 已有进度条，所以 AI 直接调整数字大小，无需再次询问。"
   },
   "outputs17": {
     "source": "fa41550444a2a7da",
@@ -2776,8 +2776,8 @@
     "text": "可运行的应用和测试"
   },
   "outputs37": {
-    "source": "2df203fb5b0f15df",
-    "text": "每次修改前，AI 都会比较初始快照与当前规格。如有差异，AI 会列出新旧内容，等待你确定本次应用哪些改动。初始快照保持不变，因此已确认过的差异也会再次显示。"
+    "source": "12fb65b68bf6f64e",
+    "text": "每次修改或创建分支前，AI 都会比较初始快照与当前规格。如果你只要求放大 001 的数字，AI 会放大数字，并说明没有添加进度条。只有在无法判断差异对本次请求的影响或相关改动的应用范围时，才会先询问。"
   },
   "kjlintDiff": {
     "source": "e08e66b5ea7c4c5e",

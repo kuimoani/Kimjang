@@ -8,7 +8,7 @@ Write a rule as text or as an object with text and optional desc. A complete nam
 
 Record a clear requirement directly in the relevant feature. Update the existing rule in place, preserve ids and keep related cases and examples consistent. If the requirement already holds, leave it alone. Skip ordinary details. Choosing a version does not select every behavior in it.
 
-Before changing how people use the software, ask about unresolved trade-offs. After they try the result, ask which distinctive choices should carry over if the scope is unclear. A passing lint report cannot answer that question.
+Before changing how people use the software, ask about unresolved changes to an established workflow. For a first build, let people try reversible defaults without recording them. After they try the result, ask only about important choices that remain open for future versions. A passing lint report cannot answer that question.
 
 ### Capture Review
 
@@ -27,6 +27,8 @@ Example after updating the rule and building the trial
 - Still open — How many photos can be selected.
 
 ## Spec Diff
+
+Always compare before an edit or branch. Follow [Before every Evolve](generate.md#before-every-evolve) to decide whether a question is needed.
 
 Use the available [CLI](#lint) with the current root first and the creation Snapshot as baseline:
 

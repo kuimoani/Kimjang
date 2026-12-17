@@ -1,6 +1,12 @@
 # Build
 
-Read the current specification using [Specification](specification.md). Find the decisions already made and distinguish them from choices left open. If a new choice changes how the user works, ask before committing to it. Use reversible defaults for ordinary details.
+Read the current specification using [Specification](specification.md). Respect agreed behavior. Ask before changing an established workflow if a trade-off remains unresolved.
+
+## First build
+
+1. If there is no spec, write the user's goal in the root `project.yml`. A single `desc` is enough. Keep this run's instructions (such as how many alternatives to build) out of the product description.
+2. Choose reversible defaults in the app so the user can try it now. Keep assumptions out of every YAML field, including rules, cases and examples. Even a common default shared by every version is still a trial.
+3. Show the result first. After the user tries it, ask one focused question only if changing a default in future versions would matter to them. For example, “I used 25 minutes of focus and 5 minutes of rest. Which times should future versions keep?” Skip minor details and decisions already made or deferred. Capture only what they confirm.
 
 ## Choose the operation
 
@@ -11,9 +17,13 @@ Read the current specification using [Specification](specification.md). Find the
 ## Before every Evolve
 
 1. Compare the chosen creation Snapshot to the current root after any agreed Capture. Use [Spec Diff](specification.md#spec-diff) before writing to any Output, even when branching.
-2. For any difference, show the feature names and old → new values for all changes. Ask which changes to apply with the requested edit and **wait**. Do this even if the app already implements a change or a previous request covered it. A diff describes requirements, not the code.
-3. If a Snapshot is missing or unreadable, report the gap and agree on scope before proceeding. Never reconstruct a historical file from today's requirements. If both specs match, continue without a diff question.
-4. Apply only the confirmed scope. Preserve unrelated behavior, all Snapshots and other Outputs. Keep deferred requirements visible in the verification report. Never edit the root to hide a difference.
+2. Check the relevant behavior in the selected app. A Snapshot records the spec at creation. The app can have changed since then. If comparison is unavailable, disclose the gap, never invent a Snapshot and ask if you cannot establish impact.
+3. Decide separately for each difference, including when branching:
+   - **Explicit scope** — Follow the user's instruction to include or exclude a change. Do not ask again.
+   - **Already applied** — If the app meets the current requirement, continue without asking.
+   - **Unrelated** — Preserve the existing behavior and briefly mention the remaining difference with the result. For example, “I enlarged the digits. This version still runs for 25 minutes. The current spec says 50.”
+   - **Unclear** — If a difference affects the request and the intended scope is unclear, or you cannot tell whether it affects the work, explain the relevant alternatives and **wait** for an answer before the affected edit or branch.
+4. With no unresolved decision, proceed immediately. Keep all Snapshots and other Outputs intact. Tell the verifier which differences are outside the request. Do not repair them or change the root to remove them.
 
 ## Create an Output
 
