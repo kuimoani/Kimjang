@@ -78,22 +78,39 @@
 </aside>
 <!-- /menu -->
 <div id="article" class="doc-body">
-<article class="focus essay" id="sky"><div class="intro"><div class="tag">04　応用</div><h1>Flappy Cat</h1><p>仕様書なしで作ってきたブラウザゲームの背景を変えたいとします。クリックで猫を操り、障害物の間をすり抜けるときの感覚は残したいですよね。まず今のゲームを調べて、新しいバージョンでも守りたい動作を選んで記録しましょう。</p>
+<article class="focus essay" id="sky"><div class="intro"><div class="tag">04　応用</div><h1>Flappy Cat</h1><p>AI と一緒に Flappy Cat というブラウザゲームを作ったとしましょう。クリックすると猫が飛び上がり、障害物の隙間を通り抜けると得点が入ります。何度も調整を重ね、ようやく操作感にも満足できました。ところが、どの挙動を今後も残すと決めたのかは、過去のやり取りをあちこち探さないとわかりません。</p><p>このゲームに Kimjang を導入してみましょう。既存のコードからゲームの動きを読み取り、これからも残したい挙動を選んで仕様に記録します。この手順を <strong>Reverse Capture</strong> と呼びます。ゲームを一から作り直す必要はありません。</p>
 </div>
 <section id="requirements" class="requirements">
 <div class="tag" lang="en">Requirements</div>
 <h2>Kimjang Skill のインストール</h2>
-<p>エディターで試すには、既存のゲームのソースフォルダーで <a href="installation.html#skills">Kimjang Skill</a> を呼び出します。仕様のチェックには <a href="installation.html#runtime">Node.js または Python</a> を使います。下のゲームでも同じ手順を試せます。</p>
+<p>まず <a href="installation.html#skills">Kimjang Skill をインストール</a>し、<a href="installation.html#runtime">Node.js または Python</a> を用意します。Codex または Claude Code で既存のゲームのソースフォルダーを開いてください。まだ <code>project.yml</code> がなくても大丈夫です。</p>
+<p>このページの例を、何もインストールせずに試すことができます。</p>
 
 </section>
-<section data-index="0"><div class="tag">01　/　Reverse Capture · Review</div><h2>まずは元のゲームを遊んでみましょう</h2><p>通り道を1つ抜けると何点入りますか？ ぶつかってからやり直すとどうなりますか？ AI にも同じ場面を確認してもらいましょう。</p><div class="agent-prompt">
-<blockquote>今のゲームで得点とリスタートがどう動くか確認して。ファイルはまだ変更しないで。</blockquote>
-</div>
-<p>ゲームをクリックするか、[Play]ボタンを押してください。その後、Spaceキーを使って飛行します。次の試みがゼロから始まることを確認してください。</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。クリックかスペースキーで飛びます。"></canvas><div class="controls between"><button data-part="start" class="button">スタート</button><button data-part="pause" class="clear">一時停止</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>私たちが学んだこと</b><br>通り道を抜けるたびに1点入り、やり直すと0点に戻ります。まだ仕様ファイルはありません。</div></div>
-<p>観察した動作のうち、次のバージョンにも必要なものを選びます。まず得点とリスタートのルールを決めて、操作感はもう一度確認します。</p></section><section data-index="1"><div class="tag">02　/　Reverse Capture · Score</div><h2>落下中にクリックするとどうなる？</h2><p>既存の実装を調べ、必要な動作を仕様に移す作業を Reverse Capture と呼びます。AI が見つけた数値をすべてルールにする必要はありません。</p><div class="agent-prompt">
-<blockquote>インストールやログインなしで遊べて、ぶつかるとゲームが終了し、すぐにやり直せることを仕様に書いて。通り道を1つ抜けるごとに1点、やり直すと0点になると仕様に書いて。落下中にクリックすると速度がどう変わるかも調べて。速度はまだ仕様に書かないで。</blockquote>
-</div>
+<section data-index="0"><div class="tag">01　/　Reverse Capture</div>
+<h2>既存のソースコードから最初の仕様を作りましょう</h2><p>まずは AI にゲームの目的と主な機能を整理してもらいます。過去の会話を探し出して、一から説明し直す必要はありません。</p>
+<div class="agent-prompt"><blockquote>このゲームに Kimjang を導入したい。既存のコードを読んで、プロジェクトのルートに project.yml を作って。まずはゲームの目的と主な機能だけを書いて、得点やリトライ、飛び方についてわかったことは別に教えて。ゲームのコードはそのままにしてね。</blockquote></div>
+<div class="code"><div>project.yml · Draft</div><pre data-yaml id="sky-draft">project: Flappy Cat
+desc: >
+  A single-player game for short sessions in a desktop
+  browser. Guide a flying cat through gaps and pass
+  as many gates as possible before crashing.
+features:
+  - name: Score
+  - name: Lift</pre></div>
+<p>最初の <code>project.yml</code> には得点と飛行の機能が載っています。次のバージョンでもどの挙動を残すかは、これから決めます。</p></section>
 
+<section data-index="1"><div class="tag">02　/　Capture Review</div>
+<h2>今後も残したい挙動を選びましょう</h2><p>AI が元のゲームで確認した挙動を見てみましょう。得点の付け方とリトライの仕組みは今のままで十分です。ただ、クリック1回でどれくらい高く飛べるとよいかは、別の設定でも試してから決めたいところです。</p>
+<table class="course-map observations">
+<thead><tr><th>元のゲームで確認した挙動</th><th>最初の仕様にどう反映するか</th></tr></thead>
+<tbody>
+<tr><td>障害物の隙間を1つ通過するたびに1点入ります。</td><td>ルールとして記録します。</td></tr>
+<tr><td>衝突するとゲームが終わり、やり直すと0点に戻ります。</td><td>ルールとして記録します。</td></tr>
+<tr><td>落下中でもクリックすると、すぐに毎秒224単位で上昇します。</td><td>別の速度と比べてから決めます。</td></tr>
+<tr><td>背景は青空です。</td><td>バージョンごとに変えられるようにします。</td></tr>
+</tbody></table>
+<div class="agent-prompt"><blockquote>インストールもログインもせずにすぐ遊べることと、得点、衝突、リトライのルールを project.yml に追加して。隙間を3つ通過したら3点になる例も入れてね。上昇速度と背景色はまだ書かないで。</blockquote></div>
 <div class="code" id="first-spec"><div>project.yml · 初期仕様<button data-copy>コピー</button></div><pre id="base">project: Flappy Cat
 desc: &gt;
   A single-player game for short sessions in a desktop
@@ -112,8 +129,10 @@ features:
         expected: 3
   - name: Lift
     desc: Click the game or press Space to lift the cat.</pre></div>
-<p>元のゲームでは、毎秒100単位で落下中にクリックしても、猫はすぐに毎秒224単位で上昇します。画面の高さは380単位です。</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。クリックかスペースキーで飛びます。"></canvas><div class="controls between"><button data-part="start" class="button">スタート</button><button data-part="pause" class="clear">一時停止</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>私たちが学んだこと</b><br>より強力なリフトは、より少ないタップで実現できますが、低いギャップに到達するのが難しくなります。選ぶ前に、どちらかを試してみましょう。</div></div></section><section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>元の操作感と別の案を比べましょう</h2><p>元の224を残すべきでしょうか。上昇速度だけを下げたバージョンを用意して、同じコースで交互に遊んでみましょう。</p><div class="agent-prompt">
-<blockquote>元のゲームはそのまま残して。同じコースで、クリック直後の上昇速度だけを変えて比べたい。A は毎秒165単位、B は元と同じ224単位にして。</blockquote>
+<p>元のゲームを遊んで、仕様どおりに動くか確かめましょう。画面をクリックするか、スペースキーを押すと猫が飛び上がります。</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。クリックかスペースキーで飛びます。"></canvas><div class="controls between"><button data-part="start" class="button">スタート</button><button data-part="pause" class="clear">一時停止</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>私たちが学んだこと</b><br>隙間を3つ通り抜けると3点、衝突してやり直すと0点です。新しいバージョンでも、この2つの結果は同じになるはずです。</div></div>
+<p>ここからは AI が <code>project.yml</code> に沿って新しいバージョンを作ります。得点のルールはそのままに、まだ決めていない上昇速度だけを変えて試せます。</p></section>
+<section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>元の操作感と別の案を比べましょう</h2><p>一度に高く飛べるとクリックの回数は減りますが、低い位置の隙間に合わせるのが難しくなりそうです。元のゲームと同じコースで、2通りの上昇速度を比べましょう。</p><div class="agent-prompt">
+<blockquote>元のゲームはそのまま残して、project.yml をもとに outputs/ に2つのバージョンを作って。コースは同じで、クリック直後の上昇速度だけ変えてね。A は毎秒165単位、B は元と同じ毎秒224単位にして。両方で得点とリトライのルールも確認して。</blockquote>
 </div>
 
 <p>どちらも画面の高さは380単位です。高い通り道まで何回クリックしましたか？ 低いところではどちらが操作しやすいでしょうか。片方を始めると、もう片方は一時停止します。</p><div class="studio pair"><div class="build surface" data-variant="0"><h4>A · 165 単位/秒</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。クリックかスペースキーで飛びます。"></canvas><div class="controls between"><button data-part="start" class="button">スタート</button><button data-part="pause" class="clear">一時停止</button><b data-part="score" aria-live="polite"></b></div></div><div class="build surface" data-variant="1"><h4>B · 224 単位/秒</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。クリックかスペースキーで飛びます。"></canvas><div class="controls between"><button data-part="start" class="button">スタート</button><button data-part="pause" class="clear">一時停止</button><b data-part="score" aria-live="polite"></b></div></div></div><div class="review"><b>私たちが学んだこと</b><br>どちらのバージョンにおいても、急激な落下がタップによって即座に逆転することがあります。そのような現象を再現するのに、単一の数字だけで十分でしょうか？</div></section><section data-index="3"><div class="tag">04　/　Capture · 仕様を更新</div><h2>タップが行われた直後に、その速度を記録してください。</h2>
@@ -146,17 +165,17 @@ features:
 <div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>コピー</button></div><pre id="updated"></pre></div></section>
 <section class="finish" id="result">
 <div class="tag">05　/　完成版</div>
-<h2>いくつの通路を通り抜けられるでしょうか？</h2>
+<h2>今度は仕様に沿って背景を変えてみましょう</h2>
 <div class="agent-prompt"><blockquote>元のゲームを残し、夕焼けを背景にした新しいバージョンを作って。仕様に書いた得点とリスタートのルール、選んだ飛行ルールをもう一度テストして。</blockquote></div>
 <div class="result-app cat-console" id="final-flight">
 <div class="result-bar"><strong>Flappy Cat</strong><output class="result-setting" id="result-setting" data-a="A · 165 単位/秒" data-b="B · 224 単位/秒" data-trial="お試し設定"></output></div>
 <canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。クリックかスペースキーで飛びます。"></canvas><div class="controls between"><button data-part="start" class="button">スタート</button><button data-part="pause" class="clear">一時停止</button><b data-part="score" aria-live="polite"></b></div></div>
 
 <dl class="recap">
-<div><dt>最初の依頼</dt><dd>今のゲームで得点とリスタートがどう動くか確認して。ファイルはまだ変更しないで。</dd></div>
+<div><dt>最初の依頼</dt><dd>このゲームに Kimjang を導入したい。既存のコードを読んで、プロジェクトのルートに project.yml を作って。まずはゲームの目的と主な機能だけを書いて、得点やリトライ、飛び方についてわかったことは別に教えて。ゲームのコードはそのままにしてね。</dd></div>
 <div><dt>現在の動作</dt><dd><span id="flight-now" data-done="通路の高さは変わります。どれほど速く落下していても、クリック直後の上昇速度は毎秒{speed}単位です。" data-later="まだ決めていないので、この設定でもう少し試せます。仕様には両方に共通する要件だけが残っています。"></span></dd></div>
 </dl>
-<p class="takeaway">元のゲームから必要な動作を選んで仕様に記録しました。別の AI と作業するときも、同じ落下条件で操作感を確認できます。夕焼けの背景は今回のバージョンだけです。</p>
+<p class="takeaway">元のゲームで今後も残したい挙動を <code>project.yml</code> に記録しました。これで、新しい会話を始めても同じ仕様をもとに開発を続けられます。夕焼けの背景は今回のバージョンだけに使いました。</p>
 </section>
 </article>
 <!-- pager -->

@@ -80,7 +80,7 @@
 <article class="focus essay lesson">
 <div class="intro">
 <div class="tag">06　Abschlussprojekt</div>
-<h1>Sprout Guard</h1><p>Führe den Sprössling für 30 Sekunden an der Stelle vorbei, an der sich die Schatten befinden. Wenn du beim zweiten Versuch länger durchhältst, hast du vielleicht eine bessere Angriffsmethode gewählt – oder du bist einfach besser darin, Ausweichmanöver zu machen. Spiel erst einmal aus, bevor du die Wirkung jedes Angriffs untersuchst.</p>
+<h1>Sprout Guard</h1><p>Entwickeln wir ein Spiel, in dem Sie einen Keimling mit den Pfeiltasten steuern und 30 Sekunden überleben müssen. Für den Anfang genügen Bewegung und automatische Angriffe. Sobald wir Edelsteine und Verbesserungen für die Angriffe hinzufügen, wird die Spezifikation in unserer Datei immer länger. Schauen wir uns an, wann und wie wir sie aufteilen können.</p>
 </div>
 <section id="requirements" class="requirements">
 <div class="tag" lang="en">Requirements</div>
@@ -157,7 +157,7 @@ features:
 <div class="agent-prompt">
 <blockquote>Behalte beide Verbesserungen. Ein Angriff darf denselben Gegner nie zweimal treffen. Prüfe, ob die Bewegungen von Spieler und Gegnern, die automatischen Angriffe und der Timer während der Auswahl pausieren und sofort danach weiterlaufen.</blockquote>
 </div>
-<div class="code"><div>project.yml · Upgrades und Pause-Bedienungen<button data-copy>Kopieren</button></div><pre id="updated">project: Sprout Guard
+<div class="code"><div>project.yml · Die vier bisher festgelegten Funktionen<button data-copy>Kopieren</button></div><pre id="updated">project: Sprout Guard
 desc: Survive a swarm of shadows in a single-screen browser game.
 features:
   - name: Survival
@@ -225,15 +225,21 @@ features:
 
 <section id="refactor">
 <div class="tag">05　/　Specification Refactoring</div>
-<h2>Wo finden Sie die Regeln für Verbesserungen?</h2><p>Anfangs ging es nur darum, 30 Sekunden zu überleben. Inzwischen gibt es auch Regeln zum Sammeln von Edelsteinen und zur Pause während der Auswahl. Mit einer eigenen Datei können Sie Verbesserungen ändern, ohne die Überlebenszeit anzutasten.</p>
+<h2>Teilen wir die gewachsene Spezifikation nach Funktionen auf</h2><p>Anfangs genügten wenige Zeilen. Mittlerweile enthält <code>project.yml</code> acht Regeln und neun Szenarien für vier Funktionen rund um das Überleben, das Sammeln von Edelsteinen, die Verbesserung der Angriffe und die Spielpause. Selbst für eine kleine Änderung beim Einsammeln müssen wir jedes Mal die passende Stelle in der langen Datei suchen.</p><p>Ebenso wie längeren Code können wir auch eine Spezifikation nach Funktionen auf mehrere Dateien verteilen. Diesmal ändern wir nur die Dateistruktur. Anforderungen und Spielverhalten bleiben gleich.</p>
 <div class="agent-prompt"><blockquote>Lege Überleben, Verbesserungen, Edelsteine und Pause in getrennten Dateien ab. Vergleiche die Spezifikationen und prüfe erneut die Pause bei der Auswahl.</blockquote></div>
 <p>Jede Funktion hat jetzt ihre eigene Datei. In der Hauptdatei bleiben nur der Projektname und die Beschreibung. Der Agent findet die Dateien in <code>specs/</code> automatisch. Sie müssen keine Pfade eintragen.</p>
-<div class="code"><div>specs/</div><pre>project.yml
+<div class="spec-trees">
+<div class="code"><div>Vor der Aufteilung</div><pre>project.yml
+├── Survival
+├── Upgrades
+├── Gems
+└── Upgrade pause</pre></div>
+<div class="code"><div>Nach der Aufteilung</div><pre>project.yml
 specs/
 ├── survival.yml
 ├── upgrades.yml
 ├── gems.yml
-└── pause.yml</pre></div>
+└── pause.yml</pre></div></div>
 <div class="code"><div>project.yml</div><pre data-yaml>project: Sprout Guard
 desc: Survive a swarm of shadows in a single-screen browser game.</pre></div><div class="code"><div>specs/survival.yml</div><pre data-yaml>name: Survival
 rules:
@@ -303,10 +309,37 @@ PASS (4 features)</pre></div>
 <div class="actions"><button class="button" id="grove-retest">Zwei Sekunden Pause erneut prüfen</button></div>
 <output id="pause-proof" aria-live="polite"></output>
 </div>
-<p>Fragen Sie in einem neuen Chat „Ich möchte eine dritte Verbesserung hinzufügen. Welche Regeln muss ich beachten?“ Findet der Agent die Bedingungen für Pause und Fortsetzung in <code>specs/pause.yml</code>, können Sie weiterentwickeln.</p></section>
+</section>
 <section class="finish" id="result">
-<div class="tag">06　/　Fertige Version</div>
-<h2>Überlebe 30 Sekunden mit beiden Verbesserungen zur Wahl</h2>
+<div class="tag">06　/　Evolve</div>
+<h2>Vergeben wir in einem neuen Chat Punkte für Edelsteine</h2>
+<p>Wenn Sie eine Verbesserung kaufen, sinkt Ihr Vorrat an Edelsteinen. Damit Sie trotzdem sehen, wie viele Sie in der Runde insgesamt gesammelt haben, zählen wir die Punkte getrennt von den verfügbaren Edelsteinen.</p>
+<div class="agent-prompt"><blockquote>Lies project.yml und die Dateien in specs/. Vergib für jeden eingesammelten Edelstein einen Punkt. Wenn ich Edelsteine für eine Verbesserung ausgebe, soll mein Punktestand gleich bleiben. Prüfe noch einmal die Voraussetzungen für Verbesserungen und das Pausenverhalten.</blockquote></div>
+<p>In der Spezifikation ändert sich nur <code>specs/gems.yml</code>. Im Spielcode ergänzen wir die Berechnung und Anzeige des Punktestands. Wie viele Edelsteine eine Verbesserung kostet und wann das Spiel pausiert, bleibt gleich.</p>
+<div class="code"><div>specs/gems.yml</div><pre id="score-spec" data-yaml>name: Gems
+rules:
+  - Defeated enemies drop gems.
+  - Collect each gem once when the sprout approaches it.
+  - Earn one point per gem collected. Spending gems on upgrades never reduces the score.
+cases:
+  - name: A single pickup
+    given: The sprout has no gems and an enemy drops one gem.
+    when: The player moves into pickup range.
+    then: The gem disappears, the sprout has one gem and the score increases by one.
+  - name: Spending gems
+    given: The sprout has just collected enough gems for an upgrade.
+    when: The player buys either upgrade.
+    then: The gems are spent and the score stays the same.</pre></div>
+<p>Sammeln Sie 3 Edelsteine für 3 Punkte. Nach der Wahl einer Verbesserung haben Sie 0 Edelsteine und weiterhin 3 Punkte. Was passiert, wenn Sie den nächsten Edelstein einsammeln?</p>
+<table class="course-map score-check">
+<thead><tr><th>Wählen Sie eine Upgrades aus.</th><th>Edelsteine</th><th>Punkte</th></tr></thead>
+<tbody>
+<tr><th>Vor der Auswahl</th><td></td><td></td></tr>
+<tr><th>Nach dem Kauf</th><td></td><td></td></tr>
+<tr><th>Nächster Edelstein</th><td></td><td></td></tr>
+</tbody></table>
+<div class="tag">Fertige Version</div>
+<h2>Wie viele Punkte schaffen Sie in 30 Sekunden?</h2>
 <div class="grove result-app forest" id="final-grove">
 <div class="labhead"><b>Sprout Guard</b><span class="score"></span></div>
 <div class="arena">
@@ -320,9 +353,9 @@ PASS (4 features)</pre></div>
 
 <dl class="recap">
 <div><dt>Erste Anfrage</dt><dd>Erstelle ein Browserspiel, in dem ich einen Keimling 30 Sekunden lang an Schatten vorbeisteuere. Ich kümmere mich nur um die Bewegung. Der Keimling soll automatisch den nächsten Gegner angreifen.</dd></div>
-<div><dt>Ergebnis</dt><dd>Triff mehrere Gegner auf einmal oder greife schneller an, wenn sie einzeln kommen. Gegner und Uhr stehen während der Auswahl still.</dd></div>
+<div><dt>Ergebnis</dt><dd>Jeder eingesammelte Edelstein bringt einen Punkt. Während Sie eine Verbesserung wählen, pausiert das Spiel. Ihre Punkte bleiben erhalten, wenn Sie Edelsteine ausgeben.</dd></div>
 </dl>
-<p class="takeaway">Das Spiel pausiert weiterhin, während Sie eine Verbesserung auswählen. Auch wenn Sie mit einem anderen Agenten weiterarbeiten, wissen Sie, wo die Regel steht und wie Sie sie testen können.</p>
+<p class="takeaway">Am Anfang genügte eine einzige Datei. Als die Spezifikation länger wurde, haben wir sie nach Funktionen aufgeteilt. Für die Punktevergabe mussten wir dann nur den Teil zu den Edelsteinen anpassen. Die bisherigen Spielregeln gelten weiterhin.</p>
 </section>
 </article>
 <!-- pager -->

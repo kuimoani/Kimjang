@@ -204,6 +204,26 @@ class SpecDiffTests(unittest.TestCase):
             ('remove', '/features/0/features/0'),
         ])
 
+    def test_sky_draft_precedes_confirmed_rules(self):
+        from html import unescape
+        import re
+
+        confirmed = (ROOT / 'examples/sky/project.yml').read_text(encoding='utf-8').rstrip()
+        for page in (ROOT / "docs").rglob("sky.html"):
+            html = page.read_text(encoding="utf-8")
+            draft = unescape(re.search(r'<pre data-yaml id="sky-draft">(.*?)</pre>', html, re.S)[1])
+            spec = yaml.safe_load(draft)
+            self.assertEqual(spec['features'], [{'name': 'Score'}, {'name': 'Lift'}])
+            self.assertNotIn('rules', spec)
+            self.assertEqual(unescape(re.search(r'<pre id="base">(.*?)</pre>', html, re.S)[1]), confirmed)
+            self.assertLess(html.index('id="sky-draft"'), html.index('id="base"'))
+            self.assertLess(html.index('id="base"'), html.index('<canvas'))
+            self.assertEqual(spec['desc'], yaml.safe_load(confirmed)['desc'])
+        self.current.write_text(draft, encoding='utf-8')
+        self.assertEqual([f['level'] for f in self.reports()['features']], [0, 0])
+        self.current.write_text(confirmed, encoding='utf-8')
+        self.assertEqual([f['level'] for f in self.reports()['features']], [2, 0])
+
     def test_grove_refactoring_as_read_by_visitors(self):
         import re
         import shutil
@@ -228,3 +248,19 @@ class SpecDiffTests(unittest.TestCase):
         self.assertEqual(result['advice'], [])
         self.assertEqual(sum(f['rules'] for f in result['features']), 8)
         self.assertEqual(sum(f['evidence'] for f in result['features']), 9)
+
+        # In the new session, only the Gems spec changes. The inline baseline stays intact.
+        scored = {unescape(re.search(r'<pre id="score-spec" data-yaml>(.*?)</pre>',
+                                     page.read_text(encoding='utf-8'), re.S)[1])
+                  for page in (ROOT / 'docs').rglob('grove.html')}
+        self.assertEqual(len(scored), 1)
+        (self.root / 'specs/gems.yml').write_text(scored.pop(), encoding='utf-8')
+        final = self.reports('--compare', self.snapshot, '--target', 'case')
+        self.assertEqual(sum(f['rules'] for f in final['features']), 9)
+        self.assertEqual(sum(f['evidence'] for f in final['features']), 10)
+        self.assertTrue(final['changes'])
+        # Diff additions and edits use positions in the resolved current spec.
+        index = next(i for i, feature in enumerate(final['features'])
+                     if feature['name'] == 'Gems' and feature['file'] == 'specs/gems.yml')
+        for change in final['changes']:
+            self.assertTrue(change['path'].startswith(f'/features/{index}/'), change)

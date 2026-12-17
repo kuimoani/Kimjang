@@ -163,3 +163,10 @@ header .edition {font-family:var(--mono)}
 .diagnosis .actions {margin:0}
 .diagnosis .fail {color:#aa3729}
 .diagnosis .pass {color:#126348}
+
+.course-map.observations th:first-child {width:57%}
+.course-map.score-check th:first-child {width:44%}
+.course-map.score-check {margin-bottom:38px}
+.course-map.score-check td {font:600 17px var(--mono)}
+.spec-trees {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.spec-trees .code {margin-block:12px}

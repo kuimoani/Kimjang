@@ -1,9 +1,9 @@
 'use strict';
 // A fixed step keeps the clock, movement and upgrade checks on the same timeline.
 const WIDTH=720, HEIGHT=400, STEP=20, LIMIT=30000;
-function makeRun(upgrades=true){
+function makeRun(upgrades=true,scoring=false){
   const s={upgrades, state:'ready', time:0, health:5, shield:0, kills:0,
-    gems:0, need:3, fast:0, extra:0, clock:0, spawn:650, sequence:0,
+    gems:0, scoring, points:0, need:3, fast:0, extra:0, clock:0, spawn:650, sequence:0,
     x:360,y:200, facing:1,moving:false,enemies:[],drops:[],bursts:[]};
   for(const [x,y,k] of [[238,152,0],[498,252,1],[550,88,2],[115,282,1],[345,350,0],[362,52,2]])
     s.enemies.push({x,y,k});
@@ -23,7 +23,7 @@ function collect(s){
   if(!s.upgrades||s.state!=='running')return;
   s.drops=s.drops.filter(gem=>{
     const dx=s.x-gem.x,dy=s.y-gem.y,d=Math.hypot(dx,dy);
-    if(d<=31){s.gems++;return false}
+    if(d<=31){s.gems++;if(s.scoring)s.points++;return false}
     if(d<88){gem.x+=dx/d*8;gem.y+=dy/d*8}
     return true;
   });
@@ -99,7 +99,23 @@ function pauseTrial(choice){
   step(s,1,0);
   return {frozen,resumed:resumed&&s.state==='running'&&s.time===before+STEP};
 }
-if(typeof module!=='undefined')module.exports={makeRun,step,attack,improve,experiment,pauseTrial,targets,interval,STEP,LIMIT};
+// Drive the worked example with the same pickup and spending logic as the final game.
+function scoreTrial(choice){
+  const s=makeRun(true,true);
+  const values=()=>[s.gems,s.points];
+  s.state='running';
+  function pickup(){
+    s.drops.push({x:s.x,y:s.y});
+    step(s);
+  }
+  pickup();pickup();pickup();
+  const before=values();
+  improve(s,choice);
+  const spent=values();
+  pickup();
+  return [before,spent,values()];
+}
+if(typeof module!=='undefined')module.exports={scoreTrial,makeRun,step,attack,improve,experiment,pauseTrial,targets,interval,STEP,LIMIT};
 
 if(typeof document!=='undefined'){
   const circle=Math.PI*2;
@@ -209,16 +225,16 @@ if(typeof document!=='undefined'){
     }
   }
   const games=[];
-  function setup(id,upgrades){
+  function setup(id,upgrades,scoring=false){
     const box=el(id),q=selector=>box.querySelector(selector);
     const canvas=q('canvas'),c=canvas.getContext('2d');
     c.scale(2,2);
     const toggle=q('.toggle'),modal=q('.decision'),stats=q('.stats'),score=q('.score');
     const keys=new Set();
-    let s=makeRun(upgrades),drag=null,previous=0,rest=0,frame=0;
+    let s=makeRun(upgrades,scoring),drag=null,previous=0,rest=0,frame=0;
     function refresh(){
       draw(c,s);
-      score.textContent='♥ '+s.health+' / 5　'+((LIMIT-s.time)/1000).toFixed(1)+' s　'+'Besiegt '+s.kills+(upgrades?'　◆ '+s.gems+' / '+s.need:'');
+      score.textContent='♥ '+s.health+' / 5　'+((LIMIT-s.time)/1000).toFixed(1)+' s　'+'Besiegt '+s.kills+(upgrades?'　◆ '+s.gems+' / '+s.need:'')+(scoring?'　Punkte '+s.points:'');
       const picking=s.state==='choice';
       modal.hidden=!picking;
       toggle.disabled=picking;
@@ -256,7 +272,7 @@ if(typeof document!=='undefined'){
       refresh();canvas.focus({preventScroll:true});
       frame=requestAnimationFrame(tick);
     }
-    function start(){s=makeRun(upgrades);run()}
+    function start(){s=makeRun(upgrades,scoring);run()}
     toggle.onclick=()=>{
       if(s.state==='running')pause();
       else if(s.state==='paused')run();
@@ -289,7 +305,12 @@ if(typeof document!=='undefined'){
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
     games.push(pause);refresh();
   }
-  setup('basic',false);setup('enhanced',true);setup('final-grove',true);
+  setup('basic',false);setup('enhanced',true);setup('final-grove',true,true);
+  const sample=scoreTrial('fast');
+  document.querySelectorAll('.score-check tbody tr').forEach((row,i)=>{
+    row.cells[1].textContent=sample[i][0];
+    row.cells[2].textContent=sample[i][1];
+  });
   function compare(available){
     for(const b of document.querySelectorAll('[data-count]'))
       b.setAttribute('aria-pressed',String(+b.dataset.count===available));

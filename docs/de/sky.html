@@ -78,22 +78,39 @@
 </aside>
 <!-- /menu -->
 <div id="article" class="doc-body">
-<article class="focus essay" id="sky"><div class="intro"><div class="tag">04　Praxis</div><h1>Flappy Cat</h1><p>Sie möchten den Hintergrund eines Browserspiels ändern, das bisher keine Spezifikation hat. Die Katze soll sich per Klick weiterhin wie gewohnt durch die Hindernisse steuern lassen. Untersuchen Sie das Spiel und wählen Sie aus, welches Verhalten erhalten bleiben soll.</p>
+<article class="focus essay" id="sky"><div class="intro"><div class="tag">04　Praxis</div><h1>Flappy Cat</h1><p>Stellen Sie sich vor, Sie haben mit einer KI das Browserspiel Flappy Cat entwickelt. Ein Klick lässt die Katze aufsteigen. Fliegt sie durch eine Lücke zwischen zwei Hindernissen, gibt es einen Punkt. Nach mehreren Anpassungen sind Sie mit der Steuerung zufrieden. Welche Details Sie beibehalten wollten, steht allerdings verstreut in früheren Chats.</p><p>Führen wir jetzt Kimjang für dieses Spiel ein. Wir untersuchen anhand des Codes, wie das Spiel funktioniert, und halten in der Spezifikation fest, welches Verhalten erhalten bleiben soll. Dieses Vorgehen heißt <strong>Reverse Capture</strong>. Sie müssen das Spiel dafür nicht neu entwickeln.</p>
 </div>
 <section id="requirements" class="requirements">
 <div class="tag" lang="en">Requirements</div>
 <h2>Kimjang Skill installieren</h2>
-<p>Rufen Sie den <a href="installation.html#skills">Kimjang Skill</a> im Quellordner Ihres Spiels auf. Zum Prüfen der Spezifikation brauchen Sie <a href="installation.html#runtime">Node.js oder Python</a>. Sie können die Schritte auch mit den Spielen unten ausprobieren.</p>
+<p><a href="installation.html#skills">Installieren Sie den Kimjang Skill</a> und stellen Sie sicher, dass <a href="installation.html#runtime">Node.js oder Python</a> verfügbar ist. Öffnen Sie den Quellordner des Spiels in Codex oder Claude Code. Eine <code>project.yml</code> brauchen Sie dafür noch nicht.</p>
+<p>Sie können die Beispiele auf dieser Seite ohne Installation ausprobieren.</p>
 
 </section>
-<section data-index="0"><div class="tag">01　/　Reverse Capture · Review</div><h2>Spielen Sie zuerst das Original</h2><p>Wie viele Punkte gibt es für jede durchflogene Lücke? Was passiert beim Neustart nach einem Zusammenstoß? Lassen Sie den Agenten beides prüfen.</p><div class="agent-prompt">
-<blockquote>Prüfe, wie Punktevergabe und Neustart in diesem Spiel funktionieren. Lass vorerst alle Dateien unverändert.</blockquote>
-</div>
-<p>Klicken Sie auf das Spiel oder drücken Sie die Taste „Play“. Nutzen Sie anschließend die Space-Taste, um zu fliegen. Stellen Sie sicher, dass Ihr nächster Versuch von vorne beginnt.</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Klicken oder Leertaste drücken, um zu fliegen."></canvas><div class="controls between"><button data-part="start" class="button">Start</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>Was wir gelernt haben:</b><br>Jede durchflogene Lücke bringt einen Punkt. Beim Neustart steht der Zähler wieder auf null. Eine Spezifikationsdatei gibt es noch nicht.</div></div>
-<p>Wählen Sie aus, was erhalten bleiben soll. Legen wir zunächst Punktevergabe und Neustart fest und sehen uns dann die Steuerung genauer an.</p></section><section data-index="1"><div class="tag">02　/　Reverse Capture · Score</div><h2>Was passiert bei einem Klick im Fallen?</h2><p>Beim Reverse Capture untersuchen Sie ein bestehendes Programm und wählen aus, welches Verhalten in die Spezifikation gehört. Einzelne Messwerte können Sie dabei offenlassen.</p><div class="agent-prompt">
-<blockquote>Halte fest, dass man ohne Installation oder Anmeldung spielen kann und nach einer Kollision die Runde endet und sofort neu gestartet werden kann. Halte fest, dass jede durchflogene Lücke einen Punkt bringt und der Punktestand beim Neustart auf null fällt. Prüfe, wie ein Klick im Fallen die Geschwindigkeit der Katze ändert. Nimm die Geschwindigkeit noch nicht in die Spezifikation auf.</blockquote>
-</div>
+<section data-index="0"><div class="tag">01　/　Reverse Capture</div>
+<h2>Erstellen wir die erste Spezifikation aus dem vorhandenen Code</h2><p>Bitten Sie die KI zunächst, das Spielziel und die wichtigsten Funktionen zu beschreiben. Dafür müssen Sie weder alte Chats durchsuchen noch alles erneut erklären.</p>
+<div class="agent-prompt"><blockquote>Ich möchte Kimjang für dieses Spiel nutzen. Lies den vorhandenen Code und erstelle im Projektstamm eine project.yml. Halte darin vorerst nur das Spielziel und die wichtigsten Funktionen fest. Berichte mir separat, wie Punktevergabe, Neustart und Flugsteuerung funktionieren. Lass den Spielcode unverändert.</blockquote></div>
+<div class="code"><div>project.yml · Draft</div><pre data-yaml id="sky-draft">project: Flappy Cat
+desc: >
+  A single-player game for short sessions in a desktop
+  browser. Guide a flying cat through gaps and pass
+  as many gates as possible before crashing.
+features:
+  - name: Score
+  - name: Lift</pre></div>
+<p>Die erste Fassung von <code>project.yml</code> nennt die Punktevergabe und die Flugsteuerung. Jetzt entscheiden wir, was davon in der nächsten Version genauso funktionieren soll.</p></section>
 
+<section data-index="1"><div class="tag">02　/　Capture Review</div>
+<h2>Was soll sich weiterhin so verhalten wie im Original?</h2><p>Sehen wir uns an, was die KI im Original festgestellt hat. Mit der Punktevergabe und dem Neustart sind wir zufrieden. Wie hoch die Katze mit einem Klick steigen soll, möchten wir erst nach einem Vergleich entscheiden.</p>
+<table class="course-map observations">
+<thead><tr><th>Verhalten im Original</th><th>Entscheidung für die erste Spezifikation</th></tr></thead>
+<tbody>
+<tr><td>Jeder Durchflug durch eine Lücke bringt einen Punkt.</td><td>Als Regel festhalten.</td></tr>
+<tr><td>Ein Zusammenstoß beendet die Runde. Die nächste beginnt mit 0 Punkten.</td><td>Als Regel festhalten.</td></tr>
+<tr><td>Auch im Sinkflug steigt die Katze nach einem Klick sofort mit 224 Einheiten pro Sekunde auf.</td><td>Erst zwei Geschwindigkeiten vergleichen.</td></tr>
+<tr><td>Im Hintergrund ist ein blauer Himmel zu sehen.</td><td>Den Hintergrund je nach Version wählen.</td></tr>
+</tbody></table>
+<div class="agent-prompt"><blockquote>Halte in project.yml fest, dass man ohne Installation und Anmeldung spielen kann. Ergänze die Regeln für Punkte, Zusammenstöße und Neustarts. Nimm als Beispiel drei Durchflüge mit insgesamt drei Punkten auf. Lass Steiggeschwindigkeit und Hintergrundfarbe vorerst offen.</blockquote></div>
 <div class="code" id="first-spec"><div>project.yml · Anfangsspezifikation<button data-copy>Kopieren</button></div><pre id="base">project: Flappy Cat
 desc: &gt;
   A single-player game for short sessions in a desktop
@@ -112,8 +129,10 @@ features:
         expected: 3
   - name: Lift
     desc: Click the game or press Space to lift the cat.</pre></div>
-<p>Selbst wenn die Katze mit 100 Einheiten pro Sekunde fällt, steigt sie im Original nach einem Klick sofort mit 224 Einheiten pro Sekunde. Der Bildschirm ist 380 Einheiten hoch.</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Klicken oder Leertaste drücken, um zu fliegen."></canvas><div class="controls between"><button data-part="start" class="button">Start</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>Was wir gelernt haben:</b><br>Eine stärkere Lift-Funktion erfordert weniger Anstiege – allerdings wird es schwieriger, bis zu den niedrigsten Punkten zu gelangen. Versuchen wir es beides, bevor wir eine Entscheidung treffen.</div></div></section><section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>Vergleichen Sie die ursprüngliche Steuerung mit einer Variante</h2><p>Sollen die 224 bleiben? Spielen Sie dieselbe Strecke abwechselnd mit der ursprünglichen und einer geringeren Steiggeschwindigkeit.</p><div class="agent-prompt">
-<blockquote>Lass das Original unverändert. Ändere auf derselben Strecke nur die Steiggeschwindigkeit direkt nach dem Klick. Ich möchte A mit 165 Einheiten pro Sekunde und B mit den ursprünglichen 224 vergleichen.</blockquote>
+<p>Spielen Sie nun das Original und vergleichen Sie es mit der Spezifikation. Klicken Sie ins Spielfeld oder drücken Sie die Leertaste, damit die Katze aufsteigt.</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Klicken oder Leertaste drücken, um zu fliegen."></canvas><div class="controls between"><button data-part="start" class="button">Start</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>Was wir gelernt haben:</b><br>Drei Durchflüge bringen 3 Punkte. Nach einem Zusammenstoß startet die nächste Runde mit 0 Punkten. Beides muss in den neuen Versionen genauso funktionieren.</div></div>
+<p>Die KI erstellt neue Versionen jetzt auf Grundlage von <code>project.yml</code>. So können wir die noch offene Steiggeschwindigkeit variieren und die Punkteregeln beibehalten.</p></section>
+<section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>Vergleichen Sie die ursprüngliche Steuerung mit einer Variante</h2><p>Steigt die Katze mit einem Klick höher, müssen Sie seltener klicken. Dafür kann es schwieriger werden, tief liegende Lücken zu treffen. Vergleichen wir zwei Geschwindigkeiten auf der ursprünglichen Strecke.</p><div class="agent-prompt">
+<blockquote>Erstelle auf Basis von project.yml zwei Versionen in outputs/ und lass das Original unverändert. Verwende dieselbe Strecke und ändere nur die Steiggeschwindigkeit direkt nach einem Klick. Nimm für A 165 Einheiten pro Sekunde und für B die ursprünglichen 224. Prüfe in beiden Versionen die Regeln für Punktevergabe und Neustart.</blockquote>
 </div>
 
 <p>Beide Spiele verwenden eine Höhe von 380 Einheiten. Wie viele Taps sind nötig, um eine hohe Lücke zu überwinden? Welche Version ist es einfacher, durch eine niedrige Lücke zu navigieren? Wenn eines der Spiele gestartet wird, wird das andere unterbrochen.</p><div class="studio pair"><div class="build surface" data-variant="0"><h4>A · 165 Einheiten/s</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Klicken oder Leertaste drücken, um zu fliegen."></canvas><div class="controls between"><button data-part="start" class="button">Start</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="build surface" data-variant="1"><h4>B · 224 Einheiten/s</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Klicken oder Leertaste drücken, um zu fliegen."></canvas><div class="controls between"><button data-part="start" class="button">Start</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div></div><div class="review"><b>Was wir gelernt haben:</b><br>In beiden Versionen ändert sich der Fallwinkel sofort, wenn man auf einen Knopf drückt. Ist eine einzige Zahl ausreichend, um diesen Effekt wiederzugeben?</div></section><section data-index="3"><div class="tag">04　/　Capture · Spezifikation aktualisieren</div><h2>Erfassen Sie die Geschwindigkeit sofort nach dem Auflegen des Taps.</h2>
@@ -146,17 +165,17 @@ features:
 <div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>Kopieren</button></div><pre id="updated"></pre></div></section>
 <section class="finish" id="result">
 <div class="tag">05　/　Fertige Version</div>
-<h2>Wie viele Tore schaffst du?</h2>
+<h2>Ändern wir den Hintergrund und halten uns dabei an die Spezifikation</h2>
 <div class="agent-prompt"><blockquote>Behalte das Original und erstelle eine neue Version mit einem Sonnenuntergang im Hintergrund. Prüfe erneut die Punktevergabe, den Neustart und die von mir gewählten Flugregeln aus der Spezifikation.</blockquote></div>
 <div class="result-app cat-console" id="final-flight">
 <div class="result-bar"><strong>Flappy Cat</strong><output class="result-setting" id="result-setting" data-a="A · 165 Einheiten/s" data-b="B · 224 Einheiten/s" data-trial="Zum Ausprobieren"></output></div>
 <canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Klicken oder Leertaste drücken, um zu fliegen."></canvas><div class="controls between"><button data-part="start" class="button">Start</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div>
 
 <dl class="recap">
-<div><dt>Erste Anfrage</dt><dd>Prüfe, wie Punktevergabe und Neustart in diesem Spiel funktionieren. Lass vorerst alle Dateien unverändert.</dd></div>
+<div><dt>Erste Anfrage</dt><dd>Ich möchte Kimjang für dieses Spiel nutzen. Lies den vorhandenen Code und erstelle im Projektstamm eine project.yml. Halte darin vorerst nur das Spielziel und die wichtigsten Funktionen fest. Berichte mir separat, wie Punktevergabe, Neustart und Flugsteuerung funktionieren. Lass den Spielcode unverändert.</dd></div>
 <div><dt>Ergebnis</dt><dd><span id="flight-now" data-done="Die Durchflüge sind unterschiedlich hoch. Egal wie schnell die Katze fällt, ein Klick setzt ihre Steiggeschwindigkeit auf {speed} Einheiten pro Sekunde." data-later="Die Entscheidung ist noch offen. Du kannst diese Einstellung weiter ausprobieren. In der Spezifikation stehen nur gemeinsame Anforderungen."></span></dd></div>
 </dl>
-<p class="takeaway">Die ausgewählten Verhaltensweisen stehen jetzt in der Spezifikation. So kann ein anderer Agent die Steuerung unter denselben Fallbedingungen prüfen. Der Sonnenuntergang gilt nur für diese Version.</p>
+<p class="takeaway">In <code>project.yml</code> steht jetzt, welche Eigenschaften des Originals erhalten bleiben sollen. Damit können Sie die Entwicklung auch in einem neuen Chat fortsetzen. Der Sonnenuntergang gilt nur für diese Version.</p>
 </section>
 </article>
 <!-- pager -->

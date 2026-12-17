@@ -804,20 +804,20 @@
     "text": "Beginnen Sie mit Projekt 01 oder steigen Sie direkt bei Ihrem aktuellen Problem ein. Die Nummern geben eine Lernreihenfolge vor. Das Level einer Funktion zeigt, wie ausgereift ihre Spezifikation ist."
   },
   "examples10": {
-    "source": "fce8e4d3ee345198",
-    "text": "Bleiben erledigte Aufgaben an ihrem Platz oder rücken sie ans Ende? Eine einzige Sortierregel entscheidet, welche Version den Test besteht."
+    "source": "56d63a9c94407850",
+    "text": "Muss ich alle Anforderungen von Anfang an festlegen?"
   },
   "examples11": {
-    "source": "d9602536a50b1fd7",
-    "text": "Wie ändert sich die Geschwindigkeit der Katze, wenn Sie im Flug klicken? Untersuchen Sie das Spiel und halten Sie fest, wie sich die Steuerung auch künftig verhalten soll."
+    "source": "ace0bdfedbf6ac66",
+    "text": "Kann ich Kimjang auch in einem bestehenden Projekt einsetzen?"
   },
   "examples12": {
-    "source": "3aa55c8925eb6cbd",
-    "text": "Zeichnen Sie eine Linie und klicken Sie auf „Rückgängig“. Wie viele Felder sollen ihre ursprüngliche Farbe wieder annehmen? Halten Sie die Schritte und das erwartete Ergebnis als Testfall fest."
+    "source": "bda6aca69c11e887",
+    "text": "Wie prüfe ich, ob die KI meine Vorstellungen richtig umgesetzt hat?"
   },
   "examples13": {
-    "source": "456865dc96fe373c",
-    "text": "Wenn die Regeln für Überleben und Verbesserungen umfangreicher werden, legen Sie sie in getrennten Dateien ab. Prüfen Sie, ob das Spiel weiterhin unter denselben Bedingungen pausiert."
+    "source": "d931bf80b9b26860",
+    "text": "Wie behalte ich den Überblick über die Spezifikation, wenn das Projekt wächst?"
   },
   "examples14": {
     "source": "63336f1f3f5afdd7",
@@ -836,8 +836,8 @@
     "text": "04　Praxis"
   },
   "examples18": {
-    "source": "bce4c8d136979b8d",
-    "text": "Spiel untersuchen →"
+    "source": "796d681e99e31c68",
+    "text": "Vom Spiel zur ersten Spezifikation →"
   },
   "examples19": {
     "source": "35fc66f005a691bd",
@@ -1016,56 +1016,52 @@
     "text": "Flappy Cat. Klicken oder Leertaste drücken, um zu fliegen."
   },
   "sky03": {
-    "source": "2b067054ffb6268e",
-    "text": "Sie möchten den Hintergrund eines Browserspiels ändern, das bisher keine Spezifikation hat. Die Katze soll sich per Klick weiterhin wie gewohnt durch die Hindernisse steuern lassen. Untersuchen Sie das Spiel und wählen Sie aus, welches Verhalten erhalten bleiben soll."
+    "source": "e0900f2fad5fc1d9",
+    "text": "Stellen Sie sich vor, Sie haben mit einer KI das Browserspiel Flappy Cat entwickelt. Ein Klick lässt die Katze aufsteigen. Fliegt sie durch eine Lücke zwischen zwei Hindernissen, gibt es einen Punkt. Nach mehreren Anpassungen sind Sie mit der Steuerung zufrieden. Welche Details Sie beibehalten wollten, steht allerdings verstreut in früheren Chats."
   },
   "sky04": {
-    "source": "e9fba00f30a0403b",
-    "text": "Spielen Sie zuerst das Original"
+    "source": "15ce5c9eb4508ef1",
+    "text": "Erstellen wir die erste Spezifikation aus dem vorhandenen Code"
   },
   "sky05": {
-    "source": "eb9718ab1dd020a7",
-    "text": "Wie viele Punkte gibt es für jede durchflogene Lücke? Was passiert beim Neustart nach einem Zusammenstoß? Lassen Sie den Agenten beides prüfen."
+    "source": "48d91128df81c7b6",
+    "text": "Bitten Sie die KI zunächst, das Spielziel und die wichtigsten Funktionen zu beschreiben. Dafür müssen Sie weder alte Chats durchsuchen noch alles erneut erklären."
   },
   "sky06": {
-    "source": "02acdf459bad258d",
-    "text": "Prüfe, wie Punktevergabe und Neustart in diesem Spiel funktionieren. Lass vorerst alle Dateien unverändert."
+    "source": "1239d62a18199004",
+    "text": "Ich möchte Kimjang für dieses Spiel nutzen. Lies den vorhandenen Code und erstelle im Projektstamm eine project.yml. Halte darin vorerst nur das Spielziel und die wichtigsten Funktionen fest. Berichte mir separat, wie Punktevergabe, Neustart und Flugsteuerung funktionieren. Lass den Spielcode unverändert."
   },
   "sky07": {
-    "source": "3240448629284e4a",
-    "text": "Klicken Sie auf das Spiel oder drücken Sie die Taste „Play“. Nutzen Sie anschließend die Space-Taste, um zu fliegen. Stellen Sie sicher, dass Ihr nächster Versuch von vorne beginnt."
+    "source": "85cb02368334864e",
+    "text": "Spielen Sie nun das Original und vergleichen Sie es mit der Spezifikation. Klicken Sie ins Spielfeld oder drücken Sie die Leertaste, damit die Katze aufsteigt."
   },
   "sky08": {
-    "source": "fc579d8fa4089ec3",
-    "text": "Wählen Sie aus, was erhalten bleiben soll. Legen wir zunächst Punktevergabe und Neustart fest und sehen uns dann die Steuerung genauer an."
+    "source": "cfc11e15347d2091",
+    "text": "Die KI erstellt neue Versionen jetzt auf Grundlage von <code>project.yml</code>. So können wir die noch offene Steiggeschwindigkeit variieren und die Punkteregeln beibehalten."
   },
   "sky09": {
-    "source": "ab34d4034103b7eb",
-    "text": "Was passiert bei einem Klick im Fallen?"
+    "source": "fa6e37c6f86fe28d",
+    "text": "Was soll sich weiterhin so verhalten wie im Original?"
   },
   "sky10": {
-    "source": "9d58c0c47fc46dc7",
-    "text": "Beim Reverse Capture untersuchen Sie ein bestehendes Programm und wählen aus, welches Verhalten in die Spezifikation gehört. Einzelne Messwerte können Sie dabei offenlassen."
+    "source": "f7127800df60864a",
+    "text": "Sehen wir uns an, was die KI im Original festgestellt hat. Mit der Punktevergabe und dem Neustart sind wir zufrieden. Wie hoch die Katze mit einem Klick steigen soll, möchten wir erst nach einem Vergleich entscheiden."
   },
   "sky11": {
-    "source": "e031007e6a6e7f79",
-    "text": "Halte fest, dass man ohne Installation oder Anmeldung spielen kann und nach einer Kollision die Runde endet und sofort neu gestartet werden kann. Halte fest, dass jede durchflogene Lücke einen Punkt bringt und der Punktestand beim Neustart auf null fällt. Prüfe, wie ein Klick im Fallen die Geschwindigkeit der Katze ändert. Nimm die Geschwindigkeit noch nicht in die Spezifikation auf."
-  },
-  "sky12": {
-    "source": "352ff3760723108d",
-    "text": "Selbst wenn die Katze mit 100 Einheiten pro Sekunde fällt, steigt sie im Original nach einem Klick sofort mit 224 Einheiten pro Sekunde. Der Bildschirm ist 380 Einheiten hoch."
+    "source": "6e271c54eb3f7fad",
+    "text": "Halte in project.yml fest, dass man ohne Installation und Anmeldung spielen kann. Ergänze die Regeln für Punkte, Zusammenstöße und Neustarts. Nimm als Beispiel drei Durchflüge mit insgesamt drei Punkten auf. Lass Steiggeschwindigkeit und Hintergrundfarbe vorerst offen."
   },
   "sky13": {
     "source": "f6cb58e9d69ab83f",
     "text": "Vergleichen Sie die ursprüngliche Steuerung mit einer Variante"
   },
   "sky14": {
-    "source": "44e4cc5f323e5cb6",
-    "text": "Sollen die 224 bleiben? Spielen Sie dieselbe Strecke abwechselnd mit der ursprünglichen und einer geringeren Steiggeschwindigkeit."
+    "source": "2a905e42c7df8359",
+    "text": "Steigt die Katze mit einem Klick höher, müssen Sie seltener klicken. Dafür kann es schwieriger werden, tief liegende Lücken zu treffen. Vergleichen wir zwei Geschwindigkeiten auf der ursprünglichen Strecke."
   },
   "sky15": {
-    "source": "6f86380de6e1fcdc",
-    "text": "Lass das Original unverändert. Ändere auf derselben Strecke nur die Steiggeschwindigkeit direkt nach dem Klick. Ich möchte A mit 165 Einheiten pro Sekunde und B mit den ursprünglichen 224 vergleichen."
+    "source": "d9b3901312595c10",
+    "text": "Erstelle auf Basis von project.yml zwei Versionen in outputs/ und lass das Original unverändert. Verwende dieselbe Strecke und ändere nur die Steiggeschwindigkeit direkt nach einem Klick. Nimm für A 165 Einheiten pro Sekunde und für B die ursprünglichen 224. Prüfe in beiden Versionen die Regeln für Punktevergabe und Neustart."
   },
   "sky16": {
     "source": "dc4f6646384b57d9",
@@ -1120,12 +1116,8 @@
     "text": "Was wir gelernt haben:"
   },
   "sky29": {
-    "source": "ae353912cd181a4b",
-    "text": "Jede durchflogene Lücke bringt einen Punkt. Beim Neustart steht der Zähler wieder auf null. Eine Spezifikationsdatei gibt es noch nicht."
-  },
-  "sky30": {
-    "source": "7695f2f2c02f674c",
-    "text": "Eine stärkere Lift-Funktion erfordert weniger Anstiege – allerdings wird es schwieriger, bis zu den niedrigsten Punkten zu gelangen. Versuchen wir es beides, bevor wir eine Entscheidung treffen."
+    "source": "e0d401a1da9715c5",
+    "text": "Drei Durchflüge bringen 3 Punkte. Nach einem Zusammenstoß startet die nächste Runde mit 0 Punkten. Beides muss in den neuen Versionen genauso funktionieren."
   },
   "sky31": {
     "source": "012915d1d6c6bc63",
@@ -1304,8 +1296,8 @@
     "text": "Verwenden Sie die Pfeiltasten oder WASD, um zu bewegen und Space, um zu pausen."
   },
   "grove05": {
-    "source": "37ad6d77b0697b3d",
-    "text": "Führe den Sprössling für 30 Sekunden an der Stelle vorbei, an der sich die Schatten befinden. Wenn du beim zweiten Versuch länger durchhältst, hast du vielleicht eine bessere Angriffsmethode gewählt – oder du bist einfach besser darin, Ausweichmanöver zu machen. Spiel erst einmal aus, bevor du die Wirkung jedes Angriffs untersuchst."
+    "source": "e36243c5d8a0f269",
+    "text": "Entwickeln wir ein Spiel, in dem Sie einen Keimling mit den Pfeiltasten steuern und 30 Sekunden überleben müssen. Für den Anfang genügen Bewegung und automatische Angriffe. Sobald wir Edelsteine und Verbesserungen für die Angriffe hinzufügen, wird die Spezifikation in unserer Datei immer länger. Schauen wir uns an, wann und wie wir sie aufteilen können."
   },
   "grove06": {
     "source": "5d7c053199c39f9b",
@@ -1468,8 +1460,8 @@
     "text": "04　/　Capture & Verify · Aufzeichnen und Testen"
   },
   "grove46": {
-    "source": "66840cdf703abc2b",
-    "text": "project.yml · Upgrades und Pause-Bedienungen"
+    "source": "22a5ac043d9db742",
+    "text": "project.yml · Die vier bisher festgelegten Funktionen"
   },
   "outputs01": {
     "source": "2f4e4e4b8ea100fb",
@@ -2788,8 +2780,8 @@
     "text": "02　Grundlagen"
   },
   "pomoSummary": {
-    "source": "4e0188da2bad9104",
-    "text": "Du hast die Fokuszeit auf 50 Minuten verlängert, aber ein Timer startet noch bei 25. Vergleiche beide Versionen in einem neuen Chat und entscheide, was sich ändern soll."
+    "source": "5e5c04b866e4326f",
+    "text": "Wie verbessere ich eine Version, ohne die anderen zu verändern?"
   },
   "pomoLink": {
     "source": "78414936dbef4e6c",
@@ -2932,16 +2924,16 @@
     "text": "Wenn die Liste für dich passt, kannst du hier aufhören. Brauchst du später Fristen, machst du einfach weiter. Die KI findet deine bisherigen Entscheidungen in der Spezifikation."
   },
   "endSkyTitle": {
-    "source": "e676583b956132d3",
-    "text": "Wie viele Tore schaffst du?"
+    "source": "38abe0f6548e5034",
+    "text": "Ändern wir den Hintergrund und halten uns dabei an die Spezifikation"
   },
   "endSkyNow": {
     "source": "0935325561d08e61",
     "text": "Die Durchflüge sind unterschiedlich hoch. Egal wie schnell die Katze fällt, ein Klick setzt ihre Steiggeschwindigkeit auf {speed} Einheiten pro Sekunde."
   },
   "endSky": {
-    "source": "b7c2b4ca78398799",
-    "text": "Die ausgewählten Verhaltensweisen stehen jetzt in der Spezifikation. So kann ein anderer Agent die Steuerung unter denselben Fallbedingungen prüfen. Der Sonnenuntergang gilt nur für diese Version."
+    "source": "01e73e404e46a654",
+    "text": "In <code>project.yml</code> steht jetzt, welche Eigenschaften des Originals erhalten bleiben sollen. Damit können Sie die Entwicklung auch in einem neuen Chat fortsetzen. Der Sonnenuntergang gilt nur für diese Version."
   },
   "endPaintTitle": {
     "source": "963f2de8ce273b7d",
@@ -2964,16 +2956,16 @@
     "text": "Das Bild zeigt das fertige Symbol. Mit den Arbeitsschritten und erwarteten Farben in der Spezifikation kannst du auch eine neue Undo-Implementierung prüfen."
   },
   "endGroveTitle": {
-    "source": "3ca9a6458cce5ad4",
-    "text": "Überlebe 30 Sekunden mit beiden Verbesserungen zur Wahl"
+    "source": "633e052badbafd1a",
+    "text": "Wie viele Punkte schaffen Sie in 30 Sekunden?"
   },
   "endGroveNow": {
-    "source": "0de57455132d02bb",
-    "text": "Triff mehrere Gegner auf einmal oder greife schneller an, wenn sie einzeln kommen. Gegner und Uhr stehen während der Auswahl still."
+    "source": "af26d8d90607aac8",
+    "text": "Jeder eingesammelte Edelstein bringt einen Punkt. Während Sie eine Verbesserung wählen, pausiert das Spiel. Ihre Punkte bleiben erhalten, wenn Sie Edelsteine ausgeben."
   },
   "endGrove": {
-    "source": "1285fb2f24f85034",
-    "text": "Das Spiel pausiert weiterhin, während Sie eine Verbesserung auswählen. Auch wenn Sie mit einem anderen Agenten weiterarbeiten, wissen Sie, wo die Regel steht und wie Sie sie testen können."
+    "source": "2c1d8c3f326ba11a",
+    "text": "Am Anfang genügte eine einzige Datei. Als die Spezifikation länger wurde, haben wir sie nach Funktionen aufgeteilt. Für die Punktevergabe mussten wir dann nur den Teil zu den Edelsteinen anpassen. Die bisherigen Spielregeln gelten weiterhin."
   },
   "endTimeBefore": {
     "source": "b34fc05c93020310",
@@ -3064,20 +3056,20 @@
     "text": "Warum funktioniert „Rückgängig“ trotz bestandener Spezifikationsprüfung nicht?"
   },
   "cq4": {
-    "source": "3d574e2a16e3ac67",
-    "text": "Wie ermittle ich die Regeln eines vorhandenen Spiels ohne Spezifikation?"
+    "source": "07aa3414737c4e6b",
+    "text": "Wie behalte ich die vertraute Steuerung in der nächsten Version bei?"
   },
   "cq5": {
     "source": "6bd84f26b2d6e208",
     "text": "Wie übernehme ich aus drei Versionen jeweils eine Funktion?"
   },
   "cq6": {
-    "source": "1aa81f4d66bc01e1",
-    "text": "Wann sollte ich die Spezifikation auf mehrere Dateien aufteilen?"
+    "source": "94e2184e7b0b65c2",
+    "text": "Welche Regeln ändern sich, wenn Edelsteine Punkte bringen?"
   },
   "skySetup": {
-    "source": "196daf334cd130fc",
-    "text": "Rufen Sie den <a href=\"installation.html#skills\">Kimjang Skill</a> im Quellordner Ihres Spiels auf. Zum Prüfen der Spezifikation brauchen Sie <a href=\"installation.html#runtime\">Node.js oder Python</a>. Sie können die Schritte auch mit den Spielen unten ausprobieren."
+    "source": "1d97ad001453a3e6",
+    "text": "<a href=\"installation.html#skills\">Installieren Sie den Kimjang Skill</a> und stellen Sie sicher, dass <a href=\"installation.html#runtime\">Node.js oder Python</a> verfügbar ist. Öffnen Sie den Quellordner des Spiels in Codex oder Claude Code. Eine <code>project.yml</code> brauchen Sie dafür noch nicht."
   },
   "skyRebuild": {
     "source": "a98ff5eaf093570b",
@@ -3140,8 +3132,8 @@
     "text": "05　Fortgeschritten"
   },
   "brickDesc": {
-    "source": "7f782798b4ff1ae8",
-    "text": "Kombinieren Sie den Abprallwinkel aus A, den Multiball aus B und die Kombos aus C. Braucht jeder Ball seine eigene Kombo?"
+    "source": "cfbfa94347ff6bb2",
+    "text": "Kann ich meine Lieblingsfunktionen aus mehreren Versionen kombinieren?"
   },
   "brickLink": {
     "source": "940ab708fe0c0d26",
@@ -3268,12 +3260,12 @@
     "text": "Bälle im Spiel"
   },
   "groveSplit": {
-    "source": "cd62b8dd0fa886e2",
-    "text": "Wo finden Sie die Regeln für Verbesserungen?"
+    "source": "385eb083cfcb7c79",
+    "text": "Teilen wir die gewachsene Spezifikation nach Funktionen auf"
   },
   "groveWhy": {
-    "source": "9f33939d750fd798",
-    "text": "Anfangs ging es nur darum, 30 Sekunden zu überleben. Inzwischen gibt es auch Regeln zum Sammeln von Edelsteinen und zur Pause während der Auswahl. Mit einer eigenen Datei können Sie Verbesserungen ändern, ohne die Überlebenszeit anzutasten."
+    "source": "eaaae2d7e2a98971",
+    "text": "Anfangs genügten wenige Zeilen. Mittlerweile enthält <code>project.yml</code> acht Regeln und neun Szenarien für vier Funktionen rund um das Überleben, das Sammeln von Edelsteinen, die Verbesserung der Angriffe und die Spielpause. Selbst für eine kleine Änderung beim Einsammeln müssen wir jedes Mal die passende Stelle in der langen Datei suchen."
   },
   "groveRequest": {
     "source": "28fc206571dc996f",
@@ -3292,11 +3284,103 @@
     "text": "Zwei Sekunden Pause erneut prüfen"
   },
   "groveResume": {
-    "source": "0b9ec59e16e55222",
-    "text": "Fragen Sie in einem neuen Chat „Ich möchte eine dritte Verbesserung hinzufügen. Welche Regeln muss ich beachten?“ Findet der Agent die Bedingungen für Pause und Fortsetzung in <code>specs/pause.yml</code>, können Sie weiterentwickeln."
+    "source": "3762380073db3f6d",
+    "text": "Vergeben wir in einem neuen Chat Punkte für Edelsteine"
   },
   "groveDiff": {
     "source": "091495c701351eeb",
     "text": "Vergleich der Spezifikationen"
+  },
+  "skyAdopt": {
+    "source": "b58abaa6891cc439",
+    "text": "Führen wir jetzt Kimjang für dieses Spiel ein. Wir untersuchen anhand des Codes, wie das Spiel funktioniert, und halten in der Spezifikation fest, welches Verhalten erhalten bleiben soll. Dieses Vorgehen heißt <strong>Reverse Capture</strong>. Sie müssen das Spiel dafür nicht neu entwickeln."
+  },
+  "skyDraft": {
+    "source": "6cc752351c4a1ada",
+    "text": "Die erste Fassung von <code>project.yml</code> nennt die Punktevergabe und die Flugsteuerung. Jetzt entscheiden wir, was davon in der nächsten Version genauso funktionieren soll."
+  },
+  "skyObserved": {
+    "source": "27fb55b189dd8eec",
+    "text": "Verhalten im Original"
+  },
+  "skyPlan": {
+    "source": "9c129bcf59ed1822",
+    "text": "Entscheidung für die erste Spezifikation"
+  },
+  "skyScore": {
+    "source": "8aa4e304f2404d32",
+    "text": "Jeder Durchflug durch eine Lücke bringt einen Punkt."
+  },
+  "skyRetry": {
+    "source": "81758e12eb876fb9",
+    "text": "Ein Zusammenstoß beendet die Runde. Die nächste beginnt mit 0 Punkten."
+  },
+  "skyLift": {
+    "source": "bd6dbfa77303cd9d",
+    "text": "Auch im Sinkflug steigt die Katze nach einem Klick sofort mit 224 Einheiten pro Sekunde auf."
+  },
+  "skyTheme": {
+    "source": "83fe73d9873c9d15",
+    "text": "Im Hintergrund ist ein blauer Himmel zu sehen."
+  },
+  "skyKeep": {
+    "source": "a1f41e0a1ad2c210",
+    "text": "Als Regel festhalten."
+  },
+  "skyWait": {
+    "source": "0bc3ce582f497fe0",
+    "text": "Erst zwei Geschwindigkeiten vergleichen."
+  },
+  "skySkip": {
+    "source": "e15ac5bcf0344114",
+    "text": "Den Hintergrund je nach Version wählen."
+  },
+  "groveOrganize": {
+    "source": "fabe7e25a9b57fde",
+    "text": "Ebenso wie längeren Code können wir auch eine Spezifikation nach Funktionen auf mehrere Dateien verteilen. Diesmal ändern wir nur die Dateistruktur. Anforderungen und Spielverhalten bleiben gleich."
+  },
+  "groveBefore": {
+    "source": "d5817ebb8f7ac19d",
+    "text": "Vor der Aufteilung"
+  },
+  "groveAfter": {
+    "source": "c5371a33589b4cd6",
+    "text": "Nach der Aufteilung"
+  },
+  "groveReason": {
+    "source": "972a2f58c6f36521",
+    "text": "Wenn Sie eine Verbesserung kaufen, sinkt Ihr Vorrat an Edelsteinen. Damit Sie trotzdem sehen, wie viele Sie in der Runde insgesamt gesammelt haben, zählen wir die Punkte getrennt von den verfügbaren Edelsteinen."
+  },
+  "groveScoreAsk": {
+    "source": "b6b5bd9cf66c1287",
+    "text": "Lies project.yml und die Dateien in specs/. Vergib für jeden eingesammelten Edelstein einen Punkt. Wenn ich Edelsteine für eine Verbesserung ausgebe, soll mein Punktestand gleich bleiben. Prüfe noch einmal die Voraussetzungen für Verbesserungen und das Pausenverhalten."
+  },
+  "groveScope": {
+    "source": "ddc51d98f31d0898",
+    "text": "In der Spezifikation ändert sich nur <code>specs/gems.yml</code>. Im Spielcode ergänzen wir die Berechnung und Anzeige des Punktestands. Wie viele Edelsteine eine Verbesserung kostet und wann das Spiel pausiert, bleibt gleich."
+  },
+  "groveTry": {
+    "source": "79ae7eaf9bd2a074",
+    "text": "Sammeln Sie 3 Edelsteine für 3 Punkte. Nach der Wahl einer Verbesserung haben Sie 0 Edelsteine und weiterhin 3 Punkte. Was passiert, wenn Sie den nächsten Edelstein einsammeln?"
+  },
+  "grovePoints": {
+    "source": "276516218c1cd127",
+    "text": "Punkte"
+  },
+  "groveBalance": {
+    "source": "3bf006661c5bdfff",
+    "text": "Edelsteine"
+  },
+  "groveSpent": {
+    "source": "3bc570469f0fdced",
+    "text": "Nach dem Kauf"
+  },
+  "groveNext": {
+    "source": "4e9721f31f356cbd",
+    "text": "Nächster Edelstein"
+  },
+  "groveReady": {
+    "source": "150147f94c7c7361",
+    "text": "Vor der Auswahl"
   }
 }

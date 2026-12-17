@@ -4,9 +4,10 @@ rules:
   - Show each example as an interactive sequence with its own development process.
   - End every tutorial with a usable result that reflects the reader's choices. Compare the initial request with the outcome and explain what carries forward. Keep deferred decisions out of the shared spec.
   - Order the course by implementation and learning difficulty. Use today's tasks for Generate and Capture, Pomodoro Timer for Evolve and Snapshot comparison, Pixel Paint for a failing test and repair, Flappy Cat for Reverse Capture, Brick Breaker for Selective Merge and Sprout Guard for Specification Refactoring.
-  - Start Flappy Cat with a playable existing game without a specification. Separate observed behavior from confirmed rules before rebuilding it.
+  - Phrase each gallery card as a developer question so readers can select a tutorial by their situation.
+  - Start Flappy Cat by installing the Skill in an existing game project. Show the first project.yml draft before asking readers to play. Separate observations from confirmed requirements, then use the spec to build and compare new versions.
   - Combine paddle control, multiball and combos in a fourth Brick Breaker build. Let the reader resolve shared versus individual streaks and choose separately whether to capture the rule.
-  - Split the final survival game specification into feature files. Compare against the inline specification and rerun the pause test.
+  - Show how the survival game outgrows one project.yml. Split it by feature, compare against the inline specification and rerun the pause test. Add scoring in a fresh session by changing only the Gems specification and the game.
   - In the survival game, let players move while attacks fire automatically. Collecting enough gems pauses combat and the survival clock until the player chooses faster attacks or more simultaneous targets.
   - Compare both upgrades with the same time window and enemy availability in the advanced tutorial.
   - Add one learning objective per tutorial. Distinguish tutorial difficulty from the maturity of a specification. Keep each tutorial playable independently.
@@ -31,3 +32,7 @@ cases:
     given: The survival game has separate requirements for survival, gems, upgrades and pausing.
     when: The agent moves each feature to its own file.
     then: Both CLIs report an empty comparison. Combat and the timer still freeze during a choice and resume on selection.
+  - name: Keep earned points when spending gems
+    given: The player has picked up three gems in the final game.
+    when: The player takes either upgrade and collects another gem.
+    then: Spending three gems leaves three points. The next gem brings the balance to one gem and four points.

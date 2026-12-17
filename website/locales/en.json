@@ -804,20 +804,20 @@
     "text": "Start at 01 or jump to a problem you’re facing. The numbers suggest a learning order. A feature’s Level measures the maturity of its specification separately."
   },
   "examples10": {
-    "source": "fce8e4d3ee345198",
-    "text": "Should completed tasks stay put or move to the bottom? See how a single ordering rule changes which version passes."
+    "source": "56d63a9c94407850",
+    "text": "Do I need to decide on every requirement before I start?"
   },
   "examples11": {
-    "source": "d9602536a50b1fd7",
-    "text": "Tap while the cat is falling. Inspect the existing game and capture the controls you want to preserve in a new version."
+    "source": "ace0bdfedbf6ac66",
+    "text": "Can I adopt Kimjang in a project I’ve already built?"
   },
   "examples12": {
-    "source": "3aa55c8925eb6cbd",
-    "text": "Draw a line and press Undo. How many cells should return to their original color? Record the editing sequence and expected result as a case."
+    "source": "bda6aca69c11e887",
+    "text": "How can I check that the AI built what I had in mind?"
   },
   "examples13": {
-    "source": "456865dc96fe373c",
-    "text": "As survival and upgrade rules grow, move them into separate files. Check that the game still pauses under the same conditions."
+    "source": "d931bf80b9b26860",
+    "text": "How do I manage the spec as my project grows?"
   },
   "examples14": {
     "source": "63336f1f3f5afdd7",
@@ -836,8 +836,8 @@
     "text": "04　Applied"
   },
   "examples18": {
-    "source": "bce4c8d136979b8d",
-    "text": "Inspect the game →"
+    "source": "796d681e99e31c68",
+    "text": "Start a spec from an existing game →"
   },
   "examples19": {
     "source": "35fc66f005a691bd",
@@ -1016,56 +1016,52 @@
     "text": "Flappy Cat. Click or press Space to fly."
   },
   "sky03": {
-    "source": "2b067054ffb6268e",
-    "text": "You’ve inherited a browser game without a spec. A new backdrop would be nice, but players love the way the cat flies through the gates. Inspect the existing game and decide which behaviors the new version should keep."
+    "source": "e0900f2fad5fc1d9",
+    "text": "Imagine you’ve been building a browser game called Flappy Cat with an AI. Click to make the cat fly up and earn a point each time it clears a gate. After a few rounds of tuning, the controls feel right. But your decisions about what to keep are scattered across past conversations."
   },
   "sky04": {
-    "source": "e9fba00f30a0403b",
-    "text": "Play the original first"
+    "source": "15ce5c9eb4508ef1",
+    "text": "Create a first draft from the existing code"
   },
   "sky05": {
-    "source": "eb9718ab1dd020a7",
-    "text": "How many points do you earn per gate? What happens on retry after a crash? Ask the agent to check those same two events."
+    "source": "48d91128df81c7b6",
+    "text": "Ask the AI to identify the game’s purpose and main features. You can get started without reconstructing earlier conversations."
   },
   "sky06": {
-    "source": "02acdf459bad258d",
-    "text": "Check how scoring and retries work in this game. Leave all files unchanged for now."
+    "source": "1239d62a18199004",
+    "text": "I want to adopt Kimjang for this game. Read the code and create project.yml at the project root. Start with the goal and main features. Report what you find about scoring, retries and flight separately. Leave the game code untouched."
   },
   "sky07": {
-    "source": "3240448629284e4a",
-    "text": "Click the game or press Play, then use Space to fly. Check that your next attempt starts at zero."
+    "source": "85cb02368334864e",
+    "text": "Now try the original game and compare it with the spec. Click or press Space to lift the cat."
   },
   "sky08": {
-    "source": "fc579d8fa4089ec3",
-    "text": "Choose what should carry forward. Keep scoring and retries for now, then look more closely at the controls."
+    "source": "cfc11e15347d2091",
+    "text": "From here on, the AI uses <code>project.yml</code> to build new versions. We can vary the lift speed while keeping the scoring rules fixed."
   },
   "sky09": {
-    "source": "ab34d4034103b7eb",
-    "text": "What happens if you tap during a fall?"
+    "source": "fa6e37c6f86fe28d",
+    "text": "Which behaviors should stay the same?"
   },
   "sky10": {
-    "source": "9d58c0c47fc46dc7",
-    "text": "Reverse Capture starts with a working program. You inspect its behavior and choose what belongs in the spec. You can leave incidental values out."
+    "source": "f7127800df60864a",
+    "text": "Review what the AI observed in the original game. Say you’re happy with the scoring and retries, but you want to try different lift speeds before settling on one."
   },
   "sky11": {
-    "source": "e031007e6a6e7f79",
-    "text": "Record that you can play without installing anything or signing in, and retry immediately after a collision ends the run. Capture one point per gate and a reset to zero on retry. Check what a tap does to the falling cat’s speed. Leave the speed out of the spec for now."
-  },
-  "sky12": {
-    "source": "352ff3760723108d",
-    "text": "Even when the cat is falling at 100 units per second, a tap in the original sets its upward speed to 224. The screen is 380 units tall."
+    "source": "6e271c54eb3f7fad",
+    "text": "Add the rules for playing without installation or sign-in, scoring, collisions and retries to project.yml. Include an example where three gates earn three points. Leave lift speed and background color open."
   },
   "sky13": {
     "source": "f6cb58e9d69ab83f",
     "text": "Compare the original with one alternative"
   },
   "sky14": {
-    "source": "44e4cc5f323e5cb6",
-    "text": "Should we keep 224? Play the same course twice, changing only the upward speed."
+    "source": "2a905e42c7df8359",
+    "text": "A stronger lift takes fewer clicks but can make low gates harder to reach. Compare two speeds on the original course."
   },
   "sky15": {
-    "source": "6f86380de6e1fcdc",
-    "text": "Keep the original intact. On the same course, let me compare A at 165 units per second with B at the original 224. Change only the speed immediately after a tap."
+    "source": "d9b3901312595c10",
+    "text": "Use project.yml to build two versions in outputs/ and preserve the original. Use the same course and vary only the upward speed after a tap. Set A to 165 units per second and keep B at the original 224. Check scoring and retries in both."
   },
   "sky16": {
     "source": "dc4f6646384b57d9",
@@ -1120,12 +1116,8 @@
     "text": "What we learned"
   },
   "sky29": {
-    "source": "ae353912cd181a4b",
-    "text": "Each gate earns one point and a retry resets the score. There’s no specification file yet."
-  },
-  "sky30": {
-    "source": "7695f2f2c02f674c",
-    "text": "A stronger lift may take fewer taps but make it harder to reach a low gap. Let’s try both before choosing."
+    "source": "e0d401a1da9715c5",
+    "text": "Three gates earn three points. A retry after a collision starts at zero. Both results should hold in future builds."
   },
   "sky31": {
     "source": "012915d1d6c6bc63",
@@ -1304,8 +1296,8 @@
     "text": "Upgraded game. Use the arrow keys or WASD to move and Space to pause."
   },
   "grove05": {
-    "source": "37ad6d77b0697b3d",
-    "text": "Guide a sprout past the shadows for 30 seconds. If you last longer on your second run, did you pick a better attack or just get better at dodging? Play first, then isolate the effect of each attack."
+    "source": "e36243c5d8a0f269",
+    "text": "Use the arrow keys to help a sprout survive for 30 seconds. We’ll start with movement and automatic attacks. As we add gems and upgrades, the spec grows. Let’s see when it makes sense to split it into files and how to do it."
   },
   "grove06": {
     "source": "5d7c053199c39f9b",
@@ -1468,8 +1460,8 @@
     "text": "04　/　Capture & Verify · Record and test"
   },
   "grove46": {
-    "source": "66840cdf703abc2b",
-    "text": "project.yml · Upgrades and pause behavior"
+    "source": "22a5ac043d9db742",
+    "text": "project.yml · All four features so far"
   },
   "outputs01": {
     "source": "2f4e4e4b8ea100fb",
@@ -2788,8 +2780,8 @@
     "text": "02　Foundations"
   },
   "pomoSummary": {
-    "source": "4e0188da2bad9104",
-    "text": "You changed focus sessions to 50 minutes, but one timer still starts at 25. Compare both versions in a new chat and decide what to change."
+    "source": "5e5c04b866e4326f",
+    "text": "How can I improve one version while leaving the others intact?"
   },
   "pomoLink": {
     "source": "78414936dbef4e6c",
@@ -2932,16 +2924,16 @@
     "text": "If this list works for you, you can stop here. Come back when you need due dates. The AI can read the decisions you’ve already made in the spec."
   },
   "endSkyTitle": {
-    "source": "e676583b956132d3",
-    "text": "How many gates can you clear?"
+    "source": "38abe0f6548e5034",
+    "text": "Use the spec to change the scenery"
   },
   "endSkyNow": {
     "source": "0935325561d08e61",
     "text": "The gates vary in height. However fast the cat is falling, a tap sets its upward speed to {speed} units per second."
   },
   "endSky": {
-    "source": "b7c2b4ca78398799",
-    "text": "The sunset belongs to this build. The scoring rules and any flight behavior you chose now live in the spec, so another agent can check the same descent."
+    "source": "01e73e404e46a654",
+    "text": "You started with a working game and recorded the behaviors you want to preserve in <code>project.yml</code>. You can now pick up development in a new conversation using the spec. The sunset belongs only to this build."
   },
   "endPaintTitle": {
     "source": "963f2de8ce273b7d",
@@ -2964,16 +2956,16 @@
     "text": "The image preserves the finished icon. Recording the editing steps and expected colors in the spec lets you check that a new Undo implementation still works the same way."
   },
   "endGroveTitle": {
-    "source": "3ca9a6458cce5ad4",
-    "text": "Survive 30 seconds with both upgrades available"
+    "source": "633e052badbafd1a",
+    "text": "How many points can you earn in 30 seconds?"
   },
   "endGroveNow": {
-    "source": "0de57455132d02bb",
-    "text": "Hit more targets in a crowd or attack faster when enemies arrive one by one. Enemies and the survival clock pause while you choose."
+    "source": "af26d8d90607aac8",
+    "text": "Each gem earns one point. The game pauses while you choose an upgrade, and spending gems leaves your score intact."
   },
   "endGrove": {
-    "source": "1285fb2f24f85034",
-    "text": "The game still pauses while you choose. When you continue with another agent, you know where to find that rule and how to test it."
+    "source": "2c1d8c3f326ba11a",
+    "text": "We started with a single file and split it by feature as the spec grew. When we added scoring, we only had to update the Gems spec. The existing game rules still hold."
   },
   "endTimeBefore": {
     "source": "b34fc05c93020310",
@@ -3064,20 +3056,20 @@
     "text": "Why does Undo fail when the spec passes lint?"
   },
   "cq4": {
-    "source": "3d574e2a16e3ac67",
-    "text": "How do I recover the rules of an existing game?"
+    "source": "07aa3414737c4e6b",
+    "text": "How can I preserve the feel of the controls in the next build?"
   },
   "cq5": {
     "source": "6bd84f26b2d6e208",
     "text": "Can I keep one feature from each build?"
   },
   "cq6": {
-    "source": "1aa81f4d66bc01e1",
-    "text": "When should I split a growing specification?"
+    "source": "94e2184e7b0b65c2",
+    "text": "Which rules change when collecting gems earns points?"
   },
   "skySetup": {
-    "source": "196daf334cd130fc",
-    "text": "To follow along in your editor, use the <a href=\"installation.html#skills\">Kimjang Skill</a> in your existing game’s source folder. Install <a href=\"installation.html#runtime\">Node.js or Python</a> to check the spec. You can also try the steps in the games below."
+    "source": "1d97ad001453a3e6",
+    "text": "First, <a href=\"installation.html#skills\">install the Kimjang Skill</a> and make sure <a href=\"installation.html#runtime\">Node.js or Python</a> is available. Open the existing game’s source folder in Codex or Claude Code. You can start without a <code>project.yml</code>."
   },
   "skyRebuild": {
     "source": "a98ff5eaf093570b",
@@ -3140,8 +3132,8 @@
     "text": "05　Advanced"
   },
   "brickDesc": {
-    "source": "7f782798b4ff1ae8",
-    "text": "Combine A’s aim, B’s multiball and C’s combos. Do two balls need two separate streaks?"
+    "source": "cfbfa94347ff6bb2",
+    "text": "Can I combine my favorite features from different versions?"
   },
   "brickLink": {
     "source": "940ab708fe0c0d26",
@@ -3268,12 +3260,12 @@
     "text": "Balls in play"
   },
   "groveSplit": {
-    "source": "cd62b8dd0fa886e2",
-    "text": "Where should we look to change upgrades?"
+    "source": "385eb083cfcb7c79",
+    "text": "Split the growing spec by feature"
   },
   "groveWhy": {
-    "source": "9f33939d750fd798",
-    "text": "We started with a 30-second survival game. Now we also have rules for collecting gems and pausing during a choice. Give upgrades their own file so you can work on them without editing the survival timer."
+    "source": "eaaae2d7e2a98971",
+    "text": "The first spec was just a few lines. Now <code>project.yml</code> holds eight rules and nine scenarios across four features. To change gem collection, you have to find it among the rules for survival, upgrades and pausing."
   },
   "groveRequest": {
     "source": "28fc206571dc996f",
@@ -3292,11 +3284,103 @@
     "text": "Recheck the two-second pause"
   },
   "groveResume": {
-    "source": "0b9ec59e16e55222",
-    "text": "Start a fresh chat and ask “I’d like a third upgrade. Which rules do I need to keep?” If the agent finds the pause and resume conditions in <code>specs/pause.yml</code>, you’re ready to continue."
+    "source": "3762380073db3f6d",
+    "text": "Add scoring in a new conversation"
   },
   "groveDiff": {
     "source": "091495c701351eeb",
     "text": "Specification comparison"
+  },
+  "skyAdopt": {
+    "source": "b58abaa6891cc439",
+    "text": "You can adopt Kimjang without rebuilding the game. Inspect the existing code, decide which behaviors future versions should preserve and record them in a spec. We call this <strong>Reverse Capture</strong>."
+  },
+  "skyDraft": {
+    "source": "6cc752351c4a1ada",
+    "text": "The draft <code>project.yml</code> lists Score and Lift. Next, decide which behaviors future versions should share."
+  },
+  "skyObserved": {
+    "source": "27fb55b189dd8eec",
+    "text": "Observed in the original game"
+  },
+  "skyPlan": {
+    "source": "9c129bcf59ed1822",
+    "text": "Decision for the first spec"
+  },
+  "skyScore": {
+    "source": "8aa4e304f2404d32",
+    "text": "Clearing a gate earns one point."
+  },
+  "skyRetry": {
+    "source": "81758e12eb876fb9",
+    "text": "A collision ends the run. A retry starts at zero."
+  },
+  "skyLift": {
+    "source": "bd6dbfa77303cd9d",
+    "text": "Even during a fall, a tap immediately sets upward speed to 224 units per second."
+  },
+  "skyTheme": {
+    "source": "83fe73d9873c9d15",
+    "text": "The sky is blue."
+  },
+  "skyKeep": {
+    "source": "a1f41e0a1ad2c210",
+    "text": "Keep this rule."
+  },
+  "skyWait": {
+    "source": "0bc3ce582f497fe0",
+    "text": "Compare speeds before deciding."
+  },
+  "skySkip": {
+    "source": "e15ac5bcf0344114",
+    "text": "Let each version choose."
+  },
+  "groveOrganize": {
+    "source": "fabe7e25a9b57fde",
+    "text": "Just as you might split a long source file by responsibility, you can give each feature its own spec file. Let’s reorganize the files while keeping the requirements and game behavior intact."
+  },
+  "groveBefore": {
+    "source": "d5817ebb8f7ac19d",
+    "text": "Before"
+  },
+  "groveAfter": {
+    "source": "c5371a33589b4cd6",
+    "text": "After"
+  },
+  "groveReason": {
+    "source": "972a2f58c6f36521",
+    "text": "Buying an upgrade reduces your gem balance. To see how many gems you’ve collected over the whole run, track your score separately from the gems you can spend."
+  },
+  "groveScoreAsk": {
+    "source": "b6b5bd9cf66c1287",
+    "text": "Read project.yml and specs/. Award one point for every gem collected. Spending gems on upgrades should never lower the score. Recheck the upgrade conditions and pause behavior."
+  },
+  "groveScope": {
+    "source": "ddc51d98f31d0898",
+    "text": "Only <code>specs/gems.yml</code> changes in the spec. The game code now counts and displays points. Upgrade costs and pause conditions stay the same."
+  },
+  "groveTry": {
+    "source": "79ae7eaf9bd2a074",
+    "text": "Collect three gems to earn three points. Choose an upgrade and your balance drops to zero while your score stays at three. What happens when you pick up the next gem?"
+  },
+  "grovePoints": {
+    "source": "276516218c1cd127",
+    "text": "Score"
+  },
+  "groveBalance": {
+    "source": "3bf006661c5bdfff",
+    "text": "Available gems"
+  },
+  "groveSpent": {
+    "source": "3bc570469f0fdced",
+    "text": "After spending"
+  },
+  "groveNext": {
+    "source": "4e9721f31f356cbd",
+    "text": "Next pickup"
+  },
+  "groveReady": {
+    "source": "150147f94c7c7361",
+    "text": "Before choosing"
   }
 }

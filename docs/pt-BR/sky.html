@@ -78,22 +78,39 @@
 </aside>
 <!-- /menu -->
 <div id="article" class="doc-body">
-<article class="focus essay" id="sky"><div class="intro"><div class="tag">04　Aplicação</div><h1>Flappy Cat</h1><p>Você herdou um jogo de navegador sem especificação. Um novo cenário cairia bem, mas os jogadores adoram o jeito como o gato voa pelas passagens. Examine o jogo e decida quais comportamentos a nova versão deve manter.</p>
+<article class="focus essay" id="sky"><div class="intro"><div class="tag">04　Aplicação</div><h1>Flappy Cat</h1><p>Imagine que você criou com a ajuda da IA um jogo de navegador chamado Flappy Cat. A cada clique, o gato sobe. Quando passa entre dois obstáculos, ganha um ponto. Depois de vários ajustes, você gostou da resposta dos controles. Só que as decisões sobre o que manter ficaram espalhadas por várias conversas.</p><p>Vamos adotar o Kimjang nesse jogo. Chamamos de <strong>Reverse Capture</strong> o processo de examinar o código para entender como o jogo funciona e registrar na especificação o que queremos manter nas próximas versões. Não é preciso recriar o jogo do zero.</p>
 </div>
 <section id="requirements" class="requirements">
 <div class="tag" lang="en">Requirements</div>
 <h2>Instalar o Kimjang Skill</h2>
-<p>Para acompanhar no seu editor, use o <a href="installation.html#skills">Kimjang Skill</a> na pasta do código-fonte do jogo. Instale <a href="installation.html#runtime">Node.js ou Python</a> para verificar a especificação. Você também pode seguir as etapas nos jogos abaixo.</p>
+<p>Primeiro, <a href="installation.html#skills">instale a Skill do Kimjang</a> e confira se você tem <a href="installation.html#runtime">Node.js ou Python</a>. Abra a pasta do código-fonte do jogo no Codex ou no Claude Code. Você já pode começar mesmo sem o arquivo <code>project.yml</code>.</p>
+<p>Você pode experimentar os exemplos desta página sem precisar instalar nada.</p>
 
 </section>
-<section data-index="0"><div class="tag">01　/　Reverse Capture · Review</div><h2>Jogue primeiro a versão original</h2><p>Quantos pontos você ganha por passagem? O que acontece quando tenta de novo após uma colisão? Peça ao agente para verificar essas duas situações.</p><div class="agent-prompt">
-<blockquote>Confira como funcionam a pontuação e o reinício da partida. Por enquanto, mantenha todos os arquivos intactos.</blockquote>
-</div>
-<p>Clique no jogo ou pressione Play. Em seguida, use o espaço para voar. Verifique se sua próxima tentativa começa em zero.</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Clique ou pressione a barra de espaço para voar."></canvas><div class="controls between"><button data-part="start" class="button">Jogar</button><button data-part="pause" class="clear">Pausar</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>O que aprendemos</b><br>Cada passagem vale um ponto e a pontuação volta a zero ao reiniciar. Ainda não há um arquivo de especificação.</div></div>
-<p>Escolha o que manter na próxima versão. Por enquanto, preserve a pontuação e o reinício da partida. Depois, examine os controles com mais atenção.</p></section><section data-index="1"><div class="tag">02　/　Reverse Capture · Score</div><h2>O que acontece se você tocar na tela durante uma queda?</h2><p>O Reverse Capture começa com um programa que já funciona. Observe o comportamento e escolha o que registrar na especificação. Você pode deixar de fora os valores que não importam.</p><div class="agent-prompt">
-<blockquote>Anote que dá para jogar sem instalar nada nem fazer login e que, ao bater, a partida acaba e dá para recomeçar na hora. Registre um ponto por passagem e a volta da pontuação a zero ao reiniciar. Confira como um toque altera a velocidade do gato durante uma queda. Por enquanto, deixe a velocidade fora da especificação.</blockquote>
-</div>
+<section data-index="0"><div class="tag">01　/　Reverse Capture</div>
+<h2>Crie a primeira especificação a partir do código do jogo</h2><p>Peça à IA que descreva o objetivo do jogo e os principais recursos. Você não precisa procurar as conversas antigas para explicar tudo de novo.</p>
+<div class="agent-prompt"><blockquote>Quero usar o Kimjang neste jogo. Leia o código e crie o project.yml na raiz do projeto. Por enquanto, registre só o objetivo e os principais recursos. Me conte à parte o que descobriu sobre a pontuação, o reinício da partida e o voo. Deixe o código do jogo como está.</blockquote></div>
+<div class="code"><div>project.yml · Draft</div><pre data-yaml id="sky-draft">project: Flappy Cat
+desc: >
+  A single-player game for short sessions in a desktop
+  browser. Guide a flying cat through gaps and pass
+  as many gates as possible before crashing.
+features:
+  - name: Score
+  - name: Lift</pre></div>
+<p>O primeiro <code>project.yml</code> já inclui a pontuação e o voo. Agora vamos decidir como esses recursos devem funcionar nas próximas versões.</p></section>
 
+<section data-index="1"><div class="tag">02　/　Capture Review</div>
+<h2>Escolha o que deve continuar funcionando como hoje</h2><p>Vamos conferir o que a IA encontrou no jogo original. A pontuação e o reinício da partida já funcionam como queremos. Mas, antes de decidir quanto o gato deve subir a cada clique, queremos testar outra velocidade.</p>
+<table class="course-map observations">
+<thead><tr><th>Como funciona o jogo original</th><th>O que incluir na primeira especificação</th></tr></thead>
+<tbody>
+<tr><td>Cada passagem entre obstáculos vale um ponto.</td><td>Vamos registrar como regra.</td></tr>
+<tr><td>Ao bater, a partida termina. A próxima começa com zero pontos.</td><td>Vamos registrar como regra.</td></tr>
+<tr><td>Mesmo em plena queda, basta um clique para o gato subir imediatamente a 224 unidades por segundo.</td><td>Vamos decidir depois de testar outra velocidade.</td></tr>
+<tr><td>O cenário tem um céu azul.</td><td>Pode variar de uma versão para outra.</td></tr>
+</tbody></table>
+<div class="agent-prompt"><blockquote>Registre no project.yml que dá para jogar sem instalar nada nem fazer login. Inclua as regras de pontuação, colisão e reinício e um exemplo em que o gato ganha 3 pontos ao passar por 3 aberturas. Por enquanto, deixe de fora a velocidade de subida e a cor do fundo.</blockquote></div>
 <div class="code" id="first-spec"><div>project.yml · Especificação inicial<button data-copy>Copiar</button></div><pre id="base">project: Flappy Cat
 desc: &gt;
   A single-player game for short sessions in a desktop
@@ -112,8 +129,10 @@ features:
         expected: 3
   - name: Lift
     desc: Click the game or press Space to lift the cat.</pre></div>
-<p>Na versão original, mesmo que o gato esteja caindo a 100 unidades por segundo, um toque define a velocidade de subida em 224 unidades por segundo. A tela tem 380 unidades de altura.</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Clique ou pressione a barra de espaço para voar."></canvas><div class="controls between"><button data-part="start" class="button">Jogar</button><button data-part="pause" class="clear">Pausar</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>O que aprendemos</b><br>Uma maior força pode ser obtida com menos ações, mas torna mais difícil alcançar espaços mais baixos. Vamos tentar ambas as opções antes de escolher uma delas.</div></div></section><section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>Compare a versão original com uma alternativa</h2><p>Vale a pena manter o valor 224? Jogue duas vezes no mesmo percurso, mudando apenas a velocidade de subida.</p><div class="agent-prompt">
-<blockquote>Mantenha o original intacto. No mesmo percurso, quero comparar A a 165 unidades por segundo com B à velocidade original de 224. Altere apenas a velocidade logo após o toque.</blockquote>
+<p>Agora jogue a versão original e compare o que acontece com a especificação. Clique na tela ou pressione a barra de espaço para o gato subir.</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Clique ou pressione a barra de espaço para voar."></canvas><div class="controls between"><button data-part="start" class="button">Jogar</button><button data-part="pause" class="clear">Pausar</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>O que aprendemos</b><br>Depois de passar por três aberturas, você tem 3 pontos. Ao reiniciar depois de bater, volta a 0. Os dois resultados devem se repetir nas novas versões.</div></div>
+<p>A partir de agora, a IA vai usar o <code>project.yml</code> para criar novas versões. Podemos manter as regras de pontuação e variar só a velocidade de subida, que ainda não definimos.</p></section>
+<section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>Compare a versão original com uma alternativa</h2><p>Se o gato subir mais a cada clique, você vai precisar de menos cliques, mas talvez fique mais difícil passar pelas aberturas baixas. Vamos comparar duas velocidades no percurso original.</p><div class="agent-prompt">
+<blockquote>Use o project.yml para criar duas versões em outputs/ sem mexer no original. Mantenha o percurso e mude só a velocidade de subida logo após o clique. Em A, use 165 unidades por segundo. Em B, mantenha as 224 do original. Confira as regras de pontuação e reinício nas duas versões.</blockquote>
 </div>
 
 <p>Nas duas versões a tela tem 380 unidades de altura. Quantos toques são necessários para alcançar uma passagem alta? Em qual versão é mais fácil passar por uma abertura baixa? Ao iniciar uma partida, a outra é pausada.</p><div class="studio pair"><div class="build surface" data-variant="0"><h4>A · 165 unid./s</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Clique ou pressione a barra de espaço para voar."></canvas><div class="controls between"><button data-part="start" class="button">Jogar</button><button data-part="pause" class="clear">Pausar</button><b data-part="score" aria-live="polite"></b></div></div><div class="build surface" data-variant="1"><h4>B · 224 unid./s</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Clique ou pressione a barra de espaço para voar."></canvas><div class="controls between"><button data-part="start" class="button">Jogar</button><button data-part="pause" class="clear">Pausar</button><b data-part="score" aria-live="polite"></b></div></div></div><div class="review"><b>O que aprendemos</b><br>Em ambas as versões, mesmo uma queda acentuada se inverte instantaneamente ao tocar no botão. Será que um único número é suficiente para reproduzir isso?</div></section><section data-index="3"><div class="tag">04　/　Capture · Atualizar a especificação</div><h2>Registre a velocidade imediatamente após um toque.</h2>
@@ -146,17 +165,17 @@ features:
 <div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>Copiar</button></div><pre id="updated"></pre></div></section>
 <section class="finish" id="result">
 <div class="tag">05　/　Versão final</div>
-<h2>Quantas passagens você consegue atravessar?</h2>
+<h2>Mude o cenário seguindo a especificação</h2>
 <div class="agent-prompt"><blockquote>Preserve o original e crie uma versão com um pôr do sol ao fundo. Teste de novo a pontuação, o reinício e as regras de voo que eu escolher.</blockquote></div>
 <div class="result-app cat-console" id="final-flight">
 <div class="result-bar"><strong>Flappy Cat</strong><output class="result-setting" id="result-setting" data-a="A · 165 unid./s" data-b="B · 224 unid./s" data-trial="Em teste"></output></div>
 <canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Clique ou pressione a barra de espaço para voar."></canvas><div class="controls between"><button data-part="start" class="button">Jogar</button><button data-part="pause" class="clear">Pausar</button><b data-part="score" aria-live="polite"></b></div></div>
 
 <dl class="recap">
-<div><dt>Pedido inicial</dt><dd>Confira como funcionam a pontuação e o reinício da partida. Por enquanto, mantenha todos os arquivos intactos.</dd></div>
+<div><dt>Pedido inicial</dt><dd>Quero usar o Kimjang neste jogo. Leia o código e crie o project.yml na raiz do projeto. Por enquanto, registre só o objetivo e os principais recursos. Me conte à parte o que descobriu sobre a pontuação, o reinício da partida e o voo. Deixe o código do jogo como está.</dd></div>
 <div><dt>Resultado atual</dt><dd><span id="flight-now" data-done="As passagens variam de altura. Por mais rápido que o gato esteja caindo, um clique faz com que ele suba a {speed} unidades por segundo." data-later="A escolha continua em aberto. Você pode seguir testando esta configuração. Só os requisitos em comum entram na especificação."></span></dd></div>
 </dl>
-<p class="takeaway">O pôr do sol vale para esta versão. A especificação já inclui as regras de pontuação e o comportamento de voo que você escolheu. Outro agente poderá testar a mesma queda.</p>
+<p class="takeaway">Partimos do jogo original e registramos no <code>project.yml</code> o que queríamos manter. Agora podemos abrir outra conversa e continuar o desenvolvimento com base nessa especificação. O pôr do sol aparece só nesta versão.</p>
 </section>
 </article>
 <!-- pager -->

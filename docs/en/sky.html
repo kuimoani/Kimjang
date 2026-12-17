@@ -78,22 +78,39 @@
 </aside>
 <!-- /menu -->
 <div id="article" class="doc-body">
-<article class="focus essay" id="sky"><div class="intro"><div class="tag">04　Applied</div><h1>Flappy Cat</h1><p>You’ve inherited a browser game without a spec. A new backdrop would be nice, but players love the way the cat flies through the gates. Inspect the existing game and decide which behaviors the new version should keep.</p>
+<article class="focus essay" id="sky"><div class="intro"><div class="tag">04　Applied</div><h1>Flappy Cat</h1><p>Imagine you’ve been building a browser game called Flappy Cat with an AI. Click to make the cat fly up and earn a point each time it clears a gate. After a few rounds of tuning, the controls feel right. But your decisions about what to keep are scattered across past conversations.</p><p>You can adopt Kimjang without rebuilding the game. Inspect the existing code, decide which behaviors future versions should preserve and record them in a spec. We call this <strong>Reverse Capture</strong>.</p>
 </div>
 <section id="requirements" class="requirements">
 <div class="tag" lang="en">Requirements</div>
 <h2>Install the Kimjang Skill</h2>
-<p>To follow along in your editor, use the <a href="installation.html#skills">Kimjang Skill</a> in your existing game’s source folder. Install <a href="installation.html#runtime">Node.js or Python</a> to check the spec. You can also try the steps in the games below.</p>
+<p>First, <a href="installation.html#skills">install the Kimjang Skill</a> and make sure <a href="installation.html#runtime">Node.js or Python</a> is available. Open the existing game’s source folder in Codex or Claude Code. You can start without a <code>project.yml</code>.</p>
+<p>You can try the examples on this page without installing anything.</p>
 
 </section>
-<section data-index="0"><div class="tag">01　/　Reverse Capture · Review</div><h2>Play the original first</h2><p>How many points do you earn per gate? What happens on retry after a crash? Ask the agent to check those same two events.</p><div class="agent-prompt">
-<blockquote>Check how scoring and retries work in this game. Leave all files unchanged for now.</blockquote>
-</div>
-<p>Click the game or press Play, then use Space to fly. Check that your next attempt starts at zero.</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Click or press Space to fly."></canvas><div class="controls between"><button data-part="start" class="button">Play</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>What we learned</b><br>Each gate earns one point and a retry resets the score. There’s no specification file yet.</div></div>
-<p>Choose what should carry forward. Keep scoring and retries for now, then look more closely at the controls.</p></section><section data-index="1"><div class="tag">02　/　Reverse Capture · Score</div><h2>What happens if you tap during a fall?</h2><p>Reverse Capture starts with a working program. You inspect its behavior and choose what belongs in the spec. You can leave incidental values out.</p><div class="agent-prompt">
-<blockquote>Record that you can play without installing anything or signing in, and retry immediately after a collision ends the run. Capture one point per gate and a reset to zero on retry. Check what a tap does to the falling cat’s speed. Leave the speed out of the spec for now.</blockquote>
-</div>
+<section data-index="0"><div class="tag">01　/　Reverse Capture</div>
+<h2>Create a first draft from the existing code</h2><p>Ask the AI to identify the game’s purpose and main features. You can get started without reconstructing earlier conversations.</p>
+<div class="agent-prompt"><blockquote>I want to adopt Kimjang for this game. Read the code and create project.yml at the project root. Start with the goal and main features. Report what you find about scoring, retries and flight separately. Leave the game code untouched.</blockquote></div>
+<div class="code"><div>project.yml · Draft</div><pre data-yaml id="sky-draft">project: Flappy Cat
+desc: >
+  A single-player game for short sessions in a desktop
+  browser. Guide a flying cat through gaps and pass
+  as many gates as possible before crashing.
+features:
+  - name: Score
+  - name: Lift</pre></div>
+<p>The draft <code>project.yml</code> lists Score and Lift. Next, decide which behaviors future versions should share.</p></section>
 
+<section data-index="1"><div class="tag">02　/　Capture Review</div>
+<h2>Which behaviors should stay the same?</h2><p>Review what the AI observed in the original game. Say you’re happy with the scoring and retries, but you want to try different lift speeds before settling on one.</p>
+<table class="course-map observations">
+<thead><tr><th>Observed in the original game</th><th>Decision for the first spec</th></tr></thead>
+<tbody>
+<tr><td>Clearing a gate earns one point.</td><td>Keep this rule.</td></tr>
+<tr><td>A collision ends the run. A retry starts at zero.</td><td>Keep this rule.</td></tr>
+<tr><td>Even during a fall, a tap immediately sets upward speed to 224 units per second.</td><td>Compare speeds before deciding.</td></tr>
+<tr><td>The sky is blue.</td><td>Let each version choose.</td></tr>
+</tbody></table>
+<div class="agent-prompt"><blockquote>Add the rules for playing without installation or sign-in, scoring, collisions and retries to project.yml. Include an example where three gates earn three points. Leave lift speed and background color open.</blockquote></div>
 <div class="code" id="first-spec"><div>project.yml · Initial specification<button data-copy>Copy</button></div><pre id="base">project: Flappy Cat
 desc: &gt;
   A single-player game for short sessions in a desktop
@@ -112,8 +129,10 @@ features:
         expected: 3
   - name: Lift
     desc: Click the game or press Space to lift the cat.</pre></div>
-<p>Even when the cat is falling at 100 units per second, a tap in the original sets its upward speed to 224. The screen is 380 units tall.</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Click or press Space to fly."></canvas><div class="controls between"><button data-part="start" class="button">Play</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>What we learned</b><br>A stronger lift may take fewer taps but make it harder to reach a low gap. Let’s try both before choosing.</div></div></section><section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>Compare the original with one alternative</h2><p>Should we keep 224? Play the same course twice, changing only the upward speed.</p><div class="agent-prompt">
-<blockquote>Keep the original intact. On the same course, let me compare A at 165 units per second with B at the original 224. Change only the speed immediately after a tap.</blockquote>
+<p>Now try the original game and compare it with the spec. Click or press Space to lift the cat.</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Click or press Space to fly."></canvas><div class="controls between"><button data-part="start" class="button">Play</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>What we learned</b><br>Three gates earn three points. A retry after a collision starts at zero. Both results should hold in future builds.</div></div>
+<p>From here on, the AI uses <code>project.yml</code> to build new versions. We can vary the lift speed while keeping the scoring rules fixed.</p></section>
+<section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>Compare the original with one alternative</h2><p>A stronger lift takes fewer clicks but can make low gates harder to reach. Compare two speeds on the original course.</p><div class="agent-prompt">
+<blockquote>Use project.yml to build two versions in outputs/ and preserve the original. Use the same course and vary only the upward speed after a tap. Set A to 165 units per second and keep B at the original 224. Check scoring and retries in both.</blockquote>
 </div>
 
 <p>Both games use a height of 380 units. How many taps does a high gap take? Which version is easier to steer through a low one? Starting one game pauses the other.</p><div class="studio pair"><div class="build surface" data-variant="0"><h4>A · 165 units/s</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Click or press Space to fly."></canvas><div class="controls between"><button data-part="start" class="button">Play</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="build surface" data-variant="1"><h4>B · 224 units/s</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Click or press Space to fly."></canvas><div class="controls between"><button data-part="start" class="button">Play</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div></div><div class="review"><b>What we learned</b><br>In both versions, even a steep fall reverses instantly on a tap. Is a single number enough to reproduce that?</div></section><section data-index="3"><div class="tag">04　/　Capture · Update the specification</div><h2>Record the speed immediately after a tap</h2>
@@ -146,17 +165,17 @@ features:
 <div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>Copy</button></div><pre id="updated"></pre></div></section>
 <section class="finish" id="result">
 <div class="tag">05　/　Finished build</div>
-<h2>How many gates can you clear?</h2>
+<h2>Use the spec to change the scenery</h2>
 <div class="agent-prompt"><blockquote>Keep the original and build a new version with a sunset background. Retest scoring, retries and any flight rule I chose.</blockquote></div>
 <div class="result-app cat-console" id="final-flight">
 <div class="result-bar"><strong>Flappy Cat</strong><output class="result-setting" id="result-setting" data-a="A · 165 units/s" data-b="B · 224 units/s" data-trial="Trial setting"></output></div>
 <canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Click or press Space to fly."></canvas><div class="controls between"><button data-part="start" class="button">Play</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div>
 
 <dl class="recap">
-<div><dt>First request</dt><dd>Check how scoring and retries work in this game. Leave all files unchanged for now.</dd></div>
+<div><dt>First request</dt><dd>I want to adopt Kimjang for this game. Read the code and create project.yml at the project root. Start with the goal and main features. Report what you find about scoring, retries and flight separately. Leave the game code untouched.</dd></div>
 <div><dt>What changed</dt><dd><span id="flight-now" data-done="The gates vary in height. However fast the cat is falling, a tap sets its upward speed to {speed} units per second." data-later="The choice is still open. Keep using this setting for now. Only shared requirements are in the spec."></span></dd></div>
 </dl>
-<p class="takeaway">The sunset belongs to this build. The scoring rules and any flight behavior you chose now live in the spec, so another agent can check the same descent.</p>
+<p class="takeaway">You started with a working game and recorded the behaviors you want to preserve in <code>project.yml</code>. You can now pick up development in a new conversation using the spec. The sunset belongs only to this build.</p>
 </section>
 </article>
 <!-- pager -->

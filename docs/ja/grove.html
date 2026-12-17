@@ -80,7 +80,7 @@
 <article class="focus essay lesson">
 <div class="intro">
 <div class="tag">06　総合演習</div>
-<h1>新芽のサバイバル</h1><p>新芽を動かして影を避け、30秒間生き延びましょう。2回目に長く生き残れたのは、強化を変えたからでしょうか。それとも避け方が上達したからでしょうか。まずは遊んでから、攻撃の効果だけを比べます。</p>
+<h1>新芽のサバイバル</h1><p>矢印キーで新芽を動かして30秒間生き延びるゲームを作りましょう。最初に必要なのは移動と自動攻撃だけです。宝石の収集や攻撃の強化を加えるにつれて、1つのファイルにまとめた仕様も長くなります。いつ、どうやって分ければよいか、一緒に見ていきましょう。</p>
 </div>
 <section id="requirements" class="requirements">
 <div class="tag" lang="en">Requirements</div>
@@ -157,7 +157,7 @@ features:
 <div class="agent-prompt">
 <blockquote>どちらの強化も残して。同じ攻撃で同じ敵に2回当てないでね。強化を選ぶ間は新芽の移動、敵の移動、自動攻撃、タイマーが止まり、選んだ直後に再開することを確認して。</blockquote>
 </div>
-<div class="code"><div>project.yml · アップグレードや一時停止の動作<button data-copy>コピー</button></div><pre id="updated">project: Sprout Guard
+<div class="code"><div>project.yml · ここまでに決めた4つの機能<button data-copy>コピー</button></div><pre id="updated">project: Sprout Guard
 desc: Survive a swarm of shadows in a single-screen browser game.
 features:
   - name: Survival
@@ -225,15 +225,21 @@ features:
 
 <section id="refactor">
 <div class="tag">05　/　Specification Refactoring</div>
-<h2>強化のルールだけを変えたいとき、どこを読めばいい？</h2><p>最初は30秒間生き延びるゲームでした。今では宝石を集めるルールや、強化を選ぶ間に何を止めるかも記録しています。生存時間は変えずに強化だけを調整するには、2つの機能を別々に読めると便利です。</p>
+<h2>長くなった仕様を機能ごとに分けましょう</h2><p>最初は数行で十分でした。今では <code>project.yml</code> の中に、生存、宝石の収集、攻撃の強化、一時停止という4つの機能のルールが8件、ケースが9件あります。宝石の収集だけを修正するにも、毎回長いファイルから該当箇所を探す必要があります。</p><p>長くなったコードを機能ごとにファイルに分けるのと同じように、仕様も分けられます。今回はゲームの挙動も要件も変えずに、ファイル構成だけを整理します。</p>
 <div class="agent-prompt"><blockquote>生存、強化、宝石の収集、一時停止を別々のファイルに分けて。動作は変えずに分割前後の仕様を比較し、強化の選択中にゲームが止まるか再確認して。</blockquote></div>
 <p>上の4つの機能をそれぞれのファイルに移し、ルートにはプロジェクト名と説明だけを残しました。<code>specs/</code> のファイルは自動で読み込まれるので、パスの登録は不要です。</p>
-<div class="code"><div>specs/</div><pre>project.yml
+<div class="spec-trees">
+<div class="code"><div>分割前</div><pre>project.yml
+├── Survival
+├── Upgrades
+├── Gems
+└── Upgrade pause</pre></div>
+<div class="code"><div>分割後</div><pre>project.yml
 specs/
 ├── survival.yml
 ├── upgrades.yml
 ├── gems.yml
-└── pause.yml</pre></div>
+└── pause.yml</pre></div></div>
 <div class="code"><div>project.yml</div><pre data-yaml>project: Sprout Guard
 desc: Survive a swarm of shadows in a single-screen browser game.</pre></div><div class="code"><div>specs/survival.yml</div><pre data-yaml>name: Survival
 rules:
@@ -303,10 +309,37 @@ PASS (4 features)</pre></div>
 <div class="actions"><button class="button" id="grove-retest">2秒間止まるか再確認</button></div>
 <output id="pause-proof" aria-live="polite"></output>
 </div>
-<p>新しいチャットで「強化の選択肢をもう一つ増やしたい。まず、今守るべきルールを教えて」と頼んでみましょう。AI が <code>specs/pause.yml</code> から一時停止と再開の条件を見つけたら、開発を続ける準備ができています。</p></section>
+</section>
 <section class="finish" id="result">
-<div class="tag">06　/　完成版</div>
-<h2>2種類の強化を使い分けて30秒生き残りましょう</h2>
+<div class="tag">06　/　Evolve</div>
+<h2>新しい会話で宝石に得点を付けてみましょう</h2>
+<p>今は強化に宝石を使うと、手持ちの宝石が減ります。1回のプレイで合計何個拾ったかもわかるように、手持ちの宝石と累計得点を別々に数えましょう。</p>
+<div class="agent-prompt"><blockquote>project.yml と specs/ を読んで、宝石を1個拾うたびに1点入るようにして。強化で宝石を使っても得点は減らさないでね。強化の条件と一時停止の動作もこれまでどおりか確認して。</blockquote></div>
+<p>仕様の変更は <code>specs/gems.yml</code> だけです。ゲームのコードには得点の計算と表示を追加します。強化に必要な宝石の数も、ゲームが止まる条件も変わりません。</p>
+<div class="code"><div>specs/gems.yml</div><pre id="score-spec" data-yaml>name: Gems
+rules:
+  - Defeated enemies drop gems.
+  - Collect each gem once when the sprout approaches it.
+  - Earn one point per gem collected. Spending gems on upgrades never reduces the score.
+cases:
+  - name: A single pickup
+    given: The sprout has no gems and an enemy drops one gem.
+    when: The player moves into pickup range.
+    then: The gem disappears, the sprout has one gem and the score increases by one.
+  - name: Spending gems
+    given: The sprout has just collected enough gems for an upgrade.
+    when: The player buys either upgrade.
+    then: The gems are spent and the score stays the same.</pre></div>
+<p>宝石を3個集めると3点です。強化を選ぶと手持ちの宝石は0個になりますが、得点は3点のままです。次の宝石を拾うとどうなるでしょうか？</p>
+<table class="course-map score-check">
+<thead><tr><th>アップグレードを選んでください。</th><th>手持ちの宝石</th><th>得点</th></tr></thead>
+<tbody>
+<tr><th>強化を選ぶ前</th><td></td><td></td></tr>
+<tr><th>強化直後</th><td></td><td></td></tr>
+<tr><th>次の宝石を拾ったとき</th><td></td><td></td></tr>
+</tbody></table>
+<div class="tag">完成版</div>
+<h2>今度は30秒で何点取れるでしょうか？</h2>
 <div class="grove result-app forest" id="final-grove">
 <div class="labhead"><b>新芽のサバイバル</b><span class="score"></span></div>
 <div class="arena">
@@ -320,9 +353,9 @@ PASS (4 features)</pre></div>
 
 <dl class="recap">
 <div><dt>最初の依頼</dt><dd>新芽を動かして影を避け、30秒間生き延びるブラウザゲームを作って。操作は移動だけで、一番近い敵を自動で攻撃するようにして。</dd></div>
-<div><dt>現在の動作</dt><dd>敵が多ければ同時攻撃、1体ずつなら攻撃速度を選べます。選択中は敵も生存タイマーも止まります。</dd></div>
+<div><dt>現在の動作</dt><dd>新芽が宝石を1個拾うたびに1点入ります。強化を選んでいる間はゲームが止まり、宝石を使っても得点は減りません。</dd></div>
 </dl>
-<p class="takeaway">強化を選ぶ間はこれまでどおりゲームが一時停止します。別の AI と開発を続けるときにも、どのファイルでこのルールを確認し、どんな場面をテストすればよいかがわかります。</p>
+<p class="takeaway">最初は1つのファイルにまとめていた仕様を、長くなったところで機能別に分けました。そのおかげで、得点機能を追加するときに書き換えた仕様は宝石の分だけです。これまでのゲームのルールはそのままです。</p>
 </section>
 </article>
 <!-- pager -->

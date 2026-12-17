@@ -78,22 +78,39 @@
 </aside>
 <!-- /menu -->
 <div id="article" class="doc-body">
-<article class="focus essay" id="sky"><div class="intro"><div class="tag">04　Mise en pratique</div><h1>Flappy Cat</h1><p>Vous voulez changer le décor d’un jeu par navigateur développé sans spécification. Les joueurs tiennent à la façon dont chaque clic fait voler le chat entre les obstacles. Examinez d’abord le jeu et choisissez les comportements à conserver.</p>
+<article class="focus essay" id="sky"><div class="intro"><div class="tag">04　Mise en pratique</div><h1>Flappy Cat</h1><p>Imaginez que vous ayez développé un jeu par navigateur avec l’aide d’une IA. Dans Flappy Cat, un clic fait monter le chat et chaque passage entre deux obstacles rapporte un point. Après plusieurs essais, les commandes vous plaisent. Mais pour retrouver ce que vous aviez décidé de conserver, il faudrait éplucher toutes vos conversations.</p><p>Adoptons Kimjang pour ce jeu. On peut examiner le code pour comprendre comment le jeu fonctionne, puis inscrire dans la spécification les comportements à conserver. C’est le principe de la <strong>Reverse Capture</strong>. Inutile de recréer le jeu de zéro.</p>
 </div>
 <section id="requirements" class="requirements">
 <div class="tag" lang="en">Requirements</div>
 <h2>Installer le Skill Kimjang</h2>
-<p>Pour suivre ces étapes dans votre éditeur, lancez le <a href="installation.html#skills">Skill Kimjang</a> dans le dossier source du jeu. Utilisez <a href="installation.html#runtime">Node.js ou Python</a> pour vérifier la spécification. Vous pouvez aussi essayer les jeux ci-dessous.</p>
+<p>Commencez par <a href="installation.html#skills">installer le Skill Kimjang</a> et vérifiez que vous disposez de <a href="installation.html#runtime">Node.js ou Python</a>. Ouvrez le dossier source du jeu dans Codex ou Claude Code. Le fichier <code>project.yml</code> peut encore être absent.</p>
+<p>Vous pouvez essayer les exemples présentés sur cette page, sans avoir besoin de installer quoi que ce soit.</p>
 
 </section>
-<section data-index="0"><div class="tag">01　/　Reverse Capture · Review</div><h2>Essayez d’abord le jeu original</h2><p>Combien de points rapporte chaque passage ? Que se passe-t-il quand vous recommencez après une collision ? Demandez à l’agent de vérifier ces deux situations.</p><div class="agent-prompt">
-<blockquote>Vérifie comment fonctionnent le score et le redémarrage dans ce jeu. Ne modifie aucun fichier pour le moment.</blockquote>
-</div>
-<p>Cliquez sur le jeu ou appuyez sur Play. Utilisez ensuite la touche Espace pour voler. Assurez-vous que votre prochain essai commence à zéro.</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Cliquez ou appuyez sur la barre d’espace pour voler."></canvas><div class="controls between"><button data-part="start" class="button">Jouer</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>Ce que nous avons appris</b><br>Chaque passage rapporte un point. Le score revient à zéro au redémarrage. Il n’y a pas encore de fichier de spécification.</div></div>
-<p>Choisissez les comportements à conserver. Commençons par le score et le redémarrage. Nous examinerons ensuite les commandes de plus près.</p></section><section data-index="1"><div class="tag">02　/　Reverse Capture · Score</div><h2>Que se passe-t-il si vous cliquez pendant la chute ?</h2><p>Le Reverse Capture consiste à observer un programme existant et à choisir les comportements à inscrire dans la spécification. Vous pouvez laisser de côté les valeurs qui vous importent peu.</p><div class="agent-prompt">
-<blockquote>Note qu’on peut jouer sans installation ni connexion et relancer la partie dès qu’une collision y met fin. Consigne un point par passage et la remise à zéro du score au redémarrage. Vérifie comment un clic modifie la vitesse du chat en pleine chute. Ne consigne pas encore la vitesse.</blockquote>
-</div>
+<section data-index="0"><div class="tag">01　/　Reverse Capture</div>
+<h2>Rédigeons une première spécification à partir du code existant</h2><p>Demandez à l’IA de décrire d’abord le but du jeu et ses principales fonctionnalités. Inutile de retrouver vos anciennes conversations pour tout lui réexpliquer.</p>
+<div class="agent-prompt"><blockquote>Je veux utiliser Kimjang pour ce jeu. Lis le code existant et crée un fichier project.yml à la racine du projet. Pour commencer, inscris-y seulement le but du jeu et ses principales fonctionnalités. Décris-moi à part ce que tu as observé sur le score, le redémarrage et le vol. Ne touche pas au code du jeu.</blockquote></div>
+<div class="code"><div>project.yml · Draft</div><pre data-yaml id="sky-draft">project: Flappy Cat
+desc: >
+  A single-player game for short sessions in a desktop
+  browser. Guide a flying cat through gaps and pass
+  as many gates as possible before crashing.
+features:
+  - name: Score
+  - name: Lift</pre></div>
+<p>Le premier fichier <code>project.yml</code> mentionne le score et le vol. Reste à choisir les comportements à conserver dans la prochaine version.</p></section>
 
+<section data-index="1"><div class="tag">02　/　Capture Review</div>
+<h2>Choisissons les comportements à conserver</h2><p>Voyons ce que l’IA a relevé dans le jeu d’origine. Le calcul du score et le redémarrage nous conviennent. En revanche, avant de fixer la hauteur que le chat peut gagner en un clic, nous aimerions essayer un autre réglage.</p>
+<table class="course-map observations">
+<thead><tr><th>Comportement observé dans le jeu d’origine</th><th>Décision pour la première spécification</th></tr></thead>
+<tbody>
+<tr><td>Chaque passage entre deux obstacles rapporte un point.</td><td>En faire une règle.</td></tr>
+<tr><td>Une collision met fin à la partie. On recommence à 0 point.</td><td>En faire une règle.</td></tr>
+<tr><td>Même en pleine chute, un clic fait aussitôt remonter le chat à 224 unités par seconde.</td><td>Comparer deux vitesses avant de décider.</td></tr>
+<tr><td>Le décor est un ciel bleu.</td><td>Laisser chaque version choisir son décor.</td></tr>
+</tbody></table>
+<div class="agent-prompt"><blockquote>Ajoute dans project.yml qu’on peut jouer sans installation ni connexion. Inscris aussi les règles de score, de collision et de redémarrage. Donne l’exemple de trois passages qui rapportent trois points. Pour l’instant, laisse de côté la vitesse de montée et la couleur du ciel.</blockquote></div>
 <div class="code" id="first-spec"><div>project.yml · Spécification initiale<button data-copy>Copier</button></div><pre id="base">project: Flappy Cat
 desc: &gt;
   A single-player game for short sessions in a desktop
@@ -112,8 +129,10 @@ features:
         expected: 3
   - name: Lift
     desc: Click the game or press Space to lift the cat.</pre></div>
-<p>Dans le jeu original, même si le chat descend à 100 unités par seconde, un clic le fait aussitôt remonter à 224 unités par seconde. L’écran mesure 380 unités de haut.</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Cliquez ou appuyez sur la barre d’espace pour voler."></canvas><div class="controls between"><button data-part="start" class="button">Jouer</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>Ce que nous avons appris</b><br>Un ascenseur plus fort peut prendre moins de coups mais rendre plus difficile d'atteindre un faible écart.</div></div></section><section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>Comparez les commandes d’origine à une autre variante</h2><p>Faut-il garder la valeur de 224 ? Essayez tour à tour le même parcours avec la vitesse de montée d’origine et une vitesse plus faible.</p><div class="agent-prompt">
-<blockquote>Garde l’original intact. Sur le même parcours, fais varier uniquement la vitesse de montée juste après un clic. Je veux comparer A à 165 unités par seconde et B à la vitesse d’origine de 224 unités par seconde.</blockquote>
+<p>Jouez maintenant à la version d’origine pour vérifier qu’elle correspond à la spécification. Cliquez sur le jeu ou appuyez sur la barre d’espace pour faire monter le chat.</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Cliquez ou appuyez sur la barre d’espace pour voler."></canvas><div class="controls between"><button data-part="start" class="button">Jouer</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>Ce que nous avons appris</b><br>Après trois passages, le score est de 3 points. Une nouvelle partie après une collision commence à 0. Les nouvelles versions doivent donner les mêmes résultats.</div></div>
+<p>L’IA peut désormais s’appuyer sur <code>project.yml</code> pour créer de nouvelles versions. Nous pouvons faire varier la vitesse de montée, encore à définir, tout en gardant les mêmes règles de score.</p></section>
+<section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>Comparez les commandes d’origine à une autre variante</h2><p>Si le chat monte plus haut en un clic, on clique moins souvent, mais les passages bas deviennent plus difficiles à négocier. Comparons deux vitesses sur le parcours d’origine.</p><div class="agent-prompt">
+<blockquote>À partir de project.yml, crée deux versions dans outputs/ sans modifier le jeu d’origine. Sur le même parcours, fais varier uniquement la vitesse de montée juste après le clic. Fixe-la à 165 unités par seconde dans A et conserve les 224 d’origine dans B. Vérifie les règles de score et de redémarrage dans les deux versions.</blockquote>
 </div>
 
 <p>Les deux jeux utilisent une hauteur de 380 unités. Combien de tapotements est-il nécessaire pour franchir un espace de hauteur élevée ? Quelle version est plus facile à manœuvrer lorsqu’elle se trouve dans un espace de basse hauteur ? L’exécution d’un jeu entraîne une pause dans l’exécution de l’autre jeu.</p><div class="studio pair"><div class="build surface" data-variant="0"><h4>A · 165 unités/s</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Cliquez ou appuyez sur la barre d’espace pour voler."></canvas><div class="controls between"><button data-part="start" class="button">Jouer</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="build surface" data-variant="1"><h4>B · 224 unités/s</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Cliquez ou appuyez sur la barre d’espace pour voler."></canvas><div class="controls between"><button data-part="start" class="button">Jouer</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div></div><div class="review"><b>Ce que nous avons appris</b><br>Dans les deux versions, même une chute rapide se reverse instantanément. Un seul nombre suffit-t-il pour reproduire cette situation ?</div></section><section data-index="3"><div class="tag">04　/　Capture · Mettre à jour la spécification</div><h2>Enregistrez la vitesse immédiatement après un touche.</h2>
@@ -146,17 +165,17 @@ features:
 <div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>Copier</button></div><pre id="updated"></pre></div></section>
 <section class="finish" id="result">
 <div class="tag">05　/　Version finale</div>
-<h2>Combien de passages franchirez-vous ?</h2>
+<h2>Changeons le décor en respectant la spécification</h2>
 <div class="agent-prompt"><blockquote>Garde l’original et crée une version avec un coucher de soleil en arrière-plan. Vérifie de nouveau le score, le redémarrage et les règles de vol que j’ai retenues dans la spécification.</blockquote></div>
 <div class="result-app cat-console" id="final-flight">
 <div class="result-bar"><strong>Flappy Cat</strong><output class="result-setting" id="result-setting" data-a="A · 165 unités/s" data-b="B · 224 unités/s" data-trial="À l’essai"></output></div>
 <canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Cliquez ou appuyez sur la barre d’espace pour voler."></canvas><div class="controls between"><button data-part="start" class="button">Jouer</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div>
 
 <dl class="recap">
-<div><dt>Demande initiale</dt><dd>Vérifie comment fonctionnent le score et le redémarrage dans ce jeu. Ne modifie aucun fichier pour le moment.</dd></div>
+<div><dt>Demande initiale</dt><dd>Je veux utiliser Kimjang pour ce jeu. Lis le code existant et crée un fichier project.yml à la racine du projet. Pour commencer, inscris-y seulement le but du jeu et ses principales fonctionnalités. Décris-moi à part ce que tu as observé sur le score, le redémarrage et le vol. Ne touche pas au code du jeu.</dd></div>
 <div><dt>Résultat</dt><dd><span id="flight-now" data-done="La hauteur des passages varie. Quelle que soit la vitesse de chute, un clic fait remonter le chat à {speed} unités par seconde." data-later="Le choix reste ouvert. Vous pouvez continuer à essayer ce réglage. Seules les exigences communes figurent dans la spécification."></span></dd></div>
 </dl>
-<p class="takeaway">Vous avez consigné les comportements à conserver. Un autre agent pourra maintenant vérifier les commandes dans les mêmes conditions de chute. Le coucher de soleil reste propre à cette version.</p>
+<p class="takeaway">Nous avons consigné dans <code>project.yml</code> les comportements à conserver du jeu d’origine. Vous pouvez maintenant poursuivre le développement dans une nouvelle conversation à partir de ce fichier. Le coucher de soleil reste propre à cette version.</p>
 </section>
 </article>
 <!-- pager -->

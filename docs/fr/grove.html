@@ -80,7 +80,7 @@
 <article class="focus essay lesson">
 <div class="intro">
 <div class="tag">06　Projet de synthèse</div>
-<h1>Sprout Guard</h1><p>Guide le sprout à travers les ombres pendant 30 secondes. Si vous pouvez tenir plus longtemps lors de votre deuxième tentative, avez-vous choisi une attaque plus efficace, ou simplement vous êtes-vous mieux entraîné pour éviter les attaques ? Jouez d’abord, puis observez l’effet de chaque attaque.</p>
+<h1>Sprout Guard</h1><p>Créons un jeu où vous guidez une pousse avec les flèches du clavier pour survivre 30 secondes. Au départ, il suffit de pouvoir se déplacer et d’attaquer automatiquement. À mesure que nous ajoutons la collecte des gemmes et les améliorations des attaques, la spécification s’allonge. Voyons quand et comment la répartir entre plusieurs fichiers.</p>
 </div>
 <section id="requirements" class="requirements">
 <div class="tag" lang="en">Requirements</div>
@@ -157,7 +157,7 @@ features:
 <div class="agent-prompt">
 <blockquote>Garde les deux améliorations. Une attaque ne doit jamais toucher deux fois le même ennemi. Vérifie que les déplacements du joueur et des ennemis, les attaques automatiques et le chronomètre s’arrêtent pendant mon choix et reprennent aussitôt après.</blockquote>
 </div>
-<div class="code"><div>project.yml · Progrès et comportement de pause<button data-copy>Copier</button></div><pre id="updated">project: Sprout Guard
+<div class="code"><div>project.yml · Les quatre fonctionnalités définies jusqu’ici<button data-copy>Copier</button></div><pre id="updated">project: Sprout Guard
 desc: Survive a swarm of shadows in a single-screen browser game.
 features:
   - name: Survival
@@ -225,15 +225,21 @@ features:
 
 <section id="refactor">
 <div class="tag">05　/　Specification Refactoring</div>
-<h2>Où chercher pour modifier les améliorations ?</h2><p>Au départ, il suffisait de survivre 30 secondes. Nous avons depuis précisé comment récolter les gemmes et ce qui s’arrête pendant le choix d’une amélioration. Un fichier distinct permet de modifier les améliorations sans toucher à la durée de survie.</p>
+<h2>Répartissons la spécification par fonctionnalité</h2><p>Quelques lignes suffisaient au départ. Le fichier <code>project.yml</code> contient maintenant 8 règles et 9 scénarios couvrant la survie, la collecte des gemmes, les améliorations des attaques et la pause. Même pour une petite modification de la collecte, il faut retrouver le bon passage dans ce long fichier.</p><p>On peut répartir une longue spécification entre plusieurs fichiers, comme on le fait pour le code. Modifions uniquement l’organisation des fichiers en conservant les exigences et le comportement du jeu.</p>
 <div class="agent-prompt"><blockquote>Sépare la survie, les améliorations, les gemmes et la pause en quatre fichiers sans changer le comportement. Compare les spécifications et vérifie la pause pendant le choix.</blockquote></div>
 <p>Chaque fonctionnalité a désormais son fichier. Seuls le nom et la description du projet restent à la racine. L’agent repère automatiquement les fichiers de <code>specs/</code>. Inutile d’en indiquer les chemins.</p>
-<div class="code"><div>specs/</div><pre>project.yml
+<div class="spec-trees">
+<div class="code"><div>Avant la séparation</div><pre>project.yml
+├── Survival
+├── Upgrades
+├── Gems
+└── Upgrade pause</pre></div>
+<div class="code"><div>Après la séparation</div><pre>project.yml
 specs/
 ├── survival.yml
 ├── upgrades.yml
 ├── gems.yml
-└── pause.yml</pre></div>
+└── pause.yml</pre></div></div>
 <div class="code"><div>project.yml</div><pre data-yaml>project: Sprout Guard
 desc: Survive a swarm of shadows in a single-screen browser game.</pre></div><div class="code"><div>specs/survival.yml</div><pre data-yaml>name: Survival
 rules:
@@ -303,10 +309,37 @@ PASS (4 features)</pre></div>
 <div class="actions"><button class="button" id="grove-retest">Revérifier la pause de deux secondes</button></div>
 <output id="pause-proof" aria-live="polite"></output>
 </div>
-<p>Dans une nouvelle conversation, demandez à l’agent « J’aimerais ajouter une troisième amélioration. Quelles règles dois-je respecter ? » S’il retrouve les conditions de pause et de reprise dans <code>specs/pause.yml</code>, vous pouvez poursuivre le développement.</p></section>
+</section>
 <section class="finish" id="result">
-<div class="tag">06　/　Version finale</div>
-<h2>Tenez 30 secondes en choisissant entre les deux améliorations</h2>
+<div class="tag">06　/　Evolve</div>
+<h2>Ajoutons des points pour les gemmes dans une nouvelle conversation</h2>
+<p>Acheter une amélioration réduit le nombre de gemmes disponibles. Pour savoir combien vous en avez ramassé depuis le début de la partie, comptons séparément le score et les gemmes qu’il vous reste à dépenser.</p>
+<div class="agent-prompt"><blockquote>Lis project.yml et les fichiers de specs/. Ajoute un point par gemme ramassée. Le score doit rester intact quand on dépense des gemmes pour une amélioration. Vérifie à nouveau les conditions d’amélioration et le fonctionnement de la pause.</blockquote></div>
+<p>Dans la spécification, seul <code>specs/gems.yml</code> change. Dans le code du jeu, nous ajoutons le calcul et l’affichage du score. Le nombre de gemmes requis pour une amélioration et les conditions de mise en pause restent les mêmes.</p>
+<div class="code"><div>specs/gems.yml</div><pre id="score-spec" data-yaml>name: Gems
+rules:
+  - Defeated enemies drop gems.
+  - Collect each gem once when the sprout approaches it.
+  - Earn one point per gem collected. Spending gems on upgrades never reduces the score.
+cases:
+  - name: A single pickup
+    given: The sprout has no gems and an enemy drops one gem.
+    when: The player moves into pickup range.
+    then: The gem disappears, the sprout has one gem and the score increases by one.
+  - name: Spending gems
+    given: The sprout has just collected enough gems for an upgrade.
+    when: The player buys either upgrade.
+    then: The gems are spent and the score stays the same.</pre></div>
+<p>Ramassez 3 gemmes pour marquer 3 points. Après avoir choisi une amélioration, il vous reste 0 gemme et toujours 3 points. Que se passe-t-il à la prochaine gemme ?</p>
+<table class="course-map score-check">
+<thead><tr><th>Choisissez une mise à niveau.</th><th>Gemmes disponibles</th><th>Score</th></tr></thead>
+<tbody>
+<tr><th>Avant le choix</th><td></td><td></td></tr>
+<tr><th>Après l’amélioration</th><td></td><td></td></tr>
+<tr><th>Gemme suivante</th><td></td><td></td></tr>
+</tbody></table>
+<div class="tag">Version finale</div>
+<h2>Combien de points marquerez-vous en 30 secondes ?</h2>
 <div class="grove result-app forest" id="final-grove">
 <div class="labhead"><b>Sprout Guard</b><span class="score"></span></div>
 <div class="arena">
@@ -320,9 +353,9 @@ PASS (4 features)</pre></div>
 
 <dl class="recap">
 <div><dt>Demande initiale</dt><dd>Crée un jeu dans le navigateur où je déplace une pousse pour éviter des ombres pendant 30 secondes. Je veux juste la diriger. Fais-la attaquer automatiquement l’ennemi le plus proche.</dd></div>
-<div><dt>Résultat</dt><dd>Visez plusieurs ennemis en groupe ou attaquez plus vite quand ils arrivent un par un. Les ennemis et le chrono s’arrêtent pendant le choix.</dd></div>
+<div><dt>Résultat</dt><dd>Chaque gemme ramassée rapporte un point. Le jeu se met en pause pendant le choix d’une amélioration. Dépenser des gemmes ne fait pas baisser le score.</dd></div>
 </dl>
-<p class="takeaway">Le jeu se met toujours en pause pendant le choix d’une amélioration. Même si vous poursuivez le projet avec un autre agent, vous savez où trouver cette règle et comment la tester.</p>
+<p class="takeaway">Nous avons commencé par un seul fichier. Quand la spécification s’est allongée, nous l’avons divisée par fonctionnalité. Pour ajouter le score, il a suffi de modifier la partie consacrée aux gemmes. Les règles existantes du jeu restent les mêmes.</p>
 </section>
 </article>
 <!-- pager -->

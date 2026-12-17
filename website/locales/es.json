@@ -804,20 +804,20 @@
     "text": "Empieza por el 01 o ve directamente al problema que quieras resolver. Los números sugieren un orden de aprendizaje. El Level de cada función indica por separado la madurez de su especificación."
   },
   "examples10": {
-    "source": "fce8e4d3ee345198",
-    "text": "¿Deben las tareas completadas quedarse en su sitio o ir al final de la lista? Mira cómo una sola regla de ordenación cambia qué versión pasa la prueba."
+    "source": "56d63a9c94407850",
+    "text": "¿Tengo que definir todos los requisitos antes de empezar?"
   },
   "examples11": {
-    "source": "d9602536a50b1fd7",
-    "text": "Toca la pantalla mientras el gato cae. Examina el juego y registra los controles que quieras conservar en una nueva versión."
+    "source": "ace0bdfedbf6ac66",
+    "text": "¿Puedo adoptar Kimjang en un proyecto que ya tengo en marcha?"
   },
   "examples12": {
-    "source": "3aa55c8925eb6cbd",
-    "text": "Dibuja una línea y pulsa «Deshacer». ¿Cuántas celdas deberían recuperar su color original? Registra la secuencia y el resultado esperado en un caso."
+    "source": "bda6aca69c11e887",
+    "text": "¿Cómo compruebo que la IA implementó lo que esperaba?"
   },
   "examples13": {
-    "source": "456865dc96fe373c",
-    "text": "A medida que crezcan las reglas de supervivencia y mejoras, pásalas a archivos separados. Comprueba que el juego siga en pausa en las mismas situaciones."
+    "source": "d931bf80b9b26860",
+    "text": "¿Cómo organizo la especificación a medida que crece el proyecto?"
   },
   "examples14": {
     "source": "63336f1f3f5afdd7",
@@ -836,8 +836,8 @@
     "text": "04　Práctica"
   },
   "examples18": {
-    "source": "bce4c8d136979b8d",
-    "text": "Examinar el juego →"
+    "source": "796d681e99e31c68",
+    "text": "Crear la especificación a partir del juego →"
   },
   "examples19": {
     "source": "35fc66f005a691bd",
@@ -1016,56 +1016,52 @@
     "text": "Flappy Cat. Haz clic o pulsa la barra espaciadora para volar."
   },
   "sky03": {
-    "source": "2b067054ffb6268e",
-    "text": "Has heredado un juego de navegador sin especificación. Le vendría bien otro fondo, pero a los jugadores les encanta cómo vuela el gato entre los obstáculos. Examina el juego y decide qué comportamientos debe conservar la nueva versión."
+    "source": "e0900f2fad5fc1d9",
+    "text": "Imagina que has creado con ayuda de la IA un juego de navegador llamado Flappy Cat. Con cada clic, el gato se eleva. Cada vez que pasa entre dos obstáculos, gana un punto. Tras varios ajustes, te gusta cómo responde a los controles. Pero las decisiones sobre qué conservar quedaron repartidas entre varias conversaciones."
   },
   "sky04": {
-    "source": "e9fba00f30a0403b",
-    "text": "Juega primero al original"
+    "source": "15ce5c9eb4508ef1",
+    "text": "Crea la primera especificación a partir del código del juego"
   },
   "sky05": {
-    "source": "eb9718ab1dd020a7",
-    "text": "¿Cuántos puntos ganas por cada abertura que atraviesas? ¿Qué ocurre si vuelves a intentarlo tras un choque? Pide al agente que compruebe esas dos situaciones."
+    "source": "48d91128df81c7b6",
+    "text": "Pide a la IA que resuma el objetivo del juego y sus funciones principales. No hace falta buscar las conversaciones anteriores para volver a explicárselo todo."
   },
   "sky06": {
-    "source": "02acdf459bad258d",
-    "text": "Comprueba cómo funciona la puntuación y qué pasa al volver a intentarlo. De momento, deja todos los archivos intactos."
+    "source": "1239d62a18199004",
+    "text": "Quiero usar Kimjang en este juego. Lee el código y crea project.yml en la raíz del proyecto. Por ahora, incluye solo el objetivo y las funciones principales. Cuéntame por separado lo que averigües sobre la puntuación, los reintentos y el vuelo. No modifiques el código del juego."
   },
   "sky07": {
-    "source": "3240448629284e4a",
-    "text": "Haga clic en el juego o presione “Play”. Luego, utilice el espacio para volar. Asegúrese de que su próximo intento comience desde cero."
+    "source": "85cb02368334864e",
+    "text": "Juega ahora a la versión original y compárala con la especificación. Haz clic en la pantalla o pulsa la barra espaciadora para que el gato se eleve."
   },
   "sky08": {
-    "source": "fc579d8fa4089ec3",
-    "text": "Elige qué conservar. Por ahora, mantén la puntuación y el funcionamiento de los reintentos. Después, examina los controles con más detalle."
+    "source": "cfc11e15347d2091",
+    "text": "A partir de ahora la IA usará <code>project.yml</code> para crear nuevas versiones. Podemos mantener las reglas de puntuación y variar solo la velocidad de ascenso, que todavía no hemos fijado."
   },
   "sky09": {
-    "source": "ab34d4034103b7eb",
-    "text": "¿Qué ocurre si tocas la pantalla durante una caída?"
+    "source": "fa6e37c6f86fe28d",
+    "text": "Decide qué debe seguir funcionando como hasta ahora"
   },
   "sky10": {
-    "source": "9d58c0c47fc46dc7",
-    "text": "Reverse Capture parte de un programa que ya funciona. Observa cómo se comporta y elige qué incluir en la especificación. Puedes omitir los valores secundarios."
+    "source": "f7127800df60864a",
+    "text": "Veamos qué encontró la IA en el juego original. Nos gusta cómo se suman los puntos y cómo se reinicia la partida. Pero antes de decidir cuánto debe subir el gato con cada clic queremos probar otra velocidad."
   },
   "sky11": {
-    "source": "e031007e6a6e7f79",
-    "text": "Anota que se puede jugar sin instalar nada ni iniciar sesión y que una colisión termina la partida y permite volver a jugar de inmediato. Registra un punto por cada abertura atravesada y el reinicio de la puntuación a cero en cada intento. Comprueba cómo cambia la velocidad del gato si toco la pantalla mientras cae. De momento, deja la velocidad fuera de la especificación."
-  },
-  "sky12": {
-    "source": "352ff3760723108d",
-    "text": "En el original, aunque el gato caiga a 100 unidades por segundo, un toque fija su velocidad de ascenso en 224 unidades por segundo. La pantalla mide 380 unidades de alto."
+    "source": "6e271c54eb3f7fad",
+    "text": "Añade a project.yml que se puede jugar sin instalar nada ni iniciar sesión. Incluye las reglas de puntuación, colisión y reinicio, con un ejemplo en el que el gato consigue 3 puntos al pasar por 3 aberturas. Deja fuera por ahora la velocidad de ascenso y el color del fondo."
   },
   "sky13": {
     "source": "f6cb58e9d69ab83f",
     "text": "Compara el original con una alternativa"
   },
   "sky14": {
-    "source": "44e4cc5f323e5cb6",
-    "text": "¿Conservamos el valor 224? Juega dos veces en el mismo recorrido y cambia solo la velocidad de ascenso."
+    "source": "2a905e42c7df8359",
+    "text": "Si el gato sube más con cada clic, necesitarás menos clics, pero tal vez te cueste más pasar por las aberturas bajas. Comparemos dos velocidades en el recorrido original."
   },
   "sky15": {
-    "source": "6f86380de6e1fcdc",
-    "text": "Conserva el original intacto. En el mismo recorrido, déjame comparar A a 165 unidades por segundo con B a la velocidad original de 224. Cambia solo la velocidad inmediatamente después de un toque."
+    "source": "d9b3901312595c10",
+    "text": "Crea dos versiones en outputs/ a partir de project.yml sin modificar el original. Usa el mismo recorrido y cambia solo la velocidad de ascenso justo después del clic. En A usa 165 unidades por segundo y en B conserva las 224 originales. Comprueba las reglas de puntuación y reinicio en ambas versiones."
   },
   "sky16": {
     "source": "dc4f6646384b57d9",
@@ -1120,12 +1116,8 @@
     "text": "Lo que hemos aprendido"
   },
   "sky29": {
-    "source": "ae353912cd181a4b",
-    "text": "Cada abertura que atraviesas vale un punto y al volver a intentarlo la puntuación vuelve a cero. Aún no hay un archivo de especificación."
-  },
-  "sky30": {
-    "source": "7695f2f2c02f674c",
-    "text": "Una mejor capacidad de levantar peso puede requerir menos intentos, pero también dificulta el alcanzar los espacios más bajos. Intentemos ambas opciones antes de elegir una de ellas."
+    "source": "e0d401a1da9715c5",
+    "text": "Tras pasar por tres aberturas tienes 3 puntos. Al reiniciar después de un choque vuelves a 0. Los dos resultados deben mantenerse en las nuevas versiones."
   },
   "sky31": {
     "source": "012915d1d6c6bc63",
@@ -1304,8 +1296,8 @@
     "text": "Juego actualizado. Utilice las teclas de flecha o WASD para moverse, y presione Espacio para pausar."
   },
   "grove05": {
-    "source": "37ad6d77b0697b3d",
-    "text": "Guíe al brote a través de las sombras durante 30 segundos. Si logras mantenerte en esa posición por más tiempo en tu segunda ronda, ¿acaso eliges un ataque mejor o simplemente te vuelves mejor a esquivar los ataques? Juega primero, luego analiza el efecto de cada ataque."
+    "source": "e36243c5d8a0f269",
+    "text": "Vamos a crear un juego en el que hay que mover un brote con las flechas del teclado y sobrevivir 30 segundos. Al principio bastan el movimiento y el ataque automático. A medida que añadimos la recogida de gemas y las mejoras de ataque, el archivo de especificación se alarga. Veamos cuándo y cómo conviene dividirlo."
   },
   "grove06": {
     "source": "5d7c053199c39f9b",
@@ -1468,8 +1460,8 @@
     "text": "04　/　Capture & Verify · Registrar y probar"
   },
   "grove46": {
-    "source": "66840cdf703abc2b",
-    "text": "project.yml · Comportamiento de actualizaciones y pausas"
+    "source": "22a5ac043d9db742",
+    "text": "project.yml · Las cuatro funciones definidas hasta ahora"
   },
   "outputs01": {
     "source": "2f4e4e4b8ea100fb",
@@ -2788,8 +2780,8 @@
     "text": "02　Fundamentos"
   },
   "pomoSummary": {
-    "source": "4e0188da2bad9104",
-    "text": "Cambiaste el tiempo de concentración a 50 minutos, pero un temporizador sigue empezando en 25. Compara las versiones en un chat nuevo y decide qué cambiar."
+    "source": "5e5c04b866e4326f",
+    "text": "¿Cómo mejoro una versión sin tocar las demás?"
   },
   "pomoLink": {
     "source": "78414936dbef4e6c",
@@ -2932,16 +2924,16 @@
     "text": "Si la lista ya te sirve, puedes dejarlo aquí. Cuando necesites fechas de entrega, retoma el proyecto. La IA encontrará tus decisiones en la especificación."
   },
   "endSkyTitle": {
-    "source": "e676583b956132d3",
-    "text": "¿Cuántos pasos puedes atravesar?"
+    "source": "38abe0f6548e5034",
+    "text": "Cambia el fondo sin perder lo que define la especificación"
   },
   "endSkyNow": {
     "source": "0935325561d08e61",
     "text": "Los pasos cambian de altura. Por muy rápido que caiga el gato, al pulsar sube a {speed} unidades por segundo."
   },
   "endSky": {
-    "source": "b7c2b4ca78398799",
-    "text": "El atardecer es propio de esta versión. La especificación ya recoge las reglas de puntuación y el comportamiento de vuelo que hayas elegido. Otro agente podrá comprobar la misma caída."
+    "source": "01e73e404e46a654",
+    "text": "Partimos del juego original y registramos en <code>project.yml</code> lo que queríamos conservar. Ahora podemos abrir una conversación nueva y seguir desarrollando el juego a partir de esa especificación. El atardecer solo aparece en esta versión."
   },
   "endPaintTitle": {
     "source": "963f2de8ce273b7d",
@@ -2964,16 +2956,16 @@
     "text": "La imagen conserva el icono terminado. Guardar los pasos y los colores esperados en la especificación permite comprobar que Undo sigue funcionando igual tras reescribirlo."
   },
   "endGroveTitle": {
-    "source": "3ca9a6458cce5ad4",
-    "text": "Sobrevive 30 segundos con las dos mejoras"
+    "source": "633e052badbafd1a",
+    "text": "¿Cuántos puntos puedes conseguir en 30 segundos?"
   },
   "endGroveNow": {
-    "source": "0de57455132d02bb",
-    "text": "Ataca a varios enemigos cuando se agrupen o aumenta la velocidad si llegan de uno en uno. Los enemigos y el reloj se detienen mientras eliges."
+    "source": "af26d8d90607aac8",
+    "text": "El brote gana un punto por cada gema que recoge. La partida se pausa mientras eliges una mejora y gastar gemas no reduce la puntuación."
   },
   "endGrove": {
-    "source": "1285fb2f24f85034",
-    "text": "El juego sigue en pausa mientras eliges. Cuando retomes el trabajo con otro agente, sabrás dónde encontrar esa regla y cómo probarla."
+    "source": "2c1d8c3f326ba11a",
+    "text": "Empezamos con un solo archivo. Cuando la especificación creció, la dividimos por funciones. Para añadir la puntuación solo tuvimos que modificar la parte de la especificación dedicada a las gemas. Las reglas anteriores siguen en vigor."
   },
   "endTimeBefore": {
     "source": "b34fc05c93020310",
@@ -3064,20 +3056,20 @@
     "text": "¿Por qué falla «Deshacer» si la especificación pasa la validación?"
   },
   "cq4": {
-    "source": "3d574e2a16e3ac67",
-    "text": "¿Cómo recupero las reglas de un juego existente?"
+    "source": "07aa3414737c4e6b",
+    "text": "¿Cómo conservo la respuesta de los controles al actualizar el juego?"
   },
   "cq5": {
     "source": "6bd84f26b2d6e208",
     "text": "¿Puedo conservar una función de cada versión?"
   },
   "cq6": {
-    "source": "1aa81f4d66bc01e1",
-    "text": "¿Cuándo conviene dividir una especificación que sigue creciendo?"
+    "source": "94e2184e7b0b65c2",
+    "text": "¿Qué reglas cambian si doy puntos por recoger gemas?"
   },
   "skySetup": {
-    "source": "196daf334cd130fc",
-    "text": "Para seguir los pasos en tu editor, usa <a href=\"installation.html#skills\">Kimjang Skill</a> en la carpeta del código fuente del juego. Instala <a href=\"installation.html#runtime\">Node.js o Python</a> para comprobar la especificación. También puedes probar los juegos de esta página."
+    "source": "1d97ad001453a3e6",
+    "text": "Primero <a href=\"installation.html#skills\">instala la Skill de Kimjang</a> y asegúrate de tener <a href=\"installation.html#runtime\">Node.js o Python</a>. Abre la carpeta del código fuente del juego en Codex o Claude Code. Puedes empezar aunque aún no tengas un archivo <code>project.yml</code>."
   },
   "skyRebuild": {
     "source": "a98ff5eaf093570b",
@@ -3140,8 +3132,8 @@
     "text": "05　Avanzado"
   },
   "brickDesc": {
-    "source": "7f782798b4ff1ae8",
-    "text": "Combina la puntería de A, las dos bolas de B y los combos de C. ¿Necesita cada bola su propio combo?"
+    "source": "cfbfa94347ff6bb2",
+    "text": "¿Puedo combinar en una sola versión las funciones que más me gustan de cada una?"
   },
   "brickLink": {
     "source": "940ab708fe0c0d26",
@@ -3268,12 +3260,12 @@
     "text": "Bolas en juego"
   },
   "groveSplit": {
-    "source": "cd62b8dd0fa886e2",
-    "text": "¿Dónde buscamos las reglas para cambiar las mejoras?"
+    "source": "385eb083cfcb7c79",
+    "text": "Vamos a dividir la especificación por funciones"
   },
   "groveWhy": {
-    "source": "9f33939d750fd798",
-    "text": "Empezamos con un juego en el que debías sobrevivir 30 segundos. Ahora también hay reglas para recoger gemas y pausar la partida mientras eliges una mejora. Dale a las mejoras su propio archivo para poder modificarlas sin tocar el temporizador de supervivencia."
+    "source": "eaaae2d7e2a98971",
+    "text": "Al principio bastaban unas líneas. Ahora <code>project.yml</code> reúne 8 reglas y 9 casos sobre supervivencia, recogida de gemas, mejoras de ataque y pausa. Incluso si solo queremos cambiar cómo se recogen las gemas, cada vez tenemos que buscar esa sección en un archivo largo."
   },
   "groveRequest": {
     "source": "28fc206571dc996f",
@@ -3292,11 +3284,103 @@
     "text": "Volver a comprobar la pausa de dos segundos"
   },
   "groveResume": {
-    "source": "0b9ec59e16e55222",
-    "text": "Abre un chat nuevo y pregunta «Quiero añadir una tercera mejora. ¿Qué reglas debo conservar?». Si el agente encuentra en <code>specs/pause.yml</code> cuándo pausar y reanudar la partida, ya puedes continuar."
+    "source": "3762380073db3f6d",
+    "text": "Abre una conversación nueva para dar puntos por recoger gemas"
   },
   "groveDiff": {
     "source": "091495c701351eeb",
     "text": "Comparación de especificaciones"
+  },
+  "skyAdopt": {
+    "source": "b58abaa6891cc439",
+    "text": "Vamos a incorporar Kimjang a este juego. Con <strong>Reverse Capture</strong> examinamos el código para ver cómo funciona el juego y dejamos en la especificación lo que queremos conservar en las próximas versiones. No hace falta volver a programarlo desde cero."
+  },
+  "skyDraft": {
+    "source": "6cc752351c4a1ada",
+    "text": "Este primer <code>project.yml</code> ya identifica dos funciones, la puntuación y el vuelo. Ahora vamos a decidir cómo deben funcionar en las próximas versiones."
+  },
+  "skyObserved": {
+    "source": "27fb55b189dd8eec",
+    "text": "Comportamiento del juego original"
+  },
+  "skyPlan": {
+    "source": "9c129bcf59ed1822",
+    "text": "Qué incluir en la primera especificación"
+  },
+  "skyScore": {
+    "source": "8aa4e304f2404d32",
+    "text": "Cada paso entre obstáculos vale un punto."
+  },
+  "skyRetry": {
+    "source": "81758e12eb876fb9",
+    "text": "Al chocar, la partida termina. La siguiente empieza con cero puntos."
+  },
+  "skyLift": {
+    "source": "bd6dbfa77303cd9d",
+    "text": "Incluso en plena caída, un clic hace que el gato suba de inmediato a 224 unidades por segundo."
+  },
+  "skyTheme": {
+    "source": "83fe73d9873c9d15",
+    "text": "El fondo muestra un cielo azul."
+  },
+  "skyKeep": {
+    "source": "a1f41e0a1ad2c210",
+    "text": "Lo registramos como regla."
+  },
+  "skyWait": {
+    "source": "0bc3ce582f497fe0",
+    "text": "Lo decidiremos tras probar otra velocidad."
+  },
+  "skySkip": {
+    "source": "e15ac5bcf0344114",
+    "text": "Puede variar de una versión a otra."
+  },
+  "groveOrganize": {
+    "source": "fabe7e25a9b57fde",
+    "text": "Cuando el código crece, solemos separarlo en archivos por función. Podemos hacer lo mismo con la especificación. Esta vez solo vamos a reorganizar los archivos. Los requisitos y el comportamiento del juego se mantienen."
+  },
+  "groveBefore": {
+    "source": "d5817ebb8f7ac19d",
+    "text": "Antes de la división"
+  },
+  "groveAfter": {
+    "source": "c5371a33589b4cd6",
+    "text": "Después de la división"
+  },
+  "groveReason": {
+    "source": "972a2f58c6f36521",
+    "text": "Al comprar una mejora, gastas parte de tus gemas. Para saber cuántas has recogido en total durante la partida, puedes contar por separado las gemas disponibles y los puntos acumulados."
+  },
+  "groveScoreAsk": {
+    "source": "b6b5bd9cf66c1287",
+    "text": "Lee project.yml y specs/ y suma un punto por cada gema que recoja. Al gastar gemas en mejoras, conserva la puntuación. Vuelve a comprobar los requisitos para conseguir mejoras y el funcionamiento de la pausa."
+  },
+  "groveScope": {
+    "source": "ddc51d98f31d0898",
+    "text": "En la especificación solo cambia <code>specs/gems.yml</code>. En el código del juego añadimos el cálculo de los puntos y el marcador. Conservamos el coste de las mejoras en gemas y las condiciones de pausa."
+  },
+  "groveTry": {
+    "source": "79ae7eaf9bd2a074",
+    "text": "Al recoger 3 gemas, tienes 3 puntos. Al elegir una mejora, te quedas con 0 gemas y conservas los 3 puntos. ¿Qué pasa cuando recoges la siguiente gema?"
+  },
+  "grovePoints": {
+    "source": "276516218c1cd127",
+    "text": "Puntos"
+  },
+  "groveBalance": {
+    "source": "3bf006661c5bdfff",
+    "text": "Gemas disponibles"
+  },
+  "groveSpent": {
+    "source": "3bc570469f0fdced",
+    "text": "Justo después de la mejora"
+  },
+  "groveNext": {
+    "source": "4e9721f31f356cbd",
+    "text": "Al recoger la siguiente gema"
+  },
+  "groveReady": {
+    "source": "150147f94c7c7361",
+    "text": "Antes de elegir una mejora"
   }
 }

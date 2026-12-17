@@ -804,20 +804,20 @@
     "text": "Si vous débutez, commencez par le projet 01. Sinon, choisissez le problème qui vous occupe. Les numéros suggèrent un ordre d’apprentissage. Le Level indique la maturité de la spécification de chaque fonctionnalité."
   },
   "examples10": {
-    "source": "fce8e4d3ee345198",
-    "text": "Les tâches terminées doivent-elles rester à leur place ou passer en bas de la liste ? Une seule règle de tri détermine quelle version réussit le test."
+    "source": "56d63a9c94407850",
+    "text": "Faut-il définir toutes les exigences dès le départ ?"
   },
   "examples11": {
-    "source": "d9602536a50b1fd7",
-    "text": "Comment la vitesse du chat change-t-elle si vous cliquez en plein vol ? Observez le jeu et consignez les commandes à conserver pour la prochaine version."
+    "source": "ace0bdfedbf6ac66",
+    "text": "Peut-on adopter Kimjang pour un projet existant ?"
   },
   "examples12": {
-    "source": "3aa55c8925eb6cbd",
-    "text": "Tracez une ligne et cliquez sur Annuler. Combien de cases doivent retrouver leur couleur d’origine ? Consignez les gestes et le résultat attendu dans un scénario."
+    "source": "bda6aca69c11e887",
+    "text": "Comment vérifier que l’IA a bien réalisé ce que j’attendais ?"
   },
   "examples13": {
-    "source": "456865dc96fe373c",
-    "text": "Quand les règles se multiplient, séparez la survie et les améliorations en deux fichiers. Vérifiez que le jeu se met toujours en pause dans les mêmes conditions."
+    "source": "d931bf80b9b26860",
+    "text": "Comment organiser la spécification quand le projet prend de l’ampleur ?"
   },
   "examples14": {
     "source": "63336f1f3f5afdd7",
@@ -836,8 +836,8 @@
     "text": "04　Mise en pratique"
   },
   "examples18": {
-    "source": "bce4c8d136979b8d",
-    "text": "Examiner le jeu →"
+    "source": "796d681e99e31c68",
+    "text": "Partir du jeu pour rédiger la spécification →"
   },
   "examples19": {
     "source": "35fc66f005a691bd",
@@ -1016,56 +1016,52 @@
     "text": "Flappy Cat. Cliquez ou appuyez sur la barre d’espace pour voler."
   },
   "sky03": {
-    "source": "2b067054ffb6268e",
-    "text": "Vous voulez changer le décor d’un jeu par navigateur développé sans spécification. Les joueurs tiennent à la façon dont chaque clic fait voler le chat entre les obstacles. Examinez d’abord le jeu et choisissez les comportements à conserver."
+    "source": "e0900f2fad5fc1d9",
+    "text": "Imaginez que vous ayez développé un jeu par navigateur avec l’aide d’une IA. Dans Flappy Cat, un clic fait monter le chat et chaque passage entre deux obstacles rapporte un point. Après plusieurs essais, les commandes vous plaisent. Mais pour retrouver ce que vous aviez décidé de conserver, il faudrait éplucher toutes vos conversations."
   },
   "sky04": {
-    "source": "e9fba00f30a0403b",
-    "text": "Essayez d’abord le jeu original"
+    "source": "15ce5c9eb4508ef1",
+    "text": "Rédigeons une première spécification à partir du code existant"
   },
   "sky05": {
-    "source": "eb9718ab1dd020a7",
-    "text": "Combien de points rapporte chaque passage ? Que se passe-t-il quand vous recommencez après une collision ? Demandez à l’agent de vérifier ces deux situations."
+    "source": "48d91128df81c7b6",
+    "text": "Demandez à l’IA de décrire d’abord le but du jeu et ses principales fonctionnalités. Inutile de retrouver vos anciennes conversations pour tout lui réexpliquer."
   },
   "sky06": {
-    "source": "02acdf459bad258d",
-    "text": "Vérifie comment fonctionnent le score et le redémarrage dans ce jeu. Ne modifie aucun fichier pour le moment."
+    "source": "1239d62a18199004",
+    "text": "Je veux utiliser Kimjang pour ce jeu. Lis le code existant et crée un fichier project.yml à la racine du projet. Pour commencer, inscris-y seulement le but du jeu et ses principales fonctionnalités. Décris-moi à part ce que tu as observé sur le score, le redémarrage et le vol. Ne touche pas au code du jeu."
   },
   "sky07": {
-    "source": "3240448629284e4a",
-    "text": "Cliquez sur le jeu ou appuyez sur Play. Utilisez ensuite la touche Espace pour voler. Assurez-vous que votre prochain essai commence à zéro."
+    "source": "85cb02368334864e",
+    "text": "Jouez maintenant à la version d’origine pour vérifier qu’elle correspond à la spécification. Cliquez sur le jeu ou appuyez sur la barre d’espace pour faire monter le chat."
   },
   "sky08": {
-    "source": "fc579d8fa4089ec3",
-    "text": "Choisissez les comportements à conserver. Commençons par le score et le redémarrage. Nous examinerons ensuite les commandes de plus près."
+    "source": "cfc11e15347d2091",
+    "text": "L’IA peut désormais s’appuyer sur <code>project.yml</code> pour créer de nouvelles versions. Nous pouvons faire varier la vitesse de montée, encore à définir, tout en gardant les mêmes règles de score."
   },
   "sky09": {
-    "source": "ab34d4034103b7eb",
-    "text": "Que se passe-t-il si vous cliquez pendant la chute ?"
+    "source": "fa6e37c6f86fe28d",
+    "text": "Choisissons les comportements à conserver"
   },
   "sky10": {
-    "source": "9d58c0c47fc46dc7",
-    "text": "Le Reverse Capture consiste à observer un programme existant et à choisir les comportements à inscrire dans la spécification. Vous pouvez laisser de côté les valeurs qui vous importent peu."
+    "source": "f7127800df60864a",
+    "text": "Voyons ce que l’IA a relevé dans le jeu d’origine. Le calcul du score et le redémarrage nous conviennent. En revanche, avant de fixer la hauteur que le chat peut gagner en un clic, nous aimerions essayer un autre réglage."
   },
   "sky11": {
-    "source": "e031007e6a6e7f79",
-    "text": "Note qu’on peut jouer sans installation ni connexion et relancer la partie dès qu’une collision y met fin. Consigne un point par passage et la remise à zéro du score au redémarrage. Vérifie comment un clic modifie la vitesse du chat en pleine chute. Ne consigne pas encore la vitesse."
-  },
-  "sky12": {
-    "source": "352ff3760723108d",
-    "text": "Dans le jeu original, même si le chat descend à 100 unités par seconde, un clic le fait aussitôt remonter à 224 unités par seconde. L’écran mesure 380 unités de haut."
+    "source": "6e271c54eb3f7fad",
+    "text": "Ajoute dans project.yml qu’on peut jouer sans installation ni connexion. Inscris aussi les règles de score, de collision et de redémarrage. Donne l’exemple de trois passages qui rapportent trois points. Pour l’instant, laisse de côté la vitesse de montée et la couleur du ciel."
   },
   "sky13": {
     "source": "f6cb58e9d69ab83f",
     "text": "Comparez les commandes d’origine à une autre variante"
   },
   "sky14": {
-    "source": "44e4cc5f323e5cb6",
-    "text": "Faut-il garder la valeur de 224 ? Essayez tour à tour le même parcours avec la vitesse de montée d’origine et une vitesse plus faible."
+    "source": "2a905e42c7df8359",
+    "text": "Si le chat monte plus haut en un clic, on clique moins souvent, mais les passages bas deviennent plus difficiles à négocier. Comparons deux vitesses sur le parcours d’origine."
   },
   "sky15": {
-    "source": "6f86380de6e1fcdc",
-    "text": "Garde l’original intact. Sur le même parcours, fais varier uniquement la vitesse de montée juste après un clic. Je veux comparer A à 165 unités par seconde et B à la vitesse d’origine de 224 unités par seconde."
+    "source": "d9b3901312595c10",
+    "text": "À partir de project.yml, crée deux versions dans outputs/ sans modifier le jeu d’origine. Sur le même parcours, fais varier uniquement la vitesse de montée juste après le clic. Fixe-la à 165 unités par seconde dans A et conserve les 224 d’origine dans B. Vérifie les règles de score et de redémarrage dans les deux versions."
   },
   "sky16": {
     "source": "dc4f6646384b57d9",
@@ -1120,12 +1116,8 @@
     "text": "Ce que nous avons appris"
   },
   "sky29": {
-    "source": "ae353912cd181a4b",
-    "text": "Chaque passage rapporte un point. Le score revient à zéro au redémarrage. Il n’y a pas encore de fichier de spécification."
-  },
-  "sky30": {
-    "source": "7695f2f2c02f674c",
-    "text": "Un ascenseur plus fort peut prendre moins de coups mais rendre plus difficile d'atteindre un faible écart."
+    "source": "e0d401a1da9715c5",
+    "text": "Après trois passages, le score est de 3 points. Une nouvelle partie après une collision commence à 0. Les nouvelles versions doivent donner les mêmes résultats."
   },
   "sky31": {
     "source": "012915d1d6c6bc63",
@@ -1304,8 +1296,8 @@
     "text": "Jeu mis à jour. Utilisez les flèches ou les touches WASD pour vous déplacer, et la touche Space pour faire une pause."
   },
   "grove05": {
-    "source": "37ad6d77b0697b3d",
-    "text": "Guide le sprout à travers les ombres pendant 30 secondes. Si vous pouvez tenir plus longtemps lors de votre deuxième tentative, avez-vous choisi une attaque plus efficace, ou simplement vous êtes-vous mieux entraîné pour éviter les attaques ? Jouez d’abord, puis observez l’effet de chaque attaque."
+    "source": "e36243c5d8a0f269",
+    "text": "Créons un jeu où vous guidez une pousse avec les flèches du clavier pour survivre 30 secondes. Au départ, il suffit de pouvoir se déplacer et d’attaquer automatiquement. À mesure que nous ajoutons la collecte des gemmes et les améliorations des attaques, la spécification s’allonge. Voyons quand et comment la répartir entre plusieurs fichiers."
   },
   "grove06": {
     "source": "5d7c053199c39f9b",
@@ -1468,8 +1460,8 @@
     "text": "04　/　Capture & Verify · Enregistrement et test"
   },
   "grove46": {
-    "source": "66840cdf703abc2b",
-    "text": "project.yml · Progrès et comportement de pause"
+    "source": "22a5ac043d9db742",
+    "text": "project.yml · Les quatre fonctionnalités définies jusqu’ici"
   },
   "outputs01": {
     "source": "2f4e4e4b8ea100fb",
@@ -2788,8 +2780,8 @@
     "text": "02　Bases"
   },
   "pomoSummary": {
-    "source": "4e0188da2bad9104",
-    "text": "Vous avez porté la durée à 50 minutes, mais un minuteur démarre toujours à 25. Comparez les versions dans une nouvelle conversation et décidez quoi modifier."
+    "source": "5e5c04b866e4326f",
+    "text": "Comment améliorer une version sans toucher aux autres ?"
   },
   "pomoLink": {
     "source": "78414936dbef4e6c",
@@ -2932,16 +2924,16 @@
     "text": "Si cette liste vous convient, vous pouvez vous arrêter ici. Reprenez le projet quand vous aurez besoin de dates limites. L’IA retrouvera vos décisions dans la spécification."
   },
   "endSkyTitle": {
-    "source": "e676583b956132d3",
-    "text": "Combien de passages franchirez-vous ?"
+    "source": "38abe0f6548e5034",
+    "text": "Changeons le décor en respectant la spécification"
   },
   "endSkyNow": {
     "source": "0935325561d08e61",
     "text": "La hauteur des passages varie. Quelle que soit la vitesse de chute, un clic fait remonter le chat à {speed} unités par seconde."
   },
   "endSky": {
-    "source": "b7c2b4ca78398799",
-    "text": "Vous avez consigné les comportements à conserver. Un autre agent pourra maintenant vérifier les commandes dans les mêmes conditions de chute. Le coucher de soleil reste propre à cette version."
+    "source": "01e73e404e46a654",
+    "text": "Nous avons consigné dans <code>project.yml</code> les comportements à conserver du jeu d’origine. Vous pouvez maintenant poursuivre le développement dans une nouvelle conversation à partir de ce fichier. Le coucher de soleil reste propre à cette version."
   },
   "endPaintTitle": {
     "source": "963f2de8ce273b7d",
@@ -2964,16 +2956,16 @@
     "text": "L’image conserve l’icône terminée. Inscrire les gestes et les couleurs attendues dans la spécification permet de vérifier que la commande Undo fonctionne toujours de la même façon après une réécriture."
   },
   "endGroveTitle": {
-    "source": "3ca9a6458cce5ad4",
-    "text": "Tenez 30 secondes en choisissant entre les deux améliorations"
+    "source": "633e052badbafd1a",
+    "text": "Combien de points marquerez-vous en 30 secondes ?"
   },
   "endGroveNow": {
-    "source": "0de57455132d02bb",
-    "text": "Visez plusieurs ennemis en groupe ou attaquez plus vite quand ils arrivent un par un. Les ennemis et le chrono s’arrêtent pendant le choix."
+    "source": "af26d8d90607aac8",
+    "text": "Chaque gemme ramassée rapporte un point. Le jeu se met en pause pendant le choix d’une amélioration. Dépenser des gemmes ne fait pas baisser le score."
   },
   "endGrove": {
-    "source": "1285fb2f24f85034",
-    "text": "Le jeu se met toujours en pause pendant le choix d’une amélioration. Même si vous poursuivez le projet avec un autre agent, vous savez où trouver cette règle et comment la tester."
+    "source": "2c1d8c3f326ba11a",
+    "text": "Nous avons commencé par un seul fichier. Quand la spécification s’est allongée, nous l’avons divisée par fonctionnalité. Pour ajouter le score, il a suffi de modifier la partie consacrée aux gemmes. Les règles existantes du jeu restent les mêmes."
   },
   "endTimeBefore": {
     "source": "b34fc05c93020310",
@@ -3064,20 +3056,20 @@
     "text": "Pourquoi la commande Annuler échoue-t-elle alors que la spécification passe le contrôle ?"
   },
   "cq4": {
-    "source": "3d574e2a16e3ac67",
-    "text": "Comment retrouver les règles d’un jeu sans spécification ?"
+    "source": "07aa3414737c4e6b",
+    "text": "Comment garder les mêmes sensations de jeu dans la prochaine version ?"
   },
   "cq5": {
     "source": "6bd84f26b2d6e208",
     "text": "Puis-je retenir une fonctionnalité de chacune des trois versions ?"
   },
   "cq6": {
-    "source": "1aa81f4d66bc01e1",
-    "text": "Quand faut-il répartir la spécification sur plusieurs fichiers ?"
+    "source": "94e2184e7b0b65c2",
+    "text": "Quelles règles faut-il modifier pour que les gemmes rapportent des points ?"
   },
   "skySetup": {
-    "source": "196daf334cd130fc",
-    "text": "Pour suivre ces étapes dans votre éditeur, lancez le <a href=\"installation.html#skills\">Skill Kimjang</a> dans le dossier source du jeu. Utilisez <a href=\"installation.html#runtime\">Node.js ou Python</a> pour vérifier la spécification. Vous pouvez aussi essayer les jeux ci-dessous."
+    "source": "1d97ad001453a3e6",
+    "text": "Commencez par <a href=\"installation.html#skills\">installer le Skill Kimjang</a> et vérifiez que vous disposez de <a href=\"installation.html#runtime\">Node.js ou Python</a>. Ouvrez le dossier source du jeu dans Codex ou Claude Code. Le fichier <code>project.yml</code> peut encore être absent."
   },
   "skyRebuild": {
     "source": "a98ff5eaf093570b",
@@ -3140,8 +3132,8 @@
     "text": "05　Avancé"
   },
   "brickDesc": {
-    "source": "7f782798b4ff1ae8",
-    "text": "Combinez l’angle de rebond de A, le mode multiballe de B et les combos de C. Faut-il un combo par balle ?"
+    "source": "cfbfa94347ff6bb2",
+    "text": "Comment réunir dans une seule version mes fonctionnalités préférées de chaque variante ?"
   },
   "brickLink": {
     "source": "940ab708fe0c0d26",
@@ -3268,12 +3260,12 @@
     "text": "Balles en jeu"
   },
   "groveSplit": {
-    "source": "cd62b8dd0fa886e2",
-    "text": "Où chercher pour modifier les améliorations ?"
+    "source": "385eb083cfcb7c79",
+    "text": "Répartissons la spécification par fonctionnalité"
   },
   "groveWhy": {
-    "source": "9f33939d750fd798",
-    "text": "Au départ, il suffisait de survivre 30 secondes. Nous avons depuis précisé comment récolter les gemmes et ce qui s’arrête pendant le choix d’une amélioration. Un fichier distinct permet de modifier les améliorations sans toucher à la durée de survie."
+    "source": "eaaae2d7e2a98971",
+    "text": "Quelques lignes suffisaient au départ. Le fichier <code>project.yml</code> contient maintenant 8 règles et 9 scénarios couvrant la survie, la collecte des gemmes, les améliorations des attaques et la pause. Même pour une petite modification de la collecte, il faut retrouver le bon passage dans ce long fichier."
   },
   "groveRequest": {
     "source": "28fc206571dc996f",
@@ -3292,11 +3284,103 @@
     "text": "Revérifier la pause de deux secondes"
   },
   "groveResume": {
-    "source": "0b9ec59e16e55222",
-    "text": "Dans une nouvelle conversation, demandez à l’agent « J’aimerais ajouter une troisième amélioration. Quelles règles dois-je respecter ? » S’il retrouve les conditions de pause et de reprise dans <code>specs/pause.yml</code>, vous pouvez poursuivre le développement."
+    "source": "3762380073db3f6d",
+    "text": "Ajoutons des points pour les gemmes dans une nouvelle conversation"
   },
   "groveDiff": {
     "source": "091495c701351eeb",
     "text": "Comparaison des spécifications"
+  },
+  "skyAdopt": {
+    "source": "b58abaa6891cc439",
+    "text": "Adoptons Kimjang pour ce jeu. On peut examiner le code pour comprendre comment le jeu fonctionne, puis inscrire dans la spécification les comportements à conserver. C’est le principe de la <strong>Reverse Capture</strong>. Inutile de recréer le jeu de zéro."
+  },
+  "skyDraft": {
+    "source": "6cc752351c4a1ada",
+    "text": "Le premier fichier <code>project.yml</code> mentionne le score et le vol. Reste à choisir les comportements à conserver dans la prochaine version."
+  },
+  "skyObserved": {
+    "source": "27fb55b189dd8eec",
+    "text": "Comportement observé dans le jeu d’origine"
+  },
+  "skyPlan": {
+    "source": "9c129bcf59ed1822",
+    "text": "Décision pour la première spécification"
+  },
+  "skyScore": {
+    "source": "8aa4e304f2404d32",
+    "text": "Chaque passage entre deux obstacles rapporte un point."
+  },
+  "skyRetry": {
+    "source": "81758e12eb876fb9",
+    "text": "Une collision met fin à la partie. On recommence à 0 point."
+  },
+  "skyLift": {
+    "source": "bd6dbfa77303cd9d",
+    "text": "Même en pleine chute, un clic fait aussitôt remonter le chat à 224 unités par seconde."
+  },
+  "skyTheme": {
+    "source": "83fe73d9873c9d15",
+    "text": "Le décor est un ciel bleu."
+  },
+  "skyKeep": {
+    "source": "a1f41e0a1ad2c210",
+    "text": "En faire une règle."
+  },
+  "skyWait": {
+    "source": "0bc3ce582f497fe0",
+    "text": "Comparer deux vitesses avant de décider."
+  },
+  "skySkip": {
+    "source": "e15ac5bcf0344114",
+    "text": "Laisser chaque version choisir son décor."
+  },
+  "groveOrganize": {
+    "source": "fabe7e25a9b57fde",
+    "text": "On peut répartir une longue spécification entre plusieurs fichiers, comme on le fait pour le code. Modifions uniquement l’organisation des fichiers en conservant les exigences et le comportement du jeu."
+  },
+  "groveBefore": {
+    "source": "d5817ebb8f7ac19d",
+    "text": "Avant la séparation"
+  },
+  "groveAfter": {
+    "source": "c5371a33589b4cd6",
+    "text": "Après la séparation"
+  },
+  "groveReason": {
+    "source": "972a2f58c6f36521",
+    "text": "Acheter une amélioration réduit le nombre de gemmes disponibles. Pour savoir combien vous en avez ramassé depuis le début de la partie, comptons séparément le score et les gemmes qu’il vous reste à dépenser."
+  },
+  "groveScoreAsk": {
+    "source": "b6b5bd9cf66c1287",
+    "text": "Lis project.yml et les fichiers de specs/. Ajoute un point par gemme ramassée. Le score doit rester intact quand on dépense des gemmes pour une amélioration. Vérifie à nouveau les conditions d’amélioration et le fonctionnement de la pause."
+  },
+  "groveScope": {
+    "source": "ddc51d98f31d0898",
+    "text": "Dans la spécification, seul <code>specs/gems.yml</code> change. Dans le code du jeu, nous ajoutons le calcul et l’affichage du score. Le nombre de gemmes requis pour une amélioration et les conditions de mise en pause restent les mêmes."
+  },
+  "groveTry": {
+    "source": "79ae7eaf9bd2a074",
+    "text": "Ramassez 3 gemmes pour marquer 3 points. Après avoir choisi une amélioration, il vous reste 0 gemme et toujours 3 points. Que se passe-t-il à la prochaine gemme ?"
+  },
+  "grovePoints": {
+    "source": "276516218c1cd127",
+    "text": "Score"
+  },
+  "groveBalance": {
+    "source": "3bf006661c5bdfff",
+    "text": "Gemmes disponibles"
+  },
+  "groveSpent": {
+    "source": "3bc570469f0fdced",
+    "text": "Après l’amélioration"
+  },
+  "groveNext": {
+    "source": "4e9721f31f356cbd",
+    "text": "Gemme suivante"
+  },
+  "groveReady": {
+    "source": "150147f94c7c7361",
+    "text": "Avant le choix"
   }
 }

@@ -80,7 +80,7 @@
 <article class="focus essay lesson">
 <div class="intro">
 <div class="tag">06　Итоговый проект</div>
-<h1>Sprout Guard</h1><p>Помогите ростку продержаться среди теней 30 секунд. Если во второй попытке получилось дольше, причина в улучшении или в том, что вы научились уклоняться? Сначала сыграем, затем измерим эффект каждого улучшения.</p>
+<h1>Sprout Guard</h1><p>Создадим игру, в которой нужно управлять ростком с помощью стрелок и продержаться 30 секунд. Для начала хватит движения и автоматических атак. По мере того как мы добавляем сбор самоцветов и улучшения атак, файл спецификации растёт. Разберёмся, когда и как его лучше разделить.</p>
 </div>
 <section id="requirements" class="requirements">
 <div class="tag" lang="en">Requirements</div>
@@ -157,7 +157,7 @@ features:
 <div class="agent-prompt">
 <blockquote>Сохраните оба улучшения. Один атакующий снаряд никогда не должен попасть по одному и тому же врагу дважды. Убедитесь, что перемещение, движение врага, автоматические атаки и таймер останавливаются во время выбора опции, а затем возобновляются сразу после этого.</blockquote>
 </div>
-<div class="code"><div>project.yml · Улучшения и пауза<button data-copy>Копировать</button></div><pre id="updated">project: Sprout Guard
+<div class="code"><div>project.yml · Четыре функции, которые мы уже описали<button data-copy>Копировать</button></div><pre id="updated">project: Sprout Guard
 desc: Survive a swarm of shadows in a single-screen browser game.
 features:
   - name: Survival
@@ -225,15 +225,21 @@ features:
 
 <section id="refactor">
 <div class="tag">05　/　Specification Refactoring</div>
-<h2>Где искать правила, чтобы изменить только улучшения?</h2><p>Сначала нужно было просто продержаться 30 секунд. Потом появились правила сбора самоцветов и паузы на время выбора улучшения. Если описать функции отдельно, будет удобнее менять улучшения, не затрагивая таймер выживания.</p>
+<h2>Разделим разросшуюся спецификацию по функциям</h2><p>Сначала хватало нескольких строк. Теперь в одном файле <code>project.yml</code> собраны 8 правил и 9 сценариев для четырёх функций. Они описывают выживание, сбор самоцветов, улучшение атак и паузу. Даже ради небольшой правки в правилах сбора приходится каждый раз искать нужный фрагмент в длинном файле.</p><p>Как и код, длинную спецификацию удобно разбить на файлы по функциям. На этот раз изменим только структуру файлов. Требования и поведение игры останутся прежними.</p>
 <div class="agent-prompt"><blockquote>Разнеси выживание, улучшения, сбор самоцветов и паузу по отдельным файлам. Сохрани поведение, сравни спецификации и проверь паузу при выборе улучшения.</blockquote></div>
 <p>Теперь у каждой из четырёх функций свой файл. В корневом файле остались только название и описание проекта. Файлы из <code>specs/</code> загружаются автоматически, указывать пути не нужно.</p>
-<div class="code"><div>specs/</div><pre>project.yml
+<div class="spec-trees">
+<div class="code"><div>До разделения</div><pre>project.yml
+├── Survival
+├── Upgrades
+├── Gems
+└── Upgrade pause</pre></div>
+<div class="code"><div>После разделения</div><pre>project.yml
 specs/
 ├── survival.yml
 ├── upgrades.yml
 ├── gems.yml
-└── pause.yml</pre></div>
+└── pause.yml</pre></div></div>
 <div class="code"><div>project.yml</div><pre data-yaml>project: Sprout Guard
 desc: Survive a swarm of shadows in a single-screen browser game.</pre></div><div class="code"><div>specs/survival.yml</div><pre data-yaml>name: Survival
 rules:
@@ -303,10 +309,37 @@ PASS (4 features)</pre></div>
 <div class="actions"><button class="button" id="grove-retest">Повторить проверку паузы на 2 секунды</button></div>
 <output id="pause-proof" aria-live="polite"></output>
 </div>
-<p>Начните новый чат с просьбы «Хочу добавить ещё один вариант улучшения. Сначала скажи, какие правила нужно сохранить». Если ИИ найдёт условия паузы и возобновления игры в <code>specs/pause.yml</code>, можно продолжать разработку.</p></section>
+</section>
 <section class="finish" id="result">
-<div class="tag">06　/　Готовая версия</div>
-<h2>Продержитесь 30 секунд с двумя улучшениями на выбор</h2>
+<div class="tag">06　/　Evolve</div>
+<h2>В новом чате добавим очки за самоцветы</h2>
+<p>Когда вы покупаете улучшение, запас самоцветов уменьшается. Чтобы видеть, сколько вы собрали за весь раунд, будем считать очки отдельно от самоцветов, которые ещё можно потратить.</p>
+<div class="agent-prompt"><blockquote>Прочитай project.yml и файлы в specs/. Начисляй по очку за каждый подобранный самоцвет. При покупке улучшений за самоцветы счёт должен оставаться прежним. Ещё раз проверь условия получения улучшений и работу паузы.</blockquote></div>
+<p>В спецификации изменится только <code>specs/gems.yml</code>. В код игры добавим подсчёт и отображение очков. Стоимость улучшений и условия приостановки игры останутся прежними.</p>
+<div class="code"><div>specs/gems.yml</div><pre id="score-spec" data-yaml>name: Gems
+rules:
+  - Defeated enemies drop gems.
+  - Collect each gem once when the sprout approaches it.
+  - Earn one point per gem collected. Spending gems on upgrades never reduces the score.
+cases:
+  - name: A single pickup
+    given: The sprout has no gems and an enemy drops one gem.
+    when: The player moves into pickup range.
+    then: The gem disappears, the sprout has one gem and the score increases by one.
+  - name: Spending gems
+    given: The sprout has just collected enough gems for an upgrade.
+    when: The player buys either upgrade.
+    then: The gems are spent and the score stays the same.</pre></div>
+<p>Соберите 3 самоцвета и получите 3 очка. После выбора улучшения останется 0 самоцветов и по-прежнему 3 очка. Что произойдёт, когда вы подберёте следующий самоцвет?</p>
+<table class="course-map score-check">
+<thead><tr><th>Выберите улучшение.</th><th>Самоцветы</th><th>Очки</th></tr></thead>
+<tbody>
+<tr><th>До выбора</th><td></td><td></td></tr>
+<tr><th>После улучшения</th><td></td><td></td></tr>
+<tr><th>Следующий самоцвет</th><td></td><td></td></tr>
+</tbody></table>
+<div class="tag">Готовая версия</div>
+<h2>Сколько очков вы наберёте за 30 секунд?</h2>
 <div class="grove result-app forest" id="final-grove">
 <div class="labhead"><b>Sprout Guard</b><span class="score"></span></div>
 <div class="arena">
@@ -320,9 +353,9 @@ PASS (4 features)</pre></div>
 
 <dl class="recap">
 <div><dt>Первый запрос</dt><dd>Создай браузерную игру, в которой нужно продержаться 30 секунд среди теней. Я отвечаю только за движение ростка. Пусть он автоматически атакует ближайшего врага.</dd></div>
-<div><dt>Результат</dt><dd>Поражайте сразу несколько врагов в группе или атакуйте чаще, когда они идут по одному. На время выбора враги и таймер замирают.</dd></div>
+<div><dt>Результат</dt><dd>Каждый подобранный самоцвет приносит очко. Пока вы выбираете улучшение, игра стоит на паузе. Когда вы тратите самоцветы, очки сохраняются.</dd></div>
 </dl>
-<p class="takeaway">Игра по-прежнему приостанавливается на время выбора улучшения. Даже если вы продолжите разработку с другим ИИ, вы знаете, в каком файле искать правило и как его проверить.</p>
+<p class="takeaway">Сначала нам хватало одного файла. Когда спецификация выросла, мы разделили её по функциям. Чтобы добавить подсчёт очков, в спецификации потребовалось изменить только раздел о самоцветах. Прежние правила игры сохранились.</p>
 </section>
 </article>
 <!-- pager -->

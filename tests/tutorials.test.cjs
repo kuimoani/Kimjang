@@ -262,3 +262,37 @@ test('The last brick ends a round exactly once',()=>{
   assert.equal(state.mode,'clear');
   assert.equal(state.score.total,10);
 });
+
+test('The final game awards points on pickup and never spends them on upgrades',()=>{
+  for(const choice of ['fast','extra']){
+    assert.deepEqual(game.scoreTrial(choice),[[3,3],[0,3],[1,4]]);
+    const s=game.makeRun(true,true);
+    assert.equal(s.points,0);
+    s.state='running';
+    s.drops=[{x:0,y:0}];
+    game.step(s);
+    assert.equal(s.points,0);
+    for(const threshold of [3,6]){
+      const initial=s.points;
+      s.drops=Array.from({length:threshold},()=>({x:s.x,y:s.y}));
+      game.step(s);
+      assert.equal(s.state,'choice');
+      assert.equal(s.points,initial+threshold);
+      const frozen=structuredClone(s);
+      for(let time=0;time<2000;time+=game.STEP)game.step(s,1,0);
+      assert.deepEqual(s,frozen);
+      assert.equal(game.improve(s,choice),true);
+      assert.equal(s.gems,0);
+      assert.equal(s.points,frozen.points);
+      game.step(s,1,0);
+      assert.equal(s.time,frozen.time+game.STEP);
+    }
+    assert.equal(s.points,9);
+  }
+  const earlier=game.makeRun();
+  earlier.state='running';
+  earlier.drops=[{x:earlier.x,y:earlier.y}];
+  game.step(earlier);
+  assert.equal(earlier.gems,1);
+  assert.equal(earlier.points,0);
+});

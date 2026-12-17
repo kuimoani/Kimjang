@@ -80,7 +80,7 @@
 <article class="focus essay lesson">
 <div class="intro">
 <div class="tag">06　Projeto final</div>
-<h1>Sprout Guard</h1><p>Guie o broto para além das sombras por 30 segundos. Se você conseguir permanecer por mais tempo na segunda tentativa, será que escolheu um ataque melhor ou simplesmente se tornou melhor em evitar os ataques? Jogue primeiro, e depois analise o efeito de cada ataque.</p>
+<h1>Sprout Guard</h1><p>Vamos criar um jogo em que você move um broto com as setas do teclado para sobreviver por 30 segundos. No começo, basta se mover e atacar automaticamente. À medida que acrescentamos a coleta de gemas e as melhorias de ataque, a especificação em um único arquivo fica cada vez mais longa. Vamos ver quando e como dividi-la.</p>
 </div>
 <section id="requirements" class="requirements">
 <div class="tag" lang="en">Requirements</div>
@@ -157,7 +157,7 @@ features:
 <div class="agent-prompt">
 <blockquote>Mantenha as duas melhorias. Um ataque nunca deve atingir o mesmo inimigo duas vezes. Verifique se o movimento dos inimigos, os ataques automáticos e o relógio param enquanto escolho e voltam logo depois.</blockquote>
 </div>
-<div class="code"><div>project.yml · Atualizações e comportamento de pausa<button data-copy>Copiar</button></div><pre id="updated">project: Sprout Guard
+<div class="code"><div>project.yml · Os quatro recursos definidos até aqui<button data-copy>Copiar</button></div><pre id="updated">project: Sprout Guard
 desc: Survive a swarm of shadows in a single-screen browser game.
 features:
   - name: Survival
@@ -225,15 +225,21 @@ features:
 
 <section id="refactor">
 <div class="tag">05　/　Specification Refactoring</div>
-<h2>Onde procurar as regras para mudar as melhorias?</h2><p>Começamos com um jogo em que era preciso sobreviver por 30 segundos. Agora também há regras para coletar gemas e pausar a partida durante a escolha de uma melhoria. Coloque as melhorias em um arquivo próprio para poder ajustá-las sem mexer no cronômetro de sobrevivência.</p>
+<h2>Vamos dividir a especificação por recurso</h2><p>No início, bastavam poucas linhas. Agora o <code>project.yml</code> reúne 8 regras e 9 casos sobre sobrevivência, coleta de gemas, melhorias de ataque e pausa. Mesmo quando queremos mudar só a coleta de gemas, precisamos procurar o trecho certo em um arquivo longo.</p><p>Quando o código cresce, costumamos separar os arquivos por recurso. Podemos fazer o mesmo com a especificação. Desta vez, só vamos reorganizar os arquivos. Os requisitos e o funcionamento do jogo continuam iguais.</p>
 <div class="agent-prompt"><blockquote>Separe sobrevivência, melhorias, coleta de gemas e pausa em arquivos distintos. Preserve o comportamento, compare as especificações e teste a pausa durante a escolha.</blockquote></div>
 <p>Cada recurso agora tem seu próprio arquivo. O nome e a descrição do projeto ficam no arquivo raiz. O agente encontra automaticamente os arquivos em <code>specs/</code>.</p>
-<div class="code"><div>specs/</div><pre>project.yml
+<div class="spec-trees">
+<div class="code"><div>Antes da divisão</div><pre>project.yml
+├── Survival
+├── Upgrades
+├── Gems
+└── Upgrade pause</pre></div>
+<div class="code"><div>Depois da divisão</div><pre>project.yml
 specs/
 ├── survival.yml
 ├── upgrades.yml
 ├── gems.yml
-└── pause.yml</pre></div>
+└── pause.yml</pre></div></div>
 <div class="code"><div>project.yml</div><pre data-yaml>project: Sprout Guard
 desc: Survive a swarm of shadows in a single-screen browser game.</pre></div><div class="code"><div>specs/survival.yml</div><pre data-yaml>name: Survival
 rules:
@@ -303,10 +309,37 @@ PASS (4 features)</pre></div>
 <div class="actions"><button class="button" id="grove-retest">Verificar de novo a pausa de dois segundos</button></div>
 <output id="pause-proof" aria-live="polite"></output>
 </div>
-<p>Em uma nova conversa, pergunte “Quero incluir uma terceira melhoria. Quais regras preciso manter?” Se o agente encontrar em <code>specs/pause.yml</code> as condições para pausar e retomar o jogo, você já pode continuar.</p></section>
+</section>
 <section class="finish" id="result">
-<div class="tag">06　/　Versão final</div>
-<h2>Sobreviva por 30 segundos com as duas melhorias</h2>
+<div class="tag">06　/　Evolve</div>
+<h2>Abra uma nova conversa para incluir pontos pela coleta de gemas</h2>
+<p>Ao comprar uma melhoria, você gasta parte das gemas. Para saber quantas coletou ao longo da partida, é só contar separadamente as gemas disponíveis e os pontos acumulados.</p>
+<div class="agent-prompt"><blockquote>Leia o project.yml e a pasta specs/ e some um ponto a cada gema que eu coletar. Quando eu gastar gemas em melhorias, mantenha a pontuação. Confira de novo as condições para obter melhorias e o funcionamento da pausa.</blockquote></div>
+<p>Na especificação, só muda o arquivo <code>specs/gems.yml</code>. No código do jogo, acrescentamos o cálculo dos pontos e o placar. O custo das melhorias em gemas e as condições de pausa continuam os mesmos.</p>
+<div class="code"><div>specs/gems.yml</div><pre id="score-spec" data-yaml>name: Gems
+rules:
+  - Defeated enemies drop gems.
+  - Collect each gem once when the sprout approaches it.
+  - Earn one point per gem collected. Spending gems on upgrades never reduces the score.
+cases:
+  - name: A single pickup
+    given: The sprout has no gems and an enemy drops one gem.
+    when: The player moves into pickup range.
+    then: The gem disappears, the sprout has one gem and the score increases by one.
+  - name: Spending gems
+    given: The sprout has just collected enough gems for an upgrade.
+    when: The player buys either upgrade.
+    then: The gems are spent and the score stays the same.</pre></div>
+<p>Ao coletar 3 gemas, você ganha 3 pontos. Quando escolhe uma melhoria, fica com 0 gemas e mantém os 3 pontos. O que acontece quando coleta a próxima gema?</p>
+<table class="course-map score-check">
+<thead><tr><th>Escolha uma atualização.</th><th>Gemas disponíveis</th><th>Pontos</th></tr></thead>
+<tbody>
+<tr><th>Antes de escolher uma melhoria</th><td></td><td></td></tr>
+<tr><th>Logo após a melhoria</th><td></td><td></td></tr>
+<tr><th>Ao coletar a próxima gema</th><td></td><td></td></tr>
+</tbody></table>
+<div class="tag">Versão final</div>
+<h2>Quantos pontos você consegue em 30 segundos?</h2>
 <div class="grove result-app forest" id="final-grove">
 <div class="labhead"><b>Sprout Guard</b><span class="score"></span></div>
 <div class="arena">
@@ -320,9 +353,9 @@ PASS (4 features)</pre></div>
 
 <dl class="recap">
 <div><dt>Pedido inicial</dt><dd>Crie um jogo para navegador no qual eu movo o “sprout” para evitar as sombras por 30 segundos. Eu apenas guio o “sprout”. O “sprout” atacará automaticamente o inimigo mais próximo.</dd></div>
-<div><dt>Resultado atual</dt><dd>Ataque vários alvos quando vierem em grupo ou aumente a velocidade quando vierem um por vez. Os inimigos e o relógio param durante a escolha.</dd></div>
+<div><dt>Resultado atual</dt><dd>O broto ganha um ponto por gema coletada. O jogo fica em pausa enquanto você escolhe uma melhoria, e gastar gemas não reduz a pontuação.</dd></div>
 </dl>
-<p class="takeaway">O jogo continua em pausa enquanto você escolhe. Quando retomar o desenvolvimento com outro agente, você saberá onde encontrar essa regra e como testá-la.</p>
+<p class="takeaway">Começamos com um único arquivo. Quando a especificação cresceu, dividimos o conteúdo por recurso. Para incluir a pontuação, bastou mudar a parte da especificação que trata das gemas. As regras anteriores do jogo continuam valendo.</p>
 </section>
 </article>
 <!-- pager -->

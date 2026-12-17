@@ -130,6 +130,10 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
             await page.keyboard.press('Space');
             assert.equal(await page.locator('#court-D').getAttribute('data-mode'),'paused');
           }else if(name==='sky.html'){
+            assert.ok(await page.evaluate(()=>document.querySelector('#sky-draft').compareDocumentPosition(document.querySelector('#sky canvas')) & Node.DOCUMENT_POSITION_FOLLOWING));
+            assert.doesNotMatch(await text('#sky-draft'),/rules:|224/);
+            assert.match(await text('#base'),/Award one point/);
+            assert.doesNotMatch(await text('#base'),/224/);
             await click('[data-choice="0"]');assert.ok((await text('[data-part=testResult]')).includes('165'));
             assert.ok((await text('#flight-now')).includes('165'));
             await click('[data-choice="1"]');assert.ok((await text('[data-part=testResult]')).includes('224'));
@@ -216,6 +220,9 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
               assert.equal(await text('pre#base'),spec);
             }
           }else if(name==='grove.html'){
+            assert.deepEqual(await page.locator('.score-check td').allTextContents(),['3','3','0','3','1','4']);
+            assert.ok((await text('#final-grove .score')).includes(msg('grovePoints')+' 0'));
+            assert.ok(!(await text('#enhanced .score')).includes(msg('grovePoints')+' 0'));
             await click('#grove-retest');
             assert.equal((await text('#pause-proof')).split('PASS').length,3);
             await click('[data-count="1"]');assert.equal(await text('#fast b'),'4');assert.equal(await text('#extra b'),'3');

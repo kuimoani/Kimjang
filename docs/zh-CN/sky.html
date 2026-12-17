@@ -78,22 +78,39 @@
 </aside>
 <!-- /menu -->
 <div id="article" class="doc-body">
-<article class="focus essay" id="sky"><div class="intro"><div class="tag">04　应用</div><h1>Flappy Cat</h1><p>有个浏览器游戏，开发时一直没写规范。现在想换个背景，又想保留点击控制猫咪飞过障碍物时的手感。先看看游戏现在是怎么运行的，再选出新版本要保留的行为并记录下来。</p>
+<article class="focus essay" id="sky"><div class="intro"><div class="tag">04　应用</div><h1>Flappy Cat</h1><p>假设你和 AI 一起做了一款叫 Flappy Cat 的浏览器游戏。点一下，猫就会飞起来，穿过障碍物之间的空隙就能得分。经过几轮调整，手感终于让你满意了。可要问哪些行为是当时决定保留下来的，还得到好几段聊天记录里去找。</p><p>现在就给这个游戏用上 Kimjang。先从现有代码中了解游戏的运行方式，再挑出今后要保留的行为写进规范。这个过程叫作 <strong>Reverse Capture</strong>。你不用从头重做游戏。</p>
 </div>
 <section id="requirements" class="requirements">
 <div class="tag" lang="en">Requirements</div>
 <h2>安装 Kimjang Skill</h2>
-<p>要在编辑器中跟着做，请在现有游戏的源码目录里调用 <a href="installation.html#skills">Kimjang Skill</a>，用 <a href="installation.html#runtime">Node.js 或 Python</a> 检查规范。也可以直接用下方的游戏体验整个过程。</p>
+<p>先<a href="installation.html#skills">安装 Kimjang Skill</a>，准备好 <a href="installation.html#runtime">Node.js 或 Python</a>。用 Codex 或 Claude Code 打开现有游戏的源码目录。还没有 <code>project.yml</code> 也没关系。</p>
+<p>您可以尝试使用本页面上的示例，而无需安装任何软件。</p>
 
 </section>
-<section data-index="0"><div class="tag">01　/　Reverse Capture · Review</div><h2>先玩玩原版</h2><p>每通过一个通道能得几分？撞上障碍物后重新开始会怎样？让 AI 也检查这两种情况。</p><div class="agent-prompt">
-<blockquote>检查现有游戏怎么计分、怎么重新开始。先别改文件。</blockquote>
-</div>
-<p>点击游戏图标或按下播放键，然后使用空格键来飞行。确保你的下一次尝试是从零开始的。</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。点击或按空格键飞行。"></canvas><div class="controls between"><button data-part="start" class="button">开始</button><button data-part="pause" class="clear">暂停</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>我们所学到的东西</b><br>每通过一个通道得 1 分，重新开始时归零。目前还没有规范文件。</div></div>
-<p>从观察到的行为里选出下一版要保留的部分。先定下得分和重新开始的规则，操作手感再试一次。</p></section><section data-index="1"><div class="tag">02　/　Reverse Capture · Score</div><h2>下落时点击会怎样？</h2><p>检查现有实现，把需要保留的行为写进规范，这个过程叫 Reverse Capture。AI 找到的数值不必全部写成规则。</p><div class="agent-prompt">
-<blockquote>在规范里写明无需安装或登录就能玩，碰撞后游戏结束，可以立即重试。把每通过一个通道得 1 分、重新开始时归零写进规范。再看看下落时点击会怎样改变速度。先别把速度写进去。</blockquote>
-</div>
+<section data-index="0"><div class="tag">01　/　Reverse Capture</div>
+<h2>从现有源码生成第一份规范</h2><p>先让 AI 梳理游戏的目标和主要功能。你不用再翻出以前的对话，从头解释一遍。</p>
+<div class="agent-prompt"><blockquote>我想给这个游戏用上 Kimjang。读一下现有代码，在项目根目录创建 project.yml。先只写游戏目标和主要功能。把你查到的计分、重新开始和飞行方式单独告诉我。别改游戏代码。</blockquote></div>
+<div class="code"><div>project.yml · Draft</div><pre data-yaml id="sky-draft">project: Flappy Cat
+desc: >
+  A single-player game for short sessions in a desktop
+  browser. Guide a flying cat through gaps and pass
+  as many gates as possible before crashing.
+features:
+  - name: Score
+  - name: Lift</pre></div>
+<p>第一份 <code>project.yml</code> 列出了计分和飞行两项功能。接下来再决定哪些行为要保留到新版本里。</p></section>
 
+<section data-index="1"><div class="tag">02　/　Capture Review</div>
+<h2>哪些行为要原样保留？</h2><p>先看看 AI 在原版游戏里观察到了什么。现在的计分和重新开始方式都挺合适。至于点一下要飞多高，我们想先试试别的设置再决定。</p>
+<table class="course-map observations">
+<thead><tr><th>原版游戏中的行为</th><th>如何写进第一份规范</th></tr></thead>
+<tbody>
+<tr><td>每穿过一个障碍物间的空隙就得 1 分。</td><td>写成规则。</td></tr>
+<tr><td>撞上障碍物后游戏结束，重新开始时分数归零。</td><td>写成规则。</td></tr>
+<tr><td>即使正在下落，点击后也会立刻以每秒 224 单位的速度上升。</td><td>先比较不同速度，再做决定。</td></tr>
+<tr><td>背景是蓝天。</td><td>留给各版本自行决定。</td></tr>
+</tbody></table>
+<div class="agent-prompt"><blockquote>把无需安装或登录就能玩这一点，以及计分、碰撞和重新开始的规则都加到 project.yml 里。再举个例子，穿过 3 个空隙得 3 分。上升速度和背景颜色先别写进去。</blockquote></div>
 <div class="code" id="first-spec"><div>project.yml · 初始规范<button data-copy>复制</button></div><pre id="base">project: Flappy Cat
 desc: &gt;
   A single-player game for short sessions in a desktop
@@ -112,8 +129,10 @@ features:
         expected: 3
   - name: Lift
     desc: Click the game or press Space to lift the cat.</pre></div>
-<p>在原版中，即使猫正以每秒 100 单位的速度下落，点击后也会立刻以每秒 224 单位的速度上升。画面高度为 380 单位。</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。点击或按空格键飞行。"></canvas><div class="controls between"><button data-part="start" class="button">开始</button><button data-part="pause" class="clear">暂停</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>我们所学到的东西</b><br>更强的提升效果可能需要更少的点击次数，但也会使得达到较低的位置变得更加困难。在做出选择之前，我们先尝试一下这两种方式吧。</div></div></section><section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>比较原版和另一种手感</h2><p>要保留原来的 224 吗？在同一条赛道上交替试玩两个版本，看看只降低上升速度会有什么区别。</p><div class="agent-prompt">
-<blockquote>保留原版。在同一条赛道上只改变点击后的瞬时上升速度，让我比较 A 和 B。A 设为每秒 165 单位，B 保留原来的每秒 224 单位。</blockquote>
+<p>现在玩一局原版游戏，对照规范看看。点击画面或按空格键就能让猫飞起来。</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。点击或按空格键飞行。"></canvas><div class="controls between"><button data-part="start" class="button">开始</button><button data-part="pause" class="clear">暂停</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>我们所学到的东西</b><br>穿过 3 个空隙得 3 分，撞上障碍物后重新开始，分数归零。新版本也要满足这两条规则。</div></div>
+<p>接下来，AI 会根据 <code>project.yml</code> 开发新版本。计分规则已经定了，我们可以只调整还没定下来的上升速度。</p></section>
+<section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>比较原版和另一种手感</h2><p>每次飞得越高，需要点击的次数就越少，但要钻过位置较低的空隙可能就更难了。我们沿用原版的路线，比较两种上升速度。</p><div class="agent-prompt">
+<blockquote>保留原版，按 project.yml 在 outputs/ 里做两个版本。路线相同，只改点击后的上升速度。A 版用每秒 165 单位，B 版保留原来的每秒 224 单位。两个版本都要验证计分和重新开始的规则。</blockquote>
 </div>
 
 <p>两个版本的画面高度都是 380 单位。到达较高的通道需要点击几次？哪个版本更容易通过较低的通道？开始另一个版本时，当前游戏会暂停。</p><div class="studio pair"><div class="build surface" data-variant="0"><h4>A · 165 单位/秒</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。点击或按空格键飞行。"></canvas><div class="controls between"><button data-part="start" class="button">开始</button><button data-part="pause" class="clear">暂停</button><b data-part="score" aria-live="polite"></b></div></div><div class="build surface" data-variant="1"><h4>B · 224 单位/秒</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。点击或按空格键飞行。"></canvas><div class="controls between"><button data-part="start" class="button">开始</button><button data-part="pause" class="clear">暂停</button><b data-part="score" aria-live="polite"></b></div></div></div><div class="review"><b>我们所学到的东西</b><br>在这两个版本中，即使是剧烈的下降，也会在触碰时立即停止。是否有一个数字就足以再现这种效果呢？</div></section><section data-index="3"><div class="tag">04　/　Capture · 更新规范</div><h2>在轻触后立即记录速度</h2>
@@ -146,17 +165,17 @@ features:
 <div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>复制</button></div><pre id="updated"></pre></div></section>
 <section class="finish" id="result">
 <div class="tag">05　/　完成版</div>
-<h2>你能飞过几道关卡？</h2>
+<h2>这次按规范换个背景试试</h2>
 <div class="agent-prompt"><blockquote>保留原版，另做一个以晚霞为背景的新版本。重新检查规范中的得分、重新开始规则和我选定的飞行规则。</blockquote></div>
 <div class="result-app cat-console" id="final-flight">
 <div class="result-bar"><strong>Flappy Cat</strong><output class="result-setting" id="result-setting" data-a="A · 165 单位/秒" data-b="B · 224 单位/秒" data-trial="试用设置"></output></div>
 <canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。点击或按空格键飞行。"></canvas><div class="controls between"><button data-part="start" class="button">开始</button><button data-part="pause" class="clear">暂停</button><b data-part="score" aria-live="polite"></b></div></div>
 
 <dl class="recap">
-<div><dt>最初的请求</dt><dd>检查现有游戏怎么计分、怎么重新开始。先别改文件。</dd></div>
+<div><dt>最初的请求</dt><dd>我想给这个游戏用上 Kimjang。读一下现有代码，在项目根目录创建 project.yml。先只写游戏目标和主要功能。把你查到的计分、重新开始和飞行方式单独告诉我。别改游戏代码。</dd></div>
 <div><dt>现在的效果</dt><dd><span id="flight-now" data-done="通道高度会变化。无论猫咪下落有多快，点击后都会立刻以每秒 {speed} 个单位的速度上升。" data-later="还没做决定，可以按当前设置继续试用。规格里只保留了两个版本共有的要求。"></span></dd></div>
 </dl>
-<p class="takeaway">我们从原版中选出了需要保留的行为并写进规范。以后换个 AI 也能在相同的下落条件下检验操作手感。晚霞背景只用于这一版。</p>
+<p class="takeaway">我们从原版游戏中挑出今后要保留的行为，写进了 <code>project.yml</code>。即使换个新对话，也能按这份规范继续开发。晚霞背景只用在这次的版本里。</p>
 </section>
 </article>
 <!-- pager -->

@@ -80,7 +80,7 @@
 <article class="focus essay lesson">
 <div class="intro">
 <div class="tag">06　综合实践</div>
-<h1>幼苗生存战</h1><p>控制幼苗躲开黑影，坚持 30 秒。第二局坚持得更久，是因为强化更有效，还是因为闪避更熟练了？先玩一玩，再单独比较攻击效果。</p>
+<h1>幼苗生存战</h1><p>我们来做一款用方向键控制幼苗、坚持 30 秒的游戏。起初只需要移动和自动攻击。随着宝石收集、攻击强化等功能陆续加入，写在同一个文件里的规范也越来越长。我们一起来看看，什么时候该拆分文件，又该怎么拆。</p>
 </div>
 <section id="requirements" class="requirements">
 <div class="tag" lang="en">Requirements</div>
@@ -157,7 +157,7 @@ features:
 <div class="agent-prompt">
 <blockquote>保留两种强化。同一次攻击不能命中同一个敌人两次。检查一下，选择强化期间角色移动、敌人移动、自动攻击和计时都要暂停，选完立即恢复。</blockquote>
 </div>
-<div class="code"><div>project.yml · 升级和暂停行为<button data-copy>复制</button></div><pre id="updated">project: Sprout Guard
+<div class="code"><div>project.yml · 目前定下的四项功能<button data-copy>复制</button></div><pre id="updated">project: Sprout Guard
 desc: Survive a swarm of shadows in a single-screen browser game.
 features:
   - name: Survival
@@ -225,15 +225,21 @@ features:
 
 <section id="refactor">
 <div class="tag">05　/　Specification Refactoring</div>
-<h2>只想改强化规则，该看哪里？</h2><p>最初的目标只是生存 30 秒。后来又加入了收集宝石的规则，还规定了选择强化时哪些内容要暂停。想保持生存时间不变、只调整强化方式，把两个功能分开写就更方便。</p>
+<h2>把越来越长的规范按功能拆开</h2><p>起初只写几行就够了。现在，生存、宝石收集、攻击强化和暂停这四项功能的 8 条规则、9 个场景都写在同一个 <code>project.yml</code> 里。哪怕只改宝石收集，也得每次都在长长的文件里找出对应的段落。</p><p>代码写长了，可以按功能拆成多个文件。规范也一样。这次我们只调整文件结构，游戏行为和需求都保持不变。</p>
 <div class="agent-prompt"><blockquote>把生存、强化、宝石收集和暂停分别放到四个文件里，保持原有行为。对比拆分前后的规格，再检查选择强化时游戏是否暂停。</blockquote></div>
 <p>上面四个功能各自移到了独立文件，根文件只保留项目名称和说明。系统会自动读取 <code>specs/</code> 中的文件，不用登记路径。</p>
-<div class="code"><div>specs/</div><pre>project.yml
+<div class="spec-trees">
+<div class="code"><div>拆分前</div><pre>project.yml
+├── Survival
+├── Upgrades
+├── Gems
+└── Upgrade pause</pre></div>
+<div class="code"><div>拆分后</div><pre>project.yml
 specs/
 ├── survival.yml
 ├── upgrades.yml
 ├── gems.yml
-└── pause.yml</pre></div>
+└── pause.yml</pre></div></div>
 <div class="code"><div>project.yml</div><pre data-yaml>project: Sprout Guard
 desc: Survive a swarm of shadows in a single-screen browser game.</pre></div><div class="code"><div>specs/survival.yml</div><pre data-yaml>name: Survival
 rules:
@@ -303,10 +309,37 @@ PASS (4 features)</pre></div>
 <div class="actions"><button class="button" id="grove-retest">重新检查是否暂停 2 秒</button></div>
 <output id="pause-proof" aria-live="polite"></output>
 </div>
-<p>在新对话中试着说：“我想再加一个强化选项。先告诉我现在要遵守哪些规则。”如果 AI 能在 <code>specs/pause.yml</code> 中找到暂停和恢复的条件，就可以继续开发了。</p></section>
+</section>
 <section class="finish" id="result">
-<div class="tag">06　/　完成版</div>
-<h2>灵活选择两种强化，试着生存 30 秒</h2>
+<div class="tag">06　/　Evolve</div>
+<h2>新开一个对话，给宝石加上计分功能</h2>
+<p>现在，用宝石换取强化后，手里的宝石就少了。要想知道这一局总共捡了多少颗，可以把可用的宝石和累计得分分开算。</p>
+<div class="agent-prompt"><blockquote>读一下 project.yml 和 specs/，让玩家每捡一颗宝石就得 1 分。强化时消耗宝石，分数保持不变。再检查一下原来的强化条件和暂停功能是不是还正常。</blockquote></div>
+<p>规范里只需修改 <code>specs/gems.yml</code>，游戏代码里则加上分数的计算和显示。强化所需的宝石数量和游戏暂停的条件都不变。</p>
+<div class="code"><div>specs/gems.yml</div><pre id="score-spec" data-yaml>name: Gems
+rules:
+  - Defeated enemies drop gems.
+  - Collect each gem once when the sprout approaches it.
+  - Earn one point per gem collected. Spending gems on upgrades never reduces the score.
+cases:
+  - name: A single pickup
+    given: The sprout has no gems and an enemy drops one gem.
+    when: The player moves into pickup range.
+    then: The gem disappears, the sprout has one gem and the score increases by one.
+  - name: Spending gems
+    given: The sprout has just collected enough gems for an upgrade.
+    when: The player buys either upgrade.
+    then: The gems are spent and the score stays the same.</pre></div>
+<p>捡到 3 颗宝石就得 3 分。选好强化后，手里的宝石归零，但分数还是 3 分。再捡一颗会怎样？</p>
+<table class="course-map score-check">
+<thead><tr><th>请选择升级方案。</th><th>持有宝石</th><th>得分</th></tr></thead>
+<tbody>
+<tr><th>选择强化前</th><td></td><td></td></tr>
+<tr><th>强化后</th><td></td><td></td></tr>
+<tr><th>再捡一颗</th><td></td><td></td></tr>
+</tbody></table>
+<div class="tag">完成版</div>
+<h2>这次 30 秒能拿多少分？</h2>
 <div class="grove result-app forest" id="final-grove">
 <div class="labhead"><b>幼苗生存战</b><span class="score"></span></div>
 <div class="arena">
@@ -320,9 +353,9 @@ PASS (4 features)</pre></div>
 
 <dl class="recap">
 <div><dt>最初的请求</dt><dd>做个浏览器游戏，让我控制幼苗躲开黑影，坚持 30 秒。我只控制移动，幼苗会自动攻击最近的敌人。</dd></div>
-<div><dt>现在的效果</dt><dd>敌人成群时可以同时攻击多个目标，逐个出现时可以加快攻击。选择期间，敌人和生存计时都会暂停。</dd></div>
+<div><dt>现在的效果</dt><dd>幼苗每捡到一颗宝石就得 1 分。选择强化时游戏暂停，花掉宝石也不会扣分。</dd></div>
 </dl>
-<p class="takeaway">选择强化时，游戏仍会暂停。以后换个 AI 接着开发，也知道该在哪个文件里查这条规则、该测试什么场景。</p>
+<p class="takeaway">我们一开始把规范写在一个文件里，内容多了才按功能拆开。后来加计分功能时，只改了宝石相关的规范，原有的游戏规则都保留了下来。</p>
 </section>
 </article>
 <!-- pager -->
