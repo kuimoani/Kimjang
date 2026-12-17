@@ -76,12 +76,14 @@ class PagesTests(unittest.TestCase):
 
     def test_version_next_to_brand_on_every_page(self):
         site = Path(__file__).resolve().parents[1] / "docs"
-        for page in site.glob("*.html"):
-            with self.subTest(page=page.name):
+        log = (site.parent / "CHANGELOG.md").read_text(encoding="utf-8")
+        release = re.search(r"^## (v[0-9.]+) · [0-9]{4}-", log, re.M)[1]
+        for page in site.rglob("*.html"):
+            with self.subTest(page=page.relative_to(site)):
                 html = page.read_text(encoding="utf-8")
                 header = html.split("<header>", 1)[1].split("</header>", 1)[0]
-                self.assertEqual(header.count("v0.1</a>"), 1)
-                self.assertRegex(header, r'Kimjang</a><a class="edition" href="spec.html"[^>]*>v0\.1</a></div><nav')
+                self.assertEqual(header.count(f">{release}</a>"), 1)
+                self.assertRegex(header, rf'Kimjang</a><a class="edition" href="[^"]+/CHANGELOG\.md"[^>]*>{re.escape(release)}</a></div><nav')
                 self.assertNotIn("SPEC", header)
 
     def test_documentation_navigation(self):

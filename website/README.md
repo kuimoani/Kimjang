@@ -9,6 +9,10 @@ The website is a set of static HTML pages. Readers need no translation API, netw
 - Each target JSON stores text and a short SHA-256 fingerprint of its Korean source. The source language is independent of the default display language. Changes to the layout do not invalidate unchanged messages.
 - Keep the top navigation, example project identifiers, terminal transcripts, command names, paths and YAML keys stable. For each translation, preserve the source's inline markup, links, placeholders and maturity labels. Keep examples consistent with the code, including times, numerical inputs and expected values.
 
+## Release labels
+
+The header shows the first dated release in `CHANGELOG.md` (for example, `## v0.2 · 2026-12-18 (KST)`). Keep the README badge in sync with that heading. The installation page takes its Skill version from `skills/kimjang/SKILL.md`. The Specification page fills `{specversion}` from `design/SPEC.md`. Changing the Kimjang release requires no translation edits.
+
 ## Update one language
 
 Run these commands from the repository root. Replace `fr` with the desired locale.

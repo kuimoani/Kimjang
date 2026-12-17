@@ -13,9 +13,16 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "cli/python"))
 import build_site
 import kjlint
+import render_navigation
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_release_ignores_future_drafts(self):
+        log = "## Unreleased · v1.0\n## v0.9.1 · 2026-12-18 (KST)\n## v0.8 · 2026-12-17 (UTC)"
+        self.assertEqual(render_navigation.release_version(log), "v0.9.1")
+        with self.assertRaises(ValueError):
+            render_navigation.release_version("## Unreleased · v1.0")
+
     def test_supported_spec_and_tool_versions(self):
         def read(name):
             return (ROOT / name).read_text(encoding="utf-8")
@@ -26,7 +33,13 @@ class ReleaseTests(unittest.TestCase):
         spec = title[1]
         self.assertEqual(schema["title"], "Kimjang Project v" + spec)
         self.assertEqual(spec, kjlint.SPEC)
-        self.assertIn(f">v{spec}</a>", read("docs/index.html"))
+        release = render_navigation.release_version(read("CHANGELOG.md"))
+        self.assertIn(f'badge/Kimjang-{release}-', read("README.md"))
+        self.assertIn(f">{release}</a>", read("docs/index.html"))
+        for page in (ROOT / "docs").rglob("spec.html"):
+            article = read(page).split("<article", 1)[1].split("</article>", 1)[0]
+            self.assertIn(f'v{spec} ↗</a>', article)
+            self.assertNotIn("{specversion}", article)
 
         package = json.loads(read("cli/node/package.json"))
         lock = json.loads(read("cli/node/package-lock.json"))

@@ -8,6 +8,17 @@ from translations import LANGUAGES, TOKEN, catalog
 ROOT = Path(__file__).resolve().parents[1]
 SPEC_VERSION = (ROOT / "design/SPEC.md").read_text(encoding="utf-8").splitlines()[0].split()[-1]
 
+
+def release_version(changelog):
+    """Use the newest dated release, ignoring any unreleased section."""
+    match = re.search(r"^## (v\d+\.\d+(?:\.\d+)?) · \d{4}-\d{2}-\d{2}\b", changelog, re.M)
+    if not match:
+        raise ValueError("Expected a dated Kimjang release in CHANGELOG.md")
+    return match[1]
+
+
+RELEASE = release_version((ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
+
 # A topic can be a whole document or a section within a longer document.
 GROUPS = [
     ("Getting Started", [
@@ -62,7 +73,8 @@ def header(current, examples, messages, locale, prefix):
         for lang, name in LANGUAGES.items())
     return ('<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html">'
             '<img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a>'
-            f'<a class="edition" href="spec.html" aria-label="{escape(messages["nav03"])}">{escape(SPEC_VERSION)}</a></div>'
+            '<a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" '
+            f'target="_blank" rel="noopener noreferrer" aria-label="Kimjang {RELEASE} · Changelog">{RELEASE}</a></div>'
             f'<nav aria-label="{escape(messages["nav02"])}">{nav}</nav>'
             '<label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/>'
             '<ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>'
@@ -160,7 +172,10 @@ def render(site, check=False):
           "  }\n} catch {}\n", check)
     templates = {path.relative_to(TEMPLATES): path.read_text(encoding='utf-8')
                  for path in TEMPLATES.rglob('*') if path.is_file()}
-    # Skill and specification versions advance independently.
+    # The product, Skill and YAML specification have independent versions.
+    for messages in catalogs.values():
+        for key in ("nav03", "spec37"):
+            messages[key] = messages[key].replace("{specversion}", SPEC_VERSION)
     skill = (ROOT / "skills/kimjang/SKILL.md").read_text(encoding="utf-8")
     skill_title = re.search(r"^# (Kimjang Skill v\S+)$", skill, re.M)[1]
     install = Path("installation.html")

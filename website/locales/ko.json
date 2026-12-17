@@ -1,7 +1,7 @@
 {
   "nav01": "언어 선택",
   "nav02": "주요 메뉴",
-  "nav03": "Kimjang 명세 v0.1",
+  "nav03": "Kimjang 명세 {specversion}",
   "nav04": "문서 목차",
   "nav05": "전체 예제",
   "nav06": "오늘 할 일",
@@ -458,7 +458,7 @@
   "spec34": "합의한 동작이나 제약을 문자열로 적습니다. 설명이 필요하면 <code>text</code>와 <code>desc</code>로 나눕니다. 공통 규칙은 프로젝트에 한 번만 적습니다.",
   "spec35": "시작 조건(given), 행동(when), 관찰 가능한 기대 결과(then)를 적습니다. <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://cucumber.io/docs/gherkin/reference/\">Gherkin</a>의 시나리오 구조를 참고했습니다.",
   "spec36": "입력(<code>input</code>)과 기대 결과(<code>expected</code>)를 쌍으로 적습니다. 실제 결과는 해당 구현의 테스트 기록에 남깁니다.",
-  "spec37": "길어진 기능 명세를 별도의 .yml 파일로 분리할 때 상대 경로를 적습니다. v0.1에서 실험 중인 기능입니다.",
+  "spec37": "길어진 기능 명세를 별도의 .yml 파일로 분리할 때 상대 경로를 적습니다. {specversion}에서 실험 중인 기능입니다.",
   "spec38": "글자 수 계산 사례가 많아져 다른 기능을 찾기 어려워지면 이 기능만 별도 파일로 옮길 수 있습니다. 규칙과 사례는 한곳에 두고 상위 파일에서는 <code>name</code>과 <code>file</code>로 연결합니다. 필요한 경우 <code>id</code>와 <code>desc</code>를 함께 쓸 수 있습니다.",
   "spec39": "features:\n  - name: 글자 수 계산\n    id: character-count\n    file: features/count.yml",
   "spec40": "rules:\n  - 공백도 한 글자로 셉니다.\ncases:\n  - name: 두 글자 사이의 공백\n    given: 입력창이 비어 있습니다.\n    when: ‘한 줄’을 입력합니다.\n    then: 3자로 표시됩니다.",

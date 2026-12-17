@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="design/SPEC.md"><img alt="Specification v0.1" src="https://img.shields.io/badge/spec-v0.1-276749?labelColor=183E33"></a>
+  <a href="CHANGELOG.md"><img alt="Kimjang v0.2" src="https://img.shields.io/badge/Kimjang-v0.2-276749?labelColor=183E33"></a>
   <a href="#documentation"><img alt="Documentation in 9 languages" src="https://img.shields.io/badge/docs-9_languages-B4472B?labelColor=183E33"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-276749?labelColor=183E33"></a>
 </p>

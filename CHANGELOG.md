@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased · v0.2
+## v0.2 · 2026-12-18 (KST)
 
 - Add Capture Review to the shared Skill. Check feedback against the actual YAML changes and briefly explain mixed or ambiguous decisions. Keep one-off trials and deferred choices out of shared requirements.
 - Try defaults in the first build without turning them into requirements. After the trial, ask about important choices still open.
