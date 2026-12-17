@@ -90,3 +90,11 @@ A complete case has name, given, when and then. Evidence counts complete cases p
 Use JSON-compatible data, unique string keys and finite numbers. Avoid YAML aliases. Quote dates and ambiguous strings such as yes, no, on and off. Use plain decimal numbers and lowercase true, false and null for portability. Python uses PyYAML and jsonschema. Node.js uses yaml and Ajv. Parser-specific scalars and diagnostics can differ.
 
 The schema checks field names, types and structure. kjlint resolves references and scores features. People and agents assess meaning and conflicts. Tests compare actual behavior against expectations. Level 2 does not establish correctness or test coverage.
+
+## Comparing specifications
+
+Run `kjlint project.yml --compare outputs/001-editor/project.yml --json` to compare the creation snapshot with the current project. Each side resolves its own references. A successful report lists the current root and reachable files in `files`. The Skill copies those files when creating an Output. The CLI is read-only.
+
+- `changes` lists additions, removals and edits from the snapshot to the current spec. Paths use JSON Pointer and zero-based list indices. Mapping order, comments and moving identical content into a detail file do not count as changes. Reordering a list can produce multiple changes.
+- An empty list means equal content. Invalid input on either side yields `null` and exit code 1. Diagnostics from the snapshot carry `source: baseline`. Feature selection and maturity targets do not narrow the comparison.
+- `--advice` adds suggestions for repeated rule text and conflicting expected values for identical example inputs within a feature. Differences and suggestions alone do not change the exit code.

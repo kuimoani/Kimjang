@@ -612,8 +612,8 @@
     "text": "Compara A, donde Enter envía el mensaje, con B, donde Enter inserta un salto de línea."
   },
   "concepts23": {
-    "source": "627c8d74d2830202",
-    "text": "Crea B.1 con un botón «Enviar» más grande. Conserva el diseño de B."
+    "source": "99e955f99f47a156",
+    "text": "Para comparar con B, pide una versión B.1 aparte en la que solo se agrande el botón Enviar."
   },
   "concepts24": {
     "source": "7cd202ed3b5915e1",
@@ -1492,12 +1492,12 @@
     "text": "Invoca <a href=\"installation.html#skills\">Kimjang Skill</a> e indica dónde guardar cada versión."
   },
   "outputs06": {
-    "source": "6564079a51cbdce1",
-    "text": "Crea dos temporizadores para el navegador. Empieza en 05:00 y para en 00:00. Guarda A solo con números en outputs/001-digits/ y B con una barra de tiempo restante debajo en outputs/002-bar/. Cada uno se abre con index.html."
+    "source": "6471858f4735d943",
+    "text": "Crea dos temporizadores para el navegador. Empieza en 05:00 y para en 00:00. Guarda A solo con números en outputs/001-digits/ y B con una barra de tiempo restante debajo en outputs/002-bar/. Cada uno se abre con app/index.html."
   },
   "outputs07": {
-    "source": "940ba5822a5d9874",
-    "text": "Abra cada archivo <code>index.html</code> en una ventana separada. Ambos temporizadores deben funcionar durante la misma duración. Todavía no hemos decidido si la barra de progreso es necesaria o no."
+    "source": "29859d5f16afeb3f",
+    "text": "Abra cada archivo <code>app/index.html</code> en una ventana separada. Ambos temporizadores deben funcionar durante la misma duración. Todavía no hemos decidido si la barra de progreso es necesaria o no."
   },
   "outputs08": {
     "source": "057aabd90425bd98",
@@ -1532,8 +1532,8 @@
     "text": "Trabaja en outputs/003-bar-large/. Mantén la barra debajo de los números en el futuro. Ajustaré el tamaño solo en esta versión."
   },
   "outputs16": {
-    "source": "4c07381d64a7c119",
-    "text": "El agente registra la regla de barra en el archivo <code>project.yml</code>. Las versiones anteriores se mantienen intactas. Una nueva versión basada en el número 001 necesitará una barra para cumplir con las especificaciones actuales."
+    "source": "278e4bea97007883",
+    "text": "La IA añade la regla de la barra al <code>project.yml</code> de la raíz. Cuando se creó la versión 003, la barra era opcional. Ahora es obligatoria. La diferencia aparece aunque la 003 ya tenga barra."
   },
   "outputs17": {
     "source": "fa41550444a2a7da",
@@ -2758,5 +2758,29 @@
   "jswalk01": {
     "source": "4e19f4c5fe318799",
     "text": "Se han añadido reglas y casos."
+  },
+  "outputs33": {
+    "source": "ee029e4c36af2c15",
+    "text": "Al crear cada versión, la IA copia la especificación vigente y los archivos a los que hace referencia. Esa copia es el Snapshot. El código que ejecutas y despliegas está en <code>app/</code>."
+  },
+  "outputs34": {
+    "source": "06222f21910b704f",
+    "text": "Por defecto, la IA edita directamente la carpeta <code>app/</code> de la versión elegida. Solo crea otra carpeta si le pides que conserve la original o compare alternativas."
+  },
+  "outputs35": {
+    "source": "9b59ccbd940d7586",
+    "text": "Especificación inicial · Snapshot"
+  },
+  "outputs36": {
+    "source": "2b5a699f78d482cc",
+    "text": "Aplicación ejecutable y pruebas"
+  },
+  "outputs37": {
+    "source": "2df203fb5b0f15df",
+    "text": "Antes de cada edición, la IA compara el Snapshot inicial con la especificación actual. Si hay diferencias, muestra el antes y el después y espera a que decidas qué aplicar. El Snapshot se conserva intacto, por lo que vuelven a aparecer incluso las diferencias ya revisadas."
+  },
+  "kjlintDiff": {
+    "source": "e08e66b5ea7c4c5e",
+    "text": "Al principio, el gato solo subía con un clic. Con <code>--compare</code> puedes ver cuándo se añadió la barra espaciadora. La opción <code>--advice</code> señala reglas repetidas y ejemplos con la misma entrada y resultados esperados distintos dentro de una función. Las diferencias y sugerencias por sí solas no hacen que falle la comprobación."
   }
 }

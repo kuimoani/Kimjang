@@ -612,8 +612,8 @@
     "text": "Vergleichen Sie A und B. In A sendet die Eingabetaste die Nachricht, in B fügt sie einen Zeilenumbruch ein."
   },
   "concepts23": {
-    "source": "627c8d74d2830202",
-    "text": "Erstellen Sie B.1 mit einem größeren Senden-Knopf. Die ursprüngliche B-Version bleibt unverändert."
+    "source": "99e955f99f47a156",
+    "text": "Bitte um eine separate Variante B.1 mit größerer Senden-Schaltfläche, damit du sie mit B vergleichen kannst."
   },
   "concepts24": {
     "source": "7cd202ed3b5915e1",
@@ -1492,12 +1492,12 @@
     "text": "Rufen Sie den <a href=\"installation.html#skills\">Kimjang Skill</a> auf und geben Sie die Speicherorte an."
   },
   "outputs06": {
-    "source": "6564079a51cbdce1",
-    "text": "Baue zwei Browser-Timer, die von 05:00 bis 00:00 zählen und dort stoppen. Lege A nur mit Ziffern unter outputs/001-digits/ und B mit einem Balken für die Restzeit unter den Ziffern unter outputs/002-bar/ ab. Beide sollen sich per index.html öffnen lassen."
+    "source": "6471858f4735d943",
+    "text": "Baue zwei Browser-Timer, die von 05:00 bis 00:00 zählen und dort stoppen. Lege A nur mit Ziffern unter outputs/001-digits/ und B mit einem Balken für die Restzeit unter den Ziffern unter outputs/002-bar/ ab. Beide sollen sich per app/index.html öffnen lassen."
   },
   "outputs07": {
-    "source": "940ba5822a5d9874",
-    "text": "Öffnen Sie jede <code>index.html</code> in einem eigenen Fenster. Beide Timer müssen gleich lange laufen. Ob der Balken nötig ist, bleibt offen."
+    "source": "29859d5f16afeb3f",
+    "text": "Öffnen Sie jede <code>app/index.html</code> in einem eigenen Fenster. Beide Timer müssen gleich lange laufen. Ob der Balken nötig ist, bleibt offen."
   },
   "outputs08": {
     "source": "057aabd90425bd98",
@@ -1532,8 +1532,8 @@
     "text": "Arbeite in outputs/003-bar-large/ weiter. Zeige künftig den Balken unter den Ziffern. Die Größe möchte ich nur hier weiter ändern."
   },
   "outputs16": {
-    "source": "4c07381d64a7c119",
-    "text": "Der Agent hält die Regel zum Balken in <code>project.yml</code> fest. Bisherige Versionen bleiben unverändert. Eine neue Variante auf Basis von 001 braucht jetzt einen Balken, um die aktuelle Spezifikation zu erfüllen."
+    "source": "278e4bea97007883",
+    "text": "Die KI trägt die Regel für den Balken in die <code>project.yml</code> im Stammverzeichnis ein. Beim Erstellen von 003 war der Balken optional, jetzt ist er Pflicht. Dieser Unterschied erscheint auch dann, wenn 003 bereits einen Balken hat."
   },
   "outputs17": {
     "source": "fa41550444a2a7da",
@@ -2758,5 +2758,29 @@
   "jswalk01": {
     "source": "4e19f4c5fe318799",
     "text": "Regeln und Fälle wurden hinzugefügt."
+  },
+  "outputs33": {
+    "source": "ee029e4c36af2c15",
+    "text": "Beim Erstellen jeder Version kopiert die KI die aktuelle Spezifikation und alle referenzierten Dateien. Diese Kopie ist der Snapshot. Der Code für Ausführung und Deployment liegt in <code>app/</code>."
+  },
+  "outputs34": {
+    "source": "06222f21910b704f",
+    "text": "Standardmäßig bearbeitet die KI den Ordner <code>app/</code> der gewählten Version direkt. Sie legt nur dann einen neuen Ordner an, wenn du das Original behalten oder Varianten vergleichen möchtest."
+  },
+  "outputs35": {
+    "source": "9b59ccbd940d7586",
+    "text": "Ursprüngliche Spezifikation · Snapshot"
+  },
+  "outputs36": {
+    "source": "2b5a699f78d482cc",
+    "text": "Ausführbare App und Tests"
+  },
+  "outputs37": {
+    "source": "2df203fb5b0f15df",
+    "text": "Vor jeder Bearbeitung vergleicht die KI den ursprünglichen Snapshot mit der aktuellen Spezifikation. Bei Unterschieden zeigt sie die alten und neuen Werte und wartet auf deine Entscheidung, was übernommen werden soll. Der Snapshot bleibt unverändert, daher erscheinen auch bereits geprüfte Unterschiede erneut."
+  },
+  "kjlintDiff": {
+    "source": "e08e66b5ea7c4c5e",
+    "text": "Anfangs stieg die Katze nur per Mausklick auf. Mit <code>--compare</code> siehst du, wo die Leertaste hinzugekommen ist. Mit <code>--advice</code> findest du innerhalb einer Funktion doppelte Regeln und Beispiele mit derselben Eingabe, aber unterschiedlichen erwarteten Ergebnissen. Unterschiede und Hinweise allein führen zu keinem Fehler."
   }
 }

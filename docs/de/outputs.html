@@ -78,10 +78,12 @@
 <section><h2>Erstelle zwei Versionen eines Timers.</h2>
 <p>Für einen fünfminütigen Vortrag brauchen Sie einen Countdown, der bei null stoppt. Reichen Ziffern oder hilft ein Balken, der die verbleibende Zeit anzeigt? Probieren Sie beides aus.</p>
 <p>Rufen Sie den <a href="installation.html#skills">Kimjang Skill</a> auf und geben Sie die Speicherorte an.</p>
-<div class="agent-prompt"><blockquote>Baue zwei Browser-Timer, die von 05:00 bis 00:00 zählen und dort stoppen. Lege A nur mit Ziffern unter outputs/001-digits/ und B mit einem Balken für die Restzeit unter den Ziffern unter outputs/002-bar/ ab. Beide sollen sich per index.html öffnen lassen.</blockquote></div>
-<p>Öffnen Sie jede <code>index.html</code> in einem eigenen Fenster. Beide Timer müssen gleich lange laufen. Ob der Balken nötig ist, bleibt offen.</p>
+<div class="agent-prompt"><blockquote>Baue zwei Browser-Timer, die von 05:00 bis 00:00 zählen und dort stoppen. Lege A nur mit Ziffern unter outputs/001-digits/ und B mit einem Balken für die Restzeit unter den Ziffern unter outputs/002-bar/ ab. Beide sollen sich per app/index.html öffnen lassen.</blockquote></div>
+<p>Beim Erstellen jeder Version kopiert die KI die aktuelle Spezifikation und alle referenzierten Dateien. Diese Kopie ist der Snapshot. Der Code für Ausführung und Deployment liegt in <code>app/</code>.</p>
+<p>Öffnen Sie jede <code>app/index.html</code> in einem eigenen Fenster. Beide Timer müssen gleich lange laufen. Ob der Balken nötig ist, bleibt offen.</p>
 </section>
 <section id="branches"><h2>Entwickeln Sie Ihre Version aus der Version, die Ihnen gefällt.</h2>
+<p>Standardmäßig bearbeitet die KI den Ordner <code>app/</code> der gewählten Version direkt. Sie legt nur dann einen neuen Ordner an, wenn du das Original behalten oder Varianten vergleichen möchtest.</p>
 <p>Die Anzeige von B ist während eines Vortrags leicht zu lesen – doch die Zahlen sind aus der Ferne schwer zu erkennen. Versuchen Sie, mit größeren Zahlen und einem höheren Kontrast zu arbeiten.</p>
 <div class="agent-prompt"><blockquote>Erstelle aus outputs/002-bar/ zwei Varianten in outputs/. Vergrößere bei 003-bar-large nur die Ziffern und verdunkle bei 004-bar-dark nur den Hintergrund. Behalte 001 und 002.</blockquote></div>
 <p>Jetzt gibt es vier Versionen. Sie können auch von 001 aus eine andere Idee ausprobieren. So kommen schnell Dutzende von Versionen zusammen.</p>
@@ -91,7 +93,11 @@
 <li class="file"><code>project.yml</code><span>Vereinbarte Anforderungen</span></li>
 <li class="directory"><code>outputs/</code><span>Jede Dateiordner enthält einen eigenständigen Timer.</span>
 <ul>
-<li><code>001-digits/</code><span><b>A</b> Zeigen Sie die verbleibende Zeit in Zahlen an.</span></li>
+<li><code>001-digits/</code><span><b>A</b> Zeigen Sie die verbleibende Zeit in Zahlen an.</span>
+<ul>
+<li class="file"><code>project.yml</code><span>Ursprüngliche Spezifikation · Snapshot</span></li>
+<li><code>app/</code><span>Ausführbare App und Tests</span></li>
+</ul></li>
 <li><code>002-bar/</code><span><b>B</b> Fügen Sie unter den Zahlen eine Bar hinzu.</span></li>
 <li><code>003-bar-large/</code><span><b>Aus 002</b> Erweitern Sie nur die Ziffern.</span></li>
 <li><code>004-bar-dark/</code><span><b>Aus 002</b> Bereiten Sie nur den Hintergrund dunkel.</span></li>
@@ -106,7 +112,8 @@
 <section><h2>Was wird in die Spezifikation eingefügt, nachdem Sie eine Version ausgewählt haben?</h2>
 <p>Sie möchten mit 003 weiterarbeiten, den Balken künftig beibehalten und weiter mit der Zifferngröße experimentieren.</p>
 <div class="agent-prompt"><blockquote>Arbeite in outputs/003-bar-large/ weiter. Zeige künftig den Balken unter den Ziffern. Die Größe möchte ich nur hier weiter ändern.</blockquote></div>
-<p>Der Agent hält die Regel zum Balken in <code>project.yml</code> fest. Bisherige Versionen bleiben unverändert. Eine neue Variante auf Basis von 001 braucht jetzt einen Balken, um die aktuelle Spezifikation zu erfüllen.</p>
+<p>Die KI trägt die Regel für den Balken in die <code>project.yml</code> im Stammverzeichnis ein. Beim Erstellen von 003 war der Balken optional, jetzt ist er Pflicht. Dieser Unterschied erscheint auch dann, wenn 003 bereits einen Balken hat.</p>
+<p>Vor jeder Bearbeitung vergleicht die KI den ursprünglichen Snapshot mit der aktuellen Spezifikation. Bei Unterschieden zeigt sie die alten und neuen Werte und wartet auf deine Entscheidung, was übernommen werden soll. Der Snapshot bleibt unverändert, daher erscheinen auch bereits geprüfte Unterschiede erneut.</p>
 <a class="link" href="concepts.html#workflow">Eine Version entwickeln oder eine gemeinsame Regel erfassen →</a></section>
 </article>
 <!-- pager -->

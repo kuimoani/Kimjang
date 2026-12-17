@@ -78,10 +78,12 @@
 <section><h2>Créez deux versions d’un même timer.</h2>
 <p>Il vous faut un compte à rebours pour une présentation de cinq minutes. Le compte à rebours doit s’arrêter à zéro. Devrait-il afficher uniquement des chiffres, ou une barre qui diminue progressivement ? Essayez les deux avant de prendre une décision.</p>
 <p>Appelez le <a href="installation.html#skills">Skill Kimjang</a> et précisez où placer les versions.</p>
-<div class="agent-prompt"><blockquote>Crée deux minuteurs pour le navigateur, de 05:00 à 00:00 avec arrêt à zéro. Place A avec les chiffres seuls dans outputs/001-digits/ et B avec une barre de temps restant sous les chiffres dans outputs/002-bar/. Ouvre chacun avec index.html.</blockquote></div>
-<p>Ouvrez chaque fichier <code>index.html</code> dans une fenêtre distincte. Les deux minuteurs doivent décompter la même durée. La barre reste facultative pour l’instant.</p>
+<div class="agent-prompt"><blockquote>Crée deux minuteurs pour le navigateur, de 05:00 à 00:00 avec arrêt à zéro. Place A avec les chiffres seuls dans outputs/001-digits/ et B avec une barre de temps restant sous les chiffres dans outputs/002-bar/. Ouvre chacun avec app/index.html.</blockquote></div>
+<p>À la création de chaque version, l’IA copie la spécification en vigueur et les fichiers référencés. Cette copie constitue le Snapshot. Le code à exécuter et à déployer se trouve dans <code>app/</code>.</p>
+<p>Ouvrez chaque fichier <code>app/index.html</code> dans une fenêtre distincte. Les deux minuteurs doivent décompter la même durée. La barre reste facultative pour l’instant.</p>
 </section>
 <section id="branches"><h2>Issué de la version que vous préférez.</h2>
+<p>Par défaut, l’IA modifie directement le dossier <code>app/</code> de la version choisie. Elle crée un autre dossier uniquement si vous demandez de conserver l’original ou de comparer plusieurs variantes.</p>
 <p>La barre B est facile à lire pendant une discussion, mais les chiffres sont difficiles à lire de loin. Il est donc conseillé de tester des chiffres plus grands et un contraste plus élevé.</p>
 <div class="agent-prompt"><blockquote>À partir de outputs/002-bar/, crée 003-bar-large avec des chiffres plus grands et 004-bar-dark avec un fond plus sombre. Ne change rien d’autre. Place les deux dans outputs/ et garde 001 et 002.</blockquote></div>
 <p>Nous avons maintenant quatre versions. Nous pouvons aussi repartir de 001 pour explorer une autre piste. En répétant ce processus, on arrive vite à des dizaines de versions.</p>
@@ -91,7 +93,11 @@
 <li class="file"><code>project.yml</code><span>Exigences retenues</span></li>
 <li class="directory"><code>outputs/</code><span>Chaque dossier contient un chronomètre indépendant.</span>
 <ul>
-<li><code>001-digits/</code><span><b>A</b> Affiche le temps restant en chiffres.</span></li>
+<li><code>001-digits/</code><span><b>A</b> Affiche le temps restant en chiffres.</span>
+<ul>
+<li class="file"><code>project.yml</code><span>Spécification initiale · Snapshot</span></li>
+<li><code>app/</code><span>Application exécutable et tests</span></li>
+</ul></li>
 <li><code>002-bar/</code><span><b>B</b> Ajoutez une barre en dessous des chiffres.</span></li>
 <li><code>003-bar-large/</code><span><b>Depuis 002</b> Augmentez les chiffres uniquement.</span></li>
 <li><code>004-bar-dark/</code><span><b>Depuis 002</b> Seule l’arrière-plan doit être assombri.</span></li>
@@ -106,7 +112,8 @@
 <section><h2>Qu’est-ce qu’il faut insérer dans la spécification après avoir choisi une version ?</h2>
 <p>Supposons que vous repartiez de 003. Vous voulez conserver la barre dans les prochaines versions tout en continuant à essayer différentes tailles de chiffres.</p>
 <div class="agent-prompt"><blockquote>Continue dans outputs/003-bar-large/. Garde désormais la barre sous les chiffres. Je ne modifierai la taille que dans cette version.</blockquote></div>
-<p>L’agent consigne la règle sur la barre dans <code>project.yml</code>. Les anciennes versions restent intactes. Toute nouvelle version issue de 001 devra désormais afficher la barre pour respecter la spécification.</p>
+<p>L’IA ajoute la règle d’affichage de la barre au fichier <code>project.yml</code> à la racine. Facultative à la création de la version 003, la barre est désormais obligatoire. Cet écart apparaît même si la version 003 affiche déjà la barre.</p>
+<p>Avant chaque modification, l’IA compare le Snapshot initial à la spécification actuelle. En cas d’écart, elle présente les anciennes et les nouvelles valeurs et attend que vous indiquiez les changements à appliquer. Le Snapshot reste intact, donc les écarts déjà examinés réapparaissent.</p>
 <a class="link" href="concepts.html#workflow">Évoluer vers une seule version ou capturer une règle commune →</a></section>
 </article>
 <!-- pager -->

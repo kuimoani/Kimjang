@@ -51,7 +51,12 @@ project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an
 project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an agreed behavior to rules. Complete given, when and then or add an input/expected pair to examples.
 <span class="ansi-31">FAIL</span> (1 features)</pre></div></div>
 <div class="command"><h3>{{kjlint24}}</h3><p>{{kjlint25}}</p><div class="code"><div>{{kjlint35}}<button data-copy>{{installation22}}</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --feature Score --target case</pre><div class="out">{{kjlint36}}<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
-<span class="ansi-32">PASS</span> (1 features)</pre></div></div></div>
+<span class="ansi-32">PASS</span> (1 features)</pre></div></div>
+<div class="command"><h3>Spec Diff</h3><p>{{kjlintDiff}}</p><div class="code"><div>{{kjlint35}}<button data-copy>{{installation22}}</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --compare outputs/001-cat/project.yml --advice</pre><div class="out">{{kjlint36}}<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
+<span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
+Spec Diff: 1 change
+CHANGE /features/1/desc "Click the game to lift the cat." -&gt; "Click the game or press Space to lift the cat."
+<span class="ansi-32">PASS</span> (2 features)</pre></div></div></div>
 <h3>{{kjlint26}}</h3>
 <p>{{kjlint27}}</p>
 <table class="reference-grid"><thead><tr><th scope="col">{{kjlint28}}</th><th scope="col">{{kjlint29}}</th></tr></thead><tbody>

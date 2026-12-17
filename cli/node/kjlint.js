@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseArgs } from 'node:util';
+import { parseArgs, isDeepStrictEqual } from 'node:util';
 import { LineCounter, parseDocument, isMap, isSeq, isAlias, isScalar } from 'yaml';
 import Ajv from 'ajv/dist/2020.js';
 
@@ -55,10 +55,44 @@ function parse(text, marks) {
   return doc.toJS({ maxAliasCount: 0 });
 }
 
-function lint(entry, target, selector) {
+function changes(before, after, ptr = '', result = []) {
+  // Spec paths use array positions. YAML mapping order and file layout are immaterial.
+  if (before && after && typeof before === 'object' && typeof after === 'object' &&
+      Array.isArray(before) === Array.isArray(after)) {
+    for (const k of new Set([...Object.keys(before), ...Object.keys(after)])) {
+      const field = ptr + '/' + escape(k);
+      if (!Object.hasOwn(before, k)) result.push({ kind: 'add', path: field, after: after[k] });
+      else if (!Object.hasOwn(after, k)) result.push({ kind: 'remove', path: field, before: before[k] });
+      else changes(before[k], after[k], field, result);
+    }
+  } else if (before !== after) {
+    result.push({ kind: 'change', path: ptr, before, after });
+  }
+  return result;
+}
+
+function adviceFor(doc, add) {
+  const seen = new Map();
+  for (const [i, rule] of (doc.rules ?? []).entries()) {
+    const text = typeof rule === 'string' ? rule : rule.text;
+    if (seen.has(text)) add('/rules/' + i, 'DUPLICATE_RULE', 'Same rule text as rules/' + seen.get(text) + '. Review both.');
+    else seen.set(text, i);
+  }
+  for (const [i, row] of (doc.examples ?? []).entries()) {
+    for (let j = 0; j < i; j++) {
+      const other = doc.examples[j];
+      if (isDeepStrictEqual(row.input, other.input) && !isDeepStrictEqual(row.expected, other.expected)) {
+        add('/examples/' + i, 'CONFLICTING_EXAMPLE', 'Same input as examples/' + j + ' with a different expected result.');
+        break;
+      }
+    }
+  }
+}
+
+function lint(entry, target, selector, advise = false) {
   if (fs.existsSync(entry)) entry = fs.realpathSync(entry);
   const root = path.dirname(path.resolve(entry));
-  const cache = new Map(), marks = new Map(), diagnostics = [];
+  const cache = new Map(), marks = new Map(), diagnostics = [], advice = [];
   let features = [];
   function location(file, ptr = '') {
     const pos = marks.get(file)?.get(ptr);
@@ -104,6 +138,11 @@ function lint(entry, target, selector) {
   }
 
   function walk(file, doc, base = '', parents = [], stack = []) {
+    const resolved = { ...doc };
+    delete resolved.file;
+    if (doc.features) resolved.features = [];
+    if (advise) adviceFor(doc, (suffix, code, message) =>
+      advice.push({ code, message, ...location(file, base + suffix) }));
     for (const [i, f] of (doc.features ?? []).entries()) {
       const ptr = base + '/features/' + i, hierarchy = [...parents, f.name];
       let src = file, key = ptr, body = f;
@@ -132,12 +171,18 @@ function lint(entry, target, selector) {
       features.push({ name: f.name, id: f.id ?? null, hierarchy, level, stage: levels[level],
         rules, evidence, incomplete: cases.length - complete, ...location(file, ptr),
         definition: location(src, key) });
-      walk(src, body, key, hierarchy, [...stack, file]);
+      const child = walk(src, body, key, hierarchy, [...stack, file]);
+      if (f.file) {
+        const { file: ignored, ...header } = f;
+        resolved.features.push({ ...header, ...child });
+      } else resolved.features.push(child);
     }
+    return resolved;
   }
 
   const doc = read(entry, project);
-  if (doc) walk(entry, doc);
+  const resolved = doc && walk(entry, doc);
+  const valid = diagnostics.length === 0;
   if (!diagnostics.length && selector !== undefined) {
     features = features.filter(f => [f.id, f.name, f.hierarchy.join('/')].includes(selector));
     if (features.length !== 1) error('SELECT', 'Select one feature by name, parent/child path or id.', location(entry));
@@ -152,15 +197,19 @@ function lint(entry, target, selector) {
       error('TARGET', f.hierarchy.join('/') + ' — ' + tips.join(' '), f.definition);
     }
   }
-  return { version, spec: '0.1', ok: !diagnostics.length, target: target ?? null, features, diagnostics };
+  const files = [...cache.keys()].map(file => path.relative(root, file).split(path.sep).join('/'));
+  const report = { version, spec: '0.1', ok: !diagnostics.length, target: target ?? null, features, diagnostics, files };
+  if (advise) report.advice = advice;
+  return { report, resolved, valid };
 }
 
-const usage = 'node kjlint.js [file] [--target feature|rule|case] [--feature name/path/id] [--color auto|always|never] [--json]';
+const usage = 'node kjlint.js [file] [--target feature|rule|case] [--feature name/path/id] [--compare SNAPSHOT] [--advice] [--color auto|always|never] [--json]';
 function main() {
   let args;
   try {
     args = parseArgs({ allowPositionals: true, options: {
       target: { type: 'string' }, feature: { type: 'string' }, json: { type: 'boolean' },
+      compare: { type: 'string' }, advice: { type: 'boolean' },
       color: { type: 'string', default: 'auto' },
       help: { type: 'boolean', short: 'h' }, version: { type: 'boolean' }
     } });
@@ -177,7 +226,15 @@ function main() {
     console.log(help ? usage : 'kjlint ' + version);
     return 0;
   }
-  const report = lint(args.positionals[0] ?? 'project.yml', target, feature);
+  const { report, resolved, valid } = lint(args.positionals[0] ?? 'project.yml', target, feature, args.values.advice);
+  if (args.values.compare !== undefined) {
+    const old = lint(args.values.compare);
+    for (const item of old.report.diagnostics) {
+      report.diagnostics.push({ ...item, source: 'baseline', message: 'Baseline: ' + item.message });
+    }
+    report.ok &&= old.valid;
+    report.changes = valid && old.valid ? changes(old.resolved, resolved) : null;
+  }
   if (json) console.log(JSON.stringify(report, null, 2));
   else {
     const enabled = color === 'always' || (color === 'auto' && process.stdout.isTTY &&
@@ -187,6 +244,15 @@ function main() {
       const label = paint('Level ' + f.level + ' ' + f.stage, [36, 33, 35][f.level]);
       console.log(label + ' '.repeat(7 - f.stage.length), f.hierarchy.join(' / ') +
         '  rules=' + f.rules + ' examples+cases=' + f.evidence + ' incomplete=' + f.incomplete);
+    }
+    for (const d of report.advice ?? []) console.log([d.file, d.line, d.column].join(':'), paint(d.code, 33), d.path, d.message);
+    if (report.changes) {
+      const count = report.changes.length;
+      console.log('Spec Diff: ' + count + (count === 1 ? ' change' : ' changes'));
+      for (const item of report.changes) {
+        const values = ['before', 'after'].filter(k => Object.hasOwn(item, k)).map(k => JSON.stringify(item[k]));
+        console.log(item.kind.toUpperCase(), item.path, values.join(' -> '));
+      }
     }
     for (const d of report.diagnostics) console.log([d.file, d.line, d.column].join(':'), paint(d.code, 31), d.path, d.message);
     console.log(report.ok ? paint('PASS', 32) : paint('FAIL', 31), '(' + report.features.length + ' features)');

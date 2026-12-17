@@ -612,8 +612,8 @@
     "text": "Compare A, em que Enter envia a mensagem, com B, em que Enter insere uma quebra de linha."
   },
   "concepts23": {
-    "source": "627c8d74d2830202",
-    "text": "Crie a versão B.1 com um botão “Enviar” maior. Mantenha o layout de B."
+    "source": "99e955f99f47a156",
+    "text": "Para comparar com B, peça uma versão B.1 separada em que apenas o botão Enviar seja maior."
   },
   "concepts24": {
     "source": "7cd202ed3b5915e1",
@@ -1492,12 +1492,12 @@
     "text": "Use o <a href=\"installation.html#skills\">Kimjang Skill</a> e indique onde salvar cada versão."
   },
   "outputs06": {
-    "source": "6564079a51cbdce1",
-    "text": "Crie dois temporizadores de apresentação para navegador. Comece em 05:00 e pare em 00:00. Salve A só com dígitos em outputs/001-digits/ e B com uma barra de tempo restante abaixo dos dígitos em outputs/002-bar/. Abra cada um por index.html."
+    "source": "6471858f4735d943",
+    "text": "Crie dois temporizadores de apresentação para navegador. Comece em 05:00 e pare em 00:00. Salve A só com dígitos em outputs/001-digits/ e B com uma barra de tempo restante abaixo dos dígitos em outputs/002-bar/. Abra cada um por app/index.html."
   },
   "outputs07": {
-    "source": "940ba5822a5d9874",
-    "text": "Abra cada arquivo <code>index.html</code> em uma janela separada. Os dois temporizadores devem funcionar por um período de tempo igual. Ainda não decidimos se a barra de progresso é essencial ou não."
+    "source": "29859d5f16afeb3f",
+    "text": "Abra cada arquivo <code>app/index.html</code> em uma janela separada. Os dois temporizadores devem funcionar por um período de tempo igual. Ainda não decidimos se a barra de progresso é essencial ou não."
   },
   "outputs08": {
     "source": "057aabd90425bd98",
@@ -1532,8 +1532,8 @@
     "text": "Continue em outputs/003-bar-large/. Mantenha a barra abaixo dos números daqui em diante. Vou ajustar o tamanho só nesta versão."
   },
   "outputs16": {
-    "source": "4c07381d64a7c119",
-    "text": "O agente registra a regra de barra em <code>project.yml</code>. As versões anteriores permanecem intactas. Uma nova versão baseada no número 001 precisará de uma barra para atender às especificações atuais."
+    "source": "278e4bea97007883",
+    "text": "A IA registra a regra da barra no <code>project.yml</code> da raiz. A barra era opcional quando a versão 003 foi criada e agora é obrigatória. A diferença aparece mesmo que a 003 já tenha uma barra."
   },
   "outputs17": {
     "source": "fa41550444a2a7da",
@@ -2758,5 +2758,29 @@
   "jswalk01": {
     "source": "4e19f4c5fe318799",
     "text": "Foram adicionados regras e casos de uso."
+  },
+  "outputs33": {
+    "source": "ee029e4c36af2c15",
+    "text": "Ao criar cada versão, a IA copia a especificação atual e os arquivos referenciados. Essa cópia é o Snapshot. O código que você executa e publica fica em <code>app/</code>."
+  },
+  "outputs34": {
+    "source": "06222f21910b704f",
+    "text": "Por padrão, a IA edita a pasta <code>app/</code> da versão escolhida. Só cria uma nova pasta se você pedir para preservar a original ou comparar alternativas."
+  },
+  "outputs35": {
+    "source": "9b59ccbd940d7586",
+    "text": "Especificação inicial · Snapshot"
+  },
+  "outputs36": {
+    "source": "2b5a699f78d482cc",
+    "text": "Aplicativo executável e testes"
+  },
+  "outputs37": {
+    "source": "2df203fb5b0f15df",
+    "text": "Antes de cada edição, a IA compara o Snapshot inicial com a especificação atual. Se houver diferenças, mostra o antes e o depois e espera você decidir o que aplicar. Como o Snapshot permanece intacto, as diferenças já revisadas voltam a aparecer."
+  },
+  "kjlintDiff": {
+    "source": "e08e66b5ea7c4c5e",
+    "text": "No início, o gato só subia com um clique. Use <code>--compare</code> para ver a inclusão da tecla de espaço. A opção <code>--advice</code> aponta regras repetidas e exemplos com a mesma entrada e resultados esperados diferentes na mesma funcionalidade. Diferenças e sugestões por si só não causam falhas."
   }
 }

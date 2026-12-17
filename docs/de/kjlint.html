@@ -121,7 +121,12 @@ project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an
 project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an agreed behavior to rules. Complete given, when and then or add an input/expected pair to examples.
 <span class="ansi-31">FAIL</span> (1 features)</pre></div></div>
 <div class="command"><h3>05　Level 2 nur für Score verlangen</h3><p>Nur Score hat ein Ziel und besteht trotz Level 0 bei Lift. Testen Sie die Punktevergabe separat.</p><div class="code"><div>Befehl<button data-copy>Kopieren</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --feature Score --target case</pre><div class="out">Ausgabe<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
-<span class="ansi-32">PASS</span> (1 features)</pre></div></div></div>
+<span class="ansi-32">PASS</span> (1 features)</pre></div></div>
+<div class="command"><h3>Spec Diff</h3><p>Anfangs stieg die Katze nur per Mausklick auf. Mit <code>--compare</code> siehst du, wo die Leertaste hinzugekommen ist. Mit <code>--advice</code> findest du innerhalb einer Funktion doppelte Regeln und Beispiele mit derselben Eingabe, aber unterschiedlichen erwarteten Ergebnissen. Unterschiede und Hinweise allein führen zu keinem Fehler.</p><div class="code"><div>Befehl<button data-copy>Kopieren</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --compare outputs/001-cat/project.yml --advice</pre><div class="out">Ausgabe<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
+<span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
+Spec Diff: 1 change
+CHANGE /features/1/desc "Click the game to lift the cat." -&gt; "Click the game or press Space to lift the cat."
+<span class="ansi-32">PASS</span> (2 features)</pre></div></div></div>
 <h3>Exitcodes in der CI auswerten</h3>
 <p>Nehmen Sie den fünften Befehl in die CI auf, um beim Anpassen der Steuerung die Regeln und Szenarien für die Punktevergabe zu erhalten. Checken Sie den Projekt-Skill in Git ein und installieren Sie <a href="installation.html#runtime">Node.js oder Python mit den erforderlichen Abhängigkeiten</a>.</p>
 <table class="reference-grid"><thead><tr><th scope="col">Exit-Code</th><th scope="col">Bedeutung</th></tr></thead><tbody>

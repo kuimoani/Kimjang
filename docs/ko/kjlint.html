@@ -121,7 +121,12 @@ project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an
 project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an agreed behavior to rules. Complete given, when and then or add an input/expected pair to examples.
 <span class="ansi-31">FAIL</span> (1 features)</pre></div></div>
 <div class="command"><h3>05　Score에만 Level 2 요구</h3><p>Score에만 목표를 지정했습니다. Lift가 Level 0이어도 Score의 명세는 검사를 통과합니다. 실제 게임의 점수 계산은 별도로 확인해야 합니다.</p><div class="code"><div>실행 명령<button data-copy>복사</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --feature Score --target case</pre><div class="out">실행 결과<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
-<span class="ansi-32">PASS</span> (1 features)</pre></div></div></div>
+<span class="ansi-32">PASS</span> (1 features)</pre></div></div>
+<div class="command"><h3>Spec Diff</h3><p>처음에는 클릭으로만 고양이를 띄울 수 있었습니다. <code>--compare</code>로 당시 명세와 비교하면 Space 키를 추가한 부분이 보입니다. <code>--advice</code>는 한 기능 안에서 중복된 규칙이나 같은 입력에 서로 다른 결과를 기대하는 예시를 알려 줍니다. 차이나 제안만으로 검사가 실패하지는 않습니다.</p><div class="code"><div>실행 명령<button data-copy>복사</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --compare outputs/001-cat/project.yml --advice</pre><div class="out">실행 결과<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
+<span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
+Spec Diff: 1 change
+CHANGE /features/1/desc "Click the game to lift the cat." -&gt; "Click the game or press Space to lift the cat."
+<span class="ansi-32">PASS</span> (2 features)</pre></div></div></div>
 <h3>CI에서 종료 코드 해석하기</h3>
 <p>조작감을 실험하는 동안에도 점수 규칙과 사례는 실수로 빠지지 않게 하고 싶다면 다섯 번째 명령을 CI에 추가하세요. 프로젝트에 설치한 Skill을 Git으로 공유하고, 실행 환경에 <a href="installation.html#runtime">Node.js 또는 Python과 필요한 패키지</a>를 준비합니다.</p>
 <table class="reference-grid"><thead><tr><th scope="col">종료 코드</th><th scope="col">의미</th></tr></thead><tbody>

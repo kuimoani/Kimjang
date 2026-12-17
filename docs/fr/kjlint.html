@@ -121,7 +121,12 @@ project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an
 project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an agreed behavior to rules. Complete given, when and then or add an input/expected pair to examples.
 <span class="ansi-31">FAIL</span> (1 features)</pre></div></div>
 <div class="command"><h3>05　Exiger le Level 2 pour Score uniquement</h3><p>Seul Score a une cible. Le contrôle passe même si Lift reste au Level 0. Testez le score du jeu séparément.</p><div class="code"><div>Commande<button data-copy>Copier</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --feature Score --target case</pre><div class="out">Sortie<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
-<span class="ansi-32">PASS</span> (1 features)</pre></div></div></div>
+<span class="ansi-32">PASS</span> (1 features)</pre></div></div>
+<div class="command"><h3>Spec Diff</h3><p>Au départ, seul un clic faisait monter le chat. Avec <code>--compare</code>, repérez l’ajout de la touche Espace. L’option <code>--advice</code> signale les règles en double et les exemples dont les résultats attendus divergent pour une même entrée dans une fonctionnalité. Les écarts et suggestions ne font pas échouer le contrôle à eux seuls.</p><div class="code"><div>Commande<button data-copy>Copier</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --compare outputs/001-cat/project.yml --advice</pre><div class="out">Sortie<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
+<span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
+Spec Diff: 1 change
+CHANGE /features/1/desc "Click the game to lift the cat." -&gt; "Click the game or press Space to lift the cat."
+<span class="ansi-32">PASS</span> (2 features)</pre></div></div></div>
 <h3>Interpréter les codes de sortie en CI</h3>
 <p>Ajoutez la cinquième commande à la CI pour préserver les règles et les scénarios de score pendant le réglage des commandes. Versionnez le Skill du projet dans Git et installez <a href="installation.html#runtime">Node.js ou Python avec les dépendances nécessaires</a>.</p>
 <table class="reference-grid"><thead><tr><th scope="col">Code de sortie</th><th scope="col">Signification</th></tr></thead><tbody>

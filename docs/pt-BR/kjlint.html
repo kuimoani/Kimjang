@@ -121,7 +121,12 @@ project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an
 project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an agreed behavior to rules. Complete given, when and then or add an input/expected pair to examples.
 <span class="ansi-31">FAIL</span> (1 features)</pre></div></div>
 <div class="command"><h3>05　Exigir Level 2 só de Score</h3><p>Só Score tem meta e passa mesmo com Lift no Level 0. Teste a pontuação no jogo separadamente.</p><div class="code"><div>Comando<button data-copy>Copiar</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --feature Score --target case</pre><div class="out">Saída<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
-<span class="ansi-32">PASS</span> (1 features)</pre></div></div></div>
+<span class="ansi-32">PASS</span> (1 features)</pre></div></div>
+<div class="command"><h3>Spec Diff</h3><p>No início, o gato só subia com um clique. Use <code>--compare</code> para ver a inclusão da tecla de espaço. A opção <code>--advice</code> aponta regras repetidas e exemplos com a mesma entrada e resultados esperados diferentes na mesma funcionalidade. Diferenças e sugestões por si só não causam falhas.</p><div class="code"><div>Comando<button data-copy>Copiar</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --compare outputs/001-cat/project.yml --advice</pre><div class="out">Saída<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
+<span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
+Spec Diff: 1 change
+CHANGE /features/1/desc "Click the game to lift the cat." -&gt; "Click the game or press Space to lift the cat."
+<span class="ansi-32">PASS</span> (2 features)</pre></div></div></div>
 <h3>Interpretar códigos de saída na CI</h3>
 <p>Adicione o quinto comando à CI para preservar as regras e os cenários de pontuação enquanto ajusta os controles. Inclua a Skill do projeto no Git e instale <a href="installation.html#runtime">Node.js ou Python com as dependências necessárias</a>.</p>
 <table class="reference-grid"><thead><tr><th scope="col">Código de saída</th><th scope="col">Significado</th></tr></thead><tbody>

@@ -26,6 +26,18 @@ Example after updating the rule and building the trial
 - B only — Larger previews.
 - Still open — How many photos can be selected.
 
+## Spec Diff
+
+Use the available [CLI](#lint) with the current root first and the creation Snapshot as baseline:
+
+```text
+node "<SKILL_DIR>/scripts/kjlint.mjs" project.yml --compare outputs/001-piano/project.yml --json
+```
+
+Use the same arguments with Python. Compare from Snapshot to root. Map array indices in `changes` to names in the expanded spec. An empty list means equal content. Missing or null changes mean the result is unavailable. If the CLI is unavailable, compare the complete YAML manually, resolving references recursively. Never assume a match.
+
+When splitting a specification, keep a temporary copy of the original and all references. Preserve names, ids, order, rules, cases, examples and descriptions. Run the comparison with `--advice`. Expect zero changes for a layout-only refactor. Review duplicate rules and conflicting examples without blocking on advice alone.
+
 ## Lint
 
 Resolve SKILL_DIR from the directory containing SKILL.md, including when installed in a plugin. Use absolute paths. Check the runtime once per session and retry detection if the environment changes.
@@ -35,7 +47,7 @@ Resolve SKILL_DIR from the directory containing SKILL.md, including when install
 3. A source installation can also use the third command with Node.js 20+ and dependencies already installed under `scripts/node/`. Check that CLI with `--version` first.
 4. If no CLI is ready, say what is missing in the user's language. For the packaged Skill, suggest Node.js 20+ or Python 3.10+ with `python -m pip install -r "<SKILL_DIR>/scripts/requirements.txt"`. For a source install, the Node.js setup is `npm ci --prefix "<SKILL_DIR>/scripts/node" --ignore-scripts`. Give the relevant command with the real path. Never install automatically. Mark any skipped lint check NOT TESTED and continue independent work.
 
-Run one available CLI after editing YAML or on a lint request. Report validation errors from that CLI. Do not switch runtimes to bypass a failing check.
+Run one available CLI after editing YAML or on a lint request. Report validation errors from that CLI. Do not switch runtimes to bypass a failing check. A successful JSON report lists the source paths in `files`, relative to the entry directory.
 
 ```text
 node "<SKILL_DIR>/scripts/kjlint.mjs" "<PROJECT>/project.yml" --json

@@ -121,7 +121,12 @@ project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an
 project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an agreed behavior to rules. Complete given, when and then or add an input/expected pair to examples.
 <span class="ansi-31">FAIL</span> (1 features)</pre></div></div>
 <div class="command"><h3>05　Require Level 2 only for Score</h3><p>Only Score has a target. It passes even though Lift stays at Level 0. Test the game’s scoring separately.</p><div class="code"><div>Command<button data-copy>Copy</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --feature Score --target case</pre><div class="out">Output<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
-<span class="ansi-32">PASS</span> (1 features)</pre></div></div></div>
+<span class="ansi-32">PASS</span> (1 features)</pre></div></div>
+<div class="command"><h3>Spec Diff</h3><p>Originally, only a click lifted the cat. Use <code>--compare</code> to see where Space was added. Use <code>--advice</code> to flag duplicate rules or examples with conflicting expectations for the same input within a feature. Neither differences nor suggestions cause a failure.</p><div class="code"><div>Command<button data-copy>Copy</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --compare outputs/001-cat/project.yml --advice</pre><div class="out">Output<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
+<span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
+Spec Diff: 1 change
+CHANGE /features/1/desc "Click the game to lift the cat." -&gt; "Click the game or press Space to lift the cat."
+<span class="ansi-32">PASS</span> (2 features)</pre></div></div></div>
 <h3>Interpret exit codes in CI</h3>
 <p>Add the fifth command to CI to protect scoring rules and cases while you tune the controls. Commit the project Skill to Git and provision <a href="installation.html#runtime">Node.js or Python with its dependencies</a>.</p>
 <table class="reference-grid"><thead><tr><th scope="col">Exit code</th><th scope="col">Meaning</th></tr></thead><tbody>

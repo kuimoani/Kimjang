@@ -121,7 +121,12 @@ project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an
 project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an agreed behavior to rules. Complete given, when and then or add an input/expected pair to examples.
 <span class="ansi-31">FAIL</span> (1 features)</pre></div></div>
 <div class="command"><h3>05　Exigir Level 2 solo a Score</h3><p>Solo Score tiene objetivo y pasa aunque Lift siga en Level 0. Comprueba la puntuación por separado.</p><div class="code"><div>Comando<button data-copy>Copiar</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --feature Score --target case</pre><div class="out">Salida<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
-<span class="ansi-32">PASS</span> (1 features)</pre></div></div></div>
+<span class="ansi-32">PASS</span> (1 features)</pre></div></div>
+<div class="command"><h3>Spec Diff</h3><p>Al principio, el gato solo subía con un clic. Con <code>--compare</code> puedes ver cuándo se añadió la barra espaciadora. La opción <code>--advice</code> señala reglas repetidas y ejemplos con la misma entrada y resultados esperados distintos dentro de una función. Las diferencias y sugerencias por sí solas no hacen que falle la comprobación.</p><div class="code"><div>Comando<button data-copy>Copiar</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --compare outputs/001-cat/project.yml --advice</pre><div class="out">Salida<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
+<span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
+Spec Diff: 1 change
+CHANGE /features/1/desc "Click the game to lift the cat." -&gt; "Click the game or press Space to lift the cat."
+<span class="ansi-32">PASS</span> (2 features)</pre></div></div></div>
 <h3>Interpretar los códigos de salida en CI</h3>
 <p>Añade el quinto comando a la CI para conservar las reglas y los casos de puntuación mientras ajustas los controles. Guarda la Skill del proyecto en Git e instala <a href="installation.html#runtime">Node.js o Python con sus dependencias</a>.</p>
 <table class="reference-grid"><thead><tr><th scope="col">Código de salida</th><th scope="col">Significado</th></tr></thead><tbody>

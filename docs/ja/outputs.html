@@ -78,10 +78,12 @@
 <section><h2>2つのバージョンのタイマーを作成してください。</h2>
 <p>5分間の講演の場合、カウントダウンが必要です。カウントダウンは0で止まる必要があります。数字だけを表示するか、または縮小していくバーを表示するかどうかも考えてみてください。どちらが適切かを決める前に、両方を試してみてください。</p>
 <p><a href="installation.html#skills">Kimjang Skill</a> を呼び出して、保存先も指定します。</p>
-<div class="agent-prompt"><blockquote>ブラウザ用に05:00から00:00で止まるタイマーを2つ作って。数字だけの A は outputs/001-digits/ に、数字の下に残り時間のバーも付けた B は outputs/002-bar/ に置いて。それぞれ index.html で開けるようにして。</blockquote></div>
-<p>各<code>index.html</code>ファイルを別々のウィンドウで開いてください。2つのタイマーは、同じ時間間隔で動作する必要があります。バーが必要かどうかは、まだ決めていません。</p>
+<div class="agent-prompt"><blockquote>ブラウザ用に05:00から00:00で止まるタイマーを2つ作って。数字だけの A は outputs/001-digits/ に、数字の下に残り時間のバーも付けた B は outputs/002-bar/ に置いて。それぞれ app/index.html で開けるようにして。</blockquote></div>
+<p>AI は各バージョンを作成するときに、その時点の仕様と参照先のファイルをコピーします。これが Snapshot です。実行やデプロイに必要なコードは <code>app/</code> にまとめます。</p>
+<p>各<code>app/index.html</code>ファイルを別々のウィンドウで開いてください。2つのタイマーは、同じ時間間隔で動作する必要があります。バーが必要かどうかは、まだ決めていません。</p>
 </section>
 <section id="branches"><h2>気に入った版から派生させる</h2>
+<p>通常、AI は選んだバージョンの <code>app/</code> を直接編集します。元の状態を残すか、複数の案を比較したいと依頼したときだけ、新しいフォルダーを作ります。</p>
 <p>Bのバーは、会話中に見るには簡単ですが、遠くから見ると数字が読みにくいです。Bのバーでは、より大きな数字や、より高いコントラストの数字を使用してみましょう。</p>
 <div class="agent-prompt"><blockquote>outputs/002-bar/ から、数字だけを大きくした 003-bar-large と、背景だけを暗くした 004-bar-dark を outputs/ に作って。001 と 002 は残して。</blockquote></div>
 <p>これで、4つのバージョンができました。001とは異なる方法を試してみることもできます。このプロセスを繰り返すことで、フォルダー内のビルド数は数十にも増えます。</p>
@@ -91,7 +93,11 @@
 <li class="file"><code>project.yml</code><span>合意した要件</span></li>
 <li class="directory"><code>outputs/</code><span>各フォルダーには、独立したタイマーが含まれています。</span>
 <ul>
-<li><code>001-digits/</code><span><b>A</b> 残りの時間を数字で表示します。</span></li>
+<li><code>001-digits/</code><span><b>A</b> 残りの時間を数字で表示します。</span>
+<ul>
+<li class="file"><code>project.yml</code><span>作成時の仕様 · Snapshot</span></li>
+<li><code>app/</code><span>実行できるアプリとテスト</span></li>
+</ul></li>
 <li><code>002-bar/</code><span><b>B</b> 数字の下にバーを追加してください。</span></li>
 <li><code>003-bar-large/</code><span><b>002 から</b> 数字だけを拡大する。</span></li>
 <li><code>004-bar-dark/</code><span><b>002 から</b> 背景だけを暗くする。</span></li>
@@ -106,7 +112,8 @@
 <section><h2>バージョンを選んだ後、仕様に何が入るのですか?</h2>
 <p>003の状態から続けていき、今後のバージョンでもそのバーを保持し続け、数字のサイズについても引き続き試行錯誤を続けたいと思います。</p>
 <div class="agent-prompt"><blockquote>outputs/003-bar-large/ から続けて。数字の下には今後も残り時間のバーを表示して。数字の大きさはこの版だけで試すよ。</blockquote></div>
-<p>エージェントは、<code>project.yml</code>内にバーのルールを記録します。以前のビルドはそのまま残ります。001を基にした新しいバージョンでは、現在の仕様を満たすためには、新しいバーが必要になります。</p>
+<p>AI はルートの <code>project.yml</code> にバーの表示ルールを追加します。003 の作成時は任意だったバーが必須になりました。すでにバーがある 003 でもこの差分は表示されます。</p>
+<p>AI は編集のたびに作成時の Snapshot と現在の仕様を比較します。差分があれば変更前後を示し、どこまで反映するかの回答を待ちます。Snapshot は更新しないため、確認済みの差分も再び表示されます。</p>
 <a class="link" href="concepts.html#workflow">1つのバージョンを進化させるか、共通のルールをキャプチャする →</a></section>
 </article>
 <!-- pager -->

@@ -31,6 +31,8 @@ features:
       - Award a level only when its checks pass.
       - Validate YAML and JSON Schema and provide human-readable diagnostics and a JSON report.
       - Provide independent Python and Node.js implementations with the same maturity rules.
+      - List the entry and all referenced specification files in JSON. Compare a baseline to the current resolved document with --compare, ignoring file layout alone.
+      - With --advice, flag repeated rule text and conflicting results for identical example inputs within a feature. Advice and differences alone never change the exit code.
       - Color maturity labels, diagnostics and pass or fail results in the terminal and in the Tools page examples. Preserve plain JSON output.
     cases:
       - name: A feature with only a name
@@ -45,6 +47,10 @@ features:
         given: Search has a rule and a complete example. Sort has only a name.
         when: Check the document without a target.
         then: Pass with Search at Level 2 and Sort at Level 0.
+      - name: Move a rule to a detail file
+        given: A snapshot has an inline rule and the current project references an identical rule in a detail file.
+        when: Compare the snapshot with the project, then change the rule in the detail file and compare again.
+        then: Report no changes first, then show the old and new rule. An unreadable baseline must never produce an empty diff.
 
   - name: Agent workflow
     desc: Preserve agreed behavior across different models.
@@ -70,6 +76,7 @@ features:
           - Run automated tests against the actual implementation. Use the specified inputs and expected outcomes, including boundary cases. Verify observable effects directly.
           - Report expected and observed results with evidence per item. PASS requires a successful check, FAIL an observed mismatch, and NOT TESTED an explanation of what could not be checked.
           - Keep features with no agreed criteria separate from missed tests. A lint pass does not waive any check.
+          - Report the output path, test method, input or action, expected and observed results in the conversation. Do not generate a verification file or reuse evidence from a different build.
           - During implementation, fix confirmed violations in scope and rerun failed and related tests. Preserve the agreed behavior. Ask only about new decisions.
           - For verification alone, leave the implementation and specification unchanged.
         cases:
@@ -106,10 +113,14 @@ features:
     desc: Use working implementations to discover requirements. Users can repeat Generate, Evolve and Capture as needed.
     rules:
       - Keep implementation results separate from the requirements. Report what each output actually did against the agreed expectations and identify untested behavior.
+      - Keep each Output directly under outputs/. Default to a free sequence number and short label such as 001-piano. Store the runnable project in app/.
+      - At creation, preserve project.yml and all referenced YAML beside app/ with relative paths intact. Keep this creation Snapshot immutable.
+      - Use the current root project.yml for agreed requirements. Do not add an Output registry, parent or selection fields, or verification records to YAML.
     features:
       - name: Generate
         rules:
           - Generate and compare multiple implementations of the same specification.
+          - Create a fresh directory per requested alternative. Never reuse an existing Output for Generate.
           - When comparing a specific behavior, use the same inputs and keep unrelated conditions stable.
         cases:
           - name: Isolate one difference
@@ -118,9 +129,19 @@ features:
             then: Keep the course and gravity identical so the player can compare the effect of lift speed.
       - name: Evolve
         rules:
-          - Allow each implementation to evolve independently. Preserve earlier outputs.
-          - Start from the selected version and preserve unrelated behavior. Support further branches from any retained version.
+          - Use the Output identified by the user or clear context. Ask when unclear. Edit its app/ in place by default and preserve unrelated behavior, the creation Snapshot and other Outputs.
+          - Branch only to compare alternatives or preserve the original on request. Start each branch from the selected app/ and snapshot the current root specification.
+          - Before every Evolve, compare the creation Snapshot to the current resolved specification. If they differ, always show the differences and wait for the user to choose which to apply before editing or branching.
+          - A Snapshot difference does not prove a missing behavior. Respect the confirmed scope and never silently replace a missing Snapshot.
         cases:
+          - name: Edit in place
+            given: B is selected and its creation Snapshot matches the current specification.
+            when: Enlarge the digits in B.
+            then: Change only the app in B. Do not add an Output or edit the Snapshot.
+          - name: Confirm scope
+            given: The Snapshot says five minutes and the current specification says ten.
+            when: The user requests a visual change to this Output.
+            then: Show the five-to-ten-minute change and wait for a scope decision. Check again on the next Evolve even if this difference was previously reviewed.
           - name: Branch from a selected output
             given: A and B implement the same feature. The user chooses B for another experiment.
             when: The user asks to compare two changes to B's ordering.

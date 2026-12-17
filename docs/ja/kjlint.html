@@ -121,7 +121,12 @@ project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an
 project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an agreed behavior to rules. Complete given, when and then or add an input/expected pair to examples.
 <span class="ansi-31">FAIL</span> (1 features)</pre></div></div>
 <div class="command"><h3>05　Score のみに Level 2 を要求</h3><p>目標は Score のみです。Lift が Level 0 でも Score は合格します。実際の得点計算は別にテストします。</p><div class="code"><div>コマンド<button data-copy>コピー</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --feature Score --target case</pre><div class="out">出力<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
-<span class="ansi-32">PASS</span> (1 features)</pre></div></div></div>
+<span class="ansi-32">PASS</span> (1 features)</pre></div></div>
+<div class="command"><h3>Spec Diff</h3><p>最初はクリックでしか猫を浮かせられませんでした。<code>--compare</code> で比較すると、スペースキーの追加がわかります。<code>--advice</code> は機能ごとにルールの重複や、入力が同じなのに期待値が異なる例を知らせます。差分や提案だけで検査が失敗することはありません。</p><div class="code"><div>コマンド<button data-copy>コピー</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --compare outputs/001-cat/project.yml --advice</pre><div class="out">出力<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
+<span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
+Spec Diff: 1 change
+CHANGE /features/1/desc "Click the game to lift the cat." -&gt; "Click the game or press Space to lift the cat."
+<span class="ansi-32">PASS</span> (2 features)</pre></div></div></div>
 <h3>CI で終了コードを読み取る</h3>
 <p>操作感を調整している間も得点ルールとシナリオを維持できるよう、5 番目のコマンドを CI に追加します。プロジェクトの Skill を Git にコミットし、CI に <a href="installation.html#runtime">Node.js または Python と必要な依存パッケージ</a>を用意します。</p>
 <table class="reference-grid"><thead><tr><th scope="col">終了コード</th><th scope="col">意味</th></tr></thead><tbody>

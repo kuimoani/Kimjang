@@ -89,10 +89,12 @@ We recommend GPT 6 Sol (low) or higher for Codex and Sonnet 5.5 (low) or higher 
 | Step | What the agent does |
 | --- | --- |
 | **Generate** | Builds alternatives from the same requirements and keeps each version available for comparison. |
-| **Evolve** | “Add a save indicator to B” creates a new iteration of B. The earlier versions and shared rules stay intact. |
+| **Evolve** | “Add a save indicator to B” edits B in place. Ask to preserve B or compare alternatives to create a separate version. |
 | **Capture** | Records confirmed requirements in `project.yml`. “Always save as I type” becomes a rule for future builds. |
 
-**[Capture Review](https://kuimoani.github.io/Kimjang/en/guides.html#capture-review)** checks that the spec matches your feedback. If you mix a lasting decision with an experiment or leave a choice unclear, the agent briefly separates the outcomes. A single clear request needs no extra approval. Ask for a review only to preview a change without editing files.
+Each new [Output](skills/kimjang/references/generate.md) has a runnable project in `outputs/001-editor/app/` and a snapshot of the original `project.yml` and its referenced files alongside it. The root spec holds current decisions. Before every edit or branch, the agent compares the two and waits for you to choose the scope if they differ. The original snapshot stays intact.
+
+**[Capture Review](https://kuimoani.github.io/Kimjang/en/guides.html#capture-review)** checks that the spec matches your feedback. If you mix a lasting decision with an experiment or leave a choice unclear, the agent briefly separates the outcomes. A single clear decision can go straight into the spec. Ask for a review only to preview a change without editing files.
 
 **How do you know it works?** kjlint checks the structure and maturity of each feature in the spec. After each build, the agent [tests the implementation](skills/kimjang/SKILL.md#verify-each-implementation), fixes confirmed violations in scope and reruns the checks. An independent subagent verifies the work when available and permitted.
 

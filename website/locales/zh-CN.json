@@ -612,8 +612,8 @@
     "text": "比较两个版本。A 按 Enter 发送，B 按 Enter 换行。"
   },
   "concepts23": {
-    "source": "627c8d74d2830202",
-    "text": "保留 B，再做一个只放大发送按钮的 B.1。"
+    "source": "99e955f99f47a156",
+    "text": "为了与 B 对比，请 AI 单独创建一个只放大发送按钮的 B.1 版本。"
   },
   "concepts24": {
     "source": "7cd202ed3b5915e1",
@@ -1492,12 +1492,12 @@
     "text": "调用 <a href=\"installation.html#skills\">Kimjang Skill</a>，指定每个版本的保存位置。"
   },
   "outputs06": {
-    "source": "6564079a51cbdce1",
-    "text": "做两个浏览器演示计时器，从 05:00 倒数到 00:00 就停止。A 只显示数字，放在 outputs/001-digits/。B 在数字下加剩余时间条，放在 outputs/002-bar/。都能通过 index.html 打开。"
+    "source": "6471858f4735d943",
+    "text": "做两个浏览器演示计时器，从 05:00 倒数到 00:00 就停止。A 只显示数字，放在 outputs/001-digits/。B 在数字下加剩余时间条，放在 outputs/002-bar/。都能通过 app/index.html 打开。"
   },
   "outputs07": {
-    "source": "940ba5822a5d9874",
-    "text": "请分别在不同的窗口中打开每个<code>index.html</code>文件。这两个计时器必须运行相同的时长。我们还没有决定这个条形的东西是否真的很重要。"
+    "source": "29859d5f16afeb3f",
+    "text": "请分别在不同的窗口中打开每个<code>app/index.html</code>文件。这两个计时器必须运行相同的时长。我们还没有决定这个条形的东西是否真的很重要。"
   },
   "outputs08": {
     "source": "057aabd90425bd98",
@@ -1532,8 +1532,8 @@
     "text": "接着开发 outputs/003-bar-large/。以后都要在数字下显示剩余时间条。字号只在这个版本里继续调整。"
   },
   "outputs16": {
-    "source": "4c07381d64a7c119",
-    "text": "该代理会在 <code>project.yml</code> 文件中记录该规则。之前的构建结果仍然有效。现在，基于 001 版本的新版本需要一个新的规则来满足当前的规范要求。"
+    "source": "278e4bea97007883",
+    "text": "AI 会把进度条规则写入根目录的 <code>project.yml</code>。创建 003 时进度条是可选的，现在则是必需的。即使 003 已有进度条，比较时仍会显示这项差异。"
   },
   "outputs17": {
     "source": "fa41550444a2a7da",
@@ -2758,5 +2758,29 @@
   "jswalk01": {
     "source": "4e19f4c5fe318799",
     "text": "已添加规则与案例"
+  },
+  "outputs33": {
+    "source": "ee029e4c36af2c15",
+    "text": "每次创建版本时，AI 都会复制当时的规格及其引用的文件。这份副本称为快照（Snapshot）。运行和部署所需的代码放在 <code>app/</code> 中。"
+  },
+  "outputs34": {
+    "source": "06222f21910b704f",
+    "text": "默认情况下，AI 直接修改所选版本的 <code>app/</code>。只有在你要求保留原版或比较多个方案时才创建新目录。"
+  },
+  "outputs35": {
+    "source": "9b59ccbd940d7586",
+    "text": "创建时的规格快照"
+  },
+  "outputs36": {
+    "source": "2b5a699f78d482cc",
+    "text": "可运行的应用和测试"
+  },
+  "outputs37": {
+    "source": "2df203fb5b0f15df",
+    "text": "每次修改前，AI 都会比较初始快照与当前规格。如有差异，AI 会列出新旧内容，等待你确定本次应用哪些改动。初始快照保持不变，因此已确认过的差异也会再次显示。"
+  },
+  "kjlintDiff": {
+    "source": "e08e66b5ea7c4c5e",
+    "text": "最初只能点击让猫飞起来。使用 <code>--compare</code> 可以看到新增的空格键操作。<code>--advice</code> 会提示同一功能中重复的规则，以及输入相同但预期结果不同的示例。差异和建议本身不会导致检查失败。"
   }
 }

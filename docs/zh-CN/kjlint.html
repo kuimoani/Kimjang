@@ -121,7 +121,12 @@ project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an
 project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an agreed behavior to rules. Complete given, when and then or add an input/expected pair to examples.
 <span class="ansi-31">FAIL</span> (1 features)</pre></div></div>
 <div class="command"><h3>05　仅要求 Score 达到 Level 2</h3><p>仅检查 Score 的目标。即使 Lift 仍是 Level 0，Score 也能通过。游戏的计分逻辑需要另行测试。</p><div class="code"><div>命令<button data-copy>复制</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --feature Score --target case</pre><div class="out">输出<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
-<span class="ansi-32">PASS</span> (1 features)</pre></div></div></div>
+<span class="ansi-32">PASS</span> (1 features)</pre></div></div>
+<div class="command"><h3>Spec Diff</h3><p>最初只能点击让猫飞起来。使用 <code>--compare</code> 可以看到新增的空格键操作。<code>--advice</code> 会提示同一功能中重复的规则，以及输入相同但预期结果不同的示例。差异和建议本身不会导致检查失败。</p><div class="code"><div>命令<button data-copy>复制</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --compare outputs/001-cat/project.yml --advice</pre><div class="out">输出<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
+<span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
+Spec Diff: 1 change
+CHANGE /features/1/desc "Click the game to lift the cat." -&gt; "Click the game or press Space to lift the cat."
+<span class="ansi-32">PASS</span> (2 features)</pre></div></div></div>
 <h3>在 CI 中解读退出码</h3>
 <p>将第五条命令加入 CI，在调整操作手感时检查计分规则和场景是否仍然完整。将项目的 Skill 提交到 Git，并在 CI 中安装 <a href="installation.html#runtime">Node.js 或 Python 及其所需依赖</a>。</p>
 <table class="reference-grid"><thead><tr><th scope="col">退出码</th><th scope="col">含义</th></tr></thead><tbody>

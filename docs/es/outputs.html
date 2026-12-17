@@ -78,10 +78,12 @@
 <section><h2>Construya dos versiones de un temporizador.</h2>
 <p>Se necesita un contador regresivo para una charla de cinco minutos. El contador debe detenerse en cero. ¿Debería mostrar solo números o también una barra que se va reduciendo a medida que pasa el tiempo? Pruebe ambas opciones antes de tomar una decisión.</p>
 <p>Invoca <a href="installation.html#skills">Kimjang Skill</a> e indica dónde guardar cada versión.</p>
-<div class="agent-prompt"><blockquote>Crea dos temporizadores para el navegador. Empieza en 05:00 y para en 00:00. Guarda A solo con números en outputs/001-digits/ y B con una barra de tiempo restante debajo en outputs/002-bar/. Cada uno se abre con index.html.</blockquote></div>
-<p>Abra cada archivo <code>index.html</code> en una ventana separada. Ambos temporizadores deben funcionar durante la misma duración. Todavía no hemos decidido si la barra de progreso es necesaria o no.</p>
+<div class="agent-prompt"><blockquote>Crea dos temporizadores para el navegador. Empieza en 05:00 y para en 00:00. Guarda A solo con números en outputs/001-digits/ y B con una barra de tiempo restante debajo en outputs/002-bar/. Cada uno se abre con app/index.html.</blockquote></div>
+<p>Al crear cada versión, la IA copia la especificación vigente y los archivos a los que hace referencia. Esa copia es el Snapshot. El código que ejecutas y despliegas está en <code>app/</code>.</p>
+<p>Abra cada archivo <code>app/index.html</code> en una ventana separada. Ambos temporizadores deben funcionar durante la misma duración. Todavía no hemos decidido si la barra de progreso es necesaria o no.</p>
 </section>
 <section id="branches"><h2>Crea variantes a partir de tu versión favorita.</h2>
+<p>Por defecto, la IA edita directamente la carpeta <code>app/</code> de la versión elegida. Solo crea otra carpeta si le pides que conserve la original o compare alternativas.</p>
 <p>La barra de B es fácil de observar durante una conversación, pero los dígitos son difíciles de leer desde cierta distancia. Se recomienda utilizar dígitos más grandes y un contraste más alto para mejorar la legibilidad.</p>
 <div class="agent-prompt"><blockquote>Parte de outputs/002-bar/. En 003-bar-large agranda solo los números y en 004-bar-dark oscurece solo el fondo. Guarda ambos en outputs/ y conserva 001 y 002.</blockquote></div>
 <p>Ahora tenemos cuatro versiones. También podemos probar algo diferente a la versión 001. Repitamos este proceso, y la carpeta podrá crecer hasta alcanzar docenas de versiones.</p>
@@ -91,7 +93,11 @@
 <li class="file"><code>project.yml</code><span>Requisitos acordados</span></li>
 <li class="directory"><code>outputs/</code><span>Cada carpeta contiene un temporizador independiente.</span>
 <ul>
-<li><code>001-digits/</code><span><b>A</b> Mostrar el tiempo restante en dígitos.</span></li>
+<li><code>001-digits/</code><span><b>A</b> Mostrar el tiempo restante en dígitos.</span>
+<ul>
+<li class="file"><code>project.yml</code><span>Especificación inicial · Snapshot</span></li>
+<li><code>app/</code><span>Aplicación ejecutable y pruebas</span></li>
+</ul></li>
 <li><code>002-bar/</code><span><b>B</b> Añada una barra debajo de los dígitos.</span></li>
 <li><code>003-bar-large/</code><span><b>De 002</b> Solo amplíe los dígitos.</span></li>
 <li><code>004-bar-dark/</code><span><b>De 002</b> Solo hay que oscurecer el fondo del área.</span></li>
@@ -106,7 +112,8 @@
 <section><h2>¿Qué se incluye en la especificación después de elegir una versión?</h2>
 <p>Supongamos que quieres continuar desde la versión 003. Quieres conservar la barra en las próximas versiones y seguir probando distintos tamaños de letra.</p>
 <div class="agent-prompt"><blockquote>Trabaja en outputs/003-bar-large/. Mantén la barra debajo de los números en el futuro. Ajustaré el tamaño solo en esta versión.</blockquote></div>
-<p>El agente registra la regla de barra en el archivo <code>project.yml</code>. Las versiones anteriores se mantienen intactas. Una nueva versión basada en el número 001 necesitará una barra para cumplir con las especificaciones actuales.</p>
+<p>La IA añade la regla de la barra al <code>project.yml</code> de la raíz. Cuando se creó la versión 003, la barra era opcional. Ahora es obligatoria. La diferencia aparece aunque la 003 ya tenga barra.</p>
+<p>Antes de cada edición, la IA compara el Snapshot inicial con la especificación actual. Si hay diferencias, muestra el antes y el después y espera a que decidas qué aplicar. El Snapshot se conserva intacto, por lo que vuelven a aparecer incluso las diferencias ya revisadas.</p>
 <a class="link" href="concepts.html#workflow">Evolucione una versión o capture una regla compartida →</a></section>
 </article>
 <!-- pager -->

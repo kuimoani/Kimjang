@@ -15,6 +15,7 @@ RUNS = [
     ("target", ["--target", "case"], 1),
     ("lift", ["--feature", "Lift", "--target", "case"], 1),
     ("score", ["--feature", "Score", "--target", "case"], 0),
+    ("compare", ["--compare", "outputs/001-cat/project.yml", "--advice"], 0),
 ]
 
 
@@ -51,7 +52,7 @@ def render_terminal(output):
 
 
 def refresh():
-    """Regenerate the five shared transcripts after a tool or example change."""
+    """Regenerate shared transcripts after a tool or example change."""
     templates = ROOT / "website/templates"
     page = templates / "kjlint.html"
     tools = templates / "tools.html"
@@ -60,6 +61,13 @@ def refresh():
         project = Path(tmp)
         kit.extractall(project / ".agents/skills")
         (project / "project.yml").write_bytes((ROOT / "examples/sky/project.yml").read_bytes())
+        snapshot = project / "outputs/001-cat/project.yml"
+        snapshot.parent.mkdir(parents=True)
+        current = (project / "project.yml").read_text(encoding="utf-8")
+        previous = current.replace("Click the game or press Space", "Click the game")
+        if previous == current:
+            raise ValueError("Update the Lift snapshot to match the current example.")
+        snapshot.write_text(previous, encoding="utf-8")
         runs = record(project, scripts)
 
     text = page.read_text(encoding="utf-8")

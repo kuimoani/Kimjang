@@ -7,7 +7,7 @@ metadata:
 
 # Kimjang Skill v0.2
 
-Read the requested YAML or project.yml. It records agreed behavior. Implementation choices stay with each output. Write project files in English by default and reply in the user's language. Resolve skill resources from this SKILL.md directory.
+Read the root project.yml for agreed behavior. A project.yml inside an Output is its creation Snapshot. Never edit it. Write project files in English by default and reply in the user's language. Resolve skill resources from this SKILL.md directory.
 
 For feedback on requirements or a working version, follow [Capture Review](references/specification.md#capture-review) even during a build. Check scope before editing and check the resulting changes before reporting. A request to discuss, review or verify alone is read-only.
 
@@ -15,7 +15,7 @@ On first use in a workspace, check the [kjlint runtime](references/specification
 
 ## Choose the task
 
-- **Generate or Evolve**. Read [Build](references/generate.md), create the requested outputs, then run the checks below in this same request.
+- **Generate or Evolve**. Follow [Build](references/generate.md). Before editing or branching an Output, show any Spec Diff and wait for the user to choose the scope. Verify the resulting builds in the same request once the scope is clear.
 - **Review or verify only**. Follow the requested scope. Leave the implementation and specification unchanged. A review alone can stop after [Review](references/review.md).
 - **Write, Capture or lint**. Read [Specification](references/specification.md). Apply clear decisions without a separate approval step. Never require a maturity level before prototyping.
 

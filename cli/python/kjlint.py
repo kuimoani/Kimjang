@@ -8,7 +8,7 @@ import sys
 import yaml
 from jsonschema import Draft202012Validator
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 SPEC = "0.1"
 LEVELS = ("feature", "rule", "case")
 HERE = Path(__file__).resolve().parent
@@ -63,6 +63,50 @@ def pointer(path):
     return "".join("/" + str(p).replace("~", "~0").replace("/", "~1") for p in path)
 
 
+def equal(a, b):
+    # JSON booleans must not compare equal to 0 and 1.
+    if isinstance(a, bool) or isinstance(b, bool):
+        return a is b
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(equal(a[k], b[k]) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(equal(x, y) for x, y in zip(a, b))
+    return a == b
+
+
+def changes(before, after, path=()):
+    """Compare resolved content. Keep order in lists and ignore mapping key order."""
+    if isinstance(before, list) and isinstance(after, list):
+        before, after = dict(enumerate(before)), dict(enumerate(after))
+    if isinstance(before, dict) and isinstance(after, dict):
+        for key in dict.fromkeys([*before, *after]):
+            field = path + (key,)
+            if key not in before:
+                yield dict(kind="add", path=pointer(field), after=after[key])
+            elif key not in after:
+                yield dict(kind="remove", path=pointer(field), before=before[key])
+            else:
+                yield from changes(before[key], after[key], field)
+    elif not equal(before, after):
+        yield dict(kind="change", path=pointer(path), before=before, after=after)
+
+
+def advice_for(body):
+    seen = {}
+    for i, rule in enumerate(body.get("rules", [])):
+        text = rule if isinstance(rule, str) else rule["text"]
+        if text in seen:
+            yield ("rules", i), "DUPLICATE_RULE", f"Same rule text as rules/{seen[text]}. Review both."
+        else:
+            seen[text] = i
+    examples = body.get("examples", [])
+    for i, row in enumerate(examples):
+        for j, other in enumerate(examples[:i]):
+            if equal(row["input"], other["input"]) and not equal(row["expected"], other["expected"]):
+                yield ("examples", i), "CONFLICTING_EXAMPLE", f"Same input as examples/{j} with a different expected result."
+                break
+
+
 class Lint:
     def __init__(self, entry):
         self.entry = Path(entry).resolve()
@@ -74,6 +118,8 @@ class Lint:
         self.features = []
         self.errors = []
         self.cache = {}
+        self.resolved = {}
+        self.advice = []
 
     def location(self, file, path):
         mark = self.marks.get(file, {}).get(path)
@@ -117,7 +163,13 @@ class Lint:
         self.cache[file] = data
         return data
 
-    def walk(self, file, doc, base=(), names=(), stack=()):
+    def walk(self, file, doc, base=(), names=(), stack=(), advise=False):
+        resolved = {k: v for k, v in doc.items() if k not in ("features", "file")}
+        if advise:
+            for suffix, code, message in advice_for(doc):
+                self.advice.append(dict(code=code, message=message, **self.location(file, base + suffix)))
+        if "features" in doc:
+            resolved["features"] = []
         for i, feature in enumerate(doc.get("features", [])):
             p = base + ("features", i)
             label = names + (feature["name"],)
@@ -148,12 +200,20 @@ class Lint:
                 level=level, stage=LEVELS[level], rules=rules, evidence=evidence,
                 incomplete=len(cases) - complete, **self.location(file, p),
                 definition=self.location(src, key)))
-            self.walk(src, body, key, label, stack + (file,))
+            child = self.walk(src, body, key, label, stack + (file,), advise)
+            if "file" in feature:
+                child = {**{k: v for k, v in feature.items() if k != "file"}, **child}
+            resolved["features"].append(child)
+        return resolved
 
-    def run(self, target=None, selector=None):
+    def run(self, target=None, selector=None, compare=None, advise=False):
         doc = self.read(self.entry, self.project)
         if doc is not None:
-            self.walk(self.entry, doc)
+            self.resolved = self.walk(self.entry, doc, advise=advise)
+        extra = {}
+        if advise:
+            extra["advice"] = self.advice
+        valid = not self.errors
         rows = self.features
         if not self.errors and selector is not None:
             rows = [f for f in rows if selector in (f["id"], f["name"], "/".join(f["hierarchy"]))]
@@ -173,8 +233,15 @@ class Lint:
                     tips.append("Complete given, when and then or add an input/expected pair to examples.")
                 self.errors.append(dict(code="TARGET", message="/".join(f["hierarchy"]) + " — " + " ".join(tips),
                                         **f["definition"]))
+        if compare is not None:
+            old = Lint(compare)
+            previous = old.run()
+            for problem in previous["diagnostics"]:
+                self.errors.append(dict(problem, source="baseline", message="Baseline: " + problem["message"]))
+            extra["changes"] = list(changes(old.resolved, self.resolved)) if valid and previous["ok"] else None
         return dict(version=VERSION, spec=SPEC, ok=not self.errors, target=target,
-                    features=rows, diagnostics=self.errors)
+                    features=rows, diagnostics=self.errors,
+                    files=[f.relative_to(self.root).as_posix() for f in self.cache], **extra)
 
 
 def print_report(report, mode):
@@ -190,6 +257,15 @@ def print_report(report, mode):
         padding = " " * (7 - len(f["stage"]))
         print(f"{label}{padding} {' / '.join(f['hierarchy'])}"
               f"  rules={f['rules']} examples+cases={f['evidence']} incomplete={f['incomplete']}")
+    for d in report.get("advice", []):
+        print(f"{d['file']}:{d['line']}:{d['column']} {paint(d['code'], 33)} {d['path']} {d['message']}")
+    if report.get("changes") is not None:
+        count = len(report["changes"])
+        print(f"Spec Diff: {count} change{'s' if count != 1 else ''}")
+        for item in report["changes"]:
+            values = [json.dumps(item[k], ensure_ascii=False, separators=(',', ':'))
+                      for k in ("before", "after") if k in item]
+            print(item["kind"].upper(), item["path"], " -> ".join(values))
     for d in report["diagnostics"]:
         print(f"{d['file']}:{d['line']}:{d['column']} {paint(d['code'], 31)} {d['path']} {d['message']}")
     result = paint("PASS", 32) if report["ok"] else paint("FAIL", 31)
@@ -202,11 +278,13 @@ def main():
     parser.add_argument("--target", choices=LEVELS)
     parser.add_argument("--feature", help="Name, parent/child path or id")
     parser.add_argument("--json", action="store_true", help="Print a JSON report")
+    parser.add_argument("--compare", metavar="SNAPSHOT", help="Compare the complete snapshot to the current specification")
+    parser.add_argument("--advice", action="store_true", help="Report repeated rules and conflicting examples without failing")
     parser.add_argument("--color", choices=("auto", "always", "never"), default="auto",
                         help="Color text reports (default: auto on terminals)")
     parser.add_argument("--version", action="version", version=f"kjlint {VERSION}")
     args = parser.parse_args()
-    report = Lint(args.file).run(args.target, args.feature)
+    report = Lint(args.file).run(args.target, args.feature, args.compare, args.advice)
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:

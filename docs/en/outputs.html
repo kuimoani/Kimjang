@@ -78,10 +78,12 @@
 <section><h2>Build two versions of one timer</h2>
 <p>You need a countdown for a five-minute talk. It must stop at zero. Should it show just digits or a shrinking bar as well? Try both before deciding.</p>
 <p>Invoke the <a href="installation.html#skills">Kimjang Skill</a> and tell it where to put each version.</p>
-<div class="agent-prompt"><blockquote>Build two five-minute presentation timers for the browser. Start at 05:00 and stop at 00:00. Put A with digits only in outputs/001-digits/ and B with a bar below the digits showing time left in outputs/002-bar/. Make each open from index.html.</blockquote></div>
-<p>Open each <code>index.html</code> in a separate window. Both timers must run for the same duration. We haven’t decided whether the bar is essential.</p>
+<div class="agent-prompt"><blockquote>Build two five-minute presentation timers for the browser. Start at 05:00 and stop at 00:00. Put A with digits only in outputs/001-digits/ and B with a bar below the digits showing time left in outputs/002-bar/. Make each open from app/index.html.</blockquote></div>
+<p>When creating a version, the AI copies the current specification and its referenced files. This copy is the Snapshot. The code you run and deploy lives in <code>app/</code>.</p>
+<p>Open each <code>app/index.html</code> in a separate window. Both timers must run for the same duration. We haven’t decided whether the bar is essential.</p>
 </section>
 <section id="branches"><h2>Branch from the version you like</h2>
+<p>By default, the AI edits the selected version’s <code>app/</code> in place. It creates a new folder only when you ask to keep the original or compare alternatives.</p>
 <p>B’s bar is easy to glance at during a talk, but the digits are hard to read at a distance. Keep B and test larger digits and higher contrast separately.</p>
 <div class="agent-prompt"><blockquote>Make two more versions from outputs/002-bar/. Only enlarge the digits in 003-bar-large. Only darken the background in 004-bar-dark. Put both under outputs/ and keep 001 and 002.</blockquote></div>
 <p>Now we have four versions. We can also try something different from 001. Repeat this process and the folder can grow to dozens of builds.</p>
@@ -91,7 +93,11 @@
 <li class="file"><code>project.yml</code><span>Agreed requirements</span></li>
 <li class="directory"><code>outputs/</code><span>Each folder contains a standalone timer.</span>
 <ul>
-<li><code>001-digits/</code><span><b>A</b> Show time left in digits.</span></li>
+<li><code>001-digits/</code><span><b>A</b> Show time left in digits.</span>
+<ul>
+<li class="file"><code>project.yml</code><span>Specification at creation · Snapshot</span></li>
+<li><code>app/</code><span>Runnable app and tests</span></li>
+</ul></li>
 <li><code>002-bar/</code><span><b>B</b> Add a bar below the digits.</span></li>
 <li><code>003-bar-large/</code><span><b>From 002</b> Enlarge digits only.</span></li>
 <li><code>004-bar-dark/</code><span><b>From 002</b> Darken the background only.</span></li>
@@ -106,7 +112,8 @@
 <section><h2>What goes into the specification after you pick a version?</h2>
 <p>Suppose you want to continue from 003, keep the bar in future builds and keep experimenting with digit size.</p>
 <div class="agent-prompt"><blockquote>Work in outputs/003-bar-large/ now. Always show a bar under the digits for the time left. I’ll keep adjusting the digit size just in this version.</blockquote></div>
-<p>The agent records the bar rule in <code>project.yml</code>. Previous builds stay intact. A new version based on 001 will now need a bar to meet the current specification.</p>
+<p>The AI adds the bar rule to the root <code>project.yml</code>. The bar was optional when you created 003. It’s now required. This difference shows up even though 003 already has a bar.</p>
+<p>Before each edit, the AI compares the original Snapshot with the current specification. If they differ, it shows the old and new values and waits for you to choose what to apply. Previously reviewed differences appear again because the Snapshot stays unchanged.</p>
 <a class="link" href="concepts.html#workflow">Evolve one version or Capture a shared rule →</a></section>
 </article>
 <!-- pager -->

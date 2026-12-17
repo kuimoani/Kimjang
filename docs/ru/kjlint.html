@@ -121,7 +121,12 @@ project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an
 project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an agreed behavior to rules. Complete given, when and then or add an input/expected pair to examples.
 <span class="ansi-31">FAIL</span> (1 features)</pre></div></div>
 <div class="command"><h3>05　Требовать Level 2 только для Score</h3><p>Цель задана лишь для Score. Даже если Lift остаётся на Level 0, Score проходит. Подсчёт очков проверяют отдельно.</p><div class="code"><div>Команда<button data-copy>Копировать</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --feature Score --target case</pre><div class="out">Вывод<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
-<span class="ansi-32">PASS</span> (1 features)</pre></div></div></div>
+<span class="ansi-32">PASS</span> (1 features)</pre></div></div>
+<div class="command"><h3>Spec Diff</h3><p>Изначально кот поднимался только по щелчку. С помощью <code>--compare</code> видно, где добавили клавишу пробела. Параметр <code>--advice</code> выявляет повторяющиеся правила и примеры с разными ожидаемыми результатами для одних и тех же входных данных в пределах одной функции. Сами по себе различия и советы не приводят к ошибке проверки.</p><div class="code"><div>Команда<button data-copy>Копировать</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --compare outputs/001-cat/project.yml --advice</pre><div class="out">Вывод<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
+<span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
+Spec Diff: 1 change
+CHANGE /features/1/desc "Click the game to lift the cat." -&gt; "Click the game or press Space to lift the cat."
+<span class="ansi-32">PASS</span> (2 features)</pre></div></div></div>
 <h3>Коды возврата в CI</h3>
 <p>Добавьте пятую команду в CI, чтобы при настройке управления сохранить правила и сценарии начисления очков. Добавьте Skill проекта в Git и установите <a href="installation.html#runtime">Node.js или Python с нужными зависимостями</a>.</p>
 <table class="reference-grid"><thead><tr><th scope="col">Код выхода</th><th scope="col">Значение</th></tr></thead><tbody>
