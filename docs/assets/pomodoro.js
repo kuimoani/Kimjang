@@ -89,12 +89,11 @@ function mountPomodoro(panel) {
       timer.choose(Number(button.dataset.choice));
       const summary = document.getElementById('timer-now');
       summary.textContent = summary.dataset[button.dataset.choice];
-      document.getElementById('bar-spec').textContent = `rules:
-  - A new focus session lasts ${timer.minutes} minutes.
-  - Reset starts a new focus session immediately.
-examples:
-  - input: Reset
-    expected: "${timer.minutes}:00"`;
+      const original = document.getElementById('initial-bar').textContent;
+      document.getElementById('bar-spec').textContent = original
+        .replace('25 minutes', timer.minutes + ' minutes')
+        .replace('25:00', timer.minutes + ':00')
+        .replace('Reset restores the full focus duration.', 'Reset starts a new focus session immediately.');
       update();
     };
   }

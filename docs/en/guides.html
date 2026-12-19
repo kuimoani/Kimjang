@@ -12,7 +12,9 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/common.js"></script>
 <script defer src="assets/tutorial.js"></script>
+<script defer src="../assets/photo-picker.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/photo-picker.css">
 <link rel="alternate" hreflang="en" href="../en/guides.html">
 <link rel="alternate" hreflang="ko" href="../ko/guides.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/guides.html">
@@ -54,7 +56,7 @@
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">Managing versions in outputs/</a>
-<a href="#compare">Compare versions</a>
+<a href="#compare">Compare two UI designs</a>
 <a href="#existing">Adopt Kimjang in an existing project</a>
 <a href="#handoff">Continue in a new chat</a>
 </div></details>
@@ -76,42 +78,57 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="focus essay">
-<div class="intro" id="compare"><h1>Compare versions</h1>
-<p>Imagine a photo picker. You enlarge the thumbnails and change how selection works. Your team likes the new screen. Is it easier to recognize the photos or easier to select them?</p></div>
-<section><h2>Change one thing at a time</h2>
-<p>To compare selection methods, keep the photo size and order identical. Invoke the <a href="installation.html#skills">Kimjang Skill</a> and try this.</p>
-<div class="agent-prompt"><blockquote>Build two browser photo pickers with multiple selection. In A, only the checkbox selects a photo. In B, clicking anywhere on a photo selects it. Click again to deselect. Keep photo size and order identical.</blockquote></div>
-<p>Select the same three photos on both screens. Deselect just the middle one. Compare how easily you select the right photos and how often you click the wrong one.</p>
-<p>Now keep the selection method and vary only thumbnail size. Can you distinguish similar photos more easily? How many still fit on one screen?</p>
-<div id="selective-merge">
-<h3>Selective Merge</h3>
-<p>After enlarging the photos in B, you prefer A’s compact grid for browsing. But selecting a photo is easier in B, where you can click anywhere on it. You can keep both advantages.</p>
-<div class="agent-prompt"><blockquote>Combine A’s compact grid with B’s ability to click anywhere on a photo to select it.</blockquote></div>
-<div class="capture-reply">
-<p><strong>New version C</strong> A and B stay intact. C combines A’s layout with B’s selection behavior.</p>
-<p><strong>Check them together</strong> Click the edge of a small photo. Only that photo should be selected. Click again to deselect it.</p>
+<div class="intro" id="compare"><h1>Compare two UI designs</h1>
+<p>You’re building a photo app where people can select several photos to share. Should they have to click a small checkbox, or should a click anywhere on a photo select it?</p></div>
+<section><h2>Change only the way people select photos</h2>
+<p>If you also change the thumbnail size, it’s hard to tell which change helped. Ask the <a href="installation.html#skills">Kimjang Skill</a> for two layouts with the same photos in the same order.</p>
+<div class="agent-prompt"><blockquote>Build two photo pickers. Keep the size and order of the photos the same. In A, only the checkboxes should work. In B, let me click anywhere on a photo. A second click should deselect it.</blockquote></div>
+<p>Try the two builds from <code>outputs/</code> below. In each one, select all three photos, then deselect just the middle one.</p>
+<div class="picker-pair">
+<fieldset class="photo-picker">
+<legend>A · Checkbox only</legend>
+<div class="photo-strip">
+<div><input type="checkbox" aria-label="A · 1"></div>
+<div><input type="checkbox" aria-label="A · 2"></div>
+<div><input type="checkbox" aria-label="A · 3"></div>
 </div>
-<p>“Add B’s selection behavior to A” edits A in place. In either case, trying the combination leaves <code>project.yml</code> unchanged. Tell the AI which behaviors to keep in future versions.</p>
-<h4>Merge Preview</h4>
-<p>Suppose clicking a photo in A already opens a preview. The same click now has two jobs, so the AI asks which should take precedence. You can also request a plan first.</p>
-<div class="agent-prompt"><blockquote>I want A’s preview and B’s selection behavior. Show me how you’d combine them without editing files.</blockquote></div>
-<p>One option is to use the click for selection and provide a separate preview button. Asking for a plan alone leaves existing apps intact and creates no new version.</p>
+<div class="picker-status"><code>outputs/001-a/</code><span>Selected <output>0 / 3</output></span></div>
+</fieldset>
+<fieldset class="photo-picker">
+<legend>B · Click anywhere on a photo</legend>
+<div class="photo-strip">
+<label><input type="checkbox" aria-label="B · 1"></label>
+<label><input type="checkbox" aria-label="B · 2"></label>
+<label><input type="checkbox" aria-label="B · 3"></label>
 </div>
-<h3>Tell the agent where your decision applies</h3>
-<p>“Enlarge the photos in B” changes one version. “Always let me click anywhere on a photo to select it” sets a rule for future builds. Kimjang calls these actions <a href="concepts.html#workflow">Evolve and Capture</a>.</p>
-<h3 id="capture-review">Capture Review</h3>
-<p>You’ve settled on how to select a photo, but you still want to compare preview sizes. You can give the agent both instructions in one message.</p>
+<div class="picker-status"><code>outputs/002-b/</code><span>Selected <output>0 / 3</output></span></div>
+</fieldset>
+</div>
+<p>Both leave the first and third photos selected. In B, you don’t have to aim for a small box. The trade-off is that clicking a photo to preview it also selects it.</p>
+<h3 id="capture-review">How do you keep B’s selection behavior in future builds?</h3>
 <div class="agent-prompt"><blockquote>From now on, let me click anywhere on a photo to select it. Try larger previews only in B. I’ll decide later how many photos people can select at once.</blockquote></div>
 <div class="capture-reply">
-<p><strong>In the spec</strong> I recorded that clicking anywhere on a photo selects it.</p>
-<p><strong>B only</strong> I made the previews larger.</p>
-<p><strong>Open</strong> The selection limit is still undecided.</p>
+<strong>Capture Review</strong>
+<p><strong>Shared spec</strong> Clicking anywhere on a photo selects it.</p>
+<p><strong>B’s spec and app</strong> Only B gets larger thumbnails.</p>
+<p><strong>Deferred</strong> The selection limit is still open.</p>
 </div>
-<p>The agent checks your request against the actual changes. It gives a short recap only when the changes have different scopes or a choice needs clarification. It won’t ask you to confirm a decision you’ve already made.</p></section>
+</section>
+<section id="selective-merge">
+<h2>Selective Merge</h2>
+<p>With the larger thumbnails in B, too few photos fit on the screen. Try a new build with A’s small thumbnails and B’s click targets.</p>
+<div class="agent-prompt"><blockquote>Combine A’s compact grid with B’s ability to click anywhere on a photo to select it.</blockquote></div>
+<div class="capture-reply">
+<p><strong>Result</strong> The agent keeps A and B intact, creates C in <code>outputs/</code> and records both choices in C’s <code>project.yml</code>.</p>
+<p><strong>Check</strong> Click the edge of a thumbnail in C twice. Only that photo should be selected, then deselected.</p>
+</div>
+<h3>Merge Preview</h3>
+<div class="agent-prompt"><blockquote>A click selects a photo. I also want a preview. Suggest a way to support both without changing the files yet.</blockquote></div>
+<p>One option is to keep click-to-select and add a separate preview button. Asking for a plan leaves the files untouched.</p>
+</section>
 <section id="checkpoint"><h2>Capture Checkpoint</h2>
-<p>Once you choose a prototype to develop further, it may be unclear which choices should apply to future builds. The AI can ask a short question about a decision that matters for the next step.</p>
-<div class="capture-reply"><p>“The version you chose uses Godot. Should we also use it for future builds or keep it local to this one?”</p></div>
-<p>Clear decisions need no further approval. Deferred questions wait until the situation changes. Edit counts and Level changes alone never trigger a checkpoint.</p>
+<p>“I like B” could refer to the click target, the larger thumbnails or both. The agent checks which decision to keep.</p>
+<div class="capture-reply"><p>“Should future builds keep just the larger click target, or the larger thumbnails too?”</p></div>
 <h3 id="task-report">Task Report</h3>
 <p>After a longer task, the agent summarizes your request and the outcome in chat. It separates agreed changes from trials, reports what was tested and marks next steps as required, recommended or optional.</p>
 <div class="capture-reply">
@@ -121,7 +138,7 @@
 </div>
 <h3 id="decision-review">Decision Review</h3>
 <p>The agent asks before a step that depends on your answer. Other decisions come together at the end with trade-offs and a reason for each recommendation. Only your answers are applied.</p>
-<div class="capture-reply"><p>If question 1 covers the game engine and question 2 the controls, you could reply “1-A, 2-B. Use the engine only for this build and keep the controls in future versions.”</p></div>
+<div class="capture-reply"><p>You can answer just one question. “For 1, keep click-anywhere selection. For 2, I’ll decide on the size after I’ve tried it a bit longer.”</p></div>
 </section>
 <section id="existing"><h2>Adopt Kimjang in an existing project</h2>
 <p>You’re replacing the selection screen in an existing photo app. Which interactions should stay the same?</p>

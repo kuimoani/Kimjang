@@ -163,6 +163,26 @@ def example(name):
     return escape(spec.read_text(encoding="utf-8").rstrip(), quote=False)
 
 
+def timer_examples(templates):
+    """Render complete files for each stage from the shared 50-minute example."""
+    shared = example("pomodoro")
+    designs = {"orbit": "Show time left as an orange ring.",
+               "bar": "Show time left as a green horizontal bar."}
+
+    def render_timer(match):
+        kind, minutes = match.groups()
+        text = shared.replace("50 minutes", minutes + " minutes").replace("50:00", minutes + ":00")
+        if kind == "root":
+            return text
+        return text + (
+            "\n  - name: Break\n    rules:\n      - A break lasts 5 minutes."
+            "\nstack: [HTML, CSS, JavaScript]"
+            "\nstyles:\n  - " + designs[kind])
+
+    page = Path("pomodoro.html")
+    templates[page] = re.sub(r"<!-- timer:(root|orbit|bar):(25|50) -->", render_timer, templates[page])
+
+
 def split_example(templates):
     """Use the final game spec for both the inline and the file previews."""
     folder = ROOT / "examples/grove/refactored"
@@ -200,6 +220,7 @@ def render(site, check=False):
     install = Path("installation.html")
     templates[install] = templates[install].replace("<!-- skill-title -->", escape(skill_title))
     split_example(templates)
+    timer_examples(templates)
     # Inject the public example once, before locale substitution. A literal
     # slot in the HTML keeps generated YAML out of the editable templates.
     for path, text in templates.items():

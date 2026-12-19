@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Quickstart · Начнём с простого блокнота · Kimjang</title>
-<meta name="description" content="Сравните ручное и автоматическое сохранение в браузерном блокноте. Запишите выбор в YAML и проверьте обе версии.">
+<meta name="description" content="Сравните варианты оформления блокнота и способы сохранения заметок. Запишите в спецификации сочетание, которое вам понравится.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -56,7 +56,7 @@
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">Версии в outputs/</a>
-<a href="guides.html#compare">Сравнение версий</a>
+<a href="guides.html#compare">Сравнение двух экранов, созданных ИИ</a>
 <a href="guides.html#existing">В существующем проекте</a>
 <a href="guides.html#handoff">Продолжить в новом чате</a>
 </div></details>
@@ -80,7 +80,7 @@
 <article class="focus essay notepad-guide">
 <div class="intro">
 <h1>Начнём с простого блокнота</h1>
-<p>Иногда нужно быстро записать номер телефона или время встречи. Что, если сделать блокнот, который открывается прямо в браузере?</p>
+<p>Во время встречи вам нужен блокнот, чтобы быстро записать время следующей встречи. Попробуйте разные варианты и решите, какой текст легче читать и удобно ли каждый раз нажимать «Сохранить».</p>
 <img class="notepad-vision" src="../assets/notepad/vision.webp" width="1740" height="696" alt="Человек за ноутбуком представляет себе блокнот с разлинованными страницами.">
 </div>
 
@@ -91,50 +91,43 @@
 
 <section id="generate">
 <div class="sketch-step">
-  <div><div class="tag">01　/　Generate · Первая версия</div>
-    <h2>А что, если мы напишем всего одну строку?</h2>
-    <p>Представьте себе пустую страницу с мигающим курсором. Пока что достаточно просто начать писать, как только вы открываете страницу. Давайте попросим агента помочь.</p>
+  <div><div class="tag">01　/　styles</div>
+    <h2>В каком блокноте легче читать заметку?</h2>
+    <p>Сначала оформим одну и ту же заметку двумя способами. Оставим способ сохранения одинаковым, чтобы сравнить только оформление.</p>
   </div>
   <img src="../assets/notepad/generate.webp" width="600" height="400" alt="Отточенный карандаш пишет первую строку записи.">
 </div>
-<div class="agent-prompt"><blockquote>Сделай простой блокнот для браузера.</blockquote></div>
-<p>В первом блокноте введите <strong>Встреча в пятницу в 15:00</strong> и нажмите <strong>Открыть заново</strong>.</p>
-<div class="pad-demo" id="first-note">
-  <div class="pad-head"><label for="first-text">Первый блокнот</label><span>При обновлении страницы примеры возвращаются в исходное состояние.</span><button class="clear" type="button" id="sample-note">Вставить пример</button></div>
-  <textarea id="first-text" rows="2" placeholder="Введите время встречи здесь." autocomplete="off"></textarea>
-  <div class="pad-bar"><output role="status">Пока ничего не введено.</output><button class="button" type="button" data-reopen>Открыть заново</button></div>
+<div class="agent-prompt"><blockquote>Сделай два блокнота для браузера. В Paper нужна жёлтая бумага в линейку, в Night — светлый текст на тёмно-синем фоне. Оба должны сохранять текст только по нажатию кнопки сохранения.</blockquote></div>
+<p>Что бы вы ни написали в одном блокноте, тот же текст появится и в другом. В обоих блокнотах для сохранения заметки нужно нажать «Сохранить».</p>
+<div id="designs" class="pair">
+<div class="pad-demo" data-theme="Paper">
+  <div class="pad-head"><label for="Paper-text">Paper</label><button class="button" type="button" data-save>Сохранить</button></div>
+  <textarea id="Paper-text" rows="2" autocomplete="off">Встреча в пятницу в 15:00</textarea>
+  <div class="pad-bar"><output></output></div>
 </div>
-<p>Снова пусто. Мы записали время, чтобы не забыть его, но закрытие окна стерло эту запись.</p>
-</section>
-
-<section id="evolve">
-<div class="sketch-step">
-  <div><div class="tag">02　/　Evolve · Добавление функции сохранения данных</div>
-    <h2>Давайте добавим кнопку сохранения.</h2>
-    <p>Завтра нам понадобится время встречи. Проще всего нажать «Сохранить», когда закончим писать.</p>
-  </div>
-  <img src="../assets/notepad/save.webp" width="600" height="400" alt="Человек нажимает новую кнопку “Сохранить”.">
+<div class="pad-demo" data-theme="Night">
+  <div class="pad-head"><label for="Night-text">Night</label><button class="button" type="button" data-save>Сохранить</button></div>
+  <textarea id="Night-text" rows="2" autocomplete="off">Встреча в пятницу в 15:00</textarea>
+  <div class="pad-bar"><output></output></div>
 </div>
-<div class="agent-prompt"><blockquote>Оставь первый блокнот и сделай вторую версию с кнопкой «Сохранить». Сохраняй текст только по нажатию на кнопку. Когда я снова открою блокнот в том же браузере, покажи последнюю сохранённую заметку.</blockquote></div>
-<p>Заметка уже введена. Нажмите <strong>Сохранить</strong> и снова откройте блокнот.</p>
-<div class="pad-demo" id="saved-note">
-  <div class="pad-head"><label for="saved-text">Блокнот с кнопкой «Сохранить»</label><button class="clear" type="button" data-reset>↺ Сбросить</button></div>
-  <textarea id="saved-text" rows="2" autocomplete="off">Встреча в пятницу в 15:00</textarea>
-  <div class="pad-bar"><output role="status">Изменения не сохранены.</output><button class="button" type="button" data-save>Сохранить</button><button class="capture" type="button" data-reopen>Открыть заново</button></div>
 </div>
-<p>Теперь заметка сохранилась. Встречу перенесли на час. Что будет, если изменить 15:00 на 16:00 и закрыть окно без сохранения?</p>
-</section>
+<p class="demo-note">При обновлении страницы примеры возвращаются в исходное состояние.</p>
+<p>Выберите оформление для следующего шага. У каждой версии (Output), которую создаёт ИИ, есть свой файл <code>project.yml</code>. За оформление в нём отвечает поле <a href="spec.html#styles"><code>styles</code></a>.</p>
+<div class="pad-choices" role="group" aria-label="Оформление блокнота">
+<button class="capture" type="button" data-design="Paper" aria-pressed="true">Paper</button>
+<button class="capture" type="button" data-design="Night" aria-pressed="false">Night</button>
+</div></section>
 
 <section id="compare">
 <div class="sketch-step">
-  <div><div class="tag">03　/　Multiple Outputs · Сравнение версий</div>
-    <h2>Нужно ли каждый раз нажимать «Сохранить»?</h2>
-    <p>Автосохранение не даст забыть о записи, но сохранит и случайное удаление. Попробуйте оба варианта.</p>
+  <div><div class="tag">02　/　features</div>
+    <h2>Что будет, если забыть сохранить заметку?</h2>
+    <p>Встречу в пятницу перенесли с 15:00 на 16:00. Оставим выбранное оформление и сравним способы сохранения, которые можно описать в разделе <code>features</code>.</p>
   </div>
   <img src="../assets/notepad/compare.webp" width="600" height="400" alt="В одном блокноте есть кнопка сохранения. В другом текст сохраняется при вводе.">
 </div>
-<div class="agent-prompt"><blockquote>Оставь ручное сохранение в версии A. В версии B сохраняй текст при вводе, без кнопки «Сохранить». Храни заметки двух версий отдельно.</blockquote></div>
-<p>Ввод синхронизирован, но копии сохраняются отдельно. Нажмите <strong>Изменить на 16:00</strong>, затем <strong>Открыть оба</strong> без сохранения в A.</p>
+<div class="agent-prompt"><blockquote id="compare-request"></blockquote></div>
+<p>В обоих блокнотах сохранена заметка о встрече в 15:00. Нажмите <strong>Изменить на 16:00</strong>, а затем сразу <strong>Открыть оба</strong>, не нажимая «Сохранить».</p>
 <div class="pad-comparison" id="pair-notes">
   <div class="pair">
     <div class="pad-demo" id="manual-note">
@@ -151,38 +144,36 @@
   <div class="pad-tools"><button class="capture" type="button" id="reschedule">Изменить на 16:00</button><button class="button" type="button" id="reopen-pair">Открыть оба</button><button class="clear" type="button" data-reset>↺ Сбросить</button></div>
   <output role="status">Обе версии сохранили одну и ту же встречу.</output>
 </div>
-<p>В A осталось 15:00, а в B — 16:00. Сбросьте пример, измените время и сохраните в A. Теперь оба покажут 16:00.</p>
+<p>В A снова видно последнее сохранённое время встречи, 15:00. В B отображается новое время, 16:00. Ниже приведены полные спецификации обеих версий. Раздел <code>styles</code> у них одинаковый, а правила сохранения в разделе <code>features</code> различаются.</p>
+<div class="pair output-specs">
+  <div class="code"><div id="manual-path"></div><pre id="manual-spec"></pre></div>
+  <div class="code"><div>outputs/003-auto/project.yml</div><pre id="auto-spec"></pre></div>
+</div>
 </section>
 
 <section id="capture">
 <div class="sketch-step">
-  <div><div class="tag">04　/　Capture · Обновление спецификации</div>
-    <h2>Какой из них лучше использовать?</h2>
-    <p>Выберите вариант ручного сохранения, если вы предпочитаете не сохранять случайные изменения. Если же вы хотите сохранять последние изменения, можно выбрать автоматическое сохранение. Вы также можете принять решение позже.</p>
+  <div><div class="tag">03　/　Capture</div>
+    <h2>Какой блокнот сделаем в следующий раз?</h2>
+    <p>Выберите оформление и способ сохранения для будущих версий. Сообщите ИИ, какое сочетание вы выбрали, и он добавит его в общие требования в файле <code>project.yml</code> в корне проекта.</p>
   </div>
   <img src="../assets/notepad/capture.webp" width="600" height="400" alt="Разработчик записывает решение после того, как попробовал блокнот в работе.">
 </div>
-<div class="pad-choices" role="group" aria-label="Как сохранять заметки в будущих версиях?">
+<div class="capture-options">
+<div><code>styles</code><div class="pad-choices" role="group" aria-label="Оформление блокнота">
+<button class="capture" type="button" data-design="Paper" aria-pressed="true">Paper</button>
+<button class="capture" type="button" data-design="Night" aria-pressed="false">Night</button>
+</div></div>
+<div><code>features</code><div class="pad-choices" role="group" aria-label="Как сохранять заметки в будущих версиях?">
   <button class="capture" type="button" data-policy="manual" aria-pressed="false">A · Вручную</button>
   <button class="capture" type="button" data-policy="auto" aria-pressed="true">B · Автоматически</button>
   <button class="capture" type="button" data-policy="open" aria-pressed="false">Решить позже</button>
 </div>
-<p>Запишем, что агенту нужно сохранить в следующих версиях. Если решение отложено, запишем только то, что есть и в A, и в B.</p>
-<div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
-<p>ИИ запишет выбор в <code>project.yml</code>. Смените режим и проверьте, какое время ожидается <strong>при закрытии без сохранения</strong>.</p>
-<div class="code"><div>project.yml · Блокнот<button data-copy>Копировать</button></div><pre id="chosen"></pre></div>
-</section>
-
-<section id="verify">
-<div class="sketch-step">
-  <div><div class="tag">05　/　Verify · Проверка обеих версий</div>
-    <h2>Сохранил ли блокнот правильные значения времени?</h2>
-    <p>Сразу после правки обе версии показывают 16:00. Откройте их заново, чтобы увидеть сохранённое время.</p>
-  </div>
-  <img src="../assets/notepad/verify.webp" width="600" height="400" alt="Лупа над сохранённой заметкой в заново открытом блокноте.">
 </div>
-<div class="agent-prompt"><blockquote>Сохрани «Встреча в пятницу в 15:00» в A и B. Измени время на 16:00 и открой без сохранения. Проверь только соответствие project.yml.</blockquote></div>
-<p>Обе версии проходят один и тот же тест. Для него используется отдельная заметка, поэтому ваши правки останутся на месте.</p>
+</div>
+<div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
+<div class="code"><div>project.yml · Блокнот</div><pre id="chosen"></pre></div>
+<div id="verify"><h3>Изменить время на 16:00 и снова открыть без сохранения</h3>
 <div id="checks" aria-live="polite">
   <table class="reference-grid">
     <thead><tr><th scope="col">Проверка</th><th scope="col">Ожидание</th><th scope="col">A · Вручную</th><th scope="col">B · Автоматически</th></tr></thead>
@@ -190,8 +181,8 @@
   </table>
   <p id="note-verdict"></p>
 </div>
-<p><a href="#capture">Смените режим сохранения</a>. Код тот же, но теперь проверку проходит другая версия.</p>
-<p>Начали с пустой страницы. Попробовали блокнот и поняли, что заметки нужно сохранять. Когда встречу перенесли, стало ясно, как важен и момент сохранения. В этом суть Kimjang — <strong>учитывать в следующих версиях то, что выяснилось на практике</strong>.</p>
+</div>
+<p>Чтобы изменить только оформление, отредактируйте <code>styles</code>. Чтобы изменить способ сохранения, отредактируйте <code>features</code>. <a href="pomodoro.html#timer-styles">Посмотрите на примере Pomodoro Timer, как изменить только одну из двух версий.</a></p>
 </section>
 </article>
 <!-- pager -->

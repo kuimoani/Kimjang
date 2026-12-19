@@ -36,8 +36,8 @@
     "text": "Managing versions in outputs/"
   },
   "nav10": {
-    "source": "a9bd8fcf5f571bc6",
-    "text": "Compare versions"
+    "source": "bbda158fe52cadad",
+    "text": "Compare two UI designs"
   },
   "nav11": {
     "source": "9afc79749d8a5a0f",
@@ -240,8 +240,8 @@
     "text": "Open a new chat in your project folder and send the prompt below. Write in the notepad your agent builds and check the project root for <code>project.yml</code>. <a href=\"quickstart.html#generate\">Quickstart walks you through the same request</a>."
   },
   "installation15": {
-    "source": "3eebd5836a626072",
-    "text": "Build me a simple notepad I can use in my browser."
+    "source": "dfef7ab333b20b95",
+    "text": "Build two browser notepads. Give Paper yellow lined paper and Night a navy background with light text. Both should save only when I press Save."
   },
   "installation16": {
     "source": "c79803406bfbfb21",
@@ -272,8 +272,8 @@
     "text": "Copy"
   },
   "quickstart01": {
-    "source": "a479c8f8afa2a89a",
-    "text": "Compare manual saving and autosave in a browser notepad. Record your choice in YAML and test both versions."
+    "source": "b67d527d917840f5",
+    "text": "Compare two notepad designs and two ways to save edits. Keep the combination you prefer in the shared specification."
   },
   "quickstart02": {
     "source": "8634ad0b563bb90d",
@@ -287,14 +287,6 @@
     "source": "5e92779b7101a108",
     "text": "A pencil writes the first line of a note."
   },
-  "quickstart05": {
-    "source": "ca328d3238f79b62",
-    "text": "Enter the meeting time here."
-  },
-  "quickstart06": {
-    "source": "96d3a0979a7511f0",
-    "text": "A hand presses the new Save button."
-  },
   "quickstart07": {
     "source": "cfcec46da3ea9860",
     "text": "One notepad has a Save button. The other saves as you type."
@@ -307,109 +299,53 @@
     "source": "4dd41934db0735ce",
     "text": "Which save policy should future versions follow?"
   },
-  "quickstart10": {
-    "source": "690e41a9a7923d8e",
-    "text": "A magnifying glass over a saved note in a reopened notepad"
-  },
   "quickstart11": {
     "source": "174bcd2567abedce",
     "text": "Let’s build a notepad as our first project."
   },
   "quickstart12": {
-    "source": "bae0328b02e284a7",
-    "text": "Sometimes you need to jot down a phone number or a meeting time in a hurry. What would a notepad you could open right in your browser look like?"
+    "source": "6658088c68f1069c",
+    "text": "You need a place to jot down the next meeting time. Try two layouts and see what happens if you forget to press Save."
   },
   "quickstart13": {
     "source": "86c717a8031509ab",
     "text": "To build this in your own project, install the <a href=\"installation.html#skills\">Kimjang Skill</a> and <a href=\"installation.html#runtime\">Node.js or Python</a>."
   },
   "quickstart14": {
-    "source": "17a918b78b6e0cea",
-    "text": "What if we just write one line?"
+    "source": "d78d1dbd294fee89",
+    "text": "Which notepad is easier to read?"
   },
   "quickstart15": {
-    "source": "1bdd7c4ae39607de",
-    "text": "Picture a blank page with a blinking cursor. For now, being able to type as soon as you open it sounds like enough. Let’s ask the agent."
+    "source": "4f6264ae1277c212",
+    "text": "Start with the same note and the same Save button. Change only the way the notepad looks."
   },
   "quickstart16": {
-    "source": "1d44103c1b523b8c",
-    "text": "Use the first notepad to jot down this week’s meeting. Enter <strong>Friday meeting at 3 PM</strong>, then click <strong>Reopen notepad</strong>."
-  },
-  "quickstart17": {
-    "source": "bc87b057b959c923",
-    "text": "It’s blank again. We wrote the time down so we wouldn’t forget it, but closing the window erased the note."
-  },
-  "quickstart18": {
-    "source": "1ed5db784002c32f",
-    "text": "Let’s add a Save button."
-  },
-  "quickstart19": {
-    "source": "db562f733c1fb8fe",
-    "text": "We’ll need that time tomorrow. The simplest way to keep it is to press Save when we finish typing."
-  },
-  "quickstart20": {
-    "source": "fe64485910172fc6",
-    "text": "Keep the first notepad and make another version with a Save button. Save only when I click it. Show the last saved note when I reopen it in the same browser."
-  },
-  "quickstart21": {
-    "source": "cc4e5424a87f6645",
-    "text": "We’ve filled in the missing note. This time, click <strong>Save</strong> before reopening the notepad."
-  },
-  "quickstart22": {
-    "source": "d7e921df506bfbfe",
-    "text": "Now the meeting time survives. A message comes in saying the meeting has been pushed back an hour. What happens if we change 3 PM to 4 PM and close the window without saving?"
+    "source": "06e2dfbf72c3fc82",
+    "text": "Type in either notepad to edit both. Each one saves only when you press its Save button."
   },
   "quickstart23": {
-    "source": "639120acc3347abf",
-    "text": "Should we have to press Save every time?"
+    "source": "ec08987d44214b91",
+    "text": "What if you forget to press Save?"
   },
   "quickstart24": {
-    "source": "91ab9191ddc330c1",
-    "text": "Autosave means we never have to remember to save. It also saves accidental deletions. Let’s try both versions before deciding."
+    "source": "ad5ccc10d60e8cc5",
+    "text": "Friday’s meeting moves from 3 PM to 4 PM. Keep your chosen design and compare two ways to save your edits. This behavior goes in <code>features</code>."
   },
   "quickstart25": {
-    "source": "6ff6aa753c6676f1",
-    "text": "Keep the manual version as A. Make B save as I type, with no Save button. Store their notes separately."
+    "source": "301cdaacef52a31b",
+    "text": "Make another {design} notepad that saves each edit automatically. Leave the original manual-save notepad alone."
   },
   "quickstart26": {
-    "source": "9fa41c47c45b49bd",
-    "text": "For a fair comparison, typing in either notepad edits both. Each saves its own copy. Click <strong>Change both to 4 PM</strong>, then <strong>Reopen both</strong> without saving in A."
-  },
-  "quickstart27": {
-    "source": "e108d5ff645e9043",
-    "text": "A shows the last saved time, 3 PM. B shows the latest edit, 4 PM. Reset, change the time again, and press Save in A. Reopen both and you’ll see 4 PM in each."
+    "source": "aedf3a1f21da4f02",
+    "text": "Both notepads have a meeting saved for 3 PM. Click <strong>Change both to 4 PM</strong>, then <strong>Reopen both</strong> without pressing Save."
   },
   "quickstart28": {
-    "source": "f11610f936653bef",
-    "text": "Which felt better to use?"
+    "source": "e3805529152e2a6b",
+    "text": "What should the next notepad keep?"
   },
   "quickstart29": {
-    "source": "9b5e351d3fb67828",
-    "text": "Choose manual saving if you liked discarding accidental edits, or autosave if you preferred keeping the latest text. You can also decide later."
-  },
-  "quickstart30": {
-    "source": "e4200ac5d843c0bb",
-    "text": "Let’s record what your agent should preserve next time. If you deferred the decision, keep only what the two versions have in common."
-  },
-  "quickstart31": {
-    "source": "2101b24124606446",
-    "text": "Your agent records the decision in <code>project.yml</code>. Switch policies above and watch which time should appear <strong>after closing without pressing Save</strong>."
-  },
-  "quickstart32": {
-    "source": "d5207ad0ed2da3e4",
-    "text": "Did the notepad save the right time?"
-  },
-  "quickstart33": {
-    "source": "20f594f61ec2fad5",
-    "text": "Both notepads display 4 PM right after the edit. We need to close and reopen them to see which time each one actually saved."
-  },
-  "quickstart34": {
-    "source": "1a0310f6379b0757",
-    "text": "Save “Friday meeting at 3 PM” in A and B. Change 3 PM to 4 PM and reopen both without pressing Save. What time does each show? Just check against project.yml without changing anything."
-  },
-  "quickstart35": {
-    "source": "4a873686d1404b1b",
-    "text": "Here’s the same test run on both versions. It uses a separate note so your own edits stay intact."
+    "source": "6b2d45013efed0a0",
+    "text": "Choose the design and saving behavior you want to keep. Ask the agent to record the combination in the root <code>project.yml</code>."
   },
   "quickstart36": {
     "source": "b8acf443c468b10a",
@@ -427,13 +363,9 @@
     "source": "db444887efd2d3fc",
     "text": "B · Autosave"
   },
-  "quickstart40": {
-    "source": "c1bf7dc8bbc10304",
-    "text": "<a href=\"#capture\">Switch the save policy</a> and compare again. The code stays the same, but which version passes depends on the behavior you want."
-  },
   "quickstart41": {
-    "source": "2bf81042f9182e83",
-    "text": "We started with a blank page. Using it revealed the need to save. Only when we changed the meeting time did we see that the timing matters too. That’s the heart of Kimjang — <strong>carry what you discover through use into future versions</strong>."
+    "source": "7b15296476234aaf",
+    "text": "Change <code>styles</code> to try a new look or <code>features</code> to change how saving works. <a href=\"pomodoro.html#timer-styles\">See how to update just one Output in Pomodoro Timer.</a>"
   },
   "quickstart42": {
     "source": "d75b7d5283bdffa3",
@@ -443,33 +375,9 @@
     "source": "cd4148c37d27d382",
     "text": "01　/　Generate · First build"
   },
-  "quickstart44": {
-    "source": "034b2b97335a9279",
-    "text": "First notepad"
-  },
   "quickstart45": {
     "source": "be2d7e3bd3cef354",
     "text": "Refreshing resets these demos."
-  },
-  "quickstart46": {
-    "source": "37e608343472ba17",
-    "text": "Insert sample"
-  },
-  "quickstart47": {
-    "source": "7a3cc3876e9ec445",
-    "text": "Nothing typed yet."
-  },
-  "quickstart48": {
-    "source": "71363364b08088f7",
-    "text": "Reopen notepad"
-  },
-  "quickstart49": {
-    "source": "01653eb32fb10879",
-    "text": "02　/　Evolve · Add saving"
-  },
-  "quickstart50": {
-    "source": "e1c3506d2770d566",
-    "text": "Notepad with a Save button"
   },
   "quickstart51": {
     "source": "762853367f72709d",
@@ -479,17 +387,9 @@
     "source": "6607769acd97d64f",
     "text": "Friday meeting at 3 PM"
   },
-  "quickstart53": {
-    "source": "ec1cf474e4766f7e",
-    "text": "Unsaved changes."
-  },
   "quickstart54": {
     "source": "5fb926229090001c",
     "text": "Save"
-  },
-  "quickstart55": {
-    "source": "69a005236559a577",
-    "text": "03　/　Multiple Outputs · Compare versions"
   },
   "quickstart56": {
     "source": "8acd874c0567d9af",
@@ -518,10 +418,6 @@
   "quickstart62": {
     "source": "9cce4b42d4374287",
     "text": "project.yml · Notepad"
-  },
-  "quickstart63": {
-    "source": "103cfb2fcd60fbfb",
-    "text": "05　/　Verify · Test both builds"
   },
   "concepts01": {
     "source": "4c4166b0392b5287",
@@ -1596,60 +1492,44 @@
     "text": "Practical guides to comparing builds, adopting Kimjang and switching agents."
   },
   "guides02": {
-    "source": "336870a6cd1f04a5",
-    "text": "Imagine a photo picker. You enlarge the thumbnails and change how selection works. Your team likes the new screen. Is it easier to recognize the photos or easier to select them?"
+    "source": "973783ed0af52781",
+    "text": "You’re building a photo app where people can select several photos to share. Should they have to click a small checkbox, or should a click anywhere on a photo select it?"
   },
   "guides03": {
-    "source": "231351ae1589238d",
-    "text": "Change one thing at a time"
+    "source": "2f8378a25028ae69",
+    "text": "Change only the way people select photos"
   },
   "guides04": {
-    "source": "e76eb47381a7a78d",
-    "text": "To compare selection methods, keep the photo size and order identical. Invoke the <a href=\"installation.html#skills\">Kimjang Skill</a> and try this."
+    "source": "9437610638909e0d",
+    "text": "If you also change the thumbnail size, it’s hard to tell which change helped. Ask the <a href=\"installation.html#skills\">Kimjang Skill</a> for two layouts with the same photos in the same order."
   },
   "guides05": {
-    "source": "5ac68129137ad3bb",
-    "text": "Build two browser photo pickers with multiple selection. In A, only the checkbox selects a photo. In B, clicking anywhere on a photo selects it. Click again to deselect. Keep photo size and order identical."
+    "source": "5672cb39e0d76801",
+    "text": "Build two photo pickers. Keep the size and order of the photos the same. In A, only the checkboxes should work. In B, let me click anywhere on a photo. A second click should deselect it."
   },
   "guides06": {
-    "source": "b970c1657ea813a7",
-    "text": "Select the same three photos on both screens. Deselect just the middle one. Compare how easily you select the right photos and how often you click the wrong one."
-  },
-  "guides07": {
-    "source": "ba5d9d59581bd9b9",
-    "text": "Now keep the selection method and vary only thumbnail size. Can you distinguish similar photos more easily? How many still fit on one screen?"
+    "source": "70dc02685b396182",
+    "text": "Try the two builds from <code>outputs/</code> below. In each one, select all three photos, then deselect just the middle one."
   },
   "guides08": {
-    "source": "69db65545170abd0",
-    "text": "Tell the agent where your decision applies"
-  },
-  "captureScope": {
-    "source": "8bb9260fd03fc902",
-    "text": "You’ve settled on how to select a photo, but you still want to compare preview sizes. You can give the agent both instructions in one message."
+    "source": "8933a098ee9b150f",
+    "text": "How do you keep B’s selection behavior in future builds?"
   },
   "captureRequest": {
     "source": "8c0ef7b71d992616",
     "text": "From now on, let me click anywhere on a photo to select it. Try larger previews only in B. I’ll decide later how many photos people can select at once."
   },
   "captureSaved": {
-    "source": "4b977a742336069a",
-    "text": "<strong>In the spec</strong> I recorded that clicking anywhere on a photo selects it."
+    "source": "e4828a44661be50e",
+    "text": "<strong>Shared spec</strong> Clicking anywhere on a photo selects it."
   },
   "captureTrial": {
-    "source": "8e0a9efb321dc0fc",
-    "text": "<strong>B only</strong> I made the previews larger."
+    "source": "4fbe95c05c0e8cbd",
+    "text": "<strong>B’s spec and app</strong> Only B gets larger thumbnails."
   },
   "captureOpen": {
-    "source": "93323cd72c7b8aa9",
-    "text": "<strong>Open</strong> The selection limit is still undecided."
-  },
-  "captureQuiet": {
-    "source": "e0d52307921691bb",
-    "text": "The agent checks your request against the actual changes. It gives a short recap only when the changes have different scopes or a choice needs clarification. It won’t ask you to confirm a decision you’ve already made."
-  },
-  "guides09": {
-    "source": "86f0d294e7c283e9",
-    "text": "“Enlarge the photos in B” changes one version. “Always let me click anywhere on a photo to select it” sets a rule for future builds. Kimjang calls these actions <a href=\"concepts.html#workflow\">Evolve and Capture</a>."
+    "source": "6df69e4f1f8f30e2",
+    "text": "<strong>Deferred</strong> The selection limit is still open."
   },
   "guides10": {
     "source": "412fec2a14487a62",
@@ -2388,8 +2268,8 @@
     "text": "The notepad shows “{note}”."
   },
   "jsnotepad12": {
-    "source": "042b108de2ce7843",
-    "text": "Only update project.yml. Leave the code for A and B untouched."
+    "source": "df8e68631c376004",
+    "text": "Update only the shared specification. Leave both apps as they are."
   },
   "jsnotepad13": {
     "source": "645684146f05f37c",
@@ -2406,46 +2286,6 @@
   "jsnotepad16": {
     "source": "f6c52112466ca147",
     "text": "Screen after reopening"
-  },
-  "jsnotepad17": {
-    "source": "fca89c32bafe8121",
-    "text": "Your changes haven’t been saved."
-  },
-  "jsnotepad18": {
-    "source": "6caa18a4e1c34815",
-    "text": "Matches the saved note."
-  },
-  "jsnotepad19": {
-    "source": "1e54bce79e38297b",
-    "text": "The note disappeared because saving isn’t available."
-  },
-  "jsnotepad20": {
-    "source": "8b9713e6705b65dd",
-    "text": "Enter a meeting time first."
-  },
-  "jsnotepad21": {
-    "source": "32602fee183c172d",
-    "text": "Opened the last saved note."
-  },
-  "jsnotepad22": {
-    "source": "654fe996db773fe4",
-    "text": "No saved note. Reset and save first."
-  },
-  "jsnotepad23": {
-    "source": "e466a7e9eddbeb24",
-    "text": "Your saved note is still here."
-  },
-  "jsnotepad24": {
-    "source": "0b5c00bddfd3964f",
-    "text": "Opened a blank notepad."
-  },
-  "jsnotepad25": {
-    "source": "4e049062cd0a0ff3",
-    "text": "Note saved."
-  },
-  "jsnotepad26": {
-    "source": "34fd28312a3bfcf7",
-    "text": "Blank note saved."
   },
   "jsnotepad27": {
     "source": "15ce73cf37de1b7b",
@@ -2476,12 +2316,12 @@
     "text": "A kept the last explicit save. B kept the last edit."
   },
   "jsnotepad34": {
-    "source": "659bac1b91963dc2",
-    "text": "No save policy chosen. The last two rows show observations only."
+    "source": "fd0eaa3f883c0a43",
+    "text": "Until you choose a save policy, you can compare the two results without scoring them."
   },
   "jsnotepad35": {
-    "source": "6005eea858b79a4b",
-    "text": "Your rule says reopening should show “{note}”. Compare the last row for A and B."
+    "source": "76ca56fef5301a24",
+    "text": "With your chosen rule, reopening should show “{note}”."
   },
   "jspixel01": {
     "source": "91515f9862243a0c",
@@ -2808,8 +2648,8 @@
     "text": "Build a browser-based Pomodoro timer. Set focus sessions to 25 minutes and try 5-minute breaks for now. Show the remaining time as a ring in Orbit and as a bar in Bar. Make both versions. Reset should restore the full focus time."
   },
   "pomoTrial": {
-    "source": "070cd638e46b82bb",
-    "text": "After 10 minutes, both timers have 15 minutes left. Check that the ring and the bar are each 60% full. Switch to a break and reset. Both return to 25 minutes. The five-minute break is still a trial, so it stays out of the shared specification."
+    "source": "a9f07efcd86e230f",
+    "text": "Choose “Preview after 10 minutes”. Both timers have 15 minutes left. Check that the ring and the bar are each 60% full."
   },
   "pomoSecond": {
     "source": "caaefc38126569c6",
@@ -2820,8 +2660,8 @@
     "text": "It’s already break time just as I’m getting into the flow. Let’s make 50 minutes the new focus duration. Only update Orbit for now."
   },
   "pomoRoot": {
-    "source": "45fa0f0ec4ca089a",
-    "text": "The AI records the change in the root <code>project.yml</code> and edits Orbit alone. Reopening Bar later won’t automatically change it to 50 minutes."
+    "source": "918de310e733088c",
+    "text": "The shared spec and Orbit now use 50 minutes. Each design belongs to its own Output, so <code>styles</code> stays in the individual files. Bar’s spec and app still use 25 minutes."
   },
   "pomoThird": {
     "source": "9fa729ab7a8cd9c3",
@@ -2976,8 +2816,8 @@
     "text": "Reset now starts Bar immediately at the current 50 minutes."
   },
   "endTime": {
-    "source": "7b68368dc2c85315",
-    "text": "Choose a duration for Bar and watch its focus duration, reset rule and expected result change together above. You decide separately whether to update other versions."
+    "source": "5b592752ef31989a",
+    "text": "Changing the duration keeps the design intact. When you resume work, name the Output you want to change."
   },
   "reverseStart": {
     "source": "696b07579aeed374",
@@ -2996,36 +2836,28 @@
     "text": "Repeat the clicks after the redesign to check that only A and C remain selected. We used three photos for the test. The selection limit is still undecided."
   },
   "mergeIntro": {
-    "source": "30bc965cb5b3ac22",
-    "text": "After enlarging the photos in B, you prefer A’s compact grid for browsing. But selecting a photo is easier in B, where you can click anywhere on it. You can keep both advantages."
+    "source": "f9fb47a95178fe75",
+    "text": "With the larger thumbnails in B, too few photos fit on the screen. Try a new build with A’s small thumbnails and B’s click targets."
   },
   "mergeRequest": {
     "source": "70748abb1b42c586",
     "text": "Combine A’s compact grid with B’s ability to click anywhere on a photo to select it."
   },
   "mergeOutcome": {
-    "source": "69dd69e1f2dcef12",
-    "text": "<strong>New version C</strong> A and B stay intact. C combines A’s layout with B’s selection behavior."
+    "source": "3695f73914c4d1e5",
+    "text": "<strong>Result</strong> The agent keeps A and B intact, creates C in <code>outputs/</code> and records both choices in C’s <code>project.yml</code>."
   },
   "mergeCheck": {
-    "source": "6712107f3fbc62f8",
-    "text": "<strong>Check them together</strong> Click the edge of a small photo. Only that photo should be selected. Click again to deselect it."
-  },
-  "mergeTarget": {
-    "source": "b35cbd601a952289",
-    "text": "“Add B’s selection behavior to A” edits A in place. In either case, trying the combination leaves <code>project.yml</code> unchanged. Tell the AI which behaviors to keep in future versions."
-  },
-  "mergeReason": {
-    "source": "183d7ffd3ceae9dd",
-    "text": "Suppose clicking a photo in A already opens a preview. The same click now has two jobs, so the AI asks which should take precedence. You can also request a plan first."
+    "source": "c97042b7fc8e324e",
+    "text": "<strong>Check</strong> Click the edge of a thumbnail in C twice. Only that photo should be selected, then deselected."
   },
   "mergePlan": {
-    "source": "9856aed8f985b0ad",
-    "text": "I want A’s preview and B’s selection behavior. Show me how you’d combine them without editing files."
+    "source": "7154e7164dd481cf",
+    "text": "A click selects a photo. I also want a preview. Suggest a way to support both without changing the files yet."
   },
   "mergeReply": {
-    "source": "cbc48dcae2066c9e",
-    "text": "One option is to use the click for selection and provide a separate preview button. Asking for a plan alone leaves existing apps intact and creates no new version."
+    "source": "4c63a22d7ef9013a",
+    "text": "One option is to keep click-to-select and add a separate preview button. Asking for a plan leaves the files untouched."
   },
   "courseApp": {
     "source": "f05481bea1ddf15b",
@@ -3428,16 +3260,12 @@
     "text": "“Use Godot for new builds from now on” updates the shared <code>stack</code>. Choosing the feel of the controls in the Godot version leaves the shared engine unchanged."
   },
   "checkpointIntro": {
-    "source": "fa93cea362522b5c",
-    "text": "Once you choose a prototype to develop further, it may be unclear which choices should apply to future builds. The AI can ask a short question about a decision that matters for the next step."
+    "source": "dffd297a38ada0d9",
+    "text": "“I like B” could refer to the click target, the larger thumbnails or both. The agent checks which decision to keep."
   },
   "checkpointQuestion": {
-    "source": "982a2abe4d2c677a",
-    "text": "“The version you chose uses Godot. Should we also use it for future builds or keep it local to this one?”"
-  },
-  "checkpointQuiet": {
-    "source": "54db0c9d0a39c16a",
-    "text": "Clear decisions need no further approval. Deferred questions wait until the situation changes. Edit counts and Level changes alone never trigger a checkpoint."
+    "source": "a4d46031fd509411",
+    "text": "“Should future builds keep just the larger click target, or the larger thumbnails too?”"
   },
   "activationStart": {
     "source": "50ba884054a48e97",
@@ -3456,12 +3284,12 @@
     "text": "The agent asks before a step that depends on your answer. Other decisions come together at the end with trade-offs and a reason for each recommendation. Only your answers are applied."
   },
   "decisionExample": {
-    "source": "7614324bbe95f1f9",
-    "text": "If question 1 covers the game engine and question 2 the controls, you could reply “1-A, 2-B. Use the engine only for this build and keep the controls in future versions.”"
+    "source": "67af8a045121b973",
+    "text": "You can answer just one question. “For 1, keep click-anywhere selection. For 2, I’ll decide on the size after I’ve tried it a bit longer.”"
   },
   "pomoCompare": {
-    "source": "6c44f86791679f65",
-    "text": "Before editing, we compared each version’s focus duration with the shared rule and reset both timers to check the actual results."
+    "source": "4fe55798e61da049",
+    "text": "Compare each timer after Reset with the duration in its spec. The table also shows which design each Output kept."
   },
   "specLanguage": {
     "source": "b2606b7bef77a0cf",
@@ -3508,16 +3336,8 @@
     "text": "How should the timer show the time left?"
   },
   "pomoStyleScope": {
-    "source": "4f92abf50fd1b481",
-    "text": "Both timers start at 25 minutes and count down at the same rate. The excerpts below show the part of each <code>project.yml</code> that controls the display, <a href=\"spec.html#styles\"><code>styles</code></a>."
-  },
-  "pomoRing": {
-    "source": "dc0e73f31aa9f4e9",
-    "text": "Show time left as an orange ring."
-  },
-  "pomoBar": {
-    "source": "61cfab4d58bcd709",
-    "text": "Show time left as a green horizontal bar."
+    "source": "3b9ca64bdeebe5d9",
+    "text": "The root <code>project.yml</code> holds the rules both timers follow. Focus lasts 25 minutes and Reset restores the full 25 minutes."
   },
   "pomoAdvance": {
     "source": "6dc0ea59e567df19",
@@ -3538,5 +3358,77 @@
   "reportNext": {
     "source": "1bde9b931c1e1e9b",
     "text": "<strong>Recommended</strong> Compare A and B in an album with similar photos. Larger thumbnails make them easier to tell apart but fit fewer on screen."
+  },
+  "guideBox": {
+    "source": "023a73a5544e5538",
+    "text": "Checkbox only"
+  },
+  "guidePhoto": {
+    "source": "895193914706a596",
+    "text": "Click anywhere on a photo"
+  },
+  "guideSelected": {
+    "source": "85decaa426193325",
+    "text": "Selected"
+  },
+  "guideResult": {
+    "source": "d0d435c1158e34fc",
+    "text": "Both leave the first and third photos selected. In B, you don’t have to aim for a small box. The trade-off is that clicking a photo to preview it also selects it."
+  },
+  "pomoLocal": {
+    "source": "52d076f5c26b6204",
+    "text": "Each Output’s <code>project.yml</code> includes those rules, the technologies used, the trial five-minute break and the display design. Both files are shown in full. The optional <a href=\"spec.html#styles\"><code>styles</code></a> field describes the appearance."
+  },
+  "pomoDesign": {
+    "source": "0793034c1ef26e61",
+    "text": "Display"
+  },
+  "pomoOrbitStyle": {
+    "source": "cc1253ffd5d06715",
+    "text": "Orange ring"
+  },
+  "pomoBarStyle": {
+    "source": "13d8629939de10e7",
+    "text": "Green bar"
+  },
+  "pomoFinal": {
+    "source": "93cd291fbfd86012",
+    "text": "Here are both current Output specifications in full. Your choice changes only Bar’s duration, reset rule and expected result. Both timers keep their <code>styles</code>."
+  },
+  "pomoValidity": {
+    "source": "c894935b33d23d4f",
+    "text": "A file with just <code>styles</code> passes validation, but it tells you neither how long the timer runs nor what Reset does."
+  },
+  "qsStyleChoice": {
+    "source": "83bc269df7d6dbf1",
+    "text": "Pick a design for the next step. Each build (Output) has its own <code>project.yml</code>. Its <a href=\"spec.html#styles\"><code>styles</code></a> field describes the appearance."
+  },
+  "qsPaper": {
+    "source": "0937cbb6964569b9",
+    "text": "Use dark text on pale yellow lined paper."
+  },
+  "qsNight": {
+    "source": "80a15737b372a422",
+    "text": "Use light text on plain navy paper."
+  },
+  "qsDesignLabel": {
+    "source": "3d108c79a5b31e96",
+    "text": "Notepad design"
+  },
+  "qsCompare": {
+    "source": "f165d3e69b8cf9d7",
+    "text": "A returns to the saved time of 3 PM. B shows the edit to 4 PM. Here are both Output specifications in full. Their <code>styles</code> match. The save rules in <code>features</code> differ."
+  },
+  "qsKeep": {
+    "source": "1e00827e290abf4a",
+    "text": "Keep the {design} design for future builds."
+  },
+  "qsResult": {
+    "source": "614d155a7ccd7ed1",
+    "text": "Reopen after changing the time to 4 PM without pressing Save"
+  },
+  "qsStylesHint": {
+    "source": "858e70c235ee39fe",
+    "text": "Appearance, such as colors and shapes"
   }
 }

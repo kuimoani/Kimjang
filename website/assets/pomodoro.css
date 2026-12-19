@@ -4,10 +4,11 @@
 .pomo-clock {background:#fcf7eb;color:#193d34;text-align:center;padding:22px;border:1px solid #dedacb;border-radius:20px;display:grid;justify-items:center;align-content:start;gap:14px}
 .pomo-preview {margin:24px 0;background:transparent;border:0;padding:0;gap:12px}
 .pomo-preview .pomo-pair {width:100%;margin-bottom:6px}
-.pomo-preview-card {min-width:0;display:grid;grid-template-rows:auto auto 1fr;justify-items:center;gap:12px;padding-top:18px;border-radius:18px;overflow:hidden;background:#fcf7eb}
-.pomo-preview-card .code {margin:4px 0 0;width:100%;min-width:0;text-align:left;border-radius:0;box-sizing:border-box}
-.pomo-preview-card .code>div {font-size:13px;padding:10px 16px}
-.pomo-preview-card .code pre {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:15px;padding:14px 16px 18px}
+.pomo-preview-card {min-width:0;display:grid;justify-items:center;gap:12px;padding:18px 0;border-radius:18px;background:#fcf7eb}
+.pomo-specs {margin:20px 0;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.pomo-specs .code {margin:0;min-width:0}
+.pomo-specs .code>div {font-size:13px;padding:10px 16px}
+.doc-body .pomo-specs .code pre {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:13px;padding:14px 16px 18px}
 .pomo-preview [data-preview] {background:#194e42;color:#fff}
 .pomo-preview [data-toggle] {background:#fffef9;color:#194e42}
 .pomo-dial {height:188px;display:grid;place-content:center;gap:4px;position:relative;font-weight:600}

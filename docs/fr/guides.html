@@ -12,7 +12,9 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/common.js"></script>
 <script defer src="assets/tutorial.js"></script>
+<script defer src="../assets/photo-picker.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/photo-picker.css">
 <link rel="alternate" hreflang="en" href="../en/guides.html">
 <link rel="alternate" hreflang="ko" href="../ko/guides.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/guides.html">
@@ -54,7 +56,7 @@
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">Versions dans outputs/</a>
-<a href="#compare">Comparer les versions</a>
+<a href="#compare">Comparer deux écrans créés par l’IA</a>
 <a href="#existing">Sur un projet existant</a>
 <a href="#handoff">Reprendre dans un autre chat</a>
 </div></details>
@@ -76,42 +78,57 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="focus essay">
-<div class="intro" id="compare"><h1>Comparer les versions</h1>
-<p>Imaginez un choix de photos. Vous pouvez agrandir les vignettes et modifier la manière dont les photos sont sélectionnées. Votre équipe apprécie cette nouvelle interface. Est-il plus facile de reconnaître les photos, ou est-ce plus facile de les sélectionner ?</p></div>
-<section><h2>Changer une seule chose à la fois.</h2>
-<p>Pour isoler le mode de sélection, conservez la taille et l’ordre des photos. Appelez le <a href="installation.html#skills">Skill Kimjang</a> avec ce prompt.</p>
-<div class="agent-prompt"><blockquote>Crée deux versions d’un sélecteur de photos dans le navigateur. On doit pouvoir choisir plusieurs photos. Dans A, seule la case à cocher sélectionne une photo. Dans B, un clic n’importe où sur la photo suffit. Un deuxième clic la désélectionne. Garde la taille et l’ordre des photos identiques.</blockquote></div>
-<p>Sur les deux écrans, sélectionnez les mêmes trois photos, puis désélectionnez celle du milieu. Comparez la facilité de sélection et le nombre de clics sur la mauvaise photo.</p>
-<p>Gardez ensuite le même mode de sélection et modifiez uniquement la taille des vignettes. Distinguez-vous plus facilement les photos similaires ? Combien de photos tiennent à l’écran ?</p>
-<div id="selective-merge">
-<h3>Selective Merge</h3>
-<p>Après avoir agrandi les photos dans B, vous préférez la grille compacte de A pour parcourir les images. Pour les sélectionner, B est plus pratique, car on peut cliquer partout sur la photo. Gardez les deux avantages.</p>
-<div class="agent-prompt"><blockquote>Combine la grille compacte de A et la sélection de B, où je peux cliquer n’importe où sur une photo pour la sélectionner.</blockquote></div>
-<div class="capture-reply">
-<p><strong>Nouvelle version C</strong> A et B restent intactes. C associe la disposition de A au mode de sélection de B.</p>
-<p><strong>Test commun</strong> Cliquez au bord d’une petite photo. Elle seule doit être sélectionnée. Cliquez à nouveau pour la désélectionner.</p>
+<div class="intro" id="compare"><h1>Comparer deux écrans créés par l’IA</h1>
+<p>Dans une application de gestion de photos, vous ajoutez la possibilité de sélectionner plusieurs clichés pour les partager. Faut-il cliquer sur la case dans le coin de chaque photo ? Serait-il plus pratique de pouvoir cliquer n’importe où sur la photo pour la sélectionner ?</p></div>
+<section><h2>Demandez à l’IA de faire varier uniquement le mode de sélection</h2>
+<p>Si vous modifiez aussi la taille des photos, il sera difficile de savoir ce qui a facilité la sélection. Avec le <a href="installation.html#skills">Skill Kimjang</a>, créons deux écrans qui affichent les mêmes photos dans le même ordre.</p>
+<div class="agent-prompt"><blockquote>Crée deux écrans où je peux sélectionner plusieurs photos. Garde la même taille et le même ordre pour les photos. Dans A, je dois cliquer sur la case à cocher. Dans B, je peux cliquer n’importe où sur la photo. Un deuxième clic doit désélectionner la photo.</blockquote></div>
+<p>Comparez ci-dessous les deux écrans que l’IA a créés dans <code>outputs/</code>. Sur chacun, sélectionnez trois photos puis désélectionnez uniquement celle du milieu.</p>
+<div class="picker-pair">
+<fieldset class="photo-picker">
+<legend>A · Cliquer uniquement sur la case</legend>
+<div class="photo-strip">
+<div><input type="checkbox" aria-label="A · 1"></div>
+<div><input type="checkbox" aria-label="A · 2"></div>
+<div><input type="checkbox" aria-label="A · 3"></div>
 </div>
-<p>« Ajoute la sélection de B à A » modifie directement A. Dans les deux cas, l’essai laisse <code>project.yml</code> intact. Précisez les comportements à conserver dans les prochaines versions.</p>
-<h4>Merge Preview</h4>
-<p>Si cliquer sur une photo dans A ouvre déjà un aperçu, le même clic a deux fonctions. L’IA vous demande laquelle privilégier. Vous pouvez aussi demander un plan avant de commencer.</p>
-<div class="agent-prompt"><blockquote>Je veux l’aperçu de A et la sélection de B. Montre-moi comment les combiner sans modifier les fichiers.</blockquote></div>
-<p>Une possibilité consiste à réserver le clic à la sélection et à ajouter un bouton d’aperçu. Si vous demandez seulement le plan, l’IA ne crée aucune version et laisse les applications intactes.</p>
+<div class="picker-status"><code>outputs/001-a/</code><span>Photos sélectionnées <output>0 / 3</output></span></div>
+</fieldset>
+<fieldset class="photo-picker">
+<legend>B · Cliquer n’importe où sur la photo</legend>
+<div class="photo-strip">
+<label><input type="checkbox" aria-label="B · 1"></label>
+<label><input type="checkbox" aria-label="B · 2"></label>
+<label><input type="checkbox" aria-label="B · 3"></label>
 </div>
-<h3>Dites à l’agent où votre décision s’applique.</h3>
-<p>« Agrandis les photos dans B » modifie une version. « Je veux toujours pouvoir sélectionner une photo en cliquant n’importe où dessus » définit une règle pour les versions suivantes. Kimjang appelle ces opérations <a href="concepts.html#workflow">Evolve et Capture</a>.</p>
-<h3 id="capture-review">Capture Review</h3>
-<p>Vous avez choisi comment sélectionner les photos, mais vous hésitez encore sur la taille des vignettes. Vous pouvez formuler les deux demandes dans un seul message.</p>
+<div class="picker-status"><code>outputs/002-b/</code><span>Photos sélectionnées <output>0 / 3</output></span></div>
+</fieldset>
+</div>
+<p>Sur les deux écrans, la première et la troisième photo restent sélectionnées. Dans B, plus besoin de viser la petite case à cocher. En revanche, vous sélectionnez aussi la photo quand vous cliquez dessus pour l’agrandir.</p>
+<h3 id="capture-review">Comment conserver le mode de sélection de B dans les prochaines versions ?</h3>
 <div class="agent-prompt"><blockquote>Désormais, je veux pouvoir sélectionner une photo en cliquant n’importe où dessus. Essaie des vignettes plus grandes uniquement dans B. Je déciderai plus tard combien de photos on peut sélectionner à la fois.</blockquote></div>
 <div class="capture-reply">
-<p><strong>Dans la spécification</strong> J’ai précisé qu’un clic n’importe où sur une photo la sélectionne.</p>
-<p><strong>Dans B uniquement</strong> J’ai agrandi les vignettes.</p>
-<p><strong>À décider</strong> Le nombre maximal de photos par sélection reste à définir.</p>
+<strong>Capture Review</strong>
+<p><strong>Spécification commune</strong> Un clic n’importe où sur une photo la sélectionne.</p>
+<p><strong>Spécification et application de B</strong> J’ai agrandi les vignettes uniquement dans B.</p>
+<p><strong>En suspens</strong> Le nombre de photos qu’on peut sélectionner à la fois reste à définir.</p>
 </div>
-<p>L’agent compare votre demande aux modifications effectuées. Il ne résume les changements que si leur portée diffère ou si un choix demande une précision. Il ne vous demande pas de confirmer une décision déjà prise.</p></section>
+</section>
+<section id="selective-merge">
+<h2>Selective Merge</h2>
+<p>Depuis que vous avez agrandi les photos dans B, trop peu de photos tiennent à l’écran. Créons un nouvel écran qui associe les petites photos de A au mode de sélection de B.</p>
+<div class="agent-prompt"><blockquote>Combine la grille compacte de A et la sélection de B, où je peux cliquer n’importe où sur une photo pour la sélectionner.</blockquote></div>
+<div class="capture-reply">
+<p><strong>Résultat</strong> L’IA conserve A et B et crée C dans <code>outputs/</code>. Elle consigne les deux choix dans le fichier <code>project.yml</code> de C.</p>
+<p><strong>Vérification</strong> Dans C, cliquez deux fois sur le bord d’une petite photo. Le premier clic doit sélectionner cette photo uniquement et le second la désélectionner.</p>
+</div>
+<h3>Merge Preview</h3>
+<div class="agent-prompt"><blockquote>Quand je clique sur une photo, elle est sélectionnée. Je voudrais aussi pouvoir afficher un aperçu. Propose-moi une façon de combiner les deux fonctions sans modifier les fichiers.</blockquote></div>
+<p>Par exemple, un clic sur la photo pourrait la sélectionner et un bouton distinct ouvrir l’aperçu. Comme vous avez seulement demandé une proposition, les fichiers restent inchangés.</p>
+</section>
 <section id="checkpoint"><h2>Capture Checkpoint</h2>
-<p>Après avoir comparé plusieurs prototypes, vous en choisissez un pour poursuivre le développement. Il peut être difficile de savoir quoi conserver pour l’ensemble du projet. L’IA vous pose alors une brève question sur les seuls choix qui influent sur la suite.</p>
-<div class="capture-reply"><p>« La version que vous avez choisie utilise Godot. Souhaitez-vous aussi utiliser Godot pour les prochaines versions ou le réserver à celle-ci ? »</p></div>
-<p>L’IA ne revient pas sur les décisions prises. Les questions en suspens attendent que la situation évolue. Ni le nombre de modifications ni un changement de Level ne suffisent à déclencher une question.</p>
+<p>Si vous dites simplement « Je préfère B », difficile de savoir si vous souhaitez conserver le mode de sélection ou la taille des photos. L’IA vous demande alors de préciser ce qui doit s’appliquer aux prochaines versions.</p>
+<div class="capture-reply"><p>« Souhaitez-vous seulement garder la possibilité de sélectionner une photo en cliquant n’importe où dessus ? Voulez-vous aussi conserver les grandes vignettes dans les prochaines versions ? »</p></div>
 <h3 id="task-report">Task Report</h3>
 <p>Après une tâche longue, l’agent résume votre demande et le résultat dans la conversation. Il distingue les décisions inscrites dans la spécification des essais, indique ce qu’il a vérifié et classe les prochaines étapes comme nécessaires, recommandées ou facultatives.</p>
 <div class="capture-reply">
@@ -121,7 +138,7 @@
 </div>
 <h3 id="decision-review">Decision Review</h3>
 <p>Si une étape dépend de votre réponse, l’agent vous interroge avant de la lancer. Il regroupe les autres questions à la fin, présente les avantages et les inconvénients de chaque option et justifie ses recommandations. Il applique uniquement vos décisions.</p>
-<div class="capture-reply"><p>Si la question 1 concerne le moteur de jeu et la 2 les commandes, vous pouvez répondre « 1-A, 2-B. Utilise ce moteur pour cette version uniquement et conserve les commandes pour les suivantes. »</p></div>
+<div class="capture-reply"><p>Vous pouvez répondre à une partie des questions seulement. « Pour la question 1, gardons la sélection par clic n’importe où sur la photo. Pour la question 2, je préfère essayer encore un peu avant de décider de la taille des photos. »</p></div>
 </section>
 <section id="existing"><h2>Sur un projet existant</h2>
 <p>Vous allez refaire l’écran de sélection d’une application photo. Quelles interactions souhaitez-vous conserver ?</p>

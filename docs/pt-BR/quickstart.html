@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Quickstart · Vamos começar com um bloco de notas · Kimjang</title>
-<meta name="description" content="Compare o salvamento manual e o automático em um bloco de notas no navegador. Registre sua escolha em YAML e teste as duas versões.">
+<meta name="description" content="Compare os visuais e as opções de salvamento do bloco de notas. Registre na especificação a combinação que preferir.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -56,7 +56,7 @@
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">Versões em outputs/</a>
-<a href="guides.html#compare">Comparar versões</a>
+<a href="guides.html#compare">Comparar duas telas criadas pela IA</a>
 <a href="guides.html#existing">Usar em um projeto existente</a>
 <a href="guides.html#handoff">Continuar em outro chat</a>
 </div></details>
@@ -80,7 +80,7 @@
 <article class="focus essay notepad-guide">
 <div class="intro">
 <h1>Vamos começar com um bloco de notas</h1>
-<p>Às vezes precisamos anotar um telefone ou o horário de uma reunião às pressas. E se pudéssemos abrir um bloco de notas direto no navegador?</p>
+<p>Durante uma reunião, você precisa de um bloco de notas para anotar rapidamente o horário da próxima. Experimente as opções para decidir em qual tela é mais fácil ler e se vale a pena clicar em “Salvar” toda vez.</p>
 <img class="notepad-vision" src="../assets/notepad/vision.webp" width="1740" height="696" alt="Uma pessoa em frente ao notebook imagina um bloco de notas com folhas pautadas.">
 </div>
 
@@ -91,50 +91,43 @@
 
 <section id="generate">
 <div class="sketch-step">
-  <div><div class="tag">01　/　Generate · Criar a primeira versão</div>
-    <h2>E se nós escrevêssemos apenas uma linha?</h2>
-    <p>Imagine uma página em branco com o cursor piscando. Por enquanto, basta poder digitar assim que a página abrir. Vamos pedir essa primeira versão ao agente.</p>
+  <div><div class="tag">01　/　styles</div>
+    <h2>Em qual tela é mais fácil ler?</h2>
+    <p>Vamos começar com a mesma nota em dois visuais. As duas versões salvam a nota da mesma forma, então vamos comparar apenas a aparência das telas.</p>
   </div>
   <img src="../assets/notepad/generate.webp" width="600" height="400" alt="Uma caneta escreve a primeira linha de uma nota.">
 </div>
-<div class="agent-prompt"><blockquote>Crie um bloco de notas simples para usar no navegador.</blockquote></div>
-<p>Digite <strong>Reunião de sexta às 15h</strong> no primeiro bloco de notas e clique em <strong>Reabrir bloco</strong>.</p>
-<div class="pad-demo" id="first-note">
-  <div class="pad-head"><label for="first-text">Primeiro bloco de notas</label><span>Recarregar a página reinicia as demonstrações.</span><button class="clear" type="button" id="sample-note">Inserir exemplo</button></div>
-  <textarea id="first-text" rows="2" placeholder="Digite aqui o horário da reunião." autocomplete="off"></textarea>
-  <div class="pad-bar"><output role="status">Você ainda não digitou nada.</output><button class="button" type="button" data-reopen>Reabrir bloco</button></div>
+<div class="agent-prompt"><blockquote>Crie dois blocos de notas para o navegador. Use papel amarelo pautado no Paper e texto claro sobre fundo azul-marinho no Night. Os dois só devem salvar quando eu clicar em Salvar.</blockquote></div>
+<p>O que você escreve em um bloco de notas também aparece no outro. Nos dois, é preciso clicar em “Salvar” para guardar a nota.</p>
+<div id="designs" class="pair">
+<div class="pad-demo" data-theme="Paper">
+  <div class="pad-head"><label for="Paper-text">Paper</label><button class="button" type="button" data-save>Salvar</button></div>
+  <textarea id="Paper-text" rows="2" autocomplete="off">Reunião de sexta às 15h</textarea>
+  <div class="pad-bar"><output></output></div>
 </div>
-<p>A página voltou a ficar em branco. Anotamos o horário para não esquecer, mas perdemos a nota ao fechar a janela.</p>
-</section>
-
-<section id="evolve">
-<div class="sketch-step">
-  <div><div class="tag">02　/　Evolve · Adicionar função de salvamento</div>
-    <h2>Vamos adicionar um botão “Salvar”.</h2>
-    <p>Amanhã vamos precisar consultar o horário da reunião. A solução mais simples é clicar em “Salvar” depois de escrever.</p>
-  </div>
-  <img src="../assets/notepad/save.webp" width="600" height="400" alt="Uma mão aperta o novo botão “Salvar”.">
+<div class="pad-demo" data-theme="Night">
+  <div class="pad-head"><label for="Night-text">Night</label><button class="button" type="button" data-save>Salvar</button></div>
+  <textarea id="Night-text" rows="2" autocomplete="off">Reunião de sexta às 15h</textarea>
+  <div class="pad-bar"><output></output></div>
 </div>
-<div class="agent-prompt"><blockquote>Mantenha o primeiro bloco de notas e crie outra versão com um botão “Salvar”. Salve apenas quando eu clicar nele. Mostre a última nota salva quando eu reabrir no mesmo navegador.</blockquote></div>
-<p>Já inserimos a nota. Clique em <strong>Salvar</strong> e reabra o bloco.</p>
-<div class="pad-demo" id="saved-note">
-  <div class="pad-head"><label for="saved-text">Bloco de notas com botão “Salvar”</label><button class="clear" type="button" data-reset>↺ Reiniciar</button></div>
-  <textarea id="saved-text" rows="2" autocomplete="off">Reunião de sexta às 15h</textarea>
-  <div class="pad-bar"><output role="status">Alterações não salvas.</output><button class="button" type="button" data-save>Salvar</button><button class="capture" type="button" data-reopen>Reabrir bloco</button></div>
 </div>
-<p>Agora a nota continua lá. A reunião atrasou uma hora. E se você trocar 15h por 16h e fechar sem salvar?</p>
-</section>
+<p class="demo-note">Recarregar a página reinicia as demonstrações.</p>
+<p>Escolha o visual que quer testar na próxima etapa. No arquivo <code>project.yml</code> de cada versão (Output) criada pela IA, a seção <a href="spec.html#styles"><code>styles</code></a> define a aparência da tela.</p>
+<div class="pad-choices" role="group" aria-label="Visual do bloco de notas">
+<button class="capture" type="button" data-design="Paper" aria-pressed="true">Paper</button>
+<button class="capture" type="button" data-design="Night" aria-pressed="false">Night</button>
+</div></section>
 
 <section id="compare">
 <div class="sketch-step">
-  <div><div class="tag">03　/　Multiple Outputs · Comparação de versões</div>
-    <h2>Precisamos clicar em “Salvar” toda vez?</h2>
-    <p>Com o salvamento automático, você nunca esquece de salvar. Mas uma exclusão acidental também fica salva. Experimente as duas opções.</p>
+  <div><div class="tag">02　/　features</div>
+    <h2>E se você esquecer de salvar?</h2>
+    <p>A reunião de sexta passou das 15h para as 16h. Vamos manter o visual que você escolheu e comparar as opções de salvamento para decidir qual registrar em <code>features</code>.</p>
   </div>
   <img src="../assets/notepad/compare.webp" width="600" height="400" alt="Um bloco de notas tem um botão Salvar. O outro salva enquanto você digita.">
 </div>
-<div class="agent-prompt"><blockquote>Mantenha a versão manual como A. Na versão B, salve enquanto eu digito, sem o botão “Salvar”. Guarde as notas de cada versão separadamente.</blockquote></div>
-<p>A digitação é sincronizada, mas cada versão salva sua própria cópia. Clique em <strong>Mudar para 16h</strong> e depois em <strong>Reabrir ambos</strong> sem salvar em A.</p>
+<div class="agent-prompt"><blockquote id="compare-request"></blockquote></div>
+<p>Nos dois blocos de notas, a reunião está salva para as 15h. Clique em <strong>Mudar para 16h</strong> e depois, sem clicar em “Salvar”, selecione <strong>Reabrir ambos</strong>.</p>
 <div class="pad-comparison" id="pair-notes">
   <div class="pair">
     <div class="pad-demo" id="manual-note">
@@ -151,38 +144,36 @@
   <div class="pad-tools"><button class="capture" type="button" id="reschedule">Mudar para 16h</button><button class="button" type="button" id="reopen-pair">Reabrir ambos</button><button class="clear" type="button" data-reset>↺ Reiniciar</button></div>
   <output role="status">As duas versões salvaram a mesma reunião.</output>
 </div>
-<p>A mostra 15h e B, 16h. Reinicie, altere o horário e salve em A. Agora ambos mostram 16h ao reabrir.</p>
+<p>A volta a mostrar 15h, o último horário salvo. B mostra 16h, o horário que você acabou de alterar. Veja abaixo as especificações completas das duas versões. A seção <code>styles</code> é igual nas duas, mas a regra de salvamento em <code>features</code> é diferente.</p>
+<div class="pair output-specs">
+  <div class="code"><div id="manual-path"></div><pre id="manual-spec"></pre></div>
+  <div class="code"><div>outputs/003-auto/project.yml</div><pre id="auto-spec"></pre></div>
+</div>
 </section>
 
 <section id="capture">
 <div class="sketch-step">
-  <div><div class="tag">04　/　Capture · Atualizar a especificação</div>
-    <h2>Qual opção foi mais prática para você?</h2>
-    <p>Escolha o salvamento manual se quiser descartar alterações acidentais. Se preferir manter o texto mais recente, escolha o automático. Também dá para decidir depois.</p>
+  <div><div class="tag">03　/　Capture</div>
+    <h2>Como você quer que seja o próximo bloco de notas?</h2>
+    <p>Escolha o visual e a forma de salvar que você quer manter nas próximas versões. Diga à IA qual combinação escolheu e ela vai registrá-la como requisito comum no arquivo <code>project.yml</code> da raiz.</p>
   </div>
   <img src="../assets/notepad/capture.webp" width="600" height="400" alt="O desenvolvedor registra uma decisão após testar o bloco de notas.">
 </div>
-<div class="pad-choices" role="group" aria-label="Como você quer salvar as notas nas próximas versões?">
+<div class="capture-options">
+<div><code>styles</code><div class="pad-choices" role="group" aria-label="Visual do bloco de notas">
+<button class="capture" type="button" data-design="Paper" aria-pressed="true">Paper</button>
+<button class="capture" type="button" data-design="Night" aria-pressed="false">Night</button>
+</div></div>
+<div><code>features</code><div class="pad-choices" role="group" aria-label="Como você quer salvar as notas nas próximas versões?">
   <button class="capture" type="button" data-policy="manual" aria-pressed="false">A · Manual</button>
   <button class="capture" type="button" data-policy="auto" aria-pressed="true">B · Automático</button>
   <button class="capture" type="button" data-policy="open" aria-pressed="false">Decidir depois</button>
 </div>
-<p>Vamos registrar o que o seu agente deve preservar na próxima vez. Se você adiar a decisão, mantenha apenas o que as duas versões têm em comum.</p>
-<div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
-<p>O agente atualiza <code>project.yml</code>. Alterne a regra e confira o horário esperado <strong>ao fechar sem salvar</strong>.</p>
-<div class="code"><div>project.yml · Bloco de notas<button data-copy>Copiar</button></div><pre id="chosen"></pre></div>
-</section>
-
-<section id="verify">
-<div class="sketch-step">
-  <div><div class="tag">05　/　Verify · Testar as duas versões</div>
-    <h2>O bloco de notas salvou o horário certo?</h2>
-    <p>Após a edição, ambos mostram 16h. Só ao reabrir sabemos o que ficou salvo.</p>
-  </div>
-  <img src="../assets/notepad/verify.webp" width="600" height="400" alt="Uma lupa sobre uma nota salva em um bloco de notas reaberto">
 </div>
-<div class="agent-prompt"><blockquote>Salve “Reunião de sexta às 15h” em A e B. Mude para 16h e reabra sem salvar. Qual horário aparece? Só confira com o project.yml.</blockquote></div>
-<p>Aqui está o resultado do mesmo teste nas duas versões. O teste usa uma nota separada para preservar suas alterações.</p>
+</div>
+<div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
+<div class="code"><div>project.yml · Bloco de notas</div><pre id="chosen"></pre></div>
+<div id="verify"><h3>Ao mudar o horário para 16h e reabrir sem salvar</h3>
 <div id="checks" aria-live="polite">
   <table class="reference-grid">
     <thead><tr><th scope="col">Verificação</th><th scope="col">Esperado</th><th scope="col">A · Manual</th><th scope="col">B · Automático</th></tr></thead>
@@ -190,8 +181,8 @@
   </table>
   <p id="note-verdict"></p>
 </div>
-<p><a href="#capture">Mude a regra</a> e compare novamente. O código é o mesmo, mas o comportamento esperado define qual versão passa.</p>
-<p>Começamos com uma página em branco. Ao usá-la, vimos que era preciso salvar as notas. Quando mudamos o horário da reunião, percebemos que também importava o momento de salvar. O Kimjang ajuda a <strong>levar para as próximas versões o que descobrimos na prática</strong>.</p>
+</div>
+<p>Para mudar só o visual, edite <code>styles</code>. Para mudar a forma de salvar, edite <code>features</code>. <a href="pomodoro.html#timer-styles">Veja também como alterar apenas uma versão no Pomodoro Timer.</a></p>
 </section>
 </article>
 <!-- pager -->

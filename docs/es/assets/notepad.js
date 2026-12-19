@@ -38,7 +38,9 @@ function runCase(policy, before = meeting, after = changed) {
   return {initial, edited, stored, reopened: pad.text};
 }
 
-function configure(policy) {
+const designs = {Paper: 'Mostrar texto oscuro sobre papel de color amarillo pálido con renglones.', Night: 'Mostrar texto claro sobre un fondo azul marino sin renglones.'};
+
+function configure(policy, design = 'Paper', local = false) {
   const options = {
     manual: {
       request: 'Guarda solo cuando pulse Guardar. Si vuelvo a abrir el bloc sin guardar, muestra la última nota guardada.',
@@ -58,20 +60,23 @@ function configure(policy) {
   const {request, rule, expected} = options[policy];
   const yaml = [
     'project: Notepad',
+    ...(local ? ['stack: [HTML, CSS, JavaScript]'] : []),
+    'styles:',
+    '  - ' + designs[design],
     'features:',
     '  - name: Save',
     '    rules:',
     '      - '+'Al volver a abrir el cuaderno de notas, se muestra la nota guardada.',
   ];
-  if (rule) yaml.push(
-    '      - ' + rule,
+  if (rule) yaml.push('      - ' + rule);
+  if (rule && !local) yaml.push(
     '    cases:',
     '      - name: '+'Volver a abrir el bloc tras cambiar la hora de la reunión',
     '        given: '+'«{note}» está guardado.'.replace('{note}',meeting),
     '        when: '+'Cambiar a «{note}» y abrir sin guardar.'.replace('{note}',changed),
     '        then: '+'Se muestra «{note}».'.replace('{note}',expected),
   );
-  return {request: request + ' ' + 'Solo actualice el archivo project.yml. Deje el código correspondiente a A y B sin cambiar.', expected, yaml: yaml.join('\n')};
+  return {request: ['De ahora en adelante, usa el diseño {design}.'.replace('{design}',design), request, 'Deja las dos aplicaciones como están y modifica solo la especificación común.'].join(' '), expected, yaml: yaml.join('\n')};
 }
 
 function verify(policy) {
@@ -91,52 +96,20 @@ if (typeof module !== 'undefined') module.exports = {Notepad, runCase, configure
 if (typeof document !== 'undefined') {
   const find = selector => document.querySelector(selector);
 
-  function setupPad(root, policy) {
+  const previews = [...document.querySelectorAll('#designs .pad-demo')].map(root => {
     const input = root.querySelector('textarea');
-    const status = root.querySelector('output');
-    const pad = new Notepad(policy);
-
-    function edit(text) {
-      pad.edit(text);
-      input.value = pad.text;
-      if (policy === 'temporary') {
-        status.textContent = text ? 'Sus cambios no se han guardado.' : 'Aún no has escrito nada.';
-      } else {
-        status.textContent = pad.text === pad.saved ? 'Se ajusta a la nota guardada.' : 'Cambios sin guardar.';
-      }
+    const pad = new Notepad('manual', meeting);
+    function render() {
+      if (input.value !== pad.text) input.value = pad.text;
+      root.querySelector('output').textContent = 'Guardado　' + (pad.saved || '(vacío)');
     }
-    input.addEventListener('input', () => edit(input.value));
-    root.querySelector('[data-reopen]').onclick = () => {
-      const previous = pad.text;
-      pad.reopen();
-      input.value = pad.text;
-      if (policy === 'temporary') {
-        status.textContent = previous ? 'La nota desapareció porque esta versión aún no permite guardar.' : 'Ingrese primero la hora de la reunión.';
-      } else if (previous !== pad.text) {
-        status.textContent = pad.text ? 'Abrí la última nota que se había guardado.' : 'No hay notas guardadas. Reinicie y luego guarde los cambios.';
-      } else {
-        status.textContent = pad.text ? 'Tu nota guardada sigue estando aquí.' : 'Se abrió un cuaderno en blanco.';
-      }
-    };
-    if (policy === 'temporary') {
-      find('#sample-note').onclick = () => edit(meeting);
-      edit('');
-    } else {
-      root.querySelector('[data-save]').onclick = () => {
-        pad.save();
-        status.textContent = pad.saved ? 'Nota guardada.' : 'Nota en blanco guardada.';
-      };
-      const reset = () => {
-        pad.saved = '';
-        edit(meeting);
-      };
-      root.querySelector('[data-reset]').onclick = reset;
-      reset();
-    }
-  }
-
-  setupPad(find('#first-note'), 'temporary');
-  setupPad(find('#saved-note'), 'manual');
+    root.querySelector('[data-save]').onclick = () => { pad.save(); render(); };
+    input.addEventListener('input', () => {
+      for (const preview of previews) { preview.pad.edit(input.value); preview.render(); }
+    });
+    render();
+    return {pad, render};
+  });
 
   const manualInput = find('#manual-text');
   const autoInput = find('#auto-text');
@@ -177,15 +150,34 @@ if (typeof document !== 'undefined') {
     manual.reopen();
     auto.reopen();
     renderPair(manual.text === auto.text
-      ? 'Ambos mostran el mismo texto. ¿Qué pasa si vuelves a abrir la página sin guardar los cambios?'
+      ? 'Ambos muestran el mismo texto. ¿Qué pasa si vuelves a abrir la página sin guardar los cambios?'
       : 'A conservó el último texto guardado a mano. B conservó la última edición.');
   };
   find('#pair-notes [data-reset]').onclick = resetPair;
   resetPair();
 
   const choices = document.querySelectorAll('[data-policy]');
+  let design = 'Paper';
+  let selectedPolicy = 'auto';
+
+  function selectDesign(name) {
+    design = name;
+    for (const button of document.querySelectorAll('[data-design]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.design === name));
+    }
+    find('#pair-notes').dataset.theme = design;
+    find('#compare-request').textContent = 'Crea también un bloc de notas con el diseño {design} y guardado automático. Guarda la nota cada vez que cambie el texto. Deja el bloc con guardado manual tal como está.'.replace('{design}', design);
+    find('#manual-path').textContent = design === 'Paper'
+      ? 'outputs/001-paper/project.yml' : 'outputs/002-night/project.yml';
+    for (const mode of ['manual', 'auto']) {
+      find('#' + mode + '-spec').textContent = configure(mode, design, true).yaml;
+    }
+    capture(selectedPolicy);
+  }
+
   function capture(policy) {
-    const {request, expected, yaml} = configure(policy);
+    selectedPolicy = policy;
+    const {request, expected, yaml} = configure(policy, design);
     for (const button of choices) {
       button.setAttribute('aria-pressed', String(button.dataset.policy === policy));
     }
@@ -193,7 +185,7 @@ if (typeof document !== 'undefined') {
     find('#chosen').textContent = yaml;
     const rows = find('#test-rows');
     rows.replaceChildren();
-    for (const [label, target, a, b] of verify(policy)) {
+    for (const [label, target, a, b] of verify(policy).slice(-1)) {
       const row = rows.insertRow();
       const heading = document.createElement('th');
       heading.scope = 'row';
@@ -213,10 +205,13 @@ if (typeof document !== 'undefined') {
       }
     }
     find('#note-verdict').textContent = expected === null
-      ? 'Aún no has elegido cómo guardar. Las dos últimas filas solo muestran lo que ocurrió.'
-      : 'Según tu regla, al volver a abrir debe aparecer «{note}». Compara la última fila de A y B.'.replace('{note}',expected);
+      ? 'Hasta que elijas cómo guardar las notas, solo se comparan los dos resultados.'
+      : 'Según la regla que has elegido, al volver a abrir el bloc debería aparecer «{note}».'.replace('{note}',expected);
   }
 
   for (const button of choices) button.onclick = () => capture(button.dataset.policy);
-  capture('auto');
+  for (const button of document.querySelectorAll('[data-design]')) {
+    button.onclick = () => selectDesign(button.dataset.design);
+  }
+  selectDesign(design);
 }

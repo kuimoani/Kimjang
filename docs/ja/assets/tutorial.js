@@ -6,6 +6,7 @@
   const fields = {
     project: 'プロジェクト名',
     desc: 'プロジェクトまたは機能の目標',
+    styles: '色や形などの見た目',
     features: '構築するための機能',
     name: '機能やシナリオの名前',
     rules: '必要とされる動作および制約事項',
@@ -41,7 +42,7 @@
         const entry = document.createElement('div');
         const term = document.createElement('dt');
         const link = document.createElement('a');
-        link.href = 'spec.html#yaml-fields';
+        link.href = key === 'styles' ? 'spec.html#styles' : 'spec.html#yaml-fields';
         link.textContent = key;
         term.append(link);
         const definition = document.createElement('dd');

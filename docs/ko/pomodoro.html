@@ -58,7 +58,7 @@
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">outputs 폴더와 버전 관리</a>
-<a href="guides.html#compare">여러 버전 비교하기</a>
+<a href="guides.html#compare">AI가 만든 두 화면 비교하기</a>
 <a href="guides.html#existing">기존 프로젝트에 적용하기</a>
 <a href="guides.html#handoff">새 대화에서 이어서 개발하기</a>
 </div></details>
@@ -92,21 +92,28 @@
 <div class="tag">01　Generate</div>
 <h2>같은 타이머를 두 가지 디자인으로 만들어 봅시다</h2>
 <div class="agent-prompt"><blockquote>브라우저에서 쓸 뽀모도로 타이머를 만들어 줘. 집중 시간은 25분으로 하고, 휴식은 일단 5분으로 해 보자. 남은 시간을 원으로 보여 주는 Orbit이랑 막대로 보여 주는 Bar, 두 버전으로 만들어 줘. 초기화하면 집중 시간을 처음부터 다시 표시해 줘.</blockquote></div>
+<p>루트의 <code>project.yml</code>에는 두 타이머가 함께 지킬 규칙을 적습니다. 집중 시간은 25분이고, 초기화하면 다시 25분을 표시합니다.</p>
+<div class="code"><div>project.yml</div><pre id="initial-root" data-yaml>project: Pomodoro Timer
+desc: Alternate focus sessions and breaks in a browser.
+features:
+  - name: Focus
+    rules:
+      - A new focus session lasts 25 minutes.
+      - Reset restores the full focus duration.
+    examples:
+      - input: Reset
+        expected: "25:00"</pre></div>
 <h3 id="timer-styles">남은 시간을 어떻게 보여 줄까요?</h3>
-<p>두 타이머 모두 25분으로 시작합니다. 시간을 재는 규칙은 같으니 각 버전의 <code>project.yml</code>에서 화면을 어떻게 그릴지 정한 <a href="spec.html#styles"><code>styles</code></a>만 비교해 보겠습니다.</p>
+<p>아래는 각 Output의 <code>project.yml</code> 전체 내용입니다. 두 파일 모두 공통 규칙과 사용 기술, 시험 중인 5분 휴식 규칙을 담고 있습니다. 화면 모양을 지정하는 <a href="spec.html#styles"><code>styles</code></a>만 다릅니다.</p>
 <div class="pomo-clock pomo-preview" id="Prototype" data-minutes="25">
 <div class="pomo-pair">
 <div class="pomo-preview-card">
 <strong>Orbit</strong>
 <div class="pomo-dial"><span data-phase>집중</span><span role="timer">25:00</span></div>
-<div class="code"><div>outputs/001-orbit/project.yml</div><pre>styles:
-  - 남은 시간을 주황색 고리로 표시한다.</pre></div>
 </div>
 <div class="pomo-preview-card pomo-bar">
 <strong>Bar</strong>
 <div class="pomo-dial"><span data-phase>집중</span><span role="timer">25:00</span></div>
-<div class="code"><div>outputs/002-bar/project.yml</div><pre>styles:
-  - 남은 시간을 초록색 가로 막대로 표시한다.</pre></div>
 </div>
 </div>
 <div class="pomo-buttons">
@@ -116,14 +123,50 @@
 </div>
 <button data-skip data-rest="휴식" data-focus="집중">휴식</button>
 </div>
-<p>10분 뒤에는 두 타이머 모두 15분이 남습니다. 고리와 막대가 각각 60%만큼 차 있는지 확인해 보세요. 휴식으로 전환한 뒤 초기화하면 둘 다 25분으로 돌아갑니다. 5분 휴식은 아직 시험 중이라 공통 명세에 넣지 않았습니다.</p>
+<p>‘10분 뒤 보기’를 누르면 두 타이머 모두 15분이 남습니다. 고리와 막대가 각각 60%만큼 차 있는지 확인해 보세요.</p>
+<div class="pomo-pair pomo-specs">
+<div class="code"><div>outputs/001-orbit/project.yml</div><pre id="initial-orbit">project: Pomodoro Timer
+desc: Alternate focus sessions and breaks in a browser.
+features:
+  - name: Focus
+    rules:
+      - A new focus session lasts 25 minutes.
+      - Reset restores the full focus duration.
+    examples:
+      - input: Reset
+        expected: "25:00"
+  - name: Break
+    rules:
+      - A break lasts 5 minutes.
+stack: [HTML, CSS, JavaScript]
+styles:
+  - Show time left as an orange ring.</pre></div>
+<div class="code"><div>outputs/002-bar/project.yml</div><pre id="initial-bar">project: Pomodoro Timer
+desc: Alternate focus sessions and breaks in a browser.
+features:
+  - name: Focus
+    rules:
+      - A new focus session lasts 25 minutes.
+      - Reset restores the full focus duration.
+    examples:
+      - input: Reset
+        expected: "25:00"
+  - name: Break
+    rules:
+      - A break lasts 5 minutes.
+stack: [HTML, CSS, JavaScript]
+styles:
+  - Show time left as a green horizontal bar.</pre></div>
+</div>
+<p><code>styles</code>만 적어도 문법 검사는 통과합니다. 하지만 그것만으로는 타이머가 몇 분 동안 작동하고 초기화하면 어떻게 되는지 알 수 없습니다.</p>
 </section>
 <section id="evolve">
 <div class="tag">02　Capture · Evolve</div>
 <h2>집중 시간이 짧아서 한쪽만 늘려 봤습니다</h2>
 <div class="agent-prompt"><blockquote>이제 막 집중했는데 벌써 쉴 시간이네. 앞으로 집중 시간은 50분으로 정하자. 지금은 Orbit만 수정해 줘.</blockquote></div>
-<p>AI는 프로젝트 루트의 <code>project.yml</code>에 새 기준을 기록하고 Orbit만 수정합니다. Bar를 나중에 다시 열어도 자동으로 50분으로 바뀌지는 않습니다.</p>
-<div class="code"><div>project.yml<button data-copy>복사</button></div><pre id="base">project: Pomodoro Timer
+<p>루트와 Orbit의 집중 시간을 50분으로 바꿨습니다. 고리와 막대는 각자 쓰는 디자인이므로 <code>styles</code>는 각 Output에 그대로 남습니다. Bar의 명세와 앱은 아직 25분입니다.</p>
+<div class="pomo-pair pomo-specs">
+<div class="code"><div>project.yml</div><pre id="updated-root">project: Pomodoro Timer
 desc: Alternate focus sessions and breaks in a browser.
 features:
   - name: Focus
@@ -133,17 +176,34 @@ features:
     examples:
       - input: Reset
         expected: "50:00"</pre></div>
+<div class="code"><div>outputs/001-orbit/project.yml</div><pre id="updated-orbit">project: Pomodoro Timer
+desc: Alternate focus sessions and breaks in a browser.
+features:
+  - name: Focus
+    rules:
+      - A new focus session lasts 50 minutes.
+      - Reset restores the full focus duration.
+    examples:
+      - input: Reset
+        expected: "50:00"
+  - name: Break
+    rules:
+      - A break lasts 5 minutes.
+stack: [HTML, CSS, JavaScript]
+styles:
+  - Show time left as an orange ring.</pre></div>
+</div>
 </section>
 <section id="compare">
 <div class="tag">03　Spec Diff</div>
 <h2>새 대화에서 지난 작업을 어떻게 확인할까요?</h2>
 <p>같은 프로젝트에서 새 대화를 열고, 이번에는 파일을 수정하기 전에 두 버전을 점검해 달라고 해 보세요.</p>
 <div class="agent-prompt"><blockquote>Orbit이랑 Bar의 명세를 공통 명세와 비교해 줘. 각각 초기화하면 몇 분이 되는지도 확인해 줘. 아직 수정하지 마.</blockquote></div>
-<p>수정 전, 각 버전의 명세와 공통 명세에 적힌 집중 시간을 실제 초기화 결과와 비교했습니다.</p>
+<p>두 타이머를 초기화한 결과를 명세와 대조했습니다. 표에서 집중 시간과 화면 모양을 함께 확인해 보세요.</p>
 <table class="pomo-diff">
-<thead><tr><th>Output</th><th>Output / project.yml</th><th>Root / project.yml</th><th>초기화 결과</th></tr></thead>
-<tbody><tr><th>Orbit</th><td>50:00</td><td>50:00</td><td>50:00</td></tr>
-<tr><th>Bar</th><td>25:00</td><td>50:00</td><td><b>25:00</b></td></tr></tbody>
+<thead><tr><th>Output</th><th>Output / project.yml</th><th>Root / project.yml</th><th>초기화 결과</th><th>표시 방식</th></tr></thead>
+<tbody><tr><th>Orbit</th><td>50:00</td><td>50:00</td><td>50:00</td><td>주황색 고리</td></tr>
+<tr><th>Bar</th><td>25:00</td><td>50:00</td><td><b>25:00</b></td><td>초록색 막대</td></tr></tbody>
 </table>
 <p>Orbit은 명세와 앱 모두 50분입니다. Bar는 둘 다 25분입니다. 공통 명세와 다르다는 사실만으로 Bar에 오류가 있다고 판단할 수는 없습니다.</p>
 </section>
@@ -175,17 +235,46 @@ features:
 </div>
 
 
-<div class="code"><div>outputs/002-bar/project.yml · Focus</div><pre id="bar-spec" aria-live="polite">rules:
-  - A new focus session lasts 25 minutes.
-  - Reset restores the full focus duration.
-examples:
-  - input: Reset
-    expected: "25:00"</pre></div>
+<p>아래는 현재 두 Output의 전체 명세입니다. 위에서 시간을 고르면 Bar의 집중 시간과 초기화 규칙, 기대 결과만 바뀝니다. 두 타이머의 <code>styles</code>는 그대로입니다.</p>
+<div class="pomo-pair pomo-specs">
+<div class="code"><div>outputs/001-orbit/project.yml</div><pre id="orbit-spec">project: Pomodoro Timer
+desc: Alternate focus sessions and breaks in a browser.
+features:
+  - name: Focus
+    rules:
+      - A new focus session lasts 50 minutes.
+      - Reset restores the full focus duration.
+    examples:
+      - input: Reset
+        expected: "50:00"
+  - name: Break
+    rules:
+      - A break lasts 5 minutes.
+stack: [HTML, CSS, JavaScript]
+styles:
+  - Show time left as an orange ring.</pre></div>
+<div class="code"><div>outputs/002-bar/project.yml</div><pre id="bar-spec" aria-live="polite">project: Pomodoro Timer
+desc: Alternate focus sessions and breaks in a browser.
+features:
+  - name: Focus
+    rules:
+      - A new focus session lasts 25 minutes.
+      - Reset restores the full focus duration.
+    examples:
+      - input: Reset
+        expected: "25:00"
+  - name: Break
+    rules:
+      - A break lasts 5 minutes.
+stack: [HTML, CSS, JavaScript]
+styles:
+  - Show time left as a green horizontal bar.</pre></div>
+</div>
 <dl class="recap">
 <div><dt>처음 요청</dt><dd>브라우저에서 쓸 뽀모도로 타이머를 만들어 줘. 집중 시간은 25분으로 하고, 휴식은 일단 5분으로 해 보자. 남은 시간을 원으로 보여 주는 Orbit이랑 막대로 보여 주는 Bar, 두 버전으로 만들어 줘. 초기화하면 집중 시간을 처음부터 다시 표시해 줘.</dd></div>
 <div><dt>지금은</dt><dd><span id="timer-now" data-25="Bar에서 초기화 버튼을 누르면 바로 25분부터 다시 시작합니다." data-50="Bar에서 초기화 버튼을 누르면 바로 50분부터 다시 시작합니다.">시간을 고르기 전에는 초기화 버튼을 누르면 Orbit은 50분, Bar는 25분에서 멈춥니다.</span> Orbit과 공통 명세는 50분으로 유지됩니다.</dd></div>
 </dl>
-<p class="takeaway">Bar에서 시간을 선택하면 위의 명세에서 집중 시간과 초기화 규칙, 기대 결과가 함께 바뀝니다. 다른 버전에도 적용할지는 따로 정할 수 있습니다.</p>
+<p class="takeaway">시간을 바꿔도 화면 디자인은 유지됩니다. 다음에 작업을 이어 갈 때는 바꾸려는 Output을 지정하면 됩니다.</p>
 </section>
 </article>
 <!-- pager -->

@@ -38,7 +38,9 @@ function runCase(policy, before = meeting, after = changed) {
   return {initial, edited, stored, reopened: pad.text};
 }
 
-function configure(policy) {
+const designs = {Paper: '薄い黄色の紙に罫線を引き、濃い色で文字を表示する。', Night: '紺色の背景に明るい色で文字を表示し、罫線は引かない。'};
+
+function configure(policy, design = 'Paper', local = false) {
   const options = {
     manual: {
       request: '保存ボタンを押したときだけ保存して。保存せずに閉じて開き直したら、最後に保存した内容を表示して。',
@@ -58,20 +60,23 @@ function configure(policy) {
   const {request, rule, expected} = options[policy];
   const yaml = [
     'project: Notepad',
+    ...(local ? ['stack: [HTML, CSS, JavaScript]'] : []),
+    'styles:',
+    '  - ' + designs[design],
     'features:',
     '  - name: Save',
     '    rules:',
     '      - '+'ノートパッドを再開すると、保存されたメモが表示されます。',
   ];
-  if (rule) yaml.push(
-    '      - ' + rule,
+  if (rule) yaml.push('      - ' + rule);
+  if (rule && !local) yaml.push(
     '    cases:',
     '      - name: '+'会議時刻を変更して開き直す',
     '        given: '+'「{note}」が保存済み。'.replace('{note}',meeting),
     '        when: '+'「{note}」に変更し、保存せず開き直す。'.replace('{note}',changed),
     '        then: '+'「{note}」が表示される。'.replace('{note}',expected),
   );
-  return {request: request + ' ' + 'A と B のコードはそのままで、project.yml だけ変更して。', expected, yaml: yaml.join('\n')};
+  return {request: ['これからは {design} のデザインを使って。'.replace('{design}',design), request, '2つのアプリはそのままにして、共通仕様だけを変更して。'].join(' '), expected, yaml: yaml.join('\n')};
 }
 
 function verify(policy) {
@@ -91,52 +96,20 @@ if (typeof module !== 'undefined') module.exports = {Notepad, runCase, configure
 if (typeof document !== 'undefined') {
   const find = selector => document.querySelector(selector);
 
-  function setupPad(root, policy) {
+  const previews = [...document.querySelectorAll('#designs .pad-demo')].map(root => {
     const input = root.querySelector('textarea');
-    const status = root.querySelector('output');
-    const pad = new Notepad(policy);
-
-    function edit(text) {
-      pad.edit(text);
-      input.value = pad.text;
-      if (policy === 'temporary') {
-        status.textContent = text ? 'あなたの変更内容は保存されていません。' : 'まだ何も入力されていません。';
-      } else {
-        status.textContent = pad.text === pad.saved ? '保存されたノートと一致している。' : '未保存の変更があります。';
-      }
+    const pad = new Notepad('manual', meeting);
+    function render() {
+      if (input.value !== pad.text) input.value = pad.text;
+      root.querySelector('output').textContent = '保存済み　' + (pad.saved || '（空）');
     }
-    input.addEventListener('input', () => edit(input.value));
-    root.querySelector('[data-reopen]').onclick = () => {
-      const previous = pad.text;
-      pad.reopen();
-      input.value = pad.text;
-      if (policy === 'temporary') {
-        status.textContent = previous ? 'まだ保存機能がないため、メモは消えました。' : 'まず、会議の時間を入力してください。';
-      } else if (previous !== pad.text) {
-        status.textContent = pad.text ? '最後に保存されたノートを開きました。' : '保存したメモがありません。リセットしてから保存してみましょう。';
-      } else {
-        status.textContent = pad.text ? 'あなたの保存したノートはまだここにあります。' : '空のメモ帳を開きました。';
-      }
-    };
-    if (policy === 'temporary') {
-      find('#sample-note').onclick = () => edit(meeting);
-      edit('');
-    } else {
-      root.querySelector('[data-save]').onclick = () => {
-        pad.save();
-        status.textContent = pad.saved ? 'メモを保存しました。' : '空のメモを保存しました。';
-      };
-      const reset = () => {
-        pad.saved = '';
-        edit(meeting);
-      };
-      root.querySelector('[data-reset]').onclick = reset;
-      reset();
-    }
-  }
-
-  setupPad(find('#first-note'), 'temporary');
-  setupPad(find('#saved-note'), 'manual');
+    root.querySelector('[data-save]').onclick = () => { pad.save(); render(); };
+    input.addEventListener('input', () => {
+      for (const preview of previews) { preview.pad.edit(input.value); preview.render(); }
+    });
+    render();
+    return {pad, render};
+  });
 
   const manualInput = find('#manual-text');
   const autoInput = find('#auto-text');
@@ -184,8 +157,27 @@ if (typeof document !== 'undefined') {
   resetPair();
 
   const choices = document.querySelectorAll('[data-policy]');
+  let design = 'Paper';
+  let selectedPolicy = 'auto';
+
+  function selectDesign(name) {
+    design = name;
+    for (const button of document.querySelectorAll('[data-design]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.design === name));
+    }
+    find('#pair-notes').dataset.theme = design;
+    find('#compare-request').textContent = '{design} のデザインで、自動保存できるメモ帳も作って。メモを編集するたびに保存してね。今ある手動保存のメモ帳はそのまま残して。'.replace('{design}', design);
+    find('#manual-path').textContent = design === 'Paper'
+      ? 'outputs/001-paper/project.yml' : 'outputs/002-night/project.yml';
+    for (const mode of ['manual', 'auto']) {
+      find('#' + mode + '-spec').textContent = configure(mode, design, true).yaml;
+    }
+    capture(selectedPolicy);
+  }
+
   function capture(policy) {
-    const {request, expected, yaml} = configure(policy);
+    selectedPolicy = policy;
+    const {request, expected, yaml} = configure(policy, design);
     for (const button of choices) {
       button.setAttribute('aria-pressed', String(button.dataset.policy === policy));
     }
@@ -193,7 +185,7 @@ if (typeof document !== 'undefined') {
     find('#chosen').textContent = yaml;
     const rows = find('#test-rows');
     rows.replaceChildren();
-    for (const [label, target, a, b] of verify(policy)) {
+    for (const [label, target, a, b] of verify(policy).slice(-1)) {
       const row = rows.insertRow();
       const heading = document.createElement('th');
       heading.scope = 'row';
@@ -213,10 +205,13 @@ if (typeof document !== 'undefined') {
       }
     }
     find('#note-verdict').textContent = expected === null
-      ? '保存のタイミングは未定です。最後の2項目は実際の結果だけを表示します。'
-      : '選んだルールでは、開き直すと「{note}」が表示されるはずです。A と B の最終行を比べてください。'.replace('{note}',expected);
+      ? '保存方法を決めるまでは、2つの結果を比べるだけです。'
+      : '今選んだルールでは、開き直すと「{note}」が表示されるはずです。'.replace('{note}',expected);
   }
 
   for (const button of choices) button.onclick = () => capture(button.dataset.policy);
-  capture('auto');
+  for (const button of document.querySelectorAll('[data-design]')) {
+    button.onclick = () => selectDesign(button.dataset.design);
+  }
+  selectDesign(design);
 }

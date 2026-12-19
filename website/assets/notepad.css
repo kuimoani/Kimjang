@@ -90,7 +90,28 @@
   border-radius:0;
   resize:vertical;
 }
-.pad-demo textarea::placeholder {font-size:17px;color:#717764}
+.notepad-guide .demo-note {margin:0 0 14px;font-size:15px;color:var(--muted)}
+.notepad-guide .pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.notepad-guide .pad-demo {display:flex;flex-direction:column}
+.notepad-guide .pad-demo textarea {flex:1 0 auto}
+.notepad-guide .pad-head {flex-wrap:wrap}
+.notepad-guide .pad-bar {overflow-wrap:anywhere}
+.notepad-guide .pad-bar output {color:inherit;min-width:0}
+[data-theme="Night"] .pad-head {background:#223554;border-color:#426085;color:#faf9ed}
+[data-theme="Night"] .pad-head label,[data-theme="Night"] .pad-head span {color:#faf9ed}
+[data-theme="Night"] .pad-head label::before {filter:brightness(3)}
+[data-theme="Night"] textarea {color:#faf9ed;background:#12243d;caret-color:#ffd676}
+[data-theme="Night"] .pad-bar {color:#d7e4fa;background:#1c3151;border-color:#426085}
+[data-theme="Night"] .pad-head button {color:#162d44;background:#cfe6ff;border-color:#cfe6ff}
+.output-specs .code {min-width:0;margin:6px 0}
+.notepad-guide .output-specs pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;padding:16px}
+.notepad-guide .output-specs .code>div {font-size:13px;padding-inline:16px}
+.capture-options {border:1px solid var(--line);border-radius:14px;background:#f4f7ee;padding:6px 20px}
+.capture-options>div {display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;justify-items:start}
+.capture-options>div+div {border-top:1px solid var(--line)}
+.capture-options .pad-choices {margin:14px 0}
+.notepad-guide .pad-choices,.notepad-guide .pad-tools {flex-wrap:wrap}
+.notepad-guide .pad-choices button {font-size:16px;padding:10px 16px}
 .pad-demo textarea:focus {outline:2px solid var(--green);outline-offset:-2px}
 .pad-demo :is(.button,.capture) {padding:7px 15px;font-size:15px}
 .pad-bar {

@@ -6,6 +6,7 @@
   const fields = {
     project: '项目名称',
     desc: '项目或功能目标',
+    styles: '颜色、形状等外观要求',
     features: '用于构建的功能',
     name: '功能或场景的名称',
     rules: '必需的行为和限制条件',
@@ -41,7 +42,7 @@
         const entry = document.createElement('div');
         const term = document.createElement('dt');
         const link = document.createElement('a');
-        link.href = 'spec.html#yaml-fields';
+        link.href = key === 'styles' ? 'spec.html#styles' : 'spec.html#yaml-fields';
         link.textContent = key;
         term.append(link);
         const definition = document.createElement('dd');

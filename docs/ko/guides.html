@@ -12,7 +12,9 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/common.js"></script>
 <script defer src="assets/tutorial.js"></script>
+<script defer src="../assets/photo-picker.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/photo-picker.css">
 <link rel="alternate" hreflang="en" href="../en/guides.html">
 <link rel="alternate" hreflang="ko" href="../ko/guides.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/guides.html">
@@ -54,7 +56,7 @@
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">outputs 폴더와 버전 관리</a>
-<a href="#compare">여러 버전 비교하기</a>
+<a href="#compare">AI가 만든 두 화면 비교하기</a>
 <a href="#existing">기존 프로젝트에 적용하기</a>
 <a href="#handoff">새 대화에서 이어서 개발하기</a>
 </div></details>
@@ -76,42 +78,57 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="focus essay">
-<div class="intro" id="compare"><h1>여러 버전 비교하기</h1>
-<p>사진을 여러 장 고르는 화면을 만든다고 해 봅시다. 사진을 크게 보여 주면서 선택 방식까지 바꿨더니 팀원들이 새 화면을 더 좋아합니다. 사진을 알아보기 쉬워져서일까요? 아니면 선택하기 편해져서일까요?</p></div>
-<section><h2>한 번에 한 가지씩 바꿔 봅니다</h2>
-<p>선택 방식부터 비교하려면 사진의 크기와 순서를 같게 맞춰야 합니다. <a href="installation.html#skills">Kimjang Skill</a>을 호출하고 다음처럼 요청해 보세요.</p>
-<div class="agent-prompt"><blockquote>브라우저에서 사진을 여러 장 고를 수 있는 화면을 두 가지로 만들어 줘. A에서는 체크박스를 눌러야 선택되고, B에서는 사진 어디를 눌러도 선택되게 해 줘. 한 번 더 누르면 선택이 풀리게 해 줘. 두 버전의 사진은 크기랑 순서를 똑같이 맞춰 줘.</blockquote></div>
-<p>두 화면에서 같은 사진 세 장을 고른 뒤 가운데 사진만 선택을 취소해 보세요. 원하는 사진을 얼마나 쉽게 고르는지, 다른 사진을 실수로 누르는 일이 있는지 비교합니다.</p>
-<p>이제 선택 방식을 하나로 고정하고 사진 크기만 바꿔 보세요. 비슷한 사진을 구별하기 쉬워지는 대신 한 화면에 몇 장이나 보이는지도 확인해 보세요.</p>
-<div id="selective-merge">
-<h3>Selective Merge</h3>
-<p>B의 사진을 키워 보니 한눈에 여러 장을 보려면 A의 작은 사진이 더 편했습니다. 반면 사진을 고를 때는 B처럼 아무 곳이나 누르는 게 좋았습니다. 두 버전에서 마음에 드는 부분만 골라 합쳐 봅시다.</p>
-<div class="agent-prompt"><blockquote>A의 작은 사진 배치에 B처럼 사진 어디를 눌러도 선택되는 방식을 합쳐 줘.</blockquote></div>
-<div class="capture-reply">
-<p><strong>새 버전 C</strong> A와 B는 그대로 두고, A의 배치와 B의 선택 방식을 한 화면에 담습니다.</p>
-<p><strong>함께 확인할 동작</strong> 작은 사진의 가장자리를 눌러도 그 사진만 선택되고, 다시 누르면 선택이 풀려야 합니다.</p>
+<div class="intro" id="compare"><h1>AI가 만든 두 화면 비교하기</h1>
+<p>사진 관리 앱에서 여러 장을 골라 공유하는 기능을 만들고 있습니다. 사진 모서리의 체크박스를 눌러야 할까요? 사진 어디를 눌러도 선택되면 더 편할까요?</p></div>
+<section><h2>선택 방식만 다르게 만들어 달라고 요청합니다</h2>
+<p>사진 크기까지 바꾸면 무엇 때문에 더 편해졌는지 알기 어렵습니다. <a href="installation.html#skills">Kimjang Skill</a>로 같은 사진을 같은 순서로 보여 주는 두 화면을 만들어 봅시다.</p>
+<div class="agent-prompt"><blockquote>사진을 여러 장 고르는 화면을 두 가지로 만들어 줘. 사진 크기와 순서는 똑같이 해 줘. A는 체크박스만, B는 사진 전체를 누를 수 있게 하고, 다시 누르면 선택이 풀리게 해 줘.</blockquote></div>
+<p>아래는 AI가 <code>outputs/</code>에 만든 두 화면입니다. 양쪽에서 사진을 세 장씩 고른 뒤 가운데 사진만 선택을 해제해 보세요.</p>
+<div class="picker-pair">
+<fieldset class="photo-picker">
+<legend>A · 체크박스만 클릭</legend>
+<div class="photo-strip">
+<div><input type="checkbox" aria-label="A · 1"></div>
+<div><input type="checkbox" aria-label="A · 2"></div>
+<div><input type="checkbox" aria-label="A · 3"></div>
 </div>
-<p>“A에 B의 선택 방식만 추가해 줘”라고 하면 A를 직접 수정합니다. 어느 쪽이든 이번 조합을 시험하는 동안에는 <code>project.yml</code>이 그대로입니다. 다음 버전에도 유지할 동작은 따로 알려 주세요.</p>
-<h4>Merge Preview</h4>
-<p>만약 A에서 사진을 누르면 미리보기가 열린다면 같은 클릭에 두 가지 동작이 겹칩니다. 이럴 때 AI는 먼저 어느 쪽을 원하는지 묻습니다. 직접 계획만 요청할 수도 있습니다.</p>
-<div class="agent-prompt"><blockquote>A의 미리보기와 B의 사진 선택을 함께 쓰고 싶어. 파일은 고치지 말고 어떤 방식으로 합칠 수 있을지 먼저 보여 줘.</blockquote></div>
-<p>예를 들어 클릭은 선택에 쓰고 미리보기 버튼을 따로 두는 안을 검토할 수 있습니다. 계획만 요청하면 AI는 새 버전을 만들거나 기존 앱을 수정하지 않습니다.</p>
+<div class="picker-status"><code>outputs/001-a/</code><span>선택한 사진 <output>0 / 3</output></span></div>
+</fieldset>
+<fieldset class="photo-picker">
+<legend>B · 사진 어디든 클릭</legend>
+<div class="photo-strip">
+<label><input type="checkbox" aria-label="B · 1"></label>
+<label><input type="checkbox" aria-label="B · 2"></label>
+<label><input type="checkbox" aria-label="B · 3"></label>
 </div>
-<h3>선택한 뒤에는 적용 범위를 알려 주세요</h3>
-<p>“B의 사진만 좀 키워 줘”는 그 버전만 개선하는 요청입니다. 반면 “앞으로도 사진 어디든 누르면 선택되게 해 줘”는 다음 구현에서도 지킬 규칙입니다. 두 작업을 <a href="concepts.html#workflow">Evolve와 Capture</a>로 구분합니다.</p>
-<h3 id="capture-review">Capture Review</h3>
-<p>이번에는 사진을 고르는 방식은 정했지만, 사진 크기는 조금 더 비교해 보고 싶다고 해 봅시다. 두 가지를 한 번에 요청해도 AI는 각각 어디까지 적용할지 구분합니다.</p>
+<div class="picker-status"><code>outputs/002-b/</code><span>선택한 사진 <output>0 / 3</output></span></div>
+</fieldset>
+</div>
+<p>두 화면 모두 첫 번째와 세 번째 사진만 선택된 상태로 남습니다. B에서는 작은 체크박스를 겨냥할 필요가 없습니다. 다만 사진을 크게 보려고 눌러도 선택됩니다.</p>
+<h3 id="capture-review">B의 선택 방식을 앞으로도 쓰려면 어떻게 할까요?</h3>
 <div class="agent-prompt"><blockquote>앞으로는 사진 어디를 눌러도 선택되게 해 줘. 사진을 키우는 건 B에서만 해 보자. 한 번에 몇 장까지 고를지는 나중에 정할게.</blockquote></div>
 <div class="capture-reply">
-<p><strong>명세에 반영</strong> 사진 어디를 눌러도 선택되도록 기록했습니다.</p>
-<p><strong>B에서만 적용</strong> 미리보기 사진을 키웠습니다.</p>
-<p><strong>미결</strong> 선택할 수 있는 사진 수는 아직 정하지 않았습니다.</p>
+<strong>Capture Review</strong>
+<p><strong>공통 명세</strong> 사진 어디를 눌러도 선택됩니다.</p>
+<p><strong>B의 명세와 앱</strong> B에서만 미리보기 사진을 키웠습니다.</p>
+<p><strong>보류</strong> 선택할 수 있는 장수는 정하지 않았습니다.</p>
 </div>
-<p>AI는 요청과 실제 변경 내용을 대조합니다. 적용 범위가 섞여 있거나 판단이 필요할 때만 이렇게 짧게 정리합니다. 이미 정한 내용은 다시 묻지 않습니다.</p></section>
+</section>
+<section id="selective-merge">
+<h2>Selective Merge</h2>
+<p>B에서 사진을 키워 보니 한 화면에 너무 적게 보입니다. A의 작은 사진과 B의 선택 방식을 합쳐 새 화면을 만들어 봅시다.</p>
+<div class="agent-prompt"><blockquote>A의 작은 사진 배치에 B처럼 사진 어디를 눌러도 선택되는 방식을 합쳐 줘.</blockquote></div>
+<div class="capture-reply">
+<p><strong>결과</strong> AI는 A와 B를 보존하고 <code>outputs/</code>에 C를 만듭니다. C의 <code>project.yml</code>에 두 선택을 함께 기록합니다.</p>
+<p><strong>확인</strong> C에서 작은 사진의 가장자리를 두 번 눌러 보세요. 그 사진만 선택됐다가 다시 해제되어야 합니다.</p>
+</div>
+<h3>Merge Preview</h3>
+<div class="agent-prompt"><blockquote>사진을 누르면 선택되는데, 미리보기 기능도 넣고 싶어. 파일은 수정하지 말고 두 기능을 어떻게 함께 쓸지 제안해 줘.</blockquote></div>
+<p>예를 들어 사진을 누르면 선택하고 별도 버튼으로 미리보기를 열 수 있습니다. 계획만 요청했으므로 파일은 바뀌지 않습니다.</p>
+</section>
 <section id="checkpoint"><h2>Capture Checkpoint</h2>
-<p>몇 가지 시안을 비교한 뒤 한 버전을 골라 본격적으로 개발하려는 시점에는 무엇을 공통으로 남길지 애매할 수 있습니다. 이때 AI가 다음 작업에 영향을 줄 선택만 짧게 확인합니다.</p>
-<div class="capture-reply"><p>“이번에 고른 버전은 Godot으로 만들었습니다. 앞으로 새 버전을 만들 때도 Godot을 쓸까요, 이번 버전에서만 쓸까요?”</p></div>
-<p>이미 결정한 내용은 다시 묻지 않습니다. 보류한 질문은 상황이 달라질 때까지 미뤄 둡니다. 수정 횟수나 Level이 바뀌었다는 이유만으로 묻지 않습니다.</p>
+<p>“B가 좋아”라고만 하면 선택 방식과 사진 크기 중 무엇을 유지할지 알 수 없습니다. 그럴 때 AI가 적용 범위를 확인합니다.</p>
+<div class="capture-reply"><p>“사진 어디를 눌러도 선택되는 동작만 유지할까요? 큰 사진도 앞으로 계속 쓸까요?”</p></div>
 <h3 id="task-report">Task Report</h3>
 <p>긴 작업이 끝나면 대화에서 처음 요청한 일과 실제 결과를 함께 확인할 수 있습니다. AI는 명세에 반영한 내용과 이번에만 시도한 동작, 검증 결과를 구분하고 남은 일에는 필수·권장·선택을 표시합니다.</p>
 <div class="capture-reply">
@@ -121,7 +138,7 @@
 </div>
 <h3 id="decision-review">Decision Review</h3>
 <p>작업을 진행하려면 꼭 필요한 결정은 먼저 묻습니다. 나중에 정해도 되는 사항은 마지막에 모아 선택지별 장단점과 추천 이유를 보여 줍니다. 답한 내용만 반영합니다.</p>
-<div class="capture-reply"><p>예를 들어 1번이 게임 엔진, 2번이 조작 방식에 관한 질문이라면 이렇게 답할 수 있습니다. “1-A, 2-B. 엔진은 이번에만 쓰고 조작 방식은 앞으로도 유지해 줘.”</p></div>
+<div class="capture-reply"><p>“1번은 사진 전체를 눌러 선택하는 방식으로 정하자. 2번 사진 크기는 더 써 보고 정할게.” 이렇게 일부만 답해도 됩니다.</p></div>
 </section>
 <section id="existing"><h2>기존 프로젝트에 적용하기</h2>
 <p>이미 쓰고 있는 사진 관리 앱의 선택 화면을 새로 만들려고 합니다. 새 화면에서도 지금처럼 동작해야 하는 부분은 무엇일까요?</p>

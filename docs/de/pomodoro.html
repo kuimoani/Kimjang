@@ -58,7 +58,7 @@
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">Versionen in outputs/</a>
-<a href="guides.html#compare">Versionen vergleichen</a>
+<a href="guides.html#compare">Zwei von der KI erstellte Ansichten vergleichen</a>
 <a href="guides.html#existing">In bestehenden Projekten</a>
 <a href="guides.html#handoff">Im neuen Chat fortfahren</a>
 </div></details>
@@ -92,21 +92,28 @@
 <div class="tag">01　Generate</div>
 <h2>Ein Timer, zwei Designs</h2>
 <div class="agent-prompt"><blockquote>Erstelle einen Pomodoro-Timer für den Browser. Die Fokuszeit beträgt 25 Minuten. Für Pausen probieren wir erst mal 5 Minuten aus. Zeig die Restzeit in zwei Versionen an, in Orbit als Ring und in Bar als Balken. Beim Zurücksetzen soll wieder die volle Fokuszeit erscheinen.</blockquote></div>
+<p>In der Datei <code>project.yml</code> im Projektstamm stehen die Regeln für beide Timer. Die Fokuszeit beträgt 25 Minuten. Nach dem Zurücksetzen zeigen beide wieder 25 Minuten an.</p>
+<div class="code"><div>project.yml</div><pre id="initial-root" data-yaml>project: Pomodoro Timer
+desc: Alternate focus sessions and breaks in a browser.
+features:
+  - name: Focus
+    rules:
+      - A new focus session lasts 25 minutes.
+      - Reset restores the full focus duration.
+    examples:
+      - input: Reset
+        expected: "25:00"</pre></div>
 <h3 id="timer-styles">Wie soll die Restzeit aussehen?</h3>
-<p>Beide Timer starten bei 25 Minuten und zählen gleich schnell herunter. Vergleichen Sie in der jeweiligen <code>project.yml</code> den Abschnitt <a href="spec.html#styles"><code>styles</code></a>. Er legt fest, wie die Restzeit dargestellt wird.</p>
+<p>Die Datei <code>project.yml</code> jedes Outputs enthält neben den gemeinsamen Regeln auch die verwendeten Technologien, die versuchsweise auf 5 Minuten festgelegte Pause und das Design der jeweiligen Version. Unten siehst du beide Dateien vollständig. Das optionale Feld <a href="spec.html#styles"><code>styles</code></a> brauchst du nur, wenn du das Design vorgeben möchtest.</p>
 <div class="pomo-clock pomo-preview" id="Prototype" data-minutes="25">
 <div class="pomo-pair">
 <div class="pomo-preview-card">
 <strong>Orbit</strong>
 <div class="pomo-dial"><span data-phase>Fokus</span><span role="timer">25:00</span></div>
-<div class="code"><div>outputs/001-orbit/project.yml</div><pre>styles:
-  - Die Restzeit als orangen Ring anzeigen.</pre></div>
 </div>
 <div class="pomo-preview-card pomo-bar">
 <strong>Bar</strong>
 <div class="pomo-dial"><span data-phase>Fokus</span><span role="timer">25:00</span></div>
-<div class="code"><div>outputs/002-bar/project.yml</div><pre>styles:
-  - Die Restzeit als grünen horizontalen Balken anzeigen.</pre></div>
 </div>
 </div>
 <div class="pomo-buttons">
@@ -116,14 +123,50 @@
 </div>
 <button data-skip data-rest="Erholung" data-focus="Fokus">Erholung</button>
 </div>
-<p>Nach 10 Minuten bleiben bei beiden Timern 15 Minuten übrig. Prüfen Sie, ob Ring und Balken zu 60 % gefüllt sind. Wechseln Sie zur Pause und setzen Sie den Timer zurück. Beide zeigen wieder 25 Minuten an. Die fünfminütige Pause wird noch erprobt und steht daher nicht in der gemeinsamen Spezifikation.</p>
+<p>Klicke auf „Stand nach 10 Minuten“. Beide Timer zeigen dann noch 15 Minuten an. Prüfe, ob Ring und Balken jeweils zu 60 % gefüllt sind.</p>
+<div class="pomo-pair pomo-specs">
+<div class="code"><div>outputs/001-orbit/project.yml</div><pre id="initial-orbit">project: Pomodoro Timer
+desc: Alternate focus sessions and breaks in a browser.
+features:
+  - name: Focus
+    rules:
+      - A new focus session lasts 25 minutes.
+      - Reset restores the full focus duration.
+    examples:
+      - input: Reset
+        expected: "25:00"
+  - name: Break
+    rules:
+      - A break lasts 5 minutes.
+stack: [HTML, CSS, JavaScript]
+styles:
+  - Show time left as an orange ring.</pre></div>
+<div class="code"><div>outputs/002-bar/project.yml</div><pre id="initial-bar">project: Pomodoro Timer
+desc: Alternate focus sessions and breaks in a browser.
+features:
+  - name: Focus
+    rules:
+      - A new focus session lasts 25 minutes.
+      - Reset restores the full focus duration.
+    examples:
+      - input: Reset
+        expected: "25:00"
+  - name: Break
+    rules:
+      - A break lasts 5 minutes.
+stack: [HTML, CSS, JavaScript]
+styles:
+  - Show time left as a green horizontal bar.</pre></div>
+</div>
+<p>Eine Datei mit nur <code>styles</code> besteht die Formprüfung. Sie legt aber weder die Dauer noch das Verhalten beim Zurücksetzen fest.</p>
 </section>
 <section id="evolve">
 <div class="tag">02　Capture · Evolve</div>
 <h2>Verlängere die Fokuszeit in einer Version</h2>
 <div class="agent-prompt"><blockquote>Kaum bin ich konzentriert, beginnt schon die Pause. Ab jetzt sollen Fokuszeiten 50 Minuten dauern. Ändere vorerst nur Orbit.</blockquote></div>
-<p>Die KI hält die Änderung in der <code>project.yml</code> im Projektstamm fest und ändert nur Orbit. Wenn du Bar wieder öffnest, wechselt der Timer nicht automatisch auf 50 Minuten.</p>
-<div class="code"><div>project.yml<button data-copy>Kopieren</button></div><pre id="base">project: Pomodoro Timer
+<p>In der gemeinsamen Spezifikation im Projektstamm und in Orbit beträgt die Fokuszeit jetzt 50 Minuten. Ring und Balken gehören zum Design der jeweiligen Version. Deshalb bleibt <code>styles</code> in jedem Output unverändert. Bei Bar stehen in der Spezifikation und in der App noch 25 Minuten.</p>
+<div class="pomo-pair pomo-specs">
+<div class="code"><div>project.yml</div><pre id="updated-root">project: Pomodoro Timer
 desc: Alternate focus sessions and breaks in a browser.
 features:
   - name: Focus
@@ -133,17 +176,34 @@ features:
     examples:
       - input: Reset
         expected: "50:00"</pre></div>
+<div class="code"><div>outputs/001-orbit/project.yml</div><pre id="updated-orbit">project: Pomodoro Timer
+desc: Alternate focus sessions and breaks in a browser.
+features:
+  - name: Focus
+    rules:
+      - A new focus session lasts 50 minutes.
+      - Reset restores the full focus duration.
+    examples:
+      - input: Reset
+        expected: "50:00"
+  - name: Break
+    rules:
+      - A break lasts 5 minutes.
+stack: [HTML, CSS, JavaScript]
+styles:
+  - Show time left as an orange ring.</pre></div>
+</div>
 </section>
 <section id="compare">
 <div class="tag">03　Spec Diff</div>
 <h2>Wie findest du in einem neuen Chat den letzten Stand heraus?</h2>
 <p>Öffne im selben Projekt einen neuen Chat. Bitte die KI, beide Versionen zu prüfen, bevor sie Dateien bearbeitet.</p>
 <div class="agent-prompt"><blockquote>Vergleiche die Spezifikationen von Orbit und Bar mit der gemeinsamen Spezifikation. Prüfe die Zeit nach dem Zurücksetzen. Ändere noch nichts.</blockquote></div>
-<p>Vor der Änderung haben wir die Fokuszeiten in den Spezifikationen verglichen und beide Timer zurückgesetzt.</p>
+<p>Wir haben beide Timer zurückgesetzt und die Ergebnisse mit den Spezifikationen verglichen. Sieh dir in der Tabelle die Fokuszeit und die Darstellung beider Timer an.</p>
 <table class="pomo-diff">
-<thead><tr><th>Output</th><th>Output / project.yml</th><th>Root / project.yml</th><th>Nach dem Zurücksetzen</th></tr></thead>
-<tbody><tr><th>Orbit</th><td>50:00</td><td>50:00</td><td>50:00</td></tr>
-<tr><th>Bar</th><td>25:00</td><td>50:00</td><td><b>25:00</b></td></tr></tbody>
+<thead><tr><th>Output</th><th>Output / project.yml</th><th>Root / project.yml</th><th>Nach dem Zurücksetzen</th><th>Darstellung</th></tr></thead>
+<tbody><tr><th>Orbit</th><td>50:00</td><td>50:00</td><td>50:00</td><td>Oranger Ring</td></tr>
+<tr><th>Bar</th><td>25:00</td><td>50:00</td><td><b>25:00</b></td><td>Grüner Balken</td></tr></tbody>
 </table>
 <p>Bei Orbit zeigen Spezifikation und App 50 Minuten, bei Bar jeweils 25. Die Abweichung allein belegt keinen Fehler.</p>
 </section>
@@ -175,17 +235,46 @@ features:
 </div>
 
 
-<div class="code"><div>outputs/002-bar/project.yml · Focus</div><pre id="bar-spec" aria-live="polite">rules:
-  - A new focus session lasts 25 minutes.
-  - Reset restores the full focus duration.
-examples:
-  - input: Reset
-    expected: "25:00"</pre></div>
+<p>Hier siehst du die vollständigen aktuellen Spezifikationen beider Outputs. Wenn du oben eine Dauer auswählst, ändern sich nur die Fokuszeit, die Regel fürs Zurücksetzen und das erwartete Ergebnis von Bar. Bei beiden Timern bleibt <code>styles</code> unverändert.</p>
+<div class="pomo-pair pomo-specs">
+<div class="code"><div>outputs/001-orbit/project.yml</div><pre id="orbit-spec">project: Pomodoro Timer
+desc: Alternate focus sessions and breaks in a browser.
+features:
+  - name: Focus
+    rules:
+      - A new focus session lasts 50 minutes.
+      - Reset restores the full focus duration.
+    examples:
+      - input: Reset
+        expected: "50:00"
+  - name: Break
+    rules:
+      - A break lasts 5 minutes.
+stack: [HTML, CSS, JavaScript]
+styles:
+  - Show time left as an orange ring.</pre></div>
+<div class="code"><div>outputs/002-bar/project.yml</div><pre id="bar-spec" aria-live="polite">project: Pomodoro Timer
+desc: Alternate focus sessions and breaks in a browser.
+features:
+  - name: Focus
+    rules:
+      - A new focus session lasts 25 minutes.
+      - Reset restores the full focus duration.
+    examples:
+      - input: Reset
+        expected: "25:00"
+  - name: Break
+    rules:
+      - A break lasts 5 minutes.
+stack: [HTML, CSS, JavaScript]
+styles:
+  - Show time left as a green horizontal bar.</pre></div>
+</div>
 <dl class="recap">
 <div><dt>Erste Anfrage</dt><dd>Erstelle einen Pomodoro-Timer für den Browser. Die Fokuszeit beträgt 25 Minuten. Für Pausen probieren wir erst mal 5 Minuten aus. Zeig die Restzeit in zwei Versionen an, in Orbit als Ring und in Bar als Balken. Beim Zurücksetzen soll wieder die volle Fokuszeit erscheinen.</dd></div>
 <div><dt>Ergebnis</dt><dd><span id="timer-now" data-25="Nach dem Zurücksetzen startet Bar sofort mit den ursprünglichen 25 Minuten." data-50="Nach dem Zurücksetzen startet Bar sofort mit den aktuellen 50 Minuten.">Vor der Änderung zeigt Orbit nach dem Zurücksetzen 50 Minuten und Bar 25.</span> Orbit und die gemeinsame Spezifikation bleiben bei 50 Minuten.</dd></div>
 </dl>
-<p class="takeaway">Wähle eine Dauer für Bar. Oben ändern sich Fokuszeit, Rücksetzregel und erwartetes Ergebnis gemeinsam. Über andere Versionen entscheidest du separat.</p>
+<p class="takeaway">Wenn du die Dauer änderst, bleibt das Design erhalten. Gib beim nächsten Mal einfach an, an welchem Output du weiterarbeiten möchtest.</p>
 </section>
 </article>
 <!-- pager -->

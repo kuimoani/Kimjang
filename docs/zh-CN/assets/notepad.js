@@ -38,7 +38,9 @@ function runCase(policy, before = meeting, after = changed) {
   return {initial, edited, stored, reopened: pad.text};
 }
 
-function configure(policy) {
+const designs = {Paper: '在淡黄色纸面上画横线，使用深色文字。', Night: '使用深蓝色背景和浅色文字，不画横线。'};
+
+function configure(policy, design = 'Paper', local = false) {
   const options = {
     manual: {
       request: '只有我点击保存按钮才保存。没点保存就关闭再打开时，显示上次保存的内容。',
@@ -58,20 +60,23 @@ function configure(policy) {
   const {request, rule, expected} = options[policy];
   const yaml = [
     'project: Notepad',
+    ...(local ? ['stack: [HTML, CSS, JavaScript]'] : []),
+    'styles:',
+    '  - ' + designs[design],
     'features:',
     '  - name: Save',
     '    rules:',
     '      - '+'重新打开记事本后，就可以看到保存下来的笔记了。',
   ];
-  if (rule) yaml.push(
-    '      - ' + rule,
+  if (rule) yaml.push('      - ' + rule);
+  if (rule && !local) yaml.push(
     '    cases:',
     '      - name: '+'修改会议时间后重新打开',
     '        given: '+'已保存“{note}”。'.replace('{note}',meeting),
     '        when: '+'改为“{note}”，不点击保存就重新打开。'.replace('{note}',changed),
     '        then: '+'显示“{note}”。'.replace('{note}',expected),
   );
-  return {request: request + ' ' + '只改 project.yml，保留 A 和 B 的代码。', expected, yaml: yaml.join('\n')};
+  return {request: ['以后就用 {design} 的设计。'.replace('{design}',design), request, '两个应用都别动，只改共用规格。'].join(' '), expected, yaml: yaml.join('\n')};
 }
 
 function verify(policy) {
@@ -91,52 +96,20 @@ if (typeof module !== 'undefined') module.exports = {Notepad, runCase, configure
 if (typeof document !== 'undefined') {
   const find = selector => document.querySelector(selector);
 
-  function setupPad(root, policy) {
+  const previews = [...document.querySelectorAll('#designs .pad-demo')].map(root => {
     const input = root.querySelector('textarea');
-    const status = root.querySelector('output');
-    const pad = new Notepad(policy);
-
-    function edit(text) {
-      pad.edit(text);
-      input.value = pad.text;
-      if (policy === 'temporary') {
-        status.textContent = text ? '您的更改尚未被保存。' : '还没有输入内容。';
-      } else {
-        status.textContent = pad.text === pad.saved ? '与保存的笔记相匹配。' : '有未保存的修改。';
-      }
+    const pad = new Notepad('manual', meeting);
+    function render() {
+      if (input.value !== pad.text) input.value = pad.text;
+      root.querySelector('output').textContent = '已保存　' + (pad.saved || '（空）');
     }
-    input.addEventListener('input', () => edit(input.value));
-    root.querySelector('[data-reopen]').onclick = () => {
-      const previous = pad.text;
-      pad.reopen();
-      input.value = pad.text;
-      if (policy === 'temporary') {
-        status.textContent = previous ? '这个版本还不能保存，所以笔记消失了。' : '请先输入会议时间。';
-      } else if (previous !== pad.text) {
-        status.textContent = pad.text ? '打开了最后保存的笔记。' : '还没有保存的内容。重置后请先保存。';
-      } else {
-        status.textContent = pad.text ? '您保存的笔记仍然保存在这里。' : '已打开空白记事本。';
-      }
-    };
-    if (policy === 'temporary') {
-      find('#sample-note').onclick = () => edit(meeting);
-      edit('');
-    } else {
-      root.querySelector('[data-save]').onclick = () => {
-        pad.save();
-        status.textContent = pad.saved ? '笔记已保存。' : '已保存空白便签。';
-      };
-      const reset = () => {
-        pad.saved = '';
-        edit(meeting);
-      };
-      root.querySelector('[data-reset]').onclick = reset;
-      reset();
-    }
-  }
-
-  setupPad(find('#first-note'), 'temporary');
-  setupPad(find('#saved-note'), 'manual');
+    root.querySelector('[data-save]').onclick = () => { pad.save(); render(); };
+    input.addEventListener('input', () => {
+      for (const preview of previews) { preview.pad.edit(input.value); preview.render(); }
+    });
+    render();
+    return {pad, render};
+  });
 
   const manualInput = find('#manual-text');
   const autoInput = find('#auto-text');
@@ -161,8 +134,8 @@ if (typeof document !== 'undefined') {
     manual.edit(text);
     auto.edit(text);
     renderPair(manual.saved === auto.saved
-      ? '兩個版本都保存了相同的文本。'
-      : 'The text looks the same, but the saved notes are different. Open both of them again.');
+      ? '两个版本保存的内容相同。'
+      : '两边显示的文字相同，但上次保存的内容不同。试着重新打开两个记事本。');
   }
 
   for (const input of [manualInput, autoInput]) {
@@ -184,8 +157,27 @@ if (typeof document !== 'undefined') {
   resetPair();
 
   const choices = document.querySelectorAll('[data-policy]');
+  let design = 'Paper';
+  let selectedPolicy = 'auto';
+
+  function selectDesign(name) {
+    design = name;
+    for (const button of document.querySelectorAll('[data-design]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.design === name));
+    }
+    find('#pair-notes').dataset.theme = design;
+    find('#compare-request').textContent = '用 {design} 的设计再做一个能自动保存的记事本。每次修改笔记都要自动保存。原来手动保存的记事本别动。'.replace('{design}', design);
+    find('#manual-path').textContent = design === 'Paper'
+      ? 'outputs/001-paper/project.yml' : 'outputs/002-night/project.yml';
+    for (const mode of ['manual', 'auto']) {
+      find('#' + mode + '-spec').textContent = configure(mode, design, true).yaml;
+    }
+    capture(selectedPolicy);
+  }
+
   function capture(policy) {
-    const {request, expected, yaml} = configure(policy);
+    selectedPolicy = policy;
+    const {request, expected, yaml} = configure(policy, design);
     for (const button of choices) {
       button.setAttribute('aria-pressed', String(button.dataset.policy === policy));
     }
@@ -193,7 +185,7 @@ if (typeof document !== 'undefined') {
     find('#chosen').textContent = yaml;
     const rows = find('#test-rows');
     rows.replaceChildren();
-    for (const [label, target, a, b] of verify(policy)) {
+    for (const [label, target, a, b] of verify(policy).slice(-1)) {
       const row = rows.insertRow();
       const heading = document.createElement('th');
       heading.scope = 'row';
@@ -213,10 +205,13 @@ if (typeof document !== 'undefined') {
       }
     }
     find('#note-verdict').textContent = expected === null
-      ? '还没确定何时保存。最后两项只显示实际结果。'
-      : '按照选定的规则，重新打开时应显示“{note}”。请对比 A 和 B 的最后一行。'.replace('{note}',expected);
+      ? '在确定保存方式之前，我们只比较两个版本的结果。'
+      : '按照你当前选择的规则，重新打开时应该显示“{note}”。'.replace('{note}',expected);
   }
 
   for (const button of choices) button.onclick = () => capture(button.dataset.policy);
-  capture('auto');
+  for (const button of document.querySelectorAll('[data-design]')) {
+    button.onclick = () => selectDesign(button.dataset.design);
+  }
+  selectDesign(design);
 }

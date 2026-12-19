@@ -12,7 +12,9 @@
 <link rel="stylesheet" href="assets/tutorial.css">
 <script defer src="assets/common.js"></script>
 <script defer src="assets/tutorial.js"></script>
+<script defer src="assets/photo-picker.js"></script>
 <link rel="stylesheet" href="assets/documentation.css">
+<link rel="stylesheet" href="assets/photo-picker.css">
 </head>
 <body>
 <a href="#article" class="skip">{{nav17}}</a>
@@ -27,36 +29,51 @@
 <p>{{guides04}}</p>
 <div class="agent-prompt"><blockquote>{{guides05}}</blockquote></div>
 <p>{{guides06}}</p>
-<p>{{guides07}}</p>
-<div id="selective-merge">
-<h3>Selective Merge</h3>
+<div class="picker-pair">
+<fieldset class="photo-picker">
+<legend>A · {{guideBox}}</legend>
+<div class="photo-strip">
+<div><input type="checkbox" aria-label="A · 1"></div>
+<div><input type="checkbox" aria-label="A · 2"></div>
+<div><input type="checkbox" aria-label="A · 3"></div>
+</div>
+<div class="picker-status"><code>outputs/001-a/</code><span>{{guideSelected}} <output>0 / 3</output></span></div>
+</fieldset>
+<fieldset class="photo-picker">
+<legend>B · {{guidePhoto}}</legend>
+<div class="photo-strip">
+<label><input type="checkbox" aria-label="B · 1"></label>
+<label><input type="checkbox" aria-label="B · 2"></label>
+<label><input type="checkbox" aria-label="B · 3"></label>
+</div>
+<div class="picker-status"><code>outputs/002-b/</code><span>{{guideSelected}} <output>0 / 3</output></span></div>
+</fieldset>
+</div>
+<p>{{guideResult}}</p>
+<h3 id="capture-review">{{guides08}}</h3>
+<div class="agent-prompt"><blockquote>{{captureRequest}}</blockquote></div>
+<div class="capture-reply">
+<strong>Capture Review</strong>
+<p>{{captureSaved}}</p>
+<p>{{captureTrial}}</p>
+<p>{{captureOpen}}</p>
+</div>
+</section>
+<section id="selective-merge">
+<h2>Selective Merge</h2>
 <p>{{mergeIntro}}</p>
 <div class="agent-prompt"><blockquote>{{mergeRequest}}</blockquote></div>
 <div class="capture-reply">
 <p>{{mergeOutcome}}</p>
 <p>{{mergeCheck}}</p>
 </div>
-<p>{{mergeTarget}}</p>
-<h4>Merge Preview</h4>
-<p>{{mergeReason}}</p>
+<h3>Merge Preview</h3>
 <div class="agent-prompt"><blockquote>{{mergePlan}}</blockquote></div>
 <p>{{mergeReply}}</p>
-</div>
-<h3>{{guides08}}</h3>
-<p>{{guides09}}</p>
-<h3 id="capture-review">Capture Review</h3>
-<p>{{captureScope}}</p>
-<div class="agent-prompt"><blockquote>{{captureRequest}}</blockquote></div>
-<div class="capture-reply">
-<p>{{captureSaved}}</p>
-<p>{{captureTrial}}</p>
-<p>{{captureOpen}}</p>
-</div>
-<p>{{captureQuiet}}</p></section>
+</section>
 <section id="checkpoint"><h2>Capture Checkpoint</h2>
 <p>{{checkpointIntro}}</p>
 <div class="capture-reply"><p>{{checkpointQuestion}}</p></div>
-<p>{{checkpointQuiet}}</p>
 <h3 id="task-report">Task Report</h3>
 <p>{{reportSummary}}</p>
 <div class="capture-reply">

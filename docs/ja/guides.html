@@ -12,7 +12,9 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/common.js"></script>
 <script defer src="assets/tutorial.js"></script>
+<script defer src="../assets/photo-picker.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/photo-picker.css">
 <link rel="alternate" hreflang="en" href="../en/guides.html">
 <link rel="alternate" hreflang="ko" href="../ko/guides.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/guides.html">
@@ -54,7 +56,7 @@
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">outputs/ でのバージョン管理</a>
-<a href="#compare">バージョンを比較する</a>
+<a href="#compare">AI が作った2つの画面を比べる</a>
 <a href="#existing">既存のプロジェクトに導入する</a>
 <a href="#handoff">新しいチャットで作業を続ける</a>
 </div></details>
@@ -76,42 +78,57 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="focus essay">
-<div class="intro" id="compare"><h1>バージョンを比較する</h1>
-<p>写真選択機能を想像してみましょう。サムネイルを拡大したり、選択方法を変更したりすることができます。チームのメンバーはこの新しい画面が気に入っています。写真を認識しやすくなったか、それとも選択しやすくなったかどうかはわかりません。</p></div>
-<section><h2>一度に一つの変更を行ってください。</h2>
-<p>選択方法を比較するために、写真のサイズや順序を同じに保ってください。そして、「<a href="installation.html#skills">Kimjang Skill</a>」を呼び出してみてください。</p>
-<div class="agent-prompt"><blockquote>2つのブラウザ用の写真選択ツールを作成してください。複数選択が可能なものです。Aでは、チェックボックスを使って写真を選択します。Bでは、写真の任意の場所をクリックすると、その写真が選択されます。再度クリックすると、選択を解除できます。写真のサイズや順序は同じにしてください。</blockquote></div>
-<p>両方の画面で同じ3枚を選び、真ん中の1枚だけ選択を解除します。目当ての写真を選びやすいか、ほかの写真を誤って押さないか比べます。</p>
-<p>今回は、選択方法を維持しつつ、サムネイルのサイズだけを変更します。これで、似ている写真をより簡単に区別できますか？1画面に収まる写真の数はいくつですか？</p>
-<div id="selective-merge">
-<h3>Selective Merge</h3>
-<p>B の写真を大きくしてみると、一覧には A の小さな写真が便利でした。一方、選ぶときは写真のどこでも押せる B が快適です。気に入った部分を組み合わせましょう。</p>
-<div class="agent-prompt"><blockquote>A のコンパクトな配置と、写真のどこを押しても選択できる B の操作を組み合わせて。</blockquote></div>
-<div class="capture-reply">
-<p><strong>新しいバージョン C</strong> A と B はそのまま残し、C に A の配置と B の選択方法を取り入れます。</p>
-<p><strong>組み合わせて確認</strong> 小さな写真の端を押すと、その写真だけが選択され、もう一度押すと解除されることを確認します。</p>
+<div class="intro" id="compare"><h1>AI が作った2つの画面を比べる</h1>
+<p>写真管理アプリで、複数の写真を選んで共有できる機能を開発しています。写真の隅にあるチェックボックスを押して選ぶのがよいでしょうか？ それとも、写真のどこを押しても選べるほうが便利でしょうか？</p></div>
+<section><h2>選び方だけが違う画面を作ってもらいましょう</h2>
+<p>写真のサイズまで変えると、何が使いやすさにつながったのか分かりにくくなります。<a href="installation.html#skills">Kimjang Skill</a> を使って、同じ写真を同じ順番で表示する画面を2つ作ってみましょう。</p>
+<div class="agent-prompt"><blockquote>写真を複数選べる画面を2通り作って。写真のサイズと並び順は同じにしてね。A はチェックボックスを押したときだけ、B は写真のどこを押しても選べるようにして。どちらも、もう一度押したら選択を解除して。</blockquote></div>
+<p>AI が <code>outputs/</code> に作った2つの画面を下で比べてみましょう。どちらの画面でも写真を3枚選んでから、真ん中の1枚だけ選択を解除してみてください。</p>
+<div class="picker-pair">
+<fieldset class="photo-picker">
+<legend>A · チェックボックスのみクリック</legend>
+<div class="photo-strip">
+<div><input type="checkbox" aria-label="A · 1"></div>
+<div><input type="checkbox" aria-label="A · 2"></div>
+<div><input type="checkbox" aria-label="A · 3"></div>
 </div>
-<p>「A に B の選択方法だけ追加して」と頼むと、A を直接変更します。どちらも試すだけなら <code>project.yml</code> は変わりません。次のバージョンにも残したい動作は別途伝えます。</p>
-<h4>Merge Preview</h4>
-<p>もし A で写真を押すとプレビューが開くなら、同じ操作に二つの役割が重なります。AI は先に希望を確認します。計画だけを頼むこともできます。</p>
-<div class="agent-prompt"><blockquote>A のプレビューと B の写真選択を一緒に使いたい。ファイルを変えずに、まず組み合わせ方を見せて。</blockquote></div>
-<p>例えば、クリックは選択に使い、プレビュー用のボタンを別に設ける案があります。計画だけを依頼した場合、新しいバージョンの作成や既存アプリの変更は行いません。</p>
+<div class="picker-status"><code>outputs/001-a/</code><span>選択した写真 <output>0 / 3</output></span></div>
+</fieldset>
+<fieldset class="photo-picker">
+<legend>B · 写真のどこでもクリック可</legend>
+<div class="photo-strip">
+<label><input type="checkbox" aria-label="B · 1"></label>
+<label><input type="checkbox" aria-label="B · 2"></label>
+<label><input type="checkbox" aria-label="B · 3"></label>
 </div>
-<h3>その決定がどこに適用されるかを、エージェントに伝えてください。</h3>
-<p>「B の写真を大きくして」は一つの実装に対する変更です。「今後は写真のどこをクリックしても選択できるようにして」は、次の実装にも適用するルールです。Kimjang では、それぞれを <a href="concepts.html#workflow">Evolve と Capture</a> と呼びます。</p>
-<h3 id="capture-review">Capture Review</h3>
-<p>写真の選び方は決まったものの、プレビューの大きさはもう少し比べてみたいとします。どちらも一度に AI に伝えられます。</p>
+<div class="picker-status"><code>outputs/002-b/</code><span>選択した写真 <output>0 / 3</output></span></div>
+</fieldset>
+</div>
+<p>どちらの画面でも、1枚目と3枚目の写真が選択されたままです。B では小さなチェックボックスを狙う必要はありません。ただし、写真を大きく見ようと思って押したときも選択されます。</p>
+<h3 id="capture-review">今後も B の選び方を使うにはどうすればよいでしょうか？</h3>
 <div class="agent-prompt"><blockquote>これからは写真のどこを押しても選択できるようにして。プレビューを大きくするのは B だけで試そう。一度に何枚まで選べるかは後で決めるよ。</blockquote></div>
 <div class="capture-reply">
-<p><strong>仕様に反映</strong> 写真のどこを押しても選択できると記載しました。</p>
-<p><strong>B のみ</strong> プレビューを大きくしました。</p>
-<p><strong>未決定</strong> 一度に選べる枚数の上限はまだ決めていません。</p>
+<strong>Capture Review</strong>
+<p><strong>共通仕様</strong> 写真のどこを押しても選択できます。</p>
+<p><strong>B の仕様とアプリ</strong> B だけプレビュー画像を大きくしました。</p>
+<p><strong>保留</strong> 一度に何枚まで選べるかはまだ決めていません。</p>
 </div>
-<p>AI は依頼と実際の変更を照らし合わせます。適用範囲が異なる変更が混在するときや、判断が必要なときだけ、このように短くまとめます。決まったことを再度尋ねることはありません。</p></section>
+</section>
+<section id="selective-merge">
+<h2>Selective Merge</h2>
+<p>B で写真を大きくしてみると、1画面に表示できる枚数が少なすぎました。A の小さな写真と B の選び方を組み合わせて、新しい画面を作ってみましょう。</p>
+<div class="agent-prompt"><blockquote>A のコンパクトな配置と、写真のどこを押しても選択できる B の操作を組み合わせて。</blockquote></div>
+<div class="capture-reply">
+<p><strong>結果</strong> AI は A と B を残したまま、<code>outputs/</code> に C を作ります。C の <code>project.yml</code> に、選んだ写真のサイズと選択方法を記録します。</p>
+<p><strong>確認</strong> C で小さな写真の端を2回押してみてください。1回目でその写真だけが選択され、2回目で選択が解除されるはずです。</p>
+</div>
+<h3>Merge Preview</h3>
+<div class="agent-prompt"><blockquote>今は写真を押すと選択されるけど、プレビュー機能も追加したい。ファイルは変更せずに、両方の機能を使えるようにする方法を提案して。</blockquote></div>
+<p>例えば、写真を押すと選択でき、別のボタンでプレビューを開けるようにする方法があります。今回は提案だけを依頼したので、ファイルは変更されません。</p>
+</section>
 <section id="checkpoint"><h2>Capture Checkpoint</h2>
-<p>いくつかの案を比べて1つを選び、本格的な開発に移るとき、どこまでを共通の仕様に残すか迷うことがあります。そんなときは、AI が次の作業に影響する選択だけを簡潔に確認します。</p>
-<div class="capture-reply"><p>「今回選んだバージョンは Godot で作りました。今後の新しいバージョンでも Godot を使いますか？ それとも今回だけにしますか？」</p></div>
-<p>決まったことは聞き直しません。保留にしたことは、状況が変わるまでそのままにします。修正を何度か重ねたり、Level が変わったりしただけで、AI が質問することはありません。</p>
+<p>「B がいい」とだけ伝えても、写真の選び方とサイズのどちらを残したいのか分かりません。そんなときは、AI がどこまで適用するかを確認します。</p>
+<div class="capture-reply"><p>「写真のどこを押しても選べるようにするだけでよいですか？ 今後も写真を大きく表示しますか？」</p></div>
 <h3 id="task-report">Task Report</h3>
 <p>長い作業が終わると、依頼内容と結果がチャットにまとまります。仕様に反映した内容と今回だけの試行を分け、検証結果と次の作業の優先度（必須・推奨・任意）を示します。</p>
 <div class="capture-reply">
@@ -121,7 +138,7 @@
 </div>
 <h3 id="decision-review">Decision Review</h3>
 <p>先に決める必要があることは、その作業の前に確認します。後で決められることは最後にまとめて、各案の長所と短所、推奨理由を示します。回答した内容だけを反映します。</p>
-<div class="capture-reply"><p>たとえば、質問 1 がゲームエンジン、質問 2 が操作方法なら、「1-A、2-B。エンジンは今回だけ使って、操作方法は次のバージョンでも維持して」と答えられます。</p></div>
+<div class="capture-reply"><p>「1つ目は、写真のどこを押しても選べるようにしよう。2つ目の質問だけど、写真のサイズはもう少し使ってから決めるよ」こんなふうに、一部の質問にだけ答えてもかまいません。</p></div>
 </section>
 <section id="existing"><h2>既存のプロジェクトに導入する</h2>
 <p>写真管理アプリの選択画面を作り直すとします。新しい画面でも残したい操作はどれでしょうか？</p>

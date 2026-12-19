@@ -38,7 +38,9 @@ function runCase(policy, before = meeting, after = changed) {
   return {initial, edited, stored, reopened: pad.text};
 }
 
-function configure(policy) {
+const designs = {Paper: 'Exibir texto escuro em papel pautado amarelo-claro.', Night: 'Exibir texto claro sobre fundo azul-marinho sem linhas.'};
+
+function configure(policy, design = 'Paper', local = false) {
   const options = {
     manual: {
       request: 'Salva só quando eu clicar em Salvar. Se eu reabrir sem salvar, mostra a última nota salva.',
@@ -58,20 +60,23 @@ function configure(policy) {
   const {request, rule, expected} = options[policy];
   const yaml = [
     'project: Notepad',
+    ...(local ? ['stack: [HTML, CSS, JavaScript]'] : []),
+    'styles:',
+    '  - ' + designs[design],
     'features:',
     '  - name: Save',
     '    rules:',
     '      - '+'Ao abrir novamente o bloco de notas, é exibida a nota salva.',
   ];
-  if (rule) yaml.push(
-    '      - ' + rule,
+  if (rule) yaml.push('      - ' + rule);
+  if (rule && !local) yaml.push(
     '    cases:',
     '      - name: '+'Reabrir o bloco após mudar a hora da reunião',
     '        given: '+'“{note}” está salvo.'.replace('{note}',meeting),
     '        when: '+'Alterar para “{note}” e reabrir sem salvar.'.replace('{note}',changed),
     '        then: '+'Aparece “{note}”.'.replace('{note}',expected),
   );
-  return {request: request + ' ' + 'Apenas atualize o arquivo project.yml. Deixe o código da seção A e B intacto.', expected, yaml: yaml.join('\n')};
+  return {request: ['Daqui em diante, use o visual {design}.'.replace('{design}',design), request, 'Deixe os dois aplicativos como estão e altere só a especificação comum.'].join(' '), expected, yaml: yaml.join('\n')};
 }
 
 function verify(policy) {
@@ -91,52 +96,20 @@ if (typeof module !== 'undefined') module.exports = {Notepad, runCase, configure
 if (typeof document !== 'undefined') {
   const find = selector => document.querySelector(selector);
 
-  function setupPad(root, policy) {
+  const previews = [...document.querySelectorAll('#designs .pad-demo')].map(root => {
     const input = root.querySelector('textarea');
-    const status = root.querySelector('output');
-    const pad = new Notepad(policy);
-
-    function edit(text) {
-      pad.edit(text);
-      input.value = pad.text;
-      if (policy === 'temporary') {
-        status.textContent = text ? 'Suas alterações ainda não foram salvas.' : 'Você ainda não digitou nada.';
-      } else {
-        status.textContent = pad.text === pad.saved ? 'Corresponde à nota salva.' : 'Alterações não salvas.';
-      }
+    const pad = new Notepad('manual', meeting);
+    function render() {
+      if (input.value !== pad.text) input.value = pad.text;
+      root.querySelector('output').textContent = 'Salvo　' + (pad.saved || '(vazio)');
     }
-    input.addEventListener('input', () => edit(input.value));
-    root.querySelector('[data-reopen]').onclick = () => {
-      const previous = pad.text;
-      pad.reopen();
-      input.value = pad.text;
-      if (policy === 'temporary') {
-        status.textContent = previous ? 'A nota sumiu porque esta versão ainda não salva.' : 'Primeiro, insira a hora da reunião.';
-      } else if (previous !== pad.text) {
-        status.textContent = pad.text ? 'Abri a última nota salva.' : 'Nenhuma nota salva. Reinicie e salve primeiro.';
-      } else {
-        status.textContent = pad.text ? 'A nota que você salveu ainda está aqui.' : 'Abri uma pasta em branco.';
-      }
-    };
-    if (policy === 'temporary') {
-      find('#sample-note').onclick = () => edit(meeting);
-      edit('');
-    } else {
-      root.querySelector('[data-save]').onclick = () => {
-        pad.save();
-        status.textContent = pad.saved ? 'Nota salva.' : 'Nota em branco salva.';
-      };
-      const reset = () => {
-        pad.saved = '';
-        edit(meeting);
-      };
-      root.querySelector('[data-reset]').onclick = reset;
-      reset();
-    }
-  }
-
-  setupPad(find('#first-note'), 'temporary');
-  setupPad(find('#saved-note'), 'manual');
+    root.querySelector('[data-save]').onclick = () => { pad.save(); render(); };
+    input.addEventListener('input', () => {
+      for (const preview of previews) { preview.pad.edit(input.value); preview.render(); }
+    });
+    render();
+    return {pad, render};
+  });
 
   const manualInput = find('#manual-text');
   const autoInput = find('#auto-text');
@@ -162,7 +135,7 @@ if (typeof document !== 'undefined') {
     auto.edit(text);
     renderPair(manual.saved === auto.saved
       ? 'As duas versões salvaram o mesmo texto.'
-      : 'O texto continua o mesmo, mas as notas salvvas são diferentes. Abra ambos novamente.');
+      : 'O texto continua o mesmo, mas as notas salvas são diferentes. Abra ambos novamente.');
   }
 
   for (const input of [manualInput, autoInput]) {
@@ -184,8 +157,27 @@ if (typeof document !== 'undefined') {
   resetPair();
 
   const choices = document.querySelectorAll('[data-policy]');
+  let design = 'Paper';
+  let selectedPolicy = 'auto';
+
+  function selectDesign(name) {
+    design = name;
+    for (const button of document.querySelectorAll('[data-design]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.design === name));
+    }
+    find('#pair-notes').dataset.theme = design;
+    find('#compare-request').textContent = 'Crie também um bloco de notas com o visual {design} e salvamento automático. Salve a nota sempre que eu alterar o texto. Mantenha o bloco com salvamento manual como está.'.replace('{design}', design);
+    find('#manual-path').textContent = design === 'Paper'
+      ? 'outputs/001-paper/project.yml' : 'outputs/002-night/project.yml';
+    for (const mode of ['manual', 'auto']) {
+      find('#' + mode + '-spec').textContent = configure(mode, design, true).yaml;
+    }
+    capture(selectedPolicy);
+  }
+
   function capture(policy) {
-    const {request, expected, yaml} = configure(policy);
+    selectedPolicy = policy;
+    const {request, expected, yaml} = configure(policy, design);
     for (const button of choices) {
       button.setAttribute('aria-pressed', String(button.dataset.policy === policy));
     }
@@ -193,7 +185,7 @@ if (typeof document !== 'undefined') {
     find('#chosen').textContent = yaml;
     const rows = find('#test-rows');
     rows.replaceChildren();
-    for (const [label, target, a, b] of verify(policy)) {
+    for (const [label, target, a, b] of verify(policy).slice(-1)) {
       const row = rows.insertRow();
       const heading = document.createElement('th');
       heading.scope = 'row';
@@ -213,10 +205,13 @@ if (typeof document !== 'undefined') {
       }
     }
     find('#note-verdict').textContent = expected === null
-      ? 'Nenhuma regra de salvamento escolhida. As duas últimas linhas mostram apenas o que aconteceu.'
-      : 'Pela regra escolhida, ao reabrir você deve ver “{note}”. Compare a última linha de A e B.'.replace('{note}',expected);
+      ? 'Enquanto você não decidir como salvar as notas, vamos apenas comparar os dois resultados.'
+      : 'Pela regra que você escolheu, ao reabrir o bloco de notas você deve ver “{note}”.'.replace('{note}',expected);
   }
 
   for (const button of choices) button.onclick = () => capture(button.dataset.policy);
-  capture('auto');
+  for (const button of document.querySelectorAll('[data-design]')) {
+    button.onclick = () => selectDesign(button.dataset.design);
+  }
+  selectDesign(design);
 }

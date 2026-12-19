@@ -6,6 +6,7 @@
   const fields = {
     project: '{{jstutorial01}}',
     desc: '{{jstutorial02}}',
+    styles: '{{qsStylesHint}}',
     features: '{{jstutorial03}}',
     name: '{{jstutorial04}}',
     rules: '{{jstutorial05}}',
@@ -41,7 +42,7 @@
         const entry = document.createElement('div');
         const term = document.createElement('dt');
         const link = document.createElement('a');
-        link.href = 'spec.html#yaml-fields';
+        link.href = key === 'styles' ? 'spec.html#styles' : 'spec.html#yaml-fields';
         link.textContent = key;
         term.append(link);
         const definition = document.createElement('dd');

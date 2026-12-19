@@ -6,6 +6,7 @@
   const fields = {
     project: '프로젝트 이름',
     desc: '프로젝트나 기능의 목적',
+    styles: '색상이나 모양 등 화면 디자인',
     features: '구현할 기능 목록',
     name: '기능이나 사례의 이름',
     rules: '구현에서 지켜야 할 동작과 제약',
@@ -41,7 +42,7 @@
         const entry = document.createElement('div');
         const term = document.createElement('dt');
         const link = document.createElement('a');
-        link.href = 'spec.html#yaml-fields';
+        link.href = key === 'styles' ? 'spec.html#styles' : 'spec.html#yaml-fields';
         link.textContent = key;
         term.append(link);
         const definition = document.createElement('dd');

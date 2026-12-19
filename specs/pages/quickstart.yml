@@ -1,9 +1,13 @@
 name: Quickstart
 rules:
-  - Start Installation and Quickstart with the same browser notepad request. Let readers try the entire Quickstart on the page without installing a Skill.
-  - In Quickstart, explain the reason for each step and show its result. Generate a temporary notepad, add saving, compare manual and automatic saving, capture the chosen behavior in YAML and verify both versions against it.
+  - Use the same browser notepad prompt in Installation and Quickstart. Let readers try the entire tutorial without installing a Skill.
+  - Teach styles and features in three steps. Compare two designs with identical behavior, then compare two save policies in the chosen design. Capture the chosen combination and show the result of reopening the note.
   - Start the notepad Quickstart with a large sketch of the reader imagining an app and a smaller sketch for each step. Use conversational headings and introduce the situation before giving instructions.
 cases:
+  - name: Compare designs independently of behavior
+    given: Paper and Night both save only on request.
+    when: Choose Night, edit the meeting and switch back to Paper.
+    then: Both save variants adopt the same appearance. Their saved contents and save policies stay intact. The shared YAML reflects the chosen style.
   - name: Compare save policies in Quickstart
     given: Both notepads contain a saved meeting at 3 PM.
     when: Change it to 4 PM without pressing Save and reopen both.

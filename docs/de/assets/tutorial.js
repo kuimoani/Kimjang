@@ -6,6 +6,7 @@
   const fields = {
     project: 'Projektname',
     desc: 'Ziel des Projekts oder der Funktion',
+    styles: 'Aussehen, etwa Farben und Formen',
     features: 'Funktionen zur Erstellung',
     name: 'Name des Features oder Falls',
     rules: 'Erforderliches Verhalten und Einschränkungen',
@@ -41,7 +42,7 @@
         const entry = document.createElement('div');
         const term = document.createElement('dt');
         const link = document.createElement('a');
-        link.href = 'spec.html#yaml-fields';
+        link.href = key === 'styles' ? 'spec.html#styles' : 'spec.html#yaml-fields';
         link.textContent = key;
         term.append(link);
         const definition = document.createElement('dd');

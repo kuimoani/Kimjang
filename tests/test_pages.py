@@ -207,7 +207,7 @@ class PagesTests(unittest.TestCase):
             with self.subTest(guide=page):
                 html = page.read_text(encoding="utf-8")
                 self.assertEqual(html.count('id="selective-merge"'), 1)
-                section = html.split('id="selective-merge"', 1)[1].split('id="capture-review"', 1)[0]
+                section = html.split('id="selective-merge"', 1)[1].split('</section>', 1)[0]
                 self.assertEqual(section.count('class="agent-prompt"'), 2)
                 self.assertIn("Merge Preview", section)
                 self.assertIn("project.yml", section)
@@ -245,15 +245,17 @@ class PagesTests(unittest.TestCase):
         site = Path(__file__).resolve().parents[1] / "docs"
         guide = (site / "quickstart.html").read_text(encoding="utf-8")
         self.assertEqual(re.findall(r'<section id="([^"]+)"', guide), [
-            "requirements", "generate", "evolve", "compare", "capture", "verify"])
+            "requirements", "generate", "compare", "capture"])
         self.assertEqual(guide.count("<section"), guide.count("</section>"))
         intro, *steps = guide.split('<div class="sketch-step">')
-        self.assertEqual(len(steps), 5)
-        for area, sketch in zip([intro] + steps, ("vision", "generate", "save", "compare", "capture", "verify")):
+        self.assertEqual(len(steps), 3)
+        for area, sketch in zip([intro] + steps, ("vision", "generate", "compare", "capture")):
             image = f"assets/notepad/{sketch}.webp"
             self.assertRegex(area, rf'<img [^>]*src="{re.escape(image)}"[^>]*alt="[^"]+"')
             self.assertTrue((site / image).is_file())
         self.assertEqual(guide.count("<textarea"), 4)
+        self.assertEqual(re.findall(r'data-design="(\w+)"', guide), ["Paper", "Night"] * 2)
+        self.assertIn('id="verify"', guide)
         self.assertEqual(re.findall(r'data-policy="([^"]+)"', guide), ["manual", "auto", "open"])
         self.assertIn('src="assets/notepad.js"', guide)
         self.assertIn('src="assets/tutorial.js"', guide)

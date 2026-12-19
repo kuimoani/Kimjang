@@ -12,7 +12,9 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/common.js"></script>
 <script defer src="assets/tutorial.js"></script>
+<script defer src="../assets/photo-picker.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/photo-picker.css">
 <link rel="alternate" hreflang="en" href="../en/guides.html">
 <link rel="alternate" hreflang="ko" href="../ko/guides.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/guides.html">
@@ -54,7 +56,7 @@
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">Versionen in outputs/</a>
-<a href="#compare">Versionen vergleichen</a>
+<a href="#compare">Zwei von der KI erstellte Ansichten vergleichen</a>
 <a href="#existing">In bestehenden Projekten</a>
 <a href="#handoff">Im neuen Chat fortfahren</a>
 </div></details>
@@ -76,42 +78,57 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="focus essay">
-<div class="intro" id="compare"><h1>Versionen vergleichen</h1>
-<p>Stellen Sie sich einen Fotoauswahlmodus vor. Man kann die Miniaturbilder vergrößern und die Art und Weise der Auswahl ändern. Ihre Teammitglieder mögen den neuen Bildschirm. Ist es einfacher, die Fotos zu erkennen – oder einfacher, sie auszuwählen?</p></div>
-<section><h2>Ändern Sie einfach nur eine Sache auf einmal.</h2>
-<p>Um die Auswahlmethoden zu vergleichen, lassen Sie Größe und Reihenfolge der Fotos unverändert. Rufen Sie den <a href="installation.html#skills">Kimjang Skill</a> mit diesem Prompt auf.</p>
-<div class="agent-prompt"><blockquote>Erstelle zwei Varianten einer Fotoauswahl im Browser mit Mehrfachauswahl. In A kann ich Fotos nur per Kontrollkästchen auswählen, in B per Klick auf eine beliebige Stelle des Fotos. Ein weiterer Klick hebt die Auswahl auf. Lass Größe und Reihenfolge der Fotos gleich.</blockquote></div>
-<p>Wählen Sie in beiden Ansichten dieselben drei Fotos aus und heben Sie die Auswahl des mittleren wieder auf. Wie leicht treffen Sie das gewünschte Foto? Wie oft klicken Sie daneben?</p>
-<p>Verändern Sie nur die Größe der Thumbnails. Können Sie ähnliche Fotos nun besser unterscheiden? Wie viele Bilder passen auf einen Bildschirm?</p>
-<div id="selective-merge">
-<h3>Selective Merge</h3>
-<p>Nachdem du die Fotos in B vergrößert hast, findest du das kompakte Raster von A übersichtlicher. Die Auswahl ist in B bequemer, weil ein Klick an einer beliebigen Stelle des Fotos genügt. Beides lässt sich kombinieren.</p>
-<div class="agent-prompt"><blockquote>Kombiniere das kompakte Raster von A mit der Auswahl aus B, bei der ein Klick irgendwo auf dem Foto genügt.</blockquote></div>
-<div class="capture-reply">
-<p><strong>Neue Version C</strong> A und B bleiben erhalten. C verbindet die Anordnung aus A mit der Auswahl aus B.</p>
-<p><strong>Gemeinsam testen</strong> Klicke auf den Rand eines kleinen Fotos. Nur dieses Foto sollte ausgewählt sein. Ein weiterer Klick hebt die Auswahl auf.</p>
+<div class="intro" id="compare"><h1>Zwei von der KI erstellte Ansichten vergleichen</h1>
+<p>Sie entwickeln eine Funktion, mit der man in einer Foto-App mehrere Bilder zum Teilen auswählen kann. Muss man dafür das Kontrollkästchen in der Ecke jedes Fotos anklicken? Wäre es einfacher, wenn ein Klick an einer beliebigen Stelle des Fotos genügt?</p></div>
+<section><h2>Bitten Sie die KI, nur die Art der Auswahl zu ändern</h2>
+<p>Wenn Sie gleichzeitig die Größe der Fotos ändern, lässt sich kaum sagen, was die Auswahl erleichtert hat. Erstellen Sie mit dem <a href="installation.html#skills">Kimjang Skill</a> zwei Ansichten, die dieselben Fotos in derselben Reihenfolge zeigen.</p>
+<div class="agent-prompt"><blockquote>Erstelle zwei Ansichten, in denen ich mehrere Fotos auswählen kann. Lass Größe und Reihenfolge der Fotos gleich. In A soll ich nur das Kontrollkästchen anklicken können, in B eine beliebige Stelle auf dem Foto. Ein weiterer Klick soll die Auswahl des Fotos aufheben.</blockquote></div>
+<p>Vergleichen Sie unten die beiden Ansichten, die die KI in <code>outputs/</code> erstellt hat. Wählen Sie in jeder Ansicht drei Fotos aus und heben Sie dann nur die Auswahl des mittleren Fotos auf.</p>
+<div class="picker-pair">
+<fieldset class="photo-picker">
+<legend>A · Nur auf das Kästchen klicken</legend>
+<div class="photo-strip">
+<div><input type="checkbox" aria-label="A · 1"></div>
+<div><input type="checkbox" aria-label="A · 2"></div>
+<div><input type="checkbox" aria-label="A · 3"></div>
 </div>
-<p>„Ergänze A um die Auswahl aus B“ ändert A direkt. In beiden Fällen bleibt <code>project.yml</code> beim Ausprobieren unverändert. Gib an, was auch für künftige Versionen gelten soll.</p>
-<h4>Merge Preview</h4>
-<p>Öffnet ein Klick auf ein Foto in A schon die Vorschau, hat derselbe Klick zwei Aufgaben. Die KI fragt, welche Vorrang hat. Du kannst auch erst einen Plan anfordern.</p>
-<div class="agent-prompt"><blockquote>Ich möchte die Vorschau aus A und die Auswahl aus B. Zeig mir, wie du beides kombinieren würdest, ohne Dateien zu ändern.</blockquote></div>
-<p>Eine Möglichkeit wäre, per Klick auszuwählen und für die Vorschau eine eigene Schaltfläche anzubieten. Ein reiner Plan lässt die Apps unverändert und erzeugt keine neue Version.</p>
+<div class="picker-status"><code>outputs/001-a/</code><span>Ausgewählte Fotos <output>0 / 3</output></span></div>
+</fieldset>
+<fieldset class="photo-picker">
+<legend>B · Beliebige Stelle im Foto anklicken</legend>
+<div class="photo-strip">
+<label><input type="checkbox" aria-label="B · 1"></label>
+<label><input type="checkbox" aria-label="B · 2"></label>
+<label><input type="checkbox" aria-label="B · 3"></label>
 </div>
-<h3>Sagen Sie dem Agent an, wo sich Ihre Entscheidung bezieht.</h3>
-<p>„Vergrößere die Fotos in B“ ändert eine Version. „Ich möchte ein Foto immer mit einem Klick an einer beliebigen Stelle im Bild auswählen können“ legt eine Regel für künftige Versionen fest. Kimjang nennt diese Schritte <a href="concepts.html#workflow">Evolve und Capture</a>.</p>
-<h3 id="capture-review">Capture Review</h3>
-<p>Sie haben sich für eine Art der Fotoauswahl entschieden, möchten aber noch verschiedene Vorschaugrößen vergleichen. Sie können beide Wünsche in einer Nachricht äußern.</p>
+<div class="picker-status"><code>outputs/002-b/</code><span>Ausgewählte Fotos <output>0 / 3</output></span></div>
+</fieldset>
+</div>
+<p>In beiden Ansichten bleiben das erste und das dritte Foto ausgewählt. In B müssen Sie das kleine Kontrollkästchen nicht genau treffen. Allerdings wählen Sie ein Foto auch dann aus, wenn Sie es nur anklicken, um es zu vergrößern.</p>
+<h3 id="capture-review">Wie können Sie die Auswahlmethode aus B auch künftig verwenden?</h3>
 <div class="agent-prompt"><blockquote>Ab jetzt soll ein Klick an einer beliebigen Stelle das Foto auswählen. Probiere größere Vorschaubilder nur in B aus. Wie viele Fotos man auf einmal auswählen darf, entscheide ich später.</blockquote></div>
 <div class="capture-reply">
-<p><strong>In der Spezifikation</strong> Ich habe festgehalten, dass ein Klick an einer beliebigen Stelle auf dem Foto es auswählt.</p>
-<p><strong>Nur in B</strong> Ich habe die Vorschaubilder vergrößert.</p>
-<p><strong>Noch offen</strong> Die maximale Anzahl gleichzeitig auswählbarer Fotos steht noch nicht fest.</p>
+<strong>Capture Review</strong>
+<p><strong>Gemeinsame Spezifikation</strong> Ein Klick an einer beliebigen Stelle auf einem Foto wählt es aus.</p>
+<p><strong>Spezifikation und App von B</strong> Ich habe die Vorschaubilder nur in B vergrößert.</p>
+<p><strong>Noch offen</strong> Wie viele Fotos sich gleichzeitig auswählen lassen, steht noch nicht fest.</p>
 </div>
-<p>Der Agent gleicht Ihre Anfrage mit den tatsächlichen Änderungen ab. Eine kurze Übersicht erhalten Sie nur, wenn sich der Geltungsbereich der Änderungen unterscheidet oder eine Entscheidung Klärung erfordert. Bereits getroffene Entscheidungen brauchen Sie nicht erneut zu bestätigen.</p></section>
+</section>
+<section id="selective-merge">
+<h2>Selective Merge</h2>
+<p>Seit Sie die Fotos in B vergrößert haben, passen zu wenige auf den Bildschirm. Kombinieren Sie für eine neue Ansicht die kleinen Fotos aus A mit der Auswahlmethode aus B.</p>
+<div class="agent-prompt"><blockquote>Kombiniere das kompakte Raster von A mit der Auswahl aus B, bei der ein Klick irgendwo auf dem Foto genügt.</blockquote></div>
+<div class="capture-reply">
+<p><strong>Ergebnis</strong> Die KI behält A und B bei und erstellt C in <code>outputs/</code>. Beide Entscheidungen hält sie in der <code>project.yml</code> von C fest.</p>
+<p><strong>Test</strong> Klicken Sie in C zweimal auf den Rand eines kleinen Fotos. Der erste Klick sollte nur dieses Foto auswählen, der zweite die Auswahl wieder aufheben.</p>
+</div>
+<h3>Merge Preview</h3>
+<div class="agent-prompt"><blockquote>Ein Klick auf ein Foto wählt es aus. Ich möchte auch eine Vorschau anbieten. Schlag mir vor, wie sich beides kombinieren lässt, ohne Dateien zu ändern.</blockquote></div>
+<p>Zum Beispiel könnte ein Klick auf das Foto es auswählen und eine eigene Schaltfläche die Vorschau öffnen. Da Sie nur um einen Vorschlag gebeten haben, bleiben die Dateien unverändert.</p>
+</section>
 <section id="checkpoint"><h2>Capture Checkpoint</h2>
-<p>Nach dem Vergleich mehrerer Entwürfe entscheiden Sie sich für eine Version, die Sie weiterentwickeln möchten. Was davon künftig für das gesamte Projekt gelten soll, ist vielleicht noch unklar. Die KI fragt dann nur kurz nach Entscheidungen, die für die nächsten Schritte relevant sind.</p>
-<div class="capture-reply"><p>„Die ausgewählte Version wurde mit Godot entwickelt. Möchten Sie Godot auch für neue Versionen verwenden oder nur für diese?“</p></div>
-<p>Die KI fragt bei bereits getroffenen Entscheidungen nicht erneut nach. Zurückgestellte Fragen greift sie erst wieder auf, wenn sich die Situation ändert. Die Zahl der Änderungen oder ein neues Level allein lösen keine Rückfrage aus.</p>
+<p>Wenn Sie nur sagen „Mir gefällt B“, bleibt offen, ob Sie die Auswahlmethode oder die Fotogröße beibehalten möchten. Dann fragt die KI nach, was künftig gelten soll.</p>
+<div class="capture-reply"><p>„Soll weiterhin ein Klick an einer beliebigen Stelle auf dem Foto genügen, um es auszuwählen? Möchten Sie auch die größeren Fotos beibehalten?“</p></div>
 <h3 id="task-report">Task Report</h3>
 <p>Nach längeren Aufgaben fasst der Agent Auftrag und Ergebnis im Chat zusammen. Er trennt Änderungen an der Spezifikation von Versuchen, nennt die Prüfergebnisse und kennzeichnet nächste Schritte als erforderlich, empfohlen oder optional.</p>
 <div class="capture-reply">
@@ -121,7 +138,7 @@
 </div>
 <h3 id="decision-review">Decision Review</h3>
 <p>Hängt ein Schritt von deiner Antwort ab, fragt der Agent vorher. Die übrigen Fragen bündelt er am Ende und erklärt die Vor- und Nachteile sowie seine Empfehlungen. Er übernimmt nur deine Entscheidungen.</p>
-<div class="capture-reply"><p>Geht es in Frage 1 um die Spielengine und in Frage 2 um die Steuerung, kannst du antworten „1-A, 2-B. Nimm die Engine nur für diese Version und behalte die Steuerung auch künftig bei.“</p></div>
+<div class="capture-reply"><p>Auch eine Teilantwort genügt. „Bei Frage 1 entscheide ich mich für die Auswahl per Klick an einer beliebigen Stelle auf dem Foto. Die Fotogröße aus Frage 2 möchte ich erst noch eine Weile ausprobieren.“</p></div>
 </section>
 <section id="existing"><h2>In bestehenden Projekten</h2>
 <p>Du gestaltest die Auswahlansicht einer Foto-App neu. Welche Bedienabläufe sollen erhalten bleiben?</p>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Quickstart · 메모장 만들기 · Kimjang</title>
-<meta name="description" content="웹 메모장에서 수동 저장과 자동 저장을 비교하고, 선택한 동작을 명세에 기록해 두 버전을 검증합니다.">
+<meta name="description" content="메모장의 디자인과 저장 방식을 직접 비교하고, 마음에 드는 조합을 명세에 남겨 봅니다.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -56,7 +56,7 @@
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">outputs 폴더와 버전 관리</a>
-<a href="guides.html#compare">여러 버전 비교하기</a>
+<a href="guides.html#compare">AI가 만든 두 화면 비교하기</a>
 <a href="guides.html#existing">기존 프로젝트에 적용하기</a>
 <a href="guides.html#handoff">새 대화에서 이어서 개발하기</a>
 </div></details>
@@ -80,7 +80,7 @@
 <article class="focus essay notepad-guide">
 <div class="intro">
 <h1>메모장을 첫 프로젝트로 만들어 봅시다.</h1>
-<p>일을 하다 보면 전화번호나 약속 시간을 급히 받아 적어야 할 때가 있지요. 그럴 때 브라우저에서 바로 열어 쓸 메모장을 하나 만든다면 어떤 모습이 좋을까요?</p>
+<p>회의 중에 다음 일정을 급히 적어 둘 메모장이 필요합니다. 어떤 화면이 읽기 편할지, 매번 저장 버튼을 누르는 게 좋을지는 직접 써 보고 정해 봅시다.</p>
 <img class="notepad-vision" src="../assets/notepad/vision.webp" width="1740" height="696" alt="노트북 앞에 앉은 사람이 줄이 그어진 종이처럼 생긴 메모장을 상상하는 모습">
 </div>
 
@@ -91,50 +91,43 @@
 
 <section id="generate">
 <div class="sketch-step">
-  <div><div class="tag">01　/　Generate · 첫 구현</div>
-    <h2>우선 한 줄만 적어 볼까요?</h2>
-    <p>지금 떠오르는 건 커서가 깜빡이는 빈 화면 하나입니다. 창을 열자마자 글을 적을 수 있으면 충분할 것 같으니, 우선 AI에게 이렇게 부탁해 봅시다.</p>
+  <div><div class="tag">01　/　styles</div>
+    <h2>어느 쪽이 읽기 편하세요?</h2>
+    <p>먼저 같은 메모를 두 가지 디자인으로 만들어 봅시다. 저장 방식은 같게 두고 화면만 비교합니다.</p>
   </div>
   <img src="../assets/notepad/generate.webp" width="600" height="400" alt="메모장에 연필로 첫 줄을 적는 스케치">
 </div>
-<div class="agent-prompt"><blockquote>브라우저에서 쓸 수 있는 간단한 메모장을 만들어 줘.</blockquote></div>
-<p>AI가 만든 첫 메모장에 이번 주 회의 일정을 적어 봅시다. <strong>금요일 오후 3시 회의</strong>라고 입력한 뒤 <strong>메모장 다시 열기</strong>를 눌러 보세요.</p>
-<div class="pad-demo" id="first-note">
-  <div class="pad-head"><label for="first-text">첫 메모장</label><span>이 페이지의 예제는 새로고침하면 초기화됩니다.</span><button class="clear" type="button" id="sample-note">예시 입력</button></div>
-  <textarea id="first-text" rows="2" placeholder="여기에 회의 시간을 적어 보세요." autocomplete="off"></textarea>
-  <div class="pad-bar"><output role="status">아직 적은 내용이 없습니다.</output><button class="button" type="button" data-reopen>메모장 다시 열기</button></div>
+<div class="agent-prompt"><blockquote>브라우저용 메모장을 두 가지로 만들어 줘. Paper는 노란 줄노트처럼, Night는 남색 바탕에 밝은 글씨로 해 줘. 둘 다 저장 버튼을 누를 때만 저장해 줘.</blockquote></div>
+<p>한쪽에 글을 쓰면 다른 쪽에도 같은 글이 보입니다. 두 메모장 모두 저장 버튼을 눌러야 저장됩니다.</p>
+<div id="designs" class="pair">
+<div class="pad-demo" data-theme="Paper">
+  <div class="pad-head"><label for="Paper-text">Paper</label><button class="button" type="button" data-save>저장</button></div>
+  <textarea id="Paper-text" rows="2" autocomplete="off">금요일 오후 3시 회의</textarea>
+  <div class="pad-bar"><output></output></div>
 </div>
-<p>다시 열어 보니 빈 화면입니다. 회의 시간을 잊지 않으려고 적어 뒀는데, 창을 닫으면 메모도 사라지네요.</p>
-</section>
-
-<section id="evolve">
-<div class="sketch-step">
-  <div><div class="tag">02　/　Evolve · 저장 기능 추가</div>
-    <h2>이번에는 저장 버튼을 달아 봅시다.</h2>
-    <p>내일도 회의 시간을 확인할 수 있도록 메모를 저장해 둬야겠습니다. 가장 먼저 떠오르는 방법은 글을 다 쓰고 저장 버튼을 누르는 겁니다.</p>
-  </div>
-  <img src="../assets/notepad/save.webp" width="600" height="400" alt="메모장에 새로 생긴 저장 버튼을 누르는 모습">
+<div class="pad-demo" data-theme="Night">
+  <div class="pad-head"><label for="Night-text">Night</label><button class="button" type="button" data-save>저장</button></div>
+  <textarea id="Night-text" rows="2" autocomplete="off">금요일 오후 3시 회의</textarea>
+  <div class="pad-bar"><output></output></div>
 </div>
-<div class="agent-prompt"><blockquote>처음 만든 메모장은 남겨 두고, 저장 버튼이 있는 버전도 하나 만들어 줘. 버튼을 누를 때만 저장하고, 같은 브라우저에서 다시 열면 마지막으로 저장한 메모가 보이게 해 줘.</blockquote></div>
-<p>아까 사라진 메모를 다시 적어 두었습니다. 이번에는 <strong>저장</strong>을 먼저 누르고 메모장을 다시 열어 보세요.</p>
-<div class="pad-demo" id="saved-note">
-  <div class="pad-head"><label for="saved-text">저장 기능을 추가한 메모장</label><button class="clear" type="button" data-reset>↺ 초기화</button></div>
-  <textarea id="saved-text" rows="2" autocomplete="off">금요일 오후 3시 회의</textarea>
-  <div class="pad-bar"><output role="status">아직 저장하지 않았습니다.</output><button class="button" type="button" data-save>저장</button><button class="capture" type="button" data-reopen>메모장 다시 열기</button></div>
 </div>
-<p>이제 다시 열어도 회의 시간이 보입니다. 그런데 잠시 후 회의가 한 시간 미뤄졌다는 연락이 왔습니다. 3시를 4시로 고친 뒤, 깜빡하고 저장을 안 한 채 창을 닫으면 어떻게 될까요?</p>
-</section>
+<p class="demo-note">이 페이지의 예제는 새로고침하면 초기화됩니다.</p>
+<p>다음 단계에서 써 볼 디자인을 고르세요. AI가 만든 각 결과물(Output)의 <code>project.yml</code>에서 이런 화면 모양을 정하는 항목이 <a href="spec.html#styles"><code>styles</code></a>입니다.</p>
+<div class="pad-choices" role="group" aria-label="메모장 디자인">
+<button class="capture" type="button" data-design="Paper" aria-pressed="true">Paper</button>
+<button class="capture" type="button" data-design="Night" aria-pressed="false">Night</button>
+</div></section>
 
 <section id="compare">
 <div class="sketch-step">
-  <div><div class="tag">03　/　Multiple Outputs · 두 버전 비교</div>
-    <h2>매번 저장 버튼을 눌러야 할까요?</h2>
-    <p>글을 쓸 때마다 자동으로 저장하면 깜빡할 일이 없습니다. 다만 실수로 지운 내용도 그대로 사라지겠죠. 어느 쪽이 나을지 두 버전을 직접 써 보고 정해 봅시다.</p>
+  <div><div class="tag">02　/　features</div>
+    <h2>저장을 깜빡하면 어떻게 될까요?</h2>
+    <p>금요일 회의가 오후 3시에서 4시로 미뤄졌습니다. 고른 디자인은 그대로 두고, 이번에는 <code>features</code>에 적을 저장 방식을 비교해 봅시다.</p>
   </div>
   <img src="../assets/notepad/compare.webp" width="600" height="400" alt="저장 버튼이 있는 메모장과 글을 쓰는 즉시 저장되는 메모장">
 </div>
-<div class="agent-prompt"><blockquote>지금 만든 수동 저장 버전을 A로 두고, 글을 쓸 때마다 자동으로 저장되는 B도 만들어 줘. B에는 저장 버튼이 필요 없어. 두 버전의 메모는 따로 저장해 줘.</blockquote></div>
-<p>비교하기 쉽도록 한쪽만 고쳐도 양쪽에 같은 내용이 입력되게 해 두었습니다. 저장은 각각 따로 합니다. <strong>두 메모를 4시로 변경</strong>을 누른 뒤, A에서 따로 저장하지 말고 <strong>두 메모장 다시 열기</strong>를 눌러 보세요.</p>
+<div class="agent-prompt"><blockquote id="compare-request"></blockquote></div>
+<p>두 메모장에 3시로 저장해 두었습니다. <strong>두 메모를 4시로 변경</strong>한 뒤 저장 버튼을 누르지 말고 <strong>두 메모장 다시 열기</strong>를 눌러 보세요.</p>
 <div class="pad-comparison" id="pair-notes">
   <div class="pair">
     <div class="pad-demo" id="manual-note">
@@ -151,38 +144,36 @@
   <div class="pad-tools"><button class="capture" type="button" id="reschedule">두 메모를 4시로 변경</button><button class="button" type="button" id="reopen-pair">두 메모장 다시 열기</button><button class="clear" type="button" data-reset>↺ 초기화</button></div>
   <output role="status">두 버전에 같은 일정이 저장돼 있습니다.</output>
 </div>
-<p>A에는 마지막으로 저장한 3시가, B에는 방금 고친 4시가 남습니다. 이번에는 초기화한 뒤 똑같이 시간을 바꾸고 A에서 저장을 눌러 보세요. 다시 열면 둘 다 4시가 보입니다.</p>
+<p>A는 마지막으로 저장한 3시로 돌아가고 B는 방금 고친 4시를 보여 줍니다. 아래는 두 Output의 전체 명세입니다. <code>styles</code>는 같고 <code>features</code>의 저장 규칙이 다릅니다.</p>
+<div class="pair output-specs">
+  <div class="code"><div id="manual-path"></div><pre id="manual-spec"></pre></div>
+  <div class="code"><div>outputs/003-auto/project.yml</div><pre id="auto-spec"></pre></div>
+</div>
 </section>
 
 <section id="capture">
 <div class="sketch-step">
-  <div><div class="tag">04　/　Capture · 명세에 반영</div>
-    <h2>어느 쪽이 더 편하셨나요?</h2>
-    <p>실수로 고친 내용을 버릴 수 있는 게 좋았다면 수동 저장을, 마지막으로 쓴 내용이 남는 게 좋았다면 자동 저장을 골라 보세요. 아직 잘 모르겠다면 결정을 미뤄도 됩니다.</p>
+  <div><div class="tag">03　/　Capture</div>
+    <h2>다음에도 어떤 메모장을 만들까요?</h2>
+    <p>앞으로도 쓸 디자인과 저장 방식을 골라 보세요. 지금 고른 조합을 AI에게 알려 주면 루트의 <code>project.yml</code>에 공통 요구사항으로 남깁니다.</p>
   </div>
   <img src="../assets/notepad/capture.webp" width="600" height="400" alt="메모장을 써 보고 결정한 내용을 명세에 옮겨 적는 모습">
 </div>
-<div class="pad-choices" role="group" aria-label="다음 버전에도 유지할 저장 방식">
+<div class="capture-options">
+<div><code>styles</code><div class="pad-choices" role="group" aria-label="메모장 디자인">
+<button class="capture" type="button" data-design="Paper" aria-pressed="true">Paper</button>
+<button class="capture" type="button" data-design="Night" aria-pressed="false">Night</button>
+</div></div>
+<div><code>features</code><div class="pad-choices" role="group" aria-label="다음 버전에도 유지할 저장 방식">
   <button class="capture" type="button" data-policy="manual" aria-pressed="false">A · 수동 저장</button>
   <button class="capture" type="button" data-policy="auto" aria-pressed="true">B · 자동 저장</button>
   <button class="capture" type="button" data-policy="open" aria-pressed="false">결정 보류</button>
 </div>
-<p>다음에 AI가 메모장을 고칠 때도 지켜야 할 내용을 명세에 남겨 봅시다. 결정을 미뤘다면 두 버전에서 공통으로 필요한 기능만 남깁니다.</p>
-<div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
-<p>AI는 합의한 내용을 <code>project.yml</code>에 적어 둡니다. 위에서 저장 방식을 바꿔 가며 <strong>저장 버튼을 누르지 않고 창을 닫았을 때</strong> 몇 시가 보여야 하는지 살펴보세요.</p>
-<div class="code"><div>project.yml · 메모장<button data-copy>복사</button></div><pre id="chosen"></pre></div>
-</section>
-
-<section id="verify">
-<div class="sketch-step">
-  <div><div class="tag">05　/　Verify · 구현 검증</div>
-    <h2>이제 제대로 저장되는지 확인해 봅시다.</h2>
-    <p>회의 시간을 고친 직후에는 두 메모장에 똑같이 4시라고 적혀 있습니다. 실제로 몇 시로 저장됐는지는 메모장을 닫았다가 다시 열어 봐야 알 수 있습니다.</p>
-  </div>
-  <img src="../assets/notepad/verify.webp" width="600" height="400" alt="메모장을 다시 열고 저장된 내용을 돋보기로 확인하는 모습">
 </div>
-<div class="agent-prompt"><blockquote>A와 B에 ‘금요일 오후 3시 회의’를 저장하고 3시를 4시로 고쳐 봐. 저장 버튼을 누르지 않고 다시 열면 각각 몇 시로 나와? project.yml에 적은 대로 동작하는지 확인만 해 줘.</blockquote></div>
-<p>아래는 두 버전에서 같은 테스트를 실행한 결과입니다. 직접 쓰신 메모는 그대로 두고, 테스트용 메모로 확인했습니다.</p>
+</div>
+<div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
+<div class="code"><div>project.yml · 메모장</div><pre id="chosen"></pre></div>
+<div id="verify"><h3>저장하지 않고 4시로 고친 뒤 다시 열었을 때</h3>
 <div id="checks" aria-live="polite">
   <table class="reference-grid">
     <thead><tr><th scope="col">검사 항목</th><th scope="col">기대 결과</th><th scope="col">A · 수동 저장</th><th scope="col">B · 자동 저장</th></tr></thead>
@@ -190,8 +181,8 @@
   </table>
   <p id="note-verdict"></p>
 </div>
-<p><a href="#capture">저장 방식을 바꿔서</a> 다시 비교해 보세요. 두 메모장의 코드는 그대로인데, 어떤 동작을 원하느냐에 따라 테스트를 통과하는 쪽이 달라집니다.</p>
-<p>처음에 떠올린 건 글을 적을 수 있는 빈 화면이었습니다. 막상 써 보니 저장 기능이 필요했고, 회의 시간을 고쳐 보고 나서야 언제 저장하느냐도 중요하다는 걸 알았습니다. 이렇게 <strong>직접 써 보며 알아낸 요구사항을 다음 버전에도 남기는 일</strong>이 Kimjang의 핵심입니다.</p>
+</div>
+<p>디자인만 바꾸고 싶다면 <code>styles</code>를, 저장 방식을 바꾸고 싶다면 <code>features</code>를 수정하면 됩니다. <a href="pomodoro.html#timer-styles">Pomodoro Timer에서 한쪽 Output만 바꾸는 과정도 살펴보세요.</a></p>
 </section>
 </article>
 <!-- pager -->

@@ -69,7 +69,19 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
           }
           if(name==='guides.html'){
             assert.equal(await text('#checkpoint h2'),'Capture Checkpoint');
-            assert.ok((await text('#checkpoint .capture-reply')).includes('Godot'));
+            assert.equal(await text('#checkpoint .capture-reply p'),msg('checkpointQuestion'));
+            const photos=page.locator('.photo-picker');
+            assert.equal(await photos.count(),2);
+            const state=async i=>photos.nth(i).locator('input').evaluateAll(xs=>xs.map(x=>x.checked));
+            await photos.first().locator('.photo-strip > div').first().click();
+            assert.deepEqual(await state(0),[false,false,false]);
+            for(const i of [0,1]){
+              const targets=photos.nth(i).locator(i?'label':'input');
+              for(const n of [0,1,2,1])await targets.nth(n).click();
+              assert.deepEqual(await state(i),[true,false,true]);
+              assert.equal(await photos.nth(i).locator('output').textContent(),'2 / 3');
+              if(!i)assert.deepEqual(await state(1),[false,false,false]);
+            }
           }
           if(name==='spec.html'){
             assert.ok((await text('#yaml-fields')).includes('stack'));
@@ -102,12 +114,32 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
             assert.ok(!(await text('#yaml-fields')).includes('file:'));
           }
           if(name==='quickstart.html'){
-            await click('#sample-note');assert.equal(await value('#first-text'),msg('quickstart52'));
-            await click('#first-note [data-reopen]');assert.equal(await value('#first-text'),'');
+            const padColor=()=>page.locator('#pair-notes textarea').evaluateAll(ns=>ns.map(n=>getComputedStyle(n).backgroundImage));
+            await page.fill('#Night-text','A short note');
+            assert.equal(await value('#Paper-text'),'A short note');
+            await click('[data-theme=Paper] [data-save]');
+            assert.ok((await text('#designs [data-theme=Paper] output')).includes('A short note'));
+            assert.ok(!(await text('#designs [data-theme=Night] output')).includes('A short note'));
+            await click('#generate [data-design=Night]');
+            assert.deepEqual(await padColor(),['none','none']);
+            assert.ok((await text('#compare-request')).includes('Night'));
+            assert.equal(await text('#manual-path'),'outputs/002-night/project.yml');
+            assert.ok((await text('#manual-spec')).includes(msg('qsNight')));
+            assert.ok((await text('#auto-spec')).includes(msg('qsNight')));
+            assert.ok((await text('#chosen')).includes(msg('qsNight')));
             await click('#reschedule');await click('#reopen-pair');
             assert.equal(await value('#manual-text'),msg('quickstart52'));assert.equal(await value('#auto-text'),msg('jsnotepad01'));
             await click('[data-policy="manual"]');assert.ok((await text('#chosen')).includes(msg('quickstart52')));assert.ok((await text('#test-rows')).includes('FAIL'));
+            await click('#capture [data-design=Paper]');
+            assert.ok((await padColor()).every(v=>v.includes('repeating-linear-gradient')));
+            assert.equal(await value('#manual-text'),msg('quickstart52'));
+            assert.equal(await value('#auto-text'),msg('jsnotepad01'));
+            assert.ok((await text('#chosen')).includes(msg('qsPaper')));
+            assert.ok((await text('#chosen')).includes(msg('jsnotepad03')));
             await click('[data-policy="auto"]');assert.ok((await text('#chosen')).includes(msg('jsnotepad01')));
+            await click('[data-policy="open"]');
+            assert.ok(!(await text('#chosen')).includes('cases:'));
+            assert.equal(await page.locator('#test-rows .pass,#test-rows .fail').count(),0);
           }else if(name==='installation.html'){
             await click('a[href*="guides.html"][href$="#capture-review"]');
             await page.waitForURL(u=>u.pathname.endsWith('/'+lang+'/guides.html')&&u.hash==='#capture-review');
@@ -235,9 +267,12 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
             const digits=id=>text('#'+id+' [role=timer]');
             const comparison=await text('.pomo-diff');
             assert.deepEqual(await page.locator('.pomo-diff td').allTextContents(),
-              ['50:00','50:00','50:00','25:00','50:00','25:00']);
+              ['50:00','50:00','50:00',msg('pomoOrbitStyle'),'25:00','50:00','25:00',msg('pomoBarStyle')]);
             assert.ok((await text('#bar-spec')).includes('expected: "25:00"'));
-            const spec=await text('pre#base');
+            const spec=await text('#updated-root');
+            const orbit=await text('#updated-orbit');
+            const bar=await text('#initial-bar');
+            assert.ok(orbit.includes('orange ring') && bar.includes('green horizontal bar'));
             assert.ok(spec.includes('50:00'));
             const preview=()=>page.locator('#Prototype [role=timer]').allTextContents();
             assert.deepEqual(await preview(),['25:00','25:00']);
@@ -276,7 +311,9 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
               assert.ok(local.includes('lasts '+minutes+' minutes.'));
               assert.ok(local.includes('immediately.'));
               assert.ok(local.includes('expected: "'+minutes+':00"'));
-              assert.equal(await text('pre#base'),spec);
+              assert.equal(local.split('styles:')[1],bar.split('styles:')[1]);
+              assert.equal(await text('#orbit-spec'),orbit);
+              assert.equal(await text('#updated-root'),spec);
             }
           }else if(name==='grove.html'){
             assert.deepEqual(await page.locator('.score-check td').allTextContents(),['3','3','0','3','1','4']);

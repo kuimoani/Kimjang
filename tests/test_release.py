@@ -78,15 +78,26 @@ class ReleaseTests(unittest.TestCase):
         self.assertNotIn("styles", shared)
         for page in (ROOT / "docs").rglob("pomodoro.html"):
             with self.subTest(edition=page.parent.name):
-                section = page.read_text(encoding="utf-8").split('id="timer-styles"')[1].split("</section>")[0]
-                snippets = re.findall(r"outputs/([\w-]+)/project.yml</div><pre>(.*?)</pre>", section, re.S)
-                self.assertEqual([name for name, _ in snippets], ["001-orbit", "002-bar"])
-                styles = [yaml.safe_load(text) for _, text in snippets]
-                for spec in styles:
-                    self.assertEqual(list(spec), ["styles"])
-                    self.assertEqual(len(spec["styles"]), 1)
-                    self.assertIsInstance(spec["styles"][0], str)
-                self.assertNotEqual(*styles)
+                html = page.read_text(encoding="utf-8")
+                files = {name: yaml.safe_load(text) for name, text in
+                         re.findall(r'<pre id="([\w-]+)"[^>]*>(.*?)</pre>', html, re.S)}
+                self.assertEqual(files["updated-root"], shared)
+                self.assertNotIn("styles", files["initial-root"])
+                self.assertEqual(files["orbit-spec"], files["updated-orbit"])
+                self.assertEqual(files["bar-spec"], files["initial-bar"])
+                self.assertNotEqual(files["orbit-spec"]["styles"], files["bar-spec"]["styles"])
+                for name, minutes in (("initial-root",25), ("initial-bar",25), ("initial-orbit",25),
+                                      ("updated-root",50), ("updated-orbit",50)):
+                    spec = files[name]
+                    self.assertEqual(spec["project"], shared["project"])
+                    focus = spec["features"][0]
+                    self.assertIn(f"{minutes} minutes", focus["rules"][0])
+                    self.assertEqual(focus["examples"][0]["expected"], f"{minutes}:00")
+                    if not name.endswith("-root"):
+                        self.assertEqual(spec["stack"], ["HTML", "CSS", "JavaScript"])
+                        self.assertEqual(len(spec["styles"]), 1)
+                        self.assertIn("5 minutes", spec["features"][1]["rules"][0])
+                self.assertEqual(files["initial-orbit"]["styles"], files["updated-orbit"]["styles"])
 
     def test_clean_build(self):
         with tempfile.TemporaryDirectory() as tmp:

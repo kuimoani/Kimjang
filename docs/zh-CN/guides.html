@@ -12,7 +12,9 @@
 <link rel="stylesheet" href="../assets/tutorial.css">
 <script defer src="assets/common.js"></script>
 <script defer src="assets/tutorial.js"></script>
+<script defer src="../assets/photo-picker.js"></script>
 <link rel="stylesheet" href="../assets/documentation.css">
+<link rel="stylesheet" href="../assets/photo-picker.css">
 <link rel="alternate" hreflang="en" href="../en/guides.html">
 <link rel="alternate" hreflang="ko" href="../ko/guides.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh-CN/guides.html">
@@ -54,7 +56,7 @@
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">在 outputs/ 中管理版本</a>
-<a href="#compare">比较多个版本</a>
+<a href="#compare">比较 AI 做的两个界面</a>
 <a href="#existing">在现有项目中使用 Kimjang</a>
 <a href="#handoff">在新对话中继续开发</a>
 </div></details>
@@ -76,42 +78,57 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="focus essay">
-<div class="intro" id="compare"><h1>比较多个版本</h1>
-<p>想象一下一个照片选择器的功能。你可以放大缩略图，并改变选择的方式。你的团队喜欢这个新界面。这样是否更容易识别照片，或者更容易进行选择呢？</p></div>
-<section><h2>一次只更改一项内容。</h2>
-<p>为了比较不同的选择方法，请保持照片的大小和顺序不变。同时，调用“<a href="installation.html#skills">Kimjang Skill</a>”，并尝试一下。</p>
-<div class="agent-prompt"><blockquote>构建两个具有多选功能的浏览器照片选择工具。在A选项中，只有选中复选框才能选择照片。在B选项中，点击照片上的任意位置都可以选择该照片。再次点击则可以取消选择。保持照片的大小和顺序不变。</blockquote></div>
-<p>在两个版本中依次选择相同的三张照片，再只取消选择中间一张。比较哪种方式更容易选中想要的照片，是否容易误点其他照片。</p>
-<p>现在，只需改变缩略图的大小即可。这样，我们可以更轻松地区分出相似的照片了。那么，有多少张照片可以容纳在一个屏幕上呢？</p>
-<div id="selective-merge">
-<h3>Selective Merge</h3>
-<p>把 B 的照片放大后，你发现浏览时还是 A 的紧凑布局更方便。但选照片时，像 B 那样点照片任意位置就能选中更顺手。可以把两者的优点结合起来。</p>
-<div class="agent-prompt"><blockquote>把 A 的紧凑布局和 B 点照片任意位置就能选中的方式结合起来。</blockquote></div>
-<div class="capture-reply">
-<p><strong>新版本 C</strong> 保留 A 和 B，在 C 中采用 A 的布局和 B 的选择方式。</p>
-<p><strong>一起验证</strong> 点击小照片的边缘，应该只选中这张照片。再点一次，应该取消选择。</p>
+<div class="intro" id="compare"><h1>比较 AI 做的两个界面</h1>
+<p>我们正在给照片管理应用添加一项功能，让用户可以一次选中多张照片并分享。选照片时，应该要求用户点击照片角落的复选框吗？点击照片的任意位置就能选中，会不会更方便？</p></div>
+<section><h2>让 AI 做两个只有选择方式不同的界面</h2>
+<p>如果连照片的大小也改了，就很难判断到底是哪项改动让操作更方便。用 <a href="installation.html#skills">Kimjang Skill</a> 做两个界面，让它们按相同的顺序显示同一组照片。</p>
+<div class="agent-prompt"><blockquote>帮我做两个能多选照片的界面。照片大小和排列顺序要一样。A 版只能点复选框来选照片，B 版点照片的任意位置都能选中。两个版本都要能再点一下取消选择。</blockquote></div>
+<p>下面是 AI 在 <code>outputs/</code> 里做的两个界面。试着在两个界面中各选三张照片，然后只取消中间那张的选中状态，比较一下操作体验。</p>
+<div class="picker-pair">
+<fieldset class="photo-picker">
+<legend>A · 只能点复选框</legend>
+<div class="photo-strip">
+<div><input type="checkbox" aria-label="A · 1"></div>
+<div><input type="checkbox" aria-label="A · 2"></div>
+<div><input type="checkbox" aria-label="A · 3"></div>
 </div>
-<p>如果说“把 B 的选择方式加到 A 里”，AI 会直接修改 A。两种情况下，试用这个组合都不会改动 <code>project.yml</code>。希望以后的版本也保留哪些行为，请另行说明。</p>
-<h4>Merge Preview</h4>
-<p>假如在 A 中点击照片会打开预览，同一个操作就有了两个用途。AI 会先询问你的偏好。你也可以先只看方案。</p>
-<div class="agent-prompt"><blockquote>我想同时用 A 的预览和 B 的照片选择。先给我看看怎么合并，不要改文件。</blockquote></div>
-<p>一种方案是点击照片进行选择，另设预览按钮。只要求看方案时，AI 不会创建新版本或修改已有应用。</p>
+<div class="picker-status"><code>outputs/001-a/</code><span>已选照片 <output>0 / 3</output></span></div>
+</fieldset>
+<fieldset class="photo-picker">
+<legend>B · 可点照片任意位置</legend>
+<div class="photo-strip">
+<label><input type="checkbox" aria-label="B · 1"></label>
+<label><input type="checkbox" aria-label="B · 2"></label>
+<label><input type="checkbox" aria-label="B · 3"></label>
 </div>
-<h3>请告知代理，您的决定适用于哪些情况。</h3>
-<p>“把 B 版的照片放大”只涉及一个版本。“今后点击照片的任意位置都能选中它”则为后续版本确定了一条规则。在 Kimjang 中，这两种操作分别称为 <a href="concepts.html#workflow">Evolve 和 Capture</a>。</p>
-<h3 id="capture-review">Capture Review</h3>
-<p>假设你已经选好了照片的点选方式，但还想比较不同的预览尺寸。你可以在一条消息里告诉 AI 这两个想法。</p>
+<div class="picker-status"><code>outputs/002-b/</code><span>已选照片 <output>0 / 3</output></span></div>
+</fieldset>
+</div>
+<p>两个界面中都只有第一张和第三张照片仍处于选中状态。用 B 版时，不用特意瞄准小小的复选框。不过，想点开照片看大图时，也会选中它。</p>
+<h3 id="capture-review">以后也想用 B 版的选择方式，该怎么做？</h3>
 <div class="agent-prompt"><blockquote>以后点照片的任意位置都能选中它。只在 B 版里试试把预览图放大。一次最多能选几张，以后再定。</blockquote></div>
 <div class="capture-reply">
-<p><strong>已写入规范</strong> 点击照片的任意位置即可选中。</p>
-<p><strong>仅 B 版</strong> 已放大预览图。</p>
-<p><strong>待定</strong> 一次可选的照片数量上限尚未确定。</p>
+<strong>Capture Review</strong>
+<p><strong>共用规格</strong> 点击照片的任意位置即可选中。</p>
+<p><strong>B 版的规格和应用</strong> 只在 B 版放大了预览图。</p>
+<p><strong>待定</strong> 一次最多能选几张照片，还没决定。</p>
 </div>
-<p>AI 会把你的要求和实际改动逐一核对。只有在各项改动的适用范围不同，或需要你做判断时，才会给出这样的简短说明。已经确定的事不会重复询问。</p></section>
+</section>
+<section id="selective-merge">
+<h2>Selective Merge</h2>
+<p>试着把 B 版的照片放大后，发现一屏能显示的照片太少了。我们把 A 版的小图和 B 版的选择方式结合起来，做一个新界面。</p>
+<div class="agent-prompt"><blockquote>把 A 的紧凑布局和 B 点照片任意位置就能选中的方式结合起来。</blockquote></div>
+<div class="capture-reply">
+<p><strong>结果</strong> AI 保留 A 版和 B 版，在 <code>outputs/</code> 下创建 C 版，并把这两项选择一起写进 C 版的 <code>project.yml</code>。</p>
+<p><strong>验证</strong> 在 C 版里，试着点两次同一张小图的边缘。第一次应该只选中这张照片，第二次应该取消选择。</p>
+</div>
+<h3>Merge Preview</h3>
+<div class="agent-prompt"><blockquote>现在点照片就会选中它，我还想加个预览功能。先别改文件，帮我想想怎么让这两个功能一起用。</blockquote></div>
+<p>例如，可以点击照片进行选择，用单独的按钮打开预览。这次只让 AI 提方案，所以文件不会改动。</p>
+</section>
 <section id="checkpoint"><h2>Capture Checkpoint</h2>
-<p>比较几个原型、选定一个版本准备正式开发时，你可能还不确定哪些选择要写进共用规格。这时，AI 只会简短地确认影响后续工作的选择。</p>
-<div class="capture-reply"><p>“你选的这个版本是用 Godot 做的。以后的新版本也用 Godot，还是只在这个版本里用？”</p></div>
-<p>已经决定的事，AI 不会再问。暂缓决定的问题会等到情况有变化时再提。AI 也不会因为修改了几次或 Level 发生变化就来问你。</p>
+<p>如果只说“我喜欢 B 版”，AI 就不知道你想保留的是选择方式还是照片大小。这时，AI 会向你确认哪些改动要沿用。</p>
+<div class="capture-reply"><p>“只保留点击照片任意位置就能选中的方式吗？以后也要继续显示大图吗？”</p></div>
 <h3 id="task-report">Task Report</h3>
 <p>较长的任务结束后，智能体会在对话中回顾你的要求和实际结果，区分已写入规格的决定和本次试验，列出验证结果，并将后续工作标为必需、建议或可选。</p>
 <div class="capture-reply">
@@ -121,7 +138,7 @@
 </div>
 <h3 id="decision-review">Decision Review</h3>
 <p>需要你做出决定才能继续的步骤，智能体会提前询问。其他问题会留到最后一起提出，并说明各选项的利弊和推荐理由。只落实你已回答的部分。</p>
-<div class="capture-reply"><p>例如，第 1 题问游戏引擎，第 2 题问操作方式，你可以回答：“1-A，2-B。引擎只用这一次，操作方式以后也保留。”</p></div>
+<div class="capture-reply"><p>“第 1 个问题，就用点照片任意位置都能选中的方式吧。第 2 个问题说的照片大小，我想再用一阵子再定。”像这样只回答一部分问题也可以。</p></div>
 </section>
 <section id="existing"><h2>在现有项目中使用 Kimjang</h2>
 <p>准备重做一款现有照片管理应用的选择界面时，哪些操作应该保留？</p>

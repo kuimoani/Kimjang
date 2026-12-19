@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Quickstart · 先来做一个记事本吧 · Kimjang</title>
-<meta name="description" content="在浏览器记事本里比较手动保存与自动保存。将选定的行为写入 YAML，再用相同的测试验证两个版本。">
+<meta name="description" content="试试记事本的不同界面设计和保存方式，把喜欢的组合写进规格。">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -56,7 +56,7 @@
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
 <a href="outputs.html">在 outputs/ 中管理版本</a>
-<a href="guides.html#compare">比较多个版本</a>
+<a href="guides.html#compare">比较 AI 做的两个界面</a>
 <a href="guides.html#existing">在现有项目中使用 Kimjang</a>
 <a href="guides.html#handoff">在新对话中继续开发</a>
 </div></details>
@@ -80,7 +80,7 @@
 <article class="focus essay notepad-guide">
 <div class="intro">
 <h1>先来做一个记事本吧</h1>
-<p>急着记下电话号码或开会时间时，要是打开浏览器就能随手记几笔，该多方便。这样的记事本用起来会是什么样？</p>
+<p>开会时，你需要一个记事本，好随手记下接下来的安排。哪种界面读起来更轻松？每次都要点“保存”合适吗？亲自试试再决定吧。</p>
 <img class="notepad-vision" src="../assets/notepad/vision.webp" width="1740" height="696" alt="一个人坐在电脑前，想象着一个像横线纸一样的记事本。">
 </div>
 
@@ -91,50 +91,43 @@
 
 <section id="generate">
 <div class="sketch-step">
-  <div><div class="tag">01　/　Generate · 做出第一版</div>
-    <h2>先试着写一行字吧</h2>
-    <p>试想一张空白的纸，上面只有闪烁的光标。眼下，打开就能打字似乎已经足够了。先这样告诉 AI 吧。</p>
+  <div><div class="tag">01　/　styles</div>
+    <h2>哪边的文字读起来更轻松？</h2>
+    <p>先用两种界面设计展示同一条笔记。保存方式保持一致，这样就能只比较界面。</p>
   </div>
   <img src="../assets/notepad/generate.webp" width="600" height="400" alt="一支铅笔正在书写笔记的第一行文字。">
 </div>
-<div class="agent-prompt"><blockquote>帮我做个能在浏览器里用的简易记事本。</blockquote></div>
-<p>在第一个记事本中输入<strong>周五下午 3 点开会</strong>，再点击<strong>重新打开记事本</strong>。</p>
-<div class="pad-demo" id="first-note">
-  <div class="pad-head"><label for="first-text">第一个记事本</label><span>刷新页面会重置示例。</span><button class="clear" type="button" id="sample-note">填入示例</button></div>
-  <textarea id="first-text" rows="2" placeholder="请在此处输入会议时间。" autocomplete="off"></textarea>
-  <div class="pad-bar"><output role="status">还没有输入内容。</output><button class="button" type="button" data-reopen>重新打开记事本</button></div>
+<div class="agent-prompt"><blockquote>做两个网页版记事本。Paper 用黄色横线纸，Night 用深蓝色背景和浅色文字。两个版本都只在我点击保存按钮时保存。</blockquote></div>
+<p>在一边输入文字，另一边也会显示相同的内容。两个记事本都要点“保存”才会保存。</p>
+<div id="designs" class="pair">
+<div class="pad-demo" data-theme="Paper">
+  <div class="pad-head"><label for="Paper-text">Paper</label><button class="button" type="button" data-save>保存</button></div>
+  <textarea id="Paper-text" rows="2" autocomplete="off">周五下午 3 点开会</textarea>
+  <div class="pad-bar"><output></output></div>
 </div>
-<p>记事本又空了。本来是怕忘了开会时间才记下来的，结果一关窗口就没了。</p>
-</section>
-
-<section id="evolve">
-<div class="sketch-step">
-  <div><div class="tag">02　/　Evolve · 添加保存功能</div>
-    <h2>让我们添加一个“保存”按钮吧。</h2>
-    <p>明天还得查看开会时间。最简单的办法是加一个按钮，写完后点一下就能保存。</p>
-  </div>
-  <img src="../assets/notepad/save.webp" width="600" height="400" alt="有人按下了新的“保存”按钮。">
+<div class="pad-demo" data-theme="Night">
+  <div class="pad-head"><label for="Night-text">Night</label><button class="button" type="button" data-save>保存</button></div>
+  <textarea id="Night-text" rows="2" autocomplete="off">周五下午 3 点开会</textarea>
+  <div class="pad-bar"><output></output></div>
 </div>
-<div class="agent-prompt"><blockquote>保留原来的记事本，再做一个带保存按钮的版本。只有点按钮才保存。用同一个浏览器重新打开时，显示上次保存的内容。</blockquote></div>
-<p>已经帮你重新填入了便签。这次先点击<strong>保存</strong>，然后重新打开记事本。</p>
-<div class="pad-demo" id="saved-note">
-  <div class="pad-head"><label for="saved-text">带保存按钮的记事本</label><button class="clear" type="button" data-reset>↺ 重置</button></div>
-  <textarea id="saved-text" rows="2" autocomplete="off">周五下午 3 点开会</textarea>
-  <div class="pad-bar"><output role="status">有未保存的修改。</output><button class="button" type="button" data-save>保存</button><button class="capture" type="button" data-reopen>重新打开记事本</button></div>
 </div>
-<p>现在能看到保存的时间了。如果会议推迟一小时，把 3 点改为 4 点后忘记保存就关掉窗口，会怎么样？</p>
-</section>
+<p class="demo-note">刷新页面会重置示例。</p>
+<p>选一个下一步想试的设计。AI 生成的每个版本（Output）都有自己的 <code>project.yml</code>，其中的 <a href="spec.html#styles"><code>styles</code></a> 用来指定这样的界面设计。</p>
+<div class="pad-choices" role="group" aria-label="记事本设计">
+<button class="capture" type="button" data-design="Paper" aria-pressed="true">Paper</button>
+<button class="capture" type="button" data-design="Night" aria-pressed="false">Night</button>
+</div></section>
 
 <section id="compare">
 <div class="sketch-step">
-  <div><div class="tag">03　/　Multiple Outputs · 比较版本</div>
-    <h2>每次都得点“保存”吗？</h2>
-    <p>自动保存可以避免忘记保存，但误删的文字也会随之消失。先试试两种方式再决定吧。</p>
+  <div><div class="tag">02　/　features</div>
+    <h2>忘了保存会怎样？</h2>
+    <p>周五的会议从下午 3 点推迟到了 4 点。这次保留你选的设计，比较一下要写进 <code>features</code> 的两种保存方式。</p>
   </div>
   <img src="../assets/notepad/compare.webp" width="600" height="400" alt="一个记事本有保存按钮，另一个会在输入时自动保存。">
 </div>
-<div class="agent-prompt"><blockquote>保留手动保存的 A 版。再做一个 B 版，输入时自动保存，不用保存按钮。两个版本的内容要分开保存。</blockquote></div>
-<p>在一边输入会同步到另一边，但两边分别保存。点击<strong>都改为下午 4 点</strong>，不要在 A 中保存，直接点击<strong>重新打开两个记事本</strong>。</p>
+<div class="agent-prompt"><blockquote id="compare-request"></blockquote></div>
+<p>两个记事本里都已保存了“周五下午 3 点开会”。点击<strong>都改为下午 4 点</strong>后，先别点“保存”，直接点击<strong>重新打开两个记事本</strong>。</p>
 <div class="pad-comparison" id="pair-notes">
   <div class="pair">
     <div class="pad-demo" id="manual-note">
@@ -151,38 +144,36 @@
   <div class="pad-tools"><button class="capture" type="button" id="reschedule">都改为下午 4 点</button><button class="button" type="button" id="reopen-pair">重新打开两个记事本</button><button class="clear" type="button" data-reset>↺ 重置</button></div>
   <output role="status">两个版本都保存了相同的会议记录。</output>
 </div>
-<p>A 保留了 3 点，B 保留了 4 点。重置后再试一次，这次在 A 中保存。重新打开时两边都是 4 点。</p>
+<p>A 恢复到上次保存的 3 点，B 显示刚改好的 4 点。下面是两个 Output 的完整规格。两者的 <code>styles</code> 相同，但 <code>features</code> 里的保存规则不同。</p>
+<div class="pair output-specs">
+  <div class="code"><div id="manual-path"></div><pre id="manual-spec"></pre></div>
+  <div class="code"><div>outputs/003-auto/project.yml</div><pre id="auto-spec"></pre></div>
+</div>
 </section>
 
 <section id="capture">
 <div class="sketch-step">
-  <div><div class="tag">04　/　Capture · 更新规范</div>
-    <h2>哪种方式更顺手？</h2>
-    <p>想放弃误改的内容时，手动保存更方便。想随时保留最新内容时，自动保存更合适。也可以稍后再决定。</p>
+  <div><div class="tag">03　/　Capture</div>
+    <h2>下次还想做什么样的记事本？</h2>
+    <p>选出以后还想用的界面设计和保存方式。把这个组合告诉 AI，它就会把你的选择作为共用需求写进根目录的 <code>project.yml</code>。</p>
   </div>
   <img src="../assets/notepad/capture.webp" width="600" height="400" alt="开发者试用记事本后，记下决定保留的行为。">
 </div>
-<div class="pad-choices" role="group" aria-label="未来版本应该遵循哪种保存策略呢？">
+<div class="capture-options">
+<div><code>styles</code><div class="pad-choices" role="group" aria-label="记事本设计">
+<button class="capture" type="button" data-design="Paper" aria-pressed="true">Paper</button>
+<button class="capture" type="button" data-design="Night" aria-pressed="false">Night</button>
+</div></div>
+<div><code>features</code><div class="pad-choices" role="group" aria-label="未来版本应该遵循哪种保存策略呢？">
   <button class="capture" type="button" data-policy="manual" aria-pressed="false">A · 手动保存</button>
   <button class="capture" type="button" data-policy="auto" aria-pressed="true">B · 自动保存</button>
   <button class="capture" type="button" data-policy="open" aria-pressed="false">暂不决定</button>
 </div>
-<p>告诉 AI 下个版本要保留哪种行为。暂时没想好，就只记录两个版本的共同点。</p>
-<div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
-<p>AI 将你的选择写进 <code>project.yml</code>。切换保存方式，看看<strong>不点击保存就关闭窗口</strong>后应该显示几点。</p>
-<div class="code"><div>project.yml · 记事本<button data-copy>复制</button></div><pre id="chosen"></pre></div>
-</section>
-
-<section id="verify">
-<div class="sketch-step">
-  <div><div class="tag">05　/　Verify · 测试两个版本</div>
-    <h2>重新打开时，显示的是预期的时间吗？</h2>
-    <p>刚修改完，两边都显示下午 4 点。要知道实际保存了几点，需要关闭后再打开。</p>
-  </div>
-  <img src="../assets/notepad/verify.webp" width="600" height="400" alt="用放大镜查看重新打开的记事本中保存的内容。">
 </div>
-<div class="agent-prompt"><blockquote>在 A 和 B 中保存“周五下午 3 点开会”，改成 4 点后不点保存就重新打开。分别是几点？只检查是否符合 project.yml。</blockquote></div>
-<p>下面用相同的测试检查两个版本。测试使用单独的记事本，不会覆盖你输入的内容。</p>
+</div>
+<div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
+<div class="code"><div>project.yml · 记事本</div><pre id="chosen"></pre></div>
+<div id="verify"><h3>改成下午 4 点后不点保存就重新打开</h3>
 <div id="checks" aria-live="polite">
   <table class="reference-grid">
     <thead><tr><th scope="col">检查项</th><th scope="col">预期结果</th><th scope="col">A · 手动保存</th><th scope="col">B · 自动保存</th></tr></thead>
@@ -190,8 +181,8 @@
   </table>
   <p id="note-verdict"></p>
 </div>
-<p><a href="#capture">切换保存方式</a>后再比较。代码没变，但通过测试的版本会随需求而变。</p>
-<p>试过空白记事本，才发现需要保存。改过开会时间，才意识到还得决定什么时候保存。Kimjang 要做的，就是<strong>把试用中发现的需求带到下一版</strong>。</p>
+</div>
+<p>只想改界面设计，就修改 <code>styles</code>。想换保存方式，就修改 <code>features</code>。<a href="pomodoro.html#timer-styles">也可以看看 Pomodoro Timer 示例中如何只修改其中一个 Output。</a></p>
 </section>
 </article>
 <!-- pager -->
