@@ -1,0 +1,16 @@
+name: Output management
+desc: Compare independent alternatives without changing the default project.
+rules:
+  - Use the root project by default. Discover alternatives from direct folders under outputs/ with a project.yml. Never require a registry, active selection or version switch.
+  - Keep an optional chronological list of meaningful completed changes in each project's own history. Use one location, inline or in a sibling history.yml. Omit dates, routine creation, plans and verification reports.
+  - Track changes only in their destination. Preserve existing history without copying a donor's history. Review desc when behavior changes.
+  - Compare alternatives without edits. Apply explicitly requested behavior to main through Selective Merge. Preserve other projects and unrelated decisions.
+cases:
+  - name: Resume after a targeted edit
+    given: The last request changed only an alternative.
+    when: The next request adds search without naming a target.
+    then: Add search to main and record the change there. Preserve the alternative.
+  - name: Split the history
+    given: A project's change log has grown long.
+    when: Move all entries from project.yml into history.yml.
+    then: Preserve entry order. Both CLIs report unchanged maturity and an empty Spec Diff.

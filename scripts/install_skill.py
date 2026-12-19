@@ -17,7 +17,7 @@ def skill_files(agent):
     """Return the same source files for a local install and a downloadable Skill."""
     source = ROOT / "skills" / AGENTS[agent]["source"]
     paths = {"SKILL.md": source / "SKILL.md"}
-    for name in ("generate", "specification", "review", "verify", "repair"):
+    for name in ("generate", "outputs", "specification", "review", "verify", "repair"):
         key = f"references/{name}.md"
         paths[key] = source / key
     if agent == "codex":

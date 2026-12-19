@@ -23,6 +23,8 @@ features:
       - Award a level only when its checks pass.
       - Validate YAML and JSON Schema and provide human-readable diagnostics and a JSON report.
       - Provide independent Python and Node.js implementations with the same maturity rules.
+      - Both CLIs discover features/ or a legacy specs/ tree beside project.yml. Reject a project with both directories.
+      - Validate optional history as a nonempty list of nonblank strings inline or as the only field in history.yml. Reject mixed locations. Exclude history from maturity and Spec Diff for both projects.
       - List the entry and all discovered feature files in JSON. Compare resolved specifications with --compare. Match siblings by name independent of file layout and feature order. Keep order significant for rules, cases, examples and input data.
       - With --advice, flag repeated rule text and conflicting results for identical example inputs within a feature. Advice and differences alone never change the exit code.
       - Color maturity labels, diagnostics and pass or fail results in the terminal and in the Tools page examples. Preserve plain JSON output.
@@ -40,7 +42,7 @@ features:
         when: Check the document without a target.
         then: Pass with Search at Level 2 and Sort at Level 0.
       - name: Move a rule to a detail file
-        given: A snapshot has an inline rule and the current project stores the same feature in specs/.
+        given: A snapshot has an inline rule and the current project stores the same feature in features/ with a different history.
         when: Compare the snapshot with the project, then change the rule in the feature file and compare again.
         then: Report no changes first, then show the old and new rule. An unreadable baseline must never produce an empty diff.
 
@@ -51,7 +53,7 @@ features:
       - When a request and an existing rule conflict and the intended change is unclear, show both outcomes for the same input and defer only the disputed choice.
       - Start with a desired feature, build it, use it and improve it repeatedly. Capture decisions as they become clear through use.
       - Use the Kimjang Skill for user-wide and project-scoped installations. Let the agent run kjlint after specification changes.
-      - Package Kimjang Skill v0.4.0 as kimjang with one shared SKILL.md and five references for Codex and Claude Code. Keep installation paths and invocation syntax specific to each agent.
+      - Package Kimjang Skill v0.5.0 as kimjang with one shared SKILL.md and six references for Codex and Claude Code. Keep installation paths and invocation syntax specific to each agent.
       - Delegate verification to one independent subagent when supported and allowed. If delegation is unavailable or incomplete, run the remaining checks in the current agent.
       - Use reversible defaults for an initial trial. Ask before changing an established workflow when the user has not resolved the trade-off.
       - After users try the result, ask only about consequential choices that remain open for future versions. Respect explicit deferrals. Apply the Capture rules regardless of lint status.
@@ -66,6 +68,7 @@ features:
         rules:
           - Check every applicable Rule, Case and Example for each version against the current YAML. Keep separate evidence for distinct behaviors.
           - Run automated tests against the actual implementation. Use the specified inputs and expected outcomes, including boundary cases. Verify observable effects directly.
+          - Review both sides of confirmed limits even at Level 2. During development, capture missing high-value Cases or Examples without duplicating equivalent checks. During verification alone, report gaps without edits. No extra cases are required for maturity.
           - Report expected and observed results with evidence per item. PASS requires a successful check, FAIL an observed mismatch, and NOT TESTED an explanation of what could not be checked.
           - Keep features with no agreed criteria separate from missed tests. A lint pass does not waive any check.
           - Report the output path, test method, input or action, expected and observed results in the conversation. Do not generate a verification file or reuse evidence from a different build.

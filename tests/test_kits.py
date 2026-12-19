@@ -21,6 +21,35 @@ def skill_version():
 
 
 class PortableTests(unittest.TestCase):
+    def test_feature_history_and_boundary_review_in_both_skills(self):
+        for agent in AGENTS:
+            with self.subTest(agent=agent), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                with ZipFile(ROOT / f"kits/kimjang-{agent}.zip") as kit:
+                    kit.extractall(root)
+                skill = root / "kimjang"
+                refs = skill / "references"
+                entry = (skill / "SKILL.md").read_text(encoding="utf8")
+                self.assertIn("references/outputs.md", entry)
+                self.assertIn("both sides of confirmed limits", entry)
+                self.assertIn("last allowed input", (refs / "verify.md").read_text(encoding="utf8"))
+                guide = (refs / "outputs.md").read_text(encoding="utf8")
+                history = yaml.safe_load(re.search(r"```yaml\n(.+?)\n```", guide, re.S)[1])
+                self.assertEqual(set(history), {"history"})
+                (root / "history.yml").write_text(yaml.safe_dump(history))
+                spec = root / "project.yml"
+                spec.write_text("project: Venue\nfeatures: [{name: Admission}]\n")
+                (root / "features").mkdir()
+                (root / "features/group.yml").write_text("name: Group\nrules: [Admit four together]\n")
+                reports = []
+                for runtime, script in (("node", "kjlint.mjs"), (sys.executable, "kjlint.py")):
+                    result = subprocess.run([runtime, skill / "scripts" / script, spec, "--json"],
+                                            cwd=root, check=True, capture_output=True)
+                    reports.append(json.loads(result.stdout))
+                self.assertEqual(reports[0], reports[1])
+                self.assertEqual(reports[0]["files"], ["project.yml", "history.yml", "features/group.yml"])
+                self.assertEqual([f["name"] for f in reports[0]["features"]], ["Admission", "Group"])
+
     def test_project_workflow_in_both_downloads(self):
         for agent in AGENTS:
             with self.subTest(agent=agent), ZipFile(ROOT / f"kits/kimjang-{agent}.zip") as kit:
@@ -61,7 +90,7 @@ class PortableTests(unittest.TestCase):
 
     def test_shared_workflow(self):
         source = ROOT / "skills/kimjang"
-        refs = {"generate", "review", "repair", "verify", "specification"}
+        refs = {"generate", "outputs", "review", "repair", "verify", "specification"}
         for agent in AGENTS:
             filename = f"kimjang-{agent}.zip"
             archive = ROOT / "kits" / filename
@@ -156,7 +185,8 @@ class PortableTests(unittest.TestCase):
                 self.assertIn("## Feature files", spec)
                 self.assertIn("changes: []", spec)
                 self.assertIn("specification.md#feature-files)", build)
-                self.assertIn("specs/", build)
+                self.assertIn("features/", build)
+                self.assertIn("legacy `specs/`", spec)
 
     def test_skill_archives(self):
         with tempfile.TemporaryDirectory() as tmp:

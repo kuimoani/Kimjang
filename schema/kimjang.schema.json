@@ -4,7 +4,9 @@
   "type": "object",
   "additionalProperties": false,
   "minProperties": 1,
+  "dependentSchemas": { "history": { "minProperties": 2 } },
   "properties": {
+    "history": { "$ref": "#/$defs/textList", "description": "Optional change log, excluded from requirements and maturity." },
     "project": { "$ref": "#/$defs/text", "description": "Project name" },
     "desc": { "$ref": "#/$defs/text", "description": "Purpose or background" },
     "stack": { "$ref": "#/$defs/stack" },
@@ -13,6 +15,12 @@
     "features": { "$ref": "#/$defs/features" }
   },
   "$defs": {
+    "historyFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["history"],
+      "properties": { "history": { "$ref": "#/$defs/textList" } }
+    },
     "text": { "type": "string", "pattern": "\\S" },
     "stack": {
       "description": "Technology choices in plain language. Include the intended use where helpful.",

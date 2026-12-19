@@ -17,6 +17,7 @@ const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
 const ajv = new Ajv({ allErrors: true, strictRequired: false, ownProperties: true });
 const project = ajv.compile(schema);
 const feature = ajv.compile({ $defs: schema.$defs, $ref: '#/$defs/feature' });
+const historyFile = ajv.compile({ $defs: schema.$defs, $ref: '#/$defs/historyFile' });
 
 // Keep the old linked format isolated to the read-only --compare side.
 function snapshotValidators() {
@@ -150,7 +151,13 @@ function lint(entry, target, selector, advise = false, baseline = false) {
         if (issue.keyword === 'additionalProperties') {
           const key = issue.params.additionalProperty;
           ptr += '/' + escape(key);
-          message = key === 'file' ? 'Move the complete named feature into specs/ and remove file.' : 'Unknown key ' + key;
+          message = key === 'file' ? 'Move the complete named feature into features/ and remove file.' : 'Unknown key ' + key;
+        } else if (issue.keyword === 'minProperties' && ptr === '' && Object.hasOwn(data, 'history')) {
+          message = 'Add project information or requirements alongside history.';
+        } else if (ptr === '/history' && ['type', 'minItems'].includes(issue.keyword)) {
+          message = 'Use a nonempty list of changes or omit history.';
+        } else if (/^\/history\/\d+$/.test(ptr) && ['type', 'pattern'].includes(issue.keyword)) {
+          message = 'Write each change as nonblank text.';
         } else if (ptr.endsWith('/stack') && ['type', 'minItems'].includes(issue.keyword)) {
           message = 'Use a nonempty list of technologies or omit stack.';
         } else if (/\/stack\/\d+$/.test(ptr) && ['type', 'pattern'].includes(issue.keyword)) {
@@ -172,26 +179,55 @@ function lint(entry, target, selector, advise = false, baseline = false) {
     return data;
   }
 
+  function sibling(name) {
+    const file = path.join(root, name);
+    try {
+      return fs.lstatSync(file, { throwIfNoEntry: false });
+    } catch {
+      error('IO', 'Cannot inspect path.', location(file));
+    }
+  }
+
+  function projectFiles(doc, legacy) {
+    const file = path.join(root, 'history.yml');
+    const info = sibling('history.yml');
+    if (info) {
+      if (!info.isFile() || info.isSymbolicLink()) {
+        error('IO', 'Use a regular history.yml without links.', location(file));
+      } else if (Object.hasOwn(doc, 'history')) {
+        error('HISTORY', 'Keep history inline or in history.yml, not both.', location(entry, '/history'));
+      } else {
+        read(file, historyFile);
+      }
+    }
+    if (legacy) return;
+    const current = sibling('features'), previous = sibling('specs');
+    if (current && previous) {
+      error('DIR', 'Resolve features/ and specs/ before continuing.', location(entry));
+      return;
+    }
+    if (current || previous) return path.join(root, current ? 'features' : 'specs');
+  }
+
   function directory(folder) {
     if (!folder) return [];
     let paths;
     try {
       const info = fs.lstatSync(folder, { throwIfNoEntry: false });
-      if (!info && folder === path.join(root, 'specs')) return [];
       if (!info?.isDirectory() || info.isSymbolicLink()) {
-        error('DIR', 'Use a regular specs directory without links.', location(folder));
+        error('DIR', 'Use a regular feature directory without links.', location(folder));
         return [];
       }
       paths = fs.readdirSync(folder, { withFileTypes: true })
         .sort((a, b) => Buffer.compare(Buffer.from(a.name), Buffer.from(b.name)));
     } catch {
-      error('IO', 'Cannot read specs directory.', location(folder));
+      error('IO', 'Cannot read feature directory.', location(folder));
       return [];
     }
     const files = new Map(), dirs = new Map(), children = [];
     for (const item of paths) {
       const file = path.join(folder, item.name);
-      if (item.isSymbolicLink()) error('DIR', 'Links are not allowed in specs/.', location(file));
+      if (item.isSymbolicLink()) error('DIR', 'Links are not allowed in feature directories.', location(file));
       else if (item.isDirectory()) dirs.set(item.name, file);
       else if (item.name.endsWith('.yml')) {
         if (item.isFile() && item.name.length > 4) files.set(item.name.slice(0, -4), file);
@@ -226,7 +262,7 @@ function lint(entry, target, selector, advise = false, baseline = false) {
       seen.add(f.name);
       let src = file, key = ptr, body = f;
       if (f.file && !legacy) {
-        error('SCHEMA', 'Move the complete named feature into specs/ and remove file.', location(file, ptr + '/file'));
+        error('SCHEMA', 'Move the complete named feature into features/ and remove file.', location(file, ptr + '/file'));
         continue;
       }
       if (f.file) {
@@ -267,8 +303,9 @@ function lint(entry, target, selector, advise = false, baseline = false) {
   const doc = read(entry, snapshot ? snapshot.project : project);
   const hasLinks = node => node.features?.some(f => f.file || hasLinks(f));
   const legacy = baseline && doc && hasLinks(doc);
-  const folder = path.basename(entry) === 'project.yml' && !legacy ? path.join(root, 'specs') : undefined;
-  const resolved = doc && walk(entry, doc, '', [], [], folder);
+  const folder = doc && path.basename(entry) === 'project.yml' ? projectFiles(doc, legacy) : undefined;
+  const { history, ...requirements } = doc ?? {};
+  const resolved = doc && walk(entry, requirements, '', [], [], folder);
   const valid = diagnostics.length === 0;
   if (!diagnostics.length && selector !== undefined) {
     features = features.filter(f => [f.id, f.name, f.hierarchy.join('/')].includes(selector));

@@ -10,7 +10,7 @@ rules:
 cases:
   - name: Reorganize a long specification
     given: A feature has rules and cases in project.yml.
-    when: The user asks to move it into specs/ without changing its meaning.
+    when: The user asks to move it into features/ without changing its meaning.
     then: The resolved comparison is empty. The same feature has the same maturity.
   - name: Similar wording can describe separate events
     given: Starting and restarting have separate rules. Two examples also disagree about the same input.

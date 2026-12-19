@@ -42,6 +42,10 @@ cases:
     given: The user has already chosen the scope of one new requirement.
     when: Apply the change and then receive the same request again.
     then: Keep one rule. Do not show a Capture Review or ask for confirmation.
+  - name: One side of a confirmed limit
+    given: Uploads of up to ten megabytes are accepted. An existing example rejects an eleven-megabyte file.
+    when: Implement this limit and check the examples for whole-megabyte inputs.
+    then: Capture the missing ten-megabyte success once. Test both sides without raising the maturity threshold.
   - name: Review without edits
     given: A proposed change is clear but the user asks only what would be recorded.
     when: Review the proposal.

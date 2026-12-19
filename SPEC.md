@@ -43,7 +43,7 @@ Text fields must contain a non-space character. Omit unused lists. Structural li
 
 ### Technology stack
 
-`stack` is an optional list of nonblank strings. Use a technology name or describe how it is used. Omit the key when undecided. A project stack supplies defaults for the project. A feature can add technologies at its own scope, including in nested features or files under `specs/`.
+`stack` is an optional list of nonblank strings. Use a technology name or describe how it is used. Omit the key when undecided. A project stack supplies defaults for the project. A feature can add technologies at its own scope, including in nested features or files under `features/`.
 
 ```yaml
 project: Arcade
@@ -80,13 +80,13 @@ features:
 
 Use a plain path or a Markdown link in text. Quote YAML strings starting with a link. There is no required folder or link field. Place shared material in `references/` next to the root project.yml and local material next to an Output's project.yml in its own `references/`. Keep runtime assets in app/.
 
-Resolve paths from the file that mentions them. For example, `specs/badge.yml` reaches the shared mark via `../references/mark.svg`. From `outputs/001-badge/project.yml`, use `../../references/mark.svg` for that shared image or `references/mark.svg` for a local image. Update paths on moves. A path change appears as a text change during comparison.
+Resolve paths from the file that mentions them. For example, `features/badge.yml` reaches the shared mark via `../references/mark.svg`. From `outputs/001-badge/project.yml`, use `../../references/mark.svg` for that shared image or `references/mark.svg` for a local image. Update paths on moves. A path change appears as a text change during comparison.
 
 kjlint validates list structure. It does not open the linked material. The agent checks the rendered screen against the requested attributes only. Report observable mismatches and unavailable checks separately. Leave matters of taste for the user.
 
 ### Output specifications
 
-The root project.yml and its specs/ tree describe common decisions. Each Output has its own complete project.yml and optional specs/ beside app/. Both use this same format. Write descriptive text in the user's language for a new project unless instructed otherwise. Preserve an existing specification's language and the English field names.
+The root project.yml and its optional features/ tree describe the main implementation. Each requested alternative under outputs/ has its own complete project.yml and optional features/ beside app/. Both use this same format. Write descriptive text in the user's language for a new project unless instructed otherwise. Preserve an existing specification's language and the English field names.
 
 For example, two games can share the same engine and scoring requirements. A voxel version can add a camera feature that a sprite version does not need. The following is an excerpt from the voxel version:
 
@@ -101,6 +101,19 @@ features:
 ```
 
 When evolving a version, update its affected requirements and tests alongside the application. A fix that restores specified behavior needs no rule change. Keep other versions intact. Capture only agreed common decisions in the root. Branch or use version control to retain earlier states. A local difference does not by itself override a mandatory shared constraint.
+
+### Change history
+
+Record meaningful completed changes in an optional top-level `history` list, oldest first. Each item is a nonblank string. Keep at least one project field alongside inline history. For a longer log, move the entire list to a sibling `history.yml` with no other keys. Use one location per project. History is metadata and has no effect on feature maturity or Spec Diff.
+
+For example, a short log can stay in `project.yml`. To split it out, move only the `history` field and its entries to `history.yml`.
+
+```yaml
+project: Venue
+history:
+  - Added group admission.
+  - Displayed remaining seats during admission.
+```
 
 ### Incomplete cases
 
@@ -132,11 +145,11 @@ Use Orders/Search to distinguish the second search. Keep product-search stable w
 
 ### Feature files
 
-Start with `project.yml`. Its optional sibling `specs/` is the only discovery directory. A project can mix inline features and files. Loading a different entry filename reads that document alone.
+Start with `project.yml`. Use the adjacent `features/` directory for new projects. An existing `specs/` directory is also supported. If both exist, resolve the ambiguity before linting. A project can mix inline features and files. Loading a different entry filename reads that document alone.
 
 ```text
 project.yml                   project: Shop
-specs/
+features/
   orders.yml                  name: Orders
   orders/
     search.yml                name: Search
@@ -145,15 +158,15 @@ specs/
   products.yml                name: Products
 ```
 
-Each `.yml` inside `specs/` contains one complete feature at the top level, including its name and any inline children. Validate it against `#/$defs/feature`. Validate `project.yml` against the schema root. No extra fields or links are needed.
+Each `.yml` inside `features/` contains one complete feature at the top level, including its name and any inline children. Validate it against `#/$defs/feature`. Validate `project.yml` against the schema root. No extra fields or links are needed.
 
 - A folder belongs to the sibling file with the same stem. For example, `orders/search.yml` defines a child of `orders.yml`. A directory without a matching file is an error. Use ordinary files and directories, without symbolic links or junctions.
 - The YAML name determines the logical path, such as `Orders/Search/Filters`. Siblings must have distinct names, even with different ids. Resolve collisions by changing the name or parent. Keep the same name under different parents when useful.
-- Read inline children first, then files in UTF-8 filename order. Files with other extensions do not contribute features. No project-wide search is performed. Keep other projects and output directories outside `specs/`.
+- Read inline children first, then files in UTF-8 filename order. Files with other extensions do not contribute features. No project-wide search is performed. Keep other projects and output directories outside `features/`.
 
 ### Migrating a linked v0.1 specification
 
-Make an isolated copy of the complete current specification. Combine each old header (name, id, desc) with its body. Move the complete feature into `specs/` or keep it inline. Remove the old `file` key and check for incoming links. To split a nested feature into a file, give its parent a file too. Compare the migrated project with the copy before making other changes. A layout-only migration must yield `changes: []`.
+Make an isolated copy of the complete current specification. Combine each old header (name, id, desc) with its body. Move the complete feature into `features/` or keep it inline. Remove the old `file` key and check for incoming links. To split a nested feature into a file, give its parent a file too. Compare the migrated project with the copy before making other changes. A layout-only migration must yield `changes: []`.
 
 Keep legacy linked baselines intact. Only the baseline of `--compare` accepts the old format. If it contains a `file` reference, only explicitly linked files belong to that baseline, even when a directory was named `specs/`. Paths remain relative to the containing file and within the entry directory. Do not mix linked and auto-discovered formats.
 

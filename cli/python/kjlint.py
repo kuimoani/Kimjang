@@ -10,7 +10,7 @@ import sys
 import yaml
 from jsonschema import Draft202012Validator
 
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 SPEC = "0.3"
 LEVELS = ("feature", "rule", "case")
 HERE = Path(__file__).resolve().parent
@@ -131,6 +131,7 @@ class Lint:
         self.legacy = False
         defs = schema["$defs"]
         self.feature = Draft202012Validator({"$defs": defs, "$ref": "#/$defs/feature"})
+        self.history = Draft202012Validator({"$defs": defs, "$ref": "#/$defs/historyFile"})
         if baseline:
             # Only --compare may load the previous format. Keep it out of the authoring schema.
             defs = schema["$defs"] = deepcopy(defs)
@@ -182,7 +183,13 @@ class Lint:
                 path += (unknown[0],)
                 message = "Unknown key " + ", ".join(unknown)
                 if unknown == ["file"]:
-                    message = "Move the complete named feature into specs/ and remove file."
+                    message = "Move the complete named feature into features/ and remove file."
+            elif e.validator == "minProperties" and validator is self.project and "history" in data:
+                message = "Add project information or requirements alongside history."
+            elif path == ("history",) and e.validator in ("type", "minItems"):
+                message = "Use a nonempty list of changes or omit history."
+            elif path[:-1] == ("history",) and e.validator in ("type", "pattern"):
+                message = "Write each change as nonblank text."
             elif e.validator == "required":
                 message = "Missing field. " + e.message
             elif path[-1:] == ("stack",) and e.validator in ("type", "minItems"):
@@ -201,6 +208,37 @@ class Lint:
         self.cache[file] = data
         return data
 
+    def sibling(self, name):
+        path = self.root / name
+        try:
+            return path.lstat()
+        except FileNotFoundError:
+            return None
+        except OSError:
+            self.error("IO", "Cannot inspect path.", path)
+            return None
+
+    def project_files(self, doc):
+        """Validate metadata separately and choose a single discovery root."""
+        history = self.root / "history.yml"
+        info = self.sibling(history.name)
+        if info:
+            if not stat.S_ISREG(info.st_mode) or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+                self.error("IO", "Use a regular history.yml without links.", history)
+            elif "history" in doc:
+                self.error("HISTORY", "Keep history inline or in history.yml, not both.", self.entry, ("history",))
+            else:
+                self.read(history, self.history)
+        if self.legacy:
+            return None
+        current, previous = self.sibling("features"), self.sibling("specs")
+        if current and previous:
+            self.error("DIR", "Resolve features/ and specs/ before continuing.", self.entry)
+            return None
+        if current or previous:
+            return self.root / ("features" if current else "specs")
+        return None
+
     def directory(self, folder):
         """Yield named feature files and their matching child directories. Never follow links."""
         if folder is None:
@@ -208,15 +246,11 @@ class Lint:
         try:
             info = folder.lstat()
             if not stat.S_ISDIR(info.st_mode) or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
-                self.error("DIR", "Use a regular specs directory without links.", folder)
+                self.error("DIR", "Use a regular feature directory without links.", folder)
                 return
             paths = sorted(folder.iterdir(), key=lambda p: p.name)
-        except FileNotFoundError:
-            if folder != self.root / "specs":
-                self.error("IO", "Cannot read specs directory.", folder)
-            return
         except OSError:
-            self.error("IO", "Cannot read specs directory.", folder)
+            self.error("IO", "Cannot read feature directory.", folder)
             return
         files, dirs = {}, {}
         for path in paths:
@@ -226,7 +260,7 @@ class Lint:
                 self.error("IO", "Cannot inspect path.", path)
                 continue
             if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
-                self.error("DIR", "Links are not allowed in specs/.", path)
+                self.error("DIR", "Links are not allowed in feature directories.", path)
             elif stat.S_ISDIR(info.st_mode):
                 dirs[path.name] = path
             elif path.name.endswith(".yml"):
@@ -259,7 +293,7 @@ class Lint:
             seen.add(feature["name"])
             src, body, key = file, feature, p
             if "file" in feature and not self.legacy:
-                self.error("SCHEMA", "Move the complete named feature into specs/ and remove file.", file, p + ("file",))
+                self.error("SCHEMA", "Move the complete named feature into features/ and remove file.", file, p + ("file",))
                 continue
             if "file" in feature:
                 try:
@@ -300,7 +334,8 @@ class Lint:
                 return any("file" in f or has_links(f) for f in node.get("features", []))
 
             self.legacy = self.baseline and has_links(doc)
-            folder = self.root / "specs" if self.entry.name == "project.yml" and not self.legacy else None
+            folder = self.project_files(doc) if self.entry.name == "project.yml" else None
+            doc = {key: value for key, value in doc.items() if key != "history"}
             self.resolved = self.walk(self.entry, doc, advise=advise, folder=folder)
         extra = {}
         if advise:

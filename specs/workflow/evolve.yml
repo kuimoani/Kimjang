@@ -1,6 +1,6 @@
 name: Evolve
 rules:
-  - Use the Output identified by the user or clear context. Ask when unclear. Update its app/ and affected local requirements together in place. Preserve unrelated behavior and all other Outputs.
+  - Edit main unless the request targets an alternative. Update the target implementation and affected local requirements together in place. Preserve unrelated behavior and all other projects.
   - Branch only to compare alternatives or preserve the original on request. Start from the selected app/ and its local requirements, then apply the requested changes to the branch only.
   - Before every edit or branch, compare the local specification to the current resolved specification and check the relevant app behavior.
   - Follow explicit scope without asking again. Skip already satisfied differences. For unrelated differences, preserve the app behavior and briefly report what stayed different.

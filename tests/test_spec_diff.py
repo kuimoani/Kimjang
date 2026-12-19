@@ -32,6 +32,65 @@ class SpecDiffTests(unittest.TestCase):
             self.assertEqual(report, results[0])
         return results[0]
 
+    def test_split_features_and_history_preserve_meaning(self):
+        group = 'name: Group\nrules: [Admit four together]\nexamples: [{input: 8, expected: 12}]\n'
+        self.snapshot.write_text('project: Venue\nhistory: [Initial trial]\nfeatures:\n'
+                                 '  - name: Admission\n  - name: Group\n'
+                                 '    rules: [Admit four together]\n    examples: [{input: 8, expected: 12}]\n')
+        self.current.write_text('project: Venue\nfeatures: [{name: Admission}]\n')
+        folder = self.root / 'features'
+        folder.mkdir()
+        detail = folder / 'group.yml'
+        detail.write_text(group)
+        (self.root / 'history.yml').write_text('history: [Newer entry]\n')
+        result = self.reports('--compare', self.snapshot)
+        self.assertEqual(result['files'], ['project.yml', 'history.yml', 'features/group.yml'])
+        self.assertEqual([(r['name'], r['level']) for r in result['features']], [('Admission', 0), ('Group', 2)])
+        self.assertEqual(result['changes'], [])
+        self.reports('--feature', 'Group', '--target', 'case')
+        detail.write_text(group.replace('12', '13'))
+        diff = self.reports('--compare', self.snapshot)['changes']
+        self.assertEqual(len(diff), 1)
+        self.assertEqual((diff[0]['before'], diff[0]['after']), (12, 13))
+        (folder / 'group').mkdir()
+        (folder / 'group/limit.yml').write_text('name: Limit\n')
+        result = self.reports('--feature', 'Group/Limit', '--target', 'rule', status=1)
+        self.assertEqual(result['diagnostics'][0]['file'], 'features/group/limit.yml')
+        (self.root / 'specs').mkdir()
+        self.assertEqual(self.reports(status=1)['diagnostics'][0]['code'], 'DIR')
+
+    def test_boundary_review_does_not_raise_the_maturity_threshold(self):
+        rule = 'features:\n  - name: Upload\n    rules: [Allow files up to 10 MB]\n    examples:\n'
+        rejected = '      - {input: 11, expected: rejected}\n'
+        accepted = '      - {input: 10, expected: accepted}\n'
+        for count, examples in enumerate([rejected, rejected + accepted], start=1):
+            self.current.write_text(rule + examples)
+            report = self.reports('--target', 'case')
+            feature, = report['features']
+            self.assertEqual((feature['level'], feature['evidence']), (2, count))
+
+    def test_history_errors_are_not_silent(self):
+        for body in ('history: [Log]', 'project: X\nhistory: []', 'project: X\nhistory: text',
+                     'project: X\nhistory: ["  "]', 'project: X\nhistory: [42]',
+                     'features: [{name: Group, history: [Log]}]'):
+            with self.subTest(body=body):
+                self.current.write_text(body)
+                self.assertEqual(self.reports(status=1)['diagnostics'][0]['code'], 'SCHEMA')
+        self.current.write_text('project: X\nhistory: [Change]')
+        sidecar = self.root / 'history.yml'
+        sidecar.write_text('history: [Other]')
+        self.assertEqual(self.reports(status=1)['diagnostics'][0]['code'], 'HISTORY')
+        self.current.write_text('project: X')
+        for body in ('history: [Log]\nproject: X', 'history: []', 'history: [false]'):
+            sidecar.write_text(body)
+            self.assertEqual(self.reports(status=1)['diagnostics'][0]['file'], 'history.yml')
+        sidecar.write_text('history: [Valid]')
+        self.snapshot.write_text('project: X\nhistory: [Original]')
+        (self.snapshot.parent / 'history.yml').write_text('history: [Other]')
+        report = self.reports('--compare', self.snapshot, status=1)
+        self.assertIsNone(report['changes'])
+        self.assertEqual(report['diagnostics'][0]['source'], 'baseline')
+
     def test_output_rules_and_local_feature_evolve_independently(self):
         shared = 'desc: 작은 정원을 꾸민다.\nstack: [Phaser]\nrules: [식물에 물을 준다.]\n'
         self.current.write_text(shared, encoding="utf8")
