@@ -174,3 +174,9 @@ header .edition {font-family:var(--mono)}
 .stack-builds {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .stack-builds .code {margin:8px 0 18px}
 .stack-builds .code>div {font-size:13px;padding-inline:14px}
+.style-check {display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0;border:1px solid var(--line);border-radius:16px;background:#fffef9}
+.style-check > div {display:grid;grid-template-rows:84px auto;place-items:center;gap:8px;padding:14px 4px 20px}
+.style-check > div + div {border-left:1px solid var(--line)}
+.style-check .swatch {width:110px;height:44px;border:3px solid #15392f}
+.style-check .leaf {background:#a6d979}
+.style-check .bowl {background:#fa583d}

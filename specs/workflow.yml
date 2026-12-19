@@ -3,5 +3,7 @@ desc: Use working implementations to discover requirements. Users can repeat Gen
 rules:
   - Keep implementation results separate from the requirements. Report what each output actually did against the agreed expectations and identify untested behavior.
   - Keep each Output directly under outputs/. Default to a free sequence number and short label such as 001-piano. Store the runnable project in app/.
-  - A creation Snapshot contains project.yml and all discovered specs/ feature files beside app/ at their original relative paths. Preserve all shared content except stack. Record the technologies actually used at creation, then keep the Snapshot immutable.
+  - Each Output owns a complete current project.yml and optional specs/ beside app/. Use ordinary rules and features for distinctive behavior and appearance. Maintain the actual stack in the same tree.
+  - Compare from Output to root before editing or branching and after updating. Differences alone do not establish history, a defect or permission to delete local behavior.
+  - Validate each changed tree separately. Check applicable shared and local expectations. Preserve unrelated Outputs and their specifications.
   - Use the current root project.yml and its optional specs/ tree for agreed requirements. Do not add an Output registry, parent or selection fields, or verification records to YAML.

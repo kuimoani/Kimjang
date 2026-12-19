@@ -73,6 +73,26 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
           }
           if(name==='spec.html'){
             assert.ok((await text('#yaml-fields')).includes('stack'));
+            assert.ok((await text('#yaml-fields')).includes('styles'));
+            assert.match(await text('#styles pre'), /styles:[\s\S]+styles:[\s\S]+\(references\/mark\.svg\)/);
+            const panel=page.locator('.style-check');
+            const png=await panel.screenshot({scale:'css'});
+            const samples=await panel.evaluate(async (panel,encoded)=>{
+              const image=new Image(), canvas=document.createElement('canvas');
+              image.src='data:image/png;base64,'+encoded;
+              await image.decode();
+              canvas.width=image.width;
+              canvas.height=image.height;
+              const ctx=canvas.getContext('2d');
+              ctx.drawImage(image,0,0);
+              const bounds=panel.getBoundingClientRect();
+              function sample(selector,x=0.5,y=0.5){
+                const r=panel.querySelector(selector).getBoundingClientRect();
+                return [...ctx.getImageData(r.x-bounds.x+r.width*x,r.y-bounds.y+r.height*y,1,1).data.slice(0,3)];
+              }
+              return [sample('img',.4,.24),sample('img',.48,.78),sample('.leaf'),sample('.bowl')];
+            },png.toString('base64'));
+            assert.deepEqual(samples,[[166,217,121],[250,88,61],[166,217,121],[250,88,61]]);
             assert.match(await text('#stack pre'),/stack:[\s\S]+Deno[\s\S]+stack:[\s\S]+Phaser/);
             const blocks=await page.locator('#files pre').allTextContents();
             assert.equal(blocks[0],msg('spec39'));
@@ -213,14 +233,32 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
             assert.equal(await filled(),5);
           }else if(name==='pomodoro.html'){
             const digits=id=>text('#'+id+' [role=timer]');
-            const snapshot=await text('.pomo-diff');
+            const comparison=await text('.pomo-diff');
+            assert.deepEqual(await page.locator('.pomo-diff td').allTextContents(),
+              ['50:00','50:00','50:00','25:00','50:00','25:00']);
+            assert.ok((await text('#bar-spec')).includes('expected: "25:00"'));
             const spec=await text('pre#base');
             assert.ok(spec.includes('50:00'));
-            assert.equal(await digits('Prototype'),'25:00');
+            const preview=()=>page.locator('#Prototype [role=timer]').allTextContents();
+            assert.deepEqual(await preview(),['25:00','25:00']);
+            await click('#Prototype [data-preview]');
+            assert.deepEqual(await preview(),['15:00','15:00']);
+            const fills=await page.locator('#Prototype .pomo-dial').evaluateAll(dials=>[
+              getComputedStyle(dials[0]).backgroundImage,
+              getComputedStyle(dials[1],'::after').backgroundImage
+            ]);
+            assert.match(fills[0],/conic-gradient.*60%/);
+            assert.match(fills[1],/linear-gradient.*60%/);
+            await click('#Prototype [data-toggle]');
+            await page.waitForFunction(()=>document.querySelector('#Prototype [role=timer]').textContent!=='15:00');
+            await click('#Prototype [data-toggle]');
+            const paused=await preview();
+            assert.equal(paused[0],paused[1]);
+            assert.match(paused[0],/^14:/);
             await click('#Prototype [data-skip]');
-            assert.equal(await digits('Prototype'),'05:00');
+            assert.deepEqual(await preview(),['05:00','05:00']);
             await click('#Prototype [data-reset]');
-            assert.equal(await digits('Prototype'),'25:00');
+            assert.deepEqual(await preview(),['25:00','25:00']);
             assert.equal(await digits('Orbit'),'50:00');
             assert.equal(await digits('Bar'),'25:00');
             for(const minutes of ['50','25']){
@@ -233,7 +271,11 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
               assert.equal(await text('#Bar [data-toggle]'),msg('sky27'));
               assert.equal(await digits('Orbit'),'50:00');
               assert.equal(await text('#Orbit [data-toggle]'),msg('pomoStart'));
-              assert.equal(await text('.pomo-diff'),snapshot);
+              assert.equal(await text('.pomo-diff'),comparison);
+              const local=await text('#bar-spec');
+              assert.ok(local.includes('lasts '+minutes+' minutes.'));
+              assert.ok(local.includes('immediately.'));
+              assert.ok(local.includes('expected: "'+minutes+':00"'));
               assert.equal(await text('pre#base'),spec);
             }
           }else if(name==='grove.html'){

@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">Ir para o conteúdo</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Escolher idioma"><option value="en" lang="en" data-page="../en/spec.html">English</option><option value="ko" lang="ko" data-page="../ko/spec.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html" selected>Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html">Français</option><option value="de" lang="de" data-page="../de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Escolher idioma"><option value="en" lang="en" data-page="../en/spec.html">English</option><option value="ko" lang="ko" data-page="../ko/spec.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html" selected>Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html">Français</option><option value="de" lang="de" data-page="../de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -76,7 +76,8 @@
 <div id="article" class="doc-body">
 <article class="focus essay">
 <div id="structure" class="intro"><h1>Estrutura do project.yml</h1>
-<p>Pessoas e agentes mantêm os requisitos juntos no arquivo <code>project.yml</code>. Vamos criar um contador de caracteres para uma breve biografia e seguir um pedido, à medida que ele se transforma em regras e casos de teste.</p></div>
+<p>Pessoas e agentes mantêm os requisitos juntos no arquivo <code>project.yml</code>. Vamos criar um contador de caracteres para uma breve biografia e seguir um pedido, à medida que ele se transforma em regras e casos de teste.</p>
+<p>Por padrão, as novas especificações usam o idioma da conversa. As existentes mantêm o idioma original. As chaves YAML continuam em inglês.</p></div>
 <section><h2>Precisamos de todos os campos listados anteriormente?</h2>
 <p>Invite o <a href="installation.html#skills">Kimjang Skill</a> e descreva a funcionalidade. Se você ainda não decidiu como contar os caracteres, comece apenas com um objetivo em <code>desc</code>.</p>
 <div class="agent-prompt"><blockquote>Crie um aplicativo web que contate os caracteres enquanto eu digito minha biografia.</blockquote></div>
@@ -138,6 +139,7 @@ features:
 <dt>features</dt><dd>Lista de funcionalidades. Coloque os elementos <code>features</code> dentro de um elemento para agrupar funcionalidades menores.</dd>
 <dt>name · id</dt><dd>As funcionalidades e os casos de uso requerem um <code>name</code>. Use um <code>id</code> apenas quando for necessário rastrear uma funcionalidade após um renomeamento ou movimento.</dd>
 <dt>stack</dt><dd>Liste as tecnologias que você vai usar. Registre uma única vez na raiz as que valem para todo o projeto. Se uma tecnologia for necessária apenas para um recurso, inclua-a na Feature correspondente.</dd>
+<dt>styles</dt><dd>Lista opcional de requisitos visuais do projeto ou de uma funcionalidade. Não altera a maturidade. <a href="#styles">Visual Verification →</a></dd>
 <dt>rules</dt><dd>O comportamento ou as restrições aceitos devem ser indicados como strings. Para explicar uma regra, separe o <code>text</code> e o <code>desc</code>. Escreva as regras compartilhadas apenas uma vez, no nível do projeto.</dd>
 <dt>cases</dt><dd>Descreva as condições iniciais (dadas), a ação (quando realizada) e o resultado observável (então). O formato utilizado baseia-se em cenários do tipo <a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">Gherkin</a>.</dd>
 <dt>examples</dt><dd>Associe uma entrada (<code>input</code>) com o seu resultado esperado (<code>expected</code>). Mantenha os resultados reais no relatório de teste para aquela construção.</dd>
@@ -159,6 +161,28 @@ features:
 <p>Se o nome da tecnologia já deixa claro para que ela serve, basta informar o nome. Quando a finalidade puder mudar a arquitetura, como no caso do SQLite, indique como pretende usá-la. Se houver dúvida sobre uma decisão importante ou um conflito entre tecnologias, a IA vai perguntar antes de prosseguir.</p>
 <p>Se ainda não escolheu nenhuma tecnologia, omita <code>stack</code>. A IA escolherá as tecnologias necessárias para a implementação. Registre em <code>rules</code> as restrições obrigatórias. A lista de tecnologias não altera o Level da Feature.</p>
 <a class="link" href="outputs.html#stack">Comparar versões do mesmo jogo feitas com tecnologias diferentes →</a>
+</section>
+<section id="styles">
+<h2>Que parte da imagem de referência você quer usar?</h2>
+<p>Um aplicativo de jardinagem marca em verde os vasos já regados. Para usar apenas a cor das folhas do logotipo, especifique isso em <code>styles</code>.</p>
+<div class="code"><div>project.yml</div><pre>project: Garden
+styles:
+  - Usar uma borda verde-escura.
+features:
+  - name: Badge
+    styles:
+      - "Usar só a cor das folhas do [logotipo](references/mark.svg) no preenchimento."
+      - Desenhar um retângulo com cantos retos.</pre></div>
+<div class="style-check">
+  <div><img src="../assets/mark.svg" width="76" height="76" alt="Kimjang"><code>mark.svg</code></div>
+  <div><span class="swatch leaf"></span><code>PASS · #a6d979</code></div>
+  <div><span class="swatch bowl"></span><code>FAIL · #fa583d</code></div>
+</div>
+<p>O retângulo central tem a cor das folhas. O da direita também usa uma cor do logotipo, mas é a da tigela.</p>
+<h3>Visual Verification</h3>
+<p>O agente verifica os detalhes pedidos no aplicativo em execução. Durante o desenvolvimento, corrige diferenças objetivas e repete os testes. Se faltar a tela ou uma referência necessária, o resultado é NOT TESTED. Questões de gosto, como a atmosfera visual, ficam reunidas para você decidir.</p>
+<p>Guarde as referências comuns em <code>references/</code> na raiz e as de cada versão na pasta <code>references/</code> do respectivo Output. Use caminhos no texto ou links Markdown relativos ao arquivo YAML que os contém. O kjlint verifica apenas o formato da lista.</p>
+<p><a href="pomodoro.html#timer-styles">Compare dois estilos para a mesma contagem regressiva no Pomodoro Timer →</a></p>
 </section>
 <section id="files"><h2>Separar funcionalidades em arquivos</h2>
 <p>À medida que os casos de contagem de caracteres se acumulam, fica mais difícil encontrar as outras funcionalidades. Mova a contagem de caracteres inteira para um arquivo próprio e mantenha as outras duas onde estão.</p>
@@ -186,7 +210,7 @@ specs/
     └── spaces.yml</pre></div>
 <p>Peça à Skill “Mova a contagem de caracteres para outro arquivo sem alterar o comportamento”. O agente compara as especificações. Se apenas o local mudou, você verá <code>Spec Diff: 0 changes</code>.</p>
 <p>As características das crianças não herdam automaticamente as regras do pai. Apenas o conteúdo da própria característica determina sua maturidade.</p>
-<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Especificação Kimjang v0.2 ↗</a>
+<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Especificação Kimjang v0.3 ↗</a>
 </section>
 
 </article>

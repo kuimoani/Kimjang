@@ -27,7 +27,7 @@
 <body>
 <a href="#article" class="skip">Ir para o conteúdo</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Escolher idioma"><option value="en" lang="en" data-page="../en/guides.html">English</option><option value="ko" lang="ko" data-page="../ko/guides.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/guides.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/guides.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/guides.html" selected>Português (Brasil)</option><option value="es" lang="es" data-page="../es/guides.html">Español</option><option value="ru" lang="ru" data-page="../ru/guides.html">Русский</option><option value="fr" lang="fr" data-page="../fr/guides.html">Français</option><option value="de" lang="de" data-page="../de/guides.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Escolher idioma"><option value="en" lang="en" data-page="../en/guides.html">English</option><option value="ko" lang="ko" data-page="../ko/guides.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/guides.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/guides.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/guides.html" selected>Português (Brasil)</option><option value="es" lang="es" data-page="../es/guides.html">Español</option><option value="ru" lang="ru" data-page="../ru/guides.html">Русский</option><option value="fr" lang="fr" data-page="../fr/guides.html">Français</option><option value="de" lang="de" data-page="../de/guides.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -111,7 +111,18 @@
 <section id="checkpoint"><h2>Capture Checkpoint</h2>
 <p>Depois de comparar alguns protótipos e escolher um para continuar o desenvolvimento, talvez você ainda tenha dúvidas sobre o que deve valer para todas as versões. A IA fará uma pergunta breve apenas sobre as escolhas que afetam os próximos passos.</p>
 <div class="capture-reply"><p>“A versão que você escolheu foi feita com Godot. Vamos usar o Godot também nas próximas versões ou só nesta?”</p></div>
-<p>A IA não volta a perguntar sobre o que você já decidiu. Se você adiar uma decisão, ela só retomará a questão quando as circunstâncias mudarem. A quantidade de edições ou uma mudança de Level, por si só, não gera novas perguntas.</p></section>
+<p>A IA não volta a perguntar sobre o que você já decidiu. Se você adiar uma decisão, ela só retomará a questão quando as circunstâncias mudarem. A quantidade de edições ou uma mudança de Level, por si só, não gera novas perguntas.</p>
+<h3 id="task-report">Task Report</h3>
+<p>Após uma tarefa longa, o agente resume no chat o que você pediu e o resultado. Ele separa as mudanças na especificação dos experimentos, informa o que verificou e classifica os próximos passos como obrigatórios, recomendados ou opcionais.</p>
+<div class="capture-reply">
+<p><strong>Alterações</strong> Registrei na especificação compartilhada que um toque em qualquer parte da foto a seleciona. Aumentei as miniaturas só em B.</p>
+<p><strong>Testes</strong> Em B, selecionei três fotos e toquei de novo na do meio. Só a primeira e a terceira continuaram selecionadas.</p>
+<p><strong>Recomendação</strong> Compare A e B em um álbum com fotos parecidas. Miniaturas maiores facilitam a distinção, mas cabem menos fotos na tela.</p>
+</div>
+<h3 id="decision-review">Decision Review</h3>
+<p>Se uma etapa depender da sua resposta, o agente pergunta antes de prosseguir. No fim, reúne as outras perguntas, compara as vantagens e desvantagens das opções e explica suas recomendações. Só aplica o que você decidir.</p>
+<div class="capture-reply"><p>Se a pergunta 1 tratar do motor do jogo e a 2 dos controles, você pode responder “1-A, 2-B. Use esse motor só nesta versão e mantenha os controles nas próximas.”</p></div>
+</section>
 <section id="existing"><h2>Usar em um projeto existente</h2>
 <p>Você vai refazer a tela de seleção de um aplicativo de fotos. Quais interações devem continuar iguais?</p>
 <h3 id="reverse-capture">Reverse Capture</h3>

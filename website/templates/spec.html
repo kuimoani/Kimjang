@@ -21,7 +21,8 @@
 <div id="article" class="doc-body">
 <article class="focus essay">
 <div id="structure" class="intro"><h1>{{nav13}}</h1>
-<p>{{spec02}}</p></div>
+<p>{{spec02}}</p>
+<p>{{specLanguage}}</p></div>
 <section><h2>{{spec03}}</h2>
 <p>{{spec04}}</p>
 <div class="agent-prompt"><blockquote>{{spec05}}</blockquote></div>
@@ -58,6 +59,7 @@
 <dt>features</dt><dd>{{spec32}}</dd>
 <dt>name · id</dt><dd>{{spec33}}</dd>
 <dt>stack</dt><dd>{{stackField}}</dd>
+<dt>styles</dt><dd>{{stylesField}} <a href="#styles">Visual Verification →</a></dd>
 <dt>rules</dt><dd>{{spec34}}</dd>
 <dt>cases</dt><dd>{{spec35}}</dd>
 <dt>examples</dt><dd>{{spec36}}</dd>
@@ -79,6 +81,28 @@ features:
 <p>{{stackUsage}}</p>
 <p>{{stackRules}}</p>
 <a class="link" href="outputs.html#stack">{{stackMore}}</a>
+</section>
+<section id="styles">
+<h2>{{stylesTitle}}</h2>
+<p>{{stylesIntro}}</p>
+<div class="code"><div>project.yml</div><pre>project: Garden
+styles:
+  - {{stylesOutline}}
+features:
+  - name: Badge
+    styles:
+      - "{{stylesFill}}"
+      - {{stylesShape}}</pre></div>
+<div class="style-check">
+  <div><img src="assets/mark.svg" width="76" height="76" alt="Kimjang"><code>mark.svg</code></div>
+  <div><span class="swatch leaf"></span><code>PASS · #a6d979</code></div>
+  <div><span class="swatch bowl"></span><code>FAIL · #fa583d</code></div>
+</div>
+<p>{{stylesResult}}</p>
+<h3>Visual Verification</h3>
+<p>{{stylesVerify}}</p>
+<p>{{stylesPaths}}</p>
+<p><a href="pomodoro.html#timer-styles">{{pomoDemoLink}}</a></p>
 </section>
 <section id="files"><h2>{{nav16}}</h2>
 <p>{{spec38}}</p>

@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">本文に移動</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/spec.html">English</option><option value="ko" lang="ko" data-page="../ko/spec.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html">Français</option><option value="de" lang="de" data-page="../de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/spec.html">English</option><option value="ko" lang="ko" data-page="../ko/spec.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html">Français</option><option value="de" lang="de" data-page="../de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -76,7 +76,8 @@
 <div id="article" class="doc-body">
 <article class="focus essay">
 <div id="structure" class="intro"><h1>project.yml の構成</h1>
-<p>人々やエージェントは、要件をまとめて<code>project.yml</code>に記録しています。ここでは、短いプロフィール用のキャラクターカウンターを作成し、ある要求がルールやテストケースへと進化する過程を見てみましょう。</p></div>
+<p>人々やエージェントは、要件をまとめて<code>project.yml</code>に記録しています。ここでは、短いプロフィール用のキャラクターカウンターを作成し、ある要求がルールやテストケースへと進化する過程を見てみましょう。</p>
+<p>指定がなければ、新しい仕様は会話の言語で書き、既存の仕様は元の言語を維持します。YAML のキーは英語です。</p></div>
 <section><h2>すべてのフィールドを事前に記載する必要がありますか？</h2>
 <p><a href="installation.html#skills">Kimjang Skill</a>を呼び出し、その機能について説明してください。文字数の計算方法をまだ決めていない場合は、<code>desc</code>に単純に目標を記述してください。</p>
 <div class="agent-prompt"><blockquote>私が私のバイオを入力するときに文字を数えるWebアプリを作成します。</blockquote></div>
@@ -138,6 +139,7 @@ features:
 <dt>features</dt><dd>機能の一覧。より小さな機能をまとめるために、<code>features</code>要素内にグループ化します。</dd>
 <dt>name · id</dt><dd>フィーチャーやケースには、<code>name</code>が必要です。<code>id</code>を使用するのは、フィーチャーを名前で管理する必要がある場合のみです。</dd>
 <dt>stack</dt><dd>使用する技術をリストにします。プロジェクト全体で使う技術はルートに一度だけ書き、特定の機能に必要な技術は該当する Feature に追加します。</dd>
+<dt>styles</dt><dd>プロジェクト全体や個別の機能の見た目を列挙します。任意の項目で、成熟度には影響しません。 <a href="#styles">Visual Verification →</a></dd>
 <dt>rules</dt><dd>一致した振る舞いや制約は、文字列として記述します。ルールを説明する場合は、<code>text</code>と<code>desc</code>を区別してください。共有されるルールは、プロジェクトレベルで一度だけ記述します。</dd>
 <dt>cases</dt><dd>与えられた初期状態、行動、そして観察可能な結果について説明してください。この形式は、<a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">ガーキン</a>シナリオを参考にしています。</dd>
 <dt>examples</dt><dd><code>input</code>と、その期待される結果を<code>expected</code>として対応させてください。そのビルドにおける実際の結果は、テストレポートに記録してください。</dd>
@@ -159,6 +161,28 @@ features:
 <p>名前だけで用途がわかる技術は、名前だけで十分です。SQLite のように使い道によって設計が変わる場合は、用途も添えましょう。重要な判断に迷う点があるときや、選んだ技術が互いに競合するときは、AI が先に確認します。</p>
 <p>まだ技術を決めていなければ、<code>stack</code> は省略できます。実装に必要な技術は AI が選びます。必ず守るべき制約は <code>rules</code> に書きましょう。技術の一覧は Feature の Level に影響しません。</p>
 <a class="link" href="outputs.html#stack">同じゲームを異なる技術で作って比べる →</a>
+</section>
+<section id="styles">
+<h2>参考画像のどこを取り入れますか？</h2>
+<p>園芸アプリで水やり済みの鉢に緑色の印を付けます。下のロゴから葉の色だけを使う場合は、その範囲を <code>styles</code> に書きます。</p>
+<div class="code"><div>project.yml</div><pre>project: Garden
+styles:
+  - 濃い緑の輪郭線を使う。
+features:
+  - name: Badge
+    styles:
+      - "[ロゴ](references/mark.svg)の葉の色だけを塗りに使う。"
+      - 角を丸めず長方形で表示する。</pre></div>
+<div class="style-check">
+  <div><img src="../assets/mark.svg" width="76" height="76" alt="Kimjang"><code>mark.svg</code></div>
+  <div><span class="swatch leaf"></span><code>PASS · #a6d979</code></div>
+  <div><span class="swatch bowl"></span><code>FAIL · #fa583d</code></div>
+</div>
+<p>中央の長方形は葉と同じ色なので合格です。右は同じロゴでも器の色なので要件を満たしません。</p>
+<h3>Visual Verification</h3>
+<p>AI は実行画面で指定された部分を確認し、実装中に見つけた明確な不一致は修正して再検証します。画面や必要な資料が見られない項目は NOT TESTED とします。雰囲気など好みによる判断は最後にまとめて確認します。</p>
+<p>共通資料はルートの <code>references/</code> に、特定の版だけで使う資料はその Output の <code>references/</code> に置きます。記述する YAML ファイルからの相対パスを文中または Markdown リンクに書きます。kjlint はリストの形式だけを確認します。</p>
+<p><a href="pomodoro.html#timer-styles">Pomodoro Timer で同じ残り時間の表示を2通り見比べる →</a></p>
 </section>
 <section id="files"><h2>機能ごとにファイルを分ける</h2>
 <p>文字数を数えるケースが増えると、ほかの機能を探しにくくなります。上の例から文字数のカウントだけを丸ごと移し、残りの2つはそのままにします。</p>
@@ -186,7 +210,7 @@ specs/
     └── spaces.yml</pre></div>
 <p>Skill に「動作を変えずに文字数のカウントだけを別ファイルに移して」と頼んでみましょう。AI が分割前後の仕様を比較します。場所だけが変わった場合は <code>Spec Diff: 0 changes</code> と表示されます。</p>
 <p>子機能は、親機能のルールを自動的に継承しません。子機能の内容そのものが、その成熟度を決定します。</p>
-<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang 仕様 v0.2 ↗</a>
+<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang 仕様 v0.3 ↗</a>
 </section>
 
 </article>

@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">Перейти к содержанию</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/outputs.html">English</option><option value="ko" lang="ko" data-page="../ko/outputs.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/outputs.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/outputs.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/outputs.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/outputs.html">Español</option><option value="ru" lang="ru" data-page="../ru/outputs.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/outputs.html">Français</option><option value="de" lang="de" data-page="../de/outputs.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/outputs.html">English</option><option value="ko" lang="ko" data-page="../ko/outputs.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/outputs.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/outputs.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/outputs.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/outputs.html">Español</option><option value="ru" lang="ru" data-page="../ru/outputs.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/outputs.html">Français</option><option value="de" lang="de" data-page="../de/outputs.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -81,11 +81,22 @@
 <p>Для пятиминутного выступления нужен таймер с обратным отсчётом до нуля. Достаточно цифр или нужна ещё и полоска оставшегося времени? Попробуйте оба варианта.</p>
 <p>Вызовите <a href="installation.html#skills">Kimjang Skill</a> и укажите пути версий.</p>
 <div class="agent-prompt"><blockquote>Сделай два таймера для браузера с обратным отсчётом от 05:00 до остановки на 00:00. Сохрани A только с цифрами в outputs/001-digits/, а B с полосой оставшегося времени под цифрами в outputs/002-bar/. Каждый открывается через app/index.html.</blockquote></div>
-<p>В папке каждой версии хранится спецификация, по которой эту версию изначально создали. Такой снимок называется Snapshot. В <code>project.yml</code> и соответствующих файлах из <code>specs/</code> записаны требования на тот момент и технологии, которые действительно использовали. Код для запуска находится в <code>app/</code>.</p>
+<p>Общие правила двух таймеров хранятся в корне проекта. В каждой папке рядом с <code>app/</code> лежит <code>project.yml</code> с полной спецификацией версии. Сравните правила отображения.</p>
+<div class="pair">
+<div class="code"><div>001-digits/project.yml</div><pre>features:
+  - name: Display
+    rules:
+      - Показывать оставшееся время цифрами.</pre></div>
+<div class="code"><div>002-bar/project.yml</div><pre>features:
+  - name: Display
+    rules:
+      - Показывать оставшееся время цифрами.
+      - Добавить полоску под цифрами.</pre></div>
+</div>
 <p>Откройте каждый <code>app/index.html</code> в отдельном окне. Оба таймера должны отсчитать одинаковое время. Нужна ли полоска, мы пока не решили.</p>
 </section>
 <section id="branches"><h2>Выберите версию, которая вам нравится.</h2>
-<p>По умолчанию ИИ меняет содержимое <code>app/</code> выбранной версии. Новая папка появляется, только если вы просите сохранить оригинал или сравнить варианты.</p>
+<p>При изменении версии обновляется и её спецификация. Чтобы сохранить исходную версию, сначала попросите создать отдельную копию.</p>
 <p>Полоску в B хорошо видно во время выступления, но цифры трудно разобрать издалека. Отдельно проверим увеличение цифр и повышение контрастности.</p>
 <div class="agent-prompt"><blockquote>На основе outputs/002-bar/ сделай 003-bar-large только с увеличенными цифрами и 004-bar-dark только с тёмным фоном. Обе версии помести в outputs/. Сохрани 001 и 002.</blockquote></div>
 <p>Теперь у нас есть четыре версии. Мы также можем попробовать что-то другое, помимо версии 001. Повторяя этот процесс, папка может расшириться до десятков версий.</p>
@@ -97,7 +108,7 @@
 <ul>
 <li><code>001-digits/</code><span><b>A</b> Показывать оставшееся время цифрами.</span>
 <ul>
-<li class="file"><code>project.yml</code><span>Снимок спецификации при создании</span></li>
+<li class="file"><code>project.yml</code><span>Текущая спецификация версии</span></li>
 <li><code>app/</code><span>Готовое к запуску приложение и тесты</span></li>
 </ul></li>
 <li><code>002-bar/</code><span><b>B</b> Добавить полоску под цифрами.</span></li>
@@ -115,13 +126,13 @@
 <p>Допустим, вы хотите продолжить с версии 003. Полоску нужно оставить во всех следующих версиях, а с размером цифр ещё можно поэкспериментировать.</p>
 <div class="agent-prompt"><blockquote>Продолжи в outputs/003-bar-large/. Всегда показывай полосу под цифрами. Размер цифр пока меняем только здесь.</blockquote></div>
 <p>ИИ записывает правило отображения полосы в корневой <code>project.yml</code>. В версии 003 полоса уже есть, поэтому ИИ меняет только размер цифр без повторного вопроса.</p>
-<p>Перед каждой правкой или созданием новой ветки ИИ сравнивает исходный снимок с текущей спецификацией. Если вы просите лишь увеличить цифры в 001, ИИ увеличит их и сообщит, что не добавлял полосу. Он спросит заранее, только если неясно, как различия влияют на вашу задачу или какие из связанных изменений применить.</p>
+<p>До правки агент сравнивает спецификацию версии с общей. Если увеличить цифры в 001, изменятся только это приложение и его правило отображения. Полоса не появится.</p>
 <a class="link" href="concepts.html#workflow">Доработать версию или записать общее правило →</a></section>
 <section id="stack">
 <h2>Как попробовать разные технологии для одной игры?</h2>
 <p>Представьте, что правила игры вас устраивают, но вы ещё не решили, на каком движке продолжать разработку. Даже если в общей спецификации указан Phaser, вы можете сравнить эту версию с вариантами на других движках.</p>
 <div class="agent-prompt"><blockquote>Сделай три версии одной игры на Phaser, Godot и Unity. Оставь одинаковую трассу и одинаковые правила подсчёта очков. Сейчас я хочу только сравнить версии, поэтому общую спецификацию не меняй.</blockquote></div>
-<p>В поле <code>stack</code> каждого снимка записаны технологии, которые использовали при создании этой версии, в том числе выбранные самим ИИ. Ниже приведены только списки технологий из трёх спецификаций.</p>
+<p>Поле <code>stack</code> содержит технологии, которые использует версия. Ниже приведены все три списка.</p>
 <div class="stack-builds">
 <div class="code"><div>001-phaser/project.yml</div><pre>stack:
   - Phaser
@@ -133,7 +144,7 @@
   - Unity
   - C#</pre></div>
 </div>
-<p>Если позже вы попросите лишь увеличить расстояние между препятствиями в версии на Godot, ИИ продолжит работать с Godot. Даже если Spec Diff покажет расхождение с указанным в спецификации Phaser, ИИ не станет менять движок. Исходный снимок тоже останется без изменений.</p>
+<p>Если увеличить расстояние между препятствиями в версии на Godot, изменится и её правило. Движок останется прежним, даже если в общей спецификации указан Phaser.</p>
 <p>Если вы решите использовать Godot и для новых версий, ИИ обновит поле <code>stack</code> в общей спецификации. Если же вы выбрали только управление из версии на Godot, движок в общую спецификацию не попадёт.</p>
 <a class="link" href="guides.html#checkpoint">Capture Checkpoint →</a>
 </section>

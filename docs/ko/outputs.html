@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">본문으로 건너뛰기</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/outputs.html">English</option><option value="ko" lang="ko" data-page="../ko/outputs.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/outputs.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/outputs.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/outputs.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/outputs.html">Español</option><option value="ru" lang="ru" data-page="../ru/outputs.html">Русский</option><option value="fr" lang="fr" data-page="../fr/outputs.html">Français</option><option value="de" lang="de" data-page="../de/outputs.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/outputs.html">English</option><option value="ko" lang="ko" data-page="../ko/outputs.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/outputs.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/outputs.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/outputs.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/outputs.html">Español</option><option value="ru" lang="ru" data-page="../ru/outputs.html">Русский</option><option value="fr" lang="fr" data-page="../fr/outputs.html">Français</option><option value="de" lang="de" data-page="../de/outputs.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -81,11 +81,22 @@
 <p>발표 연습을 할 때 남은 시간을 보여 주는 타이머가 필요합니다. 발표는 5분이고, 시간이 다 되면 0에서 멈춰야 합니다. 남은 시간을 숫자로만 볼지, 줄어드는 막대도 함께 볼지는 두 가지를 다 써 보고 정하려 합니다.</p>
 <p><a href="installation.html#skills">Kimjang Skill</a>을 호출하고 저장할 위치까지 지정해 보세요.</p>
 <div class="agent-prompt"><blockquote>브라우저에서 쓸 5분짜리 발표 타이머를 두 가지로 만들어 줘. 시작을 누르면 05:00부터 줄어들다가 00:00에서 멈추게 해 줘. 숫자만 보이는 A는 outputs/001-digits/에, 숫자 아래에 남은 시간만큼 막대도 보이는 B는 outputs/002-bar/에 넣어 줘. 각각 app/index.html로 열 수 있게 해 줘.</blockquote></div>
-<p>각 버전의 폴더에는 처음 구현할 때 적용한 명세가 남습니다. 이 명세를 Snapshot이라고 합니다. <code>project.yml</code>과 관련 <code>specs/</code> 파일에는 당시의 요구사항과 실제로 사용한 기술이 기록됩니다. 실행할 코드는 <code>app/</code>에 있습니다.</p>
+<p>루트에는 두 타이머가 함께 지킬 규칙을 적습니다. 각 폴더에는 <code>app/</code> 옆에 그 버전의 요구사항 전체를 담은 <code>project.yml</code>을 둡니다. 두 명세에서 화면 표시 부분만 비교해 볼까요?</p>
+<div class="pair">
+<div class="code"><div>001-digits/project.yml</div><pre>features:
+  - name: Display
+    rules:
+      - 남은 시간을 숫자로 보여 줍니다.</pre></div>
+<div class="code"><div>002-bar/project.yml</div><pre>features:
+  - name: Display
+    rules:
+      - 남은 시간을 숫자로 보여 줍니다.
+      - 숫자 아래에 막대도 표시합니다.</pre></div>
+</div>
 <p>각 폴더의 <code>app/index.html</code>을 서로 다른 창에서 열어 보세요. 두 버전 모두 같은 시간 동안 작동해야 하지만 막대가 꼭 필요한지는 아직 정하지 않았습니다.</p>
 </section>
 <section id="branches"><h2>마음에 드는 버전에서 다시 시작합니다</h2>
-<p>기본적으로 AI는 선택한 버전의 <code>app/</code>만 수정합니다. 원본을 보관하거나 여러 안을 비교해 달라고 요청할 때만 새 폴더를 만듭니다.</p>
+<p>한 버전을 고치면 바뀐 요구사항도 그 버전의 명세에 반영합니다. 원본을 보존하려면 수정 전에 새 버전으로 분기해 달라고 하세요.</p>
 <p>발표하면서 흘끗 볼 때는 막대가 있는 B가 편했습니다. 그런데 화면에서 조금만 떨어져도 글자가 잘 안 보입니다. B를 그대로 둔 채 숫자 크기와 명암을 각각 바꿔 보면 무엇이 더 효과적인지 알 수 있습니다.</p>
 <div class="agent-prompt"><blockquote>outputs/002-bar/에서 두 버전을 더 만들어 줘. 003-bar-large는 숫자만 키우고 004-bar-dark는 배경만 어둡게 해 줘. 둘 다 outputs/ 아래에 새로 만들고 001과 002는 남겨 둬.</blockquote></div>
 <p>이제 네 가지 버전이 생겼습니다. 001로 돌아가 다른 시도를 할 수도 있습니다. 이런 과정을 반복하면 작업 폴더에는 다음처럼 수십 개의 버전이 쌓입니다.</p>
@@ -97,7 +108,7 @@
 <ul>
 <li><code>001-digits/</code><span><b>A</b> 남은 시간을 숫자로 보여 줍니다.</span>
 <ul>
-<li class="file"><code>project.yml</code><span>처음 만들 때의 명세 · Snapshot</span></li>
+<li class="file"><code>project.yml</code><span>이 버전의 현재 명세</span></li>
 <li><code>app/</code><span>실행할 앱과 테스트</span></li>
 </ul></li>
 <li><code>002-bar/</code><span><b>B</b> 숫자 아래에 막대도 표시합니다.</span></li>
@@ -115,13 +126,13 @@
 <p>003에서 개발을 이어 가되, 막대는 앞으로도 계속 쓰고 숫자 크기는 좀 더 바꿔 보고 싶다면 이렇게 요청하세요.</p>
 <div class="agent-prompt"><blockquote>이제 outputs/003-bar-large/에서 작업하자. 앞으로도 숫자 아래에 남은 시간을 막대로 표시해 줘. 숫자 크기는 이 버전에서만 더 조절해 볼게.</blockquote></div>
 <p>AI는 루트 <code>project.yml</code>에 막대 표시 규칙을 기록합니다. 003은 이미 막대가 있으니 다시 물을 필요가 없습니다. 이 버전에서는 숫자 크기만 조절합니다.</p>
-<p>수정하거나 분기하기 전에는 항상 최초 Snapshot과 현재 명세를 비교합니다. 막대가 없는 001에서 숫자만 키워 달라고 하면 AI는 숫자를 키우고 막대는 추가하지 않았다고 알려 줍니다. 요청한 작업에 어떤 영향이 있을지, 어디까지 적용할지 판단하기 어려울 때만 먼저 묻습니다.</p>
+<p>수정하기 전에 AI는 선택한 버전의 명세와 공통 명세를 비교합니다. 001의 숫자만 키워 달라고 하면 막대를 추가하지 않고, 숫자 크기만 001의 명세와 앱에 반영합니다.</p>
 <a class="link" href="concepts.html#workflow">한 버전을 개선하는 Evolve와 공통 규칙을 남기는 Capture의 차이 →</a></section>
 <section id="stack">
 <h2>같은 게임을 서로 다른 기술로 만들어 보고 싶다면요?</h2>
 <p>게임 규칙은 마음에 들지만 어떤 엔진으로 계속 개발할지 고민된다고 가정해 봅시다. 공통 명세에 Phaser가 있어도 다른 엔진으로 만든 버전을 나란히 비교해 볼 수 있습니다.</p>
 <div class="agent-prompt"><blockquote>같은 게임을 Phaser, Godot, Unity로 각각 만들어 줘. 득점 규칙과 코스는 똑같이 해 줘. 이번에는 비교만 할 거니까 공통 명세는 그대로 둬.</blockquote></div>
-<p>각 Snapshot의 <code>stack</code>에는 그 버전을 만들 때 쓴 기술이 들어갑니다. AI가 고른 기술도 여기에 남습니다. 아래는 세 버전의 명세에서 기술 목록만 발췌한 것입니다.</p>
+<p>각 버전에서 실제로 사용하는 기술은 그 버전의 <code>stack</code>에 적습니다. 아래는 세 명세에서 기술 목록만 발췌한 것입니다.</p>
 <div class="stack-builds">
 <div class="code"><div>001-phaser/project.yml</div><pre>stack:
   - Phaser
@@ -133,7 +144,7 @@
   - Unity
   - C#</pre></div>
 </div>
-<p>이후 Godot 버전에서 장애물 간격만 넓혀 달라고 하면 AI는 Godot을 그대로 사용합니다. Spec Diff에 Phaser와의 차이가 보여도 엔진을 바꾸지는 않습니다. 기존 Snapshot도 처음 상태로 남습니다.</p>
+<p>Godot 버전의 장애물 간격을 넓히면 그 버전의 규칙도 함께 바뀝니다. 공통 명세에 Phaser가 적혀 있어도 엔진을 바꾸지는 않습니다.</p>
 <p>“앞으로 새 버전도 Godot으로 만들자”라고 결정하면 AI가 공통 명세의 <code>stack</code>을 갱신합니다. Godot 버전의 조작감만 선택했다면 엔진은 공통 명세에 반영하지 않습니다.</p>
 <a class="link" href="guides.html#checkpoint">Capture Checkpoint →</a>
 </section>

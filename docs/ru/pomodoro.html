@@ -31,7 +31,7 @@
 <body>
 <a href="#article" class="skip">Перейти к содержанию</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/pomodoro.html">English</option><option value="ko" lang="ko" data-page="../ko/pomodoro.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pomodoro.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pomodoro.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pomodoro.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pomodoro.html">Español</option><option value="ru" lang="ru" data-page="../ru/pomodoro.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/pomodoro.html">Français</option><option value="de" lang="de" data-page="../de/pomodoro.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/pomodoro.html">English</option><option value="ko" lang="ko" data-page="../ko/pomodoro.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pomodoro.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pomodoro.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pomodoro.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pomodoro.html">Español</option><option value="ru" lang="ru" data-page="../ru/pomodoro.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/pomodoro.html">Français</option><option value="de" lang="de" data-page="../de/pomodoro.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -90,18 +90,33 @@
 </section>
 <section id="generate">
 <div class="tag">01　Generate</div>
-<h2>Сначала задайте только время работы</h2>
+<h2>Сделаем таймер с двумя вариантами оформления</h2>
 <div class="agent-prompt"><blockquote>Сделай таймер Pomodoro для браузера. На работу отведём 25 минут, а для отдыха пока попробуем 5 минут. Сделай два варианта с разными индикаторами оставшегося времени. В Orbit будет кольцо, в Bar — полоска. При сбросе возвращай полное время работы.</blockquote></div>
-<p>Поначалу обе версии работают так. Запустите таймер, перейдите к отдыху и нажмите сброс. На работу мы отвели 25 минут, а 5 минут отдыха пока пробуем, поэтому их нет в спецификации.</p>
-<div class="pomo-clock" id="Prototype" data-minutes="25">
-<strong>Prototype</strong>
+<h3 id="timer-styles">Как показать оставшееся время?</h3>
+<p>Оба таймера отсчитывают 25 минут по одним и тем же правилам. Сравним в файлах <code>project.yml</code> обоих вариантов только раздел <a href="spec.html#styles"><code>styles</code></a>, который отвечает за оформление.</p>
+<div class="pomo-clock pomo-preview" id="Prototype" data-minutes="25">
+<div class="pomo-pair">
+<div class="pomo-preview-card">
+<strong>Orbit</strong>
 <div class="pomo-dial"><span data-phase>Работа</span><span role="timer">25:00</span></div>
+<div class="code"><div>outputs/001-orbit/project.yml</div><pre>styles:
+  - Показывать оставшееся время оранжевым кольцом.</pre></div>
+</div>
+<div class="pomo-preview-card pomo-bar">
+<strong>Bar</strong>
+<div class="pomo-dial"><span data-phase>Работа</span><span role="timer">25:00</span></div>
+<div class="code"><div>outputs/002-bar/project.yml</div><pre>styles:
+  - Показывать оставшееся время зелёной горизонтальной полосой.</pre></div>
+</div>
+</div>
 <div class="pomo-buttons">
+<button data-preview>Показать через 10 минут</button>
 <button data-toggle data-start="Старт" data-pause="Пауза">Старт</button>
 <button data-reset>↺ Сбросить</button>
 </div>
 <button data-skip data-rest="Отдых" data-focus="Работа">Отдых</button>
 </div>
+<p>Через 10 минут на обоих таймерах останется 15 минут. Проверьте, что кольцо и полоса заполнены на 60 %. Переключитесь на перерыв и сбросьте таймер. Оба снова покажут 25 минут. Перерыв на 5 минут пока пробный, поэтому в общей спецификации его нет.</p>
 </section>
 <section id="evolve">
 <div class="tag">02　Capture · Evolve</div>
@@ -123,14 +138,14 @@ features:
 <div class="tag">03　Spec Diff</div>
 <h2>Как восстановить контекст в новом чате?</h2>
 <p>Откройте новый чат в том же проекте. Попросите ИИ проверить обе версии до изменения файлов.</p>
-<div class="agent-prompt"><blockquote>Сравни исходные спецификации Orbit и Bar с текущей. Проверь, сколько минут показывает каждый таймер после сброса. Пока ничего не меняй.</blockquote></div>
-<p>В снимке каждой версии хранится спецификация, по которой создавали таймер. Мы сравнили оба снимка с текущей спецификацией в корне проекта, а затем сбросили таймер в каждом приложении. Вот что получилось.</p>
+<div class="agent-prompt"><blockquote>Сравни спецификации Orbit и Bar с общей. Проверь, сколько минут каждый таймер показывает после сброса. Пока ничего не меняй.</blockquote></div>
+<p>До правки мы сравнили длительность сеансов в спецификациях и сбросили оба таймера.</p>
 <table class="pomo-diff">
-<thead><tr><th>Output</th><th>Snapshot</th><th>project.yml</th><th>После сброса</th></tr></thead>
-<tbody><tr><th>Orbit</th><td>25:00</td><td>50:00</td><td>50:00</td></tr>
+<thead><tr><th>Output</th><th>Output / project.yml</th><th>Root / project.yml</th><th>После сброса</th></tr></thead>
+<tbody><tr><th>Orbit</th><td>50:00</td><td>50:00</td><td>50:00</td></tr>
 <tr><th>Bar</th><td>25:00</td><td>50:00</td><td><b>25:00</b></td></tr></tbody>
 </table>
-<p>Судя по спецификациям, оба таймера нужно перевести с 25 на 50 минут. Но Orbit уже обновлён. Только Bar по-прежнему показывает 25.</p>
+<p>В спецификации и приложении Orbit указано 50 минут, а в Bar — 25. Само по себе отличие от общего правила ещё не доказывает ошибку.</p>
 </section>
 <section id="scope" class="finish">
 <div class="tag">04　/　Evolve · Готовая версия</div>
@@ -148,7 +163,7 @@ features:
 </div>
 <button data-skip data-rest="Отдых" data-focus="Работа">Отдых</button>
 </div>
-<div class="pomo-clock" id="Bar" data-minutes="25">
+<div class="pomo-clock pomo-bar" id="Bar" data-minutes="25">
 <strong>Bar</strong>
 <div class="pomo-dial"><span data-phase>Работа</span><span role="timer">25:00</span></div>
 <div class="pomo-buttons">
@@ -160,11 +175,17 @@ features:
 </div>
 
 
+<div class="code"><div>outputs/002-bar/project.yml · Focus</div><pre id="bar-spec" aria-live="polite">rules:
+  - A new focus session lasts 25 minutes.
+  - Reset restores the full focus duration.
+examples:
+  - input: Reset
+    expected: "25:00"</pre></div>
 <dl class="recap">
 <div><dt>Первый запрос</dt><dd>Сделай таймер Pomodoro для браузера. На работу отведём 25 минут, а для отдыха пока попробуем 5 минут. Сделай два варианта с разными индикаторами оставшегося времени. В Orbit будет кольцо, в Bar — полоска. При сбросе возвращай полное время работы.</dd></div>
-<div><dt>Результат</dt><dd><span id="timer-now" data-25="Теперь после сброса Bar сразу начинает отсчёт с прежних 25 минут." data-50="Теперь после сброса Bar сразу начинает отсчёт с текущих 50 минут.">До изменения после сброса Orbit показывает 50 минут, а Bar — 25.</span> Изначально в спецификации обеих версий было 25 минут. Теперь в общей спецификации указано 50.</dd></div>
+<div><dt>Результат</dt><dd><span id="timer-now" data-25="Теперь после сброса Bar сразу начинает отсчёт с прежних 25 минут." data-50="Теперь после сброса Bar сразу начинает отсчёт с текущих 50 минут.">До изменения после сброса Orbit показывает 50 минут, а Bar — 25.</span> В Orbit и общей спецификации остаётся 50 минут.</dd></div>
 </dl>
-<p class="takeaway">В новом чате не нужно пересказывать всю историю. Сравните исходную и текущую спецификации и запустите приложения. Останется решить, что изменить на этот раз.</p>
+<p class="takeaway">Выберите длительность для Bar. В примере выше вместе изменятся длительность, правило сброса и ожидаемый результат. Обновлять ли другие версии, вы решаете отдельно.</p>
 </section>
 </article>
 <!-- pager -->

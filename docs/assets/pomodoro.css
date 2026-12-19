@@ -2,13 +2,20 @@
 .pomo-card .art span {display:grid;place-items:center;width:110px;height:110px;border-radius:50%;background:#fff9e9;color:#b73f29;font:bold 24px monospace;border:7px solid #ec664a;box-shadow:0 5px #a53c27;transform:rotate(-8deg)}
 .pomo-card .art span:last-child {color:#175b49;border-color:#278368;box-shadow:0 5px #154638;transform:rotate(7deg)}
 .pomo-clock {background:#fcf7eb;color:#193d34;text-align:center;padding:22px;border:1px solid #dedacb;border-radius:20px;display:grid;justify-items:center;align-content:start;gap:14px}
-#Prototype {max-width:420px;margin:26px auto 0}
+.pomo-preview {margin:24px 0;background:transparent;border:0;padding:0;gap:12px}
+.pomo-preview .pomo-pair {width:100%;margin-bottom:6px}
+.pomo-preview-card {min-width:0;display:grid;grid-template-rows:auto auto 1fr;justify-items:center;gap:12px;padding-top:18px;border-radius:18px;overflow:hidden;background:#fcf7eb}
+.pomo-preview-card .code {margin:4px 0 0;width:100%;min-width:0;text-align:left;border-radius:0;box-sizing:border-box}
+.pomo-preview-card .code>div {font-size:13px;padding:10px 16px}
+.pomo-preview-card .code pre {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:15px;padding:14px 16px 18px}
+.pomo-preview [data-preview] {background:#194e42;color:#fff}
+.pomo-preview [data-toggle] {background:#fffef9;color:#194e42}
 .pomo-dial {height:188px;display:grid;place-content:center;gap:4px;position:relative;font-weight:600}
 .pomo-clock [role=timer] {font:700 39px/1.2 ui-monospace,monospace;letter-spacing:-1px}
-.pomo-clock:not(#Bar) .pomo-dial {border-radius:50%;width:188px;background:radial-gradient(circle closest-side,#fffdf6 89%,transparent 90%),conic-gradient(#df6445 var(--left),#eddacc 0)}
-#Bar {background:#e2f1ea}
-#Bar .pomo-dial {width:86%;padding-bottom:20px}
-#Bar .pomo-dial::after {content:"";position:absolute;top:73%;width:100%;height:11px;background:linear-gradient(90deg,#20715e var(--left),#c3dfd6 0);border-radius:10px}
+:is(.pomo-clock,.pomo-preview-card):not(.pomo-bar)>.pomo-dial {border-radius:50%;width:188px;background:radial-gradient(circle closest-side,#fffdf6 89%,transparent 90%),conic-gradient(#df6445 var(--left),#eddacc 0)}
+.pomo-bar {background:#e2f1ea}
+.pomo-bar .pomo-dial {width:86%;padding-bottom:20px}
+.pomo-bar .pomo-dial::after {content:"";position:absolute;top:73%;width:100%;height:11px;background:linear-gradient(90deg,#20715e var(--left),#c3dfd6 0);border-radius:10px}
 .pomo-pair {display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .pomo-buttons,.pomo-options {display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .pomo-options {margin:20px auto}

@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="Kimjang v0.3" src="https://img.shields.io/badge/Kimjang-v0.3-276749?labelColor=183E33"></a>
+  <a href="CHANGELOG.md"><img alt="Kimjang v0.4" src="https://img.shields.io/badge/Kimjang-v0.4-276749?labelColor=183E33"></a>
   <a href="#documentation"><img alt="Documentation in 9 languages" src="https://img.shields.io/badge/docs-9_languages-B4472B?labelColor=183E33"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-276749?labelColor=183E33"></a>
 </p>
@@ -55,6 +55,8 @@ features:
         then: The note says "Friday meeting at 4 PM".
 ```
 
+For visual work, describe the shared look or a feature's appearance in [styles](SPEC.md#styles-and-visual-references) or ordinary rules. Link only the material you need, such as a color sample in `references/`. The agent checks the running app and asks about subjective choices. [Compare a ring and a bar](https://kuimoani.github.io/Kimjang/en/pomodoro.html#timer-styles) driven by the same countdown, with the styling stored in each Output.
+
 ## Install the Skill
 
 Download the ZIP for your agent and extract it into **one** of the directories below. The ZIP already contains the `kimjang/` folder. For a project install, start at the repository root.
@@ -86,6 +88,10 @@ We recommend GPT 6 Sol (low) or higher for Codex and Sonnet 5.5 (low) or higher 
 
 ### What happens next
 
+On first explicit use for development, Kimjang adds one scoped reminder to your active project instructions (usually `AGENTS.md` or `CLAUDE.md`). This helps a new session pick up the workflow alongside other skills. Ask for one-time use to skip this step. Reviews alone leave files untouched.
+
+Substantial tasks end with a [Task Report](skills/kimjang/SKILL.md#task-report) in chat. The agent asks before a blocked step and groups other open choices so you can answer them together.
+
 | Step | What the agent does |
 | --- | --- |
 | **Generate** | Builds alternatives from the same requirements. The agent tries defaults in the app, leaves them out of YAML and asks about important open choices after you try the result. |
@@ -97,7 +103,7 @@ We recommend GPT 6 Sol (low) or higher for Codex and Sonnet 5.5 (low) or higher 
 
 **[Reverse Capture](skills/kimjang/references/specification.md#reverse-capture)** works with existing projects, even without a spec. Ask “Start using Kimjang here” for a small feature outline, or “Check how Undo works and compare it with the spec. Don't edit files” for a read-only review. Confirm the behavior you want future builds to preserve. Current behavior alone does not establish intent.
 
-Each new [Output](skills/kimjang/references/generate.md) has a runnable project in `outputs/001-editor/app/` and a creation Snapshot of `project.yml` and its optional `specs/` tree alongside it. Its [stack](SPEC.md#technology-stack) records the actual technologies used, including choices made by the agent. The shared spec holds only confirmed decisions. Before every edit or branch, the agent compares the two and checks the app. It follows explicit instructions, skips changes already in place and briefly notes unrelated differences left untouched. It asks only when the impact or scope of a relevant change is unclear. The original snapshot stays intact.
+Each [Output](skills/kimjang/references/generate.md) keeps its runnable app in `outputs/001-editor/app/` and its [current specification](SPEC.md#output-specifications) in the adjacent `project.yml` and optional `specs/`. Describe distinctive choices with ordinary rules and features. Update the selected version as you work. Only shared decisions go into the root. Branch or use version control to preserve an earlier state.
 
 **[Capture Review](https://kuimoani.github.io/Kimjang/en/guides.html#capture-review)** checks that the spec matches your feedback. If you mix a lasting decision with an experiment or leave a choice unclear, the agent briefly separates the outcomes. A single clear decision can go straight into the spec. Ask for a review only to preview a change without editing files.
 
@@ -110,7 +116,7 @@ For a read-only review, ask *“Verify this build against project.yml without ch
 | Tutorial | Decision to explore |
 | --- | --- |
 | [Today’s tasks](https://kuimoani.github.io/Kimjang/en/tasks.html) | Try two task orders and capture the one to keep. |
-| [Pomodoro Timer](https://kuimoani.github.io/Kimjang/en/pomodoro.html) | Compare a Snapshot with today’s requirements before editing an older timer. |
+| [Pomodoro Timer](https://kuimoani.github.io/Kimjang/en/pomodoro.html) | Compare two local specifications with the shared rule before editing a timer. |
 | [Pixel Paint](https://kuimoani.github.io/Kimjang/en/pixel.html) | Reproduce an Undo failure, fix the copy and rerun the test. |
 | [Flappy Cat](https://kuimoani.github.io/Kimjang/en/sky.html) | Use Reverse Capture to preserve the feel of an existing game. |
 | [Brick Breaker](https://kuimoani.github.io/Kimjang/en/bricks.html) | Merge three builds and decide whether two balls share a combo. |

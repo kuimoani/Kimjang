@@ -2752,24 +2752,24 @@
     "text": "Foram adicionados regras e casos de uso."
   },
   "outputs33": {
-    "source": "b089a562c33be152",
-    "text": "A pasta de cada versão guarda a especificação usada na criação daquela versão. Chamamos esse registro de Snapshot. O <code>project.yml</code> e os arquivos correspondentes em <code>specs/</code> registram os requisitos da época e as tecnologias de fato utilizadas. O código que você executa fica em <code>app/</code>."
+    "source": "d9469734bb55b46c",
+    "text": "A raiz reúne as regras comuns aos dois temporizadores. Em cada pasta, ao lado de <code>app/</code>, o arquivo <code>project.yml</code> descreve a versão completa. Compare as regras de exibição."
   },
   "outputs34": {
-    "source": "06222f21910b704f",
-    "text": "Por padrão, a IA edita a pasta <code>app/</code> da versão escolhida. Só cria uma nova pasta se você pedir para preservar a original ou comparar alternativas."
+    "source": "1c6f735488cfef92",
+    "text": "Quando uma versão muda, a especificação dela também é atualizada. Para preservar o original, peça uma cópia independente antes de editar."
   },
   "outputs35": {
-    "source": "9b59ccbd940d7586",
-    "text": "Especificação inicial · Snapshot"
+    "source": "1dead86fef0d44ec",
+    "text": "Especificação atual desta versão"
   },
   "outputs36": {
     "source": "2b5a699f78d482cc",
     "text": "Aplicativo executável e testes"
   },
   "outputs37": {
-    "source": "12fb65b68bf6f64e",
-    "text": "Antes de editar ou criar uma variante, a IA sempre compara o Snapshot inicial com a especificação atual. Se você pedir apenas dígitos maiores na 001, ela os amplia e avisa que não adicionou a barra. Só pergunta antes se não estiver claro como a diferença afeta o pedido ou quais mudanças relacionadas aplicar."
+    "source": "20fdbfbcab11e23c",
+    "text": "Antes de editar, o agente compara as duas especificações. Aumentar os dígitos de 001 atualiza o aplicativo e a regra de exibição dessa versão sem acrescentar uma barra."
   },
   "kjlintDiff": {
     "source": "e08e66b5ea7c4c5e",
@@ -2800,16 +2800,16 @@
     "text": "Descanso"
   },
   "pomoFirst": {
-    "source": "5c116ef0bd5088a8",
-    "text": "Defina apenas o tempo de foco"
+    "source": "732318e084718825",
+    "text": "Crie um temporizador com dois visuais"
   },
   "pomoBuild": {
     "source": "d6b2b466de47cb7e",
     "text": "Crie um temporizador Pomodoro para o navegador. Fixe o foco em 25 minutos e vamos experimentar pausas de 5 minutos. Faça duas versões que mostrem o tempo restante, Orbit com um círculo e Bar com uma barra. Ao reiniciar, restaure a duração total do período de foco."
   },
   "pomoTrial": {
-    "source": "304621f6b957395d",
-    "text": "Ambas começam assim. Inicie, mude para a pausa e reinicie. Os 25 minutos de foco já foram definidos. A pausa de 5 minutos é provisória e fica fora da especificação."
+    "source": "070cd638e46b82bb",
+    "text": "Depois de 10 minutos, restam 15 nos dois temporizadores. Confira se o anel e a barra estão 60% preenchidos. Passe para o intervalo e reinicie. Os dois voltam a 25 minutos. O intervalo de 5 minutos ainda está em teste e ficou fora da especificação compartilhada."
   },
   "pomoSecond": {
     "source": "caaefc38126569c6",
@@ -2832,20 +2832,16 @@
     "text": "Abra uma nova conversa no mesmo projeto. Peça à IA para conferir as duas versões antes de editar os arquivos."
   },
   "pomoCheck": {
-    "source": "01cc3f361b478756",
-    "text": "Compare as especificações originais de Orbit e Bar com a atual. Reinicie cada temporizador e confira quantos minutos aparecem. Não altere nada ainda."
-  },
-  "pomoSnapshot": {
-    "source": "72021aca3b66661c",
-    "text": "O Snapshot de cada versão guarda a especificação usada na criação do temporizador. A tabela mostra os resultados da comparação dos dois Snapshots com a especificação atual na raiz do projeto e do teste do botão de reinício nos dois aplicativos."
+    "source": "f6eb2e3199c5fbc3",
+    "text": "Compare as especificações de Orbit e Bar com a especificação comum. Confira o tempo de cada um após reiniciar. Não mude nada ainda."
   },
   "pomoActual": {
     "source": "00fa62c317da78ef",
     "text": "Ao reiniciar"
   },
   "pomoReason": {
-    "source": "f022bbf74f2e917a",
-    "text": "Só pelas especificações, parece que ambos precisam passar de 25 para 50 minutos. Orbit já foi atualizado. Só Bar ainda usa 25."
+    "source": "2080c954af833964",
+    "text": "No Orbit, a especificação e o aplicativo indicam 50 minutos. No Bar, ambos indicam 25. Essa diferença, por si só, não significa que haja um erro."
   },
   "pomoFourth": {
     "source": "51d741384180bf6d",
@@ -2868,8 +2864,8 @@
     "text": "Aplicar os 50 minutos atuais"
   },
   "pomoEnd": {
-    "source": "f02e369cd8e7f763",
-    "text": "As duas versões começaram com 25 minutos. A especificação compartilhada agora define 50."
+    "source": "4b4e3f31d821f21b",
+    "text": "O Orbit e a especificação comum continuam com 50 minutos."
   },
   "pomoStart": {
     "source": "b1f28cd21af730b2",
@@ -2980,8 +2976,8 @@
     "text": "Ao reiniciar, Bar começa imediatamente com os 50 minutos atuais."
   },
   "endTime": {
-    "source": "f3af7f909b9f0d21",
-    "text": "Em uma nova conversa, você pode pular o histórico. Compare a especificação inicial com a atual e execute os apps. Só falta decidir o que mudar desta vez."
+    "source": "7b68368dc2c85315",
+    "text": "Escolha uma duração para o Bar. Acima, a duração, a regra de reinício e o resultado esperado mudam juntos. Você decide à parte se quer atualizar outras versões."
   },
   "reverseStart": {
     "source": "696b07579aeed374",
@@ -3420,12 +3416,12 @@
     "text": "Crie três versões do mesmo jogo, uma com Phaser, outra com Godot e outra com Unity. Mantenha as mesmas regras de pontuação e o mesmo percurso. Desta vez só quero comparar as versões, então deixe a especificação compartilhada como está."
   },
   "outputsStackDiff": {
-    "source": "ee32ad0aff510ecf",
-    "text": "O campo <code>stack</code> de cada Snapshot registra as tecnologias usadas para criar aquela versão, inclusive as que a IA escolheu. Abaixo, mostramos apenas a lista de tecnologias de cada uma das três especificações."
+    "source": "bd732187685f12cf",
+    "text": "Cada versão lista as tecnologias que usa em <code>stack</code>. Veja as três listas."
   },
   "outputsStackKeep": {
-    "source": "81fb5f0f44a2239d",
-    "text": "Se depois você pedir apenas para aumentar a distância entre os obstáculos na versão feita com Godot, a IA continuará usando o Godot. Mesmo que o Spec Diff mostre que a especificação compartilhada indica o Phaser, a IA manterá o motor e deixará o Snapshot original intacto."
+    "source": "d29157b0d6a59af9",
+    "text": "Aumentar a distância entre obstáculos na versão em Godot também atualiza a regra dessa versão. O motor continua sendo Godot mesmo que a especificação comum indique Phaser."
   },
   "outputsStackCapture": {
     "source": "2f66e2270c9ca7ae",
@@ -3442,5 +3438,105 @@
   "checkpointQuiet": {
     "source": "54db0c9d0a39c16a",
     "text": "A IA não volta a perguntar sobre o que você já decidiu. Se você adiar uma decisão, ela só retomará a questão quando as circunstâncias mudarem. A quantidade de edições ou uma mudança de Level, por si só, não gera novas perguntas."
+  },
+  "activationStart": {
+    "source": "50ba884054a48e97",
+    "text": "Na primeira vez que você pedir ao Kimjang que desenvolva o projeto, o agente acrescentará uma linha às instruções do projeto, em geral em <code>AGENTS.md</code> ou <code>CLAUDE.md</code>. Ela lembra o agente de usar o Kimjang junto com outras habilidades nas próximas conversas."
+  },
+  "activationScope": {
+    "source": "c54ac3e9cdff026d",
+    "text": "Uma revisão sem alterações mantém os arquivos intactos. Se quiser usar o Kimjang só desta vez, avise já no primeiro pedido. <a href=\"guides.html#task-report\">Confira os resultados e as decisões pendentes</a>"
+  },
+  "reportSummary": {
+    "source": "ad873a3756bd65fc",
+    "text": "Após uma tarefa longa, o agente resume no chat o que você pediu e o resultado. Ele separa as mudanças na especificação dos experimentos, informa o que verificou e classifica os próximos passos como obrigatórios, recomendados ou opcionais."
+  },
+  "decisionTiming": {
+    "source": "a67873cec35beec5",
+    "text": "Se uma etapa depender da sua resposta, o agente pergunta antes de prosseguir. No fim, reúne as outras perguntas, compara as vantagens e desvantagens das opções e explica suas recomendações. Só aplica o que você decidir."
+  },
+  "decisionExample": {
+    "source": "7614324bbe95f1f9",
+    "text": "Se a pergunta 1 tratar do motor do jogo e a 2 dos controles, você pode responder “1-A, 2-B. Use esse motor só nesta versão e mantenha os controles nas próximas.”"
+  },
+  "pomoCompare": {
+    "source": "6c44f86791679f65",
+    "text": "Antes de editar, comparamos os tempos de foco registrados nas especificações e reiniciamos os dois temporizadores."
+  },
+  "specLanguage": {
+    "source": "b2606b7bef77a0cf",
+    "text": "Por padrão, as novas especificações usam o idioma da conversa. As existentes mantêm o idioma original. As chaves YAML continuam em inglês."
+  },
+  "stylesField": {
+    "source": "a6bc9a11c9011636",
+    "text": "Lista opcional de requisitos visuais do projeto ou de uma funcionalidade. Não altera a maturidade."
+  },
+  "stylesTitle": {
+    "source": "b912f9b985ad3422",
+    "text": "Que parte da imagem de referência você quer usar?"
+  },
+  "stylesIntro": {
+    "source": "a7b6d6ff446cffa5",
+    "text": "Um aplicativo de jardinagem marca em verde os vasos já regados. Para usar apenas a cor das folhas do logotipo, especifique isso em <code>styles</code>."
+  },
+  "stylesOutline": {
+    "source": "52361eeebe53c2c2",
+    "text": "Usar uma borda verde-escura."
+  },
+  "stylesFill": {
+    "source": "b9109c9f324671c2",
+    "text": "Usar só a cor das folhas do [logotipo](references/mark.svg) no preenchimento."
+  },
+  "stylesShape": {
+    "source": "85176c2d40899383",
+    "text": "Desenhar um retângulo com cantos retos."
+  },
+  "stylesResult": {
+    "source": "3dfedf3ddcf33953",
+    "text": "O retângulo central tem a cor das folhas. O da direita também usa uma cor do logotipo, mas é a da tigela."
+  },
+  "stylesVerify": {
+    "source": "6e2ec3fbe55e7f67",
+    "text": "O agente verifica os detalhes pedidos no aplicativo em execução. Durante o desenvolvimento, corrige diferenças objetivas e repete os testes. Se faltar a tela ou uma referência necessária, o resultado é NOT TESTED. Questões de gosto, como a atmosfera visual, ficam reunidas para você decidir."
+  },
+  "stylesPaths": {
+    "source": "feed17dd9e5039a8",
+    "text": "Guarde as referências comuns em <code>references/</code> na raiz e as de cada versão na pasta <code>references/</code> do respectivo Output. Use caminhos no texto ou links Markdown relativos ao arquivo YAML que os contém. O kjlint verifica apenas o formato da lista."
+  },
+  "pomoStyleTitle": {
+    "source": "4b0f203a419b50a2",
+    "text": "Como mostrar o tempo restante?"
+  },
+  "pomoStyleScope": {
+    "source": "4f92abf50fd1b481",
+    "text": "Os dois temporizadores começam em 25 minutos e seguem as mesmas regras. Veja os trechos do <code>project.yml</code> de cada versão que definem a aparência em <a href=\"spec.html#styles\"><code>styles</code></a>."
+  },
+  "pomoRing": {
+    "source": "dc0e73f31aa9f4e9",
+    "text": "Mostrar o tempo restante em um anel laranja."
+  },
+  "pomoBar": {
+    "source": "61cfab4d58bcd709",
+    "text": "Mostrar o tempo restante em uma barra horizontal verde."
+  },
+  "pomoAdvance": {
+    "source": "6dc0ea59e567df19",
+    "text": "Ver após 10 minutos"
+  },
+  "pomoDemoLink": {
+    "source": "2a389b9d6830cbb3",
+    "text": "Compare dois estilos para a mesma contagem regressiva no Pomodoro Timer →"
+  },
+  "reportChange": {
+    "source": "103555801a4cf904",
+    "text": "<strong>Alterações</strong> Registrei na especificação compartilhada que um toque em qualquer parte da foto a seleciona. Aumentei as miniaturas só em B."
+  },
+  "reportCheck": {
+    "source": "f6cfd56f789c89fe",
+    "text": "<strong>Testes</strong> Em B, selecionei três fotos e toquei de novo na do meio. Só a primeira e a terceira continuaram selecionadas."
+  },
+  "reportNext": {
+    "source": "1bde9b931c1e1e9b",
+    "text": "<strong>Recomendação</strong> Compare A e B em um álbum com fotos parecidas. Miniaturas maiores facilitam a distinção, mas cabem menos fotos na tela."
   }
 }

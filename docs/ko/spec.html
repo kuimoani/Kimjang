@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">본문으로 건너뛰기</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/spec.html">English</option><option value="ko" lang="ko" data-page="../ko/spec.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html">Français</option><option value="de" lang="de" data-page="../de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/spec.html">English</option><option value="ko" lang="ko" data-page="../ko/spec.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html">Français</option><option value="de" lang="de" data-page="../de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -76,7 +76,8 @@
 <div id="article" class="doc-body">
 <article class="focus essay">
 <div id="structure" class="intro"><h1>project.yml 구조</h1>
-<p><code>project.yml</code>은 사람과 AI가 함께 관리하는 요구사항 명세입니다. 짧은 소개 글을 작성할 때 쓸 글자 수 계산기를 예로 들어, 한 줄짜리 요청에서 기능별 규칙과 검증 사례가 어떻게 나오는지 살펴보겠습니다.</p></div>
+<p><code>project.yml</code>은 사람과 AI가 함께 관리하는 요구사항 명세입니다. 짧은 소개 글을 작성할 때 쓸 글자 수 계산기를 예로 들어, 한 줄짜리 요청에서 기능별 규칙과 검증 사례가 어떻게 나오는지 살펴보겠습니다.</p>
+<p>별도 지시가 없으면 새 명세는 대화에 쓰는 언어로 작성합니다. 기존 명세는 원래 언어를 유지하고 YAML 키는 영어로 씁니다.</p></div>
 <section><h2>처음부터 모든 필드를 채워야 할까요?</h2>
 <p><a href="installation.html#skills">Kimjang Skill</a>을 호출하고 만들고 싶은 기능을 설명해 보세요. 아직 글자 수를 세는 기준을 정하지 않았다면 <code>desc</code>에 목적만 적고 시작할 수 있습니다.</p>
 <div class="agent-prompt"><blockquote>소개 글을 쓰면서 글자 수를 바로 확인할 수 있는 웹 앱을 만들어 줘.</blockquote></div>
@@ -138,6 +139,7 @@ features:
 <dt>features</dt><dd>기능 목록입니다. 기능 안에 <code>features</code>를 두면 하위 기능을 묶을 수 있습니다.</dd>
 <dt>name · id</dt><dd>기능과 사례에는 <code>name</code>이 필요합니다. 이름이나 위치가 바뀌어도 같은 기능을 추적해야 할 때만 <code>id</code>를 붙입니다.</dd>
 <dt>stack</dt><dd>사용할 기술을 목록으로 적습니다. 프로젝트 공통 기술은 루트에 한 번만 적고, 특정 기능에 필요한 기술은 해당 Feature에 추가합니다.</dd>
+<dt>styles</dt><dd>프로젝트 전체나 특정 Feature의 모양과 색을 목록으로 적습니다. 생략해도 되고, 항목 수는 Level에 영향을 주지 않습니다. <a href="#styles">Visual Verification →</a></dd>
 <dt>rules</dt><dd>합의한 동작이나 제약을 문자열로 적습니다. 설명이 필요하면 <code>text</code>와 <code>desc</code>로 나눕니다. 공통 규칙은 프로젝트에 한 번만 적습니다.</dd>
 <dt>cases</dt><dd>시작 조건(given), 행동(when), 관찰 가능한 기대 결과(then)를 적습니다. <a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">Gherkin</a>의 시나리오 구조를 참고했습니다.</dd>
 <dt>examples</dt><dd>입력(<code>input</code>)과 기대 결과(<code>expected</code>)를 쌍으로 적습니다. 실제 결과는 해당 구현의 테스트 기록에 남깁니다.</dd>
@@ -159,6 +161,28 @@ features:
 <p>이름만으로 용도가 분명하면 기술 이름만 적어도 됩니다. SQLite처럼 어디에 쓰느냐에 따라 설계가 달라질 때는 용도를 덧붙이세요. 중요한 선택이 모호하거나 기술이 서로 충돌하면 AI가 먼저 묻습니다.</p>
 <p>정해 둔 기술이 없으면 <code>stack</code>을 생략하세요. AI가 구현에 필요한 기술을 선택합니다. 반드시 지켜야 하는 제약은 <code>rules</code>에 적습니다. 기술 목록은 Feature의 Level에 영향을 주지 않습니다.</p>
 <a class="link" href="outputs.html#stack">여러 기술로 같은 게임을 만들어 비교하기 →</a>
+</section>
+<section id="styles">
+<h2>참고 이미지에서 어떤 부분을 가져올까요?</h2>
+<p>정원 관리 앱에서 물을 준 화분에 초록색 표시를 붙이려고 합니다. 아래 로고에서 잎 색만 가져오고 싶다면 <code>styles</code>에 그 범위를 적어 주세요.</p>
+<div class="code"><div>project.yml</div><pre>project: Garden
+styles:
+  - 짙은 녹색 테두리를 사용한다.
+features:
+  - name: Badge
+    styles:
+      - "[로고](references/mark.svg)에서 잎의 색만 가져와 채운다."
+      - 모서리가 각진 직사각형으로 표시한다.</pre></div>
+<div class="style-check">
+  <div><img src="../assets/mark.svg" width="76" height="76" alt="Kimjang"><code>mark.svg</code></div>
+  <div><span class="swatch leaf"></span><code>PASS · #a6d979</code></div>
+  <div><span class="swatch bowl"></span><code>FAIL · #fa583d</code></div>
+</div>
+<p>가운데 직사각형은 잎과 색이 같으므로 통과합니다. 오른쪽은 같은 로고에서 색을 가져왔지만 그릇의 색이라서 요구사항에 맞지 않습니다.</p>
+<h3>Visual Verification</h3>
+<p>AI는 실행 화면에서 지정한 부분만 비교합니다. 구현 중에 확인한 오류는 수정하고 다시 검사합니다. 화면이나 필요한 자료를 볼 수 없으면 해당 항목은 NOT TESTED로 남깁니다. 분위기처럼 취향에 따라 달라지는 부분은 직접 보고 결정할 수 있도록 질문을 모아 드립니다.</p>
+<p>공통 자료는 루트의 <code>references/</code>에, 한 버전에서만 쓸 자료는 해당 Output의 <code>references/</code>에 둡니다. 경로는 그 문장을 적은 YAML 파일 기준입니다. 자연어로 경로를 적거나 Markdown 링크를 쓰세요. kjlint는 목록 형식만 확인합니다.</p>
+<p><a href="pomodoro.html#timer-styles">Pomodoro Timer에서 같은 시간을 두 가지 스타일로 비교하기 →</a></p>
 </section>
 <section id="files"><h2>기능별로 파일 나누기</h2>
 <p>글자 수 계산 사례가 많아지면 다른 기능을 찾기가 어려워집니다. 위 명세에서 글자 수 계산 항목만 통째로 옮겨 보겠습니다. 나머지 두 기능은 그대로 둡니다.</p>
@@ -186,7 +210,7 @@ specs/
     └── spaces.yml</pre></div>
 <p>파일을 나누는 일은 Skill에 맡겨도 됩니다. “동작은 그대로 두고 글자 수 계산만 별도 파일로 옮겨 줘.” AI는 분리 전후의 명세를 비교합니다. 파일 위치만 달라졌다면 <code>Spec Diff: 0 changes</code>가 나옵니다.</p>
 <p>상위 기능의 규칙은 하위 기능에 자동으로 적용되지 않습니다. 성숙도는 각 기능에 직접 적은 내용으로 판정합니다.</p>
-<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang 명세 v0.2 ↗</a>
+<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang 명세 v0.3 ↗</a>
 </section>
 
 </article>

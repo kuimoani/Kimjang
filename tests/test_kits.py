@@ -21,6 +21,27 @@ def skill_version():
 
 
 class PortableTests(unittest.TestCase):
+    def test_project_workflow_in_both_downloads(self):
+        for agent in AGENTS:
+            with self.subTest(agent=agent), ZipFile(ROOT / f"kits/kimjang-{agent}.zip") as kit:
+                entry = kit.read("kimjang/SKILL.md").decode()
+                activation = entry.split("## Project Activation\n", 1)[1].split("\n## ", 1)[0]
+                reminder, = re.findall(r"```text\n(.*?)\n *```", activation, re.S)
+                self.assertEqual(len(reminder.splitlines()), 1)
+                self.assertIn("`kimjang`", reminder)
+                self.assertIn("other relevant skills", reminder)
+                self.assertNotIn("kjlint", reminder)
+                for term in ("AGENTS.md", "CLAUDE.md", "equivalent guidance", "never activates"):
+                    self.assertIn(term, activation)
+                report, review = entry.split("## Task Report\n", 1)[1].split("## Decision Review\n", 1)
+                for priority in ("Required", "Recommended", "Optional"):
+                    self.assertIn(priority, report)
+                for term in ("Ask now", "Ask together", "1-A, 2-B", "partial answers"):
+                    self.assertIn(term, review)
+                for name in ("specification", "generate"):
+                    self.assertIn("../SKILL.md#decision-review", kit.read(f"kimjang/references/{name}.md").decode())
+                self.assertFalse(any(Path(path).name in ("AGENTS.md", "CLAUDE.md") for path in kit.namelist()))
+
     def assert_feedback_prompts(self, prompt):
         spec = (ROOT / "skills/kimjang/references/specification.md").read_text(encoding="utf-8")
         capture = spec[spec.index("## Capture decisions"):spec.index("## Lint")].strip()
@@ -73,6 +94,29 @@ class PortableTests(unittest.TestCase):
                     self.assertEqual(report["features"][0]["level"], 0)
                     self.assertEqual(report["changes"], [dict(kind="change", path="/features/0/stack/0",
                                                               before="Godot", after="Phaser")])
+
+    def test_visual_workflow_in_portable_skills(self):
+        for agent in AGENTS:
+            with self.subTest(agent=agent), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                with ZipFile(ROOT / f"kits/kimjang-{agent}.zip") as kit:
+                    kit.extractall(root)
+                skill = root / "kimjang"
+                entry = (skill / "SKILL.md").read_text(encoding="utf8")
+                self.assertIn("references/specification.md#styles-and-references", entry)
+                self.assertIn("references/verify.md#visual-verification", entry)
+                verify = (skill / "references/verify.md").read_text(encoding="utf8")
+                visual = verify.split("## Visual Verification", 1)[1]
+                for term in ("rendered", "NOT TESTED", "Decision Review", "Repair"):
+                    self.assertIn(term, visual)
+                (root / 'project.yml').write_text(
+                    'styles: [Dark border]\nfeatures: [{name: Badge, styles: [Green]}]\n')
+                report = self.run_lint(root, skill / 'scripts/kjlint.mjs')
+                self.assertEqual(report['features'][0]['level'], 0)
+                self.assertEqual(report['spec'], '0.3')
+                python = subprocess.check_output([sys.executable, skill / 'scripts/kjlint.py',
+                                                  'project.yml', '--json'], cwd=root)
+                self.assertEqual(json.loads(python), report)
 
     def test_capture_review_entry_points(self):
         for agent in AGENTS:

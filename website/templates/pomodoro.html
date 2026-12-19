@@ -37,16 +37,31 @@
 <div class="tag">01　Generate</div>
 <h2>{{pomoFirst}}</h2>
 <div class="agent-prompt"><blockquote>{{pomoBuild}}</blockquote></div>
-<p>{{pomoTrial}}</p>
-<div class="pomo-clock" id="Prototype" data-minutes="25">
-<strong>Prototype</strong>
+<h3 id="timer-styles">{{pomoStyleTitle}}</h3>
+<p>{{pomoStyleScope}}</p>
+<div class="pomo-clock pomo-preview" id="Prototype" data-minutes="25">
+<div class="pomo-pair">
+<div class="pomo-preview-card">
+<strong>Orbit</strong>
 <div class="pomo-dial"><span data-phase>{{pomoFocus}}</span><span role="timer">25:00</span></div>
+<div class="code"><div>outputs/001-orbit/project.yml</div><pre>styles:
+  - {{pomoRing}}</pre></div>
+</div>
+<div class="pomo-preview-card pomo-bar">
+<strong>Bar</strong>
+<div class="pomo-dial"><span data-phase>{{pomoFocus}}</span><span role="timer">25:00</span></div>
+<div class="code"><div>outputs/002-bar/project.yml</div><pre>styles:
+  - {{pomoBar}}</pre></div>
+</div>
+</div>
 <div class="pomo-buttons">
+<button data-preview>{{pomoAdvance}}</button>
 <button data-toggle data-start="{{pomoStart}}" data-pause="{{sky27}}">{{pomoStart}}</button>
 <button data-reset>{{quickstart51}}</button>
 </div>
 <button data-skip data-rest="{{pomoRest}}" data-focus="{{pomoFocus}}">{{pomoRest}}</button>
 </div>
+<p>{{pomoTrial}}</p>
 </section>
 <section id="evolve">
 <div class="tag">02　Capture · Evolve</div>
@@ -60,10 +75,10 @@
 <h2>{{pomoThird}}</h2>
 <p>{{pomoChat}}</p>
 <div class="agent-prompt"><blockquote>{{pomoCheck}}</blockquote></div>
-<p>{{pomoSnapshot}}</p>
+<p>{{pomoCompare}}</p>
 <table class="pomo-diff">
-<thead><tr><th>Output</th><th>Snapshot</th><th>project.yml</th><th>{{pomoActual}}</th></tr></thead>
-<tbody><tr><th>Orbit</th><td>25:00</td><td>50:00</td><td>50:00</td></tr>
+<thead><tr><th>Output</th><th>Output / project.yml</th><th>Root / project.yml</th><th>{{pomoActual}}</th></tr></thead>
+<tbody><tr><th>Orbit</th><td>50:00</td><td>50:00</td><td>50:00</td></tr>
 <tr><th>Bar</th><td>25:00</td><td>50:00</td><td><b>25:00</b></td></tr></tbody>
 </table>
 <p>{{pomoReason}}</p>
@@ -84,7 +99,7 @@
 </div>
 <button data-skip data-rest="{{pomoRest}}" data-focus="{{pomoFocus}}">{{pomoRest}}</button>
 </div>
-<div class="pomo-clock" id="Bar" data-minutes="25">
+<div class="pomo-clock pomo-bar" id="Bar" data-minutes="25">
 <strong>Bar</strong>
 <div class="pomo-dial"><span data-phase>{{pomoFocus}}</span><span role="timer">25:00</span></div>
 <div class="pomo-buttons">
@@ -96,6 +111,12 @@
 </div>
 
 
+<div class="code"><div>outputs/002-bar/project.yml · Focus</div><pre id="bar-spec" aria-live="polite">rules:
+  - A new focus session lasts 25 minutes.
+  - Reset restores the full focus duration.
+examples:
+  - input: Reset
+    expected: "25:00"</pre></div>
 <dl class="recap">
 <div><dt>{{endBefore}}</dt><dd>{{pomoBuild}}</dd></div>
 <div><dt>{{endNow}}</dt><dd><span id="timer-now" data-25="{{endTime25}}" data-50="{{endTime50}}">{{endTimeBefore}}</span> {{pomoEnd}}</dd></div>

@@ -2752,24 +2752,24 @@
     "text": "Des règles et des cas ont été ajoutés."
   },
   "outputs33": {
-    "source": "b089a562c33be152",
-    "text": "Le dossier de chaque version conserve la spécification qui a servi à la créer. C’est son Snapshot. Le fichier <code>project.yml</code> et les fichiers correspondants de <code>specs/</code> indiquent les exigences de l’époque et les technologies réellement utilisées. Le code à exécuter se trouve dans <code>app/</code>."
+    "source": "d9469734bb55b46c",
+    "text": "Les règles communes aux deux minuteurs figurent à la racine. Dans chaque dossier, à côté de <code>app/</code>, le fichier <code>project.yml</code> décrit la version complète. Comparons les règles d’affichage."
   },
   "outputs34": {
-    "source": "06222f21910b704f",
-    "text": "Par défaut, l’IA modifie directement le dossier <code>app/</code> de la version choisie. Elle crée un autre dossier uniquement si vous demandez de conserver l’original ou de comparer plusieurs variantes."
+    "source": "1c6f735488cfef92",
+    "text": "Quand une version évolue, sa spécification évolue aussi. Pour garder l’original, demandez d’abord une copie distincte."
   },
   "outputs35": {
-    "source": "9b59ccbd940d7586",
-    "text": "Spécification initiale · Snapshot"
+    "source": "1dead86fef0d44ec",
+    "text": "Spécification actuelle de cette version"
   },
   "outputs36": {
     "source": "2b5a699f78d482cc",
     "text": "Application exécutable et tests"
   },
   "outputs37": {
-    "source": "12fb65b68bf6f64e",
-    "text": "Avant chaque modification ou création de variante, l’IA compare le Snapshot initial à la spécification actuelle. Si vous demandez seulement d’agrandir les chiffres de la version 001, elle le fait et précise qu’elle n’a pas ajouté la barre. Elle vous interroge au préalable uniquement si l’effet de l’écart sur votre demande ou la portée des changements concernés reste incertain."
+    "source": "20fdbfbcab11e23c",
+    "text": "L’agent compare les deux spécifications avant toute modification. Agrandir les chiffres de 001 modifie son application et sa règle d’affichage, sans ajouter de barre."
   },
   "kjlintDiff": {
     "source": "e08e66b5ea7c4c5e",
@@ -2800,16 +2800,16 @@
     "text": "Repos"
   },
   "pomoFirst": {
-    "source": "5c116ef0bd5088a8",
-    "text": "Fixez seulement la durée du travail"
+    "source": "732318e084718825",
+    "text": "Créer un minuteur avec deux présentations"
   },
   "pomoBuild": {
     "source": "d6b2b466de47cb7e",
     "text": "Crée un minuteur Pomodoro pour le navigateur. Fixons le travail à 25 minutes et essayons des pauses de 5 minutes. Fais deux versions pour afficher le temps restant, Orbit avec un cercle et Bar avec une barre. La réinitialisation doit rétablir la durée complète de travail."
   },
   "pomoTrial": {
-    "source": "304621f6b957395d",
-    "text": "Les deux versions démarrent ainsi. Lancez le minuteur, passez au repos puis réinitialisez-le. Les 25 minutes de travail sont acquises. Les 5 minutes de repos restent à l’essai et ne figurent donc pas dans la spécification."
+    "source": "070cd638e46b82bb",
+    "text": "Après 10 minutes, il reste 15 minutes sur les deux minuteurs. Vérifiez que la barre et l’anneau sont remplis à 60 %. Passez en pause, puis réinitialisez le minuteur. Les deux affichent à nouveau 25 minutes. La pause de 5 minutes reste à l’essai et ne figure pas dans la spécification commune."
   },
   "pomoSecond": {
     "source": "caaefc38126569c6",
@@ -2832,20 +2832,16 @@
     "text": "Ouvrez une nouvelle conversation dans le même projet. Demandez à l’IA de vérifier les deux versions avant de modifier les fichiers."
   },
   "pomoCheck": {
-    "source": "01cc3f361b478756",
-    "text": "Compare les spécifications initiales d’Orbit et de Bar à la spécification actuelle. Réinitialise chaque minuteur et vérifie la durée affichée. Ne modifie rien pour le moment."
-  },
-  "pomoSnapshot": {
-    "source": "72021aca3b66661c",
-    "text": "Le Snapshot de chaque version conserve la spécification utilisée pour créer le minuteur. Voici les résultats de la comparaison des deux Snapshots avec la spécification actuelle à la racine du projet, puis de la réinitialisation des deux applications."
+    "source": "f6eb2e3199c5fbc3",
+    "text": "Compare les spécifications d’Orbit et de Bar à la spécification commune. Vérifie le temps affiché après réinitialisation. Ne modifie rien pour le moment."
   },
   "pomoActual": {
     "source": "00fa62c317da78ef",
     "text": "Après réinitialisation"
   },
   "pomoReason": {
-    "source": "f022bbf74f2e917a",
-    "text": "À lire les spécifications, les deux minuteurs semblent devoir passer de 25 à 50 minutes. Orbit a déjà été mis à jour. Seul Bar est encore à 25."
+    "source": "2080c954af833964",
+    "text": "Pour Orbit, la spécification et l’application indiquent 50 minutes. Pour Bar, les deux indiquent 25 minutes. Cet écart ne suffit pas à prouver une erreur."
   },
   "pomoFourth": {
     "source": "51d741384180bf6d",
@@ -2868,8 +2864,8 @@
     "text": "Passer à 50 minutes"
   },
   "pomoEnd": {
-    "source": "f02e369cd8e7f763",
-    "text": "Les deux versions ont débuté avec 25 minutes. La spécification commune en prévoit maintenant 50."
+    "source": "4b4e3f31d821f21b",
+    "text": "Orbit et la spécification commune restent à 50 minutes."
   },
   "pomoStart": {
     "source": "b1f28cd21af730b2",
@@ -2980,8 +2976,8 @@
     "text": "Après réinitialisation, Bar démarre aussitôt avec les 50 minutes actuelles."
   },
   "endTime": {
-    "source": "f3af7f909b9f0d21",
-    "text": "Dans une nouvelle conversation, pas besoin de raconter tout l’historique. Comparez la spécification initiale à la version actuelle et lancez les applications. Il reste à décider quoi modifier cette fois."
+    "source": "7b68368dc2c85315",
+    "text": "Choisissez une durée pour Bar. La durée, la règle de réinitialisation et le résultat attendu changent ensemble ci-dessus. Vous décidez séparément pour les autres versions."
   },
   "reverseStart": {
     "source": "696b07579aeed374",
@@ -3420,12 +3416,12 @@
     "text": "Crée trois versions du même jeu avec Phaser, Godot et Unity. Garde le même parcours et les mêmes règles de score. Je veux juste comparer les versions, donc laisse la spécification commune intacte."
   },
   "outputsStackDiff": {
-    "source": "ee32ad0aff510ecf",
-    "text": "Le champ <code>stack</code> de chaque Snapshot recense les technologies utilisées pour créer la version, y compris celles choisies par l’IA. Voici uniquement les listes de technologies extraites des trois spécifications."
+    "source": "bd732187685f12cf",
+    "text": "Chaque version indique les technologies utilisées dans <code>stack</code>. Voici les trois listes."
   },
   "outputsStackKeep": {
-    "source": "81fb5f0f44a2239d",
-    "text": "Si vous demandez ensuite d’espacer les obstacles dans la version Godot, l’IA garde Godot. Même si Spec Diff signale un écart avec Phaser, elle ne change pas de moteur. Le Snapshot initial reste intact."
+    "source": "d29157b0d6a59af9",
+    "text": "Espacer les obstacles dans la version Godot met aussi à jour sa règle. Le moteur reste Godot même si la spécification commune indique Phaser."
   },
   "outputsStackCapture": {
     "source": "2f66e2270c9ca7ae",
@@ -3442,5 +3438,105 @@
   "checkpointQuiet": {
     "source": "54db0c9d0a39c16a",
     "text": "L’IA ne revient pas sur les décisions prises. Les questions en suspens attendent que la situation évolue. Ni le nombre de modifications ni un changement de Level ne suffisent à déclencher une question."
+  },
+  "activationStart": {
+    "source": "50ba884054a48e97",
+    "text": "La première fois que vous demandez à Kimjang de développer votre projet, l’agent ajoute une ligne aux consignes du projet, généralement dans <code>AGENTS.md</code> ou <code>CLAUDE.md</code>. Elle lui rappelle d’utiliser Kimjang avec les autres compétences dans les prochaines conversations."
+  },
+  "activationScope": {
+    "source": "c54ac3e9cdff026d",
+    "text": "Une simple revue laisse les fichiers intacts. Pour un usage ponctuel, précisez-le dès la première demande. <a href=\"guides.html#task-report\">Consulter les résultats et les décisions en attente</a>"
+  },
+  "reportSummary": {
+    "source": "ad873a3756bd65fc",
+    "text": "Après une tâche longue, l’agent résume votre demande et le résultat dans la conversation. Il distingue les décisions inscrites dans la spécification des essais, indique ce qu’il a vérifié et classe les prochaines étapes comme nécessaires, recommandées ou facultatives."
+  },
+  "decisionTiming": {
+    "source": "a67873cec35beec5",
+    "text": "Si une étape dépend de votre réponse, l’agent vous interroge avant de la lancer. Il regroupe les autres questions à la fin, présente les avantages et les inconvénients de chaque option et justifie ses recommandations. Il applique uniquement vos décisions."
+  },
+  "decisionExample": {
+    "source": "7614324bbe95f1f9",
+    "text": "Si la question 1 concerne le moteur de jeu et la 2 les commandes, vous pouvez répondre « 1-A, 2-B. Utilise ce moteur pour cette version uniquement et conserve les commandes pour les suivantes. »"
+  },
+  "pomoCompare": {
+    "source": "6c44f86791679f65",
+    "text": "Avant toute modification, nous avons comparé les durées de concentration indiquées et réinitialisé les deux minuteurs."
+  },
+  "specLanguage": {
+    "source": "b2606b7bef77a0cf",
+    "text": "Sauf indication contraire, les nouvelles spécifications reprennent la langue de la conversation. Les textes existants gardent leur langue. Les clés YAML restent en anglais."
+  },
+  "stylesField": {
+    "source": "a6bc9a11c9011636",
+    "text": "Liste facultative des choix visuels du projet ou d’une fonctionnalité. Elle ne change pas la maturité."
+  },
+  "stylesTitle": {
+    "source": "b912f9b985ad3422",
+    "text": "Que reprendre de l’image de référence ?"
+  },
+  "stylesIntro": {
+    "source": "a7b6d6ff446cffa5",
+    "text": "Une application de jardinage signale les pots arrosés par une pastille verte. Pour ne reprendre que la couleur des feuilles du logo, précisez-le dans <code>styles</code>."
+  },
+  "stylesOutline": {
+    "source": "52361eeebe53c2c2",
+    "text": "Utiliser un contour vert foncé."
+  },
+  "stylesFill": {
+    "source": "b9109c9f324671c2",
+    "text": "Reprendre uniquement la couleur des feuilles du [logo](references/mark.svg) pour le fond."
+  },
+  "stylesShape": {
+    "source": "85176c2d40899383",
+    "text": "Tracer un rectangle à angles droits."
+  },
+  "stylesResult": {
+    "source": "3dfedf3ddcf33953",
+    "text": "Le rectangle du milieu reprend bien la couleur des feuilles. Celui de droite reprend une couleur du même logo, mais celle du bol."
+  },
+  "stylesVerify": {
+    "source": "6e2ec3fbe55e7f67",
+    "text": "L’agent vérifie les détails demandés dans l’application en cours d’exécution. Pendant le développement, il corrige les écarts objectifs et vérifie à nouveau. Si la vue ou une référence indispensable manque, le contrôle est marqué NOT TESTED. Les choix subjectifs comme l’ambiance sont regroupés pour vous laisser trancher."
+  },
+  "stylesPaths": {
+    "source": "feed17dd9e5039a8",
+    "text": "Placez les références communes dans <code>references/</code> à la racine et celles de chaque version dans son dossier <code>references/</code>. Les chemins dans le texte et les liens Markdown sont relatifs au fichier YAML qui les contient. kjlint vérifie uniquement la structure de la liste."
+  },
+  "pomoStyleTitle": {
+    "source": "4b0f203a419b50a2",
+    "text": "Comment afficher le temps restant ?"
+  },
+  "pomoStyleScope": {
+    "source": "4f92abf50fd1b481",
+    "text": "Les deux minuteurs démarrent à 25 minutes et suivent les mêmes règles. Dans le fichier <code>project.yml</code> de chaque version, comparons la section <a href=\"spec.html#styles\"><code>styles</code></a> qui définit la présentation."
+  },
+  "pomoRing": {
+    "source": "dc0e73f31aa9f4e9",
+    "text": "Afficher le temps restant avec un anneau orange."
+  },
+  "pomoBar": {
+    "source": "61cfab4d58bcd709",
+    "text": "Afficher le temps restant avec une barre horizontale verte."
+  },
+  "pomoAdvance": {
+    "source": "6dc0ea59e567df19",
+    "text": "Voir après 10 minutes"
+  },
+  "pomoDemoLink": {
+    "source": "2a389b9d6830cbb3",
+    "text": "Comparer deux styles pour un même compte à rebours dans Pomodoro Timer →"
+  },
+  "reportChange": {
+    "source": "103555801a4cf904",
+    "text": "<strong>Modifications</strong> J’ai inscrit dans la spécification commune qu’un clic n’importe où sur une photo la sélectionne. Seule la version B a des vignettes agrandies."
+  },
+  "reportCheck": {
+    "source": "f6cfd56f789c89fe",
+    "text": "<strong>Vérification</strong> Dans B, j’ai sélectionné trois photos, puis cliqué à nouveau sur celle du milieu. Seules la première et la troisième sont restées sélectionnées."
+  },
+  "reportNext": {
+    "source": "1bde9b931c1e1e9b",
+    "text": "<strong>Recommandation</strong> Comparez A et B dans un album de photos similaires. Les grandes vignettes facilitent la distinction, mais moins de photos tiennent à l’écran."
   }
 }

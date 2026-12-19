@@ -5,7 +5,7 @@ rules:
   - Load one named feature per .yml file in specs/. Match a folder to the sibling .yml with the same stem. The feature name comes from its contents. Only the directory defines the parent of a separate file.
   - Resolve inline children first and files in filename order. Report the source file and location for each feature. Read relevant parents without inferring rule inheritance.
   - Reject missing parent files, links in specs/ and duplicate sibling names. Recommend a different name or parent for a duplicate. Allow repeated names under different parents.
-  - Reject file references in the current specification. Support old linked snapshots only on the baseline side of --compare. Never rewrite a snapshot.
+  - Reject file references in the current specification. Support old linked snapshots only on the baseline side of --compare. Never rewrite a legacy linked baseline during comparison.
 cases:
   - name: Start small
     given: Only project.yml contains features. Other directories hold unrelated YAML and snapshots.

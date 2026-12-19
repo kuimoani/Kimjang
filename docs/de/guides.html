@@ -27,7 +27,7 @@
 <body>
 <a href="#article" class="skip">Zum Inhalt</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/guides.html">English</option><option value="ko" lang="ko" data-page="../ko/guides.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/guides.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/guides.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/guides.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/guides.html">Español</option><option value="ru" lang="ru" data-page="../ru/guides.html">Русский</option><option value="fr" lang="fr" data-page="../fr/guides.html">Français</option><option value="de" lang="de" data-page="../de/guides.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/guides.html">English</option><option value="ko" lang="ko" data-page="../ko/guides.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/guides.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/guides.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/guides.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/guides.html">Español</option><option value="ru" lang="ru" data-page="../ru/guides.html">Русский</option><option value="fr" lang="fr" data-page="../fr/guides.html">Français</option><option value="de" lang="de" data-page="../de/guides.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -111,7 +111,18 @@
 <section id="checkpoint"><h2>Capture Checkpoint</h2>
 <p>Nach dem Vergleich mehrerer Entwürfe entscheiden Sie sich für eine Version, die Sie weiterentwickeln möchten. Was davon künftig für das gesamte Projekt gelten soll, ist vielleicht noch unklar. Die KI fragt dann nur kurz nach Entscheidungen, die für die nächsten Schritte relevant sind.</p>
 <div class="capture-reply"><p>„Die ausgewählte Version wurde mit Godot entwickelt. Möchten Sie Godot auch für neue Versionen verwenden oder nur für diese?“</p></div>
-<p>Die KI fragt bei bereits getroffenen Entscheidungen nicht erneut nach. Zurückgestellte Fragen greift sie erst wieder auf, wenn sich die Situation ändert. Die Zahl der Änderungen oder ein neues Level allein lösen keine Rückfrage aus.</p></section>
+<p>Die KI fragt bei bereits getroffenen Entscheidungen nicht erneut nach. Zurückgestellte Fragen greift sie erst wieder auf, wenn sich die Situation ändert. Die Zahl der Änderungen oder ein neues Level allein lösen keine Rückfrage aus.</p>
+<h3 id="task-report">Task Report</h3>
+<p>Nach längeren Aufgaben fasst der Agent Auftrag und Ergebnis im Chat zusammen. Er trennt Änderungen an der Spezifikation von Versuchen, nennt die Prüfergebnisse und kennzeichnet nächste Schritte als erforderlich, empfohlen oder optional.</p>
+<div class="capture-reply">
+<p><strong>Änderungen</strong> Die gemeinsame Spezifikation hält fest, dass ein Klick an beliebiger Stelle im Foto es auswählt. Nur in B habe ich die Vorschaubilder vergrößert.</p>
+<p><strong>Prüfung</strong> In B habe ich drei Fotos ausgewählt und erneut auf das mittlere geklickt. Nur das erste und das dritte blieben ausgewählt.</p>
+<p><strong>Empfehlung</strong> Vergleichen Sie A und B in einem Album mit ähnlichen Fotos. Größere Vorschaubilder erleichtern die Unterscheidung, aber es passen weniger Fotos auf den Bildschirm.</p>
+</div>
+<h3 id="decision-review">Decision Review</h3>
+<p>Hängt ein Schritt von deiner Antwort ab, fragt der Agent vorher. Die übrigen Fragen bündelt er am Ende und erklärt die Vor- und Nachteile sowie seine Empfehlungen. Er übernimmt nur deine Entscheidungen.</p>
+<div class="capture-reply"><p>Geht es in Frage 1 um die Spielengine und in Frage 2 um die Steuerung, kannst du antworten „1-A, 2-B. Nimm die Engine nur für diese Version und behalte die Steuerung auch künftig bei.“</p></div>
+</section>
 <section id="existing"><h2>In bestehenden Projekten</h2>
 <p>Du gestaltest die Auswahlansicht einer Foto-App neu. Welche Bedienabläufe sollen erhalten bleiben?</p>
 <h3 id="reverse-capture">Reverse Capture</h3>

@@ -31,7 +31,7 @@
 <body>
 <a href="#article" class="skip">Skip to content</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="en/pomodoro.html" selected>English</option><option value="ko" lang="ko" data-page="ko/pomodoro.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="zh-CN/pomodoro.html">简体中文</option><option value="ja" lang="ja" data-page="ja/pomodoro.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="pt-BR/pomodoro.html">Português (Brasil)</option><option value="es" lang="es" data-page="es/pomodoro.html">Español</option><option value="ru" lang="ru" data-page="ru/pomodoro.html">Русский</option><option value="fr" lang="fr" data-page="fr/pomodoro.html">Français</option><option value="de" lang="de" data-page="de/pomodoro.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="en/pomodoro.html" selected>English</option><option value="ko" lang="ko" data-page="ko/pomodoro.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="zh-CN/pomodoro.html">简体中文</option><option value="ja" lang="ja" data-page="ja/pomodoro.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="pt-BR/pomodoro.html">Português (Brasil)</option><option value="es" lang="es" data-page="es/pomodoro.html">Español</option><option value="ru" lang="ru" data-page="ru/pomodoro.html">Русский</option><option value="fr" lang="fr" data-page="fr/pomodoro.html">Français</option><option value="de" lang="de" data-page="de/pomodoro.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -90,18 +90,33 @@
 </section>
 <section id="generate">
 <div class="tag">01　Generate</div>
-<h2>Set just the focus duration</h2>
+<h2>Build one timer with two designs</h2>
 <div class="agent-prompt"><blockquote>Build a browser-based Pomodoro timer. Set focus sessions to 25 minutes and try 5-minute breaks for now. Show the remaining time as a ring in Orbit and as a bar in Bar. Make both versions. Reset should restore the full focus time.</blockquote></div>
-<p>Both versions start out like this. Start the timer, switch to a break, then reset. We agreed on 25 minutes of focus. The 5-minute break is a trial, so it stays out of the spec.</p>
-<div class="pomo-clock" id="Prototype" data-minutes="25">
-<strong>Prototype</strong>
+<h3 id="timer-styles">How should the timer show the time left?</h3>
+<p>Both timers start at 25 minutes and count down at the same rate. The excerpts below show the part of each <code>project.yml</code> that controls the display, <a href="spec.html#styles"><code>styles</code></a>.</p>
+<div class="pomo-clock pomo-preview" id="Prototype" data-minutes="25">
+<div class="pomo-pair">
+<div class="pomo-preview-card">
+<strong>Orbit</strong>
 <div class="pomo-dial"><span data-phase>Focus</span><span role="timer">25:00</span></div>
+<div class="code"><div>outputs/001-orbit/project.yml</div><pre>styles:
+  - Show time left as an orange ring.</pre></div>
+</div>
+<div class="pomo-preview-card pomo-bar">
+<strong>Bar</strong>
+<div class="pomo-dial"><span data-phase>Focus</span><span role="timer">25:00</span></div>
+<div class="code"><div>outputs/002-bar/project.yml</div><pre>styles:
+  - Show time left as a green horizontal bar.</pre></div>
+</div>
+</div>
 <div class="pomo-buttons">
+<button data-preview>Preview after 10 minutes</button>
 <button data-toggle data-start="Start" data-pause="Pause">Start</button>
 <button data-reset>↺ Reset</button>
 </div>
 <button data-skip data-rest="Break" data-focus="Focus">Break</button>
 </div>
+<p>After 10 minutes, both timers have 15 minutes left. Check that the ring and the bar are each 60% full. Switch to a break and reset. Both return to 25 minutes. The five-minute break is still a trial, so it stays out of the shared specification.</p>
 </section>
 <section id="evolve">
 <div class="tag">02　Capture · Evolve</div>
@@ -123,14 +138,14 @@ features:
 <div class="tag">03　Spec Diff</div>
 <h2>How can a new chat recover the context?</h2>
 <p>Open a new chat in the same project. Ask the AI to inspect both versions before editing anything.</p>
-<div class="agent-prompt"><blockquote>Compare the original specs for Orbit and Bar with the current spec. Run Reset in both and tell me the times. Don’t change anything yet.</blockquote></div>
-<p>Each timer’s Snapshot records the spec used for its first build. We compared both Snapshots to the current root spec, then tried Reset in each app.</p>
+<div class="agent-prompt"><blockquote>Compare the Orbit and Bar specs with the shared spec. Check the time each timer shows after a reset. Don’t edit anything yet.</blockquote></div>
+<p>Before editing, we compared each version’s focus duration with the shared rule and reset both timers to check the actual results.</p>
 <table class="pomo-diff">
-<thead><tr><th>Output</th><th>Snapshot</th><th>project.yml</th><th>After Reset</th></tr></thead>
-<tbody><tr><th>Orbit</th><td>25:00</td><td>50:00</td><td>50:00</td></tr>
+<thead><tr><th>Output</th><th>Output / project.yml</th><th>Root / project.yml</th><th>After Reset</th></tr></thead>
+<tbody><tr><th>Orbit</th><td>50:00</td><td>50:00</td><td>50:00</td></tr>
 <tr><th>Bar</th><td>25:00</td><td>50:00</td><td><b>25:00</b></td></tr></tbody>
 </table>
-<p>The specs alone suggest both timers need the change from 25 to 50 minutes. Orbit already has it. Only Bar still uses 25.</p>
+<p>Orbit’s spec and app both say 50 minutes. Bar’s both say 25. A difference from the shared rule alone doesn’t prove Bar has a bug.</p>
 </section>
 <section id="scope" class="finish">
 <div class="tag">04　/　Evolve · Finished build</div>
@@ -148,7 +163,7 @@ features:
 </div>
 <button data-skip data-rest="Break" data-focus="Focus">Break</button>
 </div>
-<div class="pomo-clock" id="Bar" data-minutes="25">
+<div class="pomo-clock pomo-bar" id="Bar" data-minutes="25">
 <strong>Bar</strong>
 <div class="pomo-dial"><span data-phase>Focus</span><span role="timer">25:00</span></div>
 <div class="pomo-buttons">
@@ -160,11 +175,17 @@ features:
 </div>
 
 
+<div class="code"><div>outputs/002-bar/project.yml · Focus</div><pre id="bar-spec" aria-live="polite">rules:
+  - A new focus session lasts 25 minutes.
+  - Reset restores the full focus duration.
+examples:
+  - input: Reset
+    expected: "25:00"</pre></div>
 <dl class="recap">
 <div><dt>First request</dt><dd>Build a browser-based Pomodoro timer. Set focus sessions to 25 minutes and try 5-minute breaks for now. Show the remaining time as a ring in Orbit and as a bar in Bar. Make both versions. Reset should restore the full focus time.</dd></div>
-<div><dt>What changed</dt><dd><span id="timer-now" data-25="Reset now starts Bar immediately at its original 25 minutes." data-50="Reset now starts Bar immediately at the current 50 minutes.">Before the change, Reset shows 50 minutes in Orbit and 25 in Bar.</span> Both versions started with a 25-minute spec. The shared spec now says 50.</dd></div>
+<div><dt>What changed</dt><dd><span id="timer-now" data-25="Reset now starts Bar immediately at its original 25 minutes." data-50="Reset now starts Bar immediately at the current 50 minutes.">Before the change, Reset shows 50 minutes in Orbit and 25 in Bar.</span> Orbit and the shared specification stay at 50 minutes.</dd></div>
 </dl>
-<p class="takeaway">In a fresh chat, you can skip retelling the whole story. Compare the original and current specs and run the apps. All that’s left is deciding what to change this time.</p>
+<p class="takeaway">Choose a duration for Bar and watch its focus duration, reset rule and expected result change together above. You decide separately whether to update other versions.</p>
 </section>
 </article>
 <!-- pager -->

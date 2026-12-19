@@ -1,17 +1,17 @@
 name: Generate
 rules:
   - Start from the stated goal. Keep agent-chosen defaults and one-off build instructions out of all shared YAML, including descriptions and examples.
-  - Let users try the implementation before asking which important defaults to keep. Record only their decisions.
+  - Let users try the implementation before asking which important defaults to keep. Record only their decisions in the shared specification.
   - Generate and compare multiple implementations of the same specification.
   - Create a fresh directory per requested alternative. Never reuse an existing Output for Generate.
   - When comparing a specific behavior, use the same inputs and keep unrelated conditions stable.
   - Apply the agreed project stack and relevant feature additions by default. Choose unspecified technologies freely. Ask before proceeding if unclear uses materially affect the result or technologies conflict.
-  - Record the actual stack of each new Output, including agent choices, only in its creation Snapshot unless the user explicitly confirms shared use. An explicit trial may replace a default for that Output.
+  - Record the actual stack of each new Output, including agent choices, in its own specification. Change the shared stack only on confirmation. An explicit trial may replace a default for that Output.
 cases:
   - name: Try a timer before choosing durations
     given: The user asks for three Pomodoro designs without specifying durations.
     when: Build the timers using provisional focus and rest periods.
-    then: Keep the timer purpose in YAML. Leave the three-design request and assumed durations out. After the trial, ask which durations to keep if still open.
+    then: Keep the timer purpose in shared YAML. Leave the three-design request and assumed durations out of the shared rules. After the trial, ask which durations to keep if still open.
   - name: Isolate one difference
     given: A player is comparing two lift speeds in a one-tap game.
     when: Generate the two trials.
@@ -19,8 +19,12 @@ cases:
   - name: Compare engines
     given: The shared stack lists Phaser.
     when: Build a Phaser version and a Godot alternative.
-    then: Their Snapshots list Phaser and Godot respectively. Keep the shared stack, rules and cases unchanged.
+    then: Their local specifications list Phaser and Godot respectively. Keep the shared stack, rules and cases unchanged.
   - name: Try an unspecified stack
     given: The shared specification has no stack.
     when: The agent chooses a technology for a new Output.
-    then: Record the choice in that Snapshot and leave the shared specification without a stack.
+    then: Record the choice in that Output and leave the shared specification without a stack.
+  - name: Two art styles on one engine
+    given: Both games use Phaser and share scoring rules.
+    when: Compare a voxel build with a rotating camera and a sprite build with a fixed view.
+    then: Preserve scoring in both. Record each style as a local rule and the rotation feature only in the voxel build. Neither choice becomes shared.

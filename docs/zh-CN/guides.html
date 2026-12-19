@@ -27,7 +27,7 @@
 <body>
 <a href="#article" class="skip">跳到正文</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/guides.html">English</option><option value="ko" lang="ko" data-page="../ko/guides.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/guides.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/guides.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/guides.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/guides.html">Español</option><option value="ru" lang="ru" data-page="../ru/guides.html">Русский</option><option value="fr" lang="fr" data-page="../fr/guides.html">Français</option><option value="de" lang="de" data-page="../de/guides.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/guides.html">English</option><option value="ko" lang="ko" data-page="../ko/guides.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/guides.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/guides.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/guides.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/guides.html">Español</option><option value="ru" lang="ru" data-page="../ru/guides.html">Русский</option><option value="fr" lang="fr" data-page="../fr/guides.html">Français</option><option value="de" lang="de" data-page="../de/guides.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -111,7 +111,18 @@
 <section id="checkpoint"><h2>Capture Checkpoint</h2>
 <p>比较几个原型、选定一个版本准备正式开发时，你可能还不确定哪些选择要写进共用规格。这时，AI 只会简短地确认影响后续工作的选择。</p>
 <div class="capture-reply"><p>“你选的这个版本是用 Godot 做的。以后的新版本也用 Godot，还是只在这个版本里用？”</p></div>
-<p>已经决定的事，AI 不会再问。暂缓决定的问题会等到情况有变化时再提。AI 也不会因为修改了几次或 Level 发生变化就来问你。</p></section>
+<p>已经决定的事，AI 不会再问。暂缓决定的问题会等到情况有变化时再提。AI 也不会因为修改了几次或 Level 发生变化就来问你。</p>
+<h3 id="task-report">Task Report</h3>
+<p>较长的任务结束后，智能体会在对话中回顾你的要求和实际结果，区分已写入规格的决定和本次试验，列出验证结果，并将后续工作标为必需、建议或可选。</p>
+<div class="capture-reply">
+<p><strong>改动</strong> 已将点击照片任意位置即可选中的规则写入共用规格。只有 B 的缩略图放大了。</p>
+<p><strong>验证</strong> 在 B 中选中三张照片，再点一下中间那张。只有第一张和第三张仍处于选中状态。</p>
+<p><strong>建议</strong> 找一个有很多相似照片的相册，对比 A 和 B。缩略图放大后更容易分辨照片，但一屏能显示的照片会变少。</p>
+</div>
+<h3 id="decision-review">Decision Review</h3>
+<p>需要你做出决定才能继续的步骤，智能体会提前询问。其他问题会留到最后一起提出，并说明各选项的利弊和推荐理由。只落实你已回答的部分。</p>
+<div class="capture-reply"><p>例如，第 1 题问游戏引擎，第 2 题问操作方式，你可以回答：“1-A，2-B。引擎只用这一次，操作方式以后也保留。”</p></div>
+</section>
 <section id="existing"><h2>在现有项目中使用 Kimjang</h2>
 <p>准备重做一款现有照片管理应用的选择界面时，哪些操作应该保留？</p>
 <h3 id="reverse-capture">Reverse Capture</h3>

@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">Skip to content</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="en/spec.html" selected>English</option><option value="ko" lang="ko" data-page="ko/spec.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="zh-CN/spec.html">简体中文</option><option value="ja" lang="ja" data-page="ja/spec.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="es/spec.html">Español</option><option value="ru" lang="ru" data-page="ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="fr/spec.html">Français</option><option value="de" lang="de" data-page="de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="en/spec.html" selected>English</option><option value="ko" lang="ko" data-page="ko/spec.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="zh-CN/spec.html">简体中文</option><option value="ja" lang="ja" data-page="ja/spec.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="es/spec.html">Español</option><option value="ru" lang="ru" data-page="ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="fr/spec.html">Français</option><option value="de" lang="de" data-page="de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -76,7 +76,8 @@
 <div id="article" class="doc-body">
 <article class="focus essay">
 <div id="structure" class="intro"><h1>Structure of project.yml</h1>
-<p>People and agents maintain requirements together in <code>project.yml</code>. Let’s build a character counter for a short bio and follow one request as it turns into rules and test cases.</p></div>
+<p>People and agents maintain requirements together in <code>project.yml</code>. Let’s build a character counter for a short bio and follow one request as it turns into rules and test cases.</p>
+<p>Unless instructed otherwise, the agent writes new specifications in your conversation language and keeps the language of existing ones. YAML keys stay in English.</p></div>
 <section><h2>Do we need every field up front?</h2>
 <p>Invoke the <a href="installation.html#skills">Kimjang Skill</a> and describe the feature. If you haven’t decided how to count characters, start with just a goal in <code>desc</code>.</p>
 <div class="agent-prompt"><blockquote>Build a web app that counts characters as I type my bio.</blockquote></div>
@@ -138,6 +139,7 @@ features:
 <dt>features</dt><dd>List of features. Nest <code>features</code> inside a feature to group smaller features.</dd>
 <dt>name · id</dt><dd>Features and cases require a <code>name</code>. Use an <code>id</code> only when you need to track a feature through a rename or move.</dd>
 <dt>stack</dt><dd>List the technologies you plan to use. Put shared choices at the root and add a technology to a feature when only that feature needs it.</dd>
+<dt>styles</dt><dd>List visual directions for the project or one feature. This field is optional and does not affect maturity. <a href="#styles">Visual Verification →</a></dd>
 <dt>rules</dt><dd>Agreed behavior or constraints as strings. To explain a rule, separate <code>text</code> and <code>desc</code>. Write shared rules once at the project level.</dd>
 <dt>cases</dt><dd>Describe the starting conditions (given), action (when) and observable outcome (then). The format draws on <a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">Gherkin</a> scenarios.</dd>
 <dt>examples</dt><dd>Pair an input (<code>input</code>) with its expected result (<code>expected</code>). Keep actual results in the test report for that build.</dd>
@@ -159,6 +161,28 @@ features:
 <p>A name is enough when the role is clear. Add a few words when the choice matters, such as where SQLite stores data. The AI asks before making a consequential assumption or choosing between incompatible technologies.</p>
 <p>Omit <code>stack</code> to let the AI choose. Put mandatory constraints in <code>rules</code>. The stack has no effect on a feature’s Level.</p>
 <a class="link" href="outputs.html#stack">Compare different engines for the same game →</a>
+</section>
+<section id="styles">
+<h2>Which part of a reference image should the app use?</h2>
+<p>A garden app marks watered plants with a green badge. To use just the leaf color from the logo below, say so in <code>styles</code>.</p>
+<div class="code"><div>project.yml</div><pre>project: Garden
+styles:
+  - Use a dark green outline.
+features:
+  - name: Badge
+    styles:
+      - "Use only the leaf color from the [logo](references/mark.svg) for the fill."
+      - Draw a rectangle with square corners.</pre></div>
+<div class="style-check">
+  <div><img src="assets/mark.svg" width="76" height="76" alt="Kimjang"><code>mark.svg</code></div>
+  <div><span class="swatch leaf"></span><code>PASS · #a6d979</code></div>
+  <div><span class="swatch bowl"></span><code>FAIL · #fa583d</code></div>
+</div>
+<p>The middle rectangle matches the leaf. The one on the right uses a color from the same logo, but it matches the bowl instead.</p>
+<h3>Visual Verification</h3>
+<p>The agent checks the requested details on the running screen. During implementation it fixes and retests objective mismatches. If the screen or a necessary reference is unavailable, the affected check is NOT TESTED. The agent groups subjective choices such as mood for your review.</p>
+<p>Keep shared material in the root <code>references/</code> folder and local material in the Output’s <code>references/</code>. Use a plain path or a Markdown link relative to the YAML file that mentions it. kjlint checks the list structure only.</p>
+<p><a href="pomodoro.html#timer-styles">Compare two styles for the same countdown in Pomodoro Timer →</a></p>
 </section>
 <section id="files"><h2>Split features into files</h2>
 <p>As the list of character-counting cases grows, the other features get harder to find. Move the entire counting feature out of the example above. Leave the other two in place.</p>
@@ -186,7 +210,7 @@ specs/
     └── spaces.yml</pre></div>
 <p>Try asking the Skill, “Move character counting to a separate file without changing behavior.” The agent compares the two specifications. Moving files alone yields <code>Spec Diff: 0 changes</code>.</p>
 <p>Child features don’t inherit parent rules automatically. Only the feature’s own content determines its maturity.</p>
-<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang specification v0.2 ↗</a>
+<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang specification v0.3 ↗</a>
 </section>
 
 </article>

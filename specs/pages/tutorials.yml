@@ -3,7 +3,7 @@ rules:
   - Choose several familiar applications for public examples. Exclude internal experiments.
   - Show each example as an interactive sequence with its own development process.
   - End every tutorial with a usable result that reflects the reader's choices. Compare the initial request with the outcome and explain what carries forward. Keep deferred decisions out of the shared spec.
-  - Order the course by implementation and learning difficulty. Use today's tasks for Generate and Capture, Pomodoro Timer for Evolve and Snapshot comparison, Pixel Paint for a failing test and repair, Flappy Cat for Reverse Capture, Brick Breaker for Selective Merge and Sprout Guard for Specification Refactoring.
+  - Order the course by implementation and learning difficulty. Use today's tasks for Generate and Capture, Pomodoro Timer for Evolve and comparison of local and shared requirements, Pixel Paint for a failing test and repair, Flappy Cat for Reverse Capture, Brick Breaker for Selective Merge and Sprout Guard for Specification Refactoring.
   - Phrase each gallery card as a developer question so readers can select a tutorial by their situation.
   - Start Flappy Cat by installing the Skill in an existing game project. Show the first project.yml draft before asking readers to play. Separate observations from confirmed requirements, then use the spec to build and compare new versions.
   - Combine paddle control, multiball and combos in a fourth Brick Breaker build. Let the reader resolve shared versus individual streaks and choose separately whether to capture the rule.
@@ -16,6 +16,10 @@ rules:
   - Before step one in each example, give Skill installation its own Requirements section. Distinguish developing locally from trying the embedded demo.
   - Keep tutorial numbers and difficulty labels without app or game categories. Omit redundant page and section labels.
 cases:
+  - name: Compare timer styles
+    given: Orbit and Bar start with the same 25-minute focus session.
+    when: A reader previews the timers after 10 minutes.
+    then: Both show 15 minutes remaining. The ring and the bar each show 60 percent remaining. Show each Output's styles next to its rendering and keep visual choices out of the shared rules.
   - name: Use the resulting task list
     given: A reader compares the two completion orders.
     when: They select an order, add a task, check it and remove it in the final app.
@@ -23,7 +27,7 @@ cases:
   - name: Resume an older timer in a new conversation
     given: Both timers were created for 25 minutes. The shared requirement is now 50 minutes and only one timer has been updated.
     when: A reader chooses which duration to use when changing the older timer's reset behavior.
-    then: Show the effect on that timer without changing the other app, the shared requirement or either creation Snapshot.
+    then: Show the resulting local requirement and behavior for that timer. Leave the other version and shared requirement alone.
   - name: Compare multiball streaks
     given: Two balls break three bricks in the order one, two, one without a paddle return.
     when: The reader compares shared and individual streaks before deciding what to capture.

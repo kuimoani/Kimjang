@@ -1,4 +1,4 @@
-"""Read-only Kimjang v0.2 validator and feature maturity report."""
+"""Read-only validator for Kimjang Specification v0.3 and feature maturity report."""
 import argparse
 from copy import deepcopy
 import json
@@ -10,8 +10,8 @@ import sys
 import yaml
 from jsonschema import Draft202012Validator
 
-VERSION = "0.3.0"
-SPEC = "0.2"
+VERSION = "0.4.0"
+SPEC = "0.3"
 LEVELS = ("feature", "rule", "case")
 HERE = Path(__file__).resolve().parent
 SCHEMA = (HERE if (HERE / "schema").is_dir() else HERE.parents[1]) / "schema" / "kimjang.schema.json"
@@ -189,6 +189,10 @@ class Lint:
                 message = "Use a nonempty list of technologies or omit stack."
             elif path[-2:-1] == ("stack",) and e.validator in ("type", "pattern"):
                 message = "Write each technology as nonblank text, optionally including its use."
+            elif path[-1:] == ("styles",) and e.validator in ("type", "minItems"):
+                message = "Use a nonempty list of visual requirements or omit styles."
+            elif path[-2:-1] == ("styles",) and e.validator in ("type", "pattern"):
+                message = "Write each style as nonblank text."
             elif e.validator == "pattern":
                 message = "Use a relative .yml path." if path[-1:] == ("file",) else "Enter nonblank text."
             self.error("SCHEMA", message, file, path)

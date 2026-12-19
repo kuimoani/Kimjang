@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">跳到正文</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/spec.html">English</option><option value="ko" lang="ko" data-page="../ko/spec.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html">Français</option><option value="de" lang="de" data-page="../de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/spec.html">English</option><option value="ko" lang="ko" data-page="../ko/spec.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html">Français</option><option value="de" lang="de" data-page="../de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -76,7 +76,8 @@
 <div id="article" class="doc-body">
 <article class="focus essay">
 <div id="structure" class="intro"><h1>project.yml 的结构</h1>
-<p>人们和代理人员一起在 <code>project.yml</code> 中维护需求。让我们为简短的简介创建一个字符计数器，并跟踪一个请求如何转化为规则以及测试案例。</p></div>
+<p>人们和代理人员一起在 <code>project.yml</code> 中维护需求。让我们为简短的简介创建一个字符计数器，并跟踪一个请求如何转化为规则以及测试案例。</p>
+<p>除非另有要求，新规格使用对话语言，已有规格沿用原来的语言。YAML 键名保持英文。</p></div>
 <section><h2>我们真的需要把每一个字段都列出来吗？</h2>
 <p>请调用“<a href="installation.html#skills">Kimjang Skill</a>”，并描述该功能的特点。如果您还没有决定如何计算字符数，那么可以在<code>desc</code>中只设置一个目标即可。</p>
 <div class="agent-prompt"><blockquote>构建一个网页应用程序，能够实时统计我输入的个人简介中的字符数。</blockquote></div>
@@ -138,6 +139,7 @@ features:
 <dt>features</dt><dd>功能列表。将较小的功能分组到<code>features</code>标签内。</dd>
 <dt>name · id</dt><dd>功能和案例需要有一个<code>name</code>。只有在需要通过重命名或移动来跟踪某个功能时，才使用<code>id</code>。</dd>
 <dt>stack</dt><dd>列出要使用的技术。整个项目共用的技术只需在根级别写一次，特定功能需要的技术则写在对应的 Feature 里。</dd>
+<dt>styles</dt><dd>列出整个项目或某项功能的外观要求。此字段可选，不影响成熟度。 <a href="#styles">Visual Verification →</a></dd>
 <dt>rules</dt><dd>同意的行为或约束条件以字符串形式表示。为了说明某个规则，需要将<code>text</code>和<code>desc</code>分开书写。在项目级别，只需编写一次共享规则即可。</dd>
 <dt>cases</dt><dd>描述给定的起始条件、行动（何时进行）以及可观察到的结果（之后）。该格式借鉴了 <a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">Gherkin</a> 场景的描述方式。</dd>
 <dt>examples</dt><dd>将输入部分 (<code>input</code>) 与其预期结果 (<code>expected</code>) 进行配对。请在该构建的测试报告中保留实际的结果。</dd>
@@ -159,6 +161,28 @@ features:
 <p>如果从名称就能看出用途，只写技术名称即可。像 SQLite 这样会因用途不同而影响设计的技术，还要说明准备用在哪里。遇到关键选择不明确或技术之间有冲突时，AI 会先向你确认。</p>
 <p>还没选好技术就省略 <code>stack</code>，由 AI 选择实现所需的技术。必须遵守的限制写在 <code>rules</code> 里。技术清单不影响 Feature 的 Level。</p>
 <a class="link" href="outputs.html#stack">用不同的技术实现同一款游戏并比较 →</a>
+</section>
+<section id="styles">
+<h2>参考图中要用哪一部分？</h2>
+<p>园艺应用用绿色标记表示已经浇水的花盆。如果只想采用下方标志中叶子的颜色，请在 <code>styles</code> 中写清楚。</p>
+<div class="code"><div>project.yml</div><pre>project: Garden
+styles:
+  - 使用深绿色边框。
+features:
+  - name: Badge
+    styles:
+      - "仅使用[标志](references/mark.svg)中叶子的颜色填充。"
+      - 显示为直角矩形。</pre></div>
+<div class="style-check">
+  <div><img src="../assets/mark.svg" width="76" height="76" alt="Kimjang"><code>mark.svg</code></div>
+  <div><span class="swatch leaf"></span><code>PASS · #a6d979</code></div>
+  <div><span class="swatch bowl"></span><code>FAIL · #fa583d</code></div>
+</div>
+<p>中间的矩形与叶子颜色一致，符合要求。右侧虽然也取色自同一标志，却用成了碗的颜色。</p>
+<h3>Visual Verification</h3>
+<p>AI 在运行画面中检查指定细节。开发时，AI 会修复明确的偏差并复测。无法查看画面或必要资料时，相关项目标为 NOT TESTED。氛围等主观问题会汇总后交给你判断。</p>
+<p>共用资料放在根目录的 <code>references/</code>，单个版本的资料放在该 Output 的 <code>references/</code>。用自然语言写出路径或使用 Markdown 链接，路径相对于引用它的 YAML 文件。kjlint 只检查列表格式。</p>
+<p><a href="pomodoro.html#timer-styles">在 Pomodoro Timer 中对比同一倒计时的两种样式 →</a></p>
 </section>
 <section id="files"><h2>按功能拆分文件</h2>
 <p>字符计数的案例多了，其他功能就不容易找了。把上例中的字符计数功能整体移到单独的文件中，其他两个功能保留在原处。</p>
@@ -186,7 +210,7 @@ specs/
     └── spaces.yml</pre></div>
 <p>可以直接请 Skill 帮忙：“把字符计数单独放到一个文件里，保持原来的行为。” AI 会对比拆分前后的规格。如果只有文件位置发生变化，结果就是 <code>Spec Diff: 0 changes</code>。</p>
 <p>子功能不会自动继承父功能的规则。只有子功能自身的內容才決定其成熟度。</p>
-<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang 规范 v0.2 ↗</a>
+<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang 规范 v0.3 ↗</a>
 </section>
 
 </article>

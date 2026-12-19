@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">本文に移動</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/outputs.html">English</option><option value="ko" lang="ko" data-page="../ko/outputs.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/outputs.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/outputs.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/outputs.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/outputs.html">Español</option><option value="ru" lang="ru" data-page="../ru/outputs.html">Русский</option><option value="fr" lang="fr" data-page="../fr/outputs.html">Français</option><option value="de" lang="de" data-page="../de/outputs.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/outputs.html">English</option><option value="ko" lang="ko" data-page="../ko/outputs.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/outputs.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/outputs.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/outputs.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/outputs.html">Español</option><option value="ru" lang="ru" data-page="../ru/outputs.html">Русский</option><option value="fr" lang="fr" data-page="../fr/outputs.html">Français</option><option value="de" lang="de" data-page="../de/outputs.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -81,11 +81,22 @@
 <p>5分間の講演の場合、カウントダウンが必要です。カウントダウンは0で止まる必要があります。数字だけを表示するか、または縮小していくバーを表示するかどうかも考えてみてください。どちらが適切かを決める前に、両方を試してみてください。</p>
 <p><a href="installation.html#skills">Kimjang Skill</a> を呼び出して、保存先も指定します。</p>
 <div class="agent-prompt"><blockquote>ブラウザ用に05:00から00:00で止まるタイマーを2つ作って。数字だけの A は outputs/001-digits/ に、数字の下に残り時間のバーも付けた B は outputs/002-bar/ に置いて。それぞれ app/index.html で開けるようにして。</blockquote></div>
-<p>各バージョンのフォルダーには、最初に実装したときの仕様が残ります。これを Snapshot と呼びます。<code>project.yml</code> と <code>specs/</code> 内の関連ファイルには、当時の要件と実際に使った技術が記録されています。実行するコードは <code>app/</code> にあります。</p>
+<p>ルートには両方のタイマーに共通するルールを書きます。各フォルダーには <code>app/</code> と、その版の仕様全体を記した <code>project.yml</code> があります。表示のルールだけを比べてみましょう。</p>
+<div class="pair">
+<div class="code"><div>001-digits/project.yml</div><pre>features:
+  - name: Display
+    rules:
+      - 残りの時間を数字で表示します。</pre></div>
+<div class="code"><div>002-bar/project.yml</div><pre>features:
+  - name: Display
+    rules:
+      - 残りの時間を数字で表示します。
+      - 数字の下にバーを追加してください。</pre></div>
+</div>
 <p>各<code>app/index.html</code>ファイルを別々のウィンドウで開いてください。2つのタイマーは、同じ時間間隔で動作する必要があります。バーが必要かどうかは、まだ決めていません。</p>
 </section>
 <section id="branches"><h2>気に入った版から派生させる</h2>
-<p>通常、AI は選んだバージョンの <code>app/</code> を直接編集します。元の状態を残すか、複数の案を比較したいと依頼したときだけ、新しいフォルダーを作ります。</p>
+<p>ある版を修正すると、その版の仕様にも変更が反映されます。元の版を残すには、先に分岐を依頼してください。</p>
 <p>Bのバーは、会話中に見るには簡単ですが、遠くから見ると数字が読みにくいです。Bのバーでは、より大きな数字や、より高いコントラストの数字を使用してみましょう。</p>
 <div class="agent-prompt"><blockquote>outputs/002-bar/ から、数字だけを大きくした 003-bar-large と、背景だけを暗くした 004-bar-dark を outputs/ に作って。001 と 002 は残して。</blockquote></div>
 <p>これで、4つのバージョンができました。001とは異なる方法を試してみることもできます。このプロセスを繰り返すことで、フォルダー内のビルド数は数十にも増えます。</p>
@@ -97,7 +108,7 @@
 <ul>
 <li><code>001-digits/</code><span><b>A</b> 残りの時間を数字で表示します。</span>
 <ul>
-<li class="file"><code>project.yml</code><span>作成時の仕様 · Snapshot</span></li>
+<li class="file"><code>project.yml</code><span>この版の現在の仕様</span></li>
 <li><code>app/</code><span>実行できるアプリとテスト</span></li>
 </ul></li>
 <li><code>002-bar/</code><span><b>B</b> 数字の下にバーを追加してください。</span></li>
@@ -115,13 +126,13 @@
 <p>003の状態から続けていき、今後のバージョンでもそのバーを保持し続け、数字のサイズについても引き続き試行錯誤を続けたいと思います。</p>
 <div class="agent-prompt"><blockquote>outputs/003-bar-large/ から続けて。数字の下には今後も残り時間のバーを表示して。数字の大きさはこの版だけで試すよ。</blockquote></div>
 <p>AI はルートの <code>project.yml</code> にバーの表示ルールを記録します。003 にはすでにバーがあるので、再確認せずに数字の大きさだけを変えます。</p>
-<p>AI は編集や分岐の前に毎回、作成時の Snapshot と現在の仕様を比較します。001 の数字だけを大きくするよう頼むと、数字を大きくし、バーは追加しなかったと報告します。差分が依頼にどう影響するか、関連する変更をどこまで適用するかが曖昧なときだけ、先に確認します。</p>
+<p>修正前に選んだ版の仕様と共通仕様を比較します。001 の数字だけを大きくすると、バーは追加せず、001 のアプリと表示ルールだけを更新します。</p>
 <a class="link" href="concepts.html#workflow">1つのバージョンを進化させるか、共通のルールをキャプチャする →</a></section>
 <section id="stack">
 <h2>同じゲームを別の技術でも作ってみたいときは？</h2>
 <p>ゲームのルールは気に入っているものの、今後どのエンジンで開発を続けるか迷っているとしましょう。共通の仕様に Phaser と書いてあっても、別のエンジンで作ったバージョンと並べて比較できます。</p>
 <div class="agent-prompt"><blockquote>同じゲームを Phaser、Godot、Unity でそれぞれ作って。得点のルールとコースは同じにしてね。今回は比べるだけだから、共通の仕様はそのままにして。</blockquote></div>
-<p>各 Snapshot の <code>stack</code> には、そのバージョンで実際に使った技術が記録されます。AI が選んだ技術も含まれます。以下は3つのバージョンの仕様から、技術の一覧だけを抜き出したものです。</p>
+<p>各版で実際に使う技術を <code>stack</code> に記録します。以下は 3 つの仕様から抜粋したものです。</p>
 <div class="stack-builds">
 <div class="code"><div>001-phaser/project.yml</div><pre>stack:
   - Phaser
@@ -133,7 +144,7 @@
   - Unity
   - C#</pre></div>
 </div>
-<p>後から Godot 版の障害物の間隔だけを広げてほしいと頼めば、AI は引き続き Godot を使います。Spec Diff に Phaser との差が出ても、エンジンは切り替えません。既存の Snapshot も作成時のまま残ります。</p>
+<p>Godot 版で障害物の間隔を広げると、その版のルールも変わります。共通仕様に Phaser とあってもエンジンは変えません。</p>
 <p>「今後の新しいバージョンも Godot で作ろう」と決めたら、AI が共通の仕様の <code>stack</code> を更新します。Godot 版の操作感だけを残すと決めた場合は、共通の仕様にあるエンジンの指定は変わりません。</p>
 <a class="link" href="guides.html#checkpoint">Capture Checkpoint →</a>
 </section>

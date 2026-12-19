@@ -2752,24 +2752,24 @@
     "text": "Regeln und Fälle wurden hinzugefügt."
   },
   "outputs33": {
-    "source": "b089a562c33be152",
-    "text": "Im Ordner jeder Version liegt die Spezifikation, nach der sie ursprünglich entwickelt wurde. Diese Fassung heißt Snapshot. In <code>project.yml</code> und den zugehörigen Dateien unter <code>specs/</code> stehen die damaligen Anforderungen und die tatsächlich verwendeten Technologien. Der ausführbare Code liegt in <code>app/</code>."
+    "source": "d9469734bb55b46c",
+    "text": "Im Projektstamm stehen die gemeinsamen Regeln beider Timer. Jeder Ordner enthält neben <code>app/</code> die vollständige Spezifikation in <code>project.yml</code>. Vergleiche die Anzeigeregeln."
   },
   "outputs34": {
-    "source": "06222f21910b704f",
-    "text": "Standardmäßig bearbeitet die KI den Ordner <code>app/</code> der gewählten Version direkt. Sie legt nur dann einen neuen Ordner an, wenn du das Original behalten oder Varianten vergleichen möchtest."
+    "source": "1c6f735488cfef92",
+    "text": "Änderst du eine Version, wird ihre Spezifikation mitgepflegt. Um das Original zu behalten, lass zuerst eine neue Version davon abzweigen."
   },
   "outputs35": {
-    "source": "9b59ccbd940d7586",
-    "text": "Ursprüngliche Spezifikation · Snapshot"
+    "source": "1dead86fef0d44ec",
+    "text": "Aktuelle Spezifikation dieser Version"
   },
   "outputs36": {
     "source": "2b5a699f78d482cc",
     "text": "Ausführbare App und Tests"
   },
   "outputs37": {
-    "source": "12fb65b68bf6f64e",
-    "text": "Vor jeder Änderung oder Verzweigung vergleicht die KI den ursprünglichen Snapshot mit der aktuellen Spezifikation. Wenn du in 001 nur größere Ziffern möchtest, vergrößert sie die Ziffern und erwähnt, dass sie keinen Balken hinzugefügt hat. Sie fragt nur dann vorher nach, wenn unklar ist, wie sich ein Unterschied auf deinen Auftrag auswirkt oder welche damit verbundenen Änderungen sie übernehmen soll."
+    "source": "20fdbfbcab11e23c",
+    "text": "Vor der Änderung vergleicht der Agent beide Spezifikationen. Größere Ziffern in 001 ändern nur die App und die Anzeigeregel dieser Version. Der Balken kommt nicht hinzu."
   },
   "kjlintDiff": {
     "source": "e08e66b5ea7c4c5e",
@@ -2800,16 +2800,16 @@
     "text": "Erholung"
   },
   "pomoFirst": {
-    "source": "5c116ef0bd5088a8",
-    "text": "Lege zunächst nur die Fokuszeit fest"
+    "source": "732318e084718825",
+    "text": "Ein Timer, zwei Designs"
   },
   "pomoBuild": {
     "source": "d6b2b466de47cb7e",
     "text": "Erstelle einen Pomodoro-Timer für den Browser. Die Fokuszeit beträgt 25 Minuten. Für Pausen probieren wir erst mal 5 Minuten aus. Zeig die Restzeit in zwei Versionen an, in Orbit als Ring und in Bar als Balken. Beim Zurücksetzen soll wieder die volle Fokuszeit erscheinen."
   },
   "pomoTrial": {
-    "source": "304621f6b957395d",
-    "text": "So funktionieren anfangs beide Versionen. Starte den Timer, wechsle zur Erholung und setze ihn zurück. Die 25 Minuten Fokuszeit stehen fest. Die 5 Minuten Pause sind ein Versuch und stehen daher nicht in der Spezifikation."
+    "source": "070cd638e46b82bb",
+    "text": "Nach 10 Minuten bleiben bei beiden Timern 15 Minuten übrig. Prüfen Sie, ob Ring und Balken zu 60 % gefüllt sind. Wechseln Sie zur Pause und setzen Sie den Timer zurück. Beide zeigen wieder 25 Minuten an. Die fünfminütige Pause wird noch erprobt und steht daher nicht in der gemeinsamen Spezifikation."
   },
   "pomoSecond": {
     "source": "caaefc38126569c6",
@@ -2832,20 +2832,16 @@
     "text": "Öffne im selben Projekt einen neuen Chat. Bitte die KI, beide Versionen zu prüfen, bevor sie Dateien bearbeitet."
   },
   "pomoCheck": {
-    "source": "01cc3f361b478756",
-    "text": "Vergleiche die ursprünglichen Spezifikationen von Orbit und Bar mit der aktuellen. Setze beide Timer zurück und prüfe, wie viele Minuten sie anzeigen. Ändere noch nichts."
-  },
-  "pomoSnapshot": {
-    "source": "72021aca3b66661c",
-    "text": "Der Snapshot jeder Version enthält die Spezifikation, nach der der Timer ursprünglich entwickelt wurde. Die Tabelle zeigt den Vergleich beider Snapshots mit der aktuellen Spezifikation im Projektstamm und das Ergebnis nach dem Zurücksetzen beider Apps."
+    "source": "f6eb2e3199c5fbc3",
+    "text": "Vergleiche die Spezifikationen von Orbit und Bar mit der gemeinsamen Spezifikation. Prüfe die Zeit nach dem Zurücksetzen. Ändere noch nichts."
   },
   "pomoActual": {
     "source": "00fa62c317da78ef",
     "text": "Nach dem Zurücksetzen"
   },
   "pomoReason": {
-    "source": "f022bbf74f2e917a",
-    "text": "Nach den Spezifikationen müssten beide Timer von 25 auf 50 Minuten wechseln. Orbit ist aber schon aktualisiert. Nur Bar steht noch auf 25."
+    "source": "2080c954af833964",
+    "text": "Bei Orbit zeigen Spezifikation und App 50 Minuten, bei Bar jeweils 25. Die Abweichung allein belegt keinen Fehler."
   },
   "pomoFourth": {
     "source": "51d741384180bf6d",
@@ -2868,8 +2864,8 @@
     "text": "50 Minuten übernehmen"
   },
   "pomoEnd": {
-    "source": "f02e369cd8e7f763",
-    "text": "Beide Versionen begannen mit 25 Minuten. Die gemeinsame Spezifikation sieht jetzt 50 vor."
+    "source": "4b4e3f31d821f21b",
+    "text": "Orbit und die gemeinsame Spezifikation bleiben bei 50 Minuten."
   },
   "pomoStart": {
     "source": "b1f28cd21af730b2",
@@ -2980,8 +2976,8 @@
     "text": "Nach dem Zurücksetzen startet Bar sofort mit den aktuellen 50 Minuten."
   },
   "endTime": {
-    "source": "f3af7f909b9f0d21",
-    "text": "In einem neuen Chat musst du die Vorgeschichte nicht nacherzählen. Vergleiche die ursprüngliche mit der aktuellen Spezifikation und probiere beide Apps aus. Dann entscheidest du nur noch, was sich diesmal ändern soll."
+    "source": "7b68368dc2c85315",
+    "text": "Wähle eine Dauer für Bar. Oben ändern sich Fokuszeit, Rücksetzregel und erwartetes Ergebnis gemeinsam. Über andere Versionen entscheidest du separat."
   },
   "reverseStart": {
     "source": "696b07579aeed374",
@@ -3420,12 +3416,12 @@
     "text": "Erstelle je eine Version desselben Spiels mit Phaser, Godot und Unity. Verwende jeweils dieselbe Strecke und dieselben Punkteregeln. Ich möchte die Versionen nur vergleichen. Lass die gemeinsame Spezifikation unverändert."
   },
   "outputsStackDiff": {
-    "source": "ee32ad0aff510ecf",
-    "text": "Unter <code>stack</code> verzeichnet jeder Snapshot die Technologien, mit denen die jeweilige Version erstellt wurde. Dazu gehören auch die Technologien, die die KI ausgewählt hat. Die folgenden Auszüge zeigen nur die Technologielisten der drei Spezifikationen."
+    "source": "bd732187685f12cf",
+    "text": "Unter <code>stack</code> stehen die tatsächlich eingesetzten Technologien. Hier siehst du die drei Listen."
   },
   "outputsStackKeep": {
-    "source": "81fb5f0f44a2239d",
-    "text": "Wenn Sie später in der Godot-Version nur den Abstand zwischen den Hindernissen vergrößern lassen, bleibt die KI bei Godot. Auch wenn Spec Diff die Abweichung von Phaser anzeigt, wechselt die KI die Engine nicht. Der ursprüngliche Snapshot bleibt erhalten."
+    "source": "d29157b0d6a59af9",
+    "text": "Vergrößerst du in der Godot-Version den Abstand zwischen Hindernissen, ändert sich auch ihre Regel. Godot bleibt erhalten, selbst wenn in der gemeinsamen Spezifikation Phaser steht."
   },
   "outputsStackCapture": {
     "source": "2f66e2270c9ca7ae",
@@ -3442,5 +3438,105 @@
   "checkpointQuiet": {
     "source": "54db0c9d0a39c16a",
     "text": "Die KI fragt bei bereits getroffenen Entscheidungen nicht erneut nach. Zurückgestellte Fragen greift sie erst wieder auf, wenn sich die Situation ändert. Die Zahl der Änderungen oder ein neues Level allein lösen keine Rückfrage aus."
+  },
+  "activationStart": {
+    "source": "50ba884054a48e97",
+    "text": "Wenn du Kimjang zum ersten Mal mit der Entwicklung beauftragst, ergänzt der Agent die Projektanweisungen, etwa in <code>AGENTS.md</code> oder <code>CLAUDE.md</code>, um eine Zeile. Sie erinnert ihn in neuen Chats daran, Kimjang zusammen mit anderen Skills zu verwenden."
+  },
+  "activationScope": {
+    "source": "c54ac3e9cdff026d",
+    "text": "Bei einer reinen Prüfung bleiben die Dateien unverändert. Wenn du Kimjang nur einmal nutzen möchtest, sag das gleich zu Beginn. <a href=\"guides.html#task-report\">Ergebnisse und offene Entscheidungen ansehen</a>"
+  },
+  "reportSummary": {
+    "source": "ad873a3756bd65fc",
+    "text": "Nach längeren Aufgaben fasst der Agent Auftrag und Ergebnis im Chat zusammen. Er trennt Änderungen an der Spezifikation von Versuchen, nennt die Prüfergebnisse und kennzeichnet nächste Schritte als erforderlich, empfohlen oder optional."
+  },
+  "decisionTiming": {
+    "source": "a67873cec35beec5",
+    "text": "Hängt ein Schritt von deiner Antwort ab, fragt der Agent vorher. Die übrigen Fragen bündelt er am Ende und erklärt die Vor- und Nachteile sowie seine Empfehlungen. Er übernimmt nur deine Entscheidungen."
+  },
+  "decisionExample": {
+    "source": "7614324bbe95f1f9",
+    "text": "Geht es in Frage 1 um die Spielengine und in Frage 2 um die Steuerung, kannst du antworten „1-A, 2-B. Nimm die Engine nur für diese Version und behalte die Steuerung auch künftig bei.“"
+  },
+  "pomoCompare": {
+    "source": "6c44f86791679f65",
+    "text": "Vor der Änderung haben wir die Fokuszeiten in den Spezifikationen verglichen und beide Timer zurückgesetzt."
+  },
+  "specLanguage": {
+    "source": "b2606b7bef77a0cf",
+    "text": "Ohne andere Vorgaben nutzt der Agent für neue Spezifikationen die Sprache des Gesprächs. Vorhandene Texte behalten ihre Sprache. YAML-Schlüssel bleiben englisch."
+  },
+  "stylesField": {
+    "source": "a6bc9a11c9011636",
+    "text": "Optionale Liste visueller Vorgaben für das Projekt oder einzelne Funktionen. Sie ändert den Reifegrad nicht."
+  },
+  "stylesTitle": {
+    "source": "b912f9b985ad3422",
+    "text": "Was soll aus dem Referenzbild übernommen werden?"
+  },
+  "stylesIntro": {
+    "source": "a7b6d6ff446cffa5",
+    "text": "Eine Garten-App kennzeichnet gegossene Pflanzen mit einem grünen Rechteck. Wenn nur die Blattfarbe des Logos gefragt ist, gib das in <code>styles</code> an."
+  },
+  "stylesOutline": {
+    "source": "52361eeebe53c2c2",
+    "text": "Eine dunkelgrüne Kontur verwenden."
+  },
+  "stylesFill": {
+    "source": "b9109c9f324671c2",
+    "text": "Für die Füllung nur die Blattfarbe aus dem [Logo](references/mark.svg) verwenden."
+  },
+  "stylesShape": {
+    "source": "85176c2d40899383",
+    "text": "Ein Rechteck ohne abgerundete Ecken zeichnen."
+  },
+  "stylesResult": {
+    "source": "3dfedf3ddcf33953",
+    "text": "Das mittlere Rechteck trifft die Blattfarbe. Das rechte verwendet zwar eine Farbe desselben Logos, aber die der Schale."
+  },
+  "stylesVerify": {
+    "source": "6e2ec3fbe55e7f67",
+    "text": "Der Agent prüft die gewünschten Details in der laufenden App. Bei der Implementierung behebt er eindeutige Abweichungen und prüft erneut. Fehlt die Ansicht oder eine nötige Vorlage, erhält die Prüfung den Status NOT TESTED. Geschmacksfragen wie die Stimmung legt er dir gesammelt vor."
+  },
+  "stylesPaths": {
+    "source": "feed17dd9e5039a8",
+    "text": "Gemeinsame Vorlagen liegen unter <code>references/</code> im Projektstamm, lokale unter <code>references/</code> im jeweiligen Output. Verwende Pfade im Text oder Markdown-Links relativ zur jeweiligen YAML-Datei. kjlint prüft nur das Listenformat."
+  },
+  "pomoStyleTitle": {
+    "source": "4b0f203a419b50a2",
+    "text": "Wie soll die Restzeit aussehen?"
+  },
+  "pomoStyleScope": {
+    "source": "4f92abf50fd1b481",
+    "text": "Beide Timer starten bei 25 Minuten und zählen gleich schnell herunter. Vergleichen Sie in der jeweiligen <code>project.yml</code> den Abschnitt <a href=\"spec.html#styles\"><code>styles</code></a>. Er legt fest, wie die Restzeit dargestellt wird."
+  },
+  "pomoRing": {
+    "source": "dc0e73f31aa9f4e9",
+    "text": "Die Restzeit als orangen Ring anzeigen."
+  },
+  "pomoBar": {
+    "source": "61cfab4d58bcd709",
+    "text": "Die Restzeit als grünen horizontalen Balken anzeigen."
+  },
+  "pomoAdvance": {
+    "source": "6dc0ea59e567df19",
+    "text": "Stand nach 10 Minuten"
+  },
+  "pomoDemoLink": {
+    "source": "2a389b9d6830cbb3",
+    "text": "Zwei Darstellungen desselben Countdowns im Pomodoro Timer vergleichen →"
+  },
+  "reportChange": {
+    "source": "103555801a4cf904",
+    "text": "<strong>Änderungen</strong> Die gemeinsame Spezifikation hält fest, dass ein Klick an beliebiger Stelle im Foto es auswählt. Nur in B habe ich die Vorschaubilder vergrößert."
+  },
+  "reportCheck": {
+    "source": "f6cfd56f789c89fe",
+    "text": "<strong>Prüfung</strong> In B habe ich drei Fotos ausgewählt und erneut auf das mittlere geklickt. Nur das erste und das dritte blieben ausgewählt."
+  },
+  "reportNext": {
+    "source": "1bde9b931c1e1e9b",
+    "text": "<strong>Empfehlung</strong> Vergleichen Sie A und B in einem Album mit ähnlichen Fotos. Größere Vorschaubilder erleichtern die Unterscheidung, aber es passen weniger Fotos auf den Bildschirm."
   }
 }

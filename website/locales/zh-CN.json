@@ -2752,24 +2752,24 @@
     "text": "已添加规则与案例"
   },
   "outputs33": {
-    "source": "b089a562c33be152",
-    "text": "每个版本的目录里都保留着最初实现该版本时采用的规格，这就是 Snapshot。<code>project.yml</code> 和 <code>specs/</code> 下的相关文件记录了当时的需求和实际使用的技术。可运行的代码放在 <code>app/</code> 里。"
+    "source": "d9469734bb55b46c",
+    "text": "根目录记录两个计时器的共同规则。各版本的目录中，<code>app/</code> 旁边的 <code>project.yml</code> 保存该版本的完整规格。下面只比较显示规则。"
   },
   "outputs34": {
-    "source": "06222f21910b704f",
-    "text": "默认情况下，AI 直接修改所选版本的 <code>app/</code>。只有在你要求保留原版或比较多个方案时才创建新目录。"
+    "source": "1c6f735488cfef92",
+    "text": "修改某个版本时，它的规格也会随之更新。要保留原版，请先让智能体创建分支。"
   },
   "outputs35": {
-    "source": "9b59ccbd940d7586",
-    "text": "创建时的规格快照"
+    "source": "1dead86fef0d44ec",
+    "text": "该版本的当前规格"
   },
   "outputs36": {
     "source": "2b5a699f78d482cc",
     "text": "可运行的应用和测试"
   },
   "outputs37": {
-    "source": "12fb65b68bf6f64e",
-    "text": "每次修改或创建分支前，AI 都会比较初始快照与当前规格。如果你只要求放大 001 的数字，AI 会放大数字，并说明没有添加进度条。只有在无法判断差异对本次请求的影响或相关改动的应用范围时，才会先询问。"
+    "source": "20fdbfbcab11e23c",
+    "text": "修改前，智能体会比较所选版本的规格和共同规格。如果只要求放大 001 的数字，它只会更新该版本的应用和显示规则，不会添加进度条。"
   },
   "kjlintDiff": {
     "source": "e08e66b5ea7c4c5e",
@@ -2800,16 +2800,16 @@
     "text": "休息"
   },
   "pomoFirst": {
-    "source": "5c116ef0bd5088a8",
-    "text": "先定下专注时长"
+    "source": "732318e084718825",
+    "text": "为同一个计时器设计两种界面"
   },
   "pomoBuild": {
     "source": "d6b2b466de47cb7e",
     "text": "帮我做一个浏览器里用的番茄钟。专注时间定为 25 分钟，休息先试试 5 分钟。做两个版本，Orbit 用圆环显示剩余时间，Bar 用进度条。重置时恢复完整的专注时长。"
   },
   "pomoTrial": {
-    "source": "304621f6b957395d",
-    "text": "两个版本起初都这样运行。启动后切换到休息，再重置。专注时间定为 25 分钟，休息 5 分钟只是试用值，所以没写进规格。"
+    "source": "070cd638e46b82bb",
+    "text": "10 分钟后，两边都剩 15 分钟。看看圆环和进度条是否都填满了 60%。切换到休息模式再重置，两边都会回到 25 分钟。休息 5 分钟的设置还在试用中，所以没有写进共用规格。"
   },
   "pomoSecond": {
     "source": "caaefc38126569c6",
@@ -2832,20 +2832,16 @@
     "text": "在同一个项目中开启新对话。请 AI 先检查两个版本，暂时别修改文件。"
   },
   "pomoCheck": {
-    "source": "01cc3f361b478756",
-    "text": "把 Orbit 和 Bar 创建时的规格跟现在的规格比一下。实际试试两个版本重置后分别显示几分钟。先别改。"
-  },
-  "pomoSnapshot": {
-    "source": "72021aca3b66661c",
-    "text": "每个版本的 Snapshot 都保留了最初制作该计时器时采用的规格。我们先把两份 Snapshot 分别与根目录中的当前规格做了对比，再在两个应用里实际按下重置按钮。结果如下。"
+    "source": "f6eb2e3199c5fbc3",
+    "text": "把 Orbit 和 Bar 的规格与共同规格比较一下，也检查各自重置后显示几分钟。先别改动。"
   },
   "pomoActual": {
     "source": "00fa62c317da78ef",
     "text": "重置结果"
   },
   "pomoReason": {
-    "source": "f022bbf74f2e917a",
-    "text": "只看规格，两个版本似乎都得从 25 分钟改成 50 分钟。实际一试，Orbit 已经改好了，只有 Bar 还是 25 分钟。"
+    "source": "2080c954af833964",
+    "text": "Orbit 的规格和应用都是 50 分钟，Bar 都是 25 分钟。与共同规则有差异并不意味着 Bar 有错误。"
   },
   "pomoFourth": {
     "source": "51d741384180bf6d",
@@ -2868,8 +2864,8 @@
     "text": "按当前规格设为 50 分钟"
   },
   "pomoEnd": {
-    "source": "f02e369cd8e7f763",
-    "text": "两个版本创建时的规格都是 25 分钟，目前的共同规格是 50 分钟。"
+    "source": "4b4e3f31d821f21b",
+    "text": "Orbit 和共同规格仍为 50 分钟。"
   },
   "pomoStart": {
     "source": "b1f28cd21af730b2",
@@ -2980,8 +2976,8 @@
     "text": "现在重置 Bar 就会按当前规格立即从 50 分钟开始倒计时。"
   },
   "endTime": {
-    "source": "f3af7f909b9f0d21",
-    "text": "新对话里不必重述整个开发过程。对比最初和现在的规格，再实际运行两个应用，接下来只需决定这次要改什么。"
+    "source": "7b68368dc2c85315",
+    "text": "选择 Bar 的时长后，上方规格中的专注时长、重置规则和预期结果会一起更新。是否应用到其他版本可另行决定。"
   },
   "reverseStart": {
     "source": "696b07579aeed374",
@@ -3420,12 +3416,12 @@
     "text": "用 Phaser、Godot 和 Unity 各做一个版本，计分规则和路线都要一样。这次只想比较一下，别改共用规格。"
   },
   "outputsStackDiff": {
-    "source": "ee32ad0aff510ecf",
-    "text": "每份 Snapshot 的 <code>stack</code> 都记录了该版本实际使用的技术，包括 AI 自己选的技术。下面只摘录三个版本各自规格中的技术清单。"
+    "source": "bd732187685f12cf",
+    "text": "每个版本的 <code>stack</code> 记录实际使用的技术。以下是三个版本的技术列表。"
   },
   "outputsStackKeep": {
-    "source": "81fb5f0f44a2239d",
-    "text": "之后，如果你只想把 Godot 版的障碍物间距调大，AI 会继续用 Godot。即使 Spec Diff 显示它与共用规格中的 Phaser 不一致，AI 也不会换引擎。已有的 Snapshot 仍保留创建时的内容。"
+    "source": "d29157b0d6a59af9",
+    "text": "加大 Godot 版的障碍物间距时，该版本的规则也会更新。即使共同规格写着 Phaser，也不会更换引擎。"
   },
   "outputsStackCapture": {
     "source": "2f66e2270c9ca7ae",
@@ -3442,5 +3438,105 @@
   "checkpointQuiet": {
     "source": "54db0c9d0a39c16a",
     "text": "已经决定的事，AI 不会再问。暂缓决定的问题会等到情况有变化时再提。AI 也不会因为修改了几次或 Level 发生变化就来问你。"
+  },
+  "activationStart": {
+    "source": "50ba884054a48e97",
+    "text": "第一次明确请 Kimjang 开发项目时，智能体会在项目指令文件（如 <code>AGENTS.md</code> 或 <code>CLAUDE.md</code>）中添加一行，提醒它在新对话中配合其他技能使用 Kimjang。"
+  },
+  "activationScope": {
+    "source": "c54ac3e9cdff026d",
+    "text": "如果只要求审查，文件会保持原样。如果只想在本次任务中使用 Kimjang，请在首次请求中说明。<a href=\"guides.html#task-report\">查看工作结果和待定事项</a>"
+  },
+  "reportSummary": {
+    "source": "ad873a3756bd65fc",
+    "text": "较长的任务结束后，智能体会在对话中回顾你的要求和实际结果，区分已写入规格的决定和本次试验，列出验证结果，并将后续工作标为必需、建议或可选。"
+  },
+  "decisionTiming": {
+    "source": "a67873cec35beec5",
+    "text": "需要你做出决定才能继续的步骤，智能体会提前询问。其他问题会留到最后一起提出，并说明各选项的利弊和推荐理由。只落实你已回答的部分。"
+  },
+  "decisionExample": {
+    "source": "7614324bbe95f1f9",
+    "text": "例如，第 1 题问游戏引擎，第 2 题问操作方式，你可以回答：“1-A，2-B。引擎只用这一次，操作方式以后也保留。”"
+  },
+  "pomoCompare": {
+    "source": "6c44f86791679f65",
+    "text": "修改前，我们对照各版本和共同规格中的专注时长，实际重置了两个计时器。"
+  },
+  "specLanguage": {
+    "source": "b2606b7bef77a0cf",
+    "text": "除非另有要求，新规格使用对话语言，已有规格沿用原来的语言。YAML 键名保持英文。"
+  },
+  "stylesField": {
+    "source": "a6bc9a11c9011636",
+    "text": "列出整个项目或某项功能的外观要求。此字段可选，不影响成熟度。"
+  },
+  "stylesTitle": {
+    "source": "b912f9b985ad3422",
+    "text": "参考图中要用哪一部分？"
+  },
+  "stylesIntro": {
+    "source": "a7b6d6ff446cffa5",
+    "text": "园艺应用用绿色标记表示已经浇水的花盆。如果只想采用下方标志中叶子的颜色，请在 <code>styles</code> 中写清楚。"
+  },
+  "stylesOutline": {
+    "source": "52361eeebe53c2c2",
+    "text": "使用深绿色边框。"
+  },
+  "stylesFill": {
+    "source": "b9109c9f324671c2",
+    "text": "仅使用[标志](references/mark.svg)中叶子的颜色填充。"
+  },
+  "stylesShape": {
+    "source": "85176c2d40899383",
+    "text": "显示为直角矩形。"
+  },
+  "stylesResult": {
+    "source": "3dfedf3ddcf33953",
+    "text": "中间的矩形与叶子颜色一致，符合要求。右侧虽然也取色自同一标志，却用成了碗的颜色。"
+  },
+  "stylesVerify": {
+    "source": "6e2ec3fbe55e7f67",
+    "text": "AI 在运行画面中检查指定细节。开发时，AI 会修复明确的偏差并复测。无法查看画面或必要资料时，相关项目标为 NOT TESTED。氛围等主观问题会汇总后交给你判断。"
+  },
+  "stylesPaths": {
+    "source": "feed17dd9e5039a8",
+    "text": "共用资料放在根目录的 <code>references/</code>，单个版本的资料放在该 Output 的 <code>references/</code>。用自然语言写出路径或使用 Markdown 链接，路径相对于引用它的 YAML 文件。kjlint 只检查列表格式。"
+  },
+  "pomoStyleTitle": {
+    "source": "4b0f203a419b50a2",
+    "text": "如何显示剩余时间？"
+  },
+  "pomoStyleScope": {
+    "source": "4f92abf50fd1b481",
+    "text": "两个计时器都从 25 分钟开始倒计时，计时规则也相同。下面从各自的 <code>project.yml</code> 中摘出控制外观的 <a href=\"spec.html#styles\"><code>styles</code></a>，对比两种显示方式。"
+  },
+  "pomoRing": {
+    "source": "dc0e73f31aa9f4e9",
+    "text": "用橙色圆环显示剩余时间。"
+  },
+  "pomoBar": {
+    "source": "61cfab4d58bcd709",
+    "text": "用绿色水平进度条显示剩余时间。"
+  },
+  "pomoAdvance": {
+    "source": "6dc0ea59e567df19",
+    "text": "查看 10 分钟后的效果"
+  },
+  "pomoDemoLink": {
+    "source": "2a389b9d6830cbb3",
+    "text": "在 Pomodoro Timer 中对比同一倒计时的两种样式 →"
+  },
+  "reportChange": {
+    "source": "103555801a4cf904",
+    "text": "<strong>改动</strong> 已将点击照片任意位置即可选中的规则写入共用规格。只有 B 的缩略图放大了。"
+  },
+  "reportCheck": {
+    "source": "f6cfd56f789c89fe",
+    "text": "<strong>验证</strong> 在 B 中选中三张照片，再点一下中间那张。只有第一张和第三张仍处于选中状态。"
+  },
+  "reportNext": {
+    "source": "1bde9b931c1e1e9b",
+    "text": "<strong>建议</strong> 找一个有很多相似照片的相册，对比 A 和 B。缩略图放大后更容易分辨照片，但一屏能显示的照片会变少。"
   }
 }

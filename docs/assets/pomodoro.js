@@ -19,6 +19,11 @@ class Pomodoro {
 
   reset() { this.setPhase(false, this.autoStart); }
 
+  previewFocus(elapsedMinutes) {
+    this.setPhase(false, false);
+    this.left -= elapsedMinutes * 60000;
+  }
+
   choose(minutes) {
     this.minutes = minutes;
     this.autoStart = true;
@@ -51,15 +56,17 @@ function mountPomodoro(panel) {
   const timer = new Pomodoro(Number(panel.dataset.minutes));
   const toggle = panel.querySelector('[data-toggle]');
   const skip = panel.querySelector('[data-skip]');
-  const phase = panel.querySelector('[data-phase]');
-  const digits = panel.querySelector('[role=timer]');
+  const phases = panel.querySelectorAll('[data-phase]');
+  const displays = panel.querySelectorAll('[role=timer]');
   let interval;
   function paint() {
     timer.tick();
-    if (digits.textContent !== timer.display) digits.textContent = timer.display;
+    for (const digits of displays) {
+      if (digits.textContent !== timer.display) digits.textContent = timer.display;
+    }
     const label = timer.rest ? skip.dataset.rest : skip.dataset.focus;
-    if (phase.textContent !== label) {
-      phase.textContent = label;
+    if (phases[0].textContent !== label) {
+      for (const phase of phases) phase.textContent = label;
       skip.textContent = timer.rest ? skip.dataset.focus : skip.dataset.rest;
     }
     panel.style.setProperty('--left', (100 * timer.left / timer.duration) + '%');
@@ -73,6 +80,8 @@ function mountPomodoro(panel) {
   toggle.onclick = () => { timer.toggle(); update(); };
   skip.onclick = () => { timer.setPhase(!timer.rest, timer.running); update(); };
   panel.querySelector('[data-reset]').onclick = () => { timer.reset(); update(); };
+  const preview = panel.querySelector('[data-preview]');
+  if (preview) preview.onclick = () => { timer.previewFocus(10); update(); };
   if (panel.id === 'Bar') {
     const choices = document.querySelectorAll('.pomo-options button');
     for (const button of choices) button.onclick = () => {
@@ -80,6 +89,12 @@ function mountPomodoro(panel) {
       timer.choose(Number(button.dataset.choice));
       const summary = document.getElementById('timer-now');
       summary.textContent = summary.dataset[button.dataset.choice];
+      document.getElementById('bar-spec').textContent = `rules:
+  - A new focus session lasts ${timer.minutes} minutes.
+  - Reset starts a new focus session immediately.
+examples:
+  - input: Reset
+    expected: "${timer.minutes}:00"`;
       update();
     };
   }

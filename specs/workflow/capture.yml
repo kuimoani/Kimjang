@@ -9,10 +9,15 @@ rules:
   - Update the existing rule when a decision changes. Favor clarity and readability over a short specification.
   - Review each part of the feedback against the current specification. Check the actual changes for omitted decisions, accidental requirements and unrelated edits.
   - Show a brief Capture Review only for mixed scopes or a decision that needs judgment. Report the actual outcome for each relevant part. Do not require approval for clear decisions.
+  - Refine the project purpose in desc. Put shared constraints in project rules and feature decisions with the affected feature. Keep version-specific trials local.
   - Leave files unchanged when the user asks only for a review. Distinguish proposed changes from applied ones.
   - A Capture Checkpoint is a brief conversation at a meaningful transition, such as selecting a build for continued development. Ask only about consequential choices whose shared scope is still unclear. Never trigger it by edit count or Level alone.
   - Capture explicit shared choices immediately at the relevant scope. Do not promote unrelated choices, repeat deferred questions without new context or store checkpoint metadata.
 cases:
+  - name: Language and scope
+    given: A new project starts in Korean without a team language policy.
+    when: The user defines a common goal, requests a local camera experiment and later switches to English.
+    then: Keep the Korean goal in the root description and the camera rule in that Output only. Keep English YAML keys. Preserve the specification language across turns.
   - name: Explicit requirement
     given: The site has no rule for external links.
     when: The user asks for all external links to open in a new tab.
@@ -28,11 +33,11 @@ cases:
   - name: Trial
     given: The user is comparing designs.
     when: The user wants to try a blue background in B for now.
-    then: Change only B and leave the shared specification unchanged.
+    then: Change B and record its local appearance rule. Leave the shared specification unchanged.
   - name: Mixed feedback
     given: A photo picker requires clicking a checkbox. Clicking again deselects the photo.
     when: Make the whole photo clickable in all versions, try larger previews only in B and leave the selection limit undecided.
-    then: Replace the checkbox requirement, preserve deselection and briefly distinguish all three outcomes. A new agent reading only the YAML must find no size or count constraint.
+    then: Replace the checkbox requirement, preserve deselection and briefly distinguish all three outcomes. A new agent reading only the shared YAML must find no size or count constraint.
   - name: One clear change
     given: The user has already chosen the scope of one new requirement.
     when: Apply the change and then receive the same request again.

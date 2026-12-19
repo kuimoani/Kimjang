@@ -1,4 +1,4 @@
-# Kimjang Specification v0.2
+# Kimjang Specification v0.3
 
 [JSON Schema](schema/kimjang.schema.json) checks the parsed document. See [CLI usage](README.md) for options. The specification uses major.minor versions. During 0.x, document breaking changes and increment the minor version. Tools version independently and report their supported specification. YAML files need no version field.
 
@@ -33,8 +33,8 @@ Write UTF-8 YAML in .yml files. The entry point is project.yml. Use a list for f
 
 | Location | Required | Available fields |
 | --- | --- | --- |
-| Project | At least one field | project, desc, stack, rules, features |
-| Feature | name | id, desc, stack, rules, cases, examples, features |
+| Project | At least one field | project, desc, stack, styles, rules, features |
+| Feature | name | id, desc, stack, styles, rules, cases, examples, features |
 | Rule | A string or an object with text | Optional desc on objects |
 | Case | name | desc, given, when, then |
 | Example | input and expected | Any JSON values, including arrays and objects |
@@ -60,7 +60,47 @@ features:
 
 The agent chooses unspecified technologies. Resolve incompatible choices or consequential ambiguity with the user. An explicit trial can use a different stack. Put hard requirements in `rules`. Stack entries have no effect on maturity. The linter checks the list and its entries. It cannot infer technical compatibility.
 
-A new Output preserves all shared content and paths except that its project and feature stacks describe the technologies actually used for this build, including agent choices. Keep each creation Snapshot immutable. Spec Diff reports stack differences as ordinary data. When continuing an app, preserve its actual stack unless the user requests a change. Ask before a migration if the intended scope is unclear. Treat the same key in example inputs and expected values as ordinary application data.
+The shared stack gives defaults. The local stack in each Output records technologies actually used at each scope, including agent choices. Preserve the app's stack unless asked to migrate. A stack key inside example data is ordinary application data.
+
+### Styles and visual references
+
+Use an optional `styles` list of nonblank strings on the project or any feature, including nested and file-based features. Omit unused lists. Keep appearance in ordinary rules if that reads better. Styles enter Spec Diff and do not affect maturity.
+
+```yaml
+project: Garden
+styles:
+  - Use dark green outlines.
+features:
+  - name: Status badge
+    desc: Indicate whether a plant has been watered.
+    styles:
+      - "Match only the color of the [leaf](references/mark.svg)."
+      - Draw a rectangle with square corners.
+```
+
+Use a plain path or a Markdown link in text. Quote YAML strings starting with a link. There is no required folder or link field. Place shared material in `references/` next to the root project.yml and local material next to an Output's project.yml in its own `references/`. Keep runtime assets in app/.
+
+Resolve paths from the file that mentions them. For example, `specs/badge.yml` reaches the shared mark via `../references/mark.svg`. From `outputs/001-badge/project.yml`, use `../../references/mark.svg` for that shared image or `references/mark.svg` for a local image. Update paths on moves. A path change appears as a text change during comparison.
+
+kjlint validates list structure. It does not open the linked material. The agent checks the rendered screen against the requested attributes only. Report observable mismatches and unavailable checks separately. Leave matters of taste for the user.
+
+### Output specifications
+
+The root project.yml and its specs/ tree describe common decisions. Each Output has its own complete project.yml and optional specs/ beside app/. Both use this same format. Write descriptive text in the user's language for a new project unless instructed otherwise. Preserve an existing specification's language and the English field names.
+
+For example, two games can share the same engine and scoring requirements. A voxel version can add a camera feature that a sprite version does not need. The following is an excerpt from the voxel version:
+
+```yaml
+features:
+  - name: Rendering
+    rules:
+      - Draw the player as a voxel model.
+  - name: Camera
+    rules:
+      - Rotate a quarter turn when the player presses R.
+```
+
+When evolving a version, update its affected requirements and tests alongside the application. A fix that restores specified behavior needs no rule change. Keep other versions intact. Capture only agreed common decisions in the root. Branch or use version control to retain earlier states. A local difference does not by itself override a mandatory shared constraint.
 
 ### Incomplete cases
 
@@ -115,7 +155,7 @@ Each `.yml` inside `specs/` contains one complete feature at the top level, incl
 
 Make an isolated copy of the complete current specification. Combine each old header (name, id, desc) with its body. Move the complete feature into `specs/` or keep it inline. Remove the old `file` key and check for incoming links. To split a nested feature into a file, give its parent a file too. Compare the migrated project with the copy before making other changes. A layout-only migration must yield `changes: []`.
 
-Never rewrite old creation Snapshots. Only the baseline of `--compare` accepts the old format. If it contains a `file` reference, only explicitly linked files belong to that Snapshot, even when a directory was named `specs/`. Paths remain relative to the containing file and within the entry directory. Do not mix linked and auto-discovered formats.
+Keep legacy linked baselines intact. Only the baseline of `--compare` accepts the old format. If it contains a `file` reference, only explicitly linked files belong to that baseline, even when a directory was named `specs/`. Paths remain relative to the containing file and within the entry directory. Do not mix linked and auto-discovered formats.
 
 ## Maturity
 
@@ -135,8 +175,8 @@ The schema checks field names, types and structure. kjlint resolves the feature 
 
 ## Comparing specifications
 
-Run `kjlint project.yml --compare outputs/001-editor/project.yml --json` to compare the creation snapshot with the current project. Each side resolves its own specification. A successful report lists the current root and discovered files in `files`. The Skill uses that file list to preserve paths and requirements in a new Output, recording the actual [stack](#technology-stack) at creation. The CLI is read-only.
+Run `kjlint project.yml --compare outputs/001-editor/project.yml --json` to compare a version with the root. Each side resolves its own specification. The CLI is read-only. A successful report lists the current root and discovered files in `files`. A local-only feature appears as a removal in this direction. Inspect the request and app before deciding whether anything should change.
 
-- `changes` lists additions, removals and edits from the snapshot to the current spec. Paths use JSON Pointer and zero-based list indices. An edit or addition uses the current index. A removal uses the old index, including its ancestors. Siblings match by name. Reordering features, moving intact features between inline and file storage, comments and mapping order do not affect the comparison. Other arrays remain ordered. Renaming or reparenting a feature changes its logical path.
-- An empty list means equal content. Invalid input on either side yields `null` and exit code 1. Diagnostics from the snapshot carry `source: baseline`. Feature selection and maturity targets do not narrow the comparison.
+- `changes` lists additions, removals and edits from the baseline to the current spec. Paths use JSON Pointer and zero-based list indices. An edit or addition uses the current index. A removal uses the old index, including its ancestors. Siblings match by name. Reordering features, moving intact features between inline and file storage, comments and mapping order do not affect the comparison. Other arrays remain ordered. Renaming or reparenting a feature changes its logical path.
+- An empty list means equal content. Invalid input on either side yields `null` and exit code 1. Diagnostics from the baseline carry `source: baseline`. Feature selection and maturity targets do not narrow the comparison.
 - `--advice` adds suggestions for repeated rule text and conflicting expected values for identical example inputs within a feature. Differences and suggestions alone do not change the exit code.

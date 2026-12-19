@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">跳到正文</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/outputs.html">English</option><option value="ko" lang="ko" data-page="../ko/outputs.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/outputs.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/outputs.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/outputs.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/outputs.html">Español</option><option value="ru" lang="ru" data-page="../ru/outputs.html">Русский</option><option value="fr" lang="fr" data-page="../fr/outputs.html">Français</option><option value="de" lang="de" data-page="../de/outputs.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/outputs.html">English</option><option value="ko" lang="ko" data-page="../ko/outputs.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/outputs.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/outputs.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/outputs.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/outputs.html">Español</option><option value="ru" lang="ru" data-page="../ru/outputs.html">Русский</option><option value="fr" lang="fr" data-page="../fr/outputs.html">Français</option><option value="de" lang="de" data-page="../de/outputs.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -81,11 +81,22 @@
 <p>对于五分钟的演讲来说，需要一个倒计时功能。倒计时必须停在零位上。是否应该只显示数字，或者显示一个不断缩小的条状指示器呢？在做出决定之前，请先尝试这两种方式。</p>
 <p>调用 <a href="installation.html#skills">Kimjang Skill</a>，指定每个版本的保存位置。</p>
 <div class="agent-prompt"><blockquote>做两个浏览器演示计时器，从 05:00 倒数到 00:00 就停止。A 只显示数字，放在 outputs/001-digits/。B 在数字下加剩余时间条，放在 outputs/002-bar/。都能通过 app/index.html 打开。</blockquote></div>
-<p>每个版本的目录里都保留着最初实现该版本时采用的规格，这就是 Snapshot。<code>project.yml</code> 和 <code>specs/</code> 下的相关文件记录了当时的需求和实际使用的技术。可运行的代码放在 <code>app/</code> 里。</p>
+<p>根目录记录两个计时器的共同规则。各版本的目录中，<code>app/</code> 旁边的 <code>project.yml</code> 保存该版本的完整规格。下面只比较显示规则。</p>
+<div class="pair">
+<div class="code"><div>001-digits/project.yml</div><pre>features:
+  - name: Display
+    rules:
+      - 以数字形式显示剩余时间。</pre></div>
+<div class="code"><div>002-bar/project.yml</div><pre>features:
+  - name: Display
+    rules:
+      - 以数字形式显示剩余时间。
+      - 在数字下方添加一个条形图。</pre></div>
+</div>
 <p>请分别在不同的窗口中打开每个<code>app/index.html</code>文件。这两个计时器必须运行相同的时长。我们还没有决定这个条形的东西是否真的很重要。</p>
 </section>
 <section id="branches"><h2>从喜欢的版本继续开发</h2>
-<p>默认情况下，AI 直接修改所选版本的 <code>app/</code>。只有在你要求保留原版或比较多个方案时才创建新目录。</p>
+<p>修改某个版本时，它的规格也会随之更新。要保留原版，请先让智能体创建分支。</p>
 <p>在演讲过程中，B的条形图虽然容易一目了然，但数字在远处很难阅读。因此，建议分别使用更大的数字和更高的对比度来展示B的条形图。</p>
 <div class="agent-prompt"><blockquote>从 outputs/002-bar/ 派生两个新版本。003-bar-large 只放大数字，004-bar-dark 只调暗背景。都放在 outputs/ 下，保留 001 和 002。</blockquote></div>
 <p>现在，我们有了四个版本。我们还可以尝试使用与 001 不同的版本。重复这个过程，那么这个文件夹中的构建版本数量就可以达到几十个。</p>
@@ -97,7 +108,7 @@
 <ul>
 <li><code>001-digits/</code><span><b>A</b> 以数字形式显示剩余时间。</span>
 <ul>
-<li class="file"><code>project.yml</code><span>创建时的规格快照</span></li>
+<li class="file"><code>project.yml</code><span>该版本的当前规格</span></li>
 <li><code>app/</code><span>可运行的应用和测试</span></li>
 </ul></li>
 <li><code>002-bar/</code><span><b>B</b> 在数字下方添加一个条形图。</span></li>
@@ -115,13 +126,13 @@
 <p>假设您希望从 003 开始继续下去，让这个条状元素在未来版本中仍然保留下来，同时继续尝试不同的数字大小设置。</p>
 <div class="agent-prompt"><blockquote>接着开发 outputs/003-bar-large/。以后都要在数字下显示剩余时间条。字号只在这个版本里继续调整。</blockquote></div>
 <p>AI 将显示进度条的规则写入根目录的 <code>project.yml</code>。003 已有进度条，所以 AI 直接调整数字大小，无需再次询问。</p>
-<p>每次修改或创建分支前，AI 都会比较初始快照与当前规格。如果你只要求放大 001 的数字，AI 会放大数字，并说明没有添加进度条。只有在无法判断差异对本次请求的影响或相关改动的应用范围时，才会先询问。</p>
+<p>修改前，智能体会比较所选版本的规格和共同规格。如果只要求放大 001 的数字，它只会更新该版本的应用和显示规则，不会添加进度条。</p>
 <a class="link" href="concepts.html#workflow">发展一个版本，或捕获一个共享的规则 →</a></section>
 <section id="stack">
 <h2>想用不同的技术做同一款游戏，怎么办？</h2>
 <p>假设你对游戏规则很满意，但还没想好接下来用哪个引擎开发。即使共用规格里写的是 Phaser，也可以用其他引擎做几个版本，放在一起比较。</p>
 <div class="agent-prompt"><blockquote>用 Phaser、Godot 和 Unity 各做一个版本，计分规则和路线都要一样。这次只想比较一下，别改共用规格。</blockquote></div>
-<p>每份 Snapshot 的 <code>stack</code> 都记录了该版本实际使用的技术，包括 AI 自己选的技术。下面只摘录三个版本各自规格中的技术清单。</p>
+<p>每个版本的 <code>stack</code> 记录实际使用的技术。以下是三个版本的技术列表。</p>
 <div class="stack-builds">
 <div class="code"><div>001-phaser/project.yml</div><pre>stack:
   - Phaser
@@ -133,7 +144,7 @@
   - Unity
   - C#</pre></div>
 </div>
-<p>之后，如果你只想把 Godot 版的障碍物间距调大，AI 会继续用 Godot。即使 Spec Diff 显示它与共用规格中的 Phaser 不一致，AI 也不会换引擎。已有的 Snapshot 仍保留创建时的内容。</p>
+<p>加大 Godot 版的障碍物间距时，该版本的规则也会更新。即使共同规格写着 Phaser，也不会更换引擎。</p>
 <p>如果你决定“以后新版本也用 Godot”，AI 就会更新共用规格里的 <code>stack</code>。如果你只选中了 Godot 版的操作手感，AI 就不会改动共用规格里的引擎选择。</p>
 <a class="link" href="guides.html#checkpoint">Capture Checkpoint →</a>
 </section>

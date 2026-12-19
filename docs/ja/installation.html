@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">本文に移動</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html" aria-current="page">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/installation.html">English</option><option value="ko" lang="ko" data-page="../ko/installation.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/installation.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/installation.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/installation.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/installation.html">Español</option><option value="ru" lang="ru" data-page="../ru/installation.html">Русский</option><option value="fr" lang="fr" data-page="../fr/installation.html">Français</option><option value="de" lang="de" data-page="../de/installation.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html" aria-current="page">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/installation.html">English</option><option value="ko" lang="ko" data-page="../ko/installation.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/installation.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/installation.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/installation.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/installation.html">Español</option><option value="ru" lang="ru" data-page="../ru/installation.html">Русский</option><option value="fr" lang="fr" data-page="../fr/installation.html">Français</option><option value="de" lang="de" data-page="../de/installation.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -77,7 +77,7 @@
 <article class="focus essay">
 <div class="intro"><h1>Kimjang Skill のインストール</h1>
 <p>チャットのたびに仕様の書き方や検証手順を説明するのは手間です。Kimjang Skill には、その手順と仕様のチェックツールが含まれています。一度インストールすれば、あとはいつもどおり欲しい機能を伝えるだけです。</p>
-<p><a href="guides.html#capture-review">Kimjang Skill v0.3.0 · Capture Review →</a> · <a href="guides.html#reverse-capture">Reverse Capture →</a></p></div>
+<p><a href="guides.html#capture-review">Kimjang Skill v0.4.0 · Capture Review →</a> · <a href="guides.html#reverse-capture">Reverse Capture →</a></p></div>
 <section id="skills">
 <h2>1. ツールとインストール先を選びます</h2>
 <p>全プロジェクトで使う場合はホーム（<code>~</code>）、チームで同じ版を使う場合はプロジェクトのルート（<code>./</code>）を選びます。対応する ZIP を選んだ場所に展開してください。</p>
@@ -109,6 +109,9 @@
 <section><h2>3. 新しいチャットで Skill を呼び出します</h2>
 <p>プロジェクトで新しいチャットを開き、次の依頼を送ります。メモ帳に入力し、ルートに <code>project.yml</code> があるか確認します。<a href="quickstart.html#generate">Quickstart で同じ手順を試せます</a>。</p>
 <div class="agent-prompt"><blockquote>ブラウザで使えるシンプルなメモ帳を作って。</blockquote></div>
+<h3 id="project-activation">Project Activation</h3>
+<p>初めて Kimjang で開発を依頼すると、エージェントはプロジェクトの指示ファイル（<code>AGENTS.md</code> や <code>CLAUDE.md</code> など）に 1 行だけ追記します。新しい会話でも、ほかのスキルと併せて Kimjang を使うように伝えるためです。</p>
+<p>レビューだけならファイルは変わりません。今回だけ使いたい場合は、最初の依頼でお伝えください。<a href="guides.html#task-report">作業結果と未決事項を確認する</a></p>
 <p>Skill が見つからない場合は、<a href="faq.html#setup">展開先とチャットを開いた場所</a>を確認してください。</p></section>
 </article>
 <!-- pager -->

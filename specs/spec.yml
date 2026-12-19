@@ -16,6 +16,8 @@ rules:
   - Allow an optional stack at project and feature scope, including nested features and specs/ files. Use a nonempty list of nonblank strings. Do not require role keys.
   - Use the root stack for the whole project. A feature can add technology for its scope. Resolve incompatible choices with the user. Record mandatory constraints in rules.
   - Technology choices alone never raise or lower a feature level. Include stack in Spec Diff.
+  - Allow an optional styles list of nonblank strings on the project and any feature, inline or in specs/. Reject empty lists. Include styles in Spec Diff without changing maturity. Keep visual rules valid without styles.
+  - Refer to materials in natural language or Markdown links in text. Do not add a file field, a special styles file, or a lint option to check paths.
 cases:
   - name: Refine a feature without replacing it
     given: A reading list has a Search feature with only a name.
@@ -25,3 +27,7 @@ cases:
     given: The project lists Deno and a game feature lists Phaser.
     when: Run kjlint.
     then: Report the game at Level 0 with no rules.
+  - name: Presentation without behavior
+    given: A nested feature has styles and an example but no rules.
+    when: Change the outline color and compare the two specifications.
+    then: Report the style difference. The feature stays at Level 0.

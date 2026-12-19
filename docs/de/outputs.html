@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">Zum Inhalt</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/outputs.html">English</option><option value="ko" lang="ko" data-page="../ko/outputs.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/outputs.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/outputs.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/outputs.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/outputs.html">Español</option><option value="ru" lang="ru" data-page="../ru/outputs.html">Русский</option><option value="fr" lang="fr" data-page="../fr/outputs.html">Français</option><option value="de" lang="de" data-page="../de/outputs.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/outputs.html">English</option><option value="ko" lang="ko" data-page="../ko/outputs.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/outputs.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/outputs.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/outputs.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/outputs.html">Español</option><option value="ru" lang="ru" data-page="../ru/outputs.html">Русский</option><option value="fr" lang="fr" data-page="../fr/outputs.html">Français</option><option value="de" lang="de" data-page="../de/outputs.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -81,11 +81,22 @@
 <p>Für einen fünfminütigen Vortrag brauchen Sie einen Countdown, der bei null stoppt. Reichen Ziffern oder hilft ein Balken, der die verbleibende Zeit anzeigt? Probieren Sie beides aus.</p>
 <p>Rufen Sie den <a href="installation.html#skills">Kimjang Skill</a> auf und geben Sie die Speicherorte an.</p>
 <div class="agent-prompt"><blockquote>Baue zwei Browser-Timer, die von 05:00 bis 00:00 zählen und dort stoppen. Lege A nur mit Ziffern unter outputs/001-digits/ und B mit einem Balken für die Restzeit unter den Ziffern unter outputs/002-bar/ ab. Beide sollen sich per app/index.html öffnen lassen.</blockquote></div>
-<p>Im Ordner jeder Version liegt die Spezifikation, nach der sie ursprünglich entwickelt wurde. Diese Fassung heißt Snapshot. In <code>project.yml</code> und den zugehörigen Dateien unter <code>specs/</code> stehen die damaligen Anforderungen und die tatsächlich verwendeten Technologien. Der ausführbare Code liegt in <code>app/</code>.</p>
+<p>Im Projektstamm stehen die gemeinsamen Regeln beider Timer. Jeder Ordner enthält neben <code>app/</code> die vollständige Spezifikation in <code>project.yml</code>. Vergleiche die Anzeigeregeln.</p>
+<div class="pair">
+<div class="code"><div>001-digits/project.yml</div><pre>features:
+  - name: Display
+    rules:
+      - Zeigen Sie die verbleibende Zeit in Zahlen an.</pre></div>
+<div class="code"><div>002-bar/project.yml</div><pre>features:
+  - name: Display
+    rules:
+      - Zeigen Sie die verbleibende Zeit in Zahlen an.
+      - Fügen Sie unter den Zahlen eine Bar hinzu.</pre></div>
+</div>
 <p>Öffnen Sie jede <code>app/index.html</code> in einem eigenen Fenster. Beide Timer müssen gleich lange laufen. Ob der Balken nötig ist, bleibt offen.</p>
 </section>
 <section id="branches"><h2>Entwickeln Sie Ihre Version aus der Version, die Ihnen gefällt.</h2>
-<p>Standardmäßig bearbeitet die KI den Ordner <code>app/</code> der gewählten Version direkt. Sie legt nur dann einen neuen Ordner an, wenn du das Original behalten oder Varianten vergleichen möchtest.</p>
+<p>Änderst du eine Version, wird ihre Spezifikation mitgepflegt. Um das Original zu behalten, lass zuerst eine neue Version davon abzweigen.</p>
 <p>Die Anzeige von B ist während eines Vortrags leicht zu lesen – doch die Zahlen sind aus der Ferne schwer zu erkennen. Versuchen Sie, mit größeren Zahlen und einem höheren Kontrast zu arbeiten.</p>
 <div class="agent-prompt"><blockquote>Erstelle aus outputs/002-bar/ zwei Varianten in outputs/. Vergrößere bei 003-bar-large nur die Ziffern und verdunkle bei 004-bar-dark nur den Hintergrund. Behalte 001 und 002.</blockquote></div>
 <p>Jetzt gibt es vier Versionen. Sie können auch von 001 aus eine andere Idee ausprobieren. So kommen schnell Dutzende von Versionen zusammen.</p>
@@ -97,7 +108,7 @@
 <ul>
 <li><code>001-digits/</code><span><b>A</b> Zeigen Sie die verbleibende Zeit in Zahlen an.</span>
 <ul>
-<li class="file"><code>project.yml</code><span>Ursprüngliche Spezifikation · Snapshot</span></li>
+<li class="file"><code>project.yml</code><span>Aktuelle Spezifikation dieser Version</span></li>
 <li><code>app/</code><span>Ausführbare App und Tests</span></li>
 </ul></li>
 <li><code>002-bar/</code><span><b>B</b> Fügen Sie unter den Zahlen eine Bar hinzu.</span></li>
@@ -115,13 +126,13 @@
 <p>Sie möchten mit 003 weiterarbeiten, den Balken künftig beibehalten und weiter mit der Zifferngröße experimentieren.</p>
 <div class="agent-prompt"><blockquote>Arbeite in outputs/003-bar-large/ weiter. Zeige künftig den Balken unter den Ziffern. Die Größe möchte ich nur hier weiter ändern.</blockquote></div>
 <p>Die KI trägt die Regel für den Balken in die <code>project.yml</code> im Stammverzeichnis ein. Da 003 bereits einen Balken hat, passt sie nur die Zifferngröße an, ohne erneut zu fragen.</p>
-<p>Vor jeder Änderung oder Verzweigung vergleicht die KI den ursprünglichen Snapshot mit der aktuellen Spezifikation. Wenn du in 001 nur größere Ziffern möchtest, vergrößert sie die Ziffern und erwähnt, dass sie keinen Balken hinzugefügt hat. Sie fragt nur dann vorher nach, wenn unklar ist, wie sich ein Unterschied auf deinen Auftrag auswirkt oder welche damit verbundenen Änderungen sie übernehmen soll.</p>
+<p>Vor der Änderung vergleicht der Agent beide Spezifikationen. Größere Ziffern in 001 ändern nur die App und die Anzeigeregel dieser Version. Der Balken kommt nicht hinzu.</p>
 <a class="link" href="concepts.html#workflow">Eine Version entwickeln oder eine gemeinsame Regel erfassen →</a></section>
 <section id="stack">
 <h2>Wie lässt sich dasselbe Spiel mit verschiedenen Technologien ausprobieren?</h2>
 <p>Die Spielregeln gefallen Ihnen, aber Sie sind noch unsicher, mit welcher Engine Sie weiterarbeiten möchten. Auch wenn die gemeinsame Spezifikation Phaser nennt, können Sie diese Version mit Varianten vergleichen, die andere Engines verwenden.</p>
 <div class="agent-prompt"><blockquote>Erstelle je eine Version desselben Spiels mit Phaser, Godot und Unity. Verwende jeweils dieselbe Strecke und dieselben Punkteregeln. Ich möchte die Versionen nur vergleichen. Lass die gemeinsame Spezifikation unverändert.</blockquote></div>
-<p>Unter <code>stack</code> verzeichnet jeder Snapshot die Technologien, mit denen die jeweilige Version erstellt wurde. Dazu gehören auch die Technologien, die die KI ausgewählt hat. Die folgenden Auszüge zeigen nur die Technologielisten der drei Spezifikationen.</p>
+<p>Unter <code>stack</code> stehen die tatsächlich eingesetzten Technologien. Hier siehst du die drei Listen.</p>
 <div class="stack-builds">
 <div class="code"><div>001-phaser/project.yml</div><pre>stack:
   - Phaser
@@ -133,7 +144,7 @@
   - Unity
   - C#</pre></div>
 </div>
-<p>Wenn Sie später in der Godot-Version nur den Abstand zwischen den Hindernissen vergrößern lassen, bleibt die KI bei Godot. Auch wenn Spec Diff die Abweichung von Phaser anzeigt, wechselt die KI die Engine nicht. Der ursprüngliche Snapshot bleibt erhalten.</p>
+<p>Vergrößerst du in der Godot-Version den Abstand zwischen Hindernissen, ändert sich auch ihre Regel. Godot bleibt erhalten, selbst wenn in der gemeinsamen Spezifikation Phaser steht.</p>
 <p>Wenn Sie künftig auch neue Versionen mit Godot entwickeln möchten, aktualisiert die KI <code>stack</code> in der gemeinsamen Spezifikation. Möchten Sie nur das Spielgefühl der Godot-Version übernehmen, trägt die KI die Engine dort nicht ein.</p>
 <a class="link" href="guides.html#checkpoint">Capture Checkpoint →</a>
 </section>

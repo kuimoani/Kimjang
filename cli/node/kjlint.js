@@ -155,6 +155,10 @@ function lint(entry, target, selector, advise = false, baseline = false) {
           message = 'Use a nonempty list of technologies or omit stack.';
         } else if (/\/stack\/\d+$/.test(ptr) && ['type', 'pattern'].includes(issue.keyword)) {
           message = 'Write each technology as nonblank text, optionally including its use.';
+        } else if (ptr.endsWith('/styles') && ['type', 'minItems'].includes(issue.keyword)) {
+          message = 'Use a nonempty list of visual requirements or omit styles.';
+        } else if (/\/styles\/\d+$/.test(ptr) && ['type', 'pattern'].includes(issue.keyword)) {
+          message = 'Write each style as nonblank text.';
         } else if (issue.keyword === 'pattern') {
           message = ptr.endsWith('/file') ? 'Use a relative .yml path.' : 'Enter nonblank text.';
         } else if (issue.keyword === 'required') {
@@ -281,7 +285,7 @@ function lint(entry, target, selector, advise = false, baseline = false) {
     }
   }
   const files = [...cache.keys()].map(file => path.relative(root, file).split(path.sep).join('/'));
-  const report = { version, spec: '0.2', ok: !diagnostics.length, target: target ?? null, features, diagnostics, files };
+  const report = { version, spec: '0.3', ok: !diagnostics.length, target: target ?? null, features, diagnostics, files };
   if (advise) report.advice = advice;
   return { report, resolved, valid };
 }

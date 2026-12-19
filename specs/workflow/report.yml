@@ -1,0 +1,16 @@
+name: Task Report
+desc: Help people resume work after a long task.
+rules:
+  - End substantive work with a brief chat summary of the request, completed and outstanding work, captured decisions, trials and verification evidence. Omit empty sections and skip the format for simple replies.
+  - Prioritize next actions as required, recommended or optional with reasons. Only unmet obligations in the requested scope are required.
+  - Ask about blocking choices before the affected action. Keep independent work moving. Group nonblocking decisions at the end with numbered questions, lettered options, trade-offs and a reasoned recommendation.
+  - Accept a single reply or partial answers. Leave unanswered choices open. Store neither reports nor questionnaires in the project.
+cases:
+  - name: Two decisions after a trial
+    given: Users like a trial but have not chosen which of two independent behaviors to keep.
+    when: The trial is complete and both decisions can wait.
+    then: Show both choices together and accept one reply. Capture only what the user settles.
+  - name: Unclear destructive change
+    given: A request could mean overwriting the only copy of an Output or adding a comparison version.
+    when: The intended destination cannot be inferred.
+    then: Ask before modifying that Output. Complete unrelated checks and distinguish them from the blocked work.

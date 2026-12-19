@@ -37,7 +37,9 @@ class ReleaseTests(unittest.TestCase):
         self.assertIn(f'badge/Kimjang-{release}-', read("README.md"))
         self.assertIn(f">{release}</a>", read("docs/index.html"))
         for spec_path in (ROOT / "SPEC.md", ROOT / "docs/SPEC.md"):
-            for link in re.findall(r"\]\(([^)#]+)", read(spec_path)):
+            # Paths in example YAML belong to that example's project, not this manual.
+            prose = re.sub(r"^```yaml\n.*?^```$", "", read(spec_path), flags=re.M | re.S)
+            for link in re.findall(r"\]\(([^)#]+)", prose):
                 if "://" not in link:
                     self.assertTrue((spec_path.parent / link).is_file(), (spec_path, link))
         for page in (ROOT / "docs").rglob("spec.html"):
@@ -45,6 +47,16 @@ class ReleaseTests(unittest.TestCase):
             self.assertIn(f'v{spec} ↗</a>', article)
             self.assertNotIn("{specversion}", article)
             self.assertIn('href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md"', article)
+            with self.subTest(edition=page.parent.name):
+                section = article.split('<section id="styles">')[1].split("</section>")[0]
+                demo = yaml.safe_load(re.search(r"<pre>(.*?)</pre>", section, re.S)[1])
+                self.assertEqual(len(demo["styles"]), 1)
+                badge, = demo["features"]
+                self.assertEqual(len(badge["styles"]), 2)
+                self.assertIn("](references/mark.svg)", badge["styles"][0])
+                mark = re.search(r'<img src="([^"]+)"', section)[1]
+                self.assertEqual((page.parent / mark).resolve(), ROOT / "docs/assets/mark.svg")
+                self.assertTrue((page.parent / mark).is_file())
 
         package = json.loads(read("cli/node/package.json"))
         lock = json.loads(read("cli/node/package-lock.json"))
@@ -60,6 +72,21 @@ class ReleaseTests(unittest.TestCase):
                 self.assertIn(f'guides.html#capture-review">Kimjang Skill v{version} ', read(install))
                 guide = read(install.with_name("guides.html"))
                 self.assertEqual(guide.count('id="capture-review"'), 1)
+
+    def test_timer_style_examples(self):
+        shared = yaml.safe_load((ROOT / "examples/pomodoro/project.yml").read_text(encoding="utf-8"))
+        self.assertNotIn("styles", shared)
+        for page in (ROOT / "docs").rglob("pomodoro.html"):
+            with self.subTest(edition=page.parent.name):
+                section = page.read_text(encoding="utf-8").split('id="timer-styles"')[1].split("</section>")[0]
+                snippets = re.findall(r"outputs/([\w-]+)/project.yml</div><pre>(.*?)</pre>", section, re.S)
+                self.assertEqual([name for name, _ in snippets], ["001-orbit", "002-bar"])
+                styles = [yaml.safe_load(text) for _, text in snippets]
+                for spec in styles:
+                    self.assertEqual(list(spec), ["styles"])
+                    self.assertEqual(len(spec["styles"]), 1)
+                    self.assertIsInstance(spec["styles"][0], str)
+                self.assertNotEqual(*styles)
 
     def test_clean_build(self):
         with tempfile.TemporaryDirectory() as tmp:

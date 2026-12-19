@@ -32,6 +32,35 @@ class SpecDiffTests(unittest.TestCase):
             self.assertEqual(report, results[0])
         return results[0]
 
+    def test_output_rules_and_local_feature_evolve_independently(self):
+        shared = 'desc: 작은 정원을 꾸민다.\nstack: [Phaser]\nrules: [식물에 물을 준다.]\n'
+        self.current.write_text(shared, encoding="utf8")
+        sibling = self.root / 'outputs/002-sprite/project.yml'
+        sibling.parent.mkdir()
+        sibling.write_text(shared + 'features: [{name: 화면, rules: [Sprite]}]\n', encoding="utf8")
+        before = {p: p.read_bytes() for p in (self.current, sibling)}
+        self.snapshot.write_text(shared + 'features: [{name: 화면, rules: [Voxel]}]\n', encoding="utf8")
+        folder = self.snapshot.parent / 'specs'
+        folder.mkdir()
+        camera = folder / 'camera.yml'
+        for key in ['R', 'F']:
+            camera.write_text(f'name: 카메라\nrules: [{key} 키로 회전한다.]\n', encoding="utf8")
+            original = camera.read_bytes()
+            changes = self.reports('--compare', self.snapshot)['changes']
+            # The root has no features key yet, so the whole list is one difference.
+            self.assertEqual([(c['kind'], c['path']) for c in changes], [('remove', '/features')])
+            self.assertEqual({f['name']: f['rules'] for f in changes[0]['before']},
+                             {'화면': ['Voxel'], '카메라': [f'{key} 키로 회전한다.']})
+            self.assertEqual(camera.read_bytes(), original)
+        self.assertEqual(before, {p: p.read_bytes() for p in before})
+        # Capture just the camera rule. The sprite build still lacks that feature.
+        self.current.write_text(shared + 'features: [{name: 카메라, rules: [F 키로 회전한다.]}]\n', encoding='utf8')
+        remaining = self.reports('--compare', self.snapshot)['changes']
+        self.assertEqual([c['before']['name'] for c in remaining], ['화면'])
+        differences = self.reports('--compare', sibling)['changes']
+        self.assertIn(('add', '카메라'), [(c['kind'], c.get('after', {}).get('name')) for c in differences])
+        self.assertEqual(sibling.read_bytes(), before[sibling])
+
     def test_stack_at_root_and_nested_feature_scopes(self):
         self.current.write_text("""stack: [Deno, Hono, SQLite for server storage, Lit]
 features:
@@ -81,6 +110,52 @@ features:
                 self.assertIn('technolog', report['diagnostics'][0]['message'])
         self.current.write_text('features: [{name: Browser, stack: [false]}]', encoding='utf-8')
         self.assertFalse(self.reports(status=1)['ok'])
+
+    def test_styles_in_shared_and_local_feature_files(self):
+        base = """project: Garden
+styles: [Dark outlines]
+features:
+  - name: Badge
+    styles: ['Match only the [leaf](references/mark.svg) color.']
+    examples: [{input: {styles: [1]}, expected: true}]
+  - name: Timer
+    styles: [White digits]
+    rules: [Show seconds]
+"""
+        for entry, color in ((self.current, 'Green'), (self.snapshot, 'Blue')):
+            entry.write_text(base, encoding='utf-8')
+            folder = entry.parent / 'specs'
+            folder.mkdir()
+            (folder / 'tray.yml').write_text(
+                'name: Tray\nfeatures:\n  - name: Icon\n'
+                f'    styles: [{color}, Follow ../references/icon.png]\n'
+                '    rules: [Show the count]\n    examples: [{input: 3, expected: 3}]\n',
+                encoding='utf-8')
+        # Referenced files need not exist for structural lint. No other YAML is loaded.
+        (self.root / 'styles.yml').write_text('invalid: [')
+        (self.root / 'references').mkdir()
+        (self.root / 'references/notes.yml').write_text('invalid: [')
+        report = self.reports('--compare', self.snapshot)
+        self.assertEqual([f['level'] for f in report['features']], [0, 1, 0, 2])
+        self.assertEqual(report['files'], ['project.yml', 'specs/tray.yml'])
+        self.assertEqual(report['changes'], [dict(kind='change',
+            path='/features/2/features/0/styles/0', before='Blue', after='Green')])
+        self.assertFalse(self.reports('--feature', 'Badge', '--target', 'rule', status=1)['ok'])
+
+    def test_styles_reject_invalid_values_and_reserved_fields(self):
+        invalid = ['[]', 'red', 'null', '{color: red}', '[false]', '[123]',
+                   '["  "]', r'["\ufeff"]', '[{color: red}]']
+        for value in invalid:
+            with self.subTest(value=value):
+                self.current.write_text('styles: ' + value, encoding='utf-8')
+                diagnostic = self.reports(status=1)['diagnostics'][0]
+                self.assertTrue(diagnostic['path'].startswith('/styles'))
+                self.assertIn('style', diagnostic['message'])
+        self.current.write_text('features: [{name: View, styles: [null]}]', encoding='utf-8')
+        self.assertEqual(self.reports(status=1)['diagnostics'][0]['path'], '/features/0/styles/0')
+        for name in ('references', 'files', 'file'):
+            self.current.write_text(f'{name}: [sample.png]', encoding='utf-8')
+            self.assertEqual(self.reports(status=1)['diagnostics'][0]['code'], 'SCHEMA')
 
     def test_nested_files_and_packaged_diff(self):
         (self.root / 'specs/timer').mkdir(parents=True)

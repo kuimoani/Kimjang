@@ -27,7 +27,7 @@
 <body>
 <a href="#article" class="skip">Skip to content</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="en/guides.html" selected>English</option><option value="ko" lang="ko" data-page="ko/guides.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="zh-CN/guides.html">简体中文</option><option value="ja" lang="ja" data-page="ja/guides.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="pt-BR/guides.html">Português (Brasil)</option><option value="es" lang="es" data-page="es/guides.html">Español</option><option value="ru" lang="ru" data-page="ru/guides.html">Русский</option><option value="fr" lang="fr" data-page="fr/guides.html">Français</option><option value="de" lang="de" data-page="de/guides.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="en/guides.html" selected>English</option><option value="ko" lang="ko" data-page="ko/guides.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="zh-CN/guides.html">简体中文</option><option value="ja" lang="ja" data-page="ja/guides.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="pt-BR/guides.html">Português (Brasil)</option><option value="es" lang="es" data-page="es/guides.html">Español</option><option value="ru" lang="ru" data-page="ru/guides.html">Русский</option><option value="fr" lang="fr" data-page="fr/guides.html">Français</option><option value="de" lang="de" data-page="de/guides.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -111,7 +111,18 @@
 <section id="checkpoint"><h2>Capture Checkpoint</h2>
 <p>Once you choose a prototype to develop further, it may be unclear which choices should apply to future builds. The AI can ask a short question about a decision that matters for the next step.</p>
 <div class="capture-reply"><p>“The version you chose uses Godot. Should we also use it for future builds or keep it local to this one?”</p></div>
-<p>Clear decisions need no further approval. Deferred questions wait until the situation changes. Edit counts and Level changes alone never trigger a checkpoint.</p></section>
+<p>Clear decisions need no further approval. Deferred questions wait until the situation changes. Edit counts and Level changes alone never trigger a checkpoint.</p>
+<h3 id="task-report">Task Report</h3>
+<p>After a longer task, the agent summarizes your request and the outcome in chat. It separates agreed changes from trials, reports what was tested and marks next steps as required, recommended or optional.</p>
+<div class="capture-reply">
+<p><strong>Changes</strong> I recorded tap-anywhere selection in the shared specification. I enlarged the thumbnails only in B.</p>
+<p><strong>Checks</strong> In B, I selected three photos and tapped the middle one again. Only the first and third stayed selected.</p>
+<p><strong>Recommended</strong> Compare A and B in an album with similar photos. Larger thumbnails make them easier to tell apart but fit fewer on screen.</p>
+</div>
+<h3 id="decision-review">Decision Review</h3>
+<p>The agent asks before a step that depends on your answer. Other decisions come together at the end with trade-offs and a reason for each recommendation. Only your answers are applied.</p>
+<div class="capture-reply"><p>If question 1 covers the game engine and question 2 the controls, you could reply “1-A, 2-B. Use the engine only for this build and keep the controls in future versions.”</p></div>
+</section>
 <section id="existing"><h2>Adopt Kimjang in an existing project</h2>
 <p>You’re replacing the selection screen in an existing photo app. Which interactions should stay the same?</p>
 <h3 id="reverse-capture">Reverse Capture</h3>

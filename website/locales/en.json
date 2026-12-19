@@ -2752,24 +2752,24 @@
     "text": "rule and case added"
   },
   "outputs33": {
-    "source": "b089a562c33be152",
-    "text": "Each version keeps a Snapshot of the spec used for its first build. Its <code>project.yml</code> and any related <code>specs/</code> files record the requirements at that point and the technologies actually used. The runnable code lives in <code>app/</code>."
+    "source": "d9469734bb55b46c",
+    "text": "The root holds rules both timers share. Each folder has its app in <code>app/</code> and its complete specification in <code>project.yml</code>. Compare just the display rules below."
   },
   "outputs34": {
-    "source": "06222f21910b704f",
-    "text": "By default, the AI edits the selected version’s <code>app/</code> in place. It creates a new folder only when you ask to keep the original or compare alternatives."
+    "source": "1c6f735488cfef92",
+    "text": "When you edit a version, its specification changes with it. Ask for a branch first if you want to keep the original."
   },
   "outputs35": {
-    "source": "9b59ccbd940d7586",
-    "text": "Specification at creation · Snapshot"
+    "source": "1dead86fef0d44ec",
+    "text": "This version’s current specification"
   },
   "outputs36": {
     "source": "2b5a699f78d482cc",
     "text": "Runnable app and tests"
   },
   "outputs37": {
-    "source": "12fb65b68bf6f64e",
-    "text": "Before every edit or branch, the AI compares the original Snapshot with the current spec. Ask for larger digits in 001 and it resizes them, noting that it left the bar out. It asks first only if the impact on your request or the scope of a relevant change is unclear."
+    "source": "20fdbfbcab11e23c",
+    "text": "Before editing, the agent compares the selected version with the shared specification. Enlarging the digits in 001 updates its app and display rule without adding a bar."
   },
   "kjlintDiff": {
     "source": "e08e66b5ea7c4c5e",
@@ -2800,16 +2800,16 @@
     "text": "Break"
   },
   "pomoFirst": {
-    "source": "5c116ef0bd5088a8",
-    "text": "Set just the focus duration"
+    "source": "732318e084718825",
+    "text": "Build one timer with two designs"
   },
   "pomoBuild": {
     "source": "d6b2b466de47cb7e",
     "text": "Build a browser-based Pomodoro timer. Set focus sessions to 25 minutes and try 5-minute breaks for now. Show the remaining time as a ring in Orbit and as a bar in Bar. Make both versions. Reset should restore the full focus time."
   },
   "pomoTrial": {
-    "source": "304621f6b957395d",
-    "text": "Both versions start out like this. Start the timer, switch to a break, then reset. We agreed on 25 minutes of focus. The 5-minute break is a trial, so it stays out of the spec."
+    "source": "070cd638e46b82bb",
+    "text": "After 10 minutes, both timers have 15 minutes left. Check that the ring and the bar are each 60% full. Switch to a break and reset. Both return to 25 minutes. The five-minute break is still a trial, so it stays out of the shared specification."
   },
   "pomoSecond": {
     "source": "caaefc38126569c6",
@@ -2832,20 +2832,16 @@
     "text": "Open a new chat in the same project. Ask the AI to inspect both versions before editing anything."
   },
   "pomoCheck": {
-    "source": "01cc3f361b478756",
-    "text": "Compare the original specs for Orbit and Bar with the current spec. Run Reset in both and tell me the times. Don’t change anything yet."
-  },
-  "pomoSnapshot": {
-    "source": "72021aca3b66661c",
-    "text": "Each timer’s Snapshot records the spec used for its first build. We compared both Snapshots to the current root spec, then tried Reset in each app."
+    "source": "f6eb2e3199c5fbc3",
+    "text": "Compare the Orbit and Bar specs with the shared spec. Check the time each timer shows after a reset. Don’t edit anything yet."
   },
   "pomoActual": {
     "source": "00fa62c317da78ef",
     "text": "After Reset"
   },
   "pomoReason": {
-    "source": "f022bbf74f2e917a",
-    "text": "The specs alone suggest both timers need the change from 25 to 50 minutes. Orbit already has it. Only Bar still uses 25."
+    "source": "2080c954af833964",
+    "text": "Orbit’s spec and app both say 50 minutes. Bar’s both say 25. A difference from the shared rule alone doesn’t prove Bar has a bug."
   },
   "pomoFourth": {
     "source": "51d741384180bf6d",
@@ -2868,8 +2864,8 @@
     "text": "Use the current 50 minutes"
   },
   "pomoEnd": {
-    "source": "f02e369cd8e7f763",
-    "text": "Both versions started with a 25-minute spec. The shared spec now says 50."
+    "source": "4b4e3f31d821f21b",
+    "text": "Orbit and the shared specification stay at 50 minutes."
   },
   "pomoStart": {
     "source": "b1f28cd21af730b2",
@@ -2980,8 +2976,8 @@
     "text": "Reset now starts Bar immediately at the current 50 minutes."
   },
   "endTime": {
-    "source": "f3af7f909b9f0d21",
-    "text": "In a fresh chat, you can skip retelling the whole story. Compare the original and current specs and run the apps. All that’s left is deciding what to change this time."
+    "source": "7b68368dc2c85315",
+    "text": "Choose a duration for Bar and watch its focus duration, reset rule and expected result change together above. You decide separately whether to update other versions."
   },
   "reverseStart": {
     "source": "696b07579aeed374",
@@ -3420,12 +3416,12 @@
     "text": "Build the same game in Phaser, Godot and Unity. Use the same scoring rules and course in all three. Leave the shared spec alone while I compare them."
   },
   "outputsStackDiff": {
-    "source": "ee32ad0aff510ecf",
-    "text": "Each Snapshot lists the technologies used for that build under <code>stack</code>, including choices the AI made. Here are just the stack entries from the three specs."
+    "source": "bd732187685f12cf",
+    "text": "Each version lists the technologies it actually uses in <code>stack</code>. Here are those lists from the three specifications."
   },
   "outputsStackKeep": {
-    "source": "81fb5f0f44a2239d",
-    "text": "If you ask for wider gaps in the Godot version, the AI keeps Godot. A difference from Phaser in Spec Diff doesn’t trigger an engine migration. The original Snapshot stays intact."
+    "source": "d29157b0d6a59af9",
+    "text": "Widening the gaps between obstacles in the Godot version also updates its rule. The agent keeps Godot even if the shared specification lists Phaser."
   },
   "outputsStackCapture": {
     "source": "2f66e2270c9ca7ae",
@@ -3442,5 +3438,105 @@
   "checkpointQuiet": {
     "source": "54db0c9d0a39c16a",
     "text": "Clear decisions need no further approval. Deferred questions wait until the situation changes. Edit counts and Level changes alone never trigger a checkpoint."
+  },
+  "activationStart": {
+    "source": "50ba884054a48e97",
+    "text": "The first time you ask Kimjang to develop your project, the agent adds one line to the project instructions, typically <code>AGENTS.md</code> or <code>CLAUDE.md</code>. It reminds future sessions to use Kimjang alongside other skills."
+  },
+  "activationScope": {
+    "source": "c54ac3e9cdff026d",
+    "text": "A review alone leaves files untouched. For a one-time task, say so in your first request. <a href=\"guides.html#task-report\">See the results and open decisions</a>"
+  },
+  "reportSummary": {
+    "source": "ad873a3756bd65fc",
+    "text": "After a longer task, the agent summarizes your request and the outcome in chat. It separates agreed changes from trials, reports what was tested and marks next steps as required, recommended or optional."
+  },
+  "decisionTiming": {
+    "source": "a67873cec35beec5",
+    "text": "The agent asks before a step that depends on your answer. Other decisions come together at the end with trade-offs and a reason for each recommendation. Only your answers are applied."
+  },
+  "decisionExample": {
+    "source": "7614324bbe95f1f9",
+    "text": "If question 1 covers the game engine and question 2 the controls, you could reply “1-A, 2-B. Use the engine only for this build and keep the controls in future versions.”"
+  },
+  "pomoCompare": {
+    "source": "6c44f86791679f65",
+    "text": "Before editing, we compared each version’s focus duration with the shared rule and reset both timers to check the actual results."
+  },
+  "specLanguage": {
+    "source": "b2606b7bef77a0cf",
+    "text": "Unless instructed otherwise, the agent writes new specifications in your conversation language and keeps the language of existing ones. YAML keys stay in English."
+  },
+  "stylesField": {
+    "source": "a6bc9a11c9011636",
+    "text": "List visual directions for the project or one feature. This field is optional and does not affect maturity."
+  },
+  "stylesTitle": {
+    "source": "b912f9b985ad3422",
+    "text": "Which part of a reference image should the app use?"
+  },
+  "stylesIntro": {
+    "source": "a7b6d6ff446cffa5",
+    "text": "A garden app marks watered plants with a green badge. To use just the leaf color from the logo below, say so in <code>styles</code>."
+  },
+  "stylesOutline": {
+    "source": "52361eeebe53c2c2",
+    "text": "Use a dark green outline."
+  },
+  "stylesFill": {
+    "source": "b9109c9f324671c2",
+    "text": "Use only the leaf color from the [logo](references/mark.svg) for the fill."
+  },
+  "stylesShape": {
+    "source": "85176c2d40899383",
+    "text": "Draw a rectangle with square corners."
+  },
+  "stylesResult": {
+    "source": "3dfedf3ddcf33953",
+    "text": "The middle rectangle matches the leaf. The one on the right uses a color from the same logo, but it matches the bowl instead."
+  },
+  "stylesVerify": {
+    "source": "6e2ec3fbe55e7f67",
+    "text": "The agent checks the requested details on the running screen. During implementation it fixes and retests objective mismatches. If the screen or a necessary reference is unavailable, the affected check is NOT TESTED. The agent groups subjective choices such as mood for your review."
+  },
+  "stylesPaths": {
+    "source": "feed17dd9e5039a8",
+    "text": "Keep shared material in the root <code>references/</code> folder and local material in the Output’s <code>references/</code>. Use a plain path or a Markdown link relative to the YAML file that mentions it. kjlint checks the list structure only."
+  },
+  "pomoStyleTitle": {
+    "source": "4b0f203a419b50a2",
+    "text": "How should the timer show the time left?"
+  },
+  "pomoStyleScope": {
+    "source": "4f92abf50fd1b481",
+    "text": "Both timers start at 25 minutes and count down at the same rate. The excerpts below show the part of each <code>project.yml</code> that controls the display, <a href=\"spec.html#styles\"><code>styles</code></a>."
+  },
+  "pomoRing": {
+    "source": "dc0e73f31aa9f4e9",
+    "text": "Show time left as an orange ring."
+  },
+  "pomoBar": {
+    "source": "61cfab4d58bcd709",
+    "text": "Show time left as a green horizontal bar."
+  },
+  "pomoAdvance": {
+    "source": "6dc0ea59e567df19",
+    "text": "Preview after 10 minutes"
+  },
+  "pomoDemoLink": {
+    "source": "2a389b9d6830cbb3",
+    "text": "Compare two styles for the same countdown in Pomodoro Timer →"
+  },
+  "reportChange": {
+    "source": "103555801a4cf904",
+    "text": "<strong>Changes</strong> I recorded tap-anywhere selection in the shared specification. I enlarged the thumbnails only in B."
+  },
+  "reportCheck": {
+    "source": "f6cfd56f789c89fe",
+    "text": "<strong>Checks</strong> In B, I selected three photos and tapped the middle one again. Only the first and third stayed selected."
+  },
+  "reportNext": {
+    "source": "1bde9b931c1e1e9b",
+    "text": "<strong>Recommended</strong> Compare A and B in an album with similar photos. Larger thumbnails make them easier to tell apart but fit fewer on screen."
   }
 }

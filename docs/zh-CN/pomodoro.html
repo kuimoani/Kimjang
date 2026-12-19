@@ -31,7 +31,7 @@
 <body>
 <a href="#article" class="skip">跳到正文</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/pomodoro.html">English</option><option value="ko" lang="ko" data-page="../ko/pomodoro.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pomodoro.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/pomodoro.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pomodoro.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pomodoro.html">Español</option><option value="ru" lang="ru" data-page="../ru/pomodoro.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pomodoro.html">Français</option><option value="de" lang="de" data-page="../de/pomodoro.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/pomodoro.html">English</option><option value="ko" lang="ko" data-page="../ko/pomodoro.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pomodoro.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/pomodoro.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pomodoro.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pomodoro.html">Español</option><option value="ru" lang="ru" data-page="../ru/pomodoro.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pomodoro.html">Français</option><option value="de" lang="de" data-page="../de/pomodoro.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -90,18 +90,33 @@
 </section>
 <section id="generate">
 <div class="tag">01　Generate</div>
-<h2>先定下专注时长</h2>
+<h2>为同一个计时器设计两种界面</h2>
 <div class="agent-prompt"><blockquote>帮我做一个浏览器里用的番茄钟。专注时间定为 25 分钟，休息先试试 5 分钟。做两个版本，Orbit 用圆环显示剩余时间，Bar 用进度条。重置时恢复完整的专注时长。</blockquote></div>
-<p>两个版本起初都这样运行。启动后切换到休息，再重置。专注时间定为 25 分钟，休息 5 分钟只是试用值，所以没写进规格。</p>
-<div class="pomo-clock" id="Prototype" data-minutes="25">
-<strong>Prototype</strong>
+<h3 id="timer-styles">如何显示剩余时间？</h3>
+<p>两个计时器都从 25 分钟开始倒计时，计时规则也相同。下面从各自的 <code>project.yml</code> 中摘出控制外观的 <a href="spec.html#styles"><code>styles</code></a>，对比两种显示方式。</p>
+<div class="pomo-clock pomo-preview" id="Prototype" data-minutes="25">
+<div class="pomo-pair">
+<div class="pomo-preview-card">
+<strong>Orbit</strong>
 <div class="pomo-dial"><span data-phase>专注</span><span role="timer">25:00</span></div>
+<div class="code"><div>outputs/001-orbit/project.yml</div><pre>styles:
+  - 用橙色圆环显示剩余时间。</pre></div>
+</div>
+<div class="pomo-preview-card pomo-bar">
+<strong>Bar</strong>
+<div class="pomo-dial"><span data-phase>专注</span><span role="timer">25:00</span></div>
+<div class="code"><div>outputs/002-bar/project.yml</div><pre>styles:
+  - 用绿色水平进度条显示剩余时间。</pre></div>
+</div>
+</div>
 <div class="pomo-buttons">
+<button data-preview>查看 10 分钟后的效果</button>
 <button data-toggle data-start="开始" data-pause="暂停">开始</button>
 <button data-reset>↺ 重置</button>
 </div>
 <button data-skip data-rest="休息" data-focus="专注">休息</button>
 </div>
+<p>10 分钟后，两边都剩 15 分钟。看看圆环和进度条是否都填满了 60%。切换到休息模式再重置，两边都会回到 25 分钟。休息 5 分钟的设置还在试用中，所以没有写进共用规格。</p>
 </section>
 <section id="evolve">
 <div class="tag">02　Capture · Evolve</div>
@@ -123,14 +138,14 @@ features:
 <div class="tag">03　Spec Diff</div>
 <h2>新对话如何了解之前的进展？</h2>
 <p>在同一个项目中开启新对话。请 AI 先检查两个版本，暂时别修改文件。</p>
-<div class="agent-prompt"><blockquote>把 Orbit 和 Bar 创建时的规格跟现在的规格比一下。实际试试两个版本重置后分别显示几分钟。先别改。</blockquote></div>
-<p>每个版本的 Snapshot 都保留了最初制作该计时器时采用的规格。我们先把两份 Snapshot 分别与根目录中的当前规格做了对比，再在两个应用里实际按下重置按钮。结果如下。</p>
+<div class="agent-prompt"><blockquote>把 Orbit 和 Bar 的规格与共同规格比较一下，也检查各自重置后显示几分钟。先别改动。</blockquote></div>
+<p>修改前，我们对照各版本和共同规格中的专注时长，实际重置了两个计时器。</p>
 <table class="pomo-diff">
-<thead><tr><th>Output</th><th>Snapshot</th><th>project.yml</th><th>重置结果</th></tr></thead>
-<tbody><tr><th>Orbit</th><td>25:00</td><td>50:00</td><td>50:00</td></tr>
+<thead><tr><th>Output</th><th>Output / project.yml</th><th>Root / project.yml</th><th>重置结果</th></tr></thead>
+<tbody><tr><th>Orbit</th><td>50:00</td><td>50:00</td><td>50:00</td></tr>
 <tr><th>Bar</th><td>25:00</td><td>50:00</td><td><b>25:00</b></td></tr></tbody>
 </table>
-<p>只看规格，两个版本似乎都得从 25 分钟改成 50 分钟。实际一试，Orbit 已经改好了，只有 Bar 还是 25 分钟。</p>
+<p>Orbit 的规格和应用都是 50 分钟，Bar 都是 25 分钟。与共同规则有差异并不意味着 Bar 有错误。</p>
 </section>
 <section id="scope" class="finish">
 <div class="tag">04　/　Evolve · 完成版</div>
@@ -148,7 +163,7 @@ features:
 </div>
 <button data-skip data-rest="休息" data-focus="专注">休息</button>
 </div>
-<div class="pomo-clock" id="Bar" data-minutes="25">
+<div class="pomo-clock pomo-bar" id="Bar" data-minutes="25">
 <strong>Bar</strong>
 <div class="pomo-dial"><span data-phase>专注</span><span role="timer">25:00</span></div>
 <div class="pomo-buttons">
@@ -160,11 +175,17 @@ features:
 </div>
 
 
+<div class="code"><div>outputs/002-bar/project.yml · Focus</div><pre id="bar-spec" aria-live="polite">rules:
+  - A new focus session lasts 25 minutes.
+  - Reset restores the full focus duration.
+examples:
+  - input: Reset
+    expected: "25:00"</pre></div>
 <dl class="recap">
 <div><dt>最初的请求</dt><dd>帮我做一个浏览器里用的番茄钟。专注时间定为 25 分钟，休息先试试 5 分钟。做两个版本，Orbit 用圆环显示剩余时间，Bar 用进度条。重置时恢复完整的专注时长。</dd></div>
-<div><dt>现在的效果</dt><dd><span id="timer-now" data-25="现在重置 Bar 就会立即从原来的 25 分钟开始倒计时。" data-50="现在重置 Bar 就会按当前规格立即从 50 分钟开始倒计时。">修改前，重置后 Orbit 显示 50 分钟，Bar 显示 25 分钟。</span> 两个版本创建时的规格都是 25 分钟，目前的共同规格是 50 分钟。</dd></div>
+<div><dt>现在的效果</dt><dd><span id="timer-now" data-25="现在重置 Bar 就会立即从原来的 25 分钟开始倒计时。" data-50="现在重置 Bar 就会按当前规格立即从 50 分钟开始倒计时。">修改前，重置后 Orbit 显示 50 分钟，Bar 显示 25 分钟。</span> Orbit 和共同规格仍为 50 分钟。</dd></div>
 </dl>
-<p class="takeaway">新对话里不必重述整个开发过程。对比最初和现在的规格，再实际运行两个应用，接下来只需决定这次要改什么。</p>
+<p class="takeaway">选择 Bar 的时长后，上方规格中的专注时长、重置规则和预期结果会一起更新。是否应用到其他版本可另行决定。</p>
 </section>
 </article>
 <!-- pager -->

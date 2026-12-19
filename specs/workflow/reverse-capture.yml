@@ -5,7 +5,7 @@ rules:
   - Inspect only the requested behavior and necessary dependencies for a targeted request. For close reproduction, review a broader inventory in groups and identify coverage gaps.
   - Compare available evidence from the app, source, tests and documentation with current decisions. Distinguish observed results from inferences and flag suspected defects.
   - Record only confirmed behavior in the current specification. Clarify consequential ambiguity without reopening explicit decisions or recording implementation details as requirements.
-  - Preserve unrelated behavior and files. Extraction alone never changes the implementation, creates an Output or edits a Snapshot.
+  - Preserve unrelated behavior and files. Extraction alone never changes the implementation, creates an Output or changes an unrelated specification.
 cases:
   - name: Adopt an existing app
     given: A timer has no specification and uses a five-minute break.

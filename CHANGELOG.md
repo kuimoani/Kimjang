@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased
+## v0.4 · 2026-12-19 (KST)
+
+Kimjang Skill and both kjlint implementations ship as 0.4.0 and support [Specification v0.3](SPEC.md).
+
+- **Resume work across sessions.** The first explicit development request adds one reminder to the project's agent instructions. Team guidance stays in place. Review-only requests leave files untouched.
+- **Track each Output independently.** Each Output's `project.yml` now describes its current requirements. The agent compares it with the shared specification before editing. To preserve an earlier state, branch or use version control. Existing projects are not bulk migrated.
+- **Compare visual alternatives.** Use optional [styles](SPEC.md#styles-and-visual-references) at project or feature scope. Point to a reference and describe which details matter. The agent checks the running app. Both linters validate and compare styles without changing maturity. Try the [Pomodoro Timer](https://kuimoani.github.io/Kimjang/en/pomodoro.html#timer-styles).
+- **Write in your working language.** New specifications follow the conversation unless the project specifies a language. Existing specifications retain their language. YAML keys stay in English.
+- **Review results in chat.** Task Reports separate changes, evidence and next steps. Decision Review groups choices that can wait and raises blockers before dependent work.
 
 ## v0.3 · 2026-12-18 (KST)
 

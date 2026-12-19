@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">Skip to content</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.3 · Changelog">v0.3</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="../en/outputs.html" selected>English</option><option value="ko" lang="ko" data-page="../ko/outputs.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/outputs.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/outputs.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/outputs.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/outputs.html">Español</option><option value="ru" lang="ru" data-page="../ru/outputs.html">Русский</option><option value="fr" lang="fr" data-page="../fr/outputs.html">Français</option><option value="de" lang="de" data-page="../de/outputs.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="../en/outputs.html" selected>English</option><option value="ko" lang="ko" data-page="../ko/outputs.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/outputs.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/outputs.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/outputs.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/outputs.html">Español</option><option value="ru" lang="ru" data-page="../ru/outputs.html">Русский</option><option value="fr" lang="fr" data-page="../fr/outputs.html">Français</option><option value="de" lang="de" data-page="../de/outputs.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -81,11 +81,22 @@
 <p>You need a countdown for a five-minute talk. It must stop at zero. Should it show just digits or a shrinking bar as well? Try both before deciding.</p>
 <p>Invoke the <a href="installation.html#skills">Kimjang Skill</a> and tell it where to put each version.</p>
 <div class="agent-prompt"><blockquote>Build two five-minute presentation timers for the browser. Start at 05:00 and stop at 00:00. Put A with digits only in outputs/001-digits/ and B with a bar below the digits showing time left in outputs/002-bar/. Make each open from app/index.html.</blockquote></div>
-<p>Each version keeps a Snapshot of the spec used for its first build. Its <code>project.yml</code> and any related <code>specs/</code> files record the requirements at that point and the technologies actually used. The runnable code lives in <code>app/</code>.</p>
+<p>The root holds rules both timers share. Each folder has its app in <code>app/</code> and its complete specification in <code>project.yml</code>. Compare just the display rules below.</p>
+<div class="pair">
+<div class="code"><div>001-digits/project.yml</div><pre>features:
+  - name: Display
+    rules:
+      - Show time left in digits.</pre></div>
+<div class="code"><div>002-bar/project.yml</div><pre>features:
+  - name: Display
+    rules:
+      - Show time left in digits.
+      - Add a bar below the digits.</pre></div>
+</div>
 <p>Open each <code>app/index.html</code> in a separate window. Both timers must run for the same duration. We haven’t decided whether the bar is essential.</p>
 </section>
 <section id="branches"><h2>Branch from the version you like</h2>
-<p>By default, the AI edits the selected version’s <code>app/</code> in place. It creates a new folder only when you ask to keep the original or compare alternatives.</p>
+<p>When you edit a version, its specification changes with it. Ask for a branch first if you want to keep the original.</p>
 <p>B’s bar is easy to glance at during a talk, but the digits are hard to read at a distance. Keep B and test larger digits and higher contrast separately.</p>
 <div class="agent-prompt"><blockquote>Make two more versions from outputs/002-bar/. Only enlarge the digits in 003-bar-large. Only darken the background in 004-bar-dark. Put both under outputs/ and keep 001 and 002.</blockquote></div>
 <p>Now we have four versions. We can also try something different from 001. Repeat this process and the folder can grow to dozens of builds.</p>
@@ -97,7 +108,7 @@
 <ul>
 <li><code>001-digits/</code><span><b>A</b> Show time left in digits.</span>
 <ul>
-<li class="file"><code>project.yml</code><span>Specification at creation · Snapshot</span></li>
+<li class="file"><code>project.yml</code><span>This version’s current specification</span></li>
 <li><code>app/</code><span>Runnable app and tests</span></li>
 </ul></li>
 <li><code>002-bar/</code><span><b>B</b> Add a bar below the digits.</span></li>
@@ -115,13 +126,13 @@
 <p>Suppose you want to continue from 003, keep the bar in future builds and keep experimenting with digit size.</p>
 <div class="agent-prompt"><blockquote>Work in outputs/003-bar-large/ now. Always show a bar under the digits for the time left. I’ll keep adjusting the digit size just in this version.</blockquote></div>
 <p>The AI records the bar requirement in the root <code>project.yml</code>. Version 003 already has a bar, so the AI resizes the digits without asking again.</p>
-<p>Before every edit or branch, the AI compares the original Snapshot with the current spec. Ask for larger digits in 001 and it resizes them, noting that it left the bar out. It asks first only if the impact on your request or the scope of a relevant change is unclear.</p>
+<p>Before editing, the agent compares the selected version with the shared specification. Enlarging the digits in 001 updates its app and display rule without adding a bar.</p>
 <a class="link" href="concepts.html#workflow">Evolve one version or Capture a shared rule →</a></section>
 <section id="stack">
 <h2>What if you want to try the same game in different engines?</h2>
 <p>Suppose you like the game rules but you’re still deciding which engine to use. Even if the shared spec lists Phaser, you can compare builds in other engines.</p>
 <div class="agent-prompt"><blockquote>Build the same game in Phaser, Godot and Unity. Use the same scoring rules and course in all three. Leave the shared spec alone while I compare them.</blockquote></div>
-<p>Each Snapshot lists the technologies used for that build under <code>stack</code>, including choices the AI made. Here are just the stack entries from the three specs.</p>
+<p>Each version lists the technologies it actually uses in <code>stack</code>. Here are those lists from the three specifications.</p>
 <div class="stack-builds">
 <div class="code"><div>001-phaser/project.yml</div><pre>stack:
   - Phaser
@@ -133,7 +144,7 @@
   - Unity
   - C#</pre></div>
 </div>
-<p>If you ask for wider gaps in the Godot version, the AI keeps Godot. A difference from Phaser in Spec Diff doesn’t trigger an engine migration. The original Snapshot stays intact.</p>
+<p>Widening the gaps between obstacles in the Godot version also updates its rule. The agent keeps Godot even if the shared specification lists Phaser.</p>
 <p>“Use Godot for new builds from now on” updates the shared <code>stack</code>. Choosing the feel of the controls in the Godot version leaves the shared engine unchanged.</p>
 <a class="link" href="guides.html#checkpoint">Capture Checkpoint →</a>
 </section>
