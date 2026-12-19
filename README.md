@@ -34,28 +34,37 @@ Use the [Kimjang Skill](skills/kimjang/SKILL.md) with Codex or Claude Code to bu
 
 ## Try it in your browser
 
-In the [**interactive Quickstart**](https://kuimoani.github.io/Kimjang/en/quickstart.html), two notepads show a meeting at **3 PM**. Change it to **4 PM** and reopen both without pressing Save. No installation required.
+The [**interactive Quickstart**](https://kuimoani.github.io/Kimjang/en/quickstart.html) lets you compare two designs and two ways to save a note. No installation required.
+
+1. **Choose a design.** Type in either notepad. Paper uses yellow lined paper. Night uses light text on a navy background. Both save only when you press Save.
+2. **Try a different behavior.** Keep your chosen design and compare manual save with autosave. Change the meeting from **3 PM** to **4 PM**, then reopen both notepads without pressing Save.
 
 | A · Manual save | B · Autosave |
 | --- | --- |
 | **3 PM** — You can discard accidental edits. | **4 PM** — You keep the latest change. |
 
-If you prefer B’s saving behavior, the agent can capture it in YAML. Future versions can change the layout while this rule and its test case stay the same.
+Suppose you choose **Night** and **autosave**. The Quickstart records those choices in the root `project.yml`. If you also want future builds to use the same web technologies, add `stack` as shown here.
 
 ```yaml
 project: Notepad
+stack: [HTML, CSS, JavaScript]
+styles:
+  - Use light text on plain navy paper.
 features:
-  - name: Autosave
+  - name: Save
     rules:
-      - Save each edit automatically.
+      - Reopening the notepad shows the saved note.
+      - Save automatically after each edit.
     cases:
-      - name: Reopen an edited note
-        given: The saved note says "Friday meeting at 3 PM".
-        when: I change it to "Friday meeting at 4 PM" and reopen the notepad without pressing Save.
-        then: The note says "Friday meeting at 4 PM".
+      - name: Reopen after changing the meeting time
+        given: “Friday meeting at 3 PM” is saved.
+        when: Change the text to “Friday meeting at 4 PM” and reopen without pressing Save.
+        then: The notepad shows “Friday meeting at 4 PM”.
 ```
 
-For visual work, describe the shared look or a feature's appearance in [styles](SPEC.md#styles-and-visual-references) or ordinary rules. Link only the material you need, such as a color sample in `references/`. The agent checks the running app and asks about subjective choices. [Compare a ring and a bar](https://kuimoani.github.io/Kimjang/en/pomodoro.html#timer-styles) driven by the same countdown, with the styling stored in each Output.
+[`stack`](SPEC.md#technology-stack) sets the default technologies, [`styles`](SPEC.md#styles-and-visual-references) describes the design, and `features` defines how the app behaves. You can switch back to Paper by changing just `styles`. The same autosave test still applies.
+
+Still comparing designs? Keep each design in its own Output’s `project.yml` until you choose one. [See how two timers share a countdown but display it differently.](https://kuimoani.github.io/Kimjang/en/pomodoro.html#timer-styles)
 
 ## Install the Skill
 
@@ -81,8 +90,8 @@ Open a new session in your project. Use the invocation for your agent.
 
 | Agent | Prompt |
 | --- | --- |
-| Codex | `$kimjang Build a browser notepad. Let me compare a Save button with autosave.` |
-| Claude Code | `/kimjang Build a browser notepad. Let me compare a Save button with autosave.` |
+| Codex | `$kimjang Build two browser notepads. Give Paper yellow lined paper and Night a navy background with light text. Both should save only when I press Save.` |
+| Claude Code | `/kimjang Build two browser notepads. Give Paper yellow lined paper and Night a navy background with light text. Both should save only when I press Save.` |
 
 We recommend GPT 6 Sol (low) or higher for Codex and Sonnet 5.5 (low) or higher for Claude Code. See the [installation guide](https://kuimoani.github.io/Kimjang/en/installation.html) for details.
 
@@ -94,7 +103,7 @@ Substantial tasks end with a [Task Report](skills/kimjang/SKILL.md#task-report) 
 
 | Step | What the agent does |
 | --- | --- |
-| **Generate** | Builds alternatives from the same requirements. The agent tries defaults in the app, leaves them out of YAML and asks about important open choices after you try the result. |
+| **Generate** | Builds alternatives from the same requirements. Each Output records its own design and actual stack. Only decisions you want to share go into the root specification. |
 | **Evolve** | “Add a save indicator to B” edits B in place. Ask to preserve B or compare alternatives to create a separate version. |
 | **[Selective Merge](https://kuimoani.github.io/Kimjang/en/guides.html#selective-merge)** | “Add B’s shortcuts to A” edits A. “Combine A’s layout and B’s shortcuts” creates a new Output and keeps both originals. Ask for a Merge Preview to see the plan without edits. |
 | **Capture** | Records confirmed requirements in the owning feature. “Always save as I type” becomes a rule for future builds. |
