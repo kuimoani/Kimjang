@@ -5,6 +5,7 @@ rules:
   - Keep an optional chronological list of meaningful completed changes in each project's own history. Use one location, inline or in a sibling history.yml. Omit dates, routine creation, plans and verification reports.
   - Track changes only in their destination. Preserve existing history without copying a donor's history. Review desc when behavior changes.
   - Compare alternatives without edits. Apply explicitly requested behavior to main through Selective Merge. Preserve other projects and unrelated decisions.
+  - After migration, report obsolete files and retained originals in Next with paths, reasons and recommended actions. Check dependencies and unique records before recommending removal. Require explicit permission for cleanup.
 tests:
   - name: Resume after a targeted edit
     input:
