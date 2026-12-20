@@ -29,7 +29,7 @@
 <body>
 <a href="#article" class="skip">Skip to content</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="../en/pixel.html" selected>English</option><option value="ko" lang="ko" data-page="../ko/pixel.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pixel.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pixel.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pixel.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pixel.html">Español</option><option value="ru" lang="ru" data-page="../ru/pixel.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pixel.html">Français</option><option value="de" lang="de" data-page="../de/pixel.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="../en/pixel.html" selected>English</option><option value="ko" lang="ko" data-page="../ko/pixel.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pixel.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pixel.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pixel.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pixel.html">Español</option><option value="ru" lang="ru" data-page="../ru/pixel.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pixel.html">Français</option><option value="de" lang="de" data-page="../de/pixel.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -43,7 +43,7 @@
 <a href="concepts.html#context">AI coding and specifications</a>
 <a href="concepts.html#iteration">Incremental development and feedback</a>
 <a href="concepts.html#markdown-and-yaml">Markdown and YAML</a>
-<a href="concepts.html#maturity">Maturity and verification</a>
+<a href="concepts.html#checks">Checking the spec and testing the app</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">All examples</a>
@@ -55,16 +55,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Managing versions in outputs/</a>
-<a href="guides.html#compare">Compare two UI designs</a>
+<a href="outputs.html">Main app and alternatives</a>
+<a href="guides.html#compare">Compare two designs and apply your choice</a>
 <a href="guides.html#existing">Adopt Kimjang in an existing project</a>
 <a href="guides.html#handoff">Continue in a new chat</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Structure of project.yml</a>
-<a href="spec.html#maturity">Maturity by feature</a>
+<a href="spec.html#structure">Projects and specifications</a>
+<a href="spec.html#requirements">Features, rules and tests</a>
 <a href="spec.html#yaml-fields">YAML field reference</a>
 <a href="spec.html#files">Split features into files</a>
+<a href="spec.html#history">Record change history</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -103,10 +104,11 @@
 <section><div class="tag">02　/　Evolve · Refine a version</div><h2>How much should one Undo reverse?</h2>
 <p>Both policies give the same result if you paint one cell. Hold the mouse button down and paint five cells in a single stroke to see the difference.</p>
 <div class="agent-prompt">
-<blockquote>Add Undo and Redo. Have A undo one cell and B undo one stroke. I want to compare them after drawing one blue line across five red cells.</blockquote>
+<blockquote>Keep the main app intact and build two alternatives with Undo and Redo. A undoes one cell at a time, B one stroke. Draw a blue line across five red cells in one stroke and press Undo in each.</blockquote>
 </div>
-<p>For now, <code>History</code> just says we need Undo and Redo. We’ll decide on the unit of change after trying both versions.</p>
-<div class="code"><div>project.yml · Initial specification<button data-copy>Copy</button></div><pre id="base">project: Pixel Paint
+<p>The editor feature <code>History</code> describes Undo and Redo. The YAML field <code>history</code> records changes to the project itself.</p>
+<div class="code"><div>project.yml · Initial specification<button data-copy>Copy</button></div><pre id="base">kimjang: "0.5"
+project: Pixel Paint
 desc: Draw a small icon on a 12 by 12 grid in a browser.
 features:
   - name: Drawing
@@ -126,10 +128,10 @@ features:
 <p>Only the last cell turns red in A. All five turn red in B. Now paint another cell right after Undo. Neither version lets you redo the earlier edit.</p></section>
 <section><div class="tag">03　/　Capture · Update the specification</div><h2>Why can’t we test Undo with just the finished picture?</h2>
 <p>A single stroke across five cells looks the same as five separate clicks. Undoing one stroke restores five cells in the first case and one in the second. A stroke runs from pressing the mouse button to releasing it.</p>
-<p>Choose a unit below to see how a case groups the <strong>starting state, editing sequence and expected result</strong> in the specification.</p>
+<p>Choose what one Undo should reverse in the main app. The prompt, editing steps and expected result update together.</p>
 <div class="actions"><button class="capture" data-pick="cell">A · One cell</button><button class="capture" data-pick="stroke">B · One stroke</button><button class="clear" data-pick="">Decide later</button></div>
 <div class="agent-prompt"><blockquote id="decision-request"></blockquote></div>
-<div class="code"><div>project.yml · Edit history<button data-copy>Copy</button></div><pre id="updated"></pre></div>
+<div class="code"><div>project.yml · Undo in the main app<button data-copy>Copy</button></div><pre id="updated"></pre></div>
 <h3>Start with the same picture and change the sequence</h3>
 <p>The first test counts red cells restored by Undo. The next two compare Redo immediately after Undo with Redo after a new edit.</p>
 <div class="checklist" id="checks" aria-live="polite"></div>
@@ -138,7 +140,7 @@ features:
 
 <section id="repair">
 <div class="tag">04　/　Lint · Test · Repair</div>
-<h2>A valid spec can still have a broken implementation</h2><p>A Level tells you how precisely a feature is specified. Pick a unit above and History reaches Level 2 with a rule and a complete case. Even when kjlint passes, you still need to run the implementation against that case.</p>
+<h2>A valid spec can still have a broken implementation</h2><p>The same stroke can undo different numbers of cells. Choosing a unit adds a rule and a test to <code>History</code>. Count how many cells actually revert.</p><p>Normally you test the main implementation against its rules. Here we use a copy with deliberately different behavior so you can see a failure and a fix.</p>
 <div class="agent-prompt"><blockquote>Test a copy of the version that uses the opposite Undo unit. Confirm the failure, fix only the copy and rerun the same test.</blockquote></div>
 <div class="diagnosis">
 <div class="actions"><button class="button" id="repair-run">Fix the copy and retest</button><button class="clear" id="repair-reset">Reproduce failure</button></div>
@@ -159,7 +161,7 @@ features:
 
 <dl class="recap">
 <div><dt>First request</dt><dd>Make a 12×12 pixel editor for drawing icons with the mouse in a browser. Let me choose a color, draw lines and erase them. Include a strawberry I can paint over.</dd></div>
-<div><dt>What changed</dt><dd><span id="paint-now" data-a="Paint five cells in one stroke and Undo restores only the last cell’s original color." data-b="Paint five cells in one stroke and Undo restores the original colors of all five." data-later="The choice is still open. Keep using this setting for now. Only shared requirements are in the spec."></span></dd></div>
+<div><dt>What changed</dt><dd><span id="paint-now" data-a="Paint five cells in one stroke and Undo restores only the last cell’s original color." data-b="Paint five cells in one stroke and Undo restores the original colors of all five." data-later="Decision deferred. You can keep trying these settings. They haven’t been added to the main specification."></span></dd></div>
 </dl>
 <p class="takeaway">The image preserves the finished icon. Recording the editing steps and expected colors in the spec lets you check that a new Undo implementation still works the same way.</p>
 </section>

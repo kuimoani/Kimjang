@@ -4,19 +4,18 @@
   // These are the fields in the tutorial previews. Example data such as
   // "items" and "gates" belongs to the individual app, not the spec format.
   const fields = {
+    stack: '구현에 쓰는 기술',
+    history: '이 프로젝트에 적용한 주요 변경 사항',
+    kimjang: '이 파일에 적용할 명세 버전',
     project: '프로젝트 이름',
     desc: '프로젝트나 기능의 목적',
     styles: '색상이나 모양 등 화면 디자인',
     features: '구현할 기능 목록',
-    name: '기능이나 사례의 이름',
+    name: '기능, 규칙 또는 테스트 이름',
     rules: '구현에서 지켜야 할 동작과 제약',
-    examples: '입력과 기대 결과를 짝지은 예시',
+    tests: '다시 확인할 입력과 기대 결과',
     input: '테스트에 사용할 입력값',
     expected: '그 입력에서 기대하는 결과',
-    cases: '동작을 검증할 시나리오',
-    given: '시작할 때의 상태나 조건',
-    when: '사용자의 행동이나 발생한 사건',
-    then: '그 뒤에 확인할 결과'
   };
 
   function annotate(pre) {
@@ -42,7 +41,7 @@
         const entry = document.createElement('div');
         const term = document.createElement('dt');
         const link = document.createElement('a');
-        link.href = key === 'styles' ? 'spec.html#styles' : 'spec.html#yaml-fields';
+        link.href = 'spec.html#' + (['stack','styles','history'].includes(key) ? key : 'yaml-fields');
         link.textContent = key;
         term.append(link);
         const definition = document.createElement('dd');

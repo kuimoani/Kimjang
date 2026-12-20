@@ -6,16 +6,19 @@ rules:
   - Resolve inline children first and files in filename order. Report the source file and location for each feature. Read relevant parents without inferring rule inheritance.
   - Reject missing parent files, links in the feature tree and duplicate sibling names. Recommend a different name or parent for a duplicate. Allow repeated names under different parents.
   - Reject file references in the current specification. Support old linked snapshots only on the baseline side of --compare. Never rewrite a legacy linked baseline during comparison.
-cases:
+tests:
   - name: Start small
-    given: Only project.yml contains features. Other directories hold unrelated YAML and snapshots.
-    when: The agent reads the current requirements.
-    then: Only project.yml supplies the specification.
+    input:
+      state: Only project.yml contains features. Other directories hold unrelated YAML and snapshots.
+      action: The agent reads the current requirements.
+    expected: Only project.yml supplies the specification.
   - name: Discover nested features
-    given: features/trading.yml defines Trading and features/trading/buy.yml defines Buy.
-    when: The agent selects Trading/Buy.
-    then: Resolve Buy under Trading without a link. Removing trading.yml reports an orphan directory.
+    input:
+      state: features/trading.yml defines Trading and features/trading/buy.yml defines Buy.
+      action: The agent selects Trading/Buy.
+    expected: Resolve Buy under Trading without a link. Removing trading.yml reports an orphan directory.
   - name: Prevent an ambiguous merge
-    given: An inline feature and a discovered file both define Search under the same parent.
-    when: The user checks the specification.
-    then: Report a duplicate name and ask the author to rename or relocate the feature. Never silently combine the two.
+    input:
+      state: An inline feature and a discovered file both define Search under the same parent.
+      action: The user checks the specification.
+    expected: Report a duplicate name and ask the author to rename or relocate the feature. Never silently combine the two.

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
-<title>在 outputs/ 中管理版本 · Kimjang</title>
-<meta name="description" content="构建多个计时器，将它们保存在 outputs/ 目录下，并可以从任何版本继续运行。">
+<title>主版本与对比版本 · Kimjang</title>
+<meta name="description" content="在主版本上继续开发，需要时再做备选方案，把喜欢的部分合并回来。">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">跳到正文</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/outputs.html">English</option><option value="ko" lang="ko" data-page="../ko/outputs.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/outputs.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/outputs.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/outputs.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/outputs.html">Español</option><option value="ru" lang="ru" data-page="../ru/outputs.html">Русский</option><option value="fr" lang="fr" data-page="../fr/outputs.html">Français</option><option value="de" lang="de" data-page="../de/outputs.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/outputs.html">English</option><option value="ko" lang="ko" data-page="../ko/outputs.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/outputs.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/outputs.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/outputs.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/outputs.html">Español</option><option value="ru" lang="ru" data-page="../ru/outputs.html">Русский</option><option value="fr" lang="fr" data-page="../fr/outputs.html">Français</option><option value="de" lang="de" data-page="../de/outputs.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="concepts.html#context">AI 编程与规范的作用</a>
 <a href="concepts.html#iteration">增量开发与反馈</a>
 <a href="concepts.html#markdown-and-yaml">Markdown 与 YAML</a>
-<a href="concepts.html#maturity">规范成熟度与实现验证</a>
+<a href="concepts.html#checks">规范检查与实现验证</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">全部示例</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">幼苗生存战</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html" aria-current="page">在 outputs/ 中管理版本</a>
-<a href="guides.html#compare">比较 AI 做的两个界面</a>
+<a href="outputs.html" aria-current="page">主版本与对比版本</a>
+<a href="guides.html#compare">对比两个界面，选取所需部分</a>
 <a href="guides.html#existing">在现有项目中使用 Kimjang</a>
 <a href="guides.html#handoff">在新对话中继续开发</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">project.yml 的结构</a>
-<a href="spec.html#maturity">各功能的规范成熟度</a>
+<a href="spec.html#structure">项目与规范文件</a>
+<a href="spec.html#requirements">功能、规则和测试</a>
 <a href="spec.html#yaml-fields">YAML 字段说明</a>
 <a href="spec.html#files">按功能拆分文件</a>
+<a href="spec.html#history">记录变更历史</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -75,78 +76,88 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="focus essay">
-<div class="intro"><h1>在 outputs/ 中管理版本</h1>
-<p>如果您的代理每次都覆盖应用程序，那么就很难再次使用您昨天喜欢的行为了。请分享一个<code>project.yml</code>文件，并将每个构建结果分别存储在<code>outputs/</code>目录下。这样，您就可以同时运行多个构建，或者从较早的构建开始重新运行。</p></div>
-<section><h2>构建两个版本的计时器</h2>
-<p>对于五分钟的演讲来说，需要一个倒计时功能。倒计时必须停在零位上。是否应该只显示数字，或者显示一个不断缩小的条状指示器呢？在做出决定之前，请先尝试这两种方式。</p>
-<p>调用 <a href="installation.html#skills">Kimjang Skill</a>，指定每个版本的保存位置。</p>
-<div class="agent-prompt"><blockquote>做两个浏览器演示计时器，从 05:00 倒数到 00:00 就停止。A 只显示数字，放在 outputs/001-digits/。B 在数字下加剩余时间条，放在 outputs/002-bar/。都能通过 app/index.html 打开。</blockquote></div>
-<p>根目录记录两个计时器的共同规则。各版本的目录中，<code>app/</code> 旁边的 <code>project.yml</code> 保存该版本的完整规格。下面只比较显示规则。</p>
+<div class="intro"><h1>主版本与对比版本</h1>
+<p>告诉 AI“把字放大一点”，它会改哪个目录？没指定目标时，一律改主版本。上次打开的是哪个版本、最新建的是哪个目录都不影响。</p></div>
+<section id="main-project">
+<h2>从一个应用开始</h2>
+<p>我们在做一个演讲计时器，从 5 分钟开始用数字显示剩余时间。如果这样就够了，今后也只需维护这两个文件。</p>
 <div class="pair">
-<div class="code"><div>001-digits/project.yml</div><pre>features:
-  - name: Display
+<div class="code"><div>timer/</div><pre>├── project.yml
+└── app/
+    └── index.html</pre></div>
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Timer
+features:
+  - name: Countdown
     rules:
-      - 以数字形式显示剩余时间。</pre></div>
-<div class="code"><div>002-bar/project.yml</div><pre>features:
-  - name: Display
-    rules:
-      - 以数字形式显示剩余时间。
-      - 在数字下方添加一个条形图。</pre></div>
+      - 启动后显示从 5 分钟到 0 秒的剩余时间。</pre></div>
+</div><p><code>project.yml</code> 记录主版本的需求，<code>app/</code> 是初次实现的默认位置。已有项目继续使用团队原有的 <code>src/</code> 等目录结构。</p>
+</section>
+<section id="branches">
+<h2>需要比较时再做备选方案</h2>
+<p>希望演讲者瞥一眼就知道还剩多久。是把进度条放在数字下面，还是用圆环围住数字？两种都做出来比较一下。</p>
+<div class="agent-prompt"><blockquote>保留现在的计时器，另做两个方案。一个在数字下方加进度条，另一个在数字周围画圆环。两者都按剩余时间的比例缩短。</blockquote></div>
+<div class="branch-showcase">
+<div class="branch-tiles">
+<div><small>主版本 · app/</small><b>03:00</b><span>仅数字</span></div>
+<div><small>001-bar</small><b>03:00</b><i></i><span>数字和进度条</span></div>
+<div><small>002-ring</small><b>03:00</b><span>数字和圆环</span></div>
 </div>
-<p>请分别在不同的窗口中打开每个<code>app/index.html</code>文件。这两个计时器必须运行相同的时长。我们还没有决定这个条形的东西是否真的很重要。</p>
+<div class="branch-foot">开始 2 分钟后 · 剩余 3 分钟（60%）</div></div>
+<div class="code"><div>timer/</div><pre>├── project.yml
+├── app/index.html
+└── <b>outputs/</b>
+    ├── 001-bar/
+    │   ├── project.yml
+    │   └── app/index.html
+    └── 002-ring/
+        ├── project.yml
+        └── app/index.html</pre></div>
+<p>这样单独做出的实现叫作 <b>Output</b>。每个目录都包含运行所需的文件，以及记录该版本需求的 <code>project.yml</code>。主版本的规范变化时，备选版本不会自动跟着变。</p>
+<p>要求另做一个更大进度条的界面来比较时，会在同一级增加 <code>outputs/003-large-bar/</code> 这样的目录。只要求改变现有进度条的大小时，就在 <code>001-bar</code> 内修改。</p>
 </section>
-<section id="branches"><h2>从喜欢的版本继续开发</h2>
-<p>修改某个版本时，它的规格也会随之更新。要保留原版，请先让智能体创建分支。</p>
-<p>在演讲过程中，B的条形图虽然容易一目了然，但数字在远处很难阅读。因此，建议分别使用更大的数字和更高的对比度来展示B的条形图。</p>
-<div class="agent-prompt"><blockquote>从 outputs/002-bar/ 派生两个新版本。003-bar-large 只放大数字，004-bar-dark 只调暗背景。都放在 outputs/ 下，保留 001 和 002。</blockquote></div>
-<p>现在，我们有了四个版本。我们还可以尝试使用与 001 不同的版本。重复这个过程，那么这个文件夹中的构建版本数量就可以达到几十个。</p>
-<figure class="output-tree">
-<figcaption><strong>timer/</strong><span>示例演示计时工作区</span></figcaption>
-<ul>
-<li class="file"><code>project.yml</code><span>已确认的需求</span></li>
-<li class="directory"><code>outputs/</code><span>每个文件夹中都包含一个独立的计时器。</span>
-<ul>
-<li><code>001-digits/</code><span><b>A</b> 以数字形式显示剩余时间。</span>
-<ul>
-<li class="file"><code>project.yml</code><span>该版本的当前规格</span></li>
-<li><code>app/</code><span>可运行的应用和测试</span></li>
-</ul></li>
-<li><code>002-bar/</code><span><b>B</b> 在数字下方添加一个条形图。</span></li>
-<li><code>003-bar-large/</code><span><b>源自 002</b> 仅放大数字。</span></li>
-<li><code>004-bar-dark/</code><span><b>源自 002</b> 仅将背景颜色调暗即可。</span></li>
-<li><code>005-digits-keys/</code><span><b>源自 001</b> 添加键盘快捷键。</span></li>
-<li><code>006-digits-bell/</code><span><b>源自 001</b> 添加倒计时结束的提示音</span></li>
-<li class="omitted"><code>⋮</code><span>007到039的内容被省略了。</span></li>
-<li><code>040-bar-keys/</code><span><b>源自 003</b> 保留大号数字，添加快捷键</span></li>
-</ul></li></ul>
-</figure>
-<p>这里用 <code>sequence-display-change</code> 命名文件夹。最后创建的 <code>040-bar-keys</code> 是从 <code>003-bar-large</code> 派生的。<strong>命名方式和版本数量可以按项目需要决定。</strong></p>
+<section id="workflow"><h2>不同的请求会改到哪里？</h2><p>以下请求都是从已有上述三个计时器的状态出发，各自独立执行。</p>
+<table class="reference-grid scope-grid"><thead><tr><th>发给 AI 的请求</th><th>操作结果</th></tr></thead><tbody>
+<tr><td>“把数字放大。”</td><td>只放大主版本的数字。</td></tr>
+<tr><td>“只放大 001-bar 里的数字。”</td><td>只改进度条版本。</td></tr>
+<tr><td>“比较一下两个版本。我喜欢圆环。”</td><td>只说明差异，不改文件。</td></tr>
+<tr><td>“再做三个版本，只改圆环颜色。”</td><td>保留原有目录，新增三个备选版本。</td></tr>
+<tr><td>“采用进度条版本的显示方式。”</td><td>给主版本加上进度条。两个备选版本不变。</td></tr>
+</tbody></table>
+<p>这些请求都不会改变下次工作的默认位置。想在同一个备选版本里继续试验，就告诉 AI 目录名。</p>
 </section>
-<section><h2>在选择了版本之后，还需要填写哪些内容呢？</h2>
-<p>假设您希望从 003 开始继续下去，让这个条状元素在未来版本中仍然保留下来，同时继续尝试不同的数字大小设置。</p>
-<div class="agent-prompt"><blockquote>接着开发 outputs/003-bar-large/。以后都要在数字下显示剩余时间条。字号只在这个版本里继续调整。</blockquote></div>
-<p>AI 将显示进度条的规则写入根目录的 <code>project.yml</code>。003 已有进度条，所以 AI 直接调整数字大小，无需再次询问。</p>
-<p>修改前，智能体会比较所选版本的规格和共同规格。如果只要求放大 001 的数字，它只会更新该版本的应用和显示规则，不会添加进度条。</p>
-<a class="link" href="concepts.html#workflow">发展一个版本，或捕获一个共享的规则 →</a></section>
-<section id="stack">
-<h2>想用不同的技术做同一款游戏，怎么办？</h2>
-<p>假设你对游戏规则很满意，但还没想好接下来用哪个引擎开发。即使共用规格里写的是 Phaser，也可以用其他引擎做几个版本，放在一起比较。</p>
-<div class="agent-prompt"><blockquote>用 Phaser、Godot 和 Unity 各做一个版本，计分规则和路线都要一样。这次只想比较一下，别改共用规格。</blockquote></div>
+<section id="merge"><h2>只把需要的部分合并到主版本</h2>
+<div class="agent-prompt"><blockquote>主版本只引入 001-bar 的进度条显示方式。演讲时长和数字大小保持不变。</blockquote></div>
+<p>这样从备选版本中挑出需要的部分合并进来，叫作 <b>Selective Merge</b>。AI 给主应用加上进度条，再验证是否从 5 分钟开始、2 分钟后进度条还剩 60%。</p>
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Timer
+styles:
+  - 在数字下方用进度条表示剩余时间的比例。
+features:
+  - name: Countdown
+    rules:
+      - 启动后显示从 5 分钟到 0 秒的剩余时间。
+history:
+  - 添加进度条，方便演讲者估计剩余时间。</pre></div>
+<p><code>styles</code> 写的是今后要保留的显示方式，<code>history</code> 简要记录已完成的工作。不会把进度条版本过去的工作记录也复制过来。<a href="spec.html#history">如何管理变更记录 →</a></p>
+</section>
+<section id="stack"><h2>想用不同的技术做同一款游戏，怎么办？</h2>
+<p>实现所用的技术也可以比较。比如，拿不准要不要把浏览器游戏迁移到其他引擎时，先在相同条件下比较手感。</p><div class="agent-prompt"><blockquote>保留原游戏，用 Phaser、Godot、Unity 各做一版原型。计分规则和操作方式保持一致。</blockquote></div>
 <p>每个版本的 <code>stack</code> 记录实际使用的技术。以下是三个版本的技术列表。</p>
-<div class="stack-builds">
-<div class="code"><div>001-phaser/project.yml</div><pre>stack:
-  - Phaser
-  - TypeScript</pre></div>
-<div class="code"><div>002-godot/project.yml</div><pre>stack:
-  - Godot
-  - GDScript</pre></div>
-<div class="code"><div>003-unity/project.yml</div><pre>stack:
-  - Unity
-  - C#</pre></div>
-</div>
-<p>加大 Godot 版的障碍物间距时，该版本的规则也会更新。即使共同规格写着 Phaser，也不会更换引擎。</p>
-<p>如果你决定“以后新版本也用 Godot”，AI 就会更新共用规格里的 <code>stack</code>。如果你只选中了 Godot 版的操作手感，AI 就不会改动共用规格里的引擎选择。</p>
-<a class="link" href="guides.html#checkpoint">Capture Checkpoint →</a>
+<div class="engine-list"><div class="code"><div>001-phaser/project.yml</div><pre>kimjang: "0.5"
+project: Game
+stack:
+  - Phaser</pre></div>
+<div class="code"><div>002-godot/project.yml</div><pre>kimjang: "0.5"
+project: Game
+stack:
+  - Godot</pre></div>
+<div class="code"><div>003-unity/project.yml</div><pre>kimjang: "0.5"
+project: Game
+stack:
+  - Unity</pre></div></div>
+<p>每个备选版本的 <code>stack</code> 记录实际使用的技术。喜欢 Godot 版的跳跃手感，不一定要换引擎。只说“把跳跃用到主版本上”，AI 就会用现有技术实现该行为。要换引擎，先评估迁移范围和影响。</p>
+<a class="link" href="guides.html#checkpoint">AI 何时会确认要保留哪些部分 →</a>
 </section>
 </article>
 <!-- pager -->

@@ -1,13 +1,13 @@
+kimjang: "0.5"
 project: Kimjang
 desc: An open-source ecosystem where people and AI develop software together by trying different implementations of a shared specification.
 
 rules:
   - The current YAML is the single source of truth for agreed requirements. Each output preserves its own implementation details.
-  - Preserve agreed behavior across changes of implementation, programming language or AI model. Check replacements against the same agreed cases and examples.
+  - Preserve agreed behavior across changes of implementation, programming language or AI model. Check replacements against the same agreed tests.
   - Respect the user's goals, rules and constraints. Let the agent choose unspecified details.
   - Keep shared YAML limited to agreed behavior and technology choices. Maintain each Output's own current requirements and actual stack separately.
-  - People can build, use and stop at a satisfactory implementation at any maturity level.
-  - Write maturity labels in full as Level 0, Level 1 and Level 2 in human-readable messages, documentation and interfaces. Keep the JSON level numeric.
+  - Build as soon as useful. No score or minimum number of rules or tests is required.
   - Default new specifications to the user's language. Respect explicit language instructions and preserve existing specifications' language. Keep YAML keys in English. Kimjang's public repository, examples and tool messages default to English.
   - Before Kimjang 1.0, prefer a better design even when it breaks compatibility with an earlier 0.x release.
 
@@ -15,36 +15,31 @@ features:
   - name: kjlint
     desc: Help people and agents identify the next useful improvement.
     rules:
-      - Infer maturity per feature without requiring a declared level.
-      - Use Level 0 for no rules, Level 1 for rules without a complete case or example, and Level 2 for rules with at least one complete case or example.
-      - A valid specification can pass without a target at any level. An unmet target fails that check and leaves implementation available.
-      - Report specification maturity separately from implementation test results. A passing lint check cannot establish correctness or user acceptance.
-      - For an unmet target, report the location, missing condition and suggested fix.
-      - Award a level only when its checks pass.
+      - Report named features and counts of their rules and tests. Include nested rules and their tests, but count child features separately.
+      - Include project rules and their tests in the overall summary. When filtering by feature, summarize only the selected row.
+      - Validate structure without scores or targets. Counts do not establish correctness or test coverage.
       - Validate YAML and JSON Schema and provide human-readable diagnostics and a JSON report.
-      - Provide independent Python and Node.js implementations with the same maturity rules.
+      - Provide independent Python and Node.js implementations with the same validation rules.
       - Both CLIs discover features/ or a legacy specs/ tree beside project.yml. Reject a project with both directories.
-      - Validate optional history as a nonempty list of nonblank strings inline or as the only field in history.yml. Reject mixed locations. Exclude history from maturity and Spec Diff for both projects.
-      - List the entry and all discovered feature files in JSON. Compare resolved specifications with --compare. Match siblings by name independent of file layout and feature order. Keep order significant for rules, cases, examples and input data.
-      - With --advice, flag repeated rule text and conflicting results for identical example inputs within a feature. Advice and differences alone never change the exit code.
-      - Color maturity labels, diagnostics and pass or fail results in the terminal and in the Tools page examples. Preserve plain JSON output.
-    cases:
-      - name: A feature with only a name
-        given: A named feature has no rules or cases.
-        when: Run the linter without a target.
-        then: Validation succeeds and reports Level 0.
-      - name: A case in progress
-        given: A feature has one rule and one case with no expected result.
-        when: Run the linter with the case target.
-        then: Report Level 1 and explain that a complete case is needed.
-      - name: Features at different levels
-        given: Search has a rule and a complete example. Sort has only a name.
-        when: Check the document without a target.
-        then: Pass with Search at Level 2 and Sort at Level 0.
+      - Validate optional history as a nonempty list of nonblank strings inline or as the only field in history.yml. Reject mixed locations. Exclude history from counts and Spec Diff for both projects.
+      - List the entry and all discovered feature files in JSON. Compare resolved specifications with --compare. Match siblings by name independent of file layout and feature order. Keep order significant for rules, tests and input data.
+      - With --advice, flag repeated rule text and conflicting results for identical test inputs within a feature or rule. Advice and differences alone never change the exit code.
+      - Color feature names, diagnostics and pass or fail results in the terminal and in the Tools page examples. Preserve plain JSON output.
+    tests:
+      - name: String shorthand
+        input: Compare a feature and rule written as strings with the same name-only objects.
+        expected: Validation succeeds, with identical counts and no differences.
+      - name: Missing expected result
+        input: Validate a named test with only an input.
+        expected: Report the missing expected field at the test location.
+      - name: No tests
+        input: Validate a single named feature with no rules or tests.
+        expected: Report one feature, zero rules and zero tests without a warning.
       - name: Move a rule to a detail file
-        given: A snapshot has an inline rule and the current project stores the same feature in features/ with a different history.
-        when: Compare the snapshot with the project, then change the rule in the feature file and compare again.
-        then: Report no changes first, then show the old and new rule. An unreadable baseline must never produce an empty diff.
+        input:
+          state: A snapshot has an inline rule and the current project stores the same feature in features/ with a different history.
+          action: Compare the snapshot with the project, then change the rule in the feature file and compare again.
+        expected: Report no changes first, then show the old and new rule. An unreadable baseline must never produce an empty diff.
 
   - name: Agent workflow
     desc: Preserve agreed behavior across different models.
@@ -57,36 +52,40 @@ features:
       - Delegate verification to one independent subagent when supported and allowed. If delegation is unavailable or incomplete, run the remaining checks in the current agent.
       - Use reversible defaults for an initial trial. Ask before changing an established workflow when the user has not resolved the trade-off.
       - After users try the result, ask only about consequential choices that remain open for future versions. Respect explicit deferrals. Apply the Capture rules regardless of lint status.
-    cases:
+    tests:
       - name: Choosing how to display completed tasks
-        given: Users currently find completed tasks in their original positions. The specification passes lint and does not specify ordering.
-        when: The agent proposes moving completed items to the bottom.
-        then: Ask about ordering before changing it. After the user tries it, confirm which behavior belongs in the shared rules.
+        input:
+          state: Users currently find completed tasks in their original positions. The specification passes lint and does not specify ordering.
+          action: The agent proposes moving completed items to the bottom.
+        expected: Ask about ordering before changing it. After the user tries it, confirm which behavior belongs in the shared rules.
     features:
       - name: Implementation verification
         desc: Verify each requested output after Generate, Evolve or Selective Merge and on explicit verification requests.
         rules:
-          - Check every applicable Rule, Case and Example for each version against the current YAML. Keep separate evidence for distinct behaviors.
+          - Check every applicable rule and test for each version against the current YAML. Keep separate evidence for distinct behaviors.
           - Run automated tests against the actual implementation. Use the specified inputs and expected outcomes, including boundary cases. Verify observable effects directly.
-          - Review both sides of confirmed limits even at Level 2. During development, capture missing high-value Cases or Examples without duplicating equivalent checks. During verification alone, report gaps without edits. No extra cases are required for maturity.
+          - Review both sides of confirmed limits regardless of existing tests. During development, capture missing high-value tests without duplicating equivalent checks. During verification alone, report gaps without edits.
           - Report expected and observed results with evidence per item. PASS requires a successful check, FAIL an observed mismatch, and NOT TESTED an explanation of what could not be checked.
           - Keep features with no agreed criteria separate from missed tests. A lint pass does not waive any check.
           - Report the output path, test method, input or action, expected and observed results in the conversation. Do not generate a verification file or reuse evidence from a different build.
           - During implementation, fix confirmed violations in scope and rerun failed and related tests. Preserve the agreed behavior. Ask only about new decisions.
           - For verification alone, leave the implementation and specification unchanged.
-        cases:
+        tests:
           - name: Independent checks
-            given: A player must show the selected item and play its sound.
-            when: The title is correct but the environment cannot observe audio.
-            then: Report PASS for the title and NOT TESTED for sound with the reason. A confirmed lack of playback is a failure.
+            input:
+              state: A player must show the selected item and play its sound.
+              action: The title is correct but the environment cannot observe audio.
+            expected: Report PASS for the title and NOT TESTED for sound with the reason. A confirmed lack of playback is a failure.
           - name: Repair during implementation
-            given: The specification requires the original order of search results.
-            when: A test of a new build shows the right matches in the wrong order.
-            then: Fix the ordering and rerun the matching and ordering checks against the same requirements.
+            input:
+              state: The specification requires the original order of search results.
+              action: A test of a new build shows the right matches in the wrong order.
+            expected: Fix the ordering and rerun the matching and ordering checks against the same requirements.
           - name: Verify an existing output
-            given: The user requests a verification report only.
-            when: A case fails in one of two versions.
-            then: Report the mismatch for that version. Leave both implementations and the specification intact.
+            input:
+              state: The user requests a verification report only.
+              action: A case fails in one of two versions.
+            expected: Report the mismatch for that version. Leave both implementations and the specification intact.
       - name: Claude Code Skill
         rules:
           - Support Generate, Evolve and Capture with kjlint.
@@ -98,11 +97,12 @@ features:
           - Package the same Skill and bundled kjlint for direct installation and as Codex and Claude Code plugins. Generate the plugin archives without installing or publishing them.
           - Check for a compatible kjlint runtime on first use. Prefer the bundled CLI with Node.js 20 or later. Support Python 3.10 or later with the packaged requirements.
           - If neither runtime is ready, explain how to enable linting. Do not install dependencies automatically or block prototyping.
-        cases:
+        tests:
           - name: Missing runtime
-            given: Neither a compatible Node.js nor a configured Python environment is available.
-            when: A user asks the agent to check project.yml.
-            then: Explain the setup options and report the check as NOT TESTED.
+            input:
+              state: Neither a compatible Node.js nor a configured Python environment is available.
+              action: A user asks the agent to check project.yml.
+            expected: Explain the setup options and report the check as NOT TESTED.
 
   - name: Tool ecosystem
     desc: Anyone can build tools around the published YAML structure and improve them independently.

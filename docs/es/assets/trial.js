@@ -92,13 +92,13 @@ function choose(key){
   document.querySelectorAll('[data-rule]').forEach(b=>b.setAttribute('aria-pressed',String(key===b.dataset.rule)));
   const selected=decisions[key];
   el('decision-request').textContent=key==='A'
-    ? 'Se deben mantener las tareas completadas en su estado actual, para que pueda encontrarlas nuevamente en cualquier momento. Decidiré el tamaño del texto más adelante.'
+    ? 'En la versión principal, deja cada tarea terminada en su sitio. Mantén el tamaño de la letra.'
     : key==='B'
-      ? 'Mueva las tareas completadas debajo de las tareas inacabadas, para que pueda comenzar la siguiente tarea de inmediato. Decidiré el tamaño del texto más adelante.'
+      ? 'Aplica a la versión principal solo la opción de B de mover al final las tareas terminadas. Conserva el tamaño de la letra.'
       : 'Seguiré probando ambas versiones. No agregue ninguna regla de ordenamiento por ahora.';
   const base=el('base').textContent.trimEnd();
-  el('stage').textContent=selected?'Se han añadido reglas y ejemplos.':'Sin decidir';
-  el('chosen').textContent=base+(selected?'\n    rules:\n      - '+selected.rule+'\n    examples:\n      - input:\n          items: ['+tasks.join(', ')+']\n          done: ['+tasks[0]+']\n        expected: ['+selected.expected.join(', ')+']':'');
+  el('stage').textContent=selected?'Se añadieron una regla y una prueba.':'Sin decidir';
+  el('chosen').textContent=selected?base.replace('  - Completed task order','  - name: Completed task order')+'\n    rules:\n      - '+selected.rule+'\n    tests:\n      - name: Complete the first task\n        input:\n          items: ['+tasks.join(', ')+']\n          done: ['+tasks[0]+']\n        expected: ['+selected.expected.join(', ')+']':base;
   el('reports').replaceChildren();
   for(const [label,fn] of Object.entries(versions)){
     const row=document.createElement('div'), status=document.createElement('b');

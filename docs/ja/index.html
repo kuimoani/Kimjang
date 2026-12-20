@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>AI がコンパイラなら、私たちのソースコードは何でしょうか？ · Kimjang</title>
-<meta name="description" content="Kimjang は AI とともにソフトウェアを作りながら要件を見つけ、YAML に記録し、次の実装でも動作を確かめる開発手法です。">
+<meta name="description" content="Kimjang は、AI と一緒にソフトウェアを作る中で見つけた要件を YAML に記録し、コードが変わってもその動作を検証できる段階的な開発手法です。">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -26,22 +26,22 @@
 <body class="home">
 <a href="#main" class="skip">本文に移動</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="メインメニュー"><a href="index.html" aria-current="page">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/index.html">English</option><option value="ko" lang="ko" data-page="../ko/index.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/index.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/index.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/index.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/index.html">Español</option><option value="ru" lang="ru" data-page="../ru/index.html">Русский</option><option value="fr" lang="fr" data-page="../fr/index.html">Français</option><option value="de" lang="de" data-page="../de/index.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="メインメニュー"><a href="index.html" aria-current="page">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/index.html">English</option><option value="ko" lang="ko" data-page="../ko/index.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/index.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/index.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/index.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/index.html">Español</option><option value="ru" lang="ru" data-page="../ru/index.html">Русский</option><option value="fr" lang="fr" data-page="../fr/index.html">Français</option><option value="de" lang="de" data-page="../de/index.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main">
 <div class="jacket"><div class="frame jacket-grid">
 <div>
 <h1>AI がコンパイラなら、<br>私たちの<em>ソースコード</em>は<br>何でしょうか？</h1>
 <p>Kimjang では、<strong>プロンプトと YAML 仕様書</strong>がその役割を担います。</p>
-<p>欲しい機能を伝え、AI が作った複数のバージョンを使い比べてみましょう。今後も残したい動作が決まったら、AI が YAML に記録し、次の実装も同じ基準でテストします。</p>
+<p>欲しい機能を AI に伝え、できたアプリを使ってみましょう。そこで気づいた要件を仕様に残すと、次の会話でも同じ基準で開発を続けられます。</p>
 </div>
 <figure><img src="../assets/harvest.svg" width="570" height="470" alt="白菜と大根のキムチが入った壺"><figcaption><strong>Kimjang, 김장</strong> は、みんなでキムチを漬けて分け合う韓国の風習です。得意な作業を分担し、時間をかけて熟成させることから名付けました。</figcaption></figure>
 </div></div>
 <section class="home-loop frame" aria-labelledby="loop-title">
-<h2 id="loop-title">仕様から実装へ、実装から仕様へ</h2>
-<p>最初からすべての要件は分かりません。Kimjang は、使って気づいた要件を次の実装に生かす<a href="concepts.html#iteration"><strong>AI を活用した漸進的な開発手法</strong></a>です。</p>
+<h2 id="loop-title">一度の依頼が、次の開発の基準になるまで</h2>
+<p>何が必要かは、実際に使って初めてわかることがよくあります。Kimjang は、AI と実装と検証を繰り返しながら要件を具体化する、段階的な開発手法です。</p>
 <figure>
-<img src="assets/kimjang-loop.svg" width="1180" height="488" alt="合意した要件を一つの仕様書にまとめ（SSOT）、それを基準に開発します（SDD）。AI がコードを書き（AI Coding）、複数の実装を使い比べ（Multiple Outputs）、仕様の構造と実際の動作を検証します（Lint &amp; Test）。決定事項を仕様に反映し（Capture）、このサイクルを繰り返して要件を具体化します（Incremental Development）。">
+<img src="assets/kimjang-loop.svg" width="1180" height="488" alt="人と AI が合意した仕様をもとにアプリを作り、検証します。迷ったら別の案と比べ、使ってみてわかった要件を仕様に反映します。">
 <figcaption><a href="introduction.html">プロンプトと仕様書はどう使い分けるのでしょうか？ →</a></figcaption>
 </figure>
 </section>

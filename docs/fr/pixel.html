@@ -29,7 +29,7 @@
 <body>
 <a href="#article" class="skip">Aller au contenu</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choisir la langue"><option value="en" lang="en" data-page="../en/pixel.html">English</option><option value="ko" lang="ko" data-page="../ko/pixel.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pixel.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pixel.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pixel.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pixel.html">Español</option><option value="ru" lang="ru" data-page="../ru/pixel.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pixel.html" selected>Français</option><option value="de" lang="de" data-page="../de/pixel.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choisir la langue"><option value="en" lang="en" data-page="../en/pixel.html">English</option><option value="ko" lang="ko" data-page="../ko/pixel.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pixel.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pixel.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pixel.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pixel.html">Español</option><option value="ru" lang="ru" data-page="../ru/pixel.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pixel.html" selected>Français</option><option value="de" lang="de" data-page="../de/pixel.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -43,7 +43,7 @@
 <a href="concepts.html#context">IA et rôle de la spécification</a>
 <a href="concepts.html#iteration">Développement incrémental</a>
 <a href="concepts.html#markdown-and-yaml">Markdown et YAML</a>
-<a href="concepts.html#maturity">Maturité et vérification</a>
+<a href="concepts.html#checks">Vérifier la spécification et la réalisation</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Tous les exemples</a>
@@ -55,16 +55,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Versions dans outputs/</a>
-<a href="guides.html#compare">Comparer deux écrans créés par l’IA</a>
+<a href="outputs.html">Version principale et variantes</a>
+<a href="guides.html#compare">Comparer deux interfaces et retenir les changements</a>
 <a href="guides.html#existing">Sur un projet existant</a>
 <a href="guides.html#handoff">Reprendre dans un autre chat</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Structure de project.yml</a>
-<a href="spec.html#maturity">Maturité par fonctionnalité</a>
+<a href="spec.html#structure">Projet et fichiers de spécification</a>
+<a href="spec.html#requirements">Fonctionnalités, règles et tests</a>
 <a href="spec.html#yaml-fields">Champs YAML</a>
 <a href="spec.html#files">Répartir les fonctionnalités par fichier</a>
+<a href="spec.html#history">Consigner les changements</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -103,10 +104,11 @@
 <section><div class="tag">02　/　Evolve · Affiner une version</div><h2>Quel montant doit-on annuler ?</h2>
 <p>Les deux politiques produisent le même résultat si l’on dessine une seule cellule. Maintenez le bouton de la souris enfoncé et dessinez cinq cellules en une seule fois pour voir la différence.</p>
 <div class="agent-prompt">
-<blockquote>Ajoute les commandes Annuler et Rétablir. Dans A, annule une seule case. Dans B, annule un trait entier. Je veux comparer les deux après avoir tracé un trait bleu sur cinq cases rouges.</blockquote>
+<blockquote>Garde la version principale intacte. Crée deux variantes avec Undo et Redo. A annule une case à la fois, B un trait entier. Trace une ligne bleue en un seul geste sur cinq cases rouges, puis compare les résultats après Undo.</blockquote>
 </div>
-<p>Pour l’instant, <code>History</code> indique simplement que nous avons besoin de fonctionnalités de révision et de répétition. Nous déciderons de l’unité de modification après avoir essayé les deux versions.</p>
-<div class="code"><div>project.yml · Spécification initiale<button data-copy>Copier</button></div><pre id="base">project: Pixel Paint
+<p>La fonctionnalité <code>History</code> de l’éditeur décrit Undo et Redo. Le champ YAML <code>history</code> sert à consigner les changements du projet.</p>
+<div class="code"><div>project.yml · Spécification initiale<button data-copy>Copier</button></div><pre id="base">kimjang: "0.5"
+project: Pixel Paint
 desc: Draw a small icon on a 12 by 12 grid in a browser.
 features:
   - name: Drawing
@@ -126,10 +128,10 @@ features:
 <p>Seule la dernière cellule devient rouge dans A. Les cinq cellules deviennent toutes rouges dans B. Peinture une autre cellule juste après l’opération d’annulation. Aucune des versions ne permet de rééditer les modifications effectuées précédemment.</p></section>
 <section><div class="tag">03　/　Capture · Mettre à jour les spécifications</div><h2>Pourquoi ne pouvons-nous pas tester l’option « Annuler » en utilisant uniquement l’image terminée ?</h2>
 <p>Un trait sur cinq cases et cinq clics séparés donnent la même image. Annuler le dernier trait restaure cinq cases dans le premier cas, une seule dans le second. Un trait commence quand on appuie sur le bouton de la souris et finit quand on le relâche.</p>
-<p>Choisissez une unité ci-dessous pour voir comment un cas regroupe l’<strong>état de départ, la séquence d’édition et le résultat attendu</strong> dans la spécification.</p>
+<p>Choisissez l’unité à utiliser dans la version principale. La demande à l’IA, la séquence des actions et le résultat attendu dans la spécification s’adaptent à votre choix.</p>
 <div class="actions"><button class="capture" data-pick="cell">A · Une case</button><button class="capture" data-pick="stroke">B · Un trait</button><button class="clear" data-pick="">Décider plus tard</button></div>
 <div class="agent-prompt"><blockquote id="decision-request"></blockquote></div>
-<div class="code"><div>project.yml · Historique des modifications<button data-copy>Copier</button></div><pre id="updated"></pre></div>
+<div class="code"><div>project.yml · Règle Undo de la version principale<button data-copy>Copier</button></div><pre id="updated"></pre></div>
 <h3>Commencez par la même image, mais changez la séquence des éléments qui apparaissent dans l’image.</h3>
 <p>Le premier test consiste à compter les cellules rouges restaurées via l’opération « Annuler ». Les deux tests suivants comparent l’opération « Répéter » immédiatement après l’annulation, avec celle qui se produit après une nouvelle édition.</p>
 <div class="checklist" id="checks" aria-live="polite"></div>
@@ -138,7 +140,7 @@ features:
 
 <section id="repair">
 <div class="tag">04　/　Lint · Test · Repair</div>
-<h2>Une spécification valide ne garantit pas un programme sans erreur</h2><p>Le Level indique la précision de la spécification d’une fonctionnalité. Choisissez ci-dessus ce qu’annule un clic. Avec une règle et un cas complet, History atteint le Level 2. Même si kjlint valide la spécification, il reste à vérifier ce cas dans le programme.</p>
+<h2>Une spécification valide ne garantit pas un programme sans erreur</h2><p>Pour un même dessin, l’unité d’annulation détermine les cases restaurées. Votre choix ajoute une règle et un test à <code>History</code>. Vérifiez combien de cases changent réellement.</p><p>En pratique, on vérifie l’application selon les règles de la version principale. Ici, une copie volontairement différente permet d’observer l’échec puis la correction.</p>
 <div class="agent-prompt"><blockquote>Copie la version où la commande Annuler fait l’inverse de mon choix et teste la copie. Confirme l’échec, corrige uniquement la copie et relance le même test.</blockquote></div>
 <div class="diagnosis">
 <div class="actions"><button class="button" id="repair-run">Corriger la copie et retester</button><button class="clear" id="repair-reset">Reproduire l’erreur</button></div>
@@ -159,7 +161,7 @@ features:
 
 <dl class="recap">
 <div><dt>Demande initiale</dt><dd>Crée un éditeur de pixels de 12 × 12 cases dans le navigateur pour dessiner des icônes à la souris. Je veux choisir une couleur, tracer des lignes et les effacer. Ajoute une fraise sur laquelle je pourrai dessiner.</dd></div>
-<div><dt>Résultat</dt><dd><span id="paint-now" data-a="Coloriez cinq cases d’un trait et appuyez sur Undo. Seule la dernière retrouve sa couleur initiale." data-b="Coloriez cinq cases d’un trait et appuyez sur Undo. Les cinq retrouvent leur couleur initiale." data-later="Le choix reste ouvert. Vous pouvez continuer à essayer ce réglage. Seules les exigences communes figurent dans la spécification."></span></dd></div>
+<div><dt>Résultat</dt><dd><span id="paint-now" data-a="Coloriez cinq cases d’un trait et appuyez sur Undo. Seule la dernière retrouve sa couleur initiale." data-b="Coloriez cinq cases d’un trait et appuyez sur Undo. Les cinq retrouvent leur couleur initiale." data-later="La décision reste en suspens. Vous pouvez encore essayer ce réglage. Il ne figure pas dans la spécification principale."></span></dd></div>
 </dl>
 <p class="takeaway">L’image conserve l’icône terminée. Inscrire les gestes et les couleurs attendues dans la spécification permet de vérifier que la commande Undo fonctionne toujours de la même façon après une réécriture.</p>
 </section>

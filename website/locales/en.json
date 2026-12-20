@@ -32,12 +32,12 @@
     "text": "Sprout Guard"
   },
   "nav09": {
-    "source": "33a4e38b4fb696ae",
-    "text": "Managing versions in outputs/"
+    "source": "1c05070e85f4b08a",
+    "text": "Main app and alternatives"
   },
   "nav10": {
-    "source": "bbda158fe52cadad",
-    "text": "Compare two UI designs"
+    "source": "03c7b37b8019ed73",
+    "text": "Compare two designs and apply your choice"
   },
   "nav11": {
     "source": "9afc79749d8a5a0f",
@@ -48,12 +48,12 @@
     "text": "Continue in a new chat"
   },
   "nav13": {
-    "source": "892d7ae5ee3ee354",
-    "text": "Structure of project.yml"
+    "source": "cc7e2da6282c14b4",
+    "text": "Projects and specifications"
   },
   "nav14": {
-    "source": "2d6d73eb8ec7bae2",
-    "text": "Maturity by feature"
+    "source": "97902357e93e8fc0",
+    "text": "Features, rules and tests"
   },
   "nav15": {
     "source": "84c2dc9d65521db4",
@@ -72,16 +72,16 @@
     "text": "Back to top ↑"
   },
   "index01": {
-    "source": "25dc34035c9ef81e",
-    "text": "Kimjang is an incremental approach to AI-assisted development. Record requirements in YAML as you discover them, then test each new implementation against them."
+    "source": "9f711ba8364a7d15",
+    "text": "Kimjang is an incremental approach to developing software with AI. Record requirements in YAML as you discover them and check that the app still meets them as the code changes."
   },
   "index02": {
     "source": "d844d97830ae05ea",
     "text": "A kimchi jar filled with napa cabbage and radishes"
   },
   "index03": {
-    "source": "cbf2dd70bb5f02e6",
-    "text": "A shared specification guides development (SDD) and holds agreed requirements (SSOT). AI writes code (AI Coding). Run and compare versions (Multiple Outputs), check the specification and behavior (Lint & Test), and record decisions (Capture). Each cycle refines the requirements (Incremental Development)."
+    "source": "85796274fe171d18",
+    "text": "Build and test an app against the spec you agree on with AI. Compare alternatives when a choice is hard. Bring what you learn back into the spec."
   },
   "index04": {
     "source": "757cacd4fab5759b",
@@ -92,20 +92,20 @@
     "text": "In Kimjang, it’s <strong>your prompts and the YAML specification</strong>."
   },
   "index06": {
-    "source": "0d81a7cee15f735a",
-    "text": "Describe a feature and try several versions built by AI. Decide which behaviors to keep. Your agent records those decisions in YAML and tests future versions against the same criteria."
+    "source": "9348b15316a2a7cc",
+    "text": "Describe a feature to AI and try the app it builds. Record the requirements you discover so you can pick up where you left off in the next chat."
   },
   "index07": {
     "source": "0997e09168c4a773",
     "text": "<strong>Kimjang, 김장</strong> is the Korean tradition of making and sharing kimchi together. The name reflects how people bring different skills to the work and give the result time to mature."
   },
   "index08": {
-    "source": "16a0c700dbbe6827",
-    "text": "From specification to software and back"
+    "source": "f0709f53c7675c3c",
+    "text": "How a request becomes a lasting requirement"
   },
   "index09": {
-    "source": "168d9b5d22f350b8",
-    "text": "We rarely know all the requirements up front. Kimjang is an <a href=\"concepts.html#iteration\"><strong>incremental approach to AI-assisted development</strong></a> that carries what you learn from using the software into the next build."
+    "source": "4d5800f49b660d58",
+    "text": "Often you only know what you need once you’ve tried it. Kimjang helps you develop software incrementally with AI, refining requirements as you build and test."
   },
   "index10": {
     "source": "da759bda3a5140db",
@@ -124,60 +124,60 @@
     "text": "Waterfall starts with building materials and a foundation, Agile with a tent, and AI with a castle. All three end with the same blue house."
   },
   "introduction03": {
-    "source": "4c2cd97a14b762e7",
-    "text": "AI acts as a compiler, taking prompts and a YAML specification as input and saving several implementations in outputs/."
+    "source": "c14e5179bd4b949d",
+    "text": "AI reads a prompt and a YAML specification to produce different implementations."
   },
   "introduction04": {
     "source": "49e21712bd321d90",
     "text": "A developer compares two versions and notes which behaviors to keep."
   },
   "introduction05": {
-    "source": "206b65fda07f6abb",
-    "text": "Do we have to build one feature at a time?"
+    "source": "2d80b0f274d1da74",
+    "text": "Can you decide on every feature up front?"
   },
   "introduction06": {
-    "source": "57f5c76693efaa13",
-    "text": "As AI brings down the cost of writing code, we can try a nearly complete product first and keep the parts we need."
+    "source": "1829a1d803726be5",
+    "text": "AI has made it cheaper to build a first version. What if you could start with a nearly complete app, try it out and trim away what you don’t need?"
   },
   "introduction07": {
     "source": "ce4fb44d0e3a947c",
     "text": "Illustration from <a href=\"https://www.linkedin.com/feed/update/urn:li:activity:7538631887972401153/\" target=\"_blank\" rel=\"noopener noreferrer\">a post on LinkedIn</a>"
   },
   "introduction08": {
-    "source": "ed0aa8bbaab6a656",
-    "text": "Kimjang is an incremental approach to developing with AI. You <strong>record requirements as you discover them by using the software</strong>."
+    "source": "a45154a4a4ba259d",
+    "text": "Once you’ve tried the app, it’s easier to see what to change. But after a long chat and several rewrites, where can you find the decisions you made?"
   },
   "introduction09": {
     "source": "0861a0947e6aa3ff",
     "text": "If AI is the compiler, what’s the source code?"
   },
   "introduction10": {
-    "source": "1fca18c09b7f72f4",
-    "text": "Tell your agent which feature you want. It interprets the request and writes code. In this analogy, <strong>your prompts and YAML specification serve as source code</strong>."
+    "source": "35f54a13ae37fd49",
+    "text": "Use the prompt to describe the change you want now. Keep the behavior you want to preserve in the YAML specification. AI acts much like a compiler, turning those two inputs into a working program."
   },
   "introduction11": {
-    "source": "dce8cc79797dc72d",
-    "text": "You can start with a single sentence. The <strong>prompt</strong> says what to build or change now. The <strong>YAML specification</strong> records the behavior future versions must preserve, feature by feature."
+    "source": "7484973c440e0987",
+    "text": "Start with a single sentence describing a feature. With the Kimjang Skill, AI builds the app and records agreed requirements in <code>project.yml</code> at the project root."
   },
   "introduction12": {
-    "source": "0556f33088b52bc5",
-    "text": "New teammates and agents can find the current rules and how to verify them in <a href=\"spec.html#structure\"><code>project.yml</code></a> without reading the entire conversation."
+    "source": "9161758d2c9c8493",
+    "text": "In a new chat, AI compares the code with that file to see what needs to stay the same. After editing, it checks that behavior in the app."
   },
   "introduction13": {
-    "source": "a987dee5afe02fff",
-    "text": "Why build several versions from one specification?"
+    "source": "af36eb682b7ad415",
+    "text": "What if both approaches look promising?"
   },
   "introduction14": {
-    "source": "377bf008390c1f88",
-    "text": "Different implementations can fill in the gaps differently. Kimjang <a href=\"outputs.html\">stores each version separately under <code>outputs/</code></a> so you can compare them."
+    "source": "ef43177c0d205d8e",
+    "text": "Usually you keep improving one main app. When you’re unsure which approach feels better, ask AI for an alternative. It builds one in <code>outputs/</code> and leaves the main app intact."
   },
   "introduction15": {
-    "source": "698449328fcb7eee",
-    "text": "Give each version the same inputs and compare the results with your expectations. If both pass, try them side by side to decide which feels better."
+    "source": "a24733ab3fcd9001",
+    "text": "Two versions can meet the same requirements and feel quite different. Try both and decide which details you prefer."
   },
   "introduction16": {
-    "source": "2e394133a7600a28",
-    "text": "Keep developing the version you like. Once you decide what to keep, your agent uses the <a href=\"installation.html#skills\">Kimjang Skill</a> to update the specification. The next build starts there."
+    "source": "b866737d1c00dd95",
+    "text": "Ask AI to bring those details into the main app. It updates both the code and the specification, so you can keep working in the same project."
   },
   "introduction17": {
     "source": "734d8ac7340f43be",
@@ -192,8 +192,8 @@
     "text": "Install the Kimjang Skill"
   },
   "installation03": {
-    "source": "d2713aa332667636",
-    "text": "Explaining how to write and verify specifications in every new chat takes a long prompt. The Kimjang Skill bundles those instructions with a linter. Install it once, then describe the feature you want as usual."
+    "source": "09dc107c6b78e6d7",
+    "text": "The Kimjang Skill guides AI through reading the specification, building the app and checking its behavior. It includes <code>kjlint</code> for validating the specification."
   },
   "installation04": {
     "source": "452104a9904c479f",
@@ -236,12 +236,12 @@
     "text": "3. Invoke the Skill in a new chat"
   },
   "installation14": {
-    "source": "ca5129a42e29f9d2",
-    "text": "Open a new chat in your project folder and send the prompt below. Write in the notepad your agent builds and check the project root for <code>project.yml</code>. <a href=\"quickstart.html#generate\">Quickstart walks you through the same request</a>."
+    "source": "b3c6058d9349de17",
+    "text": "Open a new project folder and try this prompt. It gives you the same starting point as the <a href=\"quickstart.html#generate\">Quickstart notepad</a>."
   },
   "installation15": {
-    "source": "dfef7ab333b20b95",
-    "text": "Build two browser notepads. Give Paper yellow lined paper and Night a navy background with light text. Both should save only when I press Save."
+    "source": "6171b66fcdd413f0",
+    "text": "Build a browser notepad that looks like yellow lined paper. When I click Save, keep the note so I can reopen it later. Make it run from a single HTML file."
   },
   "installation16": {
     "source": "c79803406bfbfb21",
@@ -272,8 +272,8 @@
     "text": "Copy"
   },
   "quickstart01": {
-    "source": "b67d527d917840f5",
-    "text": "Compare two notepad designs and two ways to save edits. Keep the combination you prefer in the shared specification."
+    "source": "c2bf24870a4381f9",
+    "text": "Start with one notepad. Compare designs and save behavior, apply your choices to the main app, then add a character count."
   },
   "quickstart02": {
     "source": "8634ad0b563bb90d",
@@ -304,48 +304,48 @@
     "text": "Let’s build a notepad as our first project."
   },
   "quickstart12": {
-    "source": "6658088c68f1069c",
-    "text": "You need a place to jot down the next meeting time. Try two layouts and see what happens if you forget to press Save."
+    "source": "b67c1f8ee1cf9e8d",
+    "text": "Let’s build a notepad where you can jot down the next meeting time and look it up later. Autosave and a dark theme can wait. First, let’s save one note."
   },
   "quickstart13": {
     "source": "86c717a8031509ab",
     "text": "To build this in your own project, install the <a href=\"installation.html#skills\">Kimjang Skill</a> and <a href=\"installation.html#runtime\">Node.js or Python</a>."
   },
   "quickstart14": {
-    "source": "d78d1dbd294fee89",
-    "text": "Which notepad is easier to read?"
+    "source": "a9329e16026ec157",
+    "text": "Save and reopen a note"
   },
   "quickstart15": {
-    "source": "4f6264ae1277c212",
-    "text": "Start with the same note and the same Save button. Change only the way the notepad looks."
+    "source": "a4a1d8cb2ee0dea5",
+    "text": "Open an empty project folder and try this prompt. We’ll call the first notepad Paper."
   },
   "quickstart16": {
-    "source": "06e2dfbf72c3fc82",
-    "text": "Type in either notepad to edit both. Each one saves only when you press its Save button."
+    "source": "11136a8645c58bb3",
+    "text": "Both designs show the same note so you can compare legibility. In this demo, only the text you type is shared."
   },
   "quickstart23": {
-    "source": "ec08987d44214b91",
-    "text": "What if you forget to press Save?"
+    "source": "b01fb5f0c62cd5b9",
+    "text": "What if the meeting moves and you forget to save?"
   },
   "quickstart24": {
-    "source": "ad5ccc10d60e8cc5",
-    "text": "Friday’s meeting moves from 3 PM to 4 PM. Keep your chosen design and compare two ways to save your edits. This behavior goes in <code>features</code>."
+    "source": "37c5539a01c3e6c8",
+    "text": "Friday’s meeting has moved from 3 PM to 4 PM. If you edit the note and close the window, which time will you see when you reopen it? Keep the design fixed and change only how the app saves."
   },
   "quickstart25": {
-    "source": "301cdaacef52a31b",
-    "text": "Make another {design} notepad that saves each edit automatically. Leave the original manual-save notepad alone."
+    "source": "703d456bff74e0d4",
+    "text": "Make another version with the {design} design. Save after every edit and leave the existing notepads alone."
   },
   "quickstart26": {
-    "source": "aedf3a1f21da4f02",
-    "text": "Both notepads have a meeting saved for 3 PM. Click <strong>Change both to 4 PM</strong>, then <strong>Reopen both</strong> without pressing Save."
+    "source": "7fd1648149f54bed",
+    "text": "Click <b>Change both to 4 PM</b>. Then click <b>Reopen both</b> without saving."
   },
   "quickstart28": {
-    "source": "e3805529152e2a6b",
-    "text": "What should the next notepad keep?"
+    "source": "0022beffcadf14d0",
+    "text": "Which notepad would you keep using?"
   },
   "quickstart29": {
-    "source": "6b2d45013efed0a0",
-    "text": "Choose the design and saving behavior you want to keep. Ask the agent to record the combination in the root <code>project.yml</code>."
+    "source": "93aca3b97c344aba",
+    "text": "Choose the design and save behavior independently. Even if you tried autosave in Night, you can keep Paper in the main app and bring over just autosave. Applying only selected changes is called <b>Selective Merge</b>."
   },
   "quickstart36": {
     "source": "b8acf443c468b10a",
@@ -364,8 +364,8 @@
     "text": "B · Autosave"
   },
   "quickstart41": {
-    "source": "7b15296476234aaf",
-    "text": "Change <code>styles</code> to try a new look or <code>features</code> to change how saving works. <a href=\"pomodoro.html#timer-styles\">See how to update just one Output in Pomodoro Timer.</a>"
+    "source": "76c45a9eb0b68a60",
+    "text": "Add a character count to the main app"
   },
   "quickstart42": {
     "source": "d75b7d5283bdffa3",
@@ -376,8 +376,8 @@
     "text": "01　/　Generate · First build"
   },
   "quickstart45": {
-    "source": "be2d7e3bd3cef354",
-    "text": "Refreshing resets these demos."
+    "source": "b756a2f16cadfc68",
+    "text": "Try saving and reopening a note here. Refreshing the page resets the demo."
   },
   "quickstart51": {
     "source": "762853367f72709d",
@@ -416,8 +416,8 @@
     "text": "Decide later"
   },
   "quickstart62": {
-    "source": "9cce4b42d4374287",
-    "text": "project.yml · Notepad"
+    "source": "6c787b786011e33a",
+    "text": "project.yml · Main specification after the merge"
   },
   "concepts01": {
     "source": "4c4166b0392b5287",
@@ -444,8 +444,8 @@
     "text": "Markdown and YAML"
   },
   "concepts07": {
-    "source": "f77a921778e97be7",
-    "text": "Maturity and verification"
+    "source": "68e3ba4d9db43488",
+    "text": "Checking the spec and testing the app"
   },
   "concepts08": {
     "source": "448df5ae24ab16dc",
@@ -472,8 +472,8 @@
     "text": "Code is disposable"
   },
   "concepts14": {
-    "source": "4f1b2f2fe4a4ccbb",
-    "text": "Once the specification defines the behavior and how to test it, even a complete rewrite can face the same tests. <a href=\"outputs.html\">Keep builds separate under <code>outputs/</code></a> and you can continue from any of them."
+    "source": "518b49a8a03d3c1d",
+    "text": "Recording agreed behavior and how to test it lets you replace the implementation. You can tell which details are incidental and which must survive a rewrite."
   },
   "concepts15": {
     "source": "9694992631cdc0bf",
@@ -492,8 +492,8 @@
     "text": "That’s why Kimjang uses <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://en.wikipedia.org/wiki/Iterative_and_incremental_development\">incremental development</a>. Build the feature, try it, then refine it as needed. You can stop at the first version if it already works for you."
   },
   "concepts19": {
-    "source": "36b0bdd6153950e7",
-    "text": "Does the change apply to one build or all future builds?"
+    "source": "c67345fa36e90e5f",
+    "text": "When should you update the specification?"
   },
   "concepts20": {
     "source": "01dfd369cfa718dd",
@@ -504,36 +504,36 @@
     "text": "Refining the chat box"
   },
   "concepts22": {
-    "source": "d7d06ee6b93d919d",
-    "text": "Compare A, where Enter sends, with B, where Enter inserts a line break."
+    "source": "32f4fa0f6920b867",
+    "text": "Start with a chat window where Enter sends a message."
   },
   "concepts23": {
-    "source": "99e955f99f47a156",
-    "text": "Ask for a separate B.1 with a larger Send button so you can compare it with B."
+    "source": "68c04c56e407a75f",
+    "text": "Expand the main chat’s input box to support multiple lines."
   },
   "concepts24": {
-    "source": "7cd202ed3b5915e1",
-    "text": "If you choose only the line break, record that rule. The larger button stays specific to B.1."
+    "source": "411f230d8cece477",
+    "text": "Once you decide that Enter should insert a line break, record the rule and expected result in the main specification."
   },
   "concepts25": {
-    "source": "d18381b210cbca74",
-    "text": "With the <a href=\"installation.html#skills\">Kimjang Skill</a>, the AI can try defaults in the first build without writing them into the spec. Once you’ve tried it, the AI asks only about important choices that still need a decision for future versions."
+    "source": "ffe85de5e1aaf024",
+    "text": "“I prefer the second one” could refer to the line break or the larger Send button. When the distinction affects behavior, AI asks what you want to keep."
   },
   "concepts26": {
-    "source": "d113bf558ea584cd",
-    "text": "<strong>You</strong>　B.1 feels better."
+    "source": "12b16fab2b56f71e",
+    "text": "<b>You</b> The second one feels better."
   },
   "concepts27": {
-    "source": "341435ac933057ef",
-    "text": "<strong>AI</strong>　Should I keep both the line break on Enter and the larger Send button?"
+    "source": "bf5a64f789fdb0a3",
+    "text": "<b>AI</b> Should I bring both the Enter shortcut for a new line and the larger Send button into the main app?"
   },
   "concepts28": {
-    "source": "a42ceacd0ca3ebfa",
-    "text": "<strong>You</strong>　Keep Enter for line breaks and only send when I click Send. I’ll decide on the button size later."
+    "source": "4f52439f54961b58",
+    "text": "<b>You</b> Just the line break. Send messages only with the Send button and keep its current size."
   },
   "concepts29": {
-    "source": "3368ceedde8ff4fa",
-    "text": "If you’re already clear about what you want, the agent records it directly."
+    "source": "c664d3dbeed44d22",
+    "text": "AI now updates the main chat and tests it against the specification. When the request is already clear, there’s no need to ask again."
   },
   "concepts30": {
     "source": "97648238df5a96d2",
@@ -548,72 +548,72 @@
     "text": "## Compose a message\n\nEnter starts a new line.\nOnly the Send button sends a message.\n\nType “Hi” and press Enter.\n\n- The field has two lines.\n- No messages are sent."
   },
   "concepts33": {
-    "source": "41f4d69d80e93462",
-    "text": "features:\n  - name: Compose a message\n    rules:\n      - Enter starts a new line.\n      - Only the Send button sends a message.\n    examples:\n      - input:\n          text: Hi\n          key: Enter\n        expected:\n          lines: 2\n          sent: 0"
+    "source": "a2307b2a21b05556",
+    "text": "kimjang: \"0.5\"\nproject: Messenger\nfeatures:\n  - name: Compose a message\n    rules:\n      - Enter inserts a line break.\n      - Only the Send button sends a message.\n    tests:\n      - name: New line while typing\n        input: Type “Hi” and press Enter.\n        expected: Two lines, no messages sent."
   },
   "concepts34": {
-    "source": "896dfcc24ae56534",
-    "text": "People can tell rules from examples by reading Markdown headings and context. Kimjang uses separate YAML fields for <code>rules</code> and <code>examples</code>. Agents and tools can find them by name even when wording or order changes."
+    "source": "a61339bb5b227acc",
+    "text": "With Markdown you scan the prose to find the agreed behavior. In YAML, look under <code>rules</code> for that behavior and <code>tests</code> for the conditions to check. When a feature moves to another file, its rules and tests go with it."
   },
   "concepts35": {
-    "source": "405f78d46bd8d828",
-    "text": "Does a precise specification guarantee a correct build?"
+    "source": "4dd27610306ba44c",
+    "text": "Does a valid specification mean the app works?"
   },
   "concepts36": {
-    "source": "b1a005e04625529f",
-    "text": "You might know how line breaks should work but still be discussing when to send notifications. <strong>Specification maturity</strong> describes how precisely you’ve defined each feature."
+    "source": "883785b8ac815b57",
+    "text": "It’s hard to settle every keyboard shortcut before you’ve tried the messenger. Build the input box first, try it and decide what the next implementation should preserve."
   },
   "concepts37": {
-    "source": "3a38b9f449914725",
-    "text": "The Kimjang Skill includes <a href=\"tools.html#lint\"><code>kjlint</code></a>. It checks the YAML structure and assigns one of three maturity levels based on rules, cases and examples."
+    "source": "9ba783c244226fa5",
+    "text": "After updating the spec, AI checks two things. Can it read the file correctly? Does the messenger behave as agreed?"
   },
   "concepts38": {
-    "source": "29ee1bb7ff289989",
-    "text": "Level"
+    "source": "a27cb9a67d3402f0",
+    "text": "What to check"
   },
   "concepts39": {
-    "source": "0e82224a40ad1153",
-    "text": "Criteria"
+    "source": "69deb85697b25386",
+    "text": "How to check"
   },
   "concepts40": {
-    "source": "2a9a89a8e0429cee",
-    "text": "Compose a message"
+    "source": "e83fd6e99a58341e",
+    "text": "What you learn"
   },
   "concepts41": {
-    "source": "bd7d98ccc5fcfe95",
-    "text": "No rules yet."
+    "source": "d231b9e2c76e1acf",
+    "text": "Specification structure"
   },
   "concepts42": {
-    "source": "cd7bc492ccd0b5e1",
-    "text": "Write a message in a chat box."
+    "source": "66c626e62dedf4d7",
+    "text": "Run kjlint on the YAML"
   },
   "concepts43": {
-    "source": "746a0de50616b39a",
-    "text": "Rules, but no complete case or input/output example."
+    "source": "cc65af98d53f77b3",
+    "text": "Whether required fields are present and values are in the right places"
   },
   "concepts44": {
-    "source": "d7ac17f7a1751d54",
-    "text": "Enter starts a new line. Only Send submits the message."
+    "source": "c00b99c8da4d2a55",
+    "text": "App behavior"
   },
   "concepts45": {
-    "source": "f81ed882ca3cb43a",
-    "text": "Rules and at least one complete case or input/output example."
+    "source": "b292b64a31a4d3fe",
+    "text": "Type a message and press Enter"
   },
   "concepts46": {
-    "source": "e7b5d166a2e1545a",
-    "text": "Type “Hi” and press Enter. A new line appears and no message is sent."
+    "source": "57610e466acfa900",
+    "text": "Whether the cursor moves to a new line without sending the message"
   },
   "concepts47": {
-    "source": "1986b1b3fe061d12",
-    "text": "<strong>You can build at any level.</strong> A structurally valid specification passes the default check even at Level 0. Set a <a href=\"kjlint.html\">target for a feature</a> only when needed."
+    "source": "de48184c38337f1f",
+    "text": "Rule and test counts help you estimate what to check. Repeating a clear requirement just to raise the count adds no value."
   },
   "concepts48": {
-    "source": "8d75fc8b49c146c4",
-    "text": "Test the behavior of each version"
+    "source": "5f6b2de77d74c1d1",
+    "text": "Run the app to check the rule"
   },
   "concepts49": {
-    "source": "6bc7f29d9213894c",
-    "text": "To check the line break rule, type “Hi” in both chat boxes and press Enter."
+    "source": "63cae50fdc2762be",
+    "text": "Once you decide that Enter inserts a line break, you can run the same check on both implementations. Type “Hi” and press Enter once. The results below compare the two versions before we apply the new rule."
   },
   "concepts50": {
     "source": "846b2e3eff675ac2",
@@ -652,24 +652,24 @@
     "text": "<b class=\"pass\">PASS</b> · 0 sent"
   },
   "concepts59": {
-    "source": "bbc3d496d0770de0",
-    "text": "When implementing, the agent fixes rule violations and reruns the tests. When asked only to verify, it leaves code and specifications untouched. It marks checks it couldn’t run as <code>NOT TESTED</code> and explains why."
+    "source": "aa36d81aa0867099",
+    "text": "After applying the rule to the main app, check both the line break and whether anything was sent. Keep the old version for comparison. The same test can produce different results across implementations of one specification."
   },
   "concepts60": {
-    "source": "fdba74524ca184d3",
-    "text": "In a new chat, the agent can read the same specification. You won’t have to explain Enter again."
+    "source": "7fcfd0b0812e9777",
+    "text": "What matters may change as you use the app. Record just the behavior you need to preserve, and stop when the app does what you need."
   },
   "concepts61": {
     "source": "48c62a11c569ea07",
     "text": "See the YAML field reference →"
   },
   "examples01": {
-    "source": "fe24f3c49a80856b",
-    "text": "Try the apps and games to see how Kimjang captures decisions and helps you resume work on earlier versions."
+    "source": "385b8c163e1b1307",
+    "text": "Six examples take you from improving one app to writing a spec from existing code and combining features from different alternatives."
   },
   "examples02": {
-    "source": "3356d421f3305814",
-    "text": "Build two versions from one specification, improve your favorite and record the behavior you choose."
+    "source": "67760a2d3f75875f",
+    "text": "Trying and comparing several implementations of one idea"
   },
   "examples03": {
     "source": "7665b892a1ebece5",
@@ -692,12 +692,12 @@
     "text": "Learn Kimjang by example"
   },
   "examples08": {
-    "source": "be33f6eef41f7806",
-    "text": "Start with a feature you want. Once you can try it, it gets easier to decide what to change and what to keep. Each of these six projects introduces a new decision you’ll face as your software grows."
+    "source": "84ef76e48c0f7337",
+    "text": "Know what you want to build but unsure how it should work? Start small. Each example tackles one development decision. Try the controls and see the prompt and its result."
   },
   "examples09": {
-    "source": "b235d2256103e4d9",
-    "text": "Start at 01 or jump to a problem you’re facing. The numbers suggest a learning order. A feature’s Level measures the maturity of its specification separately."
+    "source": "0b96c94039872960",
+    "text": "New to Kimjang? Start with Today’s tasks. To adopt Kimjang in an existing app, jump to the fourth example, Flappy Cat."
   },
   "examples10": {
     "source": "56d63a9c94407850",
@@ -772,20 +772,20 @@
     "text": "Do we need an ordering rule just to check off tasks?"
   },
   "tasks06": {
-    "source": "63221024cdd2afac",
-    "text": "Let’s build a web app that shows today’s tasks and lets us check them off. Creating a version from the current requirements is called <strong>Generate</strong>."
+    "source": "f1ac71da8e75a45a",
+    "text": "Build a web app for adding tasks and checking them off. We call the step where AI creates the first working version <b>Generate</b>."
   },
   "tasks07": {
     "source": "1e06e14679137ebe",
     "text": "Build a web app where I can list today's tasks and check them off. Show Reply to email, Review code, and Prepare for meeting in that order."
   },
   "tasks08": {
-    "source": "8cb0b66f012bd94f",
-    "text": "We haven’t decided where completed tasks belong. If the agent asks about ordering, request two versions of the same list. Check off the same task in both to see when the order changes."
+    "source": "d4aca1bd2b05bd77",
+    "text": "Keeping a checked task in place makes it easy to find what you just finished. Moving it down brings the next task into view. Let’s try both approaches separately from the main app."
   },
   "tasks09": {
-    "source": "2f6625aabf27befa",
-    "text": "Make two versions with the same tasks. In A, keep checked tasks in place. In B, move them below unfinished tasks."
+    "source": "77cdd6e8be99c19d",
+    "text": "Leave the main app alone and make two lists to compare. In A, keep checked tasks in place. In B, move them below unfinished tasks. Let me check the same task in both."
   },
   "tasks10": {
     "source": "f493848cb409bfd6",
@@ -804,40 +804,40 @@
     "text": "Compare the first item in each list. Click the same spot again. In A, that unchecks “Reply to email.” In B, it checks “Review code.”"
   },
   "tasks14": {
-    "source": "98324088d370edc3",
-    "text": "In the first specification, <code>desc</code> describes the goal of checking off tasks. The <code>Completed task order</code> feature has only a name because we haven’t decided where completed tasks go."
+    "source": "7a326fe2cf143849",
+    "text": "The first spec says you can check off tasks and names the ordering feature. Once you decide where completed tasks go, expand <code>Completed task order</code> into a <code>name</code> field and add a rule below it."
   },
   "tasks15": {
     "source": "c68613001bd49828",
     "text": "Does enlarging the text in B also commit us to its ordering?"
   },
   "tasks16": {
-    "source": "9af71aad475289a0",
-    "text": "B makes it easy to check off several tasks in a row. Let’s try larger text. To isolate that change, keep B and request a new version."
+    "source": "b1840d919b057a11",
+    "text": "Let’s try larger text in B, where completed tasks move down. Usually we’d edit B directly. This time we’ll ask for a copy so we can compare font sizes."
   },
   "tasks17": {
     "source": "d69194d6fddf187e",
     "text": "Make B.1 by increasing just the font size in B. Keep A and B intact."
   },
   "tasks18": {
-    "source": "8f6a273c1122f64e",
-    "text": "Improving a selected version is called <strong>Evolve</strong>. Compare the same tasks you checked above in the two builds below."
+    "source": "49196244ae1804b0",
+    "text": "Improving an existing implementation is called <b>Evolve</b>. We asked to preserve B, so the large-text version B.1 gets its own folder. Check that both lists sort tasks the same way."
   },
   "tasks19": {
-    "source": "a2e497ab1b2c7c7c",
-    "text": "B.1 still moves completed tasks down. Requesting larger text doesn’t make the ordering a rule for every version."
+    "source": "5a7a026174205fbd",
+    "text": "B.1 still moves completed tasks down. We copied B and changed only the font size. The main app still has its original order and font size."
   },
   "tasks20": {
-    "source": "988afa07e050a9f4",
-    "text": "Choose what future versions should keep"
+    "source": "f9e3c764567aab6e",
+    "text": "Choose how the main app should sort tasks"
   },
   "tasks21": {
-    "source": "3395b05724f48375",
-    "text": "Recording rules and examples in <code>project.yml</code> is called <strong>Capture</strong>. You can choose A’s order even if you prefer the font size in B.1."
+    "source": "f5cb977f9939d2dc",
+    "text": "<b>Capture</b> records the requirements you discovered by trying A and B. Here we’ll decide only how to order tasks. The main app keeps its font size."
   },
   "tasks22": {
-    "source": "7025b12e2828a9ff",
-    "text": "Choose an order to update the prompt, specification and tests below. This choice stays on the page."
+    "source": "fc733bb7b68519c9",
+    "text": "Pick an order below to update the prompt and the main specification. Both alternatives are tested against the new rule with the same input."
   },
   "tasks23": {
     "source": "4696be031782bc4e",
@@ -848,8 +848,8 @@
     "text": "Each run starts with the original list and checks only “Reply to email,” regardless of your earlier selections."
   },
   "tasks25": {
-    "source": "0b553ea177b50f56",
-    "text": "Switch between “Keep in place” and “Move to bottom.” The code stays the same, but which version passes changes. Choose “Decide later” to compare results without judging the order."
+    "source": "c2228e3407998e44",
+    "text": "Change the rule and a different implementation passes, even though the code is unchanged. Defer the decision to compare the screens without judging the order."
   },
   "tasks26": {
     "source": "bac36dd65883ac0f",
@@ -932,8 +932,8 @@
     "text": "Now try the original game and compare it with the spec. Click or press Space to lift the cat."
   },
   "sky08": {
-    "source": "cfc11e15347d2091",
-    "text": "From here on, the AI uses <code>project.yml</code> to build new versions. We can vary the lift speed while keeping the scoring rules fixed."
+    "source": "cd0b00f0c92f9873",
+    "text": "Your existing game is now the main app. Keep its source files where they are. Preserve scoring and restart as specified, and compare alternatives for flight controls."
   },
   "sky09": {
     "source": "fa6e37c6f86fe28d",
@@ -972,8 +972,8 @@
     "text": "B · 224 units/s"
   },
   "sky19": {
-    "source": "4a8f2e6b1bab2af2",
-    "text": "Record the speed immediately after a tap"
+    "source": "8df0d380f14467ba",
+    "text": "Choose the controls to keep in the main game"
   },
   "sky20": {
     "source": "f1cdfc6a54056e36",
@@ -996,8 +996,8 @@
     "text": "Upward velocity is positive and downward velocity is negative. Values are in units per second."
   },
   "sky25": {
-    "source": "59255e965ca144bf",
-    "text": "Record the velocities before and after a tap so the next version feels the same. If an agent switches to adding velocity, the falling case will catch it. Choosing to decide later adds no lift rule or case."
+    "source": "a9424f1d9417e26a",
+    "text": "Setting a fixed velocity and adding to the current velocity feel different when the cat is falling. Choose a lift strength to record a test for that situation. Defer the decision to leave the lift speed without a rule or test."
   },
   "sky26": {
     "source": "b1f28cd21af730b2",
@@ -1100,12 +1100,12 @@
     "text": "Both policies give the same result if you paint one cell. Hold the mouse button down and paint five cells in a single stroke to see the difference."
   },
   "pixel15": {
-    "source": "b4dfb096e0e60413",
-    "text": "Add Undo and Redo. Have A undo one cell and B undo one stroke. I want to compare them after drawing one blue line across five red cells."
+    "source": "794a90008d7001ef",
+    "text": "Keep the main app intact and build two alternatives with Undo and Redo. A undoes one cell at a time, B one stroke. Draw a blue line across five red cells in one stroke and press Undo in each."
   },
   "pixel16": {
-    "source": "c9e94e3746e3927d",
-    "text": "For now, <code>History</code> just says we need Undo and Redo. We’ll decide on the unit of change after trying both versions."
+    "source": "35062d0381cac1e7",
+    "text": "The editor feature <code>History</code> describes Undo and Redo. The YAML field <code>history</code> records changes to the project itself."
   },
   "pixel17": {
     "source": "d913cb6e04ef0787",
@@ -1132,8 +1132,8 @@
     "text": "A single stroke across five cells looks the same as five separate clicks. Undoing one stroke restores five cells in the first case and one in the second. A stroke runs from pressing the mouse button to releasing it."
   },
   "pixel23": {
-    "source": "39e50edc4f450ed8",
-    "text": "Choose a unit below to see how a case groups the <strong>starting state, editing sequence and expected result</strong> in the specification."
+    "source": "00663d9b58425162",
+    "text": "Choose what one Undo should reverse in the main app. The prompt, editing steps and expected result update together."
   },
   "pixel24": {
     "source": "3bbc5b016db8733c",
@@ -1172,8 +1172,8 @@
     "text": "Reset five cells"
   },
   "pixel33": {
-    "source": "c60e7482412fb124",
-    "text": "project.yml · Edit history"
+    "source": "e8b4d54abd213dd2",
+    "text": "project.yml · Undo in the main app"
   },
   "grove01": {
     "source": "a20c0b7b1bfb933a",
@@ -1228,8 +1228,8 @@
     "text": "<code>Survival</code> describes movement, automatic attacks and the time limit. <code>Upgrades</code> has only a goal so far. Use gems dropped by enemies to improve attacks."
   },
   "grove14": {
-    "source": "f3e244ea4a5d1c79",
-    "text": "Keep the first version. Make a new one where enemies drop gems. When I collect enough, pause the game and let me choose faster attacks or multiple targets. Resume right where I left off after I choose."
+    "source": "2333e24cbda70ce4",
+    "text": "Add upgrades to the main game. Have defeated enemies drop gems. Pause the game after three gems and resume when I pick faster attacks or hitting multiple enemies at once."
   },
   "grove15": {
     "source": "cafbe641e6cd3a67",
@@ -1288,8 +1288,8 @@
     "text": "The test collects the last gem and tries to move for two seconds using the game code. The first two rows check pause and resume. The last two count kills at the current attack intervals."
   },
   "grove29": {
-    "source": "4f5cea96f9aa1b50",
-    "text": "Changing the intervals means recalculating the expected kills. The rule and case for pausing during a choice still apply."
+    "source": "d702c1a42c209619",
+    "text": "Changing the attack interval changes the expected number of defeats. You can still reuse the rule and test that the game pauses while you choose an upgrade."
   },
   "grove30": {
     "source": "dd56be47cdd31eb1",
@@ -1360,172 +1360,60 @@
     "text": "project.yml · All four features so far"
   },
   "outputs01": {
-    "source": "2f4e4e4b8ea100fb",
-    "text": "Build several timers, keep them under outputs/ and continue from any version."
+    "source": "3faa6d21031aabb2",
+    "text": "Keep developing the main app, try alternatives when needed and bring back the changes you want."
   },
   "outputs02": {
-    "source": "508f08f021fa0a18",
-    "text": "If your agent overwrites the app every time, it’s hard to revisit a behavior you liked yesterday. Share one <code>project.yml</code> and store each build separately in <code>outputs/</code>. Then you can run builds side by side or start again from an older one."
-  },
-  "outputs03": {
-    "source": "aa1205c4964bfb13",
-    "text": "Build two versions of one timer"
-  },
-  "outputs04": {
-    "source": "92c33407a1ca9bdd",
-    "text": "You need a countdown for a five-minute talk. It must stop at zero. Should it show just digits or a shrinking bar as well? Try both before deciding."
-  },
-  "outputs05": {
-    "source": "8ae02037f76a02f9",
-    "text": "Invoke the <a href=\"installation.html#skills\">Kimjang Skill</a> and tell it where to put each version."
-  },
-  "outputs06": {
-    "source": "6471858f4735d943",
-    "text": "Build two five-minute presentation timers for the browser. Start at 05:00 and stop at 00:00. Put A with digits only in outputs/001-digits/ and B with a bar below the digits showing time left in outputs/002-bar/. Make each open from app/index.html."
-  },
-  "outputs07": {
-    "source": "29859d5f16afeb3f",
-    "text": "Open each <code>app/index.html</code> in a separate window. Both timers must run for the same duration. We haven’t decided whether the bar is essential."
-  },
-  "outputs08": {
-    "source": "057aabd90425bd98",
-    "text": "Branch from the version you like"
-  },
-  "outputs09": {
-    "source": "55bcbbaf2c2e5e58",
-    "text": "B’s bar is easy to glance at during a talk, but the digits are hard to read at a distance. Keep B and test larger digits and higher contrast separately."
-  },
-  "outputs10": {
-    "source": "73327fa10c0da17a",
-    "text": "Make two more versions from outputs/002-bar/. Only enlarge the digits in 003-bar-large. Only darken the background in 004-bar-dark. Put both under outputs/ and keep 001 and 002."
-  },
-  "outputs11": {
-    "source": "235ad41aa4c32b41",
-    "text": "Now we have four versions. We can also try something different from 001. Repeat this process and the folder can grow to dozens of builds."
-  },
-  "outputs12": {
-    "source": "6073a14614333e59",
-    "text": "Here we use <code>sequence-display-change</code> for folder names. We created <code>040-bar-keys</code> last, but it branches from <code>003-bar-large</code>. <strong>Choose names and version counts that suit your project.</strong>"
-  },
-  "outputs13": {
-    "source": "1848288c7878d1e2",
-    "text": "What goes into the specification after you pick a version?"
-  },
-  "outputs14": {
-    "source": "459f2b292d6639ab",
-    "text": "Suppose you want to continue from 003, keep the bar in future builds and keep experimenting with digit size."
-  },
-  "outputs15": {
-    "source": "a0b51b90d1b2d4b6",
-    "text": "Work in outputs/003-bar-large/ now. Always show a bar under the digits for the time left. I’ll keep adjusting the digit size just in this version."
-  },
-  "outputs16": {
-    "source": "4111e3853a2d267d",
-    "text": "The AI records the bar requirement in the root <code>project.yml</code>. Version 003 already has a bar, so the AI resizes the digits without asking again."
+    "source": "17fed6baeb9cca0a",
+    "text": "If you ask AI to make the text larger, which folder will it edit? Unless you name another target, it always edits the main app, regardless of which version you last opened or created."
   },
   "outputs17": {
-    "source": "fa41550444a2a7da",
-    "text": "Managing versions in outputs/ · Kimjang"
-  },
-  "outputs18": {
-    "source": "c2360ff8255002b7",
-    "text": "Example presentation timer workspace"
+    "source": "3a14c443d632c41a",
+    "text": "Main app and alternatives · Kimjang"
   },
   "outputs19": {
     "source": "dd0ab506090fb1ed",
     "text": "Agreed requirements"
   },
-  "outputs20": {
-    "source": "6bbf3cd3426f7fdf",
-    "text": "Each folder contains a standalone timer."
-  },
-  "outputs21": {
-    "source": "0b811d9474b0eac8",
-    "text": "Show time left in digits."
-  },
-  "outputs22": {
-    "source": "0630bf2d15346757",
-    "text": "Add a bar below the digits."
-  },
-  "outputs23": {
-    "source": "0068441e52d9b51f",
-    "text": "From 002"
-  },
-  "outputs24": {
-    "source": "77ed49b37e0c3acb",
-    "text": "Enlarge digits only."
-  },
-  "outputs25": {
-    "source": "3df21dd9266f8b66",
-    "text": "Darken the background only."
-  },
-  "outputs26": {
-    "source": "51d4e2f0ba714102",
-    "text": "From 001"
-  },
-  "outputs27": {
-    "source": "fd98f54c5280c0b9",
-    "text": "Add keyboard shortcuts."
-  },
-  "outputs28": {
-    "source": "5b71fc073109a656",
-    "text": "Add an end sound."
-  },
-  "outputs29": {
-    "source": "ecd3921405e5d516",
-    "text": "007 through 039 omitted"
-  },
-  "outputs30": {
-    "source": "62d02c927ec7e6b4",
-    "text": "From 003"
-  },
-  "outputs31": {
-    "source": "46bb37ce5c63ac68",
-    "text": "Keep large digits and add shortcuts."
-  },
-  "outputs32": {
-    "source": "958eba8a2923139e",
-    "text": "Evolve one version or Capture a shared rule →"
-  },
   "guides01": {
-    "source": "23689bf55bcac046",
-    "text": "Practical guides to comparing builds, adopting Kimjang and switching agents."
+    "source": "a8d9d3dc296756de",
+    "text": "Compare two ways to select photos and apply only the behavior you prefer. Learn how to start with an existing app and resume in a new chat."
   },
   "guides02": {
-    "source": "973783ed0af52781",
-    "text": "You’re building a photo app where people can select several photos to share. Should they have to click a small checkbox, or should a click anywhere on a photo select it?"
+    "source": "eef89700ca3adda8",
+    "text": "You want to share several photos from your gallery. A tiny checkbox is hard to hit, but if clicking the photo selects it, how will you open a preview later?"
   },
   "guides03": {
     "source": "2f8378a25028ae69",
     "text": "Change only the way people select photos"
   },
   "guides04": {
-    "source": "9437610638909e0d",
-    "text": "If you also change the thumbnail size, it’s hard to tell which change helped. Ask the <a href=\"installation.html#skills\">Kimjang Skill</a> for two layouts with the same photos in the same order."
+    "source": "4c9b7a3651d88c58",
+    "text": "Compare just the selection gesture first. Changing the size or order of the photos as well would make it harder to tell what helped."
   },
   "guides05": {
-    "source": "5672cb39e0d76801",
-    "text": "Build two photo pickers. Keep the size and order of the photos the same. In A, only the checkboxes should work. In B, let me click anywhere on a photo. A second click should deselect it."
+    "source": "e32588a6f5fc44bb",
+    "text": "Keep the current app and make two more photo pickers. In A, select only via the checkbox. In B, let me click anywhere on the photo. Clicking again should deselect it. Use the same photo sizes and order."
   },
   "guides06": {
     "source": "70dc02685b396182",
     "text": "Try the two builds from <code>outputs/</code> below. In each one, select all three photos, then deselect just the middle one."
   },
   "guides08": {
-    "source": "8933a098ee9b150f",
-    "text": "How do you keep B’s selection behavior in future builds?"
+    "source": "206c103fbf14e5f8",
+    "text": "What should go into the main app?"
   },
   "captureRequest": {
-    "source": "8c0ef7b71d992616",
-    "text": "From now on, let me click anywhere on a photo to select it. Try larger previews only in B. I’ll decide later how many photos people can select at once."
+    "source": "390df20984a91c8d",
+    "text": "Let me select a photo anywhere on it in the main app, like B. Try larger photos only in B. I’ll decide on a selection limit later."
   },
   "captureSaved": {
-    "source": "e4828a44661be50e",
-    "text": "<strong>Shared spec</strong> Clicking anywhere on a photo selects it."
+    "source": "5bbe683011d9a1f0",
+    "text": "<strong>Main app</strong> The code and spec now let you click anywhere on a photo to select it and click again to deselect it."
   },
   "captureTrial": {
-    "source": "4fbe95c05c0e8cbd",
-    "text": "<strong>B’s spec and app</strong> Only B gets larger thumbnails."
+    "source": "a999329a89fdfc41",
+    "text": "<strong>Trial in B</strong> Photos are larger in B. Their size in A and the main app stays the same."
   },
   "captureOpen": {
     "source": "6df69e4f1f8f30e2",
@@ -1548,204 +1436,320 @@
     "text": "Suppose A and C stay selected. That tells us what the app does today. Record it if that’s what you want in future versions. If all three were deselected, check whether that was a bug first."
   },
   "guides14": {
-    "source": "a414e58fc43d4e4a",
-    "text": "In a new chat, give the agent the specification and <a href=\"outputs.html\">the path to the build you want to change</a>. Several versions may satisfy the same specification. The files alone won’t tell it which one to edit."
+    "source": "6abbd4f45edfe44a",
+    "text": "Yesterday you resized photos in B. Today you want a selection count in the app you use every day. Open the main project folder in a new chat and try this request."
   },
   "guides15": {
-    "source": "ef9dfc2cfc16637d",
-    "text": "To show a selection count, try the prompt below. Substitute the folder for your chosen version."
+    "source": "8018e3cf71724cdc",
+    "text": "With no other target specified, AI reads the main spec and code. B stays unchanged even though you worked on it last."
   },
   "guides16": {
-    "source": "081d0f23d06bbafe",
-    "text": "Read project.yml and work in outputs/photo-grid/. Show the number of selected photos at the top. Run the selection case before and after the change and compare results."
+    "source": "291ddfd9b72b0ba8",
+    "text": "Show the number of selected photos at the top. Keep the selection behavior. Test it by selecting three photos and clicking the middle one again."
   },
   "guides17": {
-    "source": "243c25aeca3b920b",
-    "text": "After deselecting the middle photo, the first and third should stay selected and the count should be 2. Check both the existing behavior and the new count."
+    "source": "84feff9411e858c8",
+    "text": "Only the first and third photos should remain selected, and the count should read 2. To try this just in B, start the prompt with “Work only in <code>outputs/002-b/</code>.”"
   },
   "spec01": {
-    "source": "74da18968019d7c2",
-    "text": "Learn how project.yml is structured, how feature maturity works and when to move features into specs/."
+    "source": "e655f2fc3f4c4c14",
+    "text": "Start with the two required fields in Kimjang v0.5, then add features, rules and tests and split them into files."
   },
   "spec02": {
-    "source": "76b15aa0caa0e948",
-    "text": "People and agents maintain requirements together in <code>project.yml</code>. Let’s build a character counter for a short bio and follow one request as it turns into rules and test cases."
+    "source": "f049da6ea0d629e9",
+    "text": "Describe what you want to build. AI uses the Kimjang Skill to create <code>project.yml</code> in your working folder. Here’s how to read and edit that file."
   },
   "spec03": {
-    "source": "1d195d2c3bd74321",
-    "text": "Do we need every field up front?"
+    "source": "a29931eaadd48f75",
+    "text": "Two lines are enough to start"
   },
   "spec04": {
-    "source": "258d7bddded79327",
-    "text": "Invoke the <a href=\"installation.html#skills\">Kimjang Skill</a> and describe the feature. If you haven’t decided how to count characters, start with just a goal in <code>desc</code>."
+    "source": "5aa09d1d5b13b8dd",
+    "text": "You can decide how to count characters later. Start by telling AI what you want to do."
   },
   "spec05": {
-    "source": "3952b77d4b9cfdea",
-    "text": "Build a web app that counts characters as I type my bio."
+    "source": "3c8e5552f33a1d83",
+    "text": "Build a web app that counts characters as I write my bio."
   },
   "spec06": {
-    "source": "752631c7b65eb51c",
-    "text": "desc: Count characters as I type my bio."
+    "source": "bda6b116cae7981e",
+    "text": "kimjang: \"0.5\"\nproject: Character counter"
   },
   "spec07": {
-    "source": "a4fa2cece42c5db8",
-    "text": "Maturity varies by feature"
+    "source": "fcadc5806c7d49e9",
+    "text": "Add rules and tests to a feature"
   },
   "spec08": {
-    "source": "ba12fb4d7e8632bb",
-    "text": "<strong>Specification maturity</strong> measures how precisely you’ve described a feature. You may know how to count characters but still be exploring how to warn users about a limit."
-  },
-  "spec09": {
-    "source": "d93bae054212556c",
-    "text": "A <strong>Level</strong> describes that maturity. <a href=\"concepts.html#maturity\">The kjlint specification checker</a> evaluates each feature’s rules and cases. You can start building at any level."
+    "source": "bc696812dc565f99",
+    "text": "Start with just the names under <code>features</code>. When a detail matters, expand that one entry and write the behavior underneath."
   },
   "spec10": {
-    "source": "77249feda563e95c",
-    "text": "Level 0 · Name the feature"
-  },
-  "spec11": {
-    "source": "af67b96441d031a5",
-    "text": "A project description alone has no feature to assess. Add “Count characters” to <code>features</code> and it starts at Level 0."
+    "source": "d711aee6e7826e03",
+    "text": "Start with feature names"
   },
   "spec12": {
-    "source": "c066fa59008bb341",
-    "text": "project: Character counter\ndesc: Count characters as I type my bio.\nfeatures:\n  - name: Count characters"
+    "source": "11c229370323fd4e",
+    "text": "kimjang: \"0.5\"\nproject: Character counter\nfeatures:\n  - Count characters\n  - Clear input\n  - Warn at the character limit"
   },
   "spec13": {
-    "source": "7db4fc46a5815580",
-    "text": "The first version reports 2 for “A B”. The publishing site counts the space too, so it reports 3."
+    "source": "19630361b6ab2797",
+    "text": "You type “A B” and the counter shows 2. The site where you’ll post your bio counts spaces, so the app can’t tell you how many characters you have left."
   },
   "spec14": {
-    "source": "c03ea26260270b72",
-    "text": "Level 1 · Add a rule"
+    "source": "f78c10646eb67912",
+    "text": "Use rules for behavior you want to preserve"
   },
   "spec15": {
-    "source": "bfcfc7b9e43ff263",
-    "text": "“Count each space as one character.” The request is clear, so the agent adds a rule to the feature and fixes the implementation."
+    "source": "589082c5e52d3c96",
+    "text": "“Count each space as one character.” AI changes <code>Count characters</code> to <code>name: Count characters</code> and adds a rule beneath it. The other features stay as they were."
   },
   "spec16": {
-    "source": "481359511f788dd0",
-    "text": "- name: Count characters\n    rules:\n      - Count each space as one character."
+    "source": "c750ecc2f6bf5285",
+    "text": "kimjang: \"0.5\"\nproject: Character counter\nfeatures:\n  - name: Count characters\n    rules:\n      - Each space counts as one character.\n  - Clear input\n  - Warn at the character limit"
   },
   "spec17": {
-    "source": "690210644e7c43a9",
-    "text": "Level 2 · Add a case or an example"
+    "source": "c917a3e4b662e7fe",
+    "text": "Add a regression check under tests"
   },
   "spec18": {
-    "source": "f0a69f43383aa628",
-    "text": "Record the input and expected count to catch the same mistake later. Ask the agent to check that “A B” always counts as 3. It adds a case. Put <code>cases</code> and <code>rules</code> at the same indentation."
-  },
-  "spec19": {
-    "source": "50f4cdfc8e30ba5a",
-    "text": "cases:\n      - name: Space between two letters\n        given: The field is empty.\n        when: Type “A B”.\n        then: The count is 3."
+    "source": "15ff944375159500",
+    "text": "Even if the algorithm changes, “A B” should still count as 3. Expand the rule into a <code>name</code> field and put the failing input and correct result directly underneath. That makes it clear which rule the test covers."
   },
   "spec20": {
-    "source": "cfc39e8defca9f04",
-    "text": "A feature reaches Level 2 with rules and at least one complete case or input/output example. This case leaves line breaks and emoji undecided."
-  },
-  "spec21": {
-    "source": "596ea5e8a3f25140",
-    "text": "The agent checks the specification with <code>kjlint</code>, then separately types “A B” in the app to verify the count is 3."
-  },
-  "spec22": {
-    "source": "0e4f066c6c010fa5",
-    "text": "Manage several features in one file"
-  },
-  "spec23": {
-    "source": "1a227016812a985a",
-    "text": "Below, counting is at Level 2. Reset has only a rule, so it’s at Level 1. The limit warning has only a name, so it’s at Level 0. Don’t declare <code>level</code> in the file."
+    "source": "033d1af6cd9cf790",
+    "text": "For features and rules, a string means the same as an object with only a <code>name</code>. Add context in <code>desc</code> and more specific conditions in nested <code>rules</code>. Add tests where they help."
   },
   "spec24": {
-    "source": "815ee4d3dd52f747",
-    "text": "project: Character counter\ndesc: Count characters as I type my bio.\nfeatures:\n  - name: Count characters\n    rules:\n      - Count each space as one character.\n    cases:\n      - name: Space between two letters\n        given: The field is empty.\n        when: Type “A B”.\n        then: The count is 3.\n  - name: Reset input\n    rules:\n      - Reset clears the field and sets the count to zero.\n  - name: Character limit warning"
+    "source": "d4e8988022940095",
+    "text": "kimjang: \"0.5\"\nproject: Character counter\nfeatures:\n  - name: Count characters\n    rules:\n      - name: Each space counts as one character.\n        tests:\n          - name: Space between letters\n            desc: Match the site where the bio will appear.\n            input: \"A B\"\n            expected: 3\n  - Clear input\n  - Warn at the character limit"
+  },
+  "specComparisonTitle": {
+    "source": "05bc57d5222cb504",
+    "text": "Does a test belong under a rule or a feature?"
   },
   "spec25": {
-    "source": "62e149ba9248be2c",
-    "text": "Use <code>cases</code> to describe what users do. For a function’s input and return value, <code>examples</code> can be simpler. You only need to record each condition once."
+    "source": "70e1905f109d823f",
+    "text": "Counting “A B” checks only the space rule. Clearing the text involves the input, the counter and whether you can type again immediately. Put a test that spans those behaviors under the feature."
   },
   "spec26": {
-    "source": "fe56ebe3d6becdbb",
-    "text": "examples:\n      - input: \"A B\"\n        expected: 3"
-  },
-  "spec27": {
-    "source": "7feef61dd31c8447",
-    "text": "A named case is valid. It’s complete once it includes <code>given</code>, <code>when</code> and <code>then</code>. Without its own rules, a feature stays at Level 0 even with complete cases or shared project rules."
+    "source": "48438ee38192af7e",
+    "text": "kimjang: \"0.5\"\nproject: Character counter\nfeatures:\n  - name: Clear input\n    rules:\n      - name: Reset restores the initial state.\n        rules:\n          - Clear the input.\n          - Show a count of 0.\n      - Keep the cursor in the input after reset.\n    tests:\n      - name: Clear all text\n        input: Type “A B” and press Reset.\n        expected: The input is empty and focused, and the count is 0."
   },
   "spec28": {
-    "source": "085671ddd1bdf3b7",
-    "text": "When reviewing a change, look for the behavior to preserve in <code>rules</code>. Would a check in <code>cases</code> or <code>examples</code> fail if it disappeared?"
+    "source": "b4cd2bdd6384481a",
+    "text": "Each field lists its type, whether it’s required and an example. Indented fields belong to an object in the array above. Nest <code>features</code> and <code>rules</code> as deeply as needed."
   },
   "spec29": {
-    "source": "38af6296eeebceef",
-    "text": "Use the English keys below and write descriptions and rules in your team’s language. Save as UTF-8, omit empty lists and quote strings that could parse as numbers or dates."
+    "source": "85a6481f2d91b0d3",
+    "text": "Save as UTF-8. Write keys in English and values in your team’s language. Omit unused arrays. For <code>input</code> and <code>expected</code>, an empty array, <code>false</code>, <code>0</code> and <code>null</code> are all valid values."
+  },
+  "specRequired": {
+    "source": "9825053d04ac1829",
+    "text": "Required"
+  },
+  "specOptional": {
+    "source": "8d1a750c9351d1b8",
+    "text": "Optional"
+  },
+  "fieldRuleRequired": {
+    "source": "7d65e65e8b4d4223",
+    "text": "Required in objects"
+  },
+  "fieldString": {
+    "source": "6ca8363c8567d414",
+    "text": "String"
+  },
+  "fieldStringList": {
+    "source": "c6c88b83fd161287",
+    "text": "Array of strings"
+  },
+  "fieldObjectList": {
+    "source": "34b7c57fdc87a5c9",
+    "text": "Array of objects"
+  },
+  "fieldValue": {
+    "source": "8349f88520dd688e",
+    "text": "Scalar, array or object"
+  },
+  "fieldSample": {
+    "source": "fc21b1af43c60107",
+    "text": "Example"
   },
   "spec30": {
-    "source": "fe2fe8780b40dced",
-    "text": "Project name. Include at least one top-level field from <code>project</code>, <code>desc</code>, <code>rules</code> and <code>features</code>."
+    "source": "4343419b99408139",
+    "text": "The project name. Use a recognizable working name until you decide."
+  },
+  "projectSample": {
+    "source": "508b54e047521822",
+    "text": "Character counter"
   },
   "spec31": {
-    "source": "9212f27fca35c6f4",
-    "text": "Purpose or context for a project, feature, rule or case. Formulas and pseudocode are welcome. Code in the specification never runs automatically."
+    "source": "6c71b8608920efd4",
+    "text": "Describe who uses the project and why in one sentence."
   },
-  "spec32": {
-    "source": "6876467000be9093",
-    "text": "List of features. Nest <code>features</code> inside a feature to group smaller features."
+  "purposeSample": {
+    "source": "227403bfb9a418c7",
+    "text": "Check the character count while writing a bio."
   },
-  "spec33": {
-    "source": "af792850e3bfe4c9",
-    "text": "Features and cases require a <code>name</code>. Use an <code>id</code> only when you need to track a feature through a rename or move."
+  "stackSample": {
+    "source": "8e10266e8ac12de8",
+    "text": "[TypeScript, Lit]"
+  },
+  "stylesSample": {
+    "source": "a904caa33fdf7a45",
+    "text": "[Use dark text on a light background.]"
   },
   "spec34": {
-    "source": "de2081b819425f2f",
-    "text": "Agreed behavior or constraints as strings. To explain a rule, separate <code>text</code> and <code>desc</code>. Write shared rules once at the project level."
+    "source": "9e4d26102d0ad383",
+    "text": "Project-wide rules. Start with a sentence. Expand it into an object for context, nested rules or tests."
   },
-  "spec35": {
-    "source": "aad447aefb8f496e",
-    "text": "Describe the starting conditions (given), action (when) and observable outcome (then). The format draws on <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://cucumber.io/docs/gherkin/reference/\">Gherkin</a> scenarios."
+  "rootRuleSample": {
+    "source": "366e2fded25b0cd6",
+    "text": "[Keep entered text off the server.]"
   },
-  "spec36": {
-    "source": "58d1c422f8b481f4",
-    "text": "Pair an input (<code>input</code>) with its expected result (<code>expected</code>). Keep actual results in the test report for that build."
+  "fieldRuleText": {
+    "source": "f87a708c80a87b7c",
+    "text": "Write a sentence that makes sense on its own."
+  },
+  "rootTextSample": {
+    "source": "27ee8f6204239404",
+    "text": "Keep entered text off the server."
+  },
+  "fieldRuleDesc": {
+    "source": "f692ed8a461b3afd",
+    "text": "Explain why this rule exists."
+  },
+  "rootReasonSample": {
+    "source": "5c29a8e051826b0b",
+    "text": "The text may be an unpublished draft."
+  },
+  "historySample": {
+    "source": "8d05380f0b684977",
+    "text": "[Fixed the counter to include spaces.]"
+  },
+  "spec32": {
+    "source": "f4e6f185e444a87d",
+    "text": "List feature names as strings. Expand only entries that need a description or rules."
+  },
+  "featureSample": {
+    "source": "333fe3c9b6ebd65e",
+    "text": "[Count characters, Clear input]"
+  },
+  "fieldName": {
+    "source": "d8cebc926a05d487",
+    "text": "Choose a name unique among siblings."
+  },
+  "nameSample": {
+    "source": "46a6133e70dbe77d",
+    "text": "Count characters"
+  },
+  "spec33": {
+    "source": "4b8cc9aa2f8894c1",
+    "text": "Use a stable ID only if you need to track a feature across renames or moves."
+  },
+  "idSample": {
+    "source": "186b34e5b34287bc",
+    "text": "character-count"
+  },
+  "fieldFeatureDesc": {
+    "source": "be53798b1c3360df",
+    "text": "Describe what the feature lets you do. A formula or pseudocode can explain a calculation."
+  },
+  "featureDescSample": {
+    "source": "a0bd5cd21d5feee8",
+    "text": "See the character count as you type."
+  },
+  "fieldFeatureStack": {
+    "source": "d496a94f3595178e",
+    "text": "List technologies specific to this feature."
+  },
+  "featureStackSample": {
+    "source": "671035d99b1c64d7",
+    "text": "[Use Intl.Segmenter to identify characters.]"
+  },
+  "fieldFeatureStyle": {
+    "source": "aac1dabcdad5c64b",
+    "text": "Describe visible details of this feature."
+  },
+  "featureStyleSample": {
+    "source": "f657842088442b2b",
+    "text": "[Show the count at the bottom right of the input.]"
+  },
+  "fieldFeatureRule": {
+    "source": "cd0c3a0601404b84",
+    "text": "Rules specific to this feature. Group detailed conditions under the rule they qualify."
+  },
+  "featureRuleSample": {
+    "source": "dd903bbc9ebead65",
+    "text": "[Each space counts as one character.]"
+  },
+  "featureTextSample": {
+    "source": "89fe2befb6a41bb4",
+    "text": "Each space counts as one character."
+  },
+  "featureReasonSample": {
+    "source": "d777f36b045f0dc4",
+    "text": "The publishing site counts spaces too."
+  },
+  "fieldInput": {
+    "source": "645fc1142e7b0213",
+    "text": "The value to test. Group multiple values in an array or object."
+  },
+  "inputSample": {
+    "source": "247c3f5b5a2b47c0",
+    "text": "\"A B\""
+  },
+  "fieldExpected": {
+    "source": "618ee3e4282ac8e3",
+    "text": "Give the result the rule requires for this input. Match the type you’ll compare, such as a number, string, array or object."
+  },
+  "expectedSample": {
+    "source": "4e07408562bedb8b",
+    "text": "3"
+  },
+  "fieldNested": {
+    "source": "86d2251b905227a9",
+    "text": "Use this to divide a feature into smaller parts. Each entry follows the <a href=\"#feature-fields\">same feature structure</a>."
+  },
+  "nestedSample": {
+    "source": "c90750b4c9d27006",
+    "text": "[{name: Count characters per line}]"
+  },
+  "fieldRuleExtra": {
+    "source": "bd15373e1be4a45e",
+    "text": "Optional in objects"
   },
   "spec37": {
-    "source": "7ace8bf37e711174",
-    "text": "Each <code>.yml</code> file under <code>specs/</code> defines one feature. Discovery is automatic. Leaving the same name at the original level causes a duplicate error."
+    "source": "8b5d8deb7472f178",
+    "text": "Begin <code>features/count.yml</code> with the <code>name</code> of a single feature. The version and project name come from <code>project.yml</code>. Leaving the same feature in the original list creates a duplicate."
   },
   "spec38": {
-    "source": "770e7796e46f882c",
-    "text": "As the list of character-counting cases grows, the other features get harder to find. Move the entire counting feature out of the example above. Leave the other two in place."
+    "source": "689bedcad4596a1d",
+    "text": "As features accumulate, finding the right place to edit gets harder. If the character counter changes often, move that whole feature, including its rules and tests, to a file."
   },
   "spec39": {
-    "source": "7d19589d420c3658",
-    "text": "project: Character counter\ndesc: Count characters as I type my bio.\nfeatures:\n  - name: Reset input\n    rules:\n      - Reset clears the field and sets the count to zero.\n  - name: Character limit warning"
+    "source": "f9fc1e8b2f8f50b9",
+    "text": "kimjang: \"0.5\"\nproject: Character counter\nfeatures:\n  - Clear input\n  - Warn at the character limit"
   },
   "spec40": {
-    "source": "f4a4e2eff1aede9a",
-    "text": "name: Count characters\nrules:\n  - Count each space as one character.\ncases:\n  - name: Space between two letters\n    given: The field is empty.\n    when: Type “A B”.\n    then: The count is 3."
+    "source": "9f6e76cac6e981aa",
+    "text": "name: Count characters\nrules:\n  - name: Each space counts as one character.\n    tests:\n      - name: Space between letters\n        desc: Match the site where the bio will appear.\n        input: \"A B\"\n        expected: 3"
   },
   "spec41": {
-    "source": "a0bbf47606a2ac3c",
-    "text": "Features in <code>specs/count/</code> become children of <code>specs/count.yml</code>. Each folder needs a matching parent file."
+    "source": "df256dee991bb6c9",
+    "text": "If you later create <code>features/count/</code>, its features become children of <code>features/count.yml</code>. The parent file must have the same base name as the folder."
   },
   "spec42": {
-    "source": "3cdbca4e13bbc977",
-    "text": "Child features don’t inherit parent rules automatically. Only the feature’s own content determines its maturity."
-  },
-  "spec43": {
-    "source": "7ba1ab060a6caf42",
-    "text": "Count characters in the features list"
-  },
-  "spec44": {
-    "source": "3a307e256e329b0f",
-    "text": "Add to Count characters"
-  },
-  "spec45": {
-    "source": "08b57640019ea0a9",
-    "text": "Complete project.yml"
+    "source": "60369655000c4d7e",
+    "text": "Give a child feature its own rules. For finer details of an existing rule, add <code>rules</code> under that rule."
   },
   "spec46": {
-    "source": "56d6d26984792a46",
-    "text": "The same behavior as an input/output example"
+    "source": "4ec322914231255c",
+    "text": "project.yml · Clear input"
+  },
+  "specComparisonResult": {
+    "source": "7c922b4d7cf69e6d",
+    "text": "You can also describe the situation and action in <code>input</code>. Group several inputs in an array or object. Write an observable or comparable result in <code>expected</code>."
   },
   "spec47": {
     "source": "c296040f61ece883",
@@ -1760,28 +1764,28 @@
     "text": "Specification tools"
   },
   "tools03": {
-    "source": "035830f5ec4e8c61",
-    "text": "Connect the JSON Schema to spot misspelled fields as you type. Use <code>kjlint</code> to find features missing test cases. Both ship with the <a href=\"installation.html#skills\">Kimjang Skill</a>."
+    "source": "9c0b9f4f7a0a3759",
+    "text": "The Kimjang Skill includes <code>kjlint</code> to check the specification and a JSON Schema to flag field errors in your editor. Both come with the <a href=\"installation.html#skills\">Skill installation</a>."
   },
   "tools04": {
-    "source": "621f397cad7a80a6",
-    "text": "Check each feature with kjlint"
+    "source": "f29b0bd75c714440",
+    "text": "Validate the specification with kjlint"
   },
   "tools05": {
-    "source": "c5f6b4337a2d1d20",
-    "text": "After editing a specification, the agent runs <code>kjlint</code> to check the YAML structure. The <a href=\"spec.html#maturity\">Level</a> shows how precisely each feature is specified."
+    "source": "ee5b7d199ce53829",
+    "text": "AI runs <code>kjlint</code> after editing the specification. The Python and Node.js versions both read <code>project.yml</code>, separate files in <code>features/</code> and the optional <code>history.yml</code>. Check other projects and alternatives in <code>outputs/</code> separately."
   },
   "tools06": {
     "source": "4343593311dcab8d",
     "text": "For verification alone, invoke the Skill and ask “Check <code>project.yml</code> and just report the results.”"
   },
   "tools07": {
-    "source": "f77985c84db0f531",
-    "text": "How precisely does <a href=\"sky.html#first-spec\">the first Flappy Cat specification</a> define scoring and lift? Run this <a href=\"installation.html#runtime\">Node.js</a> command to compare them."
+    "source": "55c4828169b6bfda",
+    "text": "Here are the results for <a href=\"sky.html#first-spec\">Flappy Cat’s first specification</a>. If you installed the Codex Skill in this project, run the commands from its root."
   },
   "tools08": {
-    "source": "6bff39e3173867e9",
-    "text": "<code>Score</code> has two rules and one example. <code>Lift</code> has no rules. The result is <strong>PASS</strong> because this command checks structure only. Combine <code>--target case</code> with <code>--feature</code> to require a case for a specific feature."
+    "source": "b34546cd3e9a3306",
+    "text": "<code>Score</code> has two rules and one test. <code>Lift</code> has no rules yet. The total includes two project-wide rules. <code>PASS</code> means the file structure is valid."
   },
   "tools09": {
     "source": "9a5844e9035491dc",
@@ -1816,52 +1820,36 @@
     "text": "Python and Node.js commands with results →"
   },
   "kjlint01": {
-    "source": "e0aff9ba0eec4820",
-    "text": "Compare Python and Node.js commands and kjlint results using the Flappy Cat specification."
-  },
-  "kjlint02": {
-    "source": "fd1d779d97ef37ec",
-    "text": "kjlint output colors"
+    "source": "ba0ec1cb4fe51001",
+    "text": "Validate a Kimjang spec, inspect rules and tests by feature, and compare requirements across projects."
   },
   "kjlint03": {
     "source": "10d07781a0db92f5",
     "text": "kjlint runtime"
   },
   "kjlint04": {
-    "source": "0d1f54c72da9dfda",
-    "text": "kjlint commands and results"
+    "source": "6d1c692b5c8b85fd",
+    "text": "Run kjlint"
   },
   "kjlint05": {
-    "source": "3fce775fb2990b24",
-    "text": "You already have tests for scoring, but you’re still exploring flight controls. Can you require a stricter check for scoring alone? Run five checks on the same specification and choose commands for your terminal and CI."
+    "source": "7dfdb270ca234e0a",
+    "text": "The Skill checks the spec when AI edits it. Run the same tool in a terminal to inspect results or compare two versions yourself."
   },
   "kjlint06": {
-    "source": "7636581a3815a560",
-    "text": "Check the Flappy Cat specification"
+    "source": "c8d0b3e06c13ab5c",
+    "text": "Prepare the sample specification"
   },
   "kjlint07": {
-    "source": "0ed265e5532a6641",
-    "text": "In <a href=\"sky.html#first-spec\">the initial Flappy Cat specification</a>, <code>Score</code> has rules and an input/output example. <code>Lift</code> only describes the controls."
+    "source": "4f16523832ede958",
+    "text": "In this game, the cat scores a point for each gate it passes. We’ve settled the scoring rules and are still experimenting with jump height."
   },
   "kjlint08": {
-    "source": "03073115384de741",
-    "text": "Save the text above as <code>project.yml</code> in a separate folder. With the <a href=\"installation.html#skills\">Kimjang Skill installed</a>, ask your agent to compare the two features."
+    "source": "be83214ca1482fe1",
+    "text": "Save the text above as <code>project.yml</code>. If you’ve <a href=\"installation.html#skills\">installed the Skill</a> in the project, you can ask AI to check it now."
   },
   "kjlint09": {
-    "source": "545e12e9ca817884",
-    "text": "Check the specification maturity of Score and Lift in project.yml. Explain why they differ."
-  },
-  "kjlint10": {
-    "source": "20276071a3212f7f",
-    "text": "<strong>A Level describes how precisely a feature is specified.</strong> Test the game itself separately."
-  },
-  "kjlint11": {
-    "source": "d01bdc1a26db025e",
-    "text": "Level 0 has no rules. Level 1 has rules only. Level 2 adds at least one complete case or input/output example. <a href=\"spec.html#maturity\">YAML examples by level</a>"
-  },
-  "kjlint12": {
-    "source": "f33ebba8b6d755c8",
-    "text": "Use <code>--feature</code> to select a feature and <code>--target</code> to set the minimum level. For example, <code>--feature Score --target case</code> requires Level 2 only for scoring. See the fifth run below."
+    "source": "204b8ca6aa92a91b",
+    "text": "Check project.yml and tell me which rules and tests apply to Score and Lift. Don’t change any files."
   },
   "kjlint13": {
     "source": "e9f3d81a6fce2df3",
@@ -1880,48 +1868,36 @@
     "text": "01　Check the whole specification"
   },
   "kjlint17": {
-    "source": "0a48dca5da523091",
-    "text": "No target. Score has rules and an example, so it reaches Level 2. Lift has only a description and stays at Level 0. The structure is valid, so the check passes."
+    "source": "df2e478fba15e6cd",
+    "text": "The total includes the two rules for <code>Score</code> and two project rules at the top of the file. Features like <code>Lift</code> are valid even without rules."
   },
   "kjlint18": {
-    "source": "6843e8d1e9e52055",
-    "text": "02　Inspect Lift only"
+    "source": "febfc9efac28b6b7",
+    "text": "02　Inspect one feature"
   },
   "kjlint19": {
-    "source": "b33bedf36f2a2790",
-    "text": "Keep building while you compare controls. Filtering the output to one feature still checks the entire file’s structure."
+    "source": "c44e206f34bd6a3c",
+    "text": "After editing scoring, use <code>--feature Score</code> to count its rules, nested rules and tests. Child features count separately. If a name is ambiguous, use a <code>parent/child</code> path or <code>id</code>."
   },
   "kjlint20": {
-    "source": "52717fc08affaef4",
-    "text": "03　Require Level 2 for every feature"
+    "source": "73932e4367b9e7f4",
+    "text": "03　Read a required field error"
   },
   "kjlint21": {
-    "source": "b29f051bad8d81c7",
-    "text": "Every feature needs rules and a complete case or input/output example. Lift falls short, so the exit code is 1."
+    "source": "e2b74a3123c78190",
+    "text": "Remove the quotes on line 1 and YAML reads <code>0.5</code> as a number. The error points to the value starting in column 10 of line 1. Restore <code>kimjang: \"0.5\"</code> and run the check again."
   },
   "kjlint22": {
-    "source": "74fc51ff867a75d2",
-    "text": "04　Require Level 2 only for Lift"
-  },
-  "kjlint23": {
-    "source": "7bbd5d4832d78f00",
-    "text": "The location <code>17:5</code> means line 17, column 5. Once you choose a lift speed, add a rule and a case for tapping during a fall to meet the target."
-  },
-  "kjlint24": {
-    "source": "f362c57adcc38da6",
-    "text": "05　Require Level 2 only for Score"
-  },
-  "kjlint25": {
-    "source": "34c730bc0ffc8a9b",
-    "text": "Only Score has a target. It passes even though Lift stays at Level 0. Test the game’s scoring separately."
+    "source": "8c39ab4b4b077c83",
+    "text": "04　Compare the main spec with an alternative"
   },
   "kjlint26": {
-    "source": "1851c7e1ad22d2c2",
-    "text": "Interpret exit codes in CI"
+    "source": "028e34582f45ce37",
+    "text": "Automation options and exit codes"
   },
   "kjlint27": {
-    "source": "b17a5493d789633b",
-    "text": "Add the fifth command to CI to protect scoring rules and cases while you tune the controls. Commit the project Skill to Git and provision <a href=\"installation.html#runtime\">Node.js or Python with its dependencies</a>."
+    "source": "4a1892efb6406778",
+    "text": "<code>--advice</code> flags duplicate rules in the same scope and tests that expect different results for identical inputs. Advice and spec differences alone don’t cause a failure."
   },
   "kjlint28": {
     "source": "d0b0db881a951e80",
@@ -1932,16 +1908,16 @@
     "text": "Meaning"
   },
   "kjlint30": {
-    "source": "57c4137868b27ac1",
-    "text": "The structure is valid and all requested conditions are met."
+    "source": "0e77984f8819f83d",
+    "text": "Valid specification structure. Check the app’s test results separately."
   },
   "kjlint31": {
-    "source": "be52975344861525",
-    "text": "The specification is invalid or misses a maturity target."
+    "source": "bfbf9781e9310483",
+    "text": "Invalid specification, unreadable file or ambiguous or missing feature."
   },
   "kjlint32": {
-    "source": "ca07064f0fa4a343",
-    "text": "Unsupported option or invalid target."
+    "source": "30e44946fd4f022a",
+    "text": "Invalid command-line option or argument."
   },
   "kjlint33": {
     "source": "65b3d140d913d135",
@@ -1992,8 +1968,8 @@
     "text": "Should I learn YAML first?"
   },
   "faq09": {
-    "source": "5ffd5cef0e92dc55",
-    "text": "Start by describing the feature. When the agent writes the specification, check that it captures what future builds must preserve. <a href=\"quickstart.html#capture\">The Capture step in Quickstart</a> shows how your choice changes YAML."
+    "source": "ab76d084c2533e3a",
+    "text": "Describe what you want and AI writes the spec. See the first request and its result in <a href=\"quickstart.html#generate\">Build a notepad</a>."
   },
   "faq10": {
     "source": "9d296650220f4872",
@@ -2004,40 +1980,40 @@
     "text": "Why do builds from the same specification differ?"
   },
   "faq12": {
-    "source": "89adf924f9c52c5f",
-    "text": "The specification defines shared behavior. Agents can fill in undecided details differently. If you find a difference, look for an applicable rule. If one exists, test each build under the same conditions."
+    "source": "363f24fc69104cf5",
+    "text": "Details left open in the specification may vary. Compare results on the same input. Fix any rule violations. If both approaches work, try them and decide."
   },
   "faq13": {
     "source": "69e9260c3d2c9bf5",
     "text": "Do I need to edit the specification after every code change?"
   },
   "faq14": {
-    "source": "f203ad0820aadf53",
-    "text": "Fixing a bug to meet an existing rule leaves the specification intact. When the desired behavior changes, tell the agent. The Kimjang Skill guides it to update the feature’s rules and test cases together."
+    "source": "75872fc1fdc1e7e3",
+    "text": "When a fix restores the agreed behavior, keep the rule. If the bug could recur, record steps and expected results under <code>tests</code>. When changing behavior intentionally, update both the rule and its tests."
   },
   "faq15": {
-    "source": "5e2c147ae2d0f062",
-    "text": "Does picking one version make every detail a requirement?"
+    "source": "5d923c9dd04214e3",
+    "text": "If I say “I like B”, will AI work on B next?"
   },
   "faq16": {
-    "source": "4e8e3ad418b54559",
-    "text": "Your choice sets the starting point for further work. Only behavior you agree to preserve enters the specification. If that’s unclear, the agent asks. <a href=\"concepts.html#workflow\">Evolve and Capture</a>"
+    "source": "85e6c0ef90139b7b",
+    "text": "No. Expressing a preference doesn’t change files or select a target. “Bring B’s search into the main app” and “Fix search only in B” are different requests. <a href=\"outputs.html#workflow\">Compare requests →</a>"
   },
   "faq17": {
     "source": "8522ccf270040fe3",
     "text": "Do old versions change when I update the specification?"
   },
   "faq18": {
-    "source": "64309fca5c1fbb76",
-    "text": "Older versions stay intact. Name the version you want to improve. To compare without changes, say “Leave code and specifications alone and just report the verification results.”"
+    "source": "f6d9c57dfa11e22f",
+    "text": "The main app and alternatives are independent. Specify where to apply the rule you want to keep. If you ask only for a comparison, neither side changes."
   },
   "faq19": {
     "source": "b0d6cae49be4e98b",
     "text": "Why can the app have bugs after kjlint passes?"
   },
   "faq20": {
-    "source": "cc1952f16501ae09",
-    "text": "<a href=\"tools.html#lint\"><code>kjlint</code></a> checks YAML structure and requested maturity targets. Run the app and compare actual behavior with expectations. <code>NOT TESTED</code> means the check couldn’t run or the result couldn’t be confirmed."
+    "source": "5b2ec32b79ec7736",
+    "text": "<code>kjlint</code> checks file structure. A valid spec can pass with no tests. AI runs the app separately to check its rules. <code>NOT TESTED</code> means the check couldn’t run or evidence was insufficient."
   },
   "svgcycle01": {
     "source": "ecfc73ff88f0e8b5",
@@ -2064,12 +2040,12 @@
     "text": "Behavior to keep"
   },
   "svgkimjangloop01": {
-    "source": "60c19a804896c3d7",
-    "text": "From one spec to many builds and back"
+    "source": "208b238001f72282",
+    "text": "Discover requirements and refine the app"
   },
   "svgkimjangloop02": {
-    "source": "1ca24d4cd52de333",
-    "text": "The agent builds several versions. Test them, try them and record what to keep. Repeat as you learn."
+    "source": "90e09b34ae536c0a",
+    "text": "Build from the spec and create alternatives only when needed. Try the app, verify its behavior and record what you agree to keep."
   },
   "svgkimjangloop03": {
     "source": "0cb572ca5ca748ee",
@@ -2088,12 +2064,12 @@
     "text": "and produces working software."
   },
   "svgkimjangloop07": {
-    "source": "9168f74acbb3a0a2",
-    "text": "Try several implementations"
+    "source": "9570af08319b81b1",
+    "text": "When a choice is hard,"
   },
   "svgkimjangloop08": {
-    "source": "056c8758ccc17092",
-    "text": "of the same specification."
+    "source": "7c1ec4a861744866",
+    "text": "try several alternatives."
   },
   "svgkimjangloop09": {
     "source": "b06eeffed8c2074d",
@@ -2112,8 +2088,8 @@
     "text": "until the requirements are clear."
   },
   "svgkimjangloop13": {
-    "source": "de8d708dbc53fb6c",
-    "text": "Lint checks specification maturity."
+    "source": "799ab5fb5bde23a4",
+    "text": "Lint checks the structure."
   },
   "svgkimjangloop14": {
     "source": "5d86baf3c154731b",
@@ -2244,20 +2220,20 @@
     "text": "Save automatically after each edit."
   },
   "jsnotepad06": {
-    "source": "4d9234f64d1f7926",
-    "text": "Just keep the requirement to reopen a saved note. I’ll decide when to save later."
+    "source": "9b7b906bafc6aac5",
+    "text": "I’ll try both a bit longer. Keep manual save in the main app."
   },
   "jsnotepad07": {
     "source": "68635c6b12050638",
     "text": "Reopening the notepad shows the saved note."
   },
   "jsnotepad08": {
-    "source": "38483cd0484195e7",
-    "text": "Reopen after changing the meeting time"
+    "source": "30c87c52a3d86c00",
+    "text": "Reopen without pressing Save"
   },
   "jsnotepad09": {
-    "source": "aa158552c9bac433",
-    "text": "“{note}” is saved."
+    "source": "0b32d50a4baae4e5",
+    "text": "The saved note reads “{note}”."
   },
   "jsnotepad10": {
     "source": "1ab71cd094d1fd02",
@@ -2268,8 +2244,8 @@
     "text": "The notepad shows “{note}”."
   },
   "jsnotepad12": {
-    "source": "df8e68631c376004",
-    "text": "Update only the shared specification. Leave both apps as they are."
+    "source": "d20744ea49041049",
+    "text": "Check the main code and specification together. Leave the comparison folders untouched."
   },
   "jsnotepad13": {
     "source": "645684146f05f37c",
@@ -2316,12 +2292,12 @@
     "text": "A kept the last explicit save. B kept the last edit."
   },
   "jsnotepad34": {
-    "source": "fd0eaa3f883c0a43",
-    "text": "Until you choose a save policy, you can compare the two results without scoring them."
+    "source": "dae7bc96f30be623",
+    "text": "Decision deferred. The main app keeps manual save."
   },
   "jsnotepad35": {
-    "source": "76ca56fef5301a24",
-    "text": "With your chosen rule, reopening should show “{note}”."
+    "source": "127eae5af21c215d",
+    "text": "Under your rule you should see “{note}”. This check compares the alternatives against the proposed rule for the main app. Their code stays unchanged."
   },
   "jspixel01": {
     "source": "91515f9862243a0c",
@@ -2352,8 +2328,8 @@
     "text": "Eraser"
   },
   "jspixel08": {
-    "source": "f8147603f36299c4",
-    "text": "Have Undo restore the original colors of {unit}. After Undo, painting a new cell should clear the Redo history."
+    "source": "31792c9597b009e2",
+    "text": "In the main editor, have one Undo restore the original colors {unit}. After Undo, painting another cell should prevent Redo from restoring the discarded edit."
   },
   "jspixel09": {
     "source": "ffc297e18752347a",
@@ -2364,8 +2340,8 @@
     "text": "the entire last stroke"
   },
   "jspixel11": {
-    "source": "3ed81ce4ccd59651",
-    "text": "I’ll try both a little longer. Don’t add any history rules or cases yet."
+    "source": "48c713842b05d2c9",
+    "text": "I’ll keep trying both. Don’t add any rules or tests for the undo unit yet."
   },
   "jspixel12": {
     "source": "00da1ce082443a8b",
@@ -2432,8 +2408,8 @@
     "text": "I’ll compare speeds a bit longer. Keep the scoring rules and leave lift speed open."
   },
   "jssky10": {
-    "source": "c1a19984f5c699de",
-    "text": "Keep the controls from {version}. However fast the cat is falling, make it rise at {speed} units per second immediately after a click or Space press. Keep scoring unchanged."
+    "source": "af197e153d3cd44e",
+    "text": "Bring only the flight controls from {version} into the main game. Immediately after a click or Space, the cat should rise at {speed} units per second regardless of how fast it was falling. Keep scoring unchanged."
   },
   "jssky11": {
     "source": "8dce146bd5e6d822",
@@ -2500,20 +2476,20 @@
     "text": "Check Reply to email"
   },
   "jstrial11": {
-    "source": "eac516f37d66c492",
-    "text": "Keep completed tasks where they are so I can find them again. I’ll decide on text size later."
+    "source": "0d6aac4c7b64a1aa",
+    "text": "Keep completed tasks in place in the main app. Keep the font size."
   },
   "jstrial12": {
-    "source": "d6420495e3f0c7c2",
-    "text": "Move completed tasks below unfinished ones so I can start the next task right away. I’ll decide on text size later."
+    "source": "64b3449d36ad9dbd",
+    "text": "Bring only B’s behavior of moving completed tasks down into the main app. Keep the font size."
   },
   "jstrial13": {
     "source": "7cb69f333fa10970",
     "text": "I’ll keep trying both versions. Don’t add an ordering rule yet."
   },
   "jstrial14": {
-    "source": "c6e9a293e1bcd892",
-    "text": "Rule and example added"
+    "source": "d6e2d127ec566357",
+    "text": "Rule and test added"
   },
   "jstrial15": {
     "source": "7d66a6056754330f",
@@ -2540,16 +2516,16 @@
     "text": "Features to build"
   },
   "jstutorial04": {
-    "source": "2480478e2baa272c",
-    "text": "Feature or case name"
+    "source": "baaec14622a24a53",
+    "text": "Feature, rule or test name"
   },
   "jstutorial05": {
     "source": "c65f991fca694588",
     "text": "Required behavior and constraints"
   },
   "jstutorial06": {
-    "source": "f6fe8948a582b39b",
-    "text": "Input and expected result pairs"
+    "source": "597528a1537af274",
+    "text": "Input and expected result to check again"
   },
   "jstutorial07": {
     "source": "90043ef08d022bd3",
@@ -2558,22 +2534,6 @@
   "jstutorial08": {
     "source": "5ecb5eadf9f23f77",
     "text": "Expected result for that input"
-  },
-  "jstutorial09": {
-    "source": "0179673360d30248",
-    "text": "Scenarios for checking behavior"
-  },
-  "jstutorial10": {
-    "source": "c34f8fb438610b09",
-    "text": "Starting state or conditions"
-  },
-  "jstutorial11": {
-    "source": "fd32da8a5a70a0e3",
-    "text": "User action or event"
-  },
-  "jstutorial12": {
-    "source": "aa3fa536878e9239",
-    "text": "Observable result"
   },
   "jstutorial13": {
     "source": "71424f2128d5136a",
@@ -2588,48 +2548,28 @@
     "text": "In this game, <code>gates</code> counts the obstacles the cat has passed."
   },
   "jswalk01": {
-    "source": "4e19f4c5fe318799",
-    "text": "rule and case added"
-  },
-  "outputs33": {
-    "source": "d9469734bb55b46c",
-    "text": "The root holds rules both timers share. Each folder has its app in <code>app/</code> and its complete specification in <code>project.yml</code>. Compare just the display rules below."
-  },
-  "outputs34": {
-    "source": "1c6f735488cfef92",
-    "text": "When you edit a version, its specification changes with it. Ask for a branch first if you want to keep the original."
-  },
-  "outputs35": {
-    "source": "1dead86fef0d44ec",
-    "text": "This version’s current specification"
-  },
-  "outputs36": {
-    "source": "2b5a699f78d482cc",
-    "text": "Runnable app and tests"
-  },
-  "outputs37": {
-    "source": "20fdbfbcab11e23c",
-    "text": "Before editing, the agent compares the selected version with the shared specification. Enlarging the digits in 001 updates its app and display rule without adding a bar."
+    "source": "bd06abe0bf73d4e5",
+    "text": "Apply rules and tests"
   },
   "kjlintDiff": {
-    "source": "e08e66b5ea7c4c5e",
-    "text": "Originally, only a click lifted the cat. Use <code>--compare</code> to see where Space was added. Use <code>--advice</code> to flag duplicate rules or examples with conflicting expectations for the same input within a feature. Neither differences nor suggestions cause a failure."
+    "source": "77a3a337b9911321",
+    "text": "Copy the file to <code>outputs/001-cat/project.yml</code>. In the copy only, change the description of <code>Lift</code> to <code>Click the game to lift the cat.</code>. The copy after <code>--compare</code> serves as the baseline for changes in the main spec."
   },
   "pomoTag": {
     "source": "2b021df020e0e30c",
     "text": "02　Foundations"
   },
   "pomoSummary": {
-    "source": "5e5c04b866e4326f",
-    "text": "How can I improve one version while leaving the others intact?"
+    "source": "762f3a4adb1da49c",
+    "text": "Keep a 25-minute timer for short tasks even after extending the main timer."
   },
   "pomoLink": {
     "source": "78414936dbef4e6c",
     "text": "Compare timers →"
   },
   "pomoIntro": {
-    "source": "4feff52af1aa520a",
-    "text": "A Pomodoro timer alternates focus sessions and breaks. Imagine you built two designs and updated just one. Days later, how much do you need to explain to an AI in a new chat to resume work on the other?"
+    "source": "0ed15192e4f8cc87",
+    "text": "Build a timer that alternates focused work with short breaks. You want 50 minutes on the timer you use most and 25 on the one for short tasks. Which files should change?"
   },
   "pomoFocus": {
     "source": "2f4a31aaf5bcafa6",
@@ -2640,72 +2580,72 @@
     "text": "Break"
   },
   "pomoFirst": {
-    "source": "732318e084718825",
-    "text": "Build one timer with two designs"
+    "source": "136a0e684d05cbe8",
+    "text": "Two ways to show the same 25 minutes"
   },
   "pomoBuild": {
-    "source": "d6b2b466de47cb7e",
-    "text": "Build a browser-based Pomodoro timer. Set focus sessions to 25 minutes and try 5-minute breaks for now. Show the remaining time as a ring in Orbit and as a bar in Bar. Make both versions. Reset should restore the full focus time."
+    "source": "438beba49b855c85",
+    "text": "Make a browser timer that cycles through 25 minutes of work and 5 minutes of rest. Use an orange ring for time remaining in the main timer, Orbit. For comparison, make Bar with a green bar in a separate folder."
   },
   "pomoTrial": {
     "source": "a9f07efcd86e230f",
     "text": "Choose “Preview after 10 minutes”. Both timers have 15 minutes left. Check that the ring and the bar are each 60% full."
   },
   "pomoSecond": {
-    "source": "caaefc38126569c6",
-    "text": "Try a longer session in one version"
+    "source": "436561eca3ad7c67",
+    "text": "Extend only the main timer"
   },
   "pomoChange": {
-    "source": "f848610c887457ee",
-    "text": "It’s already break time just as I’m getting into the flow. Let’s make 50 minutes the new focus duration. Only update Orbit for now."
+    "source": "9314fa41e965ae75",
+    "text": "It takes me a while to focus. Give me 50 minutes of work and keep the 5-minute break. Check that Reset also returns to 50 minutes."
   },
   "pomoRoot": {
-    "source": "918de310e733088c",
-    "text": "The shared spec and Orbit now use 50 minutes. Each design belongs to its own Output, so <code>styles</code> stays in the individual files. Bar’s spec and app still use 25 minutes."
+    "source": "0bc3b95a38783540",
+    "text": "With no target specified, AI edits the main timer, Orbit. Reset now expects 50:00. Both the spec and the app for Bar stay at 25 minutes."
   },
   "pomoThird": {
-    "source": "9fa729ab7a8cd9c3",
-    "text": "How can a new chat recover the context?"
+    "source": "ecff16fef05c807a",
+    "text": "You come back later and the timers disagree"
   },
   "pomoChat": {
-    "source": "ad41fe7f3e21ae11",
-    "text": "Open a new chat in the same project. Ask the AI to inspect both versions before editing anything."
+    "source": "636946f59937a341",
+    "text": "Is either wrong? Check each timer against its own spec, then compare the two specs."
   },
   "pomoCheck": {
-    "source": "f6eb2e3199c5fbc3",
-    "text": "Compare the Orbit and Bar specs with the shared spec. Check the time each timer shows after a reset. Don’t edit anything yet."
+    "source": "ff107e6c2772bab8",
+    "text": "Compare the main spec with outputs/001-bar. Reset both timers and check each against its own spec. Don’t edit any files."
   },
   "pomoActual": {
     "source": "00fa62c317da78ef",
     "text": "After Reset"
   },
   "pomoReason": {
-    "source": "2080c954af833964",
-    "text": "Orbit’s spec and app both say 50 minutes. Bar’s both say 25. A difference from the shared rule alone doesn’t prove Bar has a bug."
+    "source": "2cdd003840d8a637",
+    "text": "Both timers meet their own requirements. <b>Spec Diff</b> shows where they differ. What to change depends on what you want to build."
   },
   "pomoFourth": {
-    "source": "51d741384180bf6d",
-    "text": "How long should Bar run after Reset?"
+    "source": "43b08478dbe352a1",
+    "text": "This time, change only Bar"
   },
   "pomoEdit": {
-    "source": "a0afe43be398c379",
-    "text": "In Bar, make Reset start the next focus session immediately so I don’t have to start it manually."
+    "source": "42c4f15247991fb2",
+    "text": "Only in Bar, have Reset start a 25-minute work session immediately. Leave Orbit alone."
   },
   "pomoAsk": {
-    "source": "42acc95910dee895",
-    "text": "The AI asks, “Bar still uses 25 minutes, but the current spec says 50. Which duration should Reset use?” Choose a duration below and try Reset on both timers."
+    "source": "837b492d7a345ed8",
+    "text": "In Bar, you have to press Start after every reset. Let’s make one click enough. Pick a duration below to see the request and the result."
   },
   "pomoKeep": {
-    "source": "327026d1b271343f",
-    "text": "Keep 25 minutes"
+    "source": "a053613a4c5fa186",
+    "text": "Keep Bar at 25 min"
   },
   "pomoApply": {
-    "source": "bf7e76bbc0245541",
-    "text": "Use the current 50 minutes"
+    "source": "67c0a93d0ed9c1fb",
+    "text": "Set Bar to 50 min too"
   },
   "pomoEnd": {
-    "source": "4b4e3f31d821f21b",
-    "text": "Orbit and the shared specification stay at 50 minutes."
+    "source": "83c782fed86a3726",
+    "text": "The main timer, Orbit, returns to 50 minutes and waits for you to press Start."
   },
   "pomoStart": {
     "source": "b1f28cd21af730b2",
@@ -2728,8 +2668,8 @@
     "text": "Trial setting"
   },
   "endLater": {
-    "source": "99917dfbd2563ad4",
-    "text": "The choice is still open. Keep using this setting for now. Only shared requirements are in the spec."
+    "source": "62adc05c479a9499",
+    "text": "Decision deferred. You can keep trying these settings. They haven’t been added to the main specification."
   },
   "endTaskTitle": {
     "source": "fc3bca3642a805d0",
@@ -2816,8 +2756,8 @@
     "text": "Reset now starts Bar immediately at the current 50 minutes."
   },
   "endTime": {
-    "source": "5b592752ef31989a",
-    "text": "Changing the duration keeps the design intact. When you resume work, name the Output you want to change."
+    "source": "f49a55a50063b45a",
+    "text": "If you ask to add a chime next, AI will add it to Orbit by default, even though you last edited Bar."
   },
   "reverseStart": {
     "source": "696b07579aeed374",
@@ -2828,36 +2768,36 @@
     "text": "The AI lists the features in the root <code>project.yml</code>. Now check one interaction that could easily change during the redesign."
   },
   "reverseKeep": {
-    "source": "5976713cd19119e0",
-    "text": "Keep deselecting just the photo I click again. Record that example in the spec. I’ll decide on the selection limit later."
+    "source": "d47b4436dd8d49b3",
+    "text": "Keep the behavior where only the photo I click again is deselected. Add the check we just ran to the spec as a test. I’ll decide on the selection limit later."
   },
   "reverseEnd": {
     "source": "b9b18d0b33612e39",
     "text": "Repeat the clicks after the redesign to check that only A and C remain selected. We used three photos for the test. The selection limit is still undecided."
   },
   "mergeIntro": {
-    "source": "f9fb47a95178fe75",
-    "text": "With the larger thumbnails in B, too few photos fit on the screen. Try a new build with A’s small thumbnails and B’s click targets."
+    "source": "3c447658a73cb48e",
+    "text": "If you’re unsure about applying everything at once, ask about scope first. Even if you enlarged B’s photos, you can bring over just the selection behavior."
   },
   "mergeRequest": {
-    "source": "70748abb1b42c586",
-    "text": "Combine A’s compact grid with B’s ability to click anywhere on a photo to select it."
+    "source": "a1c28328fd4338fb",
+    "text": "Which files would change if we brought just B’s selection behavior into the main app? Keep the photo size. Show me the plan before editing anything."
   },
   "mergeOutcome": {
-    "source": "3695f73914c4d1e5",
-    "text": "<strong>Result</strong> The agent keeps A and B intact, creates C in <code>outputs/</code> and records both choices in C’s <code>project.yml</code>."
+    "source": "1a820d4addbc9b7d",
+    "text": "<strong>Changes</strong> The clickable area in the main view and the selection rule in <code>project.yml</code>. B’s photo size and history stay in B."
   },
   "mergeCheck": {
-    "source": "c97042b7fc8e324e",
-    "text": "<strong>Check</strong> Click the edge of a thumbnail in C twice. Only that photo should be selected, then deselected."
+    "source": "4c4e58c23e11c373",
+    "text": "<strong>Checks</strong> Click the edge of a photo twice. Only that photo should be selected and then deselected. Compare photo sizes before and after."
   },
   "mergePlan": {
-    "source": "7154e7164dd481cf",
-    "text": "A click selects a photo. I also want a preview. Suggest a way to support both without changing the files yet."
+    "source": "bc3d0a417e976056",
+    "text": "I want to keep click-to-select and add previews. Suggest a way for both actions to coexist."
   },
   "mergeReply": {
-    "source": "4c63a22d7ef9013a",
-    "text": "One option is to keep click-to-select and add a separate preview button. Asking for a plan leaves the files untouched."
+    "source": "564ab53335c63177",
+    "text": "For instance, click a photo to select it and use a zoom button to preview it. A request for suggestions alone leaves the app and spec untouched."
   },
   "courseApp": {
     "source": "f05481bea1ddf15b",
@@ -2876,8 +2816,8 @@
     "text": "What if I need to try it before I can decide?"
   },
   "cq2": {
-    "source": "1c3df6828801c5db",
-    "text": "How do I resume an older build in a new chat?"
+    "source": "64719fccb1a9efed",
+    "text": "How do you ask for a change to just one timer?"
   },
   "cq3": {
     "source": "f8dfdefb47c65db0",
@@ -2900,16 +2840,16 @@
     "text": "First, <a href=\"installation.html#skills\">install the Kimjang Skill</a> and make sure <a href=\"installation.html#runtime\">Node.js or Python</a> is available. Open the existing game’s source folder in Codex or Claude Code. You can start without a <code>project.yml</code>."
   },
   "skyRebuild": {
-    "source": "a98ff5eaf093570b",
-    "text": "Keep the original and build a new version with a sunset background. Retest scoring, retries and any flight rule I chose."
+    "source": "9ce8ab85e3dc923b",
+    "text": "Keep the main game and make another version with a sunset background. Check scoring and restart, plus the flight speed rule if we’ve settled it."
   },
   "fixTitle": {
     "source": "0d75438096aee0ad",
     "text": "A valid spec can still have a broken implementation"
   },
   "fixIntro": {
-    "source": "a4436d183607bf50",
-    "text": "A Level tells you how precisely a feature is specified. Pick a unit above and History reaches Level 2 with a rule and a complete case. Even when kjlint passes, you still need to run the implementation against that case."
+    "source": "207819f626ceb0f4",
+    "text": "The same stroke can undo different numbers of cells. Choosing a unit adds a rule and a test to <code>History</code>. Count how many cells actually revert."
   },
   "fixPrompt": {
     "source": "f75ffa88d8d643ec",
@@ -2944,12 +2884,12 @@
     "text": "After"
   },
   "taskFresh": {
-    "source": "d402e93f7f9d5f9e",
-    "text": "Once you choose an ordering rule, ask for a fresh build. Check the first task in the list below to see whether your choice carried over."
+    "source": "91528bd8b77e2817",
+    "text": "Now add task creation and deletion to the main app. If you chose an order, check it also applies to new tasks."
   },
   "taskBuild": {
-    "source": "b2afa5e92d9d7d4a",
-    "text": "Build a new version from the rules we’ve agreed on. Let me add and remove tasks too."
+    "source": "79c6c1460e87fec7",
+    "text": "Let me add and delete tasks. Keep the agreed order and verify it after I complete the first task."
   },
   "brickName": {
     "source": "770a46b201c77cfe",
@@ -3004,8 +2944,8 @@
     "text": "I’d like D to combine A’s aim, B’s multiball and C’s combos. Keep the originals intact. Show me the plan first."
   },
   "brickPreview": {
-    "source": "6fb9cdf29e436f88",
-    "text": "Keep all three originals and create D separately. C had just one ball, so its rules leave one question open. How should we score hits when two balls alternate?"
+    "source": "879cccdefe064dad",
+    "text": "Keep A, B and C and build a fourth alternative, D. C had only one ball, so we haven’t decided how to score when two balls break bricks in turns."
   },
   "brickQuestion": {
     "source": "b205f0bf7b6bf739",
@@ -3052,28 +2992,28 @@
     "text": "Play your combined version"
   },
   "brickChoice": {
-    "source": "7eb8f917b9db8e72",
-    "text": "Changing the choice above restarts D alone. After playing, capture the rule only if future builds should follow it."
+    "source": "297633f3fab4c592",
+    "text": "Changing the combo rule restarts D. Play it, then decide whether to keep the experiment in D or apply it to the main game. The spec below shows what goes into the main game."
   },
   "brickCapture": {
-    "source": "3c08e759b29ad88e",
-    "text": "Keep this rule in future builds"
+    "source": "75d5df01e0a475ce",
+    "text": "Apply D’s rules to the main game"
   },
   "brickLocal": {
     "source": "20ff0db501f338ed",
     "text": "Try in D only"
   },
   "brickDone": {
-    "source": "bbb93ab0fd70057f",
-    "text": "The spec now records the chosen streak rule and a two-ball example. A, B and C are intact."
+    "source": "12e66ef374f85b70",
+    "text": "The main game now uses two balls. We recorded the combo rule and scoring test. The comparison games remain unchanged."
   },
   "brickTrial": {
-    "source": "4dd34e03f42bff75",
-    "text": "Only D uses this scoring choice. The shared spec still leaves combos open."
+    "source": "96408eb60598008b",
+    "text": "Trying this only in D. The main specification below still has no combo rule."
   },
   "brickLesson": {
-    "source": "6a7c51b3914d52a9",
-    "text": "You can keep parts of several builds and wait until you play the result to settle the rules that emerge from combining them."
+    "source": "5f4fe092f9d6f9aa",
+    "text": "D lets us try a combination. If you adopt it, AI brings the selected features and rules into the main game and checks them together, keeping unrelated files and behavior intact."
   },
   "brickClear": {
     "source": "92792cb16ac4ae5b",
@@ -3092,16 +3032,16 @@
     "text": "Split the growing spec by feature"
   },
   "groveWhy": {
-    "source": "eaaae2d7e2a98971",
-    "text": "The first spec was just a few lines. Now <code>project.yml</code> holds eight rules and nine scenarios across four features. To change gem collection, you have to find it among the rules for survival, upgrades and pausing."
+    "source": "c9d9995a6685b945",
+    "text": "One file was enough at first. Now it holds eight rules and nine tests for survival, gems, upgrades and pausing. If you have to scan unrelated features to change gem collection, split the spec by feature."
   },
   "groveRequest": {
-    "source": "28fc206571dc996f",
-    "text": "Split survival, upgrades, gem collection and pausing into separate files. Keep behavior unchanged, compare the two specs and recheck the pause during upgrade selection."
+    "source": "11dbd015ab707ca9",
+    "text": "Split survival, upgrades, gems and pausing into separate files under features/. Preserve gameplay. Compare the specs before and after and check that time stops during upgrade selection."
   },
   "groveExplain": {
-    "source": "3f52fb6248df28fc",
-    "text": "Each feature now has its own file. The project name and description stay in the root. The agent discovers files in <code>specs/</code> automatically."
+    "source": "dbf9cd5f2e5f8a09",
+    "text": "The version, name and description stay in <code>project.yml</code>. Each of the four files in <code>features/</code> describes one feature. AI and <code>kjlint</code> follow the directory tree, so you don’t need to register paths."
   },
   "groveCheck": {
     "source": "5783a814878224de",
@@ -3180,12 +3120,12 @@
     "text": "Buying an upgrade reduces your gem balance. To see how many gems you’ve collected over the whole run, track your score separately from the gems you can spend."
   },
   "groveScoreAsk": {
-    "source": "b6b5bd9cf66c1287",
-    "text": "Read project.yml and specs/. Award one point for every gem collected. Spending gems on upgrades should never lower the score. Recheck the upgrade conditions and pause behavior."
+    "source": "e5297b01d19e7b88",
+    "text": "Read project.yml and features/. Add one point per gem collected. Spending gems on upgrades shouldn’t reduce the score. Recheck upgrade conditions and pausing."
   },
   "groveScope": {
-    "source": "ddc51d98f31d0898",
-    "text": "Only <code>specs/gems.yml</code> changes in the spec. The game code now counts and displays points. Upgrade costs and pause conditions stay the same."
+    "source": "84fb98d01e5ac598",
+    "text": "Only <code>features/gems.yml</code> changes in the spec. The game code now tracks and displays the score. The gem threshold and pause conditions stay the same."
   },
   "groveTry": {
     "source": "79ae7eaf9bd2a074",
@@ -3212,8 +3152,8 @@
     "text": "Before choosing"
   },
   "stackField": {
-    "source": "eb8237725e85dbe7",
-    "text": "List the technologies you plan to use. Put shared choices at the root and add a technology to a feature when only that feature needs it."
+    "source": "199d6c67a856b81a",
+    "text": "List project-wide technologies. Clarify their role if it could be ambiguous."
   },
   "stackTitle": {
     "source": "616ba20b06d61a40",
@@ -3228,8 +3168,8 @@
     "text": "A name is enough when the role is clear. Add a few words when the choice matters, such as where SQLite stores data. The AI asks before making a consequential assumption or choosing between incompatible technologies."
   },
   "stackRules": {
-    "source": "f9e764d96abbe9dc",
-    "text": "Omit <code>stack</code> to let the AI choose. Put mandatory constraints in <code>rules</code>. The stack has no effect on a feature’s Level."
+    "source": "bc0ccbf9385696ce",
+    "text": "Omit <code>stack</code> to let AI choose the technology. Put mandatory technical constraints under <code>rules</code>."
   },
   "stackMore": {
     "source": "0ae96b601e988efa",
@@ -3239,65 +3179,53 @@
     "source": "6442a3246009407c",
     "text": "What if you want to try the same game in different engines?"
   },
-  "outputsStackIntro": {
-    "source": "6d102f6abc8f478d",
-    "text": "Suppose you like the game rules but you’re still deciding which engine to use. Even if the shared spec lists Phaser, you can compare builds in other engines."
-  },
   "outputsStackAsk": {
-    "source": "e5fe28e243ba82ad",
-    "text": "Build the same game in Phaser, Godot and Unity. Use the same scoring rules and course in all three. Leave the shared spec alone while I compare them."
+    "source": "95f7fca4aa4da258",
+    "text": "Keep the original game. Make prototypes in Phaser, Godot and Unity with identical scoring and controls."
   },
   "outputsStackDiff": {
     "source": "bd732187685f12cf",
     "text": "Each version lists the technologies it actually uses in <code>stack</code>. Here are those lists from the three specifications."
   },
-  "outputsStackKeep": {
-    "source": "d29157b0d6a59af9",
-    "text": "Widening the gaps between obstacles in the Godot version also updates its rule. The agent keeps Godot even if the shared specification lists Phaser."
-  },
-  "outputsStackCapture": {
-    "source": "2f66e2270c9ca7ae",
-    "text": "“Use Godot for new builds from now on” updates the shared <code>stack</code>. Choosing the feel of the controls in the Godot version leaves the shared engine unchanged."
-  },
   "checkpointIntro": {
-    "source": "dffd297a38ada0d9",
-    "text": "“I like B” could refer to the click target, the larger thumbnails or both. The agent checks which decision to keep."
+    "source": "1f329a129d5acee2",
+    "text": "“I like B better” leaves it unclear which differences to keep. AI points out the differences and asks what to apply."
   },
   "checkpointQuestion": {
     "source": "a4d46031fd509411",
     "text": "“Should future builds keep just the larger click target, or the larger thumbnails too?”"
   },
   "activationStart": {
-    "source": "50ba884054a48e97",
-    "text": "The first time you ask Kimjang to develop your project, the agent adds one line to the project instructions, typically <code>AGENTS.md</code> or <code>CLAUDE.md</code>. It reminds future sessions to use Kimjang alongside other skills."
+    "source": "f89ab0650082532a",
+    "text": "The first time you invoke Kimjang for development, AI adds one line to the project instructions (<code>AGENTS.md</code> or <code>CLAUDE.md</code>) reminding it to use Kimjang. It skips the line if an equivalent reminder exists."
   },
   "activationScope": {
-    "source": "c54ac3e9cdff026d",
-    "text": "A review alone leaves files untouched. For a one-time task, say so in your first request. <a href=\"guides.html#task-report\">See the results and open decisions</a>"
+    "source": "a4dfac1f512af39e",
+    "text": "Existing team rules and other Skills stay intact. Review-only requests add no instructions. To use Kimjang just once, say so in your first request."
   },
   "reportSummary": {
-    "source": "ad873a3756bd65fc",
-    "text": "After a longer task, the agent summarizes your request and the outcome in chat. It separates agreed changes from trials, reports what was tested and marks next steps as required, recommended or optional."
+    "source": "9ff4a383611010b5",
+    "text": "After the task, AI summarizes your request, the actual changes and the checks in chat. Here’s what that looks like for photo selection."
   },
   "decisionTiming": {
     "source": "a67873cec35beec5",
     "text": "The agent asks before a step that depends on your answer. Other decisions come together at the end with trade-offs and a reason for each recommendation. Only your answers are applied."
   },
   "decisionExample": {
-    "source": "67af8a045121b973",
-    "text": "You can answer just one question. “For 1, keep click-anywhere selection. For 2, I’ll decide on the size after I’ve tried it a bit longer.”"
+    "source": "3bf4af02d5890711",
+    "text": "You can answer just part of the question. “Let me click anywhere on a photo to select it in the main app. I’ll decide on size later.”"
   },
   "pomoCompare": {
-    "source": "4fe55798e61da049",
-    "text": "Compare each timer after Reset with the duration in its spec. The table also shows which design each Output kept."
+    "source": "e223be81538cdd0d",
+    "text": "Compare work intervals and reset behavior for both timers."
   },
   "specLanguage": {
-    "source": "b2606b7bef77a0cf",
-    "text": "Unless instructed otherwise, the agent writes new specifications in your conversation language and keeps the language of existing ones. YAML keys stay in English."
+    "source": "c3616ad64fc27ca0",
+    "text": "New specifications use the language of your conversation. Keys such as <code>project</code> and <code>features</code> stay the same in every language."
   },
   "stylesField": {
-    "source": "a6bc9a11c9011636",
-    "text": "List visual directions for the project or one feature. This field is optional and does not affect maturity."
+    "source": "b01a1464095f9e00",
+    "text": "Describe the overall appearance and colors. <a href=\"#styles\">Check the design</a>"
   },
   "stylesTitle": {
     "source": "b912f9b985ad3422",
@@ -3336,8 +3264,8 @@
     "text": "How should the timer show the time left?"
   },
   "pomoStyleScope": {
-    "source": "3b9ca64bdeebe5d9",
-    "text": "The root <code>project.yml</code> holds the rules both timers follow. Focus lasts 25 minutes and Reset restores the full 25 minutes."
+    "source": "e91cc3cf093ea69a",
+    "text": "Orbit is the main timer. Bar lives in <code>outputs/001-bar/</code> for comparison. Both start with the same durations and reset behavior."
   },
   "pomoAdvance": {
     "source": "6dc0ea59e567df19",
@@ -3348,12 +3276,12 @@
     "text": "Compare two styles for the same countdown in Pomodoro Timer →"
   },
   "reportChange": {
-    "source": "103555801a4cf904",
-    "text": "<strong>Changes</strong> I recorded tap-anywhere selection in the shared specification. I enlarged the thumbnails only in B."
+    "source": "0fb06f9abde179bb",
+    "text": "<strong>Changes</strong> In the main app you can click anywhere on a photo to select it. Only B has larger photos."
   },
   "reportCheck": {
-    "source": "f6cfd56f789c89fe",
-    "text": "<strong>Checks</strong> In B, I selected three photos and tapped the middle one again. Only the first and third stayed selected."
+    "source": "b7cf556d800a51d8",
+    "text": "<strong>Checks</strong> In the main app and B, we selected three photos and clicked the middle one again. Only the first and third stayed selected in both."
   },
   "reportNext": {
     "source": "1bde9b931c1e1e9b",
@@ -3376,8 +3304,8 @@
     "text": "Both leave the first and third photos selected. In B, you don’t have to aim for a small box. The trade-off is that clicking a photo to preview it also selects it."
   },
   "pomoLocal": {
-    "source": "52d076f5c26b6204",
-    "text": "Each Output’s <code>project.yml</code> includes those rules, the technologies used, the trial five-minute break and the display design. Both files are shown in full. The optional <a href=\"spec.html#styles\"><code>styles</code></a> field describes the appearance."
+    "source": "e7fb201d1690f442",
+    "text": "The main spec is on the left and Bar’s on the right. Initially only <code>styles</code> differs. Both files are shown in full."
   },
   "pomoDesign": {
     "source": "0793034c1ef26e61",
@@ -3392,16 +3320,16 @@
     "text": "Green bar"
   },
   "pomoFinal": {
-    "source": "93cd291fbfd86012",
-    "text": "Here are both current Output specifications in full. Your choice changes only Bar’s duration, reset rule and expected result. Both timers keep their <code>styles</code>."
+    "source": "ef106f25f6fc0300",
+    "text": "Here are both files in full. Check Bar’s reset rule, expected result and history. Orbit’s file hasn’t changed."
   },
   "pomoValidity": {
-    "source": "c894935b33d23d4f",
-    "text": "A file with just <code>styles</code> passes validation, but it tells you neither how long the timer runs nor what Reset does."
+    "source": "a389221916db5633",
+    "text": "Accurate timekeeping won’t tell us which display is easier to read. We’ll use Orbit day to day and try Bar for shorter tasks."
   },
   "qsStyleChoice": {
-    "source": "83bc269df7d6dbf1",
-    "text": "Pick a design for the next step. Each build (Output) has its own <code>project.yml</code>. Its <a href=\"spec.html#styles\"><code>styles</code></a> field describes the appearance."
+    "source": "5aab31bf57185846",
+    "text": "Choose the design for the save comparison in the next step. This choice affects only the comparison."
   },
   "qsPaper": {
     "source": "0937cbb6964569b9",
@@ -3416,19 +3344,543 @@
     "text": "Notepad design"
   },
   "qsCompare": {
-    "source": "f165d3e69b8cf9d7",
-    "text": "A returns to the saved time of 3 PM. B shows the edit to 4 PM. Here are both Output specifications in full. Their <code>styles</code> match. The save rules in <code>features</code> differ."
+    "source": "3dc0e6743f95803f",
+    "text": "Manual save reopens at 3 PM. Autosave keeps 4 PM. For the second alternative, <code>002-auto</code>, we kept <code>styles</code> and changed only the save rule in <code>features</code>."
   },
   "qsKeep": {
-    "source": "1e00827e290abf4a",
-    "text": "Keep the {design} design for future builds."
+    "source": "09c0b6b16d83c0f7",
+    "text": "Use the {design} design for the main notepad."
   },
   "qsResult": {
-    "source": "614d155a7ccd7ed1",
-    "text": "Reopen after changing the time to 4 PM without pressing Save"
+    "source": "7a6bf89b7c7e4ae7",
+    "text": "How the two implementations handle the new rule"
   },
   "qsStylesHint": {
     "source": "858e70c235ee39fe",
     "text": "Appearance, such as colors and shapes"
+  },
+  "qsFirstOutputs": {
+    "source": "8606a362cc183f3f",
+    "text": "One notepad is enough for the first request. AI creates the main specification in <code>project.yml</code> and a working app in <code>app/index.html</code>."
+  },
+  "qsFirstSpecs": {
+    "source": "7f670096aa853298",
+    "text": "Write a note, save it, edit it a little and reopen it. You’ll see the text as it was when you last clicked Save."
+  },
+  "installResult": {
+    "source": "b69f2227ff83cf65",
+    "text": "You’ll find <code>project.yml</code> and <code>app/index.html</code> in the folder. Save a note and reopen the file to check it. You haven’t asked for an alternative yet, so it’s normal to see no <code>outputs/</code> folder."
+  },
+  "conceptTrial": {
+    "source": "8cd512ed13eeaf5e",
+    "text": "Create an alternative where Enter inserts a line break and compare the two input methods."
+  },
+  "conceptMerge": {
+    "source": "03ec9b963c22c9f5",
+    "text": "Bring only the line break into the main app. Keep the current Send button size."
+  },
+  "activateTitle": {
+    "source": "caf4ffd41506e611",
+    "text": "Continue in a new chat"
+  },
+  "qsStyleTitle": {
+    "source": "c858acc1eef6e411",
+    "text": "Would a dark background be easier to read?"
+  },
+  "qsTry": {
+    "source": "2885c4a6939cc241",
+    "text": "At night the bright paper stands out. Keep the notepad you have and try a darker version alongside it."
+  },
+  "qsNightPrompt": {
+    "source": "980dc92db89d469f",
+    "text": "Keep my current notepad. Add a Night version with light text on a navy background. Remove the lines and keep the save behavior."
+  },
+  "qsSplit": {
+    "source": "214764f4368efc64",
+    "text": "The first request for an alternative creates <code>outputs/</code>. Inside it, <code>001-night/</code> holds the comparison version. The main app and Night each have their own spec and runnable files."
+  },
+  "qsPair": {
+    "source": "5dab061963e65b0e",
+    "text": "Both files use the same project name and specification version. Only <code>styles</code> changes in Night. The save behavior under <code>features</code> is identical."
+  },
+  "qsContinue": {
+    "source": "a55763346e3a3fcc",
+    "text": "This time we’ll leave the target unspecified. The last folder AI created was <code>002-auto</code>, but the next request goes to the main app."
+  },
+  "qsCount": {
+    "source": "129780ddd0707eeb",
+    "text": "Show the character count below the input. Keep the design and save behavior. Check that the count is still correct when I reopen a saved note."
+  },
+  "qsFinish": {
+    "source": "3dcbfce96d0f08bc",
+    "text": "Edit the note and reopen it. The count changes while the design and save behavior stay as you chose them. Keep adding features to the main app and revisit the alternatives whenever you want to compare them."
+  },
+  "qsReopen": {
+    "source": "b8fca4992bf2c91c",
+    "text": "Reopen"
+  },
+  "qsChars": {
+    "source": "b890b1f45180a8c5",
+    "text": "Characters: {n}"
+  },
+  "qsHistoryNight": {
+    "source": "9e380a36cf4462f0",
+    "text": "Switched the main notepad to Night."
+  },
+  "qsHistoryAuto": {
+    "source": "ea600312c6e677c9",
+    "text": "Enabled autosave after each edit."
+  },
+  "qsMain": {
+    "source": "0b39b6a4e252fa63",
+    "text": "Main"
+  },
+  "qsAuto": {
+    "source": "2e857e49c7fd14f9",
+    "text": "Autosave"
+  },
+  "qsNoteLink": {
+    "source": "28d34ab607036a4c",
+    "text": "<a href=\"outputs.html\">How AI chooses a folder and records changes →</a>"
+  },
+  "hintStack": {
+    "source": "dbbc6d690652c9ac",
+    "text": "Technologies used in the implementation"
+  },
+  "hintHistory": {
+    "source": "6b62597489f56bd6",
+    "text": "Key changes made to this project"
+  },
+  "mainTitle": {
+    "source": "029894a3d3e9fbe7",
+    "text": "Start with one app"
+  },
+  "mainIntro": {
+    "source": "126119665998ff0b",
+    "text": "We’re building a presentation timer. It counts down from five minutes using digits. If that’s all you need, these two files are enough."
+  },
+  "fiveMinutes": {
+    "source": "d1055668f93f1d8f",
+    "text": "Count down from five minutes to zero when started."
+  },
+  "mainPlacement": {
+    "source": "6b8ea15ccfa56c51",
+    "text": "<code>project.yml</code> describes the main app’s requirements. <code>app/</code> is the default location for new code. In existing projects, keep the team’s layout, such as <code>src/</code>."
+  },
+  "branchTitle": {
+    "source": "05e4c0851d5ad489",
+    "text": "Create alternatives when you need a comparison"
+  },
+  "branchReason": {
+    "source": "32b2205fde2b724c",
+    "text": "The speaker should be able to gauge time left at a glance. Let’s try a bar below the digits and a ring around them to see which works better."
+  },
+  "branchAsk": {
+    "source": "e04110d143eefffd",
+    "text": "Keep this timer and build two alternatives. Put a bar below the digits in one and a ring around them in the other. Both should shrink in proportion to the time left."
+  },
+  "digitsOnly": {
+    "source": "b31b9bfc6137166f",
+    "text": "Digits only"
+  },
+  "barStyle": {
+    "source": "d74fdd03273e97e6",
+    "text": "Digits and bar"
+  },
+  "ringStyle": {
+    "source": "54bab3b360941fb5",
+    "text": "Digits and ring"
+  },
+  "sameClock": {
+    "source": "6e38412b4f05eb46",
+    "text": "2 minutes elapsed · 3 minutes left (60%)"
+  },
+  "branchIndependence": {
+    "source": "55d8caf83a80f695",
+    "text": "Each separate implementation is an <b>Output</b>. Its folder contains runnable files and a <code>project.yml</code> with its own requirements. Editing the main spec doesn’t automatically update alternatives."
+  },
+  "branchMany": {
+    "source": "7e62ef913b987701",
+    "text": "Ask to compare a larger bar as well and you get a sibling folder such as <code>outputs/003-large-bar/</code>. Ask to resize the existing bar and AI edits <code>001-bar</code> directly."
+  },
+  "scopeTitle": {
+    "source": "7b94d550dfa5bc92",
+    "text": "Which files will each request change?"
+  },
+  "scopeIntro": {
+    "source": "b7cbbca70de3bb4e",
+    "text": "Each request starts independently from the three timers above."
+  },
+  "scopeAsk": {
+    "source": "ef182faf04913778",
+    "text": "Request to AI"
+  },
+  "scopeChanges": {
+    "source": "75679083bf8e6392",
+    "text": "Result"
+  },
+  "scopeAsk1": {
+    "source": "6f717facc40a5bd0",
+    "text": "“Make the digits larger.”"
+  },
+  "scopeEffect1": {
+    "source": "a09395504f623f1e",
+    "text": "Only the main timer gets larger digits."
+  },
+  "scopeAsk2": {
+    "source": "16cef6fafe72edd3",
+    "text": "“Enlarge the digits only in 001-bar.”"
+  },
+  "scopeEffect2": {
+    "source": "e9ef15c7762b841a",
+    "text": "Only the bar version changes."
+  },
+  "scopeAsk3": {
+    "source": "b87005851cf246b2",
+    "text": "“Compare the two. I like the ring.”"
+  },
+  "scopeEffect3": {
+    "source": "c69abe5fb62176e8",
+    "text": "AI explains the differences and leaves the files alone."
+  },
+  "scopeAsk4": {
+    "source": "63d8feb6f10b0425",
+    "text": "“Make three more versions varying just the ring color.”"
+  },
+  "scopeEffect4": {
+    "source": "527cf86b09bb419a",
+    "text": "Three alternatives are added. Existing folders stay intact."
+  },
+  "scopeAsk5": {
+    "source": "6266a990ea6ef5d3",
+    "text": "“Use the display from the bar version.”"
+  },
+  "scopeEffect5": {
+    "source": "a0d94f444c4efdb9",
+    "text": "The main timer gains a bar. Both alternatives stay intact."
+  },
+  "scopeDefault": {
+    "source": "063f77c7ee2f2f95",
+    "text": "None of these requests changes the default for the next task. To keep experimenting in an alternative, name its folder."
+  },
+  "applyTitle": {
+    "source": "a987df74fccb4573",
+    "text": "Bring selected changes into the main app"
+  },
+  "applyTimer": {
+    "source": "0c30596ec84bcdaf",
+    "text": "Bring only the bar from 001-bar into the main timer. Keep the presentation length and digit size."
+  },
+  "applyResult": {
+    "source": "79cc439e67edda9d",
+    "text": "Taking just the parts you want is called <b>Selective Merge</b>. AI adds the bar to the main app, checks that the timer starts at five minutes and verifies that 60% of the bar remains after two minutes."
+  },
+  "barRule": {
+    "source": "c722ee639eb403c7",
+    "text": "Show the fraction of time remaining as a bar below the digits."
+  },
+  "barHistory": {
+    "source": "c73404e139fd2f95",
+    "text": "Added a bar to help speakers gauge the remaining time."
+  },
+  "applyWhat": {
+    "source": "616ba9d715bf2822",
+    "text": "<code>styles</code> describes the display to keep. <code>history</code> summarizes completed work. The alternative’s own history stays with it. <a href=\"spec.html#history\">Record changes →</a>"
+  },
+  "stackTrial": {
+    "source": "4369ea50c64380d3",
+    "text": "You can compare technologies too. Before moving a browser game to a new engine, try the controls under the same conditions."
+  },
+  "stackTrialEnd": {
+    "source": "96563c66d70802ea",
+    "text": "Each alternative’s <code>stack</code> lists what it actually uses. If you like how jumping feels in Godot, ask for just the jump in the main game. AI recreates it with your existing tools. To switch engines, review the scope and impact of the move first."
+  },
+  "mergeDetails": {
+    "source": "26906b2f8a8e5321",
+    "text": "Preview the scope before editing"
+  },
+  "specLayout": {
+    "source": "0609af4ed9a10df7",
+    "text": "Imagine a browser tool that counts characters. Here are the files after the first build. If you already have a project, leave your source files where they are."
+  },
+  "specLegacy": {
+    "source": "6ddf5d3dff0a5d1e",
+    "text": "Older projects can keep <code>specs/</code>. Use <code>features/</code> for new splits. With both folders present, <code>kjlint</code> reports an error because the source is ambiguous."
+  },
+  "specHistory": {
+    "source": "8aec0ee960ba91f4",
+    "text": "Record change history"
+  },
+  "historyHint": {
+    "source": "3671f0bbad9e39be",
+    "text": "List important changes, oldest first. To <a href=\"#history\">move history into a separate file</a>, put just this field in <code>history.yml</code> and remove it here."
+  },
+  "historyStart": {
+    "source": "a9ef85d3371d7d82",
+    "text": "“Count spaces” describes behavior to preserve in <code>rules</code>. “Fixed the counter to include spaces” describes completed work you may want to record in <code>history</code>."
+  },
+  "historyNote": {
+    "source": "d7d48f86c6e1cede",
+    "text": "When the list grows, move it from <code>project.yml</code> to an adjacent <code>history.yml</code>. Choose one of the two layouts below and keep the list in just one place."
+  },
+  "historyLine": {
+    "source": "5648bdb1ea440023",
+    "text": "Updated the counter to count each space."
+  },
+  "historyLineTwo": {
+    "source": "cf77dba9ac41f1ab",
+    "text": "Added a remaining character count below the input."
+  },
+  "historyInline": {
+    "source": "025b526a90514e2b",
+    "text": "project.yml · Inline history"
+  },
+  "historySplit": {
+    "source": "37a7c6ea59335db2",
+    "text": "history.yml · Separate history"
+  },
+  "historySummary": {
+    "source": "2888388580f8ffbd",
+    "text": "Store history in one place. The separate file contains only <code>history</code>. <code>kjlint</code> validates its format and excludes it from <code>Spec Diff</code>."
+  },
+  "specCheckTitle": {
+    "source": "eabff4206dbb7c05",
+    "text": "Check both sides of a boundary"
+  },
+  "specCheck": {
+    "source": "704c3c5017e452bd",
+    "text": "Suppose a bio can contain up to 100 characters. Testing only that 101 characters are rejected can miss a bug that rejects 100 too."
+  },
+  "toolsScope": {
+    "source": "d168c9cdeb28c671",
+    "text": "Find the checked files in the <code>files</code> field of the <code>--json</code> report. A history-only change produces zero differences."
+  },
+  "kjMore": {
+    "source": "16841daf4c3cd14f",
+    "text": "Only one line changes below, the description of the Space key. Splitting files or expanding a string into a <code>name</code>-only object produces no difference if the content stays the same. History is excluded."
+  },
+  "faqSingle": {
+    "source": "428f1839d4104903",
+    "text": "Do I need outputs/ for a single app?"
+  },
+  "faqSingleA": {
+    "source": "859c127f2330789a",
+    "text": "No. Start with the root specification and the main app. <code>outputs/</code> appears when you request a separate alternative."
+  },
+  "faqOld": {
+    "source": "d9caa41bf2706556",
+    "text": "What if an older project has only outputs/ and no main app?"
+  },
+  "faqOldA": {
+    "source": "8031b5ae1c87fc0d",
+    "text": "First ask AI to explain the differences without editing files. Then specify a starting point, such as “Bring 003 into the main app.” AI checks for conflicts with the current spec and preserves the originals. A legacy <code>active</code> entry alone won’t trigger a move."
+  },
+  "faqHistory": {
+    "source": "0df635f5e78d495a",
+    "text": "Does history replace Git?"
+  },
+  "faqHistoryA": {
+    "source": "b9d757c7476e3225",
+    "text": "Use the optional <code>history</code> for a quick overview of important changes. Use Git to recover files and inspect detailed changes. <a href=\"spec.html#history\">Write a history entry →</a>"
+  },
+  "previewQuestion": {
+    "source": "38bab84c28811eb6",
+    "text": "What if two actions use the same gesture?"
+  },
+  "specCountRule": {
+    "source": "9e1f6314704afaf1",
+    "text": "Count spaces as characters."
+  },
+  "pixelFix": {
+    "source": "6e5a4e984bd0231d",
+    "text": "Normally you test the main implementation against its rules. Here we use a copy with deliberately different behavior so you can see a failure and a fix."
+  },
+  "pomoMain": {
+    "source": "1d2e824be8950643",
+    "text": "Orbit · Main"
+  },
+  "pomoAlternative": {
+    "source": "ddfc0942650c3025",
+    "text": "Bar · Alternative"
+  },
+  "pomoFile": {
+    "source": "993a3ed1255f1960",
+    "text": "Focus duration rule"
+  },
+  "pomoClock": {
+    "source": "39434f4dbd6aa9ad",
+    "text": "Timer"
+  },
+  "exampleLanguage": {
+    "source": "bacc43c22917801e",
+    "text": "The YAML here matches the public examples in English. In new projects the specification defaults to the language of your conversation."
+  },
+  "pomoEditLong": {
+    "source": "eb68567a005c26ec",
+    "text": "Set Bar’s work interval to 50 minutes too and start it immediately on Reset. Leave Orbit’s reset behavior alone."
+  },
+  "pomoChoiceTest": {
+    "source": "8a6103fb8778038a",
+    "text": "Choose a duration and reset both timers. Only Bar should start counting down immediately."
+  },
+  "limitTest": {
+    "source": "9ff5616ac01ed8d1",
+    "text": "AI tests the last allowed value and the first disallowed one in the running app. Here the implementation rejecting 100 characters needs fixing. The rule is clear, so AI corrects the code and reruns the check."
+  },
+  "limitInput": {
+    "source": "a7f3ece55acebb6c",
+    "text": "Input length"
+  },
+  "limitExpected": {
+    "source": "1d82a79ec4a393c2",
+    "text": "Expected result"
+  },
+  "limitBug": {
+    "source": "eadebce6467fe9ef",
+    "text": "App rejecting 100 or more"
+  },
+  "atLimit": {
+    "source": "d480bc642a0c73a0",
+    "text": "100 characters"
+  },
+  "overLimit": {
+    "source": "12bb6f9d46a05b09",
+    "text": "101 characters"
+  },
+  "limitOk": {
+    "source": "ed3a5af50dc9c1eb",
+    "text": "Accept"
+  },
+  "limitNo": {
+    "source": "e81d0f4d0cab5484",
+    "text": "Reject"
+  },
+  "limitFail": {
+    "source": "5db7f0e48480252c",
+    "text": "FAIL · Rejected"
+  },
+  "limitPass": {
+    "source": "2590ab3aff88f742",
+    "text": "PASS · Rejected"
+  },
+  "engineReview": {
+    "source": "7f7c2ebe0304b60a",
+    "text": "When AI asks what to keep →"
+  },
+  "headerWhat": {
+    "source": "62692632670fa703",
+    "text": "These two lines form a minimal specification. <code>kimjang</code> declares the format this file uses, independent of the app release and Skill patch version. Quote it so YAML reads it as a string."
+  },
+  "headerName": {
+    "source": "2ee7c0fd645526fb",
+    "text": "If you don’t name the project, AI gives <code>project</code> a working name based on your request. You can rename it later. Either field may come first."
+  },
+  "headerScope": {
+    "source": "55f67edd097c622c",
+    "text": "The main app and each <a href=\"outputs.html\">alternative</a> need both fields in <code>project.yml</code>. Keep the same project name across alternatives and describe differences in <code>desc</code>."
+  },
+  "fieldVersion": {
+    "source": "cfaff8aa0d725614",
+    "text": "The Kimjang Specification version for this file, written as a string."
+  },
+  "versionSample": {
+    "source": "55a1a301b2e39a34",
+    "text": "\"0.5\""
+  },
+  "ruleNested": {
+    "source": "297276ddbbc8c5fd",
+    "text": "Detailed rules under a parent rule. Repeat the <a href=\"#rule-fields\">same structure</a>."
+  },
+  "nestedRuleSample": {
+    "source": "716e2f9d78dfc6a5",
+    "text": "[Count consecutive spaces individually.]"
+  },
+  "rootNestedSample": {
+    "source": "0122ee2e614ca584",
+    "text": "[Keep autosaved notes on this device too.]"
+  },
+  "rootCaseN": {
+    "source": "3b3b1efa4c326ee0",
+    "text": "Save offline"
+  },
+  "rootCaseIn": {
+    "source": "9a5fd4af3938c468",
+    "text": "Disconnect from the internet and save."
+  },
+  "rootCaseOut": {
+    "source": "63636c3167aac53e",
+    "text": "The note reopens on this device."
+  },
+  "rootTestSample": {
+    "source": "30cb510272d79a03",
+    "text": "[{name: Save offline, input: Save without a connection, expected: Saved locally}]"
+  },
+  "featureTestSample": {
+    "source": "2e03fb661473b493",
+    "text": "[{name: Count spaces, input: \"A B\", expected: 3}]"
+  },
+  "testInRule": {
+    "source": "c56dc54d476faeb0",
+    "text": "Give a specific input and result that would expose a missing rule."
+  },
+  "testAcross": {
+    "source": "a4069a186f37875f",
+    "text": "Use this to check several rules of one feature together. <a href=\"#test-scope\">Compare test placement</a>"
+  },
+  "scopeSample": {
+    "source": "bfdce62f5b59e90f",
+    "text": "[{name: Clear all, input: Delete all text, expected: 0}]"
+  },
+  "scopeName": {
+    "source": "76c7bd194db0f950",
+    "text": "Clear all"
+  },
+  "scopeInput": {
+    "source": "6f3969e0f4ab52e6",
+    "text": "Delete all text."
+  },
+  "scopeExpected": {
+    "source": "5feceb66ffc86f38",
+    "text": "0"
+  },
+  "fieldTestName": {
+    "source": "69ebdd1002251f5c",
+    "text": "Name the situation you’d revisit if the check failed."
+  },
+  "fieldTestDesc": {
+    "source": "a31696ff78ffe87d",
+    "text": "Explain why this behavior deserves its own check."
+  },
+  "testNameSample": {
+    "source": "d6eb957e51978372",
+    "text": "Count spaces"
+  },
+  "testDescSample": {
+    "source": "0cefb240475b13e9",
+    "text": "Match the site where the bio will appear."
+  },
+  "rootTestReason": {
+    "source": "1bb13610dd3e28e9",
+    "text": "Drafts must stay on the device."
+  },
+  "scopeReason": {
+    "source": "9a8d41bb376970d2",
+    "text": "Check for a stale count after clearing the text."
+  },
+  "fieldChoiceList": {
+    "source": "7c731c8b523e809b",
+    "text": "Array of strings or objects"
+  },
+  "qsHeader": {
+    "source": "d62d3d2c6b4a1735",
+    "text": "The first line, <code>kimjang: \"0.5\"</code>, identifies the specification format. <code>project: Notepad</code> is the project name AI chose. Only these two fields are required. The rest follow from your request."
+  },
+  "qsTestWhy": {
+    "source": "86e39c2f18e7574e",
+    "text": "The difference becomes clear when you edit the time, close without saving and reopen. Choosing a save policy records that situation in <code>tests</code> under the relevant rule."
+  },
+  "hintKimjang": {
+    "source": "cee48ebfb28eee8a",
+    "text": "Specification version for this file"
   }
 }

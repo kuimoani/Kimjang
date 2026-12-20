@@ -25,7 +25,7 @@
 <body>
 <a href="#article" class="skip">跳到正文</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/introduction.html">English</option><option value="ko" lang="ko" data-page="../ko/introduction.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/introduction.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/introduction.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/introduction.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/introduction.html">Español</option><option value="ru" lang="ru" data-page="../ru/introduction.html">Русский</option><option value="fr" lang="fr" data-page="../fr/introduction.html">Français</option><option value="de" lang="de" data-page="../de/introduction.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/introduction.html">English</option><option value="ko" lang="ko" data-page="../ko/introduction.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/introduction.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/introduction.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/introduction.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/introduction.html">Español</option><option value="ru" lang="ru" data-page="../ru/introduction.html">Русский</option><option value="fr" lang="fr" data-page="../fr/introduction.html">Français</option><option value="de" lang="de" data-page="../de/introduction.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -39,7 +39,7 @@
 <a href="concepts.html#context">AI 编程与规范的作用</a>
 <a href="concepts.html#iteration">增量开发与反馈</a>
 <a href="concepts.html#markdown-and-yaml">Markdown 与 YAML</a>
-<a href="concepts.html#maturity">规范成熟度与实现验证</a>
+<a href="concepts.html#checks">规范检查与实现验证</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">全部示例</a>
@@ -51,16 +51,17 @@
 <a href="grove.html">幼苗生存战</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">在 outputs/ 中管理版本</a>
-<a href="guides.html#compare">比较 AI 做的两个界面</a>
+<a href="outputs.html">主版本与对比版本</a>
+<a href="guides.html#compare">对比两个界面，选取所需部分</a>
 <a href="guides.html#existing">在现有项目中使用 Kimjang</a>
 <a href="guides.html#handoff">在新对话中继续开发</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">project.yml 的结构</a>
-<a href="spec.html#maturity">各功能的规范成熟度</a>
+<a href="spec.html#structure">项目与规范文件</a>
+<a href="spec.html#requirements">功能、规则和测试</a>
 <a href="spec.html#yaml-fields">YAML 字段说明</a>
 <a href="spec.html#files">按功能拆分文件</a>
+<a href="spec.html#history">记录变更历史</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -75,33 +76,34 @@
 <div id="article" class="doc-body">
 <article class="focus essay introduction">
 <div class="intro">
-<h1>一定要逐个添加功能吗？</h1>
-<p>借助 AI，编写代码的成本降低了。我们能否先试用接近成品的版本，再只留下需要的功能？</p>
+<h1>一开始就能想清楚需要哪些功能吗？</h1>
+<p>有了 AI，做出第一版的成本降低了。不妨先试用一个接近成品的应用，再删去多余的部分，逐步做成自己想要的样子。</p>
 <figure class="house-comparison">
 <img src="../assets/intro/development-approaches.png" width="800" height="735" alt="Waterfall 从建材和地基开始，Agile 从帐篷开始，AI 则从一座城堡开始。三种方式最终都建成了同一栋蓝色房子。">
 <figcaption>图片来源 · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7538631887972401153/" target="_blank" rel="noopener noreferrer">LinkedIn 帖子</a></figcaption>
 </figure>
-<p>Kimjang 是一种借助 AI 的增量开发方法，把<strong>试用中发现的需求记录到规范中</strong>。</p>
+<p>试过以后，你就知道哪里需要改了。可是聊了很久，代码也改了好几轮，该去哪里查之前的决定？</p>
 </div>
 
 <section id="compiler">
 <h2>如果 AI 是编译器，我们的源代码是什么？</h2>
-<p>说出想要的功能，AI 会理解请求并编写代码。如果把这个过程比作编译，那么<strong>提示词和 YAML 规范就是源代码</strong>。</p>
-<img class="compiler-sketch" src="../assets/intro/compiler.webp" width="1764" height="721" alt="提示词和 YAML 规范作为源代码，AI 充当编译器，把多个实现放入 outputs/。">
-<p id="prompt">一句话就能开始。<strong>提示词</strong>描述这次要开发或修改的内容，<strong>YAML 规范</strong>按功能记录以后要保留的行为。</p>
-<p id="structure">新加入的开发者或 AI 可以直接在 <a href="spec.html#structure"><code>project.yml</code></a> 中找到现行规则和验证方法，无需通读整个对话。</p>
+<p>把这次想改的内容写在提示词里，把今后也要保留的行为写进 YAML 规范。AI 读取两者，生成可运行的程序，这个过程很像编译。</p>
+<img class="compiler-sketch" src="../assets/intro/compiler.webp" width="1764" height="721" alt="AI 读取提示词和 YAML 规范，生成不同实现的过程">
+<p id="prompt">刚开始，用一句话描述想要的功能就够了。AI 会借助 Kimjang Skill 开发应用，把确认过的需求记在项目根目录的 <code>project.yml</code> 里。</p>
+<p id="structure">开新对话接着做时，仍然以这份文件为准。AI 会对照现有代码和规范，找出要保留的行为，修改后再实际验证。</p>
 </section>
 
 <section id="alternatives">
-<h2>同一份规范，为什么要实现多个版本？</h2>
+<h2>两种方案看起来都不错，怎么办？</h2>
 <div class="review-sketch">
 <div>
-<p>对于尚未确定的细节，AI 可能给出不同实现。Kimjang <a href="outputs.html">把各版本分别保存在 <code>outputs/</code> 下</a>，方便你比较。</p>
-<p id="test">给各个版本相同的输入，确认结果是否符合预期。如果都通过了测试，就实际用一用，看看哪个更顺手。</p>
+<p>平时只要继续改进主应用。拿不准哪种方式更顺手时，再让 AI 做个版本来比较。AI 会保留主版本，在 <code>outputs/</code> 中创建备选版本。</p>
+<p id="test">即使两个版本都满足同样的需求，用起来也可能不一样。亲手试试，挑出想保留的部分。</p>
 </div>
 <img src="../assets/intro/review.webp" width="840" height="560" alt="开发人员比较了两个版本，并记录了需要保留的特性。">
 </div>
-<p>选择喜欢的版本继续开发。确定要保留的行为后，AI 会通过 <a href="installation.html#skills">Kimjang Skill</a> 更新规范，作为下一次实现的依据。</p>
+<p>让 AI 把喜欢的部分用到主版本上，它会同时更新代码和规范。下一步仍在同一个项目里继续。</p>
+<a class="link" href="outputs.html">主版本与对比版本 →</a>
 </section>
 <div class="inspiration" role="note" id="inspiration-title">
 <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21 3.5 12.4A5.7 5.7 0 0 1 12 4.8a5.7 5.7 0 0 1 8.5 7.6Z"/></svg>

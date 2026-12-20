@@ -30,7 +30,7 @@
 <body>
 <a href="#article" class="skip">Saltar al contenido</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Menú principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Elegir idioma"><option value="en" lang="en" data-page="../en/tasks.html">English</option><option value="ko" lang="ko" data-page="../ko/tasks.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/tasks.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/tasks.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/tasks.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/tasks.html" selected>Español</option><option value="ru" lang="ru" data-page="../ru/tasks.html">Русский</option><option value="fr" lang="fr" data-page="../fr/tasks.html">Français</option><option value="de" lang="de" data-page="../de/tasks.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Menú principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Elegir idioma"><option value="en" lang="en" data-page="../en/tasks.html">English</option><option value="ko" lang="ko" data-page="../ko/tasks.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/tasks.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/tasks.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/tasks.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/tasks.html" selected>Español</option><option value="ru" lang="ru" data-page="../ru/tasks.html">Русский</option><option value="fr" lang="fr" data-page="../fr/tasks.html">Français</option><option value="de" lang="de" data-page="../de/tasks.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -44,7 +44,7 @@
 <a href="concepts.html#context">IA y especificaciones</a>
 <a href="concepts.html#iteration">Desarrollo incremental</a>
 <a href="concepts.html#markdown-and-yaml">Markdown y YAML</a>
-<a href="concepts.html#maturity">Madurez y verificación</a>
+<a href="concepts.html#checks">Validar la especificación y verificar la implementación</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Todos los ejemplos</a>
@@ -56,16 +56,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Versiones en outputs/</a>
-<a href="guides.html#compare">Comparar dos pantallas creadas por la IA</a>
+<a href="outputs.html">Versión principal y alternativas</a>
+<a href="guides.html#compare">Comparar dos interfaces y aplicar los cambios</a>
 <a href="guides.html#existing">Usar en un proyecto existente</a>
 <a href="guides.html#handoff">Continuar en otro chat</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Estructura de project.yml</a>
-<a href="spec.html#maturity">Madurez por función</a>
+<a href="spec.html#structure">Proyecto y archivos de especificación</a>
+<a href="spec.html#requirements">Funciones, reglas y pruebas</a>
 <a href="spec.html#yaml-fields">Campos de YAML</a>
 <a href="spec.html#files">Separar funciones en archivos</a>
+<a href="spec.html#history">Registrar el historial de cambios</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -90,12 +91,12 @@
 <section id="experiment">
 <div class="tag">01　/　Generate · Crear la primera versión</div>
 <h2>¿Hace falta decidir el orden para marcar una tarea como completada?</h2>
-<p>Vamos a crear una aplicación web que muestre las tareas de hoy y permita marcarlas como completadas. Crear una versión a partir de los requisitos actuales es el paso <strong>Generate</strong>.</p>
+<p>Primero creamos una aplicación web para anotar tareas y marcar las terminadas. Llamamos <b>Generate</b> al proceso en el que la IA crea la primera versión funcional.</p>
 <div class="agent-prompt">
 <blockquote>Crea una lista web de tareas con casillas. Muestra Responder al correo, Revisar código y Preparar reunión, en ese orden.</blockquote>
 </div>
-<p>Aún no hemos decidido dónde van las tareas completadas. Si el agente pregunta por el orden, pídele dos versiones de la misma lista. Marca la misma tarea en ambas y observa qué cambia.</p>
-<div class="agent-prompt"><blockquote>Crea dos versiones con las mismas tareas. En A, conserva las tareas completadas en su posición original. En B, muévelas debajo de las pendientes.</blockquote></div>
+<p>Si la tarea marcada sigue en su sitio, es fácil encontrar lo que acabas de hacer. Si baja al final, se ve mejor la siguiente tarea. Probemos ambas opciones sin tocar la versión principal.</p>
+<div class="agent-prompt"><blockquote>Conserva la versión principal y crea dos listas para comparar. En A deja cada tarea marcada en su sitio. En B muévela debajo de las pendientes. Quiero poder marcar la misma tarea en ambas.</blockquote></div>
 <div class="lab" id="trial">
 <div class="labhead"><b>Ejecutar con la misma entrada</b><button id="reset" class="clear" type="button">↺ Reiniciar</button></div>
 <p>Marca «Responder al correo». Se marcará en ambas listas.</p>
@@ -109,26 +110,27 @@
 </div>
 <p>Compara la primera fila de ambas listas. Vuelve a pulsar en el mismo sitio. En A se desmarca «Responder al correo». En B se marca «Revisar código».</p>
 
-<p>En la primera especificación, <code>desc</code> describe el objetivo de verificar las tareas completadas. La función <code>Completed task order</code> solo tiene un nombre, ya que aún no hemos decidido dónde se ubicarán las tareas completadas.</p>
-<div class="code"><div>project.yml · Especificaciones iniciales<button data-copy>Copiar</button></div><pre id="base">project: Today
+<p>La primera especificación solo indica que se pueden marcar tareas y da nombre a la función de ordenación. Al decidir la posición, pasamos <code>Completed task order</code> al campo <code>name</code> y añadimos la regla debajo.</p>
+<div class="code"><div>project.yml · Especificaciones iniciales<button data-copy>Copiar</button></div><pre id="base">kimjang: "0.5"
+project: Today
 desc: Check off completed tasks in a browser.
 features:
-  - name: Completed task order</pre></div></section>
+  - Completed task order</pre></div></section>
 <section id="evolve">
 <div class="tag">02　/　Evolve · Perfeccionar una versión</div>
 <h2>Si agrandamos la letra de B, ¿también estamos eligiendo su orden?</h2>
-<p>B facilita la realización de varias tareas al mismo tiempo. Intentemos utilizar texto de mayor tamaño. Para aislar ese cambio, mantengamos B y solicitemos una nueva versión.</p>
+<p>En B, las tareas terminadas bajan al final. Queremos probar también una letra algo mayor. Normalmente bastaría con editar B. Esta vez pediremos una copia para comparar los tamaños.</p>
 <div class="agent-prompt">
 <blockquote>Crea B.1 a partir de B. Aumenta solo el tamaño de la letra. Deja A y B intactas.</blockquote>
 </div>
-<p>Mejorar una versión concreta es el paso <strong>Evolve</strong>. Marca en ambas versiones las mismas tareas que antes.</p>
+<p>Llamamos <b>Evolve</b> a la mejora de una implementación existente. Como pedimos conservar B, la versión B.1 con letra más grande tiene su propia carpeta. Comprueba que las dos listas sigan el mismo orden.</p>
 <div class="lab pair"><div class="todo"><h4>B <span>Tamaño del texto original</span></h4><div id="todo-original"></div></div><div class="todo"><h4>B.1 <span>Letra más grande</span></h4><div id="todo-larger"></div></div></div>
-<p>B.1 sigue colocando las tareas completadas al final. Pedir una letra más grande no convierte ese orden en una regla para todas las versiones.</p></section>
-<section id="capture"><div class="tag">03　/　Capture · Actualice las especificaciones</div><h2>Elige qué comportamiento conservar en las próximas versiones.</h2><p>Registrar reglas y ejemplos en <code>project.yml</code> es el paso <strong>Capture</strong>. Puedes combinar el tamaño de texto de B.1 con el orden de A.</p>
+<p>En B.1 las tareas terminadas también bajan al final. Copiamos B y solo aumentamos el tamaño de la letra. En la versión principal aún no han cambiado ni el orden ni la letra.</p></section>
+<section id="capture"><div class="tag">03　/　Capture · Actualice las especificaciones</div><h2>Elige el orden de la versión principal</h2><p>Con <b>Capture</b> registramos en la especificación lo que descubrimos al probar A y B. Ahora solo decidimos el orden. La letra de la versión principal conserva su tamaño.</p>
 <div class="lab" id="decision">
 <div class="labhead"><b>El comportamiento debe mantenerse igual.</b></div>
 <div class="actions"><button class="capture" data-rule="A">A · Mantener posición</button><button class="capture" data-rule="B" aria-pressed="true">B · Mover al final</button><button class="clear" data-rule="">Decidir luego</button></div>
-<p>Elija un orden para actualizar el prompt, las especificaciones y las pruebas a continuación. Esta elección se mantendrá en la página.</p>
+<p>Al elegir el orden cambian el prompt para la versión principal y la especificación. Probamos las dos alternativas con los mismos datos para ver si cumplen el nuevo criterio.</p>
 <div class="agent-prompt"><blockquote id="decision-request"></blockquote></div>
 <div class="code"><div>project.yml <span id="stage"></span><button data-copy>Copiar</button></div><pre id="chosen"></pre></div>
 <h4>Vuelva a probar ambas versiones con los mismos datos de entrada.</h4>
@@ -136,14 +138,14 @@ features:
 <div id="reports" aria-live="polite"></div>
 <p id="verdict"></p>
 </div>
-<p>Alterna entre «Mantener posición» y «Mover al final». El código no cambia, pero sí la versión que pasa la prueba. Elige «Decidir luego» para comparar sin evaluar el orden.</p>
+<p>Al cambiar el orden requerido cambia qué versión pasa la prueba, aunque el código siga igual. Si aplazas la decisión, el orden no se evalúa y solo se comparan las pantallas.</p>
 </section>
 
 <section class="finish" id="result">
 <div class="tag">04　/　Versión final</div>
 <h2>Anota tus tareas de hoy</h2>
-<p>Tras elegir una regla de ordenación, pide una versión nueva. Marca la primera tarea de la lista de abajo para ver si se ha respetado tu elección.</p>
-<div class="agent-prompt"><blockquote>Crea una versión nueva a partir de las reglas que hemos acordado. Quiero poder añadir y eliminar tareas también.</blockquote></div>
+<p>Vamos a añadir y eliminar tareas en la versión principal. Si elegiste un orden, comprueba que también se aplique a las tareas nuevas.</p>
+<div class="agent-prompt"><blockquote>Permite añadir y eliminar tareas. Respeta el orden acordado y comprueba qué pasa con el orden al terminar la primera tarea.</blockquote></div>
 <div class="result-app task-sheet">
 <div class="result-bar"><strong>Tareas de hoy</strong><output id="task-count"></output></div>
 <div class="task-progress"><div></div></div>
@@ -153,7 +155,7 @@ features:
 
 <dl class="recap">
 <div><dt>Petición inicial</dt><dd>Crea una lista web de tareas con casillas. Muestra Responder al correo, Revisar código y Preparar reunión, en ese orden.</dd></div>
-<div><dt>Resultado actual</dt><dd><span id="task-now" data-a="Cada tarea completada conserva su posición. Si te equivocas, pulsa en el mismo sitio para desmarcarla. La especificación conserva este orden para futuras versiones." data-b="Las tareas completadas bajan y la siguiente queda arriba. La especificación conserva este orden para futuras versiones." data-later="La decisión sigue abierta. Puedes seguir probando este ajuste. La especificación solo recoge los requisitos comunes."></span></dd></div>
+<div><dt>Resultado actual</dt><dd><span id="task-now" data-a="Cada tarea completada conserva su posición. Si te equivocas, pulsa en el mismo sitio para desmarcarla. La especificación conserva este orden para futuras versiones." data-b="Las tareas completadas bajan y la siguiente queda arriba. La especificación conserva este orden para futuras versiones." data-later="Decisión pendiente. Puedes seguir probando estos ajustes. No se han añadido a la especificación principal."></span></dd></div>
 </dl>
 <p class="takeaway">Si la lista ya te sirve, puedes dejarlo aquí. Cuando necesites fechas de entrega, retoma el proyecto. La IA encontrará tus decisiones en la especificación.</p>
 </section>

@@ -29,7 +29,7 @@
 <body>
 <a href="#article" class="skip">본문으로 건너뛰기</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/grove.html">English</option><option value="ko" lang="ko" data-page="../ko/grove.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/grove.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/grove.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/grove.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/grove.html">Español</option><option value="ru" lang="ru" data-page="../ru/grove.html">Русский</option><option value="fr" lang="fr" data-page="../fr/grove.html">Français</option><option value="de" lang="de" data-page="../de/grove.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/grove.html">English</option><option value="ko" lang="ko" data-page="../ko/grove.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/grove.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/grove.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/grove.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/grove.html">Español</option><option value="ru" lang="ru" data-page="../ru/grove.html">Русский</option><option value="fr" lang="fr" data-page="../fr/grove.html">Français</option><option value="de" lang="de" data-page="../de/grove.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -43,7 +43,7 @@
 <a href="concepts.html#context">AI 코딩과 명세의 역할</a>
 <a href="concepts.html#iteration">점진적 개발과 피드백</a>
 <a href="concepts.html#markdown-and-yaml">Markdown과 YAML</a>
-<a href="concepts.html#maturity">명세 성숙도와 구현 검증</a>
+<a href="concepts.html#checks">명세 검사와 구현 검증</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">전체 예제</a>
@@ -55,16 +55,17 @@
 <a href="grove.html" aria-current="page">새싹 서바이벌</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">outputs 폴더와 버전 관리</a>
-<a href="guides.html#compare">AI가 만든 두 화면 비교하기</a>
+<a href="outputs.html">메인과 비교용 버전</a>
+<a href="guides.html#compare">두 화면을 비교해 반영하기</a>
 <a href="guides.html#existing">기존 프로젝트에 적용하기</a>
 <a href="guides.html#handoff">새 대화에서 이어서 개발하기</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">project.yml 구조</a>
-<a href="spec.html#maturity">기능별 명세 성숙도</a>
+<a href="spec.html#structure">프로젝트와 명세 파일</a>
+<a href="spec.html#requirements">기능, 규칙, 테스트</a>
 <a href="spec.html#yaml-fields">YAML 필드별 작성 방법</a>
 <a href="spec.html#files">기능별로 파일 나누기</a>
+<a href="spec.html#history">변경 이력 남기기</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -111,7 +112,8 @@
 <section><div class="tag">02　/　Evolve · 기존 버전 개선</div>
 <h2>보석을 모아 공격을 강화합니다</h2>
 <p>생존(<code>Survival</code>)에는 이동과 자동 공격, 생존 시간에 관한 규칙을 남겼습니다. 강화(<code>Upgrades</code>)에는 적이 떨어뜨린 보석으로 공격을 강화한다는 목표만 적었습니다.</p>
-<div class="code"><div>project.yml · 첫 명세<button data-copy>복사</button></div><pre id="base">project: Sprout Guard
+<div class="code"><div>project.yml · 첫 명세<button data-copy>복사</button></div><pre id="base">kimjang: "0.5"
+project: Sprout Guard
 desc: Survive a swarm of shadows in a single-screen browser game.
 features:
   - name: Survival
@@ -121,7 +123,7 @@ features:
   - name: Upgrades
     desc: Collect gems dropped by defeated enemies to improve attacks.</pre></div>
 <div class="agent-prompt">
-<blockquote>기존 버전은 남겨 두고, 적을 쓰러뜨리면 보석이 떨어지는 버전을 만들어 줘. 보석을 모으면 게임을 잠깐 멈추고 공격 속도와 동시 공격 중 하나를 고르게 해 줘. 내가 고르면 그 자리에서 바로 이어서 할 수 있게 해 줘.</blockquote>
+<blockquote>메인 게임에 강화 기능을 추가해 줘. 적을 쓰러뜨리면 보석이 떨어지고 세 개를 모으면 게임을 잠깐 멈춰 줘. 공격 속도와 동시 공격 중 하나를 고르면 다시 시작해 줘.</blockquote>
 </div>
 <p>청록색 보석에 다가가면 자동으로 줍습니다. 세 개를 모으면 선택 화면이 열립니다. 잠시 기다려 보세요. 남은 시간과 적의 위치가 그대로인가요?</p>
 <div class="lab grove" id="enhanced">
@@ -157,77 +159,87 @@ features:
 <div class="agent-prompt">
 <blockquote>두 강화 모두 남겨 줘. 동시 공격 한 번에 같은 적을 두 번 맞히면 안 돼. 강화를 고르는 동안 새싹과 적의 이동, 자동 공격, 생존 타이머가 모두 멈추는지, 고른 직후에 다시 시작하는지도 확인해 줘.</blockquote>
 </div>
-<div class="code"><div>project.yml · 지금까지 정한 네 가지 기능<button data-copy>복사</button></div><pre id="updated">project: Sprout Guard
+<div class="code"><div>project.yml · 지금까지 정한 네 가지 기능<button data-copy>복사</button></div><pre id="updated">kimjang: &quot;0.5&quot;
+project: Sprout Guard
 desc: Survive a swarm of shadows in a single-screen browser game.
 features:
   - name: Survival
     rules:
       - Let the player move while the sprout automatically attacks nearby enemies.
       - Survive for 30 seconds without losing all health.
-    cases:
+    tests:
       - name: Moving while attacking
-        given: Two enemies are nearby and the sprout has no upgrades.
-        when: The player moves right until the first automatic attack.
-        then: The sprout moves right and defeats the closer enemy.
+        input:
+          state: Two enemies are nearby and the sprout has no upgrades.
+          action: The player moves right until the first automatic attack.
+        expected: The sprout moves right and defeats the closer enemy.
       - name: Surviving the last hit
-        given: The sprout has two health points just before the time limit.
-        when: It takes one point of damage as the clock reaches 30 seconds.
-        then: The player wins with one health point.
+        input:
+          state: The sprout has two health points just before the time limit.
+          action: It takes one point of damage as the clock reaches 30 seconds.
+        expected: The player wins with one health point.
       - name: Losing the last health point
-        given: The sprout has one health point just before the time limit.
-        when: It takes one point of damage as the clock reaches 30 seconds.
-        then: The player loses.
+        input:
+          state: The sprout has one health point just before the time limit.
+          action: It takes one point of damage as the clock reaches 30 seconds.
+        expected: The player loses.
   - name: Upgrades
     desc: Collect gems dropped by defeated enemies to improve attacks.
     rules:
       - Offer a shorter attack interval or one extra target per attack when enough gems are collected.
       - Never hit the same enemy twice in one attack.
-    cases:
+    tests:
       - name: Faster attacks
-        given: The first upgrade is available.
-        when: The player chooses faster attacks.
-        then: The attack interval decreases and the target limit stays at one.
+        input:
+          state: The first upgrade is available.
+          action: The player chooses faster attacks.
+        expected: The attack interval decreases and the target limit stays at one.
       - name: Extra target
-        given: The first upgrade is available.
-        when: The player chooses an extra target.
-        then: Each attack can hit two different enemies at the original interval.
+        input:
+          state: The first upgrade is available.
+          action: The player chooses an extra target.
+        expected: Each attack can hit two different enemies at the original interval.
       - name: One enemy
-        given: The sprout can attack two targets.
-        when: An attack starts with only one enemy present.
-        then: Only one hit occurs.
+        input:
+          state: The sprout can attack two targets.
+          action: An attack starts with only one enemy present.
+        expected: Only one hit occurs.
   - name: Gems
     rules:
       - Defeated enemies drop gems.
       - Collect each gem once when the sprout approaches it.
-    cases:
+    tests:
       - name: A single pickup
-        given: The sprout has no gems and an enemy drops one gem.
-        when: The player moves into pickup range.
-        then: The gem disappears and the sprout has one gem.
+        input:
+          state: The sprout has no gems and an enemy drops one gem.
+          action: The player moves into pickup range.
+        expected: The gem disappears and the sprout has one gem.
   - name: Upgrade pause
     rules:
       - Pause the survival clock and combat while the player chooses an upgrade.
       - Resume play immediately after either choice.
-    cases:
+    tests:
       - name: Waiting for a choice
-        given: The player collects the last required gem.
-        when: Two seconds pass with movement input but no selection.
-        then: The clock, player, enemies and attacks stay frozen.
+        input:
+          state: The player collects the last required gem.
+          action: Two seconds pass with movement input but no selection.
+        expected: The clock, player, enemies and attacks stay frozen.
       - name: Resuming play
-        given: The upgrade menu is open.
-        when: The player selects either upgrade and moves right.
-        then: The clock advances and the sprout moves right on the next step.</pre></div>
+        input:
+          state: The upgrade menu is open.
+          action: The player selects either upgrade and moves right.
+        expected: The clock advances and the sprout moves right on the next step.</pre></div>
 <h3>계속 지킬 규칙과 이번 설정의 결과를 구분합니다</h3>
 <p>게임 코드로 마지막 보석을 주운 뒤 2초간 이동을 시도합니다. 위 두 행은 선택 전후의 정지와 재개를, 아래 두 행은 현재 공격 간격에서의 처치 수를 검사합니다.</p>
 <div class="checklist" id="checks"></div>
-<p>공격 간격을 바꾸면 예상 처치 수도 다시 계산해야 합니다. 그때도 강화를 고르는 동안 게임이 멈춰야 한다는 규칙과 사례는 그대로 쓸 수 있습니다.</p></section>
+<p>공격 간격을 바꾸면 예상 처치 수도 다시 계산해야 합니다. 그때도 강화를 고르는 동안 게임이 멈춰야 한다는 규칙과 테스트는 그대로 쓸 수 있습니다.</p></section>
 
 
 <section id="refactor">
 <div class="tag">05　/　Specification Refactoring</div>
-<h2>이제 길어진 명세를 기능별로 나눠 봅시다.</h2><p>처음에는 몇 줄이면 충분했습니다. 이제 <code>project.yml</code> 한 파일에 생존, 보석 수집, 공격 강화, 일시 정지까지 네 기능의 규칙 8개와 사례 9개가 담겼습니다. 보석 수집에 관한 내용만 수정하려 해도 매번 긴 파일에서 해당 부분을 찾아야 합니다.</p><p>코드가 길어지면 기능별로 파일을 나누듯이 명세도 나눌 수 있습니다. 이번에는 게임의 동작과 요구사항을 그대로 유지하면서 파일 구조만 바꿔 보겠습니다.</p>
-<div class="agent-prompt"><blockquote>동작은 그대로 두고 생존, 강화, 보석 수집, 일시 정지 규칙을 기능별로 나눠 줘. 분리 전후의 명세를 비교하고 강화 선택 중에 게임이 멈추는지도 다시 확인해 줘.</blockquote></div>
-<p>네 기능을 각각 파일로 옮기고 프로젝트 이름과 설명만 남겼습니다. <code>specs/</code>의 파일은 자동으로 읽어 오므로 경로를 등록할 필요가 없습니다.</p>
+<h2>이제 길어진 명세를 기능별로 나눠 봅시다.</h2><p>처음에는 한 파일로 충분했습니다. 이제 생존, 보석 수집, 공격 강화, 일시 정지에 관한 규칙 8개와 테스트 9개를 한 파일에서 관리합니다. 보석 수집만 고치려는데 다른 기능까지 훑게 된다면 기능별로 나눌 때입니다.</p><p>코드가 길어지면 기능별로 파일을 나누듯이 명세도 나눌 수 있습니다. 이번에는 게임의 동작과 요구사항을 그대로 유지하면서 파일 구조만 바꿔 보겠습니다.</p>
+<div class="agent-prompt"><blockquote>게임 동작은 그대로 두고 생존, 강화, 보석 수집, 일시 정지를 features/ 아래에 각각 파일로 나눠 줘. 전후 명세를 비교하고 강화 선택 중에도 시간이 멈추는지 확인해 줘.</blockquote></div>
+<p>버전, 프로젝트 이름과 설명은 <code>project.yml</code>에 남기고 네 기능을 각각 파일로 옮겼습니다. <code>features/</code> 안의 파일에는 기능 하나만 적습니다. AI와 <code>kjlint</code>가 폴더 구조를 따라 읽으므로 경로를 따로 등록하지 않아도 됩니다.</p>
 <div class="spec-trees">
 <div class="code"><div>분리 전</div><pre>project.yml
 ├── Survival
@@ -235,75 +247,85 @@ features:
 ├── Gems
 └── Upgrade pause</pre></div>
 <div class="code"><div>분리 후</div><pre>project.yml
-specs/
+features/
 ├── survival.yml
 ├── upgrades.yml
 ├── gems.yml
 └── pause.yml</pre></div></div>
-<div class="code"><div>project.yml</div><pre data-yaml>project: Sprout Guard
-desc: Survive a swarm of shadows in a single-screen browser game.</pre></div><div class="code"><div>specs/survival.yml</div><pre data-yaml>name: Survival
+<div class="code"><div>project.yml</div><pre data-yaml>kimjang: &quot;0.5&quot;
+project: Sprout Guard
+desc: Survive a swarm of shadows in a single-screen browser game.</pre></div><div class="code"><div>features/survival.yml</div><pre data-yaml>name: Survival
 rules:
   - Let the player move while the sprout automatically attacks nearby enemies.
   - Survive for 30 seconds without losing all health.
-cases:
+tests:
   - name: Moving while attacking
-    given: Two enemies are nearby and the sprout has no upgrades.
-    when: The player moves right until the first automatic attack.
-    then: The sprout moves right and defeats the closer enemy.
+    input:
+      state: Two enemies are nearby and the sprout has no upgrades.
+      action: The player moves right until the first automatic attack.
+    expected: The sprout moves right and defeats the closer enemy.
   - name: Surviving the last hit
-    given: The sprout has two health points just before the time limit.
-    when: It takes one point of damage as the clock reaches 30 seconds.
-    then: The player wins with one health point.
+    input:
+      state: The sprout has two health points just before the time limit.
+      action: It takes one point of damage as the clock reaches 30 seconds.
+    expected: The player wins with one health point.
   - name: Losing the last health point
-    given: The sprout has one health point just before the time limit.
-    when: It takes one point of damage as the clock reaches 30 seconds.
-    then: The player loses.</pre></div>
-<div class="code"><div>specs/upgrades.yml</div><pre data-yaml>name: Upgrades
+    input:
+      state: The sprout has one health point just before the time limit.
+      action: It takes one point of damage as the clock reaches 30 seconds.
+    expected: The player loses.</pre></div>
+<div class="code"><div>features/upgrades.yml</div><pre data-yaml>name: Upgrades
 desc: Collect gems dropped by defeated enemies to improve attacks.
 rules:
   - Offer a shorter attack interval or one extra target per attack when enough gems are collected.
   - Never hit the same enemy twice in one attack.
-cases:
+tests:
   - name: Faster attacks
-    given: The first upgrade is available.
-    when: The player chooses faster attacks.
-    then: The attack interval decreases and the target limit stays at one.
+    input:
+      state: The first upgrade is available.
+      action: The player chooses faster attacks.
+    expected: The attack interval decreases and the target limit stays at one.
   - name: Extra target
-    given: The first upgrade is available.
-    when: The player chooses an extra target.
-    then: Each attack can hit two different enemies at the original interval.
+    input:
+      state: The first upgrade is available.
+      action: The player chooses an extra target.
+    expected: Each attack can hit two different enemies at the original interval.
   - name: One enemy
-    given: The sprout can attack two targets.
-    when: An attack starts with only one enemy present.
-    then: Only one hit occurs.</pre></div>
-<div class="code"><div>specs/gems.yml</div><pre data-yaml>name: Gems
+    input:
+      state: The sprout can attack two targets.
+      action: An attack starts with only one enemy present.
+    expected: Only one hit occurs.</pre></div>
+<div class="code"><div>features/gems.yml</div><pre data-yaml>name: Gems
 rules:
   - Defeated enemies drop gems.
   - Collect each gem once when the sprout approaches it.
-cases:
+tests:
   - name: A single pickup
-    given: The sprout has no gems and an enemy drops one gem.
-    when: The player moves into pickup range.
-    then: The gem disappears and the sprout has one gem.</pre></div>
-<div class="code"><div>specs/pause.yml</div><pre data-yaml>name: Upgrade pause
+    input:
+      state: The sprout has no gems and an enemy drops one gem.
+      action: The player moves into pickup range.
+    expected: The gem disappears and the sprout has one gem.</pre></div>
+<div class="code"><div>features/pause.yml</div><pre data-yaml>name: Upgrade pause
 rules:
   - Pause the survival clock and combat while the player chooses an upgrade.
   - Resume play immediately after either choice.
-cases:
+tests:
   - name: Waiting for a choice
-    given: The player collects the last required gem.
-    when: Two seconds pass with movement input but no selection.
-    then: The clock, player, enemies and attacks stay frozen.
+    input:
+      state: The player collects the last required gem.
+      action: Two seconds pass with movement input but no selection.
+    expected: The clock, player, enemies and attacks stay frozen.
   - name: Resuming play
-    given: The upgrade menu is open.
-    when: The player selects either upgrade and moves right.
-    then: The clock advances and the sprout moves right on the next step.</pre></div>
-<div class="code"><div>분리 전후 명세 비교 · kjlint --compare</div><pre>Level 2 case    Gems           rules=2 examples+cases=1 incomplete=0
-Level 2 case    Upgrade pause  rules=2 examples+cases=2 incomplete=0
-Level 2 case    Survival       rules=2 examples+cases=3 incomplete=0
-Level 2 case    Upgrades       rules=2 examples+cases=3 incomplete=0
+    input:
+      state: The upgrade menu is open.
+      action: The player selects either upgrade and moves right.
+    expected: The clock advances and the sprout moves right on the next step.</pre></div>
+<div class="code"><div>분리 전후 명세 비교 · kjlint --compare</div><pre>Gems  rules=2 tests=1
+Upgrade pause  rules=2 tests=2
+Survival  rules=2 tests=3
+Upgrades  rules=2 tests=3
 Spec Diff: 0 changes
-PASS (4 features)</pre></div>
+PASS (4 features, 8 rules, 9 tests)</pre></div>
 <p>명세 비교 결과가 0건이면 분리하면서 바뀐 요구사항이 없다는 뜻입니다. 아래 버튼으로 실제 게임에서도 강화 창을 띄운 채 2초가 지나도록 해 봅시다.</p>
 <div class="diagnosis">
 <div class="actions"><button class="button" id="grove-retest">2초 동안 정지하는지 다시 검사</button></div>
@@ -314,22 +336,24 @@ PASS (4 features)</pre></div>
 <div class="tag">06　/　Evolve</div>
 <h2>새 대화에서 보석에 점수를 매겨 봅시다.</h2>
 <p>지금은 강화를 사면 모은 보석이 줄어듭니다. 한 판 동안 총 몇 개를 모았는지 알고 싶다면, 쓸 수 있는 보석과 지금까지 얻은 점수를 따로 세면 됩니다.</p>
-<div class="agent-prompt"><blockquote>project.yml과 specs/를 읽고 보석 하나를 주울 때마다 1점씩 올려 줘. 강화에 보석을 써도 점수는 그대로 둬. 기존 강화 조건과 일시 정지 동작도 다시 확인해 줘.</blockquote></div>
-<p>명세에서는 <code>specs/gems.yml</code>만 바뀝니다. 게임 코드에는 점수 계산과 표시를 추가합니다. 강화에 필요한 보석 수와 게임을 멈추는 조건은 그대로입니다.</p>
-<div class="code"><div>specs/gems.yml</div><pre id="score-spec" data-yaml>name: Gems
+<div class="agent-prompt"><blockquote>project.yml과 features/를 읽고 보석 하나를 주울 때마다 1점씩 올려 줘. 강화에 보석을 써도 점수는 그대로 둬. 기존 강화 조건과 일시 정지 동작도 다시 확인해 줘.</blockquote></div>
+<p>명세에서는 <code>features/gems.yml</code>만 바뀝니다. 게임 코드에는 점수 계산과 표시를 추가합니다. 강화에 필요한 보석 수와 게임을 멈추는 조건은 그대로입니다.</p>
+<div class="code"><div>features/gems.yml</div><pre id="score-spec" data-yaml>name: Gems
 rules:
   - Defeated enemies drop gems.
   - Collect each gem once when the sprout approaches it.
   - Earn one point per gem collected. Spending gems on upgrades never reduces the score.
-cases:
+tests:
   - name: A single pickup
-    given: The sprout has no gems and an enemy drops one gem.
-    when: The player moves into pickup range.
-    then: The gem disappears, the sprout has one gem and the score increases by one.
+    input:
+      state: The sprout has no gems and an enemy drops one gem.
+      action: The player moves into pickup range.
+    expected: The gem disappears, the sprout has one gem and the score increases by one.
   - name: Spending gems
-    given: The sprout has just collected enough gems for an upgrade.
-    when: The player buys either upgrade.
-    then: The gems are spent and the score stays the same.</pre></div>
+    input:
+      state: The sprout has just collected enough gems for an upgrade.
+      action: The player buys either upgrade.
+    expected: The gems are spent and the score stays the same.</pre></div>
 <p>보석 3개를 모으면 3점입니다. 강화를 고르면 보석은 0개가 되지만 점수는 3점으로 남습니다. 다음 보석을 주우면 어떻게 될까요?</p>
 <table class="course-map score-check">
 <thead><tr><th>강화 선택</th><th>보유 보석</th><th>점수</th></tr></thead>
@@ -359,7 +383,7 @@ cases:
 </section>
 </article>
 <!-- pager -->
-<div class="next"><a href="bricks.html">← 벽돌 깨기</a><a href="outputs.html">outputs 폴더와 버전 관리 →</a></div>
+<div class="next"><a href="bricks.html">← 벽돌 깨기</a><a href="outputs.html">메인과 비교용 버전 →</a></div>
 <!-- /pager -->
 </div>
 </main>

@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">Перейти к содержанию</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html" aria-current="page">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/installation.html">English</option><option value="ko" lang="ko" data-page="../ko/installation.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/installation.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/installation.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/installation.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/installation.html">Español</option><option value="ru" lang="ru" data-page="../ru/installation.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/installation.html">Français</option><option value="de" lang="de" data-page="../de/installation.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html" aria-current="page">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/installation.html">English</option><option value="ko" lang="ko" data-page="../ko/installation.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/installation.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/installation.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/installation.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/installation.html">Español</option><option value="ru" lang="ru" data-page="../ru/installation.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/installation.html">Français</option><option value="de" lang="de" data-page="../de/installation.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="concepts.html#context">ИИ и роль спецификации</a>
 <a href="concepts.html#iteration">Разработка и обратная связь</a>
 <a href="concepts.html#markdown-and-yaml">Markdown и YAML</a>
-<a href="concepts.html#maturity">Зрелость и проверка</a>
+<a href="concepts.html#checks">Проверка спецификации и приложения</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Все примеры</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Версии в outputs/</a>
-<a href="guides.html#compare">Сравнение двух экранов, созданных ИИ</a>
+<a href="outputs.html">Основное приложение и варианты</a>
+<a href="guides.html#compare">Сравнение и выбор дизайна</a>
 <a href="guides.html#existing">В существующем проекте</a>
 <a href="guides.html#handoff">Продолжить в новом чате</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Структура project.yml</a>
-<a href="spec.html#maturity">Зрелость по функциям</a>
+<a href="spec.html#structure">Проект и спецификация</a>
+<a href="spec.html#requirements">Функции, правила и тесты</a>
 <a href="spec.html#yaml-fields">Поля YAML</a>
 <a href="spec.html#files">Разделение по файлам</a>
+<a href="spec.html#history">Ведение истории изменений</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -76,8 +77,8 @@
 <div id="article" class="doc-body">
 <article class="focus essay">
 <div class="intro"><h1>Установка Kimjang Skill</h1>
-<p>Объяснение того, как писать и проверять спецификации в каждом новом чате, занимает много времени. Kimjang Skill содержит все инструкции вместе с линтером. Установите его один раз, а затем опишите ту функцию, которую вы хотите реализовать, как обычно.</p>
-<p><a href="guides.html#capture-review">Kimjang Skill v0.4.0 · Capture Review →</a> · <a href="guides.html#reverse-capture">Reverse Capture →</a></p></div>
+<p>Kimjang Skill объясняет ИИ, как прочитать спецификацию, создать приложение и проверить его работу. В комплект входит <code>kjlint</code> для проверки самой спецификации.</p>
+<p><a href="guides.html#capture-review">Kimjang Skill v0.5.0 · Capture Review →</a> · <a href="guides.html#reverse-capture">Reverse Capture →</a></p></div>
 <section id="skills">
 <h2>1. Выберите агента и папку установки</h2>
 <p>Выберите домашний каталог (<code>~</code>) для всех проектов или корень проекта (<code>./</code>) для общей версии в команде. Распакуйте туда ZIP для вашего агента.</p>
@@ -107,11 +108,12 @@
 <div class="code"><div>Для Python выполните команду в распакованной папке kimjang/.<button data-copy>Копировать</button></div><pre>python -m pip install -r scripts/requirements.txt</pre></div>
 </section>
 <section><h2>3. Вызовите Skill в новом чате</h2>
-<p>Откройте чат в папке проекта и отправьте запрос ниже. Напишите что-нибудь в блокноте и проверьте наличие <code>project.yml</code> в корне. <a href="quickstart.html#generate">Пройдите тот же путь в Quickstart</a>.</p>
-<div class="agent-prompt"><blockquote>Сделай два блокнота для браузера. В Paper нужна жёлтая бумага в линейку, в Night — светлый текст на тёмно-синем фоне. Оба должны сохранять текст только по нажатию кнопки сохранения.</blockquote></div>
-<h3 id="project-activation">Project Activation</h3>
-<p>Когда вы впервые попросите Kimjang заняться разработкой, агент добавит одну строку в инструкции проекта, обычно в <code>AGENTS.md</code> или <code>CLAUDE.md</code>. Она напомнит ему в новых чатах использовать Kimjang вместе с другими навыками.</p>
-<p>Если вы попросили только о проверке, файлы останутся без изменений. Если Kimjang нужен лишь для одной задачи, скажите об этом сразу. <a href="guides.html#task-report">Посмотреть результаты и открытые вопросы</a></p>
+<p>Откройте новую папку проекта и отправьте этот запрос. Вы начнёте с такого же <a href="quickstart.html#generate">блокнота, как в Quickstart</a>.</p>
+<div class="agent-prompt"><blockquote>Сделай блокнот для браузера в виде жёлтого листа в линейку. Когда я нажимаю «Сохранить», запоминай запись, чтобы я мог открыть её позже. Пусть всё работает в одном HTML-файле.</blockquote></div>
+<p>В папке появятся <code>project.yml</code> и <code>app/index.html</code>. Сохраните запись и снова откройте файл для проверки. Вариант для сравнения вы пока не запрашивали, поэтому папки <code>outputs/</code> может не быть.</p>
+<h3 id="project-activation">Продолжение работы в новом чате</h3>
+<p>При первом вызове Kimjang для разработки ИИ добавит в инструкции проекта (<code>AGENTS.md</code> или <code>CLAUDE.md</code>) одну строку с напоминанием использовать Kimjang. Уже имеющееся указание не дублируется.</p>
+<p>Правила команды и другие Skills сохраняются. При запросе только на проверку инструкции не добавляются. Для разового использования Kimjang укажите это в первом запросе.</p>
 <p>Если Skill не виден, <a href="faq.html#setup">проверьте путь установки и папку чата</a>.</p></section>
 </article>
 <!-- pager -->

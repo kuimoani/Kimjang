@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
-<title>Managing versions in outputs/ · Kimjang</title>
-<meta name="description" content="Build several timers, keep them under outputs/ and continue from any version.">
+<title>Main app and alternatives · Kimjang</title>
+<meta name="description" content="Keep developing the main app, try alternatives when needed and bring back the changes you want.">
 <link rel="icon" href="assets/mark.svg">
 
 <link rel="stylesheet" href="assets/book.css">
@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">Skip to content</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="en/outputs.html" selected>English</option><option value="ko" lang="ko" data-page="ko/outputs.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="zh-CN/outputs.html">简体中文</option><option value="ja" lang="ja" data-page="ja/outputs.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="pt-BR/outputs.html">Português (Brasil)</option><option value="es" lang="es" data-page="es/outputs.html">Español</option><option value="ru" lang="ru" data-page="ru/outputs.html">Русский</option><option value="fr" lang="fr" data-page="fr/outputs.html">Français</option><option value="de" lang="de" data-page="de/outputs.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="en/outputs.html" selected>English</option><option value="ko" lang="ko" data-page="ko/outputs.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="zh-CN/outputs.html">简体中文</option><option value="ja" lang="ja" data-page="ja/outputs.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="pt-BR/outputs.html">Português (Brasil)</option><option value="es" lang="es" data-page="es/outputs.html">Español</option><option value="ru" lang="ru" data-page="ru/outputs.html">Русский</option><option value="fr" lang="fr" data-page="fr/outputs.html">Français</option><option value="de" lang="de" data-page="de/outputs.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="concepts.html#context">AI coding and specifications</a>
 <a href="concepts.html#iteration">Incremental development and feedback</a>
 <a href="concepts.html#markdown-and-yaml">Markdown and YAML</a>
-<a href="concepts.html#maturity">Maturity and verification</a>
+<a href="concepts.html#checks">Checking the spec and testing the app</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">All examples</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html" aria-current="page">Managing versions in outputs/</a>
-<a href="guides.html#compare">Compare two UI designs</a>
+<a href="outputs.html" aria-current="page">Main app and alternatives</a>
+<a href="guides.html#compare">Compare two designs and apply your choice</a>
 <a href="guides.html#existing">Adopt Kimjang in an existing project</a>
 <a href="guides.html#handoff">Continue in a new chat</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Structure of project.yml</a>
-<a href="spec.html#maturity">Maturity by feature</a>
+<a href="spec.html#structure">Projects and specifications</a>
+<a href="spec.html#requirements">Features, rules and tests</a>
 <a href="spec.html#yaml-fields">YAML field reference</a>
 <a href="spec.html#files">Split features into files</a>
+<a href="spec.html#history">Record change history</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -75,78 +76,88 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="focus essay">
-<div class="intro"><h1>Managing versions in outputs/</h1>
-<p>If your agent overwrites the app every time, it’s hard to revisit a behavior you liked yesterday. Share one <code>project.yml</code> and store each build separately in <code>outputs/</code>. Then you can run builds side by side or start again from an older one.</p></div>
-<section><h2>Build two versions of one timer</h2>
-<p>You need a countdown for a five-minute talk. It must stop at zero. Should it show just digits or a shrinking bar as well? Try both before deciding.</p>
-<p>Invoke the <a href="installation.html#skills">Kimjang Skill</a> and tell it where to put each version.</p>
-<div class="agent-prompt"><blockquote>Build two five-minute presentation timers for the browser. Start at 05:00 and stop at 00:00. Put A with digits only in outputs/001-digits/ and B with a bar below the digits showing time left in outputs/002-bar/. Make each open from app/index.html.</blockquote></div>
-<p>The root holds rules both timers share. Each folder has its app in <code>app/</code> and its complete specification in <code>project.yml</code>. Compare just the display rules below.</p>
+<div class="intro"><h1>Main app and alternatives</h1>
+<p>If you ask AI to make the text larger, which folder will it edit? Unless you name another target, it always edits the main app, regardless of which version you last opened or created.</p></div>
+<section id="main-project">
+<h2>Start with one app</h2>
+<p>We’re building a presentation timer. It counts down from five minutes using digits. If that’s all you need, these two files are enough.</p>
 <div class="pair">
-<div class="code"><div>001-digits/project.yml</div><pre>features:
-  - name: Display
+<div class="code"><div>timer/</div><pre>├── project.yml
+└── app/
+    └── index.html</pre></div>
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Timer
+features:
+  - name: Countdown
     rules:
-      - Show time left in digits.</pre></div>
-<div class="code"><div>002-bar/project.yml</div><pre>features:
-  - name: Display
-    rules:
-      - Show time left in digits.
-      - Add a bar below the digits.</pre></div>
+      - Count down from five minutes to zero when started.</pre></div>
+</div><p><code>project.yml</code> describes the main app’s requirements. <code>app/</code> is the default location for new code. In existing projects, keep the team’s layout, such as <code>src/</code>.</p>
+</section>
+<section id="branches">
+<h2>Create alternatives when you need a comparison</h2>
+<p>The speaker should be able to gauge time left at a glance. Let’s try a bar below the digits and a ring around them to see which works better.</p>
+<div class="agent-prompt"><blockquote>Keep this timer and build two alternatives. Put a bar below the digits in one and a ring around them in the other. Both should shrink in proportion to the time left.</blockquote></div>
+<div class="branch-showcase">
+<div class="branch-tiles">
+<div><small>Main · app/</small><b>03:00</b><span>Digits only</span></div>
+<div><small>001-bar</small><b>03:00</b><i></i><span>Digits and bar</span></div>
+<div><small>002-ring</small><b>03:00</b><span>Digits and ring</span></div>
 </div>
-<p>Open each <code>app/index.html</code> in a separate window. Both timers must run for the same duration. We haven’t decided whether the bar is essential.</p>
+<div class="branch-foot">2 minutes elapsed · 3 minutes left (60%)</div></div>
+<div class="code"><div>timer/</div><pre>├── project.yml
+├── app/index.html
+└── <b>outputs/</b>
+    ├── 001-bar/
+    │   ├── project.yml
+    │   └── app/index.html
+    └── 002-ring/
+        ├── project.yml
+        └── app/index.html</pre></div>
+<p>Each separate implementation is an <b>Output</b>. Its folder contains runnable files and a <code>project.yml</code> with its own requirements. Editing the main spec doesn’t automatically update alternatives.</p>
+<p>Ask to compare a larger bar as well and you get a sibling folder such as <code>outputs/003-large-bar/</code>. Ask to resize the existing bar and AI edits <code>001-bar</code> directly.</p>
 </section>
-<section id="branches"><h2>Branch from the version you like</h2>
-<p>When you edit a version, its specification changes with it. Ask for a branch first if you want to keep the original.</p>
-<p>B’s bar is easy to glance at during a talk, but the digits are hard to read at a distance. Keep B and test larger digits and higher contrast separately.</p>
-<div class="agent-prompt"><blockquote>Make two more versions from outputs/002-bar/. Only enlarge the digits in 003-bar-large. Only darken the background in 004-bar-dark. Put both under outputs/ and keep 001 and 002.</blockquote></div>
-<p>Now we have four versions. We can also try something different from 001. Repeat this process and the folder can grow to dozens of builds.</p>
-<figure class="output-tree">
-<figcaption><strong>timer/</strong><span>Example presentation timer workspace</span></figcaption>
-<ul>
-<li class="file"><code>project.yml</code><span>Agreed requirements</span></li>
-<li class="directory"><code>outputs/</code><span>Each folder contains a standalone timer.</span>
-<ul>
-<li><code>001-digits/</code><span><b>A</b> Show time left in digits.</span>
-<ul>
-<li class="file"><code>project.yml</code><span>This version’s current specification</span></li>
-<li><code>app/</code><span>Runnable app and tests</span></li>
-</ul></li>
-<li><code>002-bar/</code><span><b>B</b> Add a bar below the digits.</span></li>
-<li><code>003-bar-large/</code><span><b>From 002</b> Enlarge digits only.</span></li>
-<li><code>004-bar-dark/</code><span><b>From 002</b> Darken the background only.</span></li>
-<li><code>005-digits-keys/</code><span><b>From 001</b> Add keyboard shortcuts.</span></li>
-<li><code>006-digits-bell/</code><span><b>From 001</b> Add an end sound.</span></li>
-<li class="omitted"><code>⋮</code><span>007 through 039 omitted</span></li>
-<li><code>040-bar-keys/</code><span><b>From 003</b> Keep large digits and add shortcuts.</span></li>
-</ul></li></ul>
-</figure>
-<p>Here we use <code>sequence-display-change</code> for folder names. We created <code>040-bar-keys</code> last, but it branches from <code>003-bar-large</code>. <strong>Choose names and version counts that suit your project.</strong></p>
+<section id="workflow"><h2>Which files will each request change?</h2><p>Each request starts independently from the three timers above.</p>
+<table class="reference-grid scope-grid"><thead><tr><th>Request to AI</th><th>Result</th></tr></thead><tbody>
+<tr><td>“Make the digits larger.”</td><td>Only the main timer gets larger digits.</td></tr>
+<tr><td>“Enlarge the digits only in 001-bar.”</td><td>Only the bar version changes.</td></tr>
+<tr><td>“Compare the two. I like the ring.”</td><td>AI explains the differences and leaves the files alone.</td></tr>
+<tr><td>“Make three more versions varying just the ring color.”</td><td>Three alternatives are added. Existing folders stay intact.</td></tr>
+<tr><td>“Use the display from the bar version.”</td><td>The main timer gains a bar. Both alternatives stay intact.</td></tr>
+</tbody></table>
+<p>None of these requests changes the default for the next task. To keep experimenting in an alternative, name its folder.</p>
 </section>
-<section><h2>What goes into the specification after you pick a version?</h2>
-<p>Suppose you want to continue from 003, keep the bar in future builds and keep experimenting with digit size.</p>
-<div class="agent-prompt"><blockquote>Work in outputs/003-bar-large/ now. Always show a bar under the digits for the time left. I’ll keep adjusting the digit size just in this version.</blockquote></div>
-<p>The AI records the bar requirement in the root <code>project.yml</code>. Version 003 already has a bar, so the AI resizes the digits without asking again.</p>
-<p>Before editing, the agent compares the selected version with the shared specification. Enlarging the digits in 001 updates its app and display rule without adding a bar.</p>
-<a class="link" href="concepts.html#workflow">Evolve one version or Capture a shared rule →</a></section>
-<section id="stack">
-<h2>What if you want to try the same game in different engines?</h2>
-<p>Suppose you like the game rules but you’re still deciding which engine to use. Even if the shared spec lists Phaser, you can compare builds in other engines.</p>
-<div class="agent-prompt"><blockquote>Build the same game in Phaser, Godot and Unity. Use the same scoring rules and course in all three. Leave the shared spec alone while I compare them.</blockquote></div>
+<section id="merge"><h2>Bring selected changes into the main app</h2>
+<div class="agent-prompt"><blockquote>Bring only the bar from 001-bar into the main timer. Keep the presentation length and digit size.</blockquote></div>
+<p>Taking just the parts you want is called <b>Selective Merge</b>. AI adds the bar to the main app, checks that the timer starts at five minutes and verifies that 60% of the bar remains after two minutes.</p>
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Timer
+styles:
+  - Show the fraction of time remaining as a bar below the digits.
+features:
+  - name: Countdown
+    rules:
+      - Count down from five minutes to zero when started.
+history:
+  - Added a bar to help speakers gauge the remaining time.</pre></div>
+<p><code>styles</code> describes the display to keep. <code>history</code> summarizes completed work. The alternative’s own history stays with it. <a href="spec.html#history">Record changes →</a></p>
+</section>
+<section id="stack"><h2>What if you want to try the same game in different engines?</h2>
+<p>You can compare technologies too. Before moving a browser game to a new engine, try the controls under the same conditions.</p><div class="agent-prompt"><blockquote>Keep the original game. Make prototypes in Phaser, Godot and Unity with identical scoring and controls.</blockquote></div>
 <p>Each version lists the technologies it actually uses in <code>stack</code>. Here are those lists from the three specifications.</p>
-<div class="stack-builds">
-<div class="code"><div>001-phaser/project.yml</div><pre>stack:
-  - Phaser
-  - TypeScript</pre></div>
-<div class="code"><div>002-godot/project.yml</div><pre>stack:
-  - Godot
-  - GDScript</pre></div>
-<div class="code"><div>003-unity/project.yml</div><pre>stack:
-  - Unity
-  - C#</pre></div>
-</div>
-<p>Widening the gaps between obstacles in the Godot version also updates its rule. The agent keeps Godot even if the shared specification lists Phaser.</p>
-<p>“Use Godot for new builds from now on” updates the shared <code>stack</code>. Choosing the feel of the controls in the Godot version leaves the shared engine unchanged.</p>
-<a class="link" href="guides.html#checkpoint">Capture Checkpoint →</a>
+<div class="engine-list"><div class="code"><div>001-phaser/project.yml</div><pre>kimjang: "0.5"
+project: Game
+stack:
+  - Phaser</pre></div>
+<div class="code"><div>002-godot/project.yml</div><pre>kimjang: "0.5"
+project: Game
+stack:
+  - Godot</pre></div>
+<div class="code"><div>003-unity/project.yml</div><pre>kimjang: "0.5"
+project: Game
+stack:
+  - Unity</pre></div></div>
+<p>Each alternative’s <code>stack</code> lists what it actually uses. If you like how jumping feels in Godot, ask for just the jump in the main game. AI recreates it with your existing tools. To switch engines, review the scope and impact of the move first.</p>
+<a class="link" href="guides.html#checkpoint">When AI asks what to keep →</a>
 </section>
 </article>
 <!-- pager -->

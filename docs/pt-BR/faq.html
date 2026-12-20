@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">Ir para o conteúdo</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Escolher idioma"><option value="en" lang="en" data-page="../en/faq.html">English</option><option value="ko" lang="ko" data-page="../ko/faq.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/faq.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/faq.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/faq.html" selected>Português (Brasil)</option><option value="es" lang="es" data-page="../es/faq.html">Español</option><option value="ru" lang="ru" data-page="../ru/faq.html">Русский</option><option value="fr" lang="fr" data-page="../fr/faq.html">Français</option><option value="de" lang="de" data-page="../de/faq.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Escolher idioma"><option value="en" lang="en" data-page="../en/faq.html">English</option><option value="ko" lang="ko" data-page="../ko/faq.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/faq.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/faq.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/faq.html" selected>Português (Brasil)</option><option value="es" lang="es" data-page="../es/faq.html">Español</option><option value="ru" lang="ru" data-page="../ru/faq.html">Русский</option><option value="fr" lang="fr" data-page="../fr/faq.html">Français</option><option value="de" lang="de" data-page="../de/faq.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="concepts.html#context">IA e especificações</a>
 <a href="concepts.html#iteration">Desenvolvimento incremental</a>
 <a href="concepts.html#markdown-and-yaml">Markdown e YAML</a>
-<a href="concepts.html#maturity">Maturidade e verificação</a>
+<a href="concepts.html#checks">Validação da especificação e verificação da implementação</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Todos os exemplos</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Versões em outputs/</a>
-<a href="guides.html#compare">Comparar duas telas criadas pela IA</a>
+<a href="outputs.html">Versão principal e alternativas</a>
+<a href="guides.html#compare">Compare duas interfaces e aplique as mudanças</a>
 <a href="guides.html#existing">Usar em um projeto existente</a>
 <a href="guides.html#handoff">Continuar em outro chat</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Estrutura do project.yml</a>
-<a href="spec.html#maturity">Maturidade por recurso</a>
+<a href="spec.html#structure">Projeto e arquivos de especificação</a>
+<a href="spec.html#requirements">Recursos, regras e testes</a>
 <a href="spec.html#yaml-fields">Campos YAML</a>
 <a href="spec.html#files">Separar funcionalidades em arquivos</a>
+<a href="spec.html#history">Registrar o histórico de mudanças</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -84,18 +85,20 @@
 <h3>Preciso de tanto o Node.js quanto o Python?</h3>
 <p>Basta um. Node.js 20 ou superior funciona diretamente. Com Python 3.10 ou superior, instale os <a href="installation.html#runtime">pacotes necessários</a>.</p>
 <h3>Devo aprender YAML primeiro?</h3>
-<p>Comece descrevendo a funcionalidade. Quando o agente escreve a especificação, verifique se ela captura o que as futuras versões devem manter. <a href="quickstart.html#capture">A etapa “Capture” no Quickstart</a> mostra como sua escolha afeta o YAML.</p></section>
+<p>Descreva o que quer e a IA escreverá a especificação. Em <a href="quickstart.html#generate">Criar um bloco de notas</a>, compare o pedido inicial com o resultado.</p></section>
 <section><h2>Desenvolvimento e verificação</h2>
+<h3>Preciso de outputs/ para um único aplicativo?</h3><p>Não. Por padrão, você mantém apenas a especificação na raiz e o aplicativo principal. A pasta <code>outputs/</code> aparece quando você pede uma alternativa para guardar à parte.</p>
 <h3>Por que as construções com a mesma especificação diferem umas das outras?</h3>
-<p>A especificação define o comportamento compartilhado. Os agentes podem preencher os detalhes incertos de maneira diferente. Se você encontrar alguma diferença, procure uma regra aplicável. Se existir tal regra, teste cada versão sob as mesmas condições.</p>
+<p>Os detalhes que a especificação deixa em aberto podem variar. Compare os resultados com a mesma entrada. Corrija qualquer violação de regra. Se as duas opções forem válidas, teste e escolha.</p>
 <h3>Preciso editar as especificações após cada alteração no código?</h3>
-<p>Corrigir um erro para cumprir uma regra existente mantém as especificações intactas. Quando o comportamento desejado muda, informe o agente. A Skill Kimjang orienta a atualização das regras e dos casos de teste do recurso.</p>
-<h3>Será que escolher uma versão faz com que todos os detalhes se tornem requisitos?</h3>
-<p>A sua escolha define o ponto de partida para os trabalhos futuros. Apenas o comportamento que você concorda em manter entra na especificação. Se isso não for claro, o agente pergunta. <a href="concepts.html#workflow">Evolve e Capture</a></p>
+<p>Se corrigiu uma falha para cumprir uma regra existente, mantenha a regra. Se o problema puder voltar, registre como reproduzi-lo e o resultado esperado em <code>tests</code>. Se decidir mudar o comportamento, atualize a regra e os testes relacionados.</p>
+<h3>Se eu disser “Gostei de B”, a IA vai passar a trabalhar em B?</h3>
+<p>Não. Expressar uma preferência não muda os arquivos nem o destino do trabalho. “Traga só a busca de B para a versão principal” e “Corrija só a busca de B” são pedidos diferentes. <a href="outputs.html#workflow">Comparar os pedidos →</a></p>
 <h3>As versões antigas mudam quando eu atualizo a especificação?</h3>
-<p>As versões mais antigas permanecem intactas. Dê um nome à versão que deseja melhorar. Para comparar sem alterações, diga “Deixe o código e as especificações como estão, e apenas relate os resultados da verificação”.</p>
+<p>A versão principal e as alternativas são independentes. Indique onde aplicar a regra para mantê-la nos próximos trabalhos. Se pedir só uma comparação, nada muda.</p>
+<h3>E se meu projeto antigo só tiver outputs/ e nenhum aplicativo principal?</h3><p>Primeiro, peça “Explique as diferenças entre as versões sem alterar arquivos”. Depois indique o ponto de partida, por exemplo “Use 003 como versão principal”. A IA verificará conflitos com a especificação e preservará os originais. O registro antigo <code>active</code> por si só não provoca movimentação de arquivos.</p><h3>O histórico substitui o Git?</h3><p><code>history</code> é um resumo opcional das principais mudanças. Use o Git para recuperar arquivos ou consultar os detalhes. <a href="spec.html#history">Como escrever o histórico →</a></p>
 <h3>Por que o aplicativo pode ter erros após o kjlint ser executado?</h3>
-<p><a href="tools.html#lint"><code>kjlint</code></a> verifica a estrutura do YAML e os objetivos de maturidade solicitados. Execute o aplicativo e compare o comportamento real com as expectativas. <code>NOT TESTED</code> significa que a verificação não conseguiu ser executada ou que o resultado não pôde ser confirmado.</p></section>
+<p>O <code>kjlint</code> valida a estrutura do arquivo mesmo sem testes. A IA executa o aplicativo e confere os resultados separadamente conforme as regras. <code>NOT TESTED</code> indica que não foi possível executar o teste ou faltou informação para avaliar.</p></section>
 </article>
 <!-- pager -->
 <div class="next"><a href="kjlint.html">← CLI Reference</a><a href="index.html">Home →</a></div>

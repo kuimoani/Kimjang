@@ -8,24 +8,29 @@ rules:
   - Give a concise Merge Preview on request or for important unresolved trade-offs. A preview alone is read-only. Proceed directly with clear implementation requests.
   - Keep a merge local unless the user explicitly confirms lasting behavior. Apply such decisions before updating the destination specification. Keep merge history out of YAML.
   - Verify each selected behavior, their interactions and retained behavior. Update the destination specification only and preserve all other apps and their specifications.
-cases:
+tests:
   - name: Add a feature to a named target
-    given: A has a local 25-minute timer. B has keyboard controls. The current spec says 50 minutes.
-    when: Add only the keyboard controls from B to A.
-    then: Edit only A, keep 25 minutes, mention the difference and verify that pausing by keyboard freezes the display.
+    input:
+      state: A has a local 25-minute timer. B has keyboard controls. The current spec says 50 minutes.
+      action: Add only the keyboard controls from B to A.
+    expected: Edit only A, keep 25 minutes, mention the difference and verify that pausing by keyboard freezes the display.
   - name: Combine peers
-    given: The current duration is 50 minutes. A has a circular layout and a 25-minute timer. B has shortcuts.
-    when: Combine the layout of A with the shortcuts of B.
-    then: Create a new 50-minute timer with both parts and a matching local specification. Preserve A, B and shared requirements.
+    input:
+      state: The current duration is 50 minutes. A has a circular layout and a 25-minute timer. B has shortcuts.
+      action: Combine the layout of A with the shortcuts of B.
+    expected: Create a new 50-minute timer with both parts and a matching local specification. Preserve A, B and shared requirements.
   - name: Ambiguous scope
-    given: A uses 25 minutes and the current spec says 50 minutes.
-    when: Combine the timer behavior of A with the chart from B.
-    then: Preview the conflict and ask which duration to use before writing.
+    input:
+      state: A uses 25 minutes and the current spec says 50 minutes.
+      action: Combine the timer behavior of A with the chart from B.
+    expected: Preview the conflict and ask which duration to use before writing.
   - name: Preview only
-    given: Two compatible apps have different controls.
-    when: Preview adding the controls of B to A.
-    then: Show the proposed target and source behavior without creating or editing files.
+    input:
+      state: Two compatible apps have different controls.
+      action: Preview adding the controls of B to A.
+    expected: Show the proposed target and source behavior without creating or editing files.
   - name: Keep the original and capture one change
-    given: A has a timer and B supports keyboard shortcuts and a different theme.
-    when: Keep A, add the shortcuts to a copy and require Space to pause for all future versions.
-    then: Record only the lasting shortcut rule in the root before writing the local specification. Leave the theme out and preserve the originals.
+    input:
+      state: A has a timer and B supports keyboard shortcuts and a different theme.
+      action: Keep A, add the shortcuts to a copy and require Space to pause for all future versions.
+    expected: Record only the lasting shortcut rule in the root before writing the local specification. Leave the theme out and preserve the originals.

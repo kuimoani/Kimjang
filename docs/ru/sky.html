@@ -30,7 +30,7 @@
 <body>
 <a href="#article" class="skip">Перейти к содержанию</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/sky.html">English</option><option value="ko" lang="ko" data-page="../ko/sky.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/sky.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/sky.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/sky.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/sky.html">Español</option><option value="ru" lang="ru" data-page="../ru/sky.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/sky.html">Français</option><option value="de" lang="de" data-page="../de/sky.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/sky.html">English</option><option value="ko" lang="ko" data-page="../ko/sky.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/sky.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/sky.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/sky.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/sky.html">Español</option><option value="ru" lang="ru" data-page="../ru/sky.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/sky.html">Français</option><option value="de" lang="de" data-page="../de/sky.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -44,7 +44,7 @@
 <a href="concepts.html#context">ИИ и роль спецификации</a>
 <a href="concepts.html#iteration">Разработка и обратная связь</a>
 <a href="concepts.html#markdown-and-yaml">Markdown и YAML</a>
-<a href="concepts.html#maturity">Зрелость и проверка</a>
+<a href="concepts.html#checks">Проверка спецификации и приложения</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Все примеры</a>
@@ -56,16 +56,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Версии в outputs/</a>
-<a href="guides.html#compare">Сравнение двух экранов, созданных ИИ</a>
+<a href="outputs.html">Основное приложение и варианты</a>
+<a href="guides.html#compare">Сравнение и выбор дизайна</a>
 <a href="guides.html#existing">В существующем проекте</a>
 <a href="guides.html#handoff">Продолжить в новом чате</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Структура project.yml</a>
-<a href="spec.html#maturity">Зрелость по функциям</a>
+<a href="spec.html#structure">Проект и спецификация</a>
+<a href="spec.html#requirements">Функции, правила и тесты</a>
 <a href="spec.html#yaml-fields">Поля YAML</a>
 <a href="spec.html#files">Разделение по файлам</a>
+<a href="spec.html#history">Ведение истории изменений</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -90,14 +91,15 @@
 <section data-index="0"><div class="tag">01　/　Reverse Capture</div>
 <h2>Составим первую спецификацию по исходному коду</h2><p>Сначала попросите ИИ описать цель игры и основные функции. Искать старые чаты и заново всё объяснять не придётся.</p>
 <div class="agent-prompt"><blockquote>Хочу внедрить Kimjang в эту игру. Изучи код и создай project.yml в корне проекта. Пока запиши туда только цель игры и основные функции. Отдельно расскажи, как устроены подсчёт очков, перезапуск и управление полётом. Код игры оставь без изменений.</blockquote></div>
-<div class="code"><div>project.yml · Draft</div><pre data-yaml id="sky-draft">project: Flappy Cat
+<div class="code"><div>project.yml · Draft</div><pre data-yaml id="sky-draft">kimjang: "0.5"
+project: Flappy Cat
 desc: >
   A single-player game for short sessions in a desktop
   browser. Guide a flying cat through gaps and pass
   as many gates as possible before crashing.
 features:
-  - name: Score
-  - name: Lift</pre></div>
+  - Score
+  - Lift</pre></div>
 <p>В первой версии <code>project.yml</code> уже упомянуты подсчёт очков и полёт. Теперь решим, что именно сохранить в следующей версии игры.</p></section>
 
 <section data-index="1"><div class="tag">02　/　Capture Review</div>
@@ -111,7 +113,8 @@ features:
 <tr><td>На фоне голубое небо.</td><td>Оставить на усмотрение разработчика каждой версии.</td></tr>
 </tbody></table>
 <div class="agent-prompt"><blockquote>Укажи в project.yml, что играть можно без установки и входа в аккаунт. Добавь правила подсчёта очков, столкновения и перезапуска. Приведи пример, в котором за три пролёта игрок получает три очка. Скорость подъёма и цвет фона пока не записывай.</blockquote></div>
-<div class="code" id="first-spec"><div>project.yml · Первоначальные спецификации<button data-copy>Копировать</button></div><pre id="base">project: Flappy Cat
+<div class="code" id="first-spec"><div>project.yml · Первоначальные спецификации<button data-copy>Копировать</button></div><pre id="base">kimjang: "0.5"
+project: Flappy Cat
 desc: &gt;
   A single-player game for short sessions in a desktop
   browser. Guide a flying cat through gaps and pass
@@ -124,18 +127,19 @@ features:
     rules:
       - Award one point for each gate cleared.
       - Reset the score to zero on retry.
-    examples:
-      - input: {gates: 3}
+    tests:
+      - name: Score three gates
+        input: {gates: 3}
         expected: 3
   - name: Lift
     desc: Click the game or press Space to lift the cat.</pre></div>
 <p>Теперь сыграйте в исходную версию и сверьте её со спецификацией. Щёлкните по игровому полю или нажмите пробел, чтобы кот взлетел.</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Щёлкните мышью или нажмите пробел, чтобы взлететь."></canvas><div class="controls between"><button data-part="start" class="button">Играть</button><button data-part="pause" class="clear">Пауза</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>Что мы узнали</b><br>После трёх пролётов на счету 3 очка. После столкновения новая попытка начинается с 0 очков. Оба результата должны сохраниться в новых версиях.</div></div>
-<p>Теперь ИИ будет создавать новые версии на основе <code>project.yml</code>. Правила подсчёта очков уже закреплены, а скорость подъёма ещё можно менять.</p></section>
+<p>Ваша игра теперь основная. Исходники можно оставить на месте. Подсчёт очков и перезапуск сохраним по спецификации, а для управления полётом сравним варианты.</p></section>
 <section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>Сравните два варианта управления</h2><p>Если кот взлетает выше за один щелчок, щёлкать придётся реже, но попасть в нижний проход будет сложнее. Сравним две скорости на исходной трассе.</p><div class="agent-prompt">
 <blockquote>По project.yml создай в outputs/ две версии. Оригинал не меняй. Оставь ту же трассу и меняй только скорость подъёма сразу после щелчка. В A задай 165 ед/с, в B оставь исходные 224 ед/с. Проверь подсчёт очков и перезапуск в обеих версиях.</blockquote>
 </div>
 
-<p>В обеих версиях высота экрана — 380 единиц. Сколько щелчков нужно, чтобы попасть в верхний проход? В какой версии проще пройти нижний? При запуске одной игры другая приостанавливается.</p><div class="studio pair"><div class="build surface" data-variant="0"><h4>A · 165 ед/с</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Щёлкните мышью или нажмите пробел, чтобы взлететь."></canvas><div class="controls between"><button data-part="start" class="button">Играть</button><button data-part="pause" class="clear">Пауза</button><b data-part="score" aria-live="polite"></b></div></div><div class="build surface" data-variant="1"><h4>B · 224 ед/с</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Щёлкните мышью или нажмите пробел, чтобы взлететь."></canvas><div class="controls between"><button data-part="start" class="button">Играть</button><button data-part="pause" class="clear">Пауза</button><b data-part="score" aria-live="polite"></b></div></div></div><div class="review"><b>Что мы узнали</b><br>В обеих версиях даже при быстром падении кот сразу взлетает. Хватит ли одного числа для описания такого поведения?</div></section><section data-index="3"><div class="tag">04　/　Capture · Обновление спецификации</div><h2>Записывайте скорость сразу после прикосновения.</h2>
+<p>В обеих версиях высота экрана — 380 единиц. Сколько щелчков нужно, чтобы попасть в верхний проход? В какой версии проще пройти нижний? При запуске одной игры другая приостанавливается.</p><div class="studio pair"><div class="build surface" data-variant="0"><h4>A · 165 ед/с</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Щёлкните мышью или нажмите пробел, чтобы взлететь."></canvas><div class="controls between"><button data-part="start" class="button">Играть</button><button data-part="pause" class="clear">Пауза</button><b data-part="score" aria-live="polite"></b></div></div><div class="build surface" data-variant="1"><h4>B · 224 ед/с</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Щёлкните мышью или нажмите пробел, чтобы взлететь."></canvas><div class="controls between"><button data-part="start" class="button">Играть</button><button data-part="pause" class="clear">Пауза</button><b data-part="score" aria-live="polite"></b></div></div></div><div class="review"><b>Что мы узнали</b><br>В обеих версиях даже при быстром падении кот сразу взлетает. Хватит ли одного числа для описания такого поведения?</div></section><section data-index="3"><div class="tag">04　/　Capture · Обновление спецификации</div><h2>Выберите управление для основной игры</h2>
 <p>В покое <strong>задать</strong> скорость 224 или <strong>прибавить</strong> 224 — одно и то же. Разница видна в движении.</p>
 <p>В B нажмите пробел, пока кот падает со скоростью 100 единиц в секунду. При сложении получится <code>−100 + 224 = 124</code>. Если же задать скорость напрямую, кот полетит вверх со скоростью 224 единицы в секунду независимо от скорости падения.</p>
 <div class="actions"><button class="capture" data-choice="0">A · 165 ед/с</button><button class="capture" data-choice="1">B · 224 ед/с</button><button class="clear" data-choice="-1">Решить позже</button></div>
@@ -161,19 +165,19 @@ features:
 <circle data-part="setMarker" r="6" fill="#157050" stroke="#fff" stroke-width="1.5"/>
 <circle data-part="addMarker" r="4.5" fill="#fff9f3" stroke="#bd4d22" stroke-width="2.5"/>
 </svg></figure></div>
-<p>Запишите скорость до и после нажатия. Если в следующей версии агент начнёт прибавлять скорость, тест с падением обнаружит ошибку. При выборе «Решить позже» правила и сценарии не изменятся.</p>
+<p>Когда кот падает, чувствуется разница между заданием скорости и прибавкой к текущей скорости. Выберите силу подъёма, чтобы записать тест для этой ситуации. Если отложить решение, правило и тест для скорости подъёма не появятся.</p>
 <div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>Копировать</button></div><pre id="updated"></pre></div></section>
 <section class="finish" id="result">
 <div class="tag">05　/　Готовая версия</div>
 <h2>Поменяем фон с учётом спецификации</h2>
-<div class="agent-prompt"><blockquote>Сохрани оригинал и сделай новую версию с закатом на фоне. Ещё раз проверь правила подсчёта очков, повторной попытки и те правила полёта, которые я выбрал.</blockquote></div>
+<div class="agent-prompt"><blockquote>Оставь основную игру как есть и создай вариант с закатом на фоне. Проверь очки, перезапуск и скорость полёта, если мы уже определили её.</blockquote></div>
 <div class="result-app cat-console" id="final-flight">
 <div class="result-bar"><strong>Flappy Cat</strong><output class="result-setting" id="result-setting" data-a="A · 165 ед/с" data-b="B · 224 ед/с" data-trial="Пробный режим"></output></div>
 <canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Щёлкните мышью или нажмите пробел, чтобы взлететь."></canvas><div class="controls between"><button data-part="start" class="button">Играть</button><button data-part="pause" class="clear">Пауза</button><b data-part="score" aria-live="polite"></b></div></div>
 
 <dl class="recap">
 <div><dt>Первый запрос</dt><dd>Хочу внедрить Kimjang в эту игру. Изучи код и создай project.yml в корне проекта. Пока запиши туда только цель игры и основные функции. Отдельно расскажи, как устроены подсчёт очков, перезапуск и управление полётом. Код игры оставь без изменений.</dd></div>
-<div><dt>Результат</dt><dd><span id="flight-now" data-done="Высота проходов меняется. Как бы быстро ни падал кот, после щелчка он взлетает со скоростью {speed} единиц в секунду." data-later="Выбор пока открыт. Можно продолжить с этой настройкой. В спецификации остались только общие требования."></span></dd></div>
+<div><dt>Результат</dt><dd><span id="flight-now" data-done="Высота проходов меняется. Как бы быстро ни падал кот, после щелчка он взлетает со скоростью {speed} единиц в секунду." data-later="Решение отложено. Вы можете ещё попробовать эти настройки. В основной спецификации их пока нет."></span></dd></div>
 </dl>
 <p class="takeaway">Мы записали в <code>project.yml</code>, что нужно сохранить из исходной игры. Теперь разработку можно продолжить даже в новом чате, опираясь на эту спецификацию. Фон с закатом остался только в этой версии.</p>
 </section>

@@ -5,11 +5,11 @@
 <h1 align="center">Kimjang</h1>
 
 <p align="center">
-  <strong>Compare AI-generated prototypes. Capture the behavior you want to keep in YAML.</strong>
+  <strong>Build with AI. Record requirements as you discover them. Test the behavior you want to keep.</strong>
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="Kimjang v0.4" src="https://img.shields.io/badge/Kimjang-v0.4-276749?labelColor=183E33"></a>
+  <a href="CHANGELOG.md"><img alt="Kimjang v0.5" src="https://img.shields.io/badge/Kimjang-v0.5-276749?labelColor=183E33"></a>
   <a href="#documentation"><img alt="Documentation in 9 languages" src="https://img.shields.io/badge/docs-9_languages-B4472B?labelColor=183E33"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-276749?labelColor=183E33"></a>
 </p>
@@ -26,9 +26,9 @@
 
 You discover what you want by trying the software. When you start a new chat, how does the next coding agent know which behavior to preserve?
 
-In Kimjang, your prompt describes what to build next. **The specification starts in `project.yml` and records what every version must do.** Together they give the agent its source code.
+In Kimjang, your prompt describes what to build next. **The specification starts in `project.yml` and describes the main app’s agreed behavior.** Together they give the agent its source code.
 
-Use the [Kimjang Skill](skills/kimjang/SKILL.md) with Codex or Claude Code to build alternatives in `outputs/`. Try them side by side, then capture the behavior you want to keep. The next agent can test a new implementation against those same requirements.
+Use the [Kimjang Skill](skills/kimjang/SKILL.md) with Codex or Claude Code to develop one app. When a decision is hard, ask for alternatives in `outputs/`. Try them side by side and bring only the changes you choose into the main app. The next agent can test a new implementation against those same requirements.
 
 [![One YAML specification leads to multiple builds. Try them, test each one, and capture the behavior to preserve in the next iteration.](docs/assets/kimjang-loop.svg)](https://kuimoani.github.io/Kimjang/en/concepts.html)
 
@@ -46,6 +46,7 @@ The [**interactive Quickstart**](https://kuimoani.github.io/Kimjang/en/quickstar
 Suppose you choose **Night** and **autosave**. The Quickstart records those choices in the root `project.yml`. If you also want future builds to use the same web technologies, add `stack` as shown here.
 
 ```yaml
+kimjang: "0.5"
 project: Notepad
 stack: [HTML, CSS, JavaScript]
 styles:
@@ -54,13 +55,14 @@ features:
   - name: Save
     rules:
       - Reopening the notepad shows the saved note.
-      - Save automatically after each edit.
-    cases:
-      - name: Reopen after changing the meeting time
-        given: “Friday meeting at 3 PM” is saved.
-        when: Change the text to “Friday meeting at 4 PM” and reopen without pressing Save.
-        then: The notepad shows “Friday meeting at 4 PM”.
+      - name: Save automatically after each edit.
+        tests:
+          - name: Reopen after changing the meeting time
+            input: Change “Friday meeting at 3 PM” to “Friday meeting at 4 PM” and reopen without pressing Save.
+            expected: The notepad shows “Friday meeting at 4 PM”.
 ```
+
+Only `kimjang` and `project` are required. The quoted version identifies the YAML format. Start a feature or rule with a string, then give it a `name` when you add details or [tests](SPEC.md#tests).
 
 [`stack`](SPEC.md#technology-stack) sets the default technologies, [`styles`](SPEC.md#styles-and-visual-references) describes the design, and `features` defines how the app behaves. You can switch back to Paper by changing just `styles`. The same autosave test still applies.
 
@@ -90,8 +92,8 @@ Open a new session in your project. Use the invocation for your agent.
 
 | Agent | Prompt |
 | --- | --- |
-| Codex | `$kimjang Build two browser notepads. Give Paper yellow lined paper and Night a navy background with light text. Both should save only when I press Save.` |
-| Claude Code | `/kimjang Build two browser notepads. Give Paper yellow lined paper and Night a navy background with light text. Both should save only when I press Save.` |
+| Codex | `$kimjang Build a browser notepad that looks like yellow lined paper. Save when I press Save and restore my note when I reopen the HTML file.` |
+| Claude Code | `/kimjang Build a browser notepad that looks like yellow lined paper. Save when I press Save and restore my note when I reopen the HTML file.` |
 
 We recommend GPT 6 Sol (low) or higher for Codex and Sonnet 5.5 (low) or higher for Claude Code. See the [installation guide](https://kuimoani.github.io/Kimjang/en/installation.html) for details.
 
@@ -103,20 +105,20 @@ Substantial tasks end with a [Task Report](skills/kimjang/SKILL.md#task-report) 
 
 | Step | What the agent does |
 | --- | --- |
-| **Generate** | Builds alternatives from the same requirements. Each Output records its own design and actual stack. Only decisions you want to share go into the root specification. |
+| **Generate** | Builds the main app by default. Ask for a separate comparison to create an Output with its own specification. |
 | **Evolve** | “Add a save indicator to B” edits B in place. Ask to preserve B or compare alternatives to create a separate version. |
-| **[Selective Merge](https://kuimoani.github.io/Kimjang/en/guides.html#selective-merge)** | “Add B’s shortcuts to A” edits A. “Combine A’s layout and B’s shortcuts” creates a new Output and keeps both originals. Ask for a Merge Preview to see the plan without edits. |
+| **[Selective Merge](https://kuimoani.github.io/Kimjang/en/guides.html#selective-merge)** | “Bring B’s shortcuts into the main app” updates the main app and its spec. B stays intact. Ask for a Merge Preview to see the plan without edits. |
 | **Capture** | Records confirmed requirements in the owning feature. “Always save as I type” becomes a rule for future builds. |
 
-**[Specification Refactoring](skills/kimjang/references/specification.md#specification-refactoring)** keeps a growing spec readable. Start with one file. Ask “Move the editor feature into its own file and preserve the behavior.” The Skill checks that the resolved spec stays the same. A file such as `specs/editor.yml` owns the features in `specs/editor/`. See [feature files and migration](SPEC.md#feature-files).
+**[Specification Refactoring](skills/kimjang/references/specification.md#specification-refactoring)** keeps a growing spec readable. Start with one file. Ask “Move the editor feature into its own file and preserve the behavior.” The Skill checks that the resolved spec stays the same. A file such as `features/editor.yml` owns the features in `features/editor/`. See [feature files](SPEC.md#feature-files).
 
 **[Reverse Capture](skills/kimjang/references/specification.md#reverse-capture)** works with existing projects, even without a spec. Ask “Start using Kimjang here” for a small feature outline, or “Check how Undo works and compare it with the spec. Don't edit files” for a read-only review. Confirm the behavior you want future builds to preserve. Current behavior alone does not establish intent.
 
-Each [Output](skills/kimjang/references/generate.md) keeps its runnable app in `outputs/001-editor/app/` and its [current specification](SPEC.md#output-specifications) in the adjacent `project.yml` and optional `specs/`. Describe distinctive choices with ordinary rules and features. Update the selected version as you work. Only shared decisions go into the root. Branch or use version control to preserve an earlier state.
+Each [Output](skills/kimjang/references/outputs.md) keeps its app in a folder such as `outputs/001-editor/app/`, with its own [specification](SPEC.md#output-specifications) in `outputs/001-editor/project.yml` and optional `features/`. Editing an alternative never makes it the default. Name it again to keep working there.
 
 **[Capture Review](https://kuimoani.github.io/Kimjang/en/guides.html#capture-review)** checks that the spec matches your feedback. If you mix a lasting decision with an experiment or leave a choice unclear, the agent briefly separates the outcomes. A single clear decision can go straight into the spec. Ask for a review only to preview a change without editing files.
 
-**How do you know it works?** kjlint checks the structure and maturity of each feature in the spec. After each build, the agent [tests the implementation](skills/kimjang/SKILL.md#verify-each-implementation), fixes confirmed violations in scope and reruns the checks. An independent subagent verifies the work when available and permitted.
+**How do you know it works?** kjlint checks the structure of the specification and reports rule and test counts. After each build, the agent [tests the implementation](skills/kimjang/SKILL.md#verify-each-implementation), fixes confirmed violations in scope and reruns the checks. An independent subagent verifies the work when available and permitted.
 
 For a read-only review, ask *“Verify this build against project.yml without changing any files.”* The agent reports `PASS`, `FAIL` or `NOT TESTED` with the evidence or reason for each result.
 
@@ -125,7 +127,7 @@ For a read-only review, ask *“Verify this build against project.yml without ch
 | Tutorial | Decision to explore |
 | --- | --- |
 | [Today’s tasks](https://kuimoani.github.io/Kimjang/en/tasks.html) | Try two task orders and capture the one to keep. |
-| [Pomodoro Timer](https://kuimoani.github.io/Kimjang/en/pomodoro.html) | Compare two local specifications with the shared rule before editing a timer. |
+| [Pomodoro Timer](https://kuimoani.github.io/Kimjang/en/pomodoro.html) | Change one timer and check both against their own specifications. |
 | [Pixel Paint](https://kuimoani.github.io/Kimjang/en/pixel.html) | Reproduce an Undo failure, fix the copy and rerun the test. |
 | [Flappy Cat](https://kuimoani.github.io/Kimjang/en/sky.html) | Use Reverse Capture to preserve the feel of an existing game. |
 | [Brick Breaker](https://kuimoani.github.io/Kimjang/en/bricks.html) | Merge three builds and decide whether two balls share a combo. |

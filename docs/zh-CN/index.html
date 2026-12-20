@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>如果 AI 是编译器，我们的源代码是什么？ · Kimjang</title>
-<meta name="description" content="Kimjang 是一种借助 AI 进行增量开发的方法。把试用中发现的需求写进 YAML，按同一标准验证后续实现。">
+<meta name="description" content="Kimjang 是一种增量开发方法。你和 AI 一起开发软件，把过程中发现的需求记入 YAML，代码改动后也能据此验证功能。">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -26,22 +26,22 @@
 <body class="home">
 <a href="#main" class="skip">跳到正文</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="主菜单"><a href="index.html" aria-current="page">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/index.html">English</option><option value="ko" lang="ko" data-page="../ko/index.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/index.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/index.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/index.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/index.html">Español</option><option value="ru" lang="ru" data-page="../ru/index.html">Русский</option><option value="fr" lang="fr" data-page="../fr/index.html">Français</option><option value="de" lang="de" data-page="../de/index.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="主菜单"><a href="index.html" aria-current="page">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/index.html">English</option><option value="ko" lang="ko" data-page="../ko/index.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/index.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/index.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/index.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/index.html">Español</option><option value="ru" lang="ru" data-page="../ru/index.html">Русский</option><option value="fr" lang="fr" data-page="../fr/index.html">Français</option><option value="de" lang="de" data-page="../de/index.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main">
 <div class="jacket"><div class="frame jacket-grid">
 <div>
 <h1>如果 AI 是编译器，<br>我们的<em>源代码</em>是什么？</h1>
 <p>在 Kimjang 中，<strong>提示词和 YAML 规范</strong>共同承担这个角色。</p>
-<p>说说你想要的功能，试用 AI 做出的几个版本。选定今后要保留的行为，AI 就会把决定写进 YAML，再按同样的标准测试新版本。</p>
+<p>告诉 AI 你想要什么功能，然后亲手试试做出来的应用。把试用时发现的需求写进规范，下次对话就能按同一套标准继续开发。</p>
 </div>
 <figure><img src="../assets/harvest.svg" width="570" height="470" alt="装着白菜和萝卜泡菜的陶罐"><figcaption><strong>Kimjang, 김장</strong> 是韩国人一起制作和分享泡菜的传统。大家各展所长，让泡菜随着时间慢慢发酵。项目由此得名。</figcaption></figure>
 </div></div>
 <section class="home-loop frame" aria-labelledby="loop-title">
-<h2 id="loop-title">从规范到实现，再回到规范</h2>
-<p>一开始很难知道所有需求。Kimjang 采用<a href="concepts.html#iteration"><strong>借助 AI 的增量开发方法</strong></a>，将试用时发现的需求带入下一次实现。</p>
+<h2 id="loop-title">一次请求如何成为后续开发的依据</h2>
+<p>很多时候，亲手试过才知道需要什么功能。Kimjang 是一种借助 AI 的增量开发方法，通过反复实现和验证，逐步明确需求。</p>
 <figure>
-<img src="assets/kimjang-loop.svg" width="1180" height="488" alt="用规范指导开发（SDD），并以它为准管理已确认的需求（SSOT）。AI 编写代码（AI Coding），你可以试用和比较多个版本（Multiple Outputs），检查规范并测试实际行为（Lint &amp; Test），再把决定写回规范（Capture）。每次迭代都让需求更明确（Incremental Development）。">
+<img src="assets/kimjang-loop.svg" width="1180" height="488" alt="你和 AI 先按共同确认的规范开发和验证应用。拿不定主意时，试着比较几种方案，再把使用中发现的需求写回规范。">
 <figcaption><a href="introduction.html">提示词和规范各自起什么作用？ →</a></figcaption>
 </figure>
 </section>

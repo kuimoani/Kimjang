@@ -87,13 +87,16 @@ function mountPomodoro(panel) {
     for (const button of choices) button.onclick = () => {
       for (const option of choices) option.setAttribute('aria-pressed', String(option === button));
       timer.choose(Number(button.dataset.choice));
+      const request = document.getElementById('timer-request');
+      request.textContent = request.dataset[button.dataset.choice];
       const summary = document.getElementById('timer-now');
       summary.textContent = summary.dataset[button.dataset.choice];
       const original = document.getElementById('initial-bar').textContent;
       document.getElementById('bar-spec').textContent = original
         .replace('25 minutes', timer.minutes + ' minutes')
         .replace('25:00', timer.minutes + ':00')
-        .replace('Reset restores the full focus duration.', 'Reset starts a new focus session immediately.');
+        .replace('Reset restores the full focus duration.', 'Reset starts a new focus session immediately.')
+        + '\nhistory:\n  - Start a ' + timer.minutes + '-minute session immediately on reset.';
       update();
     };
   }

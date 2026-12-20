@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
-<title>outputs/ でのバージョン管理 · Kimjang</title>
-<meta name="description" content="いくつかのタイマーを作成し、それらを outputs/ ディレクトリ下に保存しておきます。どのバージョンからでも続行できます。">
+<title>メイン版と比較用のバージョン · Kimjang</title>
+<meta name="description" content="メイン版で開発を続け、必要なときだけ別案を作って、気に入った違いを取り入れる方法を紹介します。">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">本文に移動</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/outputs.html">English</option><option value="ko" lang="ko" data-page="../ko/outputs.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/outputs.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/outputs.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/outputs.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/outputs.html">Español</option><option value="ru" lang="ru" data-page="../ru/outputs.html">Русский</option><option value="fr" lang="fr" data-page="../fr/outputs.html">Français</option><option value="de" lang="de" data-page="../de/outputs.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/outputs.html">English</option><option value="ko" lang="ko" data-page="../ko/outputs.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/outputs.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/outputs.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/outputs.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/outputs.html">Español</option><option value="ru" lang="ru" data-page="../ru/outputs.html">Русский</option><option value="fr" lang="fr" data-page="../fr/outputs.html">Français</option><option value="de" lang="de" data-page="../de/outputs.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="concepts.html#context">AI コーディングと仕様の役割</a>
 <a href="concepts.html#iteration">段階的な開発とフィードバック</a>
 <a href="concepts.html#markdown-and-yaml">Markdown と YAML</a>
-<a href="concepts.html#maturity">仕様の成熟度と実装の検証</a>
+<a href="concepts.html#checks">仕様のチェックと実装の検証</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">すべての例</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">新芽のサバイバル</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html" aria-current="page">outputs/ でのバージョン管理</a>
-<a href="guides.html#compare">AI が作った2つの画面を比べる</a>
+<a href="outputs.html" aria-current="page">メイン版と比較用のバージョン</a>
+<a href="guides.html#compare">2つの画面を比べて取り入れる</a>
 <a href="guides.html#existing">既存のプロジェクトに導入する</a>
 <a href="guides.html#handoff">新しいチャットで作業を続ける</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">project.yml の構成</a>
-<a href="spec.html#maturity">機能ごとの仕様の成熟度</a>
+<a href="spec.html#structure">プロジェクトと仕様ファイル</a>
+<a href="spec.html#requirements">機能、ルール、テスト</a>
 <a href="spec.html#yaml-fields">YAML フィールド一覧</a>
 <a href="spec.html#files">機能ごとにファイルを分ける</a>
+<a href="spec.html#history">変更履歴を残す</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -75,78 +76,88 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="focus essay">
-<div class="intro"><h1>outputs/ でのバージョン管理</h1>
-<p>もしエージェントが毎回アプリを書き換えてしまう場合、昨日好きだった動作を再び利用するのは難しいです。1つの<code>project.yml</code>を共有し、各ビルドを<code>outputs/</code>に別々に保存してください。そうすれば、複数のビルドを並行して実行したり、古いビルドから再び実行したりすることができます。</p></div>
-<section><h2>2つのバージョンのタイマーを作成してください。</h2>
-<p>5分間の講演の場合、カウントダウンが必要です。カウントダウンは0で止まる必要があります。数字だけを表示するか、または縮小していくバーを表示するかどうかも考えてみてください。どちらが適切かを決める前に、両方を試してみてください。</p>
-<p><a href="installation.html#skills">Kimjang Skill</a> を呼び出して、保存先も指定します。</p>
-<div class="agent-prompt"><blockquote>ブラウザ用に05:00から00:00で止まるタイマーを2つ作って。数字だけの A は outputs/001-digits/ に、数字の下に残り時間のバーも付けた B は outputs/002-bar/ に置いて。それぞれ app/index.html で開けるようにして。</blockquote></div>
-<p>ルートには両方のタイマーに共通するルールを書きます。各フォルダーには <code>app/</code> と、その版の仕様全体を記した <code>project.yml</code> があります。表示のルールだけを比べてみましょう。</p>
+<div class="intro"><h1>メイン版と比較用のバージョン</h1>
+<p>AI に「文字を大きくして」と頼むと、どのフォルダーが変わるでしょうか。指定がなければ、いつもメイン版です。最後に開いたバージョンや一番新しいフォルダーは関係ありません。</p></div>
+<section id="main-project">
+<h2>アプリ1つから始めます</h2>
+<p>発表の残り時間を知らせるタイマーを作っています。今は5分からの残り時間を数字で表示します。これで十分なら、今後も管理するのはこの2ファイルだけです。</p>
 <div class="pair">
-<div class="code"><div>001-digits/project.yml</div><pre>features:
-  - name: Display
+<div class="code"><div>timer/</div><pre>├── project.yml
+└── app/
+    └── index.html</pre></div>
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Timer
+features:
+  - name: Countdown
     rules:
-      - 残りの時間を数字で表示します。</pre></div>
-<div class="code"><div>002-bar/project.yml</div><pre>features:
-  - name: Display
-    rules:
-      - 残りの時間を数字で表示します。
-      - 数字の下にバーを追加してください。</pre></div>
+      - 開始後、5分から0秒までの残り時間を表示する。</pre></div>
+</div><p><code>project.yml</code> にはメイン版の要件を書き、最初の実装は通常 <code>app/</code> に置きます。既存のプロジェクトなら、<code>src/</code> などチームで使ってきた構成をそのまま使います。</p>
+</section>
+<section id="branches">
+<h2>比較したいときに別案を作ります</h2>
+<p>発表者が一目で残り時間をつかめるようにしたいとします。数字の下にバーを置くか、数字をリングで囲むか、両方作って比べましょう。</p>
+<div class="agent-prompt"><blockquote>今のタイマーは残して、別案を2つ作って。片方は数字の下にバーを、もう片方は数字の周りにリングを表示して。どちらも残り時間に比例して短くしてね。</blockquote></div>
+<div class="branch-showcase">
+<div class="branch-tiles">
+<div><small>メイン版 · app/</small><b>03:00</b><span>数字のみ</span></div>
+<div><small>001-bar</small><b>03:00</b><i></i><span>数字とバー</span></div>
+<div><small>002-ring</small><b>03:00</b><span>数字とリング</span></div>
 </div>
-<p>各<code>app/index.html</code>ファイルを別々のウィンドウで開いてください。2つのタイマーは、同じ時間間隔で動作する必要があります。バーが必要かどうかは、まだ決めていません。</p>
+<div class="branch-foot">開始2分後 · 残り3分（60%）</div></div>
+<div class="code"><div>timer/</div><pre>├── project.yml
+├── app/index.html
+└── <b>outputs/</b>
+    ├── 001-bar/
+    │   ├── project.yml
+    │   └── app/index.html
+    └── 002-ring/
+        ├── project.yml
+        └── app/index.html</pre></div>
+<p>こうして個別に作った実装を <b>Output</b> と呼びます。各フォルダーには実行に必要なファイルと、そのバージョンの要件を記した <code>project.yml</code> があります。メイン版の仕様を変えても別案は自動では変わりません。</p>
+<p>太いバーの画面も作って比較したいと頼むと、<code>outputs/003-large-bar/</code> のように同じ階層にフォルダーを加えます。既存のバーの大きさだけ変えてほしいと頼めば <code>001-bar</code> の中で修正します。</p>
 </section>
-<section id="branches"><h2>気に入った版から派生させる</h2>
-<p>ある版を修正すると、その版の仕様にも変更が反映されます。元の版を残すには、先に分岐を依頼してください。</p>
-<p>Bのバーは、会話中に見るには簡単ですが、遠くから見ると数字が読みにくいです。Bのバーでは、より大きな数字や、より高いコントラストの数字を使用してみましょう。</p>
-<div class="agent-prompt"><blockquote>outputs/002-bar/ から、数字だけを大きくした 003-bar-large と、背景だけを暗くした 004-bar-dark を outputs/ に作って。001 と 002 は残して。</blockquote></div>
-<p>これで、4つのバージョンができました。001とは異なる方法を試してみることもできます。このプロセスを繰り返すことで、フォルダー内のビルド数は数十にも増えます。</p>
-<figure class="output-tree">
-<figcaption><strong>timer/</strong><span>プレゼンテーション用のタイマー作業領域の例</span></figcaption>
-<ul>
-<li class="file"><code>project.yml</code><span>合意した要件</span></li>
-<li class="directory"><code>outputs/</code><span>各フォルダーには、独立したタイマーが含まれています。</span>
-<ul>
-<li><code>001-digits/</code><span><b>A</b> 残りの時間を数字で表示します。</span>
-<ul>
-<li class="file"><code>project.yml</code><span>この版の現在の仕様</span></li>
-<li><code>app/</code><span>実行できるアプリとテスト</span></li>
-</ul></li>
-<li><code>002-bar/</code><span><b>B</b> 数字の下にバーを追加してください。</span></li>
-<li><code>003-bar-large/</code><span><b>002 から</b> 数字だけを拡大する。</span></li>
-<li><code>004-bar-dark/</code><span><b>002 から</b> 背景だけを暗くする。</span></li>
-<li><code>005-digits-keys/</code><span><b>001 から</b> キーボードショートカットを追加してください。</span></li>
-<li><code>006-digits-bell/</code><span><b>001 から</b> 終了音を追加</span></li>
-<li class="omitted"><code>⋮</code><span>007から039までの項目は省略されました。</span></li>
-<li><code>040-bar-keys/</code><span><b>003 から</b> 大きな数字を残してショートカットを追加</span></li>
-</ul></li></ul>
-</figure>
-<p>ここではフォルダ名を <code>sequence-display-change</code> としています。最後に作成した <code>040-bar-keys</code> は <code>003-bar-large</code> から派生しました。<strong>名前の付け方や版の数はプロジェクトに合わせて決めてください。</strong></p>
+<section id="workflow"><h2>依頼によってどこが変わるでしょうか？</h2><p>以下は、上の3つのタイマーがある状態から、各依頼を個別に実行した場合の結果です。</p>
+<table class="reference-grid scope-grid"><thead><tr><th>AI への依頼</th><th>作業結果</th></tr></thead><tbody>
+<tr><td>「数字を大きくして」</td><td>メイン版の数字だけが大きくなります。</td></tr>
+<tr><td>「001-bar だけ数字を大きくして」</td><td>バーのバージョンだけが変わります。</td></tr>
+<tr><td>「2つを比べて。リングがいいね」</td><td>違いを説明するだけです。ファイルは変えません。</td></tr>
+<tr><td>「リングの色だけ変えた案をあと3つ作って」</td><td>既存のフォルダーを残して別案を3つ追加します。</td></tr>
+<tr><td>「バー版の表示方法を取り入れて」</td><td>メイン版にバーを追加します。2つの別案はそのままです。</td></tr>
+</tbody></table>
+<p>どの依頼も次の作業の既定の場所は変えません。同じ別案で実験を続けるなら、フォルダー名を伝えてください。</p>
 </section>
-<section><h2>バージョンを選んだ後、仕様に何が入るのですか?</h2>
-<p>003の状態から続けていき、今後のバージョンでもそのバーを保持し続け、数字のサイズについても引き続き試行錯誤を続けたいと思います。</p>
-<div class="agent-prompt"><blockquote>outputs/003-bar-large/ から続けて。数字の下には今後も残り時間のバーを表示して。数字の大きさはこの版だけで試すよ。</blockquote></div>
-<p>AI はルートの <code>project.yml</code> にバーの表示ルールを記録します。003 にはすでにバーがあるので、再確認せずに数字の大きさだけを変えます。</p>
-<p>修正前に選んだ版の仕様と共通仕様を比較します。001 の数字だけを大きくすると、バーは追加せず、001 のアプリと表示ルールだけを更新します。</p>
-<a class="link" href="concepts.html#workflow">1つのバージョンを進化させるか、共通のルールをキャプチャする →</a></section>
-<section id="stack">
-<h2>同じゲームを別の技術でも作ってみたいときは？</h2>
-<p>ゲームのルールは気に入っているものの、今後どのエンジンで開発を続けるか迷っているとしましょう。共通の仕様に Phaser と書いてあっても、別のエンジンで作ったバージョンと並べて比較できます。</p>
-<div class="agent-prompt"><blockquote>同じゲームを Phaser、Godot、Unity でそれぞれ作って。得点のルールとコースは同じにしてね。今回は比べるだけだから、共通の仕様はそのままにして。</blockquote></div>
+<section id="merge"><h2>欲しい部分だけをメイン版に取り入れます</h2>
+<div class="agent-prompt"><blockquote>001-bar のバー表示だけメイン版に取り入れて。発表時間と数字の大きさは変えないで。</blockquote></div>
+<p>このように、別案から必要な部分だけを取り込むことを <b>Selective Merge</b> と呼びます。AI はメイン版にバーを追加し、5分から始まって2分後にバーが60%残るかを確かめます。</p>
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Timer
+styles:
+  - 数字の下に残り時間の割合をバーで表示する。
+features:
+  - name: Countdown
+    rules:
+      - 開始後、5分から0秒までの残り時間を表示する。
+history:
+  - 発表者が残り時間をつかめるようにバーを追加した。</pre></div>
+<p><code>styles</code> は今後も残す表示方法です。<code>history</code> は完了した作業の短い記録です。バー版の過去の作業まではコピーしません。<a href="spec.html#history">変更履歴の管理方法 →</a></p>
+</section>
+<section id="stack"><h2>同じゲームを別の技術でも作ってみたいときは？</h2>
+<p>実装に使う技術も比較できます。たとえばブラウザで作ったゲームを別のエンジンに移すか迷うときは、まず同じ条件で操作感を比べてみましょう。</p><div class="agent-prompt"><blockquote>元のゲームは残して、Phaser、Godot、Unity でそれぞれ試作して。得点ルールと操作方法はそろえてね。</blockquote></div>
 <p>各版で実際に使う技術を <code>stack</code> に記録します。以下は 3 つの仕様から抜粋したものです。</p>
-<div class="stack-builds">
-<div class="code"><div>001-phaser/project.yml</div><pre>stack:
-  - Phaser
-  - TypeScript</pre></div>
-<div class="code"><div>002-godot/project.yml</div><pre>stack:
-  - Godot
-  - GDScript</pre></div>
-<div class="code"><div>003-unity/project.yml</div><pre>stack:
-  - Unity
-  - C#</pre></div>
-</div>
-<p>Godot 版で障害物の間隔を広げると、その版のルールも変わります。共通仕様に Phaser とあってもエンジンは変えません。</p>
-<p>「今後の新しいバージョンも Godot で作ろう」と決めたら、AI が共通の仕様の <code>stack</code> を更新します。Godot 版の操作感だけを残すと決めた場合は、共通の仕様にあるエンジンの指定は変わりません。</p>
-<a class="link" href="guides.html#checkpoint">Capture Checkpoint →</a>
+<div class="engine-list"><div class="code"><div>001-phaser/project.yml</div><pre>kimjang: "0.5"
+project: Game
+stack:
+  - Phaser</pre></div>
+<div class="code"><div>002-godot/project.yml</div><pre>kimjang: "0.5"
+project: Game
+stack:
+  - Godot</pre></div>
+<div class="code"><div>003-unity/project.yml</div><pre>kimjang: "0.5"
+project: Game
+stack:
+  - Unity</pre></div></div>
+<p>各案の <code>stack</code> には実際に使った技術を書きます。Godot 版のジャンプが気に入っても、エンジンまで変える必要はありません。「ジャンプだけメイン版に取り入れて」と頼めば、既存の技術でその動作を実装します。エンジンを変えるときは、先に移行範囲と影響を検討します。</p>
+<a class="link" href="guides.html#checkpoint">AI が残す部分を確認するタイミング →</a>
 </section>
 </article>
 <!-- pager -->

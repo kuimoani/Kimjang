@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Specification · Kimjang</title>
-<meta name="description" content="了解 project.yml 的结构和字段、各功能的规格成熟度，以及如何将规格拆分到 specs/ 中。">
+<meta name="description" content="从 Kimjang v0.5 的两个必填字段开始，了解如何编写功能、规则和测试，以及怎样拆分文件。">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">跳到正文</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/spec.html">English</option><option value="ko" lang="ko" data-page="../ko/spec.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html">Français</option><option value="de" lang="de" data-page="../de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/spec.html">English</option><option value="ko" lang="ko" data-page="../ko/spec.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html">Français</option><option value="de" lang="de" data-page="../de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="concepts.html#context">AI 编程与规范的作用</a>
 <a href="concepts.html#iteration">增量开发与反馈</a>
 <a href="concepts.html#markdown-and-yaml">Markdown 与 YAML</a>
-<a href="concepts.html#maturity">规范成熟度与实现验证</a>
+<a href="concepts.html#checks">规范检查与实现验证</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">全部示例</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">幼苗生存战</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">在 outputs/ 中管理版本</a>
-<a href="guides.html#compare">比较 AI 做的两个界面</a>
+<a href="outputs.html">主版本与对比版本</a>
+<a href="guides.html#compare">对比两个界面，选取所需部分</a>
 <a href="guides.html#existing">在现有项目中使用 Kimjang</a>
 <a href="guides.html#handoff">在新对话中继续开发</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="#structure">project.yml 的结构</a>
-<a href="#maturity">各功能的规范成熟度</a>
+<a href="#structure">项目与规范文件</a>
+<a href="#requirements">功能、规则和测试</a>
 <a href="#yaml-fields">YAML 字段说明</a>
 <a href="#files">按功能拆分文件</a>
+<a href="#history">记录变更历史</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -75,80 +76,238 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="focus essay">
-<div id="structure" class="intro"><h1>project.yml 的结构</h1>
-<p>人们和代理人员一起在 <code>project.yml</code> 中维护需求。让我们为简短的简介创建一个字符计数器，并跟踪一个请求如何转化为规则以及测试案例。</p>
-<p>除非另有要求，新规格使用对话语言，已有规格沿用原来的语言。YAML 键名保持英文。</p></div>
-<section><h2>我们真的需要把每一个字段都列出来吗？</h2>
-<p>请调用“<a href="installation.html#skills">Kimjang Skill</a>”，并描述该功能的特点。如果您还没有决定如何计算字符数，那么可以在<code>desc</code>中只设置一个目标即可。</p>
-<div class="agent-prompt"><blockquote>构建一个网页应用程序，能够实时统计我输入的个人简介中的字符数。</blockquote></div>
-<div class="code"><div>project.yml<button data-copy>复制</button></div><pre>desc: Count characters as I type my bio.</pre></div></section>
-<section id="maturity"><h2>成熟度因功能而异</h2>
-<p><strong>规范成熟度</strong>衡量的是你对某个功能的描述是否精确。你可能知道如何计算字符数，但仍然需要探索如何向用户发出关于限制的警告。</p>
-<p>“<strong>级别</strong>”描述了其成熟度。<a href="concepts.html#maturity">kjlint规范检查器</a>会评估每个功能的规则与案例。你可以从任何级别开始构建。</p>
-<h3>Level 0 · 命名功能</h3>
-<p>只有项目说明时还没有可评估的功能。在 <code>features</code> 里加上 Count characters 后，该功能就是 Level 0。</p>
-<div class="code"><div>project.yml</div><pre>project: Character counter
-desc: Count characters as I type my bio.
+<div id="structure" class="intro"><h1>项目与规范文件</h1>
+<p>不必从头手写规范。说说想做什么软件，AI 会借助 Kimjang Skill 在工作目录里创建 <code>project.yml</code>。这一页介绍如何读懂并修改这份文件。</p><p>假设我们要做一个在浏览器里统计字数的工具。下方是完成第一版时的文件结构。已有项目不用移动源文件。</p><div class="code"><div>counter/</div><pre>├── project.yml
+└── app/index.html</pre></div>
+<p>新规范使用对话中的语言编写。<code>project</code>、<code>features</code> 等字段名在各语言中都一样。</p></div>
+<section><h2>开始只需两行</h2>
+<p>还没想好字数怎么算也没关系。先把想到的功能告诉 AI。</p>
+<a class="link" href="installation.html#skills">Kimjang Skill · Installation →</a>
+<div class="agent-prompt"><blockquote>做个网页应用，写简介时能随时看到字数。</blockquote></div>
+<div class="code"><div>project.yml<button data-copy>复制</button></div><pre>kimjang: "0.5"
+project: 字数统计器</pre></div><p>上面两行就是最简规范。<code>kimjang</code> 指定读取该文件时使用的规范版本，与应用发布版本和 Skill 补丁版本无关。要加引号，以免读成数字。</p><p>没提供项目名称时，AI 会在 <code>project</code> 里写一个符合请求的临时名称，以后可以改。两个字段的顺序不限。</p><p>主版本和各个<a href="outputs.html">对比版本</a>的 <code>project.yml</code> 都要写这两个字段。同一项目的备选版本可以保留名称，在 <code>desc</code> 里说明差别。</p></section>
+<section id="requirements"><h2>按功能添加规则和测试</h2>
+<p>先在 <code>features</code> 里只写功能名称。确定要保留的行为后，只展开对应的条目，写在它下面。</p>
+<h3>先写功能名称</h3><div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: 字数统计器
 features:
-  - name: Count characters</pre></div>
-<p>输入“A B”时，初版显示 2 个字符。发布平台也计算中间的空格，所以显示 3。</p>
-<h3>Level 1 · 添加规则</h3>
-<p>“将每个空格计为一个字符。” 这个请求很明确，因此代理会为该功能添加一条规则，并修复相关的实现方式。</p>
-<div class="code"><div>计算功能列表中的字符数</div><pre>  - name: Count characters
-    rules:
-      - Count each space as one character.</pre></div>
-<h3>Level 2 · 添加场景或输入输出示例</h3>
-<p>记录输入和预期字数，以便将来发现相同的错误。让 AI 检查“A B”是否始终计为 3 个字符。AI 会在 <code>cases</code> 中添加一个场景，与 <code>rules</code> 同级。</p>
-<div class="code"><div>請計算出字符數量。</div><pre>    cases:
-      - name: Space between two letters
-        given: The field is empty.
-        when: Type “A B”.
-        then: The count is 3.</pre></div>
-<p>有规则和至少一个完整场景或输入输出示例，就达到了 Level 2。这个例子没有规定换行符或表情符号的计数方式。</p>
-<p>AI 先用 <code>kjlint</code> 检查结构，再在应用中输入“A B”，确认显示 3。</p>
-</section>
-<section><h2>在一个文件中管理多个功能</h2>
-<p>下例中，字符计数是 Level 2，只有规则的重置功能是 Level 1，只有名称的超限提醒是 Level 0。文件中不填写 <code>level</code>。</p>
-<div class="code"><div>完整的 project.yml <button data-copy>复制</button></div><pre id="full">project: Character counter
-desc: Count characters as I type my bio.
+  - 统计字数
+  - 清空输入
+  - 字数限制提醒</pre></div>
+<p>试着输入“A B”，只显示 2 个字符。发布简介的网站把空格也算一个字符，这样就没法准确知道还能写几个字了。</p>
+<h3>把今后要保留的行为写进 rules</h3><p>收到“空格也算一个字符”的请求后，AI 把 <code>统计字数</code> 改成 <code>name: 统计字数</code>，在下面添加规则。其他功能不变。</p>
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: 字数统计器
 features:
-  - name: Count characters
+  - name: 统计字数
     rules:
-      - Count each space as one character.
-    cases:
-      - name: Space between two letters
-        given: The field is empty.
-        when: Type “A B”.
-        then: The count is 3.
-  - name: Reset input
+      - 空格也算一个字符。
+  - 清空输入
+  - 字数限制提醒</pre></div>
+<h3>把不希望重现的问题写进 tests</h3><p>以后即使改了计数方式，“A B”也应该算 3 个字符。用 <code>name</code> 展开这条规则，把出过问题的输入和正确结果写在下面，就能看出测试针对哪条规则。</p>
+<div class="code"><div>project.yml<button data-copy>复制</button></div><pre id="full">kimjang: "0.5"
+project: 字数统计器
+features:
+  - name: 统计字数
     rules:
-      - Reset clears the field and sets the count to zero.
-  - name: Character limit warning</pre></div>
-<p>使用 <code>cases</code> 来描述用户的行为。对于函数的输入值和返回值，可以使用 <code>examples</code> 来更简洁地表达。只需将每个条件记录一次即可。</p>
-<div class="code"><div>與輸入/輸出示例相同的行為</div><pre>    examples:
-      - input: "A B"
-        expected: 3</pre></div>
-<p>只有名称的场景有效，但写全 <code>given</code>、<code>when</code> 和 <code>then</code> 才算完整。功能没有自己的规则时，即使有完整场景或全局规则，仍然是 Level 0。</p>
-</section>
+      - name: 空格也算一个字符。
+        tests:
+          - name: 两个字符之间的空格
+            desc: 与发布简介的网站采用同一计数标准。
+            input: "A B"
+            expected: 3
+  - 清空输入
+  - 字数限制提醒</pre></div>
+<p>功能和规则写成字符串，或写成只有 <code>name</code> 的对象，含义相同。补充说明写在 <code>desc</code> 里，更具体的条件写在相应规则下的 <code>rules</code> 里。只在需要的地方添加测试。</p></section>
+<section id="test-scope"><h2>测试应该放在规则下，还是功能下？</h2><p>统计“A B”的字符数只验证空格这条规则。清空全文时，如果要检查输入框和字数是否重置，以及能否立即继续输入，就涉及多种行为。此时把测试放在功能下。</p>
+<div class="code"><div>project.yml · 清空输入</div><pre>kimjang: "0.5"
+project: 字数统计器
+features:
+  - name: 清空输入
+    rules:
+      - name: 点重置按钮恢复输入前的状态。
+        rules:
+          - 清空输入框。
+          - 字数显示为 0。
+      - 重置后光标仍在输入框中。
+    tests:
+      - name: 清空全文
+        input: 输入“A B”后点重置按钮。
+        expected: 输入框为空，字数为 0，光标在输入框中。</pre></div><p>可以像这样在 <code>input</code> 里用文字描述场景和操作。多个输入值可以组成数组或对象。在 <code>expected</code> 里写出可直接观察或比较的结果。</p></section>
+<section><h2>规则边界上要检查的两个值</h2><p>假设简介最多允许 100 个字符。只检查 101 个字符会不会被拒绝，可能漏掉从 100 个字符起就拒绝提交的问题。</p>
+<table class="reference-grid boundary-example">
+<thead><tr><th>输入字数</th><th>预期结果</th><th>从 100 个字符起就拒绝的实现</th></tr></thead>
+<tbody><tr><td>101 个字符</td><td>拒绝提交</td><td class="pass">PASS · 拒绝提交</td></tr>
+<tr><td>100 个字符</td><td>允许提交</td><td class="fail">FAIL · 拒绝提交</td></tr></tbody>
+</table>
+<p>AI 会把允许的最大值和首个应被拒绝的值输入实际应用。上面需要修复的是拒绝 100 个字符的实现。规范已经明确，保持规则不变，修复实现后再验证。</p></section>
 <section id="yaml-fields"><h2>YAML 字段说明</h2>
-<p>在审查变更时，请注意在 <code>rules</code> 中保留的行为。如果某个检查被移除了，那么在 <code>cases</code> 或 <code>examples</code> 中的检查是否会失效呢？</p>
-<p>请使用下面的英文关键词，并用你们团队的语言来描述相关规则和说明。请将文件保存为 UTF-8 格式，省略空列表，并引用那些可能被解析为数字或日期的字符串。</p>
-<dl class="lines">
-<dt>project</dt><dd>项目名称。需要包含来自 <code>project</code>、<code>desc</code>、<code>rules</code> 和 <code>features</code> 中的至少一个顶级字段。</dd>
-<dt>desc</dt><dd>项目的目的或背景。欢迎提供公式和伪代码。规范中的代码不会自动运行。</dd>
-<dt>features</dt><dd>功能列表。将较小的功能分组到<code>features</code>标签内。</dd>
-<dt>name · id</dt><dd>功能和案例需要有一个<code>name</code>。只有在需要通过重命名或移动来跟踪某个功能时，才使用<code>id</code>。</dd>
-<dt>stack</dt><dd>列出要使用的技术。整个项目共用的技术只需在根级别写一次，特定功能需要的技术则写在对应的 Feature 里。</dd>
-<dt>styles</dt><dd>列出整个项目或某项功能的外观要求。此字段可选，不影响成熟度。 <a href="#styles">Visual Verification →</a></dd>
-<dt>rules</dt><dd>同意的行为或约束条件以字符串形式表示。为了说明某个规则，需要将<code>text</code>和<code>desc</code>分开书写。在项目级别，只需编写一次共享规则即可。</dd>
-<dt>cases</dt><dd>描述给定的起始条件、行动（何时进行）以及可观察到的结果（之后）。该格式借鉴了 <a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">Gherkin</a> 场景的描述方式。</dd>
-<dt>examples</dt><dd>将输入部分 (<code>input</code>) 与其预期结果 (<code>expected</code>) 进行配对。请在该构建的测试报告中保留实际的结果。</dd>
-</dl>
+<p>每个字段旁都列出了是否必填、值的形式和示例。缩进的字段属于上方数组内的对象。<code>features</code> 和 <code>rules</code> 可按需嵌套。</p>
+<ul class="field-tree">
+  <li>
+    <div><code>kimjang</code> <span class="required">必填</span> · 字符串 <small>示例 <code>"0.5"</code></small></div>
+    用于该文件的 Kimjang Specification 版本。写成字符串。
+  </li>
+  <li>
+    <div><code>project</code> <span class="required">必填</span> · 字符串 <small>示例 <code>字数统计器</code></small></div>
+    项目名称。还没决定就先起个易懂的临时名称。
+  </li>
+  <li>
+    <div><code>desc</code> <span>可选</span> · 字符串 <small>示例 <code>写简介时查看字数。</code></small></div>
+    用一句话说明谁会用、用来做什么。
+  </li>
+  <li>
+    <div><code>stack</code> <span>可选</span> · 字符串数组 <small>示例 <code>[TypeScript, Lit]</code></small></div>
+    写出整个项目采用的技术。用途不明显时，补充说明用在哪里。
+  </li>
+  <li>
+    <div><code>styles</code> <span>可选</span> · 字符串数组 <small>示例 <code>[浅色背景配深色文字。]</code></small></div>
+    写出整个界面采用的形状和颜色。<a href="#styles">如何检查界面</a>
+  </li>
+  <li>
+    <div><code>rules</code> <span>可选</span> · 由字符串或对象组成的数组 <small>示例 <code>[不把输入的文字发送到服务器。]</code></small></div>
+    整个项目都要遵守的规则。先写短句，需要说明、子规则或测试时再展开为对象。
+    <ul>
+      <li>
+        <div><code>name</code> <span class="required">对象中必填</span> · 字符串 <small>示例 <code>不把输入的文字发送到服务器。</code></small></div>
+        用一句话写清规则，让人单看这一条就知道需要什么行为。
+      </li>
+      <li>
+        <div><code>desc</code> <span>对象中可选</span> · 字符串 <small>示例 <code>用户可能会输入尚未公开的稿件。</code></small></div>
+        说明制定这条规则的原因。
+      </li>
+      <li>
+        <div><code>rules</code> <span>可选</span> · 由字符串或对象组成的数组 <small>示例 <code>[自动保存时也只保存在本机。]</code></small></div>
+        隶属于上级规则的细则。沿用<a href="#rule-fields">相同的结构</a>。
+      </li>
+      <li>
+        <div><code>tests</code> <span>可选</span> · 对象数组 <small>示例 <code>[{name: 离线保存, input: 离线保存, expected: 已保存到本机}]</code></small></div>
+        写出具体的输入和结果，让测试能在缺少这条规则时失败。
+        <ul>
+          <li>
+            <div><code>name</code> <span class="required">必填</span> · 字符串 <small>示例 <code>离线保存</code></small></div>
+            起一个能在失败时看出要复查什么情形的名称。
+          </li>
+          <li>
+            <div><code>desc</code> <span>可选</span> · 字符串 <small>示例 <code>稿件不能发送到本机以外。</code></small></div>
+            说明为什么单独验证这个行为。
+          </li>
+          <li>
+            <div><code>input</code> <span class="required">必填</span> · 值、数组或对象 <small>示例 <code>断开网络连接后保存。</code></small></div>
+            写出验证用的值。多个值可以组成数组或对象。
+          </li>
+          <li>
+            <div><code>expected</code> <span class="required">必填</span> · 值、数组或对象 <small>示例 <code>能在本机重新打开文字。</code></small></div>
+            写出规则为此输入规定的结果。使用实际比较的类型，如数字、字符串、数组或对象。
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li id="feature-fields">
+    <div><code>features</code> <span>可选</span> · 由字符串或对象组成的数组 <small>示例 <code>[统计字数, 清空输入]</code></small></div>
+    用字符串列出功能名称。只把需要添加说明或规则的功能展开成对象。
+    <ul>
+      <li>
+        <div><code>name</code> <span class="required">对象中必填</span> · 字符串 <small>示例 <code>统计字数</code></small></div>
+        取一个能与同级其他功能区分开来的名称。
+      </li>
+      <li>
+        <div><code>id</code> <span>可选</span> · 字符串 <small>示例 <code>character-count</code></small></div>
+        只有在改名或移动后仍需追踪同一功能时，才添加固定标识符。
+      </li>
+      <li>
+        <div><code>desc</code> <span>可选</span> · 字符串 <small>示例 <code>输入时查看当前字数。</code></small></div>
+        说明功能的用途。计算方式可以用公式或伪代码描述。
+      </li>
+      <li>
+        <div><code>stack</code> <span>可选</span> · 字符串数组 <small>示例 <code>[用 Intl.Segmenter 划分字符。]</code></small></div>
+        写出此功能专用的技术。
+      </li>
+      <li>
+        <div><code>styles</code> <span>可选</span> · 字符串数组 <small>示例 <code>[在输入框右下角显示字数。]</code></small></div>
+        描述这个功能在界面上的特征。
+      </li>
+      <li id="rule-fields">
+        <div><code>rules</code> <span>可选</span> · 由字符串或对象组成的数组 <small>示例 <code>[空格也算一个字符。]</code></small></div>
+        仅适用于此功能的规则。只涉及某条规则的细节就放在该规则下。
+        <ul>
+          <li>
+            <div><code>name</code> <span class="required">对象中必填</span> · 字符串 <small>示例 <code>空格也算一个字符。</code></small></div>
+            用一句话写清规则，让人单看这一条就知道需要什么行为。
+          </li>
+          <li>
+            <div><code>desc</code> <span>对象中可选</span> · 字符串 <small>示例 <code>发布内容的网站也统计空格。</code></small></div>
+            说明制定这条规则的原因。
+          </li>
+          <li>
+            <div><code>rules</code> <span>可选</span> · 由字符串或对象组成的数组 <small>示例 <code>[连续空格也要逐个计数。]</code></small></div>
+            隶属于上级规则的细则。沿用<a href="#rule-fields">相同的结构</a>。
+          </li>
+          <li>
+            <div><code>tests</code> <span>可选</span> · 对象数组 <small>示例 <code>[{name: 包含空格, input: "A B", expected: 3}]</code></small></div>
+            写出具体的输入和结果，让测试能在缺少这条规则时失败。
+            <ul>
+              <li>
+                <div><code>name</code> <span class="required">必填</span> · 字符串 <small>示例 <code>包含空格</code></small></div>
+                起一个能在失败时看出要复查什么情形的名称。
+              </li>
+              <li>
+                <div><code>desc</code> <span>可选</span> · 字符串 <small>示例 <code>与发布简介的网站采用同一计数标准。</code></small></div>
+                说明为什么单独验证这个行为。
+              </li>
+              <li>
+                <div><code>input</code> <span class="required">必填</span> · 值、数组或对象 <small>示例 <code>"A B"</code></small></div>
+                写出验证用的值。多个值可以组成数组或对象。
+              </li>
+              <li>
+                <div><code>expected</code> <span class="required">必填</span> · 值、数组或对象 <small>示例 <code>3</code></small></div>
+                写出规则为此输入规定的结果。使用实际比较的类型，如数字、字符串、数组或对象。
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <div><code>tests</code> <span>可选</span> · 对象数组 <small>示例 <code>[{name: 清空全文, input: 删除全部文字, expected: 0}]</code></small></div>
+        用于一起检查同一功能的多条规则。<a href="#test-scope">比较测试的放置位置</a>
+        <ul>
+          <li>
+            <div><code>name</code> <span class="required">必填</span> · 字符串 <small>示例 <code>清空全文</code></small></div>
+            起一个能在失败时看出要复查什么情形的名称。
+          </li>
+          <li>
+            <div><code>desc</code> <span>可选</span> · 字符串 <small>示例 <code>检查清空文字后仍显示旧字数的问题。</code></small></div>
+            说明为什么单独验证这个行为。
+          </li>
+          <li>
+            <div><code>input</code> <span class="required">必填</span> · 值、数组或对象 <small>示例 <code>删除全部文字。</code></small></div>
+            写出验证用的值。多个值可以组成数组或对象。
+          </li>
+          <li>
+            <div><code>expected</code> <span class="required">必填</span> · 值、数组或对象 <small>示例 <code>0</code></small></div>
+            写出规则为此输入规定的结果。使用实际比较的类型，如数字、字符串、数组或对象。
+          </li>
+        </ul>
+      </li>
+      <li>
+        <div><code>features</code> <span>可选</span> · 由字符串或对象组成的数组 <small>示例 <code>[{name: 按行统计字数}]</code></small></div>
+        需要拆成更小的功能时使用。每一项都沿用<a href="#feature-fields">相同的功能结构</a>。
+      </li>
+    </ul>
+  </li>
+  <li>
+    <div><code>history</code> <span>可选</span> · 字符串数组 <small>示例 <code>[已改为空格也算一个字符。]</code></small></div>
+    按从早到晚的顺序记录已完成的主要改动。<a href="#history">拆到单独文件</a>时，<code>history.yml</code> 只放这个字段，并从此处移除。
+  </li>
+</ul>
+<p>文件保存为 UTF-8。字段名用英文，内容用团队常用的语言。不用的数组字段可以省略。不过 <code>input</code> 和 <code>expected</code> 的值也可以是空数组、<code>false</code>、<code>0</code> 或 <code>null</code>。</p>
 </section>
 <section id="stack">
 <h2>一开始就得选好技术栈吗？</h2>
 <p>如果已经选好了技术，就写在 <code>stack</code> 里。以浏览器游戏为例，服务端和界面用到的技术可以写在项目层级，只负责绘制游戏画面的 Phaser 则写在对应的功能下。</p>
-<div class="code"><div>project.yml</div><pre>project: Arcade
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Arcade
 stack:
   - Deno
   - Hono
@@ -159,13 +318,14 @@ features:
     stack:
       - Phaser</pre></div>
 <p>如果从名称就能看出用途，只写技术名称即可。像 SQLite 这样会因用途不同而影响设计的技术，还要说明准备用在哪里。遇到关键选择不明确或技术之间有冲突时，AI 会先向你确认。</p>
-<p>还没选好技术就省略 <code>stack</code>，由 AI 选择实现所需的技术。必须遵守的限制写在 <code>rules</code> 里。技术清单不影响 Feature 的 Level。</p>
+<p>技术未定可以省略 <code>stack</code>，由 AI 选择合适的技术。必须遵守的技术限制写在 <code>rules</code> 里。</p>
 <a class="link" href="outputs.html#stack">用不同的技术实现同一款游戏并比较 →</a>
 </section>
 <section id="styles">
 <h2>参考图中要用哪一部分？</h2>
 <p>园艺应用用绿色标记表示已经浇水的花盆。如果只想采用下方标志中叶子的颜色，请在 <code>styles</code> 中写清楚。</p>
-<div class="code"><div>project.yml</div><pre>project: Garden
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Garden
 styles:
   - 使用深绿色边框。
 features:
@@ -185,32 +345,44 @@ features:
 <p><a href="pomodoro.html#timer-styles">在 Pomodoro Timer 中对比同一倒计时的两种样式 →</a></p>
 </section>
 <section id="files"><h2>按功能拆分文件</h2>
-<p>字符计数的案例多了，其他功能就不容易找了。把上例中的字符计数功能整体移到单独的文件中，其他两个功能保留在原处。</p>
-<div class="code"><div>project.yml</div><pre>project: Character counter
-desc: Count characters as I type my bio.
+<p>功能多了，比文件长更麻烦的是找不到该改哪里。如果经常修改统计字数的逻辑，可以把整个功能连同规则和测试一起移出。</p>
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: 字数统计器
 features:
-  - name: Reset input
-    rules:
-      - Reset clears the field and sets the count to zero.
-  - name: Character limit warning</pre></div>
-<div class="code"><div>specs/count.yml</div><pre>name: Count characters
+  - 清空输入
+  - 字数限制提醒</pre></div>
+<div class="code"><div>features/count.yml</div><pre>name: 统计字数
 rules:
-  - Count each space as one character.
-cases:
-  - name: Space between two letters
-    given: The field is empty.
-    when: Type “A B”.
-    then: The count is 3.</pre></div>
-<p><code>specs/</code> 下的每个 <code>.yml</code> 文件定义一个功能。系统会自动读取文件，如果原位置还保留同名功能，就会报重复错误。</p>
-<p>放在 <code>specs/count/</code> 中的功能会成为 <code>specs/count.yml</code> 的子功能。每个文件夹都需要一个同名的父功能文件。</p>
+  - name: 空格也算一个字符。
+    tests:
+      - name: 两个字符之间的空格
+        desc: 与发布简介的网站采用同一计数标准。
+        input: "A B"
+        expected: 3</pre></div>
+<p>在 <code>features/count.yml</code> 里只写一个功能，从 <code>name</code> 开始。版本和项目名称从 <code>project.yml</code> 读取。原列表里保留同一功能会报重复错误。</p>
+<p>以后创建 <code>features/count/</code> 目录时，里面的功能就属于 <code>features/count.yml</code> 的子功能。必须有与目录同名的父级文件。</p>
 <div class="code"><pre>project.yml
-specs/
+features/
 ├── count.yml
 └── count/
     └── spaces.yml</pre></div>
 <p>可以直接请 Skill 帮忙：“把字符计数单独放到一个文件里，保持原来的行为。” AI 会对比拆分前后的规格。如果只有文件位置发生变化，结果就是 <code>Spec Diff: 0 changes</code>。</p>
-<p>子功能不会自动继承父功能的规则。只有子功能自身的內容才決定其成熟度。</p>
-<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang 规范 v0.3 ↗</a>
+<p>子功能只写专属规则。要细化现有规则，就在它下面添加 <code>rules</code>。</p><p class="note">旧项目使用的 <code>specs/</code> 仍可读取。新拆分时请用 <code>features/</code>。同一项目中两个目录同时存在时，无法确定该读哪一个，<code>kjlint</code> 会报错。</p>
+</section>
+<section id="history"><h2>记录变更历史</h2><p>“统计字数时包含空格”是今后要遵守的规则。“修改了原先不计空格的算法”是已完成的工作。前者写入 <code>rules</code>，后者按需记入 <code>history</code>。</p><p>记录越来越长时，把整个列表移到与 <code>project.yml</code> 同级的 <code>history.yml</code>。下面两种方式选一种，不要重复记录。</p>
+<div class="pair"><div class="code"><div>project.yml · 单文件管理</div><pre>kimjang: "0.5"
+project: 字数统计器
+features:
+  - name: 统计字数
+    rules:
+      - 统计字数时包含空格。
+history:
+  - 修改计数方式，空格也算一个字符。
+  - 在输入框下方显示剩余字数。</pre></div>
+<div class="code"><div>history.yml · 单独管理</div><pre>history:
+  - 修改计数方式，空格也算一个字符。
+  - 在输入框下方显示剩余字数。</pre></div></div><p>只在一处存放变更记录。独立文件中只写 <code>history</code>。<code>kjlint</code> 会检查格式，但变更记录不计入 <code>Spec Diff</code>。</p>
+<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang 规范 v0.5 ↗</a>
 </section>
 
 </article>

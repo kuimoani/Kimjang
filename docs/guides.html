@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Guides · Kimjang</title>
-<meta name="description" content="Practical guides to comparing builds, adopting Kimjang and switching agents.">
+<meta name="description" content="Compare two ways to select photos and apply only the behavior you prefer. Learn how to start with an existing app and resume in a new chat.">
 <link rel="icon" href="assets/mark.svg">
 
 <link rel="stylesheet" href="assets/book.css">
@@ -29,7 +29,7 @@
 <body>
 <a href="#article" class="skip">Skip to content</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="en/guides.html" selected>English</option><option value="ko" lang="ko" data-page="ko/guides.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="zh-CN/guides.html">简体中文</option><option value="ja" lang="ja" data-page="ja/guides.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="pt-BR/guides.html">Português (Brasil)</option><option value="es" lang="es" data-page="es/guides.html">Español</option><option value="ru" lang="ru" data-page="ru/guides.html">Русский</option><option value="fr" lang="fr" data-page="fr/guides.html">Français</option><option value="de" lang="de" data-page="de/guides.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="en/guides.html" selected>English</option><option value="ko" lang="ko" data-page="ko/guides.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="zh-CN/guides.html">简体中文</option><option value="ja" lang="ja" data-page="ja/guides.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="pt-BR/guides.html">Português (Brasil)</option><option value="es" lang="es" data-page="es/guides.html">Español</option><option value="ru" lang="ru" data-page="ru/guides.html">Русский</option><option value="fr" lang="fr" data-page="fr/guides.html">Français</option><option value="de" lang="de" data-page="de/guides.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -43,7 +43,7 @@
 <a href="concepts.html#context">AI coding and specifications</a>
 <a href="concepts.html#iteration">Incremental development and feedback</a>
 <a href="concepts.html#markdown-and-yaml">Markdown and YAML</a>
-<a href="concepts.html#maturity">Maturity and verification</a>
+<a href="concepts.html#checks">Checking the spec and testing the app</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">All examples</a>
@@ -55,16 +55,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Managing versions in outputs/</a>
-<a href="#compare">Compare two UI designs</a>
+<a href="outputs.html">Main app and alternatives</a>
+<a href="#compare">Compare two designs and apply your choice</a>
 <a href="#existing">Adopt Kimjang in an existing project</a>
 <a href="#handoff">Continue in a new chat</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Structure of project.yml</a>
-<a href="spec.html#maturity">Maturity by feature</a>
+<a href="spec.html#structure">Projects and specifications</a>
+<a href="spec.html#requirements">Features, rules and tests</a>
 <a href="spec.html#yaml-fields">YAML field reference</a>
 <a href="spec.html#files">Split features into files</a>
+<a href="spec.html#history">Record change history</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -78,11 +79,11 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="focus essay">
-<div class="intro" id="compare"><h1>Compare two UI designs</h1>
-<p>You’re building a photo app where people can select several photos to share. Should they have to click a small checkbox, or should a click anywhere on a photo select it?</p></div>
+<div class="intro" id="compare"><h1>Compare two designs and apply your choice</h1>
+<p>You want to share several photos from your gallery. A tiny checkbox is hard to hit, but if clicking the photo selects it, how will you open a preview later?</p></div>
 <section><h2>Change only the way people select photos</h2>
-<p>If you also change the thumbnail size, it’s hard to tell which change helped. Ask the <a href="installation.html#skills">Kimjang Skill</a> for two layouts with the same photos in the same order.</p>
-<div class="agent-prompt"><blockquote>Build two photo pickers. Keep the size and order of the photos the same. In A, only the checkboxes should work. In B, let me click anywhere on a photo. A second click should deselect it.</blockquote></div>
+<p>Compare just the selection gesture first. Changing the size or order of the photos as well would make it harder to tell what helped.</p>
+<div class="agent-prompt"><blockquote>Keep the current app and make two more photo pickers. In A, select only via the checkbox. In B, let me click anywhere on the photo. Clicking again should deselect it. Use the same photo sizes and order.</blockquote></div>
 <p>Try the two builds from <code>outputs/</code> below. In each one, select all three photos, then deselect just the middle one.</p>
 <div class="picker-pair">
 <fieldset class="photo-picker">
@@ -105,40 +106,40 @@
 </fieldset>
 </div>
 <p>Both leave the first and third photos selected. In B, you don’t have to aim for a small box. The trade-off is that clicking a photo to preview it also selects it.</p>
-<h3 id="capture-review">How do you keep B’s selection behavior in future builds?</h3>
-<div class="agent-prompt"><blockquote>From now on, let me click anywhere on a photo to select it. Try larger previews only in B. I’ll decide later how many photos people can select at once.</blockquote></div>
+<h3 id="capture-review">What should go into the main app?</h3>
+<div class="agent-prompt"><blockquote>Let me select a photo anywhere on it in the main app, like B. Try larger photos only in B. I’ll decide on a selection limit later.</blockquote></div>
 <div class="capture-reply">
 <strong>Capture Review</strong>
-<p><strong>Shared spec</strong> Clicking anywhere on a photo selects it.</p>
-<p><strong>B’s spec and app</strong> Only B gets larger thumbnails.</p>
+<p><strong>Main app</strong> The code and spec now let you click anywhere on a photo to select it and click again to deselect it.</p>
+<p><strong>Trial in B</strong> Photos are larger in B. Their size in A and the main app stays the same.</p>
 <p><strong>Deferred</strong> The selection limit is still open.</p>
 </div>
 </section>
 <section id="selective-merge">
-<h2>Selective Merge</h2>
-<p>With the larger thumbnails in B, too few photos fit on the screen. Try a new build with A’s small thumbnails and B’s click targets.</p>
-<div class="agent-prompt"><blockquote>Combine A’s compact grid with B’s ability to click anywhere on a photo to select it.</blockquote></div>
+<h2>Selective Merge · Preview the scope before editing</h2>
+<p>If you’re unsure about applying everything at once, ask about scope first. Even if you enlarged B’s photos, you can bring over just the selection behavior.</p>
+<div class="agent-prompt"><blockquote>Which files would change if we brought just B’s selection behavior into the main app? Keep the photo size. Show me the plan before editing anything.</blockquote></div>
 <div class="capture-reply">
-<p><strong>Result</strong> The agent keeps A and B intact, creates C in <code>outputs/</code> and records both choices in C’s <code>project.yml</code>.</p>
-<p><strong>Check</strong> Click the edge of a thumbnail in C twice. Only that photo should be selected, then deselected.</p>
+<p><strong>Changes</strong> The clickable area in the main view and the selection rule in <code>project.yml</code>. B’s photo size and history stay in B.</p>
+<p><strong>Checks</strong> Click the edge of a photo twice. Only that photo should be selected and then deselected. Compare photo sizes before and after.</p>
 </div>
-<h3>Merge Preview</h3>
-<div class="agent-prompt"><blockquote>A click selects a photo. I also want a preview. Suggest a way to support both without changing the files yet.</blockquote></div>
-<p>One option is to keep click-to-select and add a separate preview button. Asking for a plan leaves the files untouched.</p>
+<h3>What if two actions use the same gesture?</h3>
+<div class="agent-prompt"><blockquote>I want to keep click-to-select and add previews. Suggest a way for both actions to coexist.</blockquote></div>
+<p>For instance, click a photo to select it and use a zoom button to preview it. A request for suggestions alone leaves the app and spec untouched.</p>
 </section>
 <section id="checkpoint"><h2>Capture Checkpoint</h2>
-<p>“I like B” could refer to the click target, the larger thumbnails or both. The agent checks which decision to keep.</p>
+<p>“I like B better” leaves it unclear which differences to keep. AI points out the differences and asks what to apply.</p>
 <div class="capture-reply"><p>“Should future builds keep just the larger click target, or the larger thumbnails too?”</p></div>
 <h3 id="task-report">Task Report</h3>
-<p>After a longer task, the agent summarizes your request and the outcome in chat. It separates agreed changes from trials, reports what was tested and marks next steps as required, recommended or optional.</p>
+<p>After the task, AI summarizes your request, the actual changes and the checks in chat. Here’s what that looks like for photo selection.</p>
 <div class="capture-reply">
-<p><strong>Changes</strong> I recorded tap-anywhere selection in the shared specification. I enlarged the thumbnails only in B.</p>
-<p><strong>Checks</strong> In B, I selected three photos and tapped the middle one again. Only the first and third stayed selected.</p>
+<p><strong>Changes</strong> In the main app you can click anywhere on a photo to select it. Only B has larger photos.</p>
+<p><strong>Checks</strong> In the main app and B, we selected three photos and clicked the middle one again. Only the first and third stayed selected in both.</p>
 <p><strong>Recommended</strong> Compare A and B in an album with similar photos. Larger thumbnails make them easier to tell apart but fit fewer on screen.</p>
 </div>
 <h3 id="decision-review">Decision Review</h3>
 <p>The agent asks before a step that depends on your answer. Other decisions come together at the end with trade-offs and a reason for each recommendation. Only your answers are applied.</p>
-<div class="capture-reply"><p>You can answer just one question. “For 1, keep click-anywhere selection. For 2, I’ll decide on the size after I’ve tried it a bit longer.”</p></div>
+<div class="capture-reply"><p>You can answer just part of the question. “Let me click anywhere on a photo to select it in the main app. I’ll decide on size later.”</p></div>
 </section>
 <section id="existing"><h2>Adopt Kimjang in an existing project</h2>
 <p>You’re replacing the selection screen in an existing photo app. Which interactions should stay the same?</p>
@@ -148,24 +149,26 @@
 <p>The AI lists the features in the root <code>project.yml</code>. Now check one interaction that could easily change during the redesign.</p>
 <div class="agent-prompt"><blockquote>Start with no photos selected. Click A, B, C, then B again. Which photos stay selected? Compare with any existing rule. Don’t edit files.</blockquote></div>
 <p>Suppose A and C stay selected. That tells us what the app does today. Record it if that’s what you want in future versions. If all three were deselected, check whether that was a bug first.</p>
-<div class="agent-prompt"><blockquote>Keep deselecting just the photo I click again. Record that example in the spec. I’ll decide on the selection limit later.</blockquote></div>
-<div class="code"><div>project.yml<button data-copy>Copy</button></div><pre id="base">project: Photo Library
+<div class="agent-prompt"><blockquote>Keep the behavior where only the photo I click again is deselected. Add the check we just ran to the spec as a test. I’ll decide on the selection limit later.</blockquote></div>
+<div class="code"><div>project.yml<button data-copy>Copy</button></div><pre id="base">kimjang: "0.5"
+project: Photo Library
 features:
   - name: Selection
     rules:
       - Clicking a selected photo deselects only that photo.
-    examples:
-      - input: [A, B, C, B]
+    tests:
+      - name: Toggle the middle photo
+        input: [A, B, C, B]
         expected: [A, C]</pre></div>
 <p>Repeat the clicks after the redesign to check that only A and C remain selected. We used three photos for the test. The selection limit is still undecided.</p></section>
 <section id="handoff"><h2>Continue in a new chat</h2>
-<p>In a new chat, give the agent the specification and <a href="outputs.html">the path to the build you want to change</a>. Several versions may satisfy the same specification. The files alone won’t tell it which one to edit.</p>
-<p>To show a selection count, try the prompt below. Substitute the folder for your chosen version.</p>
-<div class="agent-prompt"><blockquote>Read project.yml and work in outputs/photo-grid/. Show the number of selected photos at the top. Run the selection case before and after the change and compare results.</blockquote></div>
-<p>After deselecting the middle photo, the first and third should stay selected and the count should be 2. Check both the existing behavior and the new count.</p></section>
+<p>Yesterday you resized photos in B. Today you want a selection count in the app you use every day. Open the main project folder in a new chat and try this request.</p>
+<div class="agent-prompt"><blockquote>Show the number of selected photos at the top. Keep the selection behavior. Test it by selecting three photos and clicking the middle one again.</blockquote></div>
+<p>With no other target specified, AI reads the main spec and code. B stays unchanged even though you worked on it last.</p>
+<p>Only the first and third photos should remain selected, and the count should read 2. To try this just in B, start the prompt with “Work only in <code>outputs/002-b/</code>.”</p></section>
 </article>
 <!-- pager -->
-<div class="next"><a href="outputs.html">← Managing versions in outputs/</a><a href="spec.html">Specification →</a></div>
+<div class="next"><a href="outputs.html">← Main app and alternatives</a><a href="spec.html">Specification →</a></div>
 <!-- /pager -->
 </div>
 </main>

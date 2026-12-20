@@ -75,28 +75,25 @@ class ReleaseTests(unittest.TestCase):
 
     def test_timer_style_examples(self):
         shared = yaml.safe_load((ROOT / "examples/pomodoro/project.yml").read_text(encoding="utf-8"))
-        self.assertNotIn("styles", shared)
         for page in (ROOT / "docs").rglob("pomodoro.html"):
             with self.subTest(edition=page.parent.name):
                 html = page.read_text(encoding="utf-8")
                 files = {name: yaml.safe_load(text) for name, text in
                          re.findall(r'<pre id="([\w-]+)"[^>]*>(.*?)</pre>', html, re.S)}
-                self.assertEqual(files["updated-root"], shared)
-                self.assertNotIn("styles", files["initial-root"])
                 self.assertEqual(files["orbit-spec"], files["updated-orbit"])
                 self.assertEqual(files["bar-spec"], files["initial-bar"])
                 self.assertNotEqual(files["orbit-spec"]["styles"], files["bar-spec"]["styles"])
-                for name, minutes in (("initial-root",25), ("initial-bar",25), ("initial-orbit",25),
-                                      ("updated-root",50), ("updated-orbit",50)):
+                for key in ("project", "kimjang", "desc"):
+                    self.assertEqual(files["updated-orbit"][key], shared[key])
+                self.assertEqual(files["updated-orbit"]["features"][0], shared["features"][0])
+                for name, minutes in (("initial-bar",25), ("initial-orbit",25), ("updated-orbit",50)):
                     spec = files[name]
-                    self.assertEqual(spec["project"], shared["project"])
                     focus = spec["features"][0]
                     self.assertIn(f"{minutes} minutes", focus["rules"][0])
-                    self.assertEqual(focus["examples"][0]["expected"], f"{minutes}:00")
-                    if not name.endswith("-root"):
-                        self.assertEqual(spec["stack"], ["HTML", "CSS", "JavaScript"])
-                        self.assertEqual(len(spec["styles"]), 1)
-                        self.assertIn("5 minutes", spec["features"][1]["rules"][0])
+                    self.assertEqual(focus["tests"][0]["expected"], f"{minutes}:00")
+                    self.assertEqual(spec["stack"], ["HTML", "CSS", "JavaScript"])
+                    self.assertEqual(len(spec["styles"]), 1)
+                    self.assertIn("5 minutes", spec["features"][1]["rules"][0])
                 self.assertEqual(files["initial-orbit"]["styles"], files["updated-orbit"]["styles"])
 
     def test_clean_build(self):

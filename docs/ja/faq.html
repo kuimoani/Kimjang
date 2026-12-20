@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">本文に移動</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/faq.html">English</option><option value="ko" lang="ko" data-page="../ko/faq.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/faq.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/faq.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/faq.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/faq.html">Español</option><option value="ru" lang="ru" data-page="../ru/faq.html">Русский</option><option value="fr" lang="fr" data-page="../fr/faq.html">Français</option><option value="de" lang="de" data-page="../de/faq.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/faq.html">English</option><option value="ko" lang="ko" data-page="../ko/faq.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/faq.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/faq.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/faq.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/faq.html">Español</option><option value="ru" lang="ru" data-page="../ru/faq.html">Русский</option><option value="fr" lang="fr" data-page="../fr/faq.html">Français</option><option value="de" lang="de" data-page="../de/faq.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="concepts.html#context">AI コーディングと仕様の役割</a>
 <a href="concepts.html#iteration">段階的な開発とフィードバック</a>
 <a href="concepts.html#markdown-and-yaml">Markdown と YAML</a>
-<a href="concepts.html#maturity">仕様の成熟度と実装の検証</a>
+<a href="concepts.html#checks">仕様のチェックと実装の検証</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">すべての例</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">新芽のサバイバル</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">outputs/ でのバージョン管理</a>
-<a href="guides.html#compare">AI が作った2つの画面を比べる</a>
+<a href="outputs.html">メイン版と比較用のバージョン</a>
+<a href="guides.html#compare">2つの画面を比べて取り入れる</a>
 <a href="guides.html#existing">既存のプロジェクトに導入する</a>
 <a href="guides.html#handoff">新しいチャットで作業を続ける</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">project.yml の構成</a>
-<a href="spec.html#maturity">機能ごとの仕様の成熟度</a>
+<a href="spec.html#structure">プロジェクトと仕様ファイル</a>
+<a href="spec.html#requirements">機能、ルール、テスト</a>
 <a href="spec.html#yaml-fields">YAML フィールド一覧</a>
 <a href="spec.html#files">機能ごとにファイルを分ける</a>
+<a href="spec.html#history">変更履歴を残す</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -84,18 +85,20 @@
 <h3>Node.jsとPythonの両方が必要ですか？</h3>
 <p>どちらか一方で十分です。Node.js 20 以降ならそのまま使えます。Python 3.10 以降は<a href="installation.html#runtime">必要なパッケージ</a>を入れてください。</p>
 <h3>YAMLを先に学ぶべきかどうか、考えてみましょう。</h3>
-<p>まず、その機能について説明してください。エージェントが仕様を記述する際には、将来のビルドで保持すべき内容を正確に記録しているかを確認してください。<a href="quickstart.html#capture">Quickstartでの「Capture」ステップ</a>は、選択した内容がYAMLにどのように反映されるかを示しています。</p></section>
+<p>欲しい機能を言葉で説明すると、AI が仕様を書きます。<a href="quickstart.html#generate">メモ帳を作る</a>で、最初の依頼と結果を見比べられます。</p></section>
 <section><h2>開発および検証</h2>
+<h3>アプリが1つでも outputs/ は必要ですか？</h3><p>不要です。通常はルートの仕様とメインのアプリだけを管理します。別案を残すよう頼んだ時点で <code>outputs/</code> ができます。</p>
 <h3>なぜ、同じ仕様で作られたビルドが異なるのか？</h3>
-<p>この仕様では、共通の振る舞いが定義されています。エージェントは、未決定の詳細を異なる方法で処理することができます。もし違いがある場合は、適用可能なルールを探してください。もしルールが存在する場合は、同じ条件の下で各ビルドをテストしてください。</p>
+<p>仕様で決めていない実装方法は異なることがあります。まず同じ入力で2つの結果を比べてください。ルール違反は修正し、どちらも正しければ使い比べて決めましょう。</p>
 <h3>コードを変更するたびに、仕様を修正する必要がありますか？</h3>
-<p>既存のルールを満たすためにバグを修正する場合、仕様はそのまま保持されます。望ましい動作が変わった場合は、エージェントにそのことを伝えます。Kimjang Skillが、その機能のルールやテストケースを共に更新する手助けをします。</p>
-<h3>あるバージョンを選ぶことで、すべての詳細が要件になるのでしょうか？</h3>
-<p>ご選択された内容が、今後の作業の出発点となります。保持したい動作のみを仕様に含めます。もし不明な点がある場合は、エージェントが尋ねます。<a href="concepts.html#workflow">進化し、捕獲する</a></p>
+<p>既存のルールに沿うよう不具合を直した場合は、ルールは変えません。再発しそうなら再現手順と期待結果を <code>tests</code> に残します。動作を変えると決めたら、ルールと関連テストを一緒に更新します。</p>
+<h3>「B がいい」と言えば次からは B で作業しますか？</h3>
+<p>いいえ。好みを伝えるだけではファイルも作業対象も変わりません。「B の検索だけメイン版に取り入れて」と「B の検索だけ直して」は別の依頼です。<a href="outputs.html#workflow">依頼ごとの違いを見る →</a></p>
 <h3>スペックを更新する際に、古いバージョンが変わるのでしょうか？</h3>
-<p>古いバージョンはそのまま残ります。改善したいバージョンを指定してください。変更なしで比較する場合は、「コードや仕様はそのままにして、検証結果のみを報告してください」と言ってください。</p>
+<p>メイン版と別案は独立しています。次の作業でも同じルールを使うなら、適用先を指定しましょう。比較だけを頼んだ場合は、どちらも変更しません。</p>
+<h3>以前のプロジェクトにメインのアプリがなく、outputs/ しかない場合は？</h3><p>まず「ファイルを変えず、各バージョンの違いを教えて」と頼みます。次に「003 をメイン版にして」のように出発点を指定します。AI は既存の仕様と矛盾する点を確認し、元のファイルを残します。以前の <code>active</code> の記録だけでファイルを移動することはありません。</p><h3>変更履歴があれば Git は不要ですか？</h3><p><code>history</code> は主な変更をすぐ把握したいときに使う任意の項目です。ファイルの復元や詳細な変更履歴の管理には Git を使いましょう。<a href="spec.html#history">履歴の書き方 →</a></p>
 <h3>なぜ、kjlintが通過した後でもアプリにバグが残るのでしょうか？</h3>
-<p><a href="tools.html#lint"><code>kjlint</code></a>は、YAMLの構造や要求される成熟度の目標をチェックします。アプリを実行し、実際の動作と期待値を比較してください。<code>NOT TESTED</code>という表示は、チェックが実行できなかったり、結果が確認できなかったことを意味します。</p></section>
+<p><code>kjlint</code> は仕様ファイルの構造をチェックします。テストがなくても構造が正しければ通ります。AI はルールに従って実際にアプリを動かし、結果を別途確認します。<code>NOT TESTED</code> は、実行できなかったか、判断材料が足りないという意味です。</p></section>
 </article>
 <!-- pager -->
 <div class="next"><a href="kjlint.html">← CLI Reference</a><a href="index.html">Home →</a></div>

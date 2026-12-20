@@ -106,6 +106,10 @@
 .output-specs .code {min-width:0;margin:6px 0}
 .notepad-guide .output-specs pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;padding:16px}
 .notepad-guide .output-specs .code>div {font-size:13px;padding-inline:16px}
+.notepad-guide .note-tree {background:#f3f6ed;color:#395044;box-shadow:inset 0 0 0 1px var(--line)}
+.notepad-guide .note-tree>div {color:#214e39;border-color:var(--line)}
+.notepad-guide .note-tree b {color:#1d6741}
+.notepad-guide .output-specs mark {background:#ffe39e26;color:#ffe39e}
 .capture-options {border:1px solid var(--line);border-radius:14px;background:#f4f7ee;padding:6px 20px}
 .capture-options>div {display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;justify-items:start}
 .capture-options>div+div {border-top:1px solid var(--line)}
@@ -139,3 +143,9 @@
 .notepad-guide .reference-grid td {font-size:15px;vertical-align:bottom}
 .notepad-guide .reference-grid td span {display:block;font:700 14px/1.7 var(--mono)}
 .notepad-guide #note-verdict {font-size:16px;color:var(--muted);margin:12px 0}
+
+.pad-head [hidden] {display:none}
+#main-first output, #main-result output {white-space:pre-wrap;overflow-wrap:anywhere;max-height:100px;overflow:auto}
+.pad-bar [data-open] {flex-shrink:0}
+#main-result .pad-head label {flex:1}
+.notepad-guide .note-tree pre {line-height:1.7}

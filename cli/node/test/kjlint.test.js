@@ -20,22 +20,30 @@ function check(t, text, args = [], files = {}) {
   return report;
 }
 
-test('a sentence needs no features until a target is set', t => {
-  assert.ok(check(t, 'desc: A sketch').ok);
-  assert.equal(check(t, 'desc: A sketch', ['--target', 'feature']).diagnostics[0].code, 'TARGET');
+const header = 'kimjang: "0.5"\nproject: Demo\n';
+test('both header fields are required on each project', t => {
+  assert.ok(check(t, header).ok);
+  for (const text of ['project: Demo', 'kimjang: "0.5"', 'kimjang: 0.5\nproject: Demo',
+    'kimjang: "0.6"\nproject: Demo', 'kimjang: "0.5"\nproject: " "']) {
+    assert.equal(check(t, text).diagnostics[0].code, 'SCHEMA');
+  }
 });
 
-test('nested features have independent maturity', t => {
-  const result = check(t, 'features: [{name: Parent, features: [{name: Child, rules: [R], examples: [{input: [], expected: false}]}]}]');
-  assert.deepEqual(result.features.map(f => f.level), [0, 2]);
+test('strings, nested rules and tests need no maturity target', t => {
+  const spec = 'features: [Sort, {name: Count, rules: [{name: Show, rules: [Keep], tests: [{name: Zero, input: [], expected: false}]}]}]';
+  const result = check(t, header + spec);
+  assert.deepEqual(result.summary, {features: 2, rules: 2, tests: 1});
+  assert.deepEqual(result.features.map(f => f.rules), [0, 2]);
+  assert.ok(result.features.every(f => !('level' in f)));
+  assert.ok(check(t, header + 'desc: A sketch').ok);
+  assert.equal(spawnSync(process.execPath, [cli, '--target', 'case']).status, 2);
 });
 
-test('incomplete case reports a gap at the detail file', t => {
-  const result = check(t, 'project: Example',
-    ['--feature', 'q', '--target', 'case'], { 'specs/search.yml': 'name: Search\nid: q\nrules: [R]\ncases: [{name: Empty}]' });
-  assert.equal(result.features[0].incomplete, 1);
+test('missing test fields point to the feature file', t => {
+  const result = check(t, header, [],
+    { 'specs/search.yml': 'name: Search\nrules: [{name: R, tests: [{name: Empty, input: []}]}]' });
   assert.equal(result.diagnostics[0].file, 'specs/search.yml');
-  assert.equal(result.diagnostics[0].code, 'TARGET');
+  assert.match(result.diagnostics[0].message, /expected/);
 });
 
 test('bad input produces structured diagnostics', t => {
@@ -45,5 +53,5 @@ test('bad input produces structured diagnostics', t => {
     ['features: [{name: A, file: missing.yml}]', 'SCHEMA'],
     ['features: [{name: A, file: project.yml}]', 'SCHEMA'],
     ['features: [{name: A, file: ../outside.yml}]', 'SCHEMA'],
-  ]) assert.equal(check(t, text).diagnostics[0].code, code);
+  ]) assert.equal(check(t, header + text).diagnostics[0].code, code);
 });

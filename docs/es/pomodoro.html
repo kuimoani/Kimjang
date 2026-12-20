@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Pomodoro Timer · Kimjang</title>
-<meta name="description" content="¿Cómo mejoro una versión sin tocar las demás?">
+<meta name="description" content="Quiero ampliar el tiempo de concentración del temporizador principal y conservar el de 25 minutos para tareas breves.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -31,7 +31,7 @@
 <body>
 <a href="#article" class="skip">Saltar al contenido</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Menú principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Elegir idioma"><option value="en" lang="en" data-page="../en/pomodoro.html">English</option><option value="ko" lang="ko" data-page="../ko/pomodoro.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pomodoro.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pomodoro.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pomodoro.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pomodoro.html" selected>Español</option><option value="ru" lang="ru" data-page="../ru/pomodoro.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pomodoro.html">Français</option><option value="de" lang="de" data-page="../de/pomodoro.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Menú principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Elegir idioma"><option value="en" lang="en" data-page="../en/pomodoro.html">English</option><option value="ko" lang="ko" data-page="../ko/pomodoro.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pomodoro.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pomodoro.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pomodoro.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pomodoro.html" selected>Español</option><option value="ru" lang="ru" data-page="../ru/pomodoro.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pomodoro.html">Français</option><option value="de" lang="de" data-page="../de/pomodoro.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -45,7 +45,7 @@
 <a href="concepts.html#context">IA y especificaciones</a>
 <a href="concepts.html#iteration">Desarrollo incremental</a>
 <a href="concepts.html#markdown-and-yaml">Markdown y YAML</a>
-<a href="concepts.html#maturity">Madurez y verificación</a>
+<a href="concepts.html#checks">Validar la especificación y verificar la implementación</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Todos los ejemplos</a>
@@ -57,16 +57,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Versiones en outputs/</a>
-<a href="guides.html#compare">Comparar dos pantallas creadas por la IA</a>
+<a href="outputs.html">Versión principal y alternativas</a>
+<a href="guides.html#compare">Comparar dos interfaces y aplicar los cambios</a>
 <a href="guides.html#existing">Usar en un proyecto existente</a>
 <a href="guides.html#handoff">Continuar en otro chat</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Estructura de project.yml</a>
-<a href="spec.html#maturity">Madurez por función</a>
+<a href="spec.html#structure">Proyecto y archivos de especificación</a>
+<a href="spec.html#requirements">Funciones, reglas y pruebas</a>
 <a href="spec.html#yaml-fields">Campos de YAML</a>
 <a href="spec.html#files">Separar funciones en archivos</a>
+<a href="spec.html#history">Registrar el historial de cambios</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -80,7 +81,7 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="essay focus"><div class="intro"><div class="tag">02　Fundamentos</div><h1>Pomodoro Timer</h1>
-<p>Un temporizador Pomodoro alterna períodos de concentración y descanso. Imagina que creaste dos diseños y solo actualizaste uno. Días después, ¿qué tienes que explicarle a la IA para retomar el otro en un chat nuevo?</p>
+<p>Vamos a crear un temporizador que alterne periodos de concentración y pausas breves. Queremos ampliar a 50 minutos el temporizador principal y conservar el de 25 minutos para tareas cortas. ¿Qué archivo debemos cambiar?</p>
 </div>
 <section id="requirements" class="requirements">
 <div class="tag" lang="en">Requirements</div>
@@ -90,29 +91,19 @@
 </section>
 <section id="generate">
 <div class="tag">01　Generate</div>
-<h2>Crea un temporizador con dos diseños</h2>
-<div class="agent-prompt"><blockquote>Crea un temporizador Pomodoro para el navegador. Fija la concentración en 25 minutos y probemos descansos de 5 minutos. Haz dos versiones que muestren el tiempo restante, Orbit con un círculo y Bar con una barra. Al reiniciar, vuelve a mostrar el tiempo completo de concentración.</blockquote></div>
-<p>El archivo <code>project.yml</code> de la raíz recoge las reglas comunes a ambos temporizadores. El tiempo de concentración es de 25 minutos y, al reiniciar, vuelven a mostrarse 25 minutos.</p>
-<div class="code"><div>project.yml</div><pre id="initial-root" data-yaml>project: Pomodoro Timer
-desc: Alternate focus sessions and breaks in a browser.
-features:
-  - name: Focus
-    rules:
-      - A new focus session lasts 25 minutes.
-      - Reset restores the full focus duration.
-    examples:
-      - input: Reset
-        expected: "25:00"</pre></div>
+<h2>Dos formas de mostrar los mismos 25 minutos</h2>
+<div class="agent-prompt"><blockquote>Crea un temporizador para el navegador que alterne 25 minutos de concentración y 5 de descanso. En Orbit, la versión principal, muestra el tiempo restante con un anillo naranja. Para comparar, crea Bar en otra carpeta con una barra verde.</blockquote></div>
+<p>Orbit es la versión principal. Bar es una alternativa para comparar y está en <code>outputs/001-bar/</code>. Ambos temporizadores tienen las mismas duraciones y funcionan igual al reiniciar.</p>
 <h3 id="timer-styles">¿Cómo mostramos el tiempo restante?</h3>
-<p>El archivo <code>project.yml</code> de cada versión incluye las reglas comunes, las tecnologías utilizadas, el descanso de 5 minutos que estamos probando y el diseño de la pantalla. A continuación puedes ver ambos archivos completos. La sección <a href="spec.html#styles"><code>styles</code></a> es opcional y solo se usa para definir el aspecto de la pantalla.</p>
+<p>A la izquierda está la especificación principal y a la derecha la de Bar. Al principio solo difieren en <code>styles</code>. Aquí tienes ambos archivos completos.</p>
 <div class="pomo-clock pomo-preview" id="Prototype" data-minutes="25">
 <div class="pomo-pair">
 <div class="pomo-preview-card">
-<strong>Orbit</strong>
+<strong>Orbit · Principal</strong>
 <div class="pomo-dial"><span data-phase>Concentración</span><span role="timer">25:00</span></div>
 </div>
 <div class="pomo-preview-card pomo-bar">
-<strong>Bar</strong>
+<strong>Bar · Alternativa</strong>
 <div class="pomo-dial"><span data-phase>Concentración</span><span role="timer">25:00</span></div>
 </div>
 </div>
@@ -125,15 +116,17 @@ features:
 </div>
 <p>Pulsa «Ver al cabo de 10 minutos». En ambos temporizadores quedan 15 minutos. Comprueba que tanto el anillo como la barra estén llenos al 60 %.</p>
 <div class="pomo-pair pomo-specs">
-<div class="code"><div>outputs/001-orbit/project.yml</div><pre id="initial-orbit">project: Pomodoro Timer
+<div class="code"><div>project.yml</div><pre id="initial-orbit">kimjang: "0.5"
+project: Pomodoro Timer
 desc: Alternate focus sessions and breaks in a browser.
 features:
   - name: Focus
     rules:
       - A new focus session lasts 25 minutes.
       - Reset restores the full focus duration.
-    examples:
-      - input: Reset
+    tests:
+      - name: Reset after starting focus
+        input: Reset
         expected: "25:00"
   - name: Break
     rules:
@@ -141,15 +134,17 @@ features:
 stack: [HTML, CSS, JavaScript]
 styles:
   - Show time left as an orange ring.</pre></div>
-<div class="code"><div>outputs/002-bar/project.yml</div><pre id="initial-bar">project: Pomodoro Timer
+<div class="code"><div>outputs/001-bar/project.yml</div><pre id="initial-bar">kimjang: "0.5"
+project: Pomodoro Timer
 desc: Alternate focus sessions and breaks in a browser.
 features:
   - name: Focus
     rules:
       - A new focus session lasts 25 minutes.
       - Reset restores the full focus duration.
-    examples:
-      - input: Reset
+    tests:
+      - name: Reset after starting focus
+        input: Reset
         expected: "25:00"
   - name: Break
     rules:
@@ -158,64 +153,57 @@ stack: [HTML, CSS, JavaScript]
 styles:
   - Show time left as a green horizontal bar.</pre></div>
 </div>
-<p>Un archivo con solo <code>styles</code> pasa la validación, pero no indica cuánto dura la sesión ni qué ocurre al reiniciar.</p>
+<p>Que ambos midan bien el tiempo no indica cuál se lee mejor. Usaremos Orbit a diario y probaremos Bar por separado en tareas cortas.</p>
 </section>
 <section id="evolve">
 <div class="tag">02　Capture · Evolve</div>
-<h2>Alarga la sesión en una sola versión</h2>
-<div class="agent-prompt"><blockquote>El descanso empieza justo cuando consigo concentrarme. A partir de ahora, las sesiones serán de 50 minutos. Por ahora cambia solo Orbit.</blockquote></div>
-<p>Hemos cambiado el tiempo de concentración a 50 minutos en la especificación raíz y en Orbit. El anillo y la barra son propios de cada diseño, así que cada versión conserva su sección <code>styles</code>. En Bar, tanto la especificación como la aplicación siguen indicando 25 minutos.</p>
-<div class="pomo-pair pomo-specs">
-<div class="code"><div>project.yml</div><pre id="updated-root">project: Pomodoro Timer
+<h2>Amplía solo el tiempo de concentración de la versión principal</h2>
+<div class="agent-prompt"><blockquote>Tardo en concentrarme. Amplía el periodo de concentración a 50 minutos. Mantén los 5 minutos de descanso y comprueba que al reiniciar vuelva a 50 minutos.</blockquote></div>
+<p>Como no indicaste una versión, la IA modifica Orbit, la principal. También cambia a 50:00 el resultado esperado al reiniciar. La especificación y la aplicación de Bar siguen en 25 minutos.</p>
+<div class="code"><div>project.yml</div><pre id="updated-orbit">kimjang: "0.5"
+project: Pomodoro Timer
 desc: Alternate focus sessions and breaks in a browser.
 features:
   - name: Focus
     rules:
       - A new focus session lasts 50 minutes.
       - Reset restores the full focus duration.
-    examples:
-      - input: Reset
-        expected: "50:00"</pre></div>
-<div class="code"><div>outputs/001-orbit/project.yml</div><pre id="updated-orbit">project: Pomodoro Timer
-desc: Alternate focus sessions and breaks in a browser.
-features:
-  - name: Focus
-    rules:
-      - A new focus session lasts 50 minutes.
-      - Reset restores the full focus duration.
-    examples:
-      - input: Reset
+    tests:
+      - name: Reset after starting focus
+        input: Reset
         expected: "50:00"
   - name: Break
     rules:
       - A break lasts 5 minutes.
 stack: [HTML, CSS, JavaScript]
 styles:
-  - Show time left as an orange ring.</pre></div>
-</div>
+  - Show time left as an orange ring.
+history:
+  - Extended focus sessions to 50 minutes.</pre></div>
 </section>
 <section id="compare">
 <div class="tag">03　Spec Diff</div>
-<h2>¿Cómo recuperas el contexto en otro chat?</h2>
-<p>Abre un chat nuevo en el mismo proyecto. Pide a la IA que revise ambas versiones antes de editar los archivos.</p>
-<div class="agent-prompt"><blockquote>Compara las especificaciones de Orbit y Bar con la común. Comprueba qué tiempo muestra cada uno al reiniciarse. No cambies nada aún.</blockquote></div>
-<p>Hemos comparado lo que muestra cada temporizador al reiniciarlo con lo que indica su especificación. Consulta en la tabla el tiempo de concentración y el diseño de cada uno.</p>
+<h2>Al volver al proyecto, los temporizadores muestran tiempos distintos</h2>
+<p>¿Cuál está mal? Comparemos cada aplicación con su especificación y luego las dos especificaciones entre sí.</p>
+<div class="agent-prompt"><blockquote>Compara la especificación principal con la de outputs/001-bar. Reinicia cada temporizador y dime si cumple su propia especificación. No modifiques archivos.</blockquote></div>
+<p>La tabla compara los periodos de concentración y los resultados de reiniciar ambos temporizadores.</p>
 <table class="pomo-diff">
-<thead><tr><th>Output</th><th>Output / project.yml</th><th>Root / project.yml</th><th>Al reiniciar</th><th>Indicador de tiempo</th></tr></thead>
-<tbody><tr><th>Orbit</th><td>50:00</td><td>50:00</td><td>50:00</td><td>Anillo naranja</td></tr>
-<tr><th>Bar</th><td>25:00</td><td>50:00</td><td><b>25:00</b></td><td>Barra verde</td></tr></tbody>
+<thead><tr><th>Temporizador</th><th>Regla de concentración</th><th>Al reiniciar</th><th>Indicador de tiempo</th></tr></thead>
+<tbody><tr><th>Orbit · Principal</th><td>50:00</td><td>50:00</td><td>Anillo naranja</td></tr>
+<tr><th>Bar · Alternativa</th><td>25:00</td><td><b>25:00</b></td><td>Barra verde</td></tr></tbody>
 </table>
-<p>En Orbit, la especificación y la aplicación indican 50 minutos. En Bar, ambas indican 25. Esa diferencia por sí sola no demuestra que haya un error.</p>
+<p>Ambos cumplen su especificación. <b>Spec Diff</b> muestra las diferencias. Qué debes cambiar depende de lo que quieras crear.</p>
 </section>
 <section id="scope" class="finish">
 <div class="tag">04　/　Evolve · Versión final</div>
-<h2>¿Desde cuántos minutos debe reiniciarse Bar?</h2>
-<div class="agent-prompt"><blockquote>En Bar, haz que al reiniciar empiece la siguiente sesión de inmediato, sin tener que pulsar otra vez el botón de inicio.</blockquote></div>
-<p>La IA pregunta «Bar sigue usando 25 minutos y la especificación actual indica 50. ¿Qué duración debe tener la sesión al reiniciar?». Elige una opción y reinicia ambos temporizadores.</p>
-<div class="pomo-options"><button data-choice="25" aria-pressed="false">Mantener 25 minutos</button><button data-choice="50" aria-pressed="false">Aplicar los 50 minutos actuales</button></div>
+<h2>Esta vez, modifica solo Bar</h2>
+<p>En Bar es incómodo pulsar Iniciar después de cada reinicio. Hagamos que baste una pulsación para empezar a trabajar. Elige la duración para ver el pedido y el resultado.</p>
+<div class="pomo-options"><button data-choice="25" aria-pressed="false">Mantener Bar en 25 min</button><button data-choice="50" aria-pressed="false">Pasar Bar también a 50 min</button></div>
+<div class="agent-prompt"><blockquote id="timer-request" data-25="Solo en Bar, haz que al pulsar Reiniciar empiecen de inmediato 25 minutos de concentración. Deja Orbit como está." data-50="Amplía también a 50 minutos el tiempo de concentración de Bar y haz que empiece al pulsar Reiniciar. Mantén el reinicio de Orbit como está.">Solo en Bar, haz que al pulsar Reiniciar empiecen de inmediato 25 minutos de concentración. Deja Orbit como está.</blockquote></div>
+<p>Elige la duración y pulsa Reiniciar en ambos temporizadores. Solo en Bar debe empezar la cuenta atrás de inmediato.</p>
 <div class="pomo-pair">
 <div class="pomo-clock" id="Orbit" data-minutes="50">
-<strong>Orbit</strong>
+<strong>Orbit · Principal</strong>
 <div class="pomo-dial"><span data-phase>Concentración</span><span role="timer">50:00</span></div>
 <div class="pomo-buttons">
 <button data-toggle data-start="Iniciar" data-pause="Pausa">Iniciar</button>
@@ -224,7 +212,7 @@ styles:
 <button data-skip data-rest="Descanso" data-focus="Concentración">Descanso</button>
 </div>
 <div class="pomo-clock pomo-bar" id="Bar" data-minutes="25">
-<strong>Bar</strong>
+<strong>Bar · Alternativa</strong>
 <div class="pomo-dial"><span data-phase>Concentración</span><span role="timer">25:00</span></div>
 <div class="pomo-buttons">
 <button data-toggle data-start="Iniciar" data-pause="Pausa">Iniciar</button>
@@ -235,33 +223,39 @@ styles:
 </div>
 
 
-<p>Aquí tienes las especificaciones actuales completas de ambas versiones. Al elegir una duración arriba, solo cambian el tiempo de concentración, la regla de reinicio y el resultado esperado de Bar. La sección <code>styles</code> de cada temporizador se mantiene intacta.</p>
+<p>Aquí tienes los dos archivos actuales completos. Fíjate en la regla de reinicio, el valor esperado y el historial de Bar. El archivo de Orbit sigue intacto.</p>
 <div class="pomo-pair pomo-specs">
-<div class="code"><div>outputs/001-orbit/project.yml</div><pre id="orbit-spec">project: Pomodoro Timer
+<div class="code"><div>project.yml</div><pre id="orbit-spec">kimjang: "0.5"
+project: Pomodoro Timer
 desc: Alternate focus sessions and breaks in a browser.
 features:
   - name: Focus
     rules:
       - A new focus session lasts 50 minutes.
       - Reset restores the full focus duration.
-    examples:
-      - input: Reset
+    tests:
+      - name: Reset after starting focus
+        input: Reset
         expected: "50:00"
   - name: Break
     rules:
       - A break lasts 5 minutes.
 stack: [HTML, CSS, JavaScript]
 styles:
-  - Show time left as an orange ring.</pre></div>
-<div class="code"><div>outputs/002-bar/project.yml</div><pre id="bar-spec" aria-live="polite">project: Pomodoro Timer
+  - Show time left as an orange ring.
+history:
+  - Extended focus sessions to 50 minutes.</pre></div>
+<div class="code"><div>outputs/001-bar/project.yml</div><pre id="bar-spec" aria-live="polite">kimjang: "0.5"
+project: Pomodoro Timer
 desc: Alternate focus sessions and breaks in a browser.
 features:
   - name: Focus
     rules:
       - A new focus session lasts 25 minutes.
       - Reset restores the full focus duration.
-    examples:
-      - input: Reset
+    tests:
+      - name: Reset after starting focus
+        input: Reset
         expected: "25:00"
   - name: Break
     rules:
@@ -271,10 +265,10 @@ styles:
   - Show time left as a green horizontal bar.</pre></div>
 </div>
 <dl class="recap">
-<div><dt>Petición inicial</dt><dd>Crea un temporizador Pomodoro para el navegador. Fija la concentración en 25 minutos y probemos descansos de 5 minutos. Haz dos versiones que muestren el tiempo restante, Orbit con un círculo y Bar con una barra. Al reiniciar, vuelve a mostrar el tiempo completo de concentración.</dd></div>
-<div><dt>Resultado actual</dt><dd><span id="timer-now" data-25="Al reiniciar, Bar arranca de inmediato con sus 25 minutos originales." data-50="Al reiniciar, Bar arranca de inmediato con los 50 minutos actuales.">Antes del cambio, al reiniciar, Orbit muestra 50 minutos y Bar muestra 25.</span> Orbit y la especificación común siguen en 50 minutos.</dd></div>
+<div><dt>Petición inicial</dt><dd>Crea un temporizador para el navegador que alterne 25 minutos de concentración y 5 de descanso. En Orbit, la versión principal, muestra el tiempo restante con un anillo naranja. Para comparar, crea Bar en otra carpeta con una barra verde.</dd></div>
+<div><dt>Resultado actual</dt><dd><span id="timer-now" data-25="Al reiniciar, Bar arranca de inmediato con sus 25 minutos originales." data-50="Al reiniciar, Bar arranca de inmediato con los 50 minutos actuales.">Antes del cambio, al reiniciar, Orbit muestra 50 minutos y Bar muestra 25.</span> Orbit, la versión principal, vuelve a 50 minutos y espera a que pulses Iniciar.</dd></div>
 </dl>
-<p class="takeaway">Al cambiar la duración, se conserva el diseño de la pantalla. Cuando retomes el trabajo, indica qué versión quieres modificar.</p>
+<p class="takeaway">Si luego pides «Añade un sonido al terminar», se aplicará a Orbit, la versión principal. Haber editado Bar en último lugar no cambia el destino.</p>
 </section>
 </article>
 <!-- pager -->

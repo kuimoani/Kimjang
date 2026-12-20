@@ -1,9 +1,0 @@
-name: Gems
-rules:
-  - Defeated enemies drop gems.
-  - Collect each gem once when the sprout approaches it.
-cases:
-  - name: A single pickup
-    given: The sprout has no gems and an enemy drops one gem.
-    when: The player moves into pickup range.
-    then: The gem disappears and the sprout has one gem.

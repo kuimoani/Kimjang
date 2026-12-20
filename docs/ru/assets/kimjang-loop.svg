@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 488" role="img" aria-labelledby="title desc" lang="ru">
-<title id="title">Одна спецификация, несколько реализаций и обратная связь</title>
-<desc id="desc">Агент создает несколько версий проекта. Проверяйте их, используйте их, записывайте, что следует сохранить. Повторяйте этот процесс по мере обучения.</desc>
+<title id="title">Уточнение требований и доработка приложения</title>
+<desc id="desc">Создайте приложение по спецификации и добавляйте варианты по необходимости. Попробуйте приложение, проверьте поведение и запишите договорённости.</desc>
 <defs>
   <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M1 1 8 5 1 9" fill="none" stroke="#477b61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
   <pattern id="paper" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#639064" opacity=".15"/></pattern>
@@ -75,7 +75,7 @@
 <g class="body">
   <text x="212" y="233">Соберите принятые требования</text><text x="212" y="258">в общей спецификации.</text>
   <text x="590" y="233">ИИ читает спецификацию</text><text x="590" y="258">и создаёт рабочую программу.</text>
-  <text x="968" y="233">Сравните разные реализации</text><text x="968" y="258">одной спецификации на практике.</text>
+  <text x="968" y="233">Если выбор сложен,</text><text x="968" y="258">сравните варианты.</text>
 </g>
 <!-- Verify each implementation and capture only decisions that carry forward. -->
 <g transform="translate(968 340)" class="ink">
@@ -101,6 +101,6 @@
 <g class="body">
   <text x="212" y="441">Запишите, какое поведение</text><text x="212" y="466">нужно сохранить в будущем.</text>
   <text x="590" y="441">Уточняйте требования</text><text x="590" y="466">после каждой итерации.</text>
-  <text x="968" y="441">Lint проверяет спецификацию.</text><text x="968" y="466">Тесты проверяют реализации.</text>
+  <text x="968" y="441">Lint проверяет структуру,</text><text x="968" y="466">Тесты проверяют реализации.</text>
 </g>
 </svg>

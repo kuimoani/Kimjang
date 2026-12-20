@@ -200,23 +200,21 @@ function startEditor(){
     showResult('paint-now',pick?side:'',side);
     const each=pick==='cell';
     el('decision-request').textContent=pick
-      ? '앞으로 Undo를 한 번 누르면 {unit} 원래 색으로 되돌려 줘. Undo를 한 뒤에 다른 칸을 칠하면 이전 편집을 Redo로 되살릴 수 없게 해 줘.'.replace('{unit}',each?'마지막으로 바꾼 한 칸만':'마지막 한 획 전체를')
-      : '두 방식을 좀 더 써 볼게. 지금은 편집 기록에 관한 규칙과 사례를 명세에 추가하지 마.';
+      ? '메인 그림판에서 Undo를 한 번 누르면 {unit} 원래 색으로 되돌려 줘. Undo를 한 뒤에 다른 칸을 칠하면 이전 편집을 Redo로 되살릴 수 없게 해 줘.'.replace('{unit}',each?'마지막으로 바꾼 한 칸만':'마지막 한 획 전체를')
+      : '두 방식을 좀 더 써 볼게. 지금은 실행 취소 단위와 관련된 규칙이나 테스트를 추가하지 마.';
     const expected=[each?1:5,true,true];
     const rule=each?'Undo the last changed cell.':'Undo all cells changed in one pointer stroke.';
     const spec=[
       '    rules:','      - '+rule,
       '      - Redo restores the last edit undone.',
       '      - Discard redo history when a new edit changes the picture.',
-      '    cases:',
+      '    tests:',
       '      - name: Restore previous colors',
-      '        given: Five red cells in a row.',
-      '        when: Paint all five blue in one stroke and undo once.',
-      '        then: '+(each?'Only the last cell is red.':'All five cells are red.'),
+      '        input: Paint five red cells blue in one stroke and undo once.',
+      '        expected: '+(each?'Only the last cell is red.':'All five cells are red.'),
       '      - name: Branch after undo',
-      '        given: An edit was undone.',
-      '        when: Paint a different cell and try to redo.',
-      '        then: The new picture stays unchanged.'
+      '        input: Undo an edit, paint a different cell and try to redo.',
+      '        expected: The new picture stays unchanged.'
     ];
     el('updated').textContent=el('base').textContent.trimEnd()+(pick?'\n'+spec.join('\n'):'');
     document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pick===pick)));

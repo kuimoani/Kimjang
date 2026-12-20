@@ -1,3 +1,4 @@
+kimjang: "0.5"
 project: Pomodoro Timer
 desc: Alternate focus sessions and breaks in a browser.
 features:
@@ -5,6 +6,7 @@ features:
     rules:
       - A new focus session lasts 50 minutes.
       - Reset restores the full focus duration.
-    examples:
-      - input: Reset
+    tests:
+      - name: Reset after starting focus
+        input: Reset
         expected: "50:00"

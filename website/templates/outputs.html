@@ -22,76 +22,86 @@
 <article class="focus essay">
 <div class="intro"><h1>{{nav09}}</h1>
 <p>{{outputs02}}</p></div>
-<section><h2>{{outputs03}}</h2>
-<p>{{outputs04}}</p>
-<p>{{outputs05}}</p>
-<div class="agent-prompt"><blockquote>{{outputs06}}</blockquote></div>
-<p>{{outputs33}}</p>
+<section id="main-project">
+<h2>{{mainTitle}}</h2>
+<p>{{mainIntro}}</p>
 <div class="pair">
-<div class="code"><div>001-digits/project.yml</div><pre>features:
-  - name: Display
+<div class="code"><div>timer/</div><pre>├── project.yml
+└── app/
+    └── index.html</pre></div>
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Timer
+features:
+  - name: Countdown
     rules:
-      - {{outputs21}}</pre></div>
-<div class="code"><div>002-bar/project.yml</div><pre>features:
-  - name: Display
-    rules:
-      - {{outputs21}}
-      - {{outputs22}}</pre></div>
+      - {{fiveMinutes}}</pre></div>
+</div><p>{{mainPlacement}}</p>
+</section>
+<section id="branches">
+<h2>{{branchTitle}}</h2>
+<p>{{branchReason}}</p>
+<div class="agent-prompt"><blockquote>{{branchAsk}}</blockquote></div>
+<div class="branch-showcase">
+<div class="branch-tiles">
+<div><small>{{qsMain}} · app/</small><b>03:00</b><span>{{digitsOnly}}</span></div>
+<div><small>001-bar</small><b>03:00</b><i></i><span>{{barStyle}}</span></div>
+<div><small>002-ring</small><b>03:00</b><span>{{ringStyle}}</span></div>
 </div>
-<p>{{outputs07}}</p>
+<div class="branch-foot">{{sameClock}}</div></div>
+<div class="code"><div>timer/</div><pre>├── project.yml
+├── app/index.html
+└── <b>outputs/</b>
+    ├── 001-bar/
+    │   ├── project.yml
+    │   └── app/index.html
+    └── 002-ring/
+        ├── project.yml
+        └── app/index.html</pre></div>
+<p>{{branchIndependence}}</p>
+<p>{{branchMany}}</p>
 </section>
-<section id="branches"><h2>{{outputs08}}</h2>
-<p>{{outputs34}}</p>
-<p>{{outputs09}}</p>
-<div class="agent-prompt"><blockquote>{{outputs10}}</blockquote></div>
-<p>{{outputs11}}</p>
-<figure class="output-tree">
-<figcaption><strong>timer/</strong><span>{{outputs18}}</span></figcaption>
-<ul>
-<li class="file"><code>project.yml</code><span>{{outputs19}}</span></li>
-<li class="directory"><code>outputs/</code><span>{{outputs20}}</span>
-<ul>
-<li><code>001-digits/</code><span><b>A</b> {{outputs21}}</span>
-<ul>
-<li class="file"><code>project.yml</code><span>{{outputs35}}</span></li>
-<li><code>app/</code><span>{{outputs36}}</span></li>
-</ul></li>
-<li><code>002-bar/</code><span><b>B</b> {{outputs22}}</span></li>
-<li><code>003-bar-large/</code><span><b>{{outputs23}}</b> {{outputs24}}</span></li>
-<li><code>004-bar-dark/</code><span><b>{{outputs23}}</b> {{outputs25}}</span></li>
-<li><code>005-digits-keys/</code><span><b>{{outputs26}}</b> {{outputs27}}</span></li>
-<li><code>006-digits-bell/</code><span><b>{{outputs26}}</b> {{outputs28}}</span></li>
-<li class="omitted"><code>⋮</code><span>{{outputs29}}</span></li>
-<li><code>040-bar-keys/</code><span><b>{{outputs30}}</b> {{outputs31}}</span></li>
-</ul></li></ul>
-</figure>
-<p>{{outputs12}}</p>
+<section id="workflow"><h2>{{scopeTitle}}</h2><p>{{scopeIntro}}</p>
+<table class="reference-grid scope-grid"><thead><tr><th>{{scopeAsk}}</th><th>{{scopeChanges}}</th></tr></thead><tbody>
+<tr><td>{{scopeAsk1}}</td><td>{{scopeEffect1}}</td></tr>
+<tr><td>{{scopeAsk2}}</td><td>{{scopeEffect2}}</td></tr>
+<tr><td>{{scopeAsk3}}</td><td>{{scopeEffect3}}</td></tr>
+<tr><td>{{scopeAsk4}}</td><td>{{scopeEffect4}}</td></tr>
+<tr><td>{{scopeAsk5}}</td><td>{{scopeEffect5}}</td></tr>
+</tbody></table>
+<p>{{scopeDefault}}</p>
 </section>
-<section><h2>{{outputs13}}</h2>
-<p>{{outputs14}}</p>
-<div class="agent-prompt"><blockquote>{{outputs15}}</blockquote></div>
-<p>{{outputs16}}</p>
-<p>{{outputs37}}</p>
-<a class="link" href="concepts.html#workflow">{{outputs32}}</a></section>
-<section id="stack">
-<h2>{{outputsStack}}</h2>
-<p>{{outputsStackIntro}}</p>
-<div class="agent-prompt"><blockquote>{{outputsStackAsk}}</blockquote></div>
+<section id="merge"><h2>{{applyTitle}}</h2>
+<div class="agent-prompt"><blockquote>{{applyTimer}}</blockquote></div>
+<p>{{applyResult}}</p>
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Timer
+styles:
+  - {{barRule}}
+features:
+  - name: Countdown
+    rules:
+      - {{fiveMinutes}}
+history:
+  - {{barHistory}}</pre></div>
+<p>{{applyWhat}}</p>
+</section>
+<section id="stack"><h2>{{outputsStack}}</h2>
+<p>{{stackTrial}}</p><div class="agent-prompt"><blockquote>{{outputsStackAsk}}</blockquote></div>
 <p>{{outputsStackDiff}}</p>
-<div class="stack-builds">
-<div class="code"><div>001-phaser/project.yml</div><pre>stack:
-  - Phaser
-  - TypeScript</pre></div>
-<div class="code"><div>002-godot/project.yml</div><pre>stack:
-  - Godot
-  - GDScript</pre></div>
-<div class="code"><div>003-unity/project.yml</div><pre>stack:
-  - Unity
-  - C#</pre></div>
-</div>
-<p>{{outputsStackKeep}}</p>
-<p>{{outputsStackCapture}}</p>
-<a class="link" href="guides.html#checkpoint">Capture Checkpoint →</a>
+<div class="engine-list"><div class="code"><div>001-phaser/project.yml</div><pre>kimjang: "0.5"
+project: Game
+stack:
+  - Phaser</pre></div>
+<div class="code"><div>002-godot/project.yml</div><pre>kimjang: "0.5"
+project: Game
+stack:
+  - Godot</pre></div>
+<div class="code"><div>003-unity/project.yml</div><pre>kimjang: "0.5"
+project: Game
+stack:
+  - Unity</pre></div></div>
+<p>{{stackTrialEnd}}</p>
+<a class="link" href="guides.html#checkpoint">{{engineReview}}</a>
 </section>
 </article>
 <!-- pager --><!-- /pager -->

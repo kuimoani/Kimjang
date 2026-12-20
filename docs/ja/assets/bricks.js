@@ -179,12 +179,13 @@ if(typeof document!=='undefined'){
       '      - '+(shared?'Share one streak across both balls. Reset it on any paddle return.':
         'Track a separate streak for each ball. Reset only the returning ball.'),
       '      - Award 10 times the hit number in the streak for each broken brick.',
-      '    examples:',
-      '      - input: {events: [hit1, hit2, hit1, paddle1, hit2]}',
+      '    tests:',
+      '      - name: Score after a paddle return',
+      '        input: {events: [hit1, hit2, hit1, paddle1, hit2]}',
       '        expected: {awards: ['+[...result.hits,result.next].join(', ')+']}'
     ];
-    el('updated').textContent=source+(keep?'\n'+rules.join('\n'):'');
-    el('decision').textContent=(shared?'コンボを共有':'ボールごとに集計')+' · '+result.total+' · '+(keep?'選んだコンボのルールと2個のボールでの得点例を仕様に記録しました。A、B、C に変更はありません。':'得点計算を変えたのは D だけです。共通仕様にはまだコンボのルールはありません。');
+    el('updated').textContent=keep?source.replace('  - Combo','  - name: Combo')+'\n'+rules.join('\n'):source;
+    el('decision').textContent=(shared?'コンボを共有':'ボールごとに集計')+' · '+result.total+' · '+(keep?'2個のボールの動作をメイン版に取り入れ、コンボのルールと得点テストを記録しました。比較用のゲームはそのままです。':'D だけで試しています。下のメイン版の仕様にコンボのルールはまだありません。');
     el('keep').setAttribute('aria-pressed',String(keep));
     el('local').setAttribute('aria-pressed',String(!keep));
   }

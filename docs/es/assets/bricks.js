@@ -179,12 +179,13 @@ if(typeof document!=='undefined'){
       '      - '+(shared?'Share one streak across both balls. Reset it on any paddle return.':
         'Track a separate streak for each ball. Reset only the returning ball.'),
       '      - Award 10 times the hit number in the streak for each broken brick.',
-      '    examples:',
-      '      - input: {events: [hit1, hit2, hit1, paddle1, hit2]}',
+      '    tests:',
+      '      - name: Score after a paddle return',
+      '        input: {events: [hit1, hit2, hit1, paddle1, hit2]}',
       '        expected: {awards: ['+[...result.hits,result.next].join(', ')+']}'
     ];
-    el('updated').textContent=source+(keep?'\n'+rules.join('\n'):'');
-    el('decision').textContent=(shared?'Combo compartido':'Uno por bola')+' · '+result.total+' · '+(keep?'La especificación ya recoge la regla de los combos que elegiste y un ejemplo con dos bolas. A, B y C siguen intactas.':'Solo D usa esta forma de puntuar. La especificación compartida aún deja abierta la regla de los combos.');
+    el('updated').textContent=keep?source.replace('  - Combo','  - name: Combo')+'\n'+rules.join('\n'):source;
+    el('decision').textContent=(shared?'Combo compartido':'Uno por bola')+' · '+result.total+' · '+(keep?'Aplicamos el comportamiento de las dos pelotas a la versión principal y registramos la regla del combo y la prueba de puntuación. Los juegos de comparación siguen intactos.':'Prueba solo en D. La especificación principal de abajo aún no incluye una regla de combo.');
     el('keep').setAttribute('aria-pressed',String(keep));
     el('local').setAttribute('aria-pressed',String(!keep));
   }

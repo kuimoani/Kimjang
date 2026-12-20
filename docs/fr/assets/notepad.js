@@ -39,12 +39,27 @@ function runCase(policy, before = meeting, after = changed) {
 }
 
 const designs = {Paper: 'Afficher du texte foncé sur du papier jaune pâle ligné.', Night: 'Afficher du texte clair sur un fond bleu marine sans lignes.'};
+const manualRule = 'Enregistrer seulement au clic sur Enregistrer.';
+
+function specLines(rule, design) {
+  return [
+    'kimjang: "0.5"',
+    'project: Notepad',
+    'stack: [HTML, CSS, JavaScript]',
+    ...(design ? ['styles:', '  - ' + designs[design]] : []),
+    'features:',
+    '  - name: Save',
+    '    rules:',
+    '      - '+'En rouvrant le bloc-notes, on voit la note sauvegardée.',
+    ...(rule ? ['      - ' + rule] : []),
+  ];
+}
 
 function configure(policy, design = 'Paper', local = false) {
   const options = {
     manual: {
       request: 'Enregistre uniquement quand je clique sur Enregistrer. Si je rouvre le bloc-notes sans enregistrer, affiche la dernière note enregistrée.',
-      rule: 'Enregistrer seulement au clic sur Enregistrer.',
+      rule: manualRule,
       expected: meeting,
     },
     auto: {
@@ -53,30 +68,29 @@ function configure(policy, design = 'Paper', local = false) {
       expected: changed,
     },
     open: {
-      request: 'Garde seulement la possibilité de rouvrir une note enregistrée. Je déciderai plus tard du moment de l’enregistrement.',
+      request: 'Je vais encore essayer les deux modes. Garde l’enregistrement manuel dans la version principale.',
       expected: null,
     },
   };
   const {request, rule, expected} = options[policy];
-  const yaml = [
-    'project: Notepad',
-    ...(local ? ['stack: [HTML, CSS, JavaScript]'] : []),
-    'styles:',
-    '  - ' + designs[design],
-    'features:',
-    '  - name: Save',
-    '    rules:',
-    '      - '+'En rouvrant le bloc-notes, on voit la note sauvegardée.',
-  ];
-  if (rule) yaml.push('      - ' + rule);
-  if (rule && !local) yaml.push(
-    '    cases:',
-    '      - name: '+'Rouvrir le bloc-notes après avoir changé l’heure de la réunion',
-    '        given: '+'« {note} » est enregistré.'.replace('{note}',meeting),
-    '        when: '+'Remplacer par « {note} » et rouvrir sans enregistrer.'.replace('{note}',changed),
-    '        then: '+'« {note} » s’affiche.'.replace('{note}',expected),
-  );
-  return {request: ['Utilise désormais la présentation {design}.'.replace('{design}',design), request, 'Modifie uniquement la spécification commune et laisse les deux applications intactes.'].join(' '), expected, yaml: yaml.join('\n')};
+  const yaml = specLines(rule || manualRule, design);
+  if (rule && !local) {
+    // Expand only the rule that owns the regression test.
+    yaml[yaml.length - 1] = '      - name: ' + rule;
+    yaml.push(
+      '        tests:',
+      '          - name: Rouvrir sans enregistrer',
+      '            input: ' + 'La note « {note} » est enregistrée.'.replace('{note}',meeting) + ' ' +
+                              'Remplacer par « {note} » et rouvrir sans enregistrer.'.replace('{note}',changed),
+      '            expected: ' + '« {note} » s’affiche.'.replace('{note}',expected),
+    );
+  }
+  if (!local && (design === 'Night' || policy === 'auto')) {
+    yaml.push('history:');
+    if (design === 'Night') yaml.push('  - Adoption du design Night dans la version principale.');
+    if (policy === 'auto') yaml.push('  - Activation de l’enregistrement automatique à chaque modification.');
+  }
+  return {request: ['Utilise le design {design} pour le bloc-notes principal.'.replace('{design}',design), request, 'Vérifie ensemble le code et la spécification de la version principale. Ne touche pas aux dossiers des variantes.'].join(' '), expected, yaml: yaml.join('\n')};
 }
 
 function verify(policy) {
@@ -95,6 +109,45 @@ if (typeof module !== 'undefined') module.exports = {Notepad, runCase, configure
 
 if (typeof document !== 'undefined') {
   const find = selector => document.querySelector(selector);
+
+  // Preserve the first generation when the reader changes later choices.
+  find('#initial-spec').textContent = specLines(manualRule,'Paper').join('\n');
+  for (const [name, style] of Object.entries(designs)) {
+    const spec = find('#' + name + '-spec');
+    for (const line of specLines(manualRule, name)) {
+      if (spec.hasChildNodes()) spec.append('\n');
+      if (line === '  - ' + style) {
+        const highlight = document.createElement('mark');
+        highlight.textContent = style;
+        spec.append('  - ', highlight);
+      } else spec.append(line);
+    }
+  }
+
+  function interactivePad(root, initial, count) {
+    const input = root.querySelector('textarea');
+    const save = root.querySelector('[data-save]');
+    const pad = new Notepad('manual', initial);
+    function render() {
+      if (input.value !== pad.text) input.value = pad.text;
+      root.querySelector('output').textContent = (count ? '{n} caractères'.replace('{n}',Array.from(pad.text).length) + ' · ' : '') + 'Enregistré ' + (pad.saved || '(vide)');
+    }
+    input.oninput = () => { pad.edit(input.value); render(); };
+    save.onclick = () => { pad.save(); render(); };
+    root.querySelector('[data-open]').onclick = () => { pad.reopen(); render(); };
+    render();
+    return (theme, mode) => {
+      root.dataset.theme = theme;
+      pad.policy = mode === 'auto' ? 'auto' : 'manual';
+      if (mode === 'auto') pad.save();
+      save.hidden = mode === 'auto';
+      root.querySelector('[data-auto]').hidden = mode !== 'auto';
+      root.querySelector('label').textContent = 'Version principale · ' + theme;
+      render();
+    };
+  }
+  interactivePad(find('#main-first'), meeting, false);
+  const finish = interactivePad(find('#main-result'), changed, true);
 
   const previews = [...document.querySelectorAll('#designs .pad-demo')].map(root => {
     const input = root.querySelector('textarea');
@@ -160,23 +213,24 @@ if (typeof document !== 'undefined') {
   let design = 'Paper';
   let selectedPolicy = 'auto';
 
-  function selectDesign(name) {
-    design = name;
-    for (const button of document.querySelectorAll('[data-design]')) {
-      button.setAttribute('aria-pressed', String(button.dataset.design === name));
+  function selectTrial(design) {
+    for (const button of document.querySelectorAll('#design [data-design]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.design === design));
     }
     find('#pair-notes').dataset.theme = design;
-    find('#compare-request').textContent = 'Crée aussi un bloc-notes avec la présentation {design} et l’enregistrement automatique. Enregistre le texte à chaque modification. Laisse le bloc-notes à enregistrement manuel tel quel.'.replace('{design}', design);
-    find('#manual-path').textContent = design === 'Paper'
-      ? 'outputs/001-paper/project.yml' : 'outputs/002-night/project.yml';
+    find('#compare-request').textContent = 'Crée une autre version avec le design {design} et l’enregistrement automatique à chaque modification du texte. Laisse les autres blocs-notes intacts.'.replace('{design}', design);
+    find('#manual-path').textContent = find('#' + design + '-path').textContent;
     for (const mode of ['manual', 'auto']) {
       find('#' + mode + '-spec').textContent = configure(mode, design, true).yaml;
     }
-    capture(selectedPolicy);
   }
 
   function capture(policy) {
     selectedPolicy = policy;
+    for (const button of document.querySelectorAll('#capture [data-design]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.design === design));
+    }
+    finish(design, policy);
     const {request, expected, yaml} = configure(policy, design);
     for (const button of choices) {
       button.setAttribute('aria-pressed', String(button.dataset.policy === policy));
@@ -205,13 +259,20 @@ if (typeof document !== 'undefined') {
       }
     }
     find('#note-verdict').textContent = expected === null
-      ? 'En attendant votre choix du mode d’enregistrement, nous nous limitons à comparer les deux résultats.'
-      : 'D’après la règle choisie, vous devriez voir « {note} » à la réouverture.'.replace('{note}',expected);
+      ? 'Décision reportée. La version principale garde l’enregistrement manuel.'
+      : 'La règle retenue prévoit « {note} ». Ce contrôle compare les conditions à appliquer à la version principale. Le code des variantes reste intact.'.replace('{note}',expected);
   }
 
   for (const button of choices) button.onclick = () => capture(button.dataset.policy);
-  for (const button of document.querySelectorAll('[data-design]')) {
-    button.onclick = () => selectDesign(button.dataset.design);
+  for (const button of document.querySelectorAll('#design [data-design]')) {
+    button.onclick = () => selectTrial(button.dataset.design);
   }
-  selectDesign(design);
+  for (const button of document.querySelectorAll('#capture [data-design]')) {
+    button.onclick = () => {
+      design = button.dataset.design;
+      capture(selectedPolicy);
+    };
+  }
+  selectTrial('Paper');
+  capture(selectedPolicy);
 }

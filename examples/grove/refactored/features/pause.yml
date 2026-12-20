@@ -1,0 +1,15 @@
+name: Upgrade pause
+rules:
+  - Pause the survival clock and combat while the player chooses an upgrade.
+  - Resume play immediately after either choice.
+tests:
+  - name: Waiting for a choice
+    input:
+      state: The player collects the last required gem.
+      action: Two seconds pass with movement input but no selection.
+    expected: The clock, player, enemies and attacks stay frozen.
+  - name: Resuming play
+    input:
+      state: The upgrade menu is open.
+      action: The player selects either upgrade and moves right.
+    expected: The clock advances and the sprout moves right on the next step.

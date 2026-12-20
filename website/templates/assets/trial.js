@@ -98,7 +98,7 @@ function choose(key){
       : '{{jstrial13}}';
   const base=el('base').textContent.trimEnd();
   el('stage').textContent=selected?'{{jstrial14}}':'{{jstrial15}}';
-  el('chosen').textContent=base+(selected?'\n    rules:\n      - '+selected.rule+'\n    examples:\n      - input:\n          items: ['+tasks.join(', ')+']\n          done: ['+tasks[0]+']\n        expected: ['+selected.expected.join(', ')+']':'');
+  el('chosen').textContent=selected?base.replace('  - Completed task order','  - name: Completed task order')+'\n    rules:\n      - '+selected.rule+'\n    tests:\n      - name: Complete the first task\n        input:\n          items: ['+tasks.join(', ')+']\n          done: ['+tasks[0]+']\n        expected: ['+selected.expected.join(', ')+']':base;
   el('reports').replaceChildren();
   for(const [label,fn] of Object.entries(versions)){
     const row=document.createElement('div'), status=document.createElement('b');

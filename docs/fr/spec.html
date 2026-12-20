@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Specification · Kimjang</title>
-<meta name="description" content="Découvrez la structure de project.yml, la maturité de chaque fonctionnalité et le découpage de la spécification dans specs/.">
+<meta name="description" content="Des deux champs obligatoires de Kimjang v0.5 aux fonctionnalités, règles et tests, puis à la répartition en fichiers.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">Aller au contenu</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choisir la langue"><option value="en" lang="en" data-page="../en/spec.html">English</option><option value="ko" lang="ko" data-page="../ko/spec.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html" selected>Français</option><option value="de" lang="de" data-page="../de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choisir la langue"><option value="en" lang="en" data-page="../en/spec.html">English</option><option value="ko" lang="ko" data-page="../ko/spec.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html" selected>Français</option><option value="de" lang="de" data-page="../de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="concepts.html#context">IA et rôle de la spécification</a>
 <a href="concepts.html#iteration">Développement incrémental</a>
 <a href="concepts.html#markdown-and-yaml">Markdown et YAML</a>
-<a href="concepts.html#maturity">Maturité et vérification</a>
+<a href="concepts.html#checks">Vérifier la spécification et la réalisation</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Tous les exemples</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Versions dans outputs/</a>
-<a href="guides.html#compare">Comparer deux écrans créés par l’IA</a>
+<a href="outputs.html">Version principale et variantes</a>
+<a href="guides.html#compare">Comparer deux interfaces et retenir les changements</a>
 <a href="guides.html#existing">Sur un projet existant</a>
 <a href="guides.html#handoff">Reprendre dans un autre chat</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="#structure">Structure de project.yml</a>
-<a href="#maturity">Maturité par fonctionnalité</a>
+<a href="#structure">Projet et fichiers de spécification</a>
+<a href="#requirements">Fonctionnalités, règles et tests</a>
 <a href="#yaml-fields">Champs YAML</a>
 <a href="#files">Répartir les fonctionnalités par fichier</a>
+<a href="#history">Consigner les changements</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -75,80 +76,238 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="focus essay">
-<div id="structure" class="intro"><h1>Structure de project.yml</h1>
-<p>Les personnes et les agents travaillent ensemble sur les exigences de <code>project.yml</code>. Créons un compteur de caractères pour une brève biographie, et suivons une demande jusqu’à ce qu’elle devienne des règles et des cas d’essai.</p>
-<p>Sauf indication contraire, les nouvelles spécifications reprennent la langue de la conversation. Les textes existants gardent leur langue. Les clés YAML restent en anglais.</p></div>
-<section><h2>Avons-nous besoin de tous les champs à l’avance ?</h2>
-<p>Appelez la <a href="installation.html#skills">Compétence Kimjang</a> et décrivez cette fonctionnalité. Si vous n’avez pas encore décidé de la manière de compter les caractères, commencez simplement par indiquer un objectif dans <code>desc</code>.</p>
-<div class="agent-prompt"><blockquote>Créez une application web qui comptera les caractères lorsque je taperai mon bio.</blockquote></div>
-<div class="code"><div>project.yml<button data-copy>Copier</button></div><pre>desc: Count characters as I type my bio.</pre></div></section>
-<section id="maturity"><h2>La maturité varie en fonction des caractéristiques.</h2>
-<p><strong>Matureté de la spécification</strong> mesure la précision avec laquelle vous avez décrit une fonctionnalité. Vous savez peut-être comment compter les caractères, mais vous continuez à chercher des moyens de prévenir les utilisateurs lorsqu’une limite est atteinte.</p>
-<p>Un <strong>niveau</strong> décrit le degré de maturité d’un projet. Le <a href="concepts.html#maturity">outil de vérification des spécifications kjlint</a> évalue les règles et les cas applicables à chaque fonctionnalité. Vous pouvez commencer à construire un projet à n’importe quel niveau.</p>
-<h3>Level 0 · Nommer la fonctionnalité</h3>
-<p>La description seule ne définit aucune fonctionnalité à évaluer. Ajoutez Count characters à <code>features</code> pour obtenir le Level 0.</p>
-<div class="code"><div>project.yml</div><pre>project: Character counter
-desc: Count characters as I type my bio.
+<div id="structure" class="intro"><h1>Projet et fichiers de spécification</h1>
+<p>Décrivez le logiciel souhaité. Grâce au Skill Kimjang, l’IA crée <code>project.yml</code> dans votre dossier de travail. Voyons comment lire et modifier ce fichier.</p><p>Prenons un compteur de caractères pour navigateur. Voici les fichiers après la première réalisation. Dans un projet existant, inutile de déplacer les sources.</p><div class="code"><div>counter/</div><pre>├── project.yml
+└── app/index.html</pre></div>
+<p>Les nouvelles spécifications reprennent la langue de la conversation. Les noms de champs comme <code>project</code> et <code>features</code> restent identiques.</p></div>
+<section><h2>Deux lignes suffisent pour commencer</h2>
+<p>Vous pouvez préciser la méthode de comptage plus tard. Commencez par décrire la fonction à l’IA.</p>
+<a class="link" href="installation.html#skills">Kimjang Skill · Installation →</a>
+<div class="agent-prompt"><blockquote>Crée une application web qui compte les caractères pendant que je rédige ma présentation.</blockquote></div>
+<div class="code"><div>project.yml<button data-copy>Copier</button></div><pre>kimjang: "0.5"
+project: Compteur de caractères</pre></div><p>Ces deux lignes forment la spécification minimale. <code>kimjang</code> indique la version de la spécification à appliquer en lecture. Elle est indépendante de la version de l’application et du correctif du Skill. Les guillemets évitent une interprétation numérique.</p><p>Sans nom de projet, l’IA propose dans <code>project</code> un nom provisoire adapté à la demande. Vous pouvez le changer. Les deux champs peuvent figurer dans n’importe quel ordre.</p><p>La version principale et chaque <a href="outputs.html">variante</a> doivent avoir ces deux champs dans <code>project.yml</code>. Gardez le même nom pour un projet et décrivez les différences dans <code>desc</code>.</p></section>
+<section id="requirements"><h2>Ajoutons des règles et des tests par fonctionnalité</h2>
+<p>Dans <code>features</code>, commencez par nommer les fonctionnalités. Lorsqu’un comportement devient important, développez seulement l’entrée concernée pour l’y inscrire.</p>
+<h3>Commencer par les noms des fonctionnalités</h3><div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Compteur de caractères
 features:
-  - name: Count characters</pre></div>
-<p>La première version compte 2 caractères dans « A B ». Le site de publication compte aussi l’espace et affiche donc 3.</p>
-<h3>Level 1 · Ajouter une règle</h3>
-<p>« Chaque espace est considéré comme un caractère. » La demande est claire, donc l’agent ajoute une règle à cette fonctionnalité et corrige la mise en œuvre de celle-ci.</p>
-<div class="code"><div>Comptez les caractères de la liste des fonctionnalités.</div><pre>  - name: Count characters
-    rules:
-      - Count each space as one character.</pre></div>
-<h3>Level 2 · Ajouter un scénario ou un exemple</h3>
-<p>Pour éviter une régression, demandez à l’IA de vérifier que « A B » compte toujours pour 3. Elle ajoute un scénario dans <code>cases</code>, au même niveau que <code>rules</code>.</p>
-<div class="code"><div>Ajouter le nombre de caractères.</div><pre>    cases:
-      - name: Space between two letters
-        given: The field is empty.
-        when: Type “A B”.
-        then: The count is 3.</pre></div>
-<p>Des règles et au moins un scénario complet ou un exemple suffisent pour le Level 2. Le traitement des retours à la ligne et des émojis reste ouvert.</p>
-<p>L’IA contrôle la structure avec <code>kjlint</code>, puis vérifie dans l’application que « A B » donne 3.</p>
-</section>
-<section><h2>Gérer plusieurs fonctionnalités dans un seul fichier.</h2>
-<p>Le comptage atteint le Level 2, la réinitialisation avec une règle le Level 1 et l’alerte avec son seul nom le Level 0. N’ajoutez pas <code>level</code> au fichier.</p>
-<div class="code"><div>Fichier project.yml complet <button data-copy>Copier</button></div><pre id="full">project: Character counter
-desc: Count characters as I type my bio.
+  - Compter les caractères
+  - Réinitialiser la saisie
+  - Signaler la limite de caractères</pre></div>
+<p>Pour « A B », l’application affiche 2 caractères. Le site de publication compte aussi les espaces. Impossible donc de connaître le nombre exact de caractères restants.</p>
+<h3>Consigner les comportements à conserver dans rules</h3><p>À la demande « Compte aussi les espaces », l’IA remplace <code>Compter les caractères</code> par <code>name: Compter les caractères</code> et ajoute la règle dessous. Les autres fonctions restent intactes.</p>
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Compteur de caractères
 features:
-  - name: Count characters
+  - name: Compter les caractères
     rules:
-      - Count each space as one character.
-    cases:
-      - name: Space between two letters
-        given: The field is empty.
-        when: Type “A B”.
-        then: The count is 3.
-  - name: Reset input
+      - Chaque espace compte pour un caractère.
+  - Réinitialiser la saisie
+  - Signaler la limite de caractères</pre></div>
+<h3>Prévenir les régressions avec tests</h3><p>Même si le calcul change, « A B » doit toujours compter 3 caractères. Développez la règle avec <code>name</code> et placez juste dessous la saisie problématique et le résultat attendu pour indiquer clairement quelle règle vérifier.</p>
+<div class="code"><div>project.yml<button data-copy>Copier</button></div><pre id="full">kimjang: "0.5"
+project: Compteur de caractères
+features:
+  - name: Compter les caractères
     rules:
-      - Reset clears the field and sets the count to zero.
-  - name: Character limit warning</pre></div>
-<p>Utilisez <code>cases</code> pour décrire les actions que les utilisateurs effectuent. Pour les valeurs d’entrée et de sortie d’une fonction, <code>examples</code> peut être plus simple. Il suffit de consigner chaque condition une seule fois.</p>
-<div class="code"><div>Le comportement est le même que celui d’un exemple d’entrée/sortie.</div><pre>    examples:
-      - input: "A B"
-        expected: 3</pre></div>
-<p>Un scénario nommé est valide. Il faut <code>given</code>, <code>when</code> et <code>then</code> pour le compléter. Sans règle propre, la fonctionnalité reste au Level 0 même avec des scénarios ou des règles communes.</p>
-</section>
+      - name: Chaque espace compte pour un caractère.
+        tests:
+          - name: Espace entre deux lettres
+            desc: Utiliser le même calcul que le site de publication.
+            input: "A B"
+            expected: 3
+  - Réinitialiser la saisie
+  - Signaler la limite de caractères</pre></div>
+<p>Pour une fonction ou une règle, une chaîne équivaut à un objet contenant uniquement <code>name</code>. Ajoutez les précisions dans <code>desc</code> et les conditions détaillées dans <code>rules</code> sous la règle concernée. Placez les tests là où ils sont utiles.</p></section>
+<section id="test-scope"><h2>Placer le test sous la règle ou sous la fonctionnalité ?</h2><p>Le test « A B » vérifie uniquement la règle des espaces. Effacer tout le texte exige de contrôler à la fois le champ vide, le compteur à zéro et la possibilité de retaper aussitôt. Placez ce test sous la fonctionnalité.</p>
+<div class="code"><div>project.yml · Réinitialiser la saisie</div><pre>kimjang: "0.5"
+project: Compteur de caractères
+features:
+  - name: Réinitialiser la saisie
+    rules:
+      - name: Le bouton Réinitialiser rétablit l’état initial.
+        rules:
+          - Vider le champ.
+          - Afficher 0 caractère.
+      - Garder le curseur dans le champ après réinitialisation.
+    tests:
+      - name: Effacer tout le texte
+        input: Saisir « A B » et cliquer sur Réinitialiser.
+        expected: Le champ est vide, le compteur indique 0 et le curseur reste dans le champ.</pre></div><p>Dans <code>input</code>, décrivez le contexte et l’action en toutes lettres ou regroupez les valeurs dans un tableau ou un objet. Dans <code>expected</code>, indiquez un résultat observable ou comparable.</p></section>
+<section><h2>Deux vérifications à la limite</h2><p>Une présentation accepte jusqu’à 100 caractères. Vérifier seulement le refus de 101 peut masquer un bug qui bloque déjà 100 caractères.</p>
+<table class="reference-grid boundary-example">
+<thead><tr><th>Caractères saisis</th><th>Résultat attendu</th><th>Blocage dès 100 caractères</th></tr></thead>
+<tbody><tr><td>101 caractères</td><td>Refusé</td><td class="pass">PASS · Refusé</td></tr>
+<tr><td>100 caractères</td><td>Accepté</td><td class="fail">FAIL · Refusé</td></tr></tbody>
+</table>
+<p>L’IA essaie la dernière valeur acceptée et la première à refuser dans l’application. Ici, l’application refuse déjà 100 caractères. La règle est claire. L’IA corrige le code puis vérifie à nouveau.</p></section>
 <section id="yaml-fields"><h2>Champs YAML</h2>
-<p>Lors de l’examen d’un changement, veillez à ce que le comportement de l’application soit conservé dans les <code>rules</code>. Un contrôle effectué dans les <code>cases</code> ou les <code>examples</code> échouerait-il si ce contrôle disparaissait ?</p>
-<p>Utilisez les touches en anglais ci-dessous et écrivez les descriptions ainsi que les règles dans le langage de votre équipe. Sauvegardez le fichier en format UTF-8. Omettez les listes vides et citez les chaînes de caractères qui pourraient être interprétées comme des nombres ou des dates.</p>
-<dl class="lines">
-<dt>project</dt><dd>Nom du projet. Inclure au moins un champ de niveau supérieur provenant de <code>project</code>, <code>desc</code>, <code>rules</code> et <code>features</code>.</dd>
-<dt>desc</dt><dd>But ou contexte d’un projet, d’une fonctionnalité, d’une règle ou d’un cas. Les formules et le pseudocode sont les bienvenus. Le code présenté dans la spécification ne s’exécute jamais automatiquement.</dd>
-<dt>features</dt><dd>Liste des fonctionnalités. Placez les <code>features</code> à l’intérieur d’une section pour regrouper des fonctionnalités plus petites.</dd>
-<dt>name · id</dt><dd>Les fonctionnalités et les cas nécessitent un <code>name</code>. Utilisez un <code>id</code> uniquement lorsque vous devez suivre une fonctionnalité après un renommé ou un déplacement.</dd>
-<dt>stack</dt><dd>Énumérez les technologies à utiliser. Indiquez une seule fois à la racine celles qui sont communes au projet. Ajoutez les autres à la fonctionnalité qui en a besoin.</dd>
-<dt>styles</dt><dd>Liste facultative des choix visuels du projet ou d’une fonctionnalité. Elle ne change pas la maturité. <a href="#styles">Visual Verification →</a></dd>
-<dt>rules</dt><dd>Les comportements ou contraintes acceptés sont indiqués sous forme de chaînes de caractères. Pour expliquer une règle, séparez les éléments <code>text</code> et <code>desc</code>. Écrivez les règles communes une seule fois au niveau du projet.</dd>
-<dt>cases</dt><dd>Décrivez les conditions de départ données, l’action qui sera effectuée et le résultat observable. Le format utilisé est basé sur les scénarios de type <a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">Gherkin</a>.</dd>
-<dt>examples</dt><dd>Associez une entrée (<code>input</code>) avec son résultat attendu (<code>expected</code>). Conservez les résultats réels dans le rapport de test pour cette build.</dd>
-</dl>
+<p>Chaque champ indique s’il est obligatoire, son format et un exemple. Les champs en retrait appartiennent à un objet du tableau précédent. <code>features</code> et <code>rules</code> peuvent s’imbriquer autant que nécessaire.</p>
+<ul class="field-tree">
+  <li>
+    <div><code>kimjang</code> <span class="required">Obligatoire</span> · Chaîne <small>Exemple <code>"0.5"</code></small></div>
+    Version de la Kimjang Specification utilisée pour ce fichier, sous forme de chaîne.
+  </li>
+  <li>
+    <div><code>project</code> <span class="required">Obligatoire</span> · Chaîne <small>Exemple <code>Compteur de caractères</code></small></div>
+    Nom du projet. Au besoin, choisissez un nom provisoire facile à reconnaître.
+  </li>
+  <li>
+    <div><code>desc</code> <span>Facultatif</span> · Chaîne <small>Exemple <code>Compter les caractères pendant la rédaction de ma présentation.</code></small></div>
+    Précisez en une phrase le public et l’objectif.
+  </li>
+  <li>
+    <div><code>stack</code> <span>Facultatif</span> · Tableau de chaînes <small>Exemple <code>[TypeScript, Lit]</code></small></div>
+    Technologies communes au projet. Précisez leur usage en cas de doute.
+  </li>
+  <li>
+    <div><code>styles</code> <span>Facultatif</span> · Tableau de chaînes <small>Exemple <code>[Texte foncé sur fond clair.]</code></small></div>
+    Aspect et couleurs de l’interface. <a href="#styles">Vérifier le rendu</a>
+  </li>
+  <li>
+    <div><code>rules</code> <span>Facultatif</span> · Tableau de chaînes ou d’objets <small>Exemple <code>[Le texte saisi n’est pas envoyé au serveur.]</code></small></div>
+    Règles du projet. Commencez par une phrase courte. Développez-la en objet pour ajouter des précisions, des sous-règles ou des tests.
+    <ul>
+      <li>
+        <div><code>name</code> <span class="required">Requis dans un objet</span> · Chaîne <small>Exemple <code>Le texte saisi n’est pas envoyé au serveur.</code></small></div>
+        Décrivez le comportement requis en une phrase autonome.
+      </li>
+      <li>
+        <div><code>desc</code> <span>Facultatif dans un objet</span> · Chaîne <small>Exemple <code>Le texte peut être un brouillon inédit.</code></small></div>
+        Expliquez la raison de cette règle.
+      </li>
+      <li>
+        <div><code>rules</code> <span>Facultatif</span> · Tableau de chaînes ou d’objets <small>Exemple <code>[Limiter aussi la sauvegarde automatique à cet appareil.]</code></small></div>
+        Sous-règles de la règle parente. Reprenez <a href="#rule-fields">la même structure</a>.
+      </li>
+      <li>
+        <div><code>tests</code> <span>Facultatif</span> · Tableau d’objets <small>Exemple <code>[{name: Enregistrement hors ligne, input: Enregistrer hors ligne, expected: Enregistré sur l’appareil}]</code></small></div>
+        Choisissez une entrée et un résultat qui révéleraient l’absence de cette règle.
+        <ul>
+          <li>
+            <div><code>name</code> <span class="required">Obligatoire</span> · Chaîne <small>Exemple <code>Enregistrement hors ligne</code></small></div>
+            Choisissez un nom qui indique quoi revérifier en cas d’échec.
+          </li>
+          <li>
+            <div><code>desc</code> <span>Facultatif</span> · Chaîne <small>Exemple <code>Le brouillon ne doit pas quitter l’appareil.</code></small></div>
+            Précisez pourquoi vérifier ce comportement séparément.
+          </li>
+          <li>
+            <div><code>input</code> <span class="required">Obligatoire</span> · Valeur · tableau · objet <small>Exemple <code>Couper la connexion et enregistrer.</code></small></div>
+            Valeur à tester. Regroupez plusieurs valeurs dans un tableau ou un objet.
+          </li>
+          <li>
+            <div><code>expected</code> <span class="required">Obligatoire</span> · Valeur · tableau · objet <small>Exemple <code>Le texte peut être rouvert sur l’appareil.</code></small></div>
+            Résultat prévu par la règle pour cette entrée. Utilisez le type à comparer, par exemple nombre, chaîne, tableau ou objet.
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li id="feature-fields">
+    <div><code>features</code> <span>Facultatif</span> · Tableau de chaînes ou d’objets <small>Exemple <code>[Compter les caractères, Réinitialiser la saisie]</code></small></div>
+    Listez les noms des fonctions sous forme de chaînes. Passez à un objet pour ajouter des précisions ou des règles.
+    <ul>
+      <li>
+        <div><code>name</code> <span class="required">Requis dans un objet</span> · Chaîne <small>Exemple <code>Compter les caractères</code></small></div>
+        Choisissez un nom unique parmi les éléments du même parent.
+      </li>
+      <li>
+        <div><code>id</code> <span>Facultatif</span> · Chaîne <small>Exemple <code>character-count</code></small></div>
+        Ajoutez un identifiant stable uniquement pour suivre une fonction renommée ou déplacée.
+      </li>
+      <li>
+        <div><code>desc</code> <span>Facultatif</span> · Chaîne <small>Exemple <code>Voir le nombre de caractères pendant la saisie.</code></small></div>
+        Décrivez la fonction. Une formule ou du pseudocode peut préciser un calcul.
+      </li>
+      <li>
+        <div><code>stack</code> <span>Facultatif</span> · Tableau de chaînes <small>Exemple <code>[Utiliser Intl.Segmenter pour distinguer les caractères.]</code></small></div>
+        Technologies propres à cette fonction.
+      </li>
+      <li>
+        <div><code>styles</code> <span>Facultatif</span> · Tableau de chaînes <small>Exemple <code>[Afficher le compteur en bas à droite du champ.]</code></small></div>
+        Caractéristiques visuelles de cette fonction.
+      </li>
+      <li id="rule-fields">
+        <div><code>rules</code> <span>Facultatif</span> · Tableau de chaînes ou d’objets <small>Exemple <code>[Chaque espace compte pour un caractère.]</code></small></div>
+        Règles propres à cette fonction. Regroupez les conditions particulières sous la règle concernée.
+        <ul>
+          <li>
+            <div><code>name</code> <span class="required">Requis dans un objet</span> · Chaîne <small>Exemple <code>Chaque espace compte pour un caractère.</code></small></div>
+            Décrivez le comportement requis en une phrase autonome.
+          </li>
+          <li>
+            <div><code>desc</code> <span>Facultatif dans un objet</span> · Chaîne <small>Exemple <code>Le site de publication compte aussi les espaces.</code></small></div>
+            Expliquez la raison de cette règle.
+          </li>
+          <li>
+            <div><code>rules</code> <span>Facultatif</span> · Tableau de chaînes ou d’objets <small>Exemple <code>[Compter séparément les espaces consécutifs.]</code></small></div>
+            Sous-règles de la règle parente. Reprenez <a href="#rule-fields">la même structure</a>.
+          </li>
+          <li>
+            <div><code>tests</code> <span>Facultatif</span> · Tableau d’objets <small>Exemple <code>[{name: Espaces compris, input: "A B", expected: 3}]</code></small></div>
+            Choisissez une entrée et un résultat qui révéleraient l’absence de cette règle.
+            <ul>
+              <li>
+                <div><code>name</code> <span class="required">Obligatoire</span> · Chaîne <small>Exemple <code>Espaces compris</code></small></div>
+                Choisissez un nom qui indique quoi revérifier en cas d’échec.
+              </li>
+              <li>
+                <div><code>desc</code> <span>Facultatif</span> · Chaîne <small>Exemple <code>Utiliser le même calcul que le site de publication.</code></small></div>
+                Précisez pourquoi vérifier ce comportement séparément.
+              </li>
+              <li>
+                <div><code>input</code> <span class="required">Obligatoire</span> · Valeur · tableau · objet <small>Exemple <code>"A B"</code></small></div>
+                Valeur à tester. Regroupez plusieurs valeurs dans un tableau ou un objet.
+              </li>
+              <li>
+                <div><code>expected</code> <span class="required">Obligatoire</span> · Valeur · tableau · objet <small>Exemple <code>3</code></small></div>
+                Résultat prévu par la règle pour cette entrée. Utilisez le type à comparer, par exemple nombre, chaîne, tableau ou objet.
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <div><code>tests</code> <span>Facultatif</span> · Tableau d’objets <small>Exemple <code>[{name: Tout effacer, input: Effacer le texte entier, expected: 0}]</code></small></div>
+        Pour vérifier ensemble plusieurs règles d’une fonction. <a href="#test-scope">Comparer les emplacements des tests</a>
+        <ul>
+          <li>
+            <div><code>name</code> <span class="required">Obligatoire</span> · Chaîne <small>Exemple <code>Tout effacer</code></small></div>
+            Choisissez un nom qui indique quoi revérifier en cas d’échec.
+          </li>
+          <li>
+            <div><code>desc</code> <span>Facultatif</span> · Chaîne <small>Exemple <code>Vérifier si l’ancien nombre de caractères reste affiché après effacement.</code></small></div>
+            Précisez pourquoi vérifier ce comportement séparément.
+          </li>
+          <li>
+            <div><code>input</code> <span class="required">Obligatoire</span> · Valeur · tableau · objet <small>Exemple <code>Effacer le texte entier.</code></small></div>
+            Valeur à tester. Regroupez plusieurs valeurs dans un tableau ou un objet.
+          </li>
+          <li>
+            <div><code>expected</code> <span class="required">Obligatoire</span> · Valeur · tableau · objet <small>Exemple <code>0</code></small></div>
+            Résultat prévu par la règle pour cette entrée. Utilisez le type à comparer, par exemple nombre, chaîne, tableau ou objet.
+          </li>
+        </ul>
+      </li>
+      <li>
+        <div><code>features</code> <span>Facultatif</span> · Tableau de chaînes ou d’objets <small>Exemple <code>[{name: Compter les caractères par ligne}]</code></small></div>
+        Pour subdiviser une fonction, reprenez <a href="#feature-fields">la même structure</a> à chaque entrée.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <div><code>history</code> <span>Facultatif</span> · Tableau de chaînes <small>Exemple <code>[Chaque espace compte désormais pour un caractère.]</code></small></div>
+    Changements importants terminés, du plus ancien au plus récent. Si vous les <a href="#history">séparez</a>, placez ce seul champ dans <code>history.yml</code> et retirez-le d’ici.
+  </li>
+</ul>
+<p>Enregistrez en UTF-8. Gardez les noms de champs en anglais et rédigez le contenu dans la langue de l’équipe. Omettez les tableaux inutilisés. Les valeurs de <code>input</code> et <code>expected</code> peuvent aussi être un tableau vide, <code>false</code>, <code>0</code> ou <code>null</code>.</p>
 </section>
 <section id="stack">
 <h2>Faut-il choisir les technologies dès le départ ?</h2>
 <p>Si vous avez déjà choisi des technologies, indiquez-les dans <code>stack</code>. Pour un jeu par navigateur, vous pouvez par exemple préciser les technologies du serveur et de l’interface au niveau du projet, et réserver Phaser à la fonctionnalité qui assure le rendu du jeu.</p>
-<div class="code"><div>project.yml</div><pre>project: Arcade
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Arcade
 stack:
   - Deno
   - Hono
@@ -159,13 +318,14 @@ features:
     stack:
       - Phaser</pre></div>
 <p>Le nom d’une technologie suffit si son rôle est évident. Si son usage influence la conception, comme pour SQLite, précisez à quoi elle servira. L’IA vous consulte avant de poursuivre si un choix important reste ambigu ou si deux technologies sont incompatibles.</p>
-<p>Si vous n’avez encore rien décidé, omettez <code>stack</code>. L’IA choisira les technologies nécessaires. Indiquez les contraintes impératives dans <code>rules</code>. La liste des technologies n’a aucune incidence sur le Level d’une fonctionnalité.</p>
+<p>Si vous hésitez encore, omettez <code>stack</code>. L’IA choisira les technologies adaptées. Placez les contraintes techniques impératives dans <code>rules</code>.</p>
 <a class="link" href="outputs.html#stack">Comparer un même jeu réalisé avec plusieurs technologies →</a>
 </section>
 <section id="styles">
 <h2>Que reprendre de l’image de référence ?</h2>
 <p>Une application de jardinage signale les pots arrosés par une pastille verte. Pour ne reprendre que la couleur des feuilles du logo, précisez-le dans <code>styles</code>.</p>
-<div class="code"><div>project.yml</div><pre>project: Garden
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Garden
 styles:
   - Utiliser un contour vert foncé.
 features:
@@ -185,32 +345,44 @@ features:
 <p><a href="pomodoro.html#timer-styles">Comparer deux styles pour un même compte à rebours dans Pomodoro Timer →</a></p>
 </section>
 <section id="files"><h2>Répartir les fonctionnalités par fichier</h2>
-<p>À mesure que les cas de comptage de caractères se multiplient, les autres fonctionnalités deviennent difficiles à repérer. Déplacez tout le bloc de comptage de l’exemple précédent et laissez les deux autres en place.</p>
-<div class="code"><div>project.yml</div><pre>project: Character counter
-desc: Count characters as I type my bio.
+<p>Quand les fonctions se multiplient, le plus difficile est de retrouver où intervenir. Si vous modifiez souvent le comptage, déplacez cette fonction avec ses règles et tests.</p>
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Compteur de caractères
 features:
-  - name: Reset input
-    rules:
-      - Reset clears the field and sets the count to zero.
-  - name: Character limit warning</pre></div>
-<div class="code"><div>specs/count.yml</div><pre>name: Count characters
+  - Réinitialiser la saisie
+  - Signaler la limite de caractères</pre></div>
+<div class="code"><div>features/count.yml</div><pre>name: Compter les caractères
 rules:
-  - Count each space as one character.
-cases:
-  - name: Space between two letters
-    given: The field is empty.
-    when: Type “A B”.
-    then: The count is 3.</pre></div>
-<p>Chaque fichier <code>.yml</code> de <code>specs/</code> définit une fonctionnalité. Les fichiers sont détectés automatiquement. Si vous gardez le même nom au même niveau, kjlint signale un doublon.</p>
-<p>Les fonctionnalités de <code>specs/count/</code> dépendent de la fonctionnalité définie dans <code>specs/count.yml</code>. Chaque dossier doit avoir un fichier parent du même nom.</p>
+  - name: Chaque espace compte pour un caractère.
+    tests:
+      - name: Espace entre deux lettres
+        desc: Utiliser le même calcul que le site de publication.
+        input: "A B"
+        expected: 3</pre></div>
+<p>Dans <code>features/count.yml</code>, décrivez une seule fonction à partir de <code>name</code>. La version et le nom du projet proviennent de <code>project.yml</code>. Laisser la fonction dans la liste initiale provoque une erreur de doublon.</p>
+<p>Les fonctions placées ensuite dans <code>features/count/</code> deviennent des sous-fonctions de <code>features/count.yml</code>. Le fichier parent doit porter le même nom que le dossier.</p>
 <div class="code"><pre>project.yml
-specs/
+features/
 ├── count.yml
 └── count/
     └── spaces.yml</pre></div>
 <p>Demandez à la Skill « Déplace le comptage des caractères dans un fichier séparé sans modifier le comportement. » L’agent compare les spécifications. Si seul l’emplacement change, vous verrez <code>Spec Diff: 0 changes</code>.</p>
-<p>Les caractéristiques enfants ne héritent pas automatiquement des règles de la caractéristique parent. Seul le contenu propre de la caractéristique détermine son niveau de maturité.</p>
-<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Spécification Kimjang v0.3 ↗</a>
+<p>Dans une sous-fonction, indiquez uniquement ses règles propres. Pour préciser une règle existante, ajoutez <code>rules</code> sous celle-ci.</p><p class="note">Les projets utilisant déjà <code>specs/</code> restent lisibles. Utilisez <code>features/</code> pour toute nouvelle séparation. Si les deux dossiers coexistent, <code>kjlint</code> signale une erreur car la source est ambiguë.</p>
+</section>
+<section id="history"><h2>Consigner les changements</h2><p>« Compter les espaces » est une règle à conserver. « Modification du calcul qui excluait les espaces » décrit un travail terminé. Placez la première dans <code>rules</code> et la seconde, si nécessaire, dans <code>history</code>.</p><p>Si la liste s’allonge, déplacez-la entièrement de <code>project.yml</code> vers <code>history.yml</code> dans le même dossier. Choisissez une seule des deux formes suivantes.</p>
+<div class="pair"><div class="code"><div>project.yml · Fichier unique</div><pre>kimjang: "0.5"
+project: Compteur de caractères
+features:
+  - name: Compter les caractères
+    rules:
+      - Compter les caractères, espaces compris.
+history:
+  - Modification du calcul pour compter chaque espace.
+  - Ajout du nombre de caractères restants sous le champ.</pre></div>
+<div class="code"><div>history.yml · Fichier séparé</div><pre>history:
+  - Modification du calcul pour compter chaque espace.
+  - Ajout du nombre de caractères restants sous le champ.</pre></div></div><p>Conservez un seul historique. Le fichier séparé contient uniquement <code>history</code>. <code>kjlint</code> vérifie son format, mais l’historique est exclu de <code>Spec Diff</code>.</p>
+<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Spécification Kimjang v0.5 ↗</a>
 </section>
 
 </article>

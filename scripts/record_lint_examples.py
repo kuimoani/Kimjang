@@ -11,17 +11,21 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = [
     ("all", [], 0),
-    ("feature", ["--feature", "Lift"], 0),
-    ("target", ["--target", "case"], 1),
-    ("lift", ["--feature", "Lift", "--target", "case"], 1),
-    ("score", ["--feature", "Score", "--target", "case"], 0),
-    ("compare", ["--compare", "outputs/001-cat/project.yml", "--advice"], 0),
+    ("feature", ["--feature", "Score"], 0),
+    ("invalid", [], 1),
+    ("compare", ["--compare", "outputs/001-cat/project.yml"], 0),
 ]
 
 
 def record(site, scripts):
     results = {}
+    entry = site / "project.yml"
+    original = entry.read_text(encoding="utf-8")
+    invalid = original.replace('kimjang: "0.5"', 'kimjang: 0.5', 1)
+    if invalid == original:
+        raise ValueError("Update the invalid header example for the current specification.")
     for key, options, expected in RUNS:
+        entry.write_text(invalid if key == "invalid" else original, encoding="utf-8")
         args = ["project.yml", *options]
         outputs = []
         commands = [(sys.executable, ROOT / "cli/python/kjlint.py"),

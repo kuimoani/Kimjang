@@ -2,32 +2,38 @@ name: YAML specification
 desc: Start with one sentence and refine the same feature over time.
 rules:
   - Store specifications in YAML files with the .yml extension. Use Markdown for explanations and guidance.
-  - A single sentence in desc is a valid starting point. Add features as distinct behaviors emerge.
+  - Require kimjang as the string "0.5" and project as a nonblank name on each project.yml. Do not require a description or a feature.
+  - Write the version and project name first without enforcing key order. Supply a working name if needed. Alternative projects default to the main name. Never add these fields to feature or history files.
   - Use a list of features. Each entry can start with just a name.
   - A feature can contain a nested list of features.
   - Add an id only when references or history require it. Keep the id stable across renames.
-  - Refine the same feature in place with rules for decisions and cases or examples for verification. No promotion or separate idea type is required.
-  - Use project for the project name and desc for context on the project, feature, rule or case it describes. A description does not introduce constraints.
+  - Refine the same feature in place with rules for decisions and tests for verification. No promotion or separate idea type is required.
+  - Use project for the project name and desc for context on the project, feature, rule or test it describes. A description does not introduce constraints.
   - Keep current decisions in YAML. Keep deliberations and change history out of the rules.
   - Use simple English keys that people and smaller models can understand. Authors may write values in their own language.
   - Formulas, code and pseudocode communicate intent. Do not execute them merely because they appear in the specification.
-  - Use standard YAML syntax and draw on Gherkin for scenario structure.
+  - Prefer string shorthand for features and rules. Expand entries in place to name objects when adding detail.
+  - Allow recursive rules and optional desc. Permit tests on a rule or feature. Keep each test name, input and expected mandatory, with optional desc.
+  - Keep application data in input and expected intact, even when keys resemble specification fields.
 
   - Allow an optional stack at project and feature scope, including nested features and specs/ files. Use a nonempty list of nonblank strings. Do not require role keys.
   - Use the root stack for the whole project. A feature can add technology for its scope. Resolve incompatible choices with the user. Record mandatory constraints in rules.
-  - Technology choices alone never raise or lower a feature level. Include stack in Spec Diff.
-  - Allow an optional styles list of nonblank strings on the project and any feature, inline or in specs/. Reject empty lists. Include styles in Spec Diff without changing maturity. Keep visual rules valid without styles.
+  - Include stack in Spec Diff.
+  - Allow an optional styles list of nonblank strings on the project and any feature, inline or in specs/. Reject empty lists. Include styles in Spec Diff. Keep visual rules valid without styles.
   - Refer to materials in natural language or Markdown links in text. Do not add a file field, a special styles file, or a lint option to check paths.
-cases:
+tests:
   - name: Refine a feature without replacing it
-    given: A reading list has a Search feature with only a name.
-    when: The user specifies case-insensitive title search and confirms a matching example.
-    then: Add the rule and example to the same Search entry. No new feature, id or declared level is needed.
+    input:
+      state: A reading list has a Search feature with only a name.
+      action: The user specifies case-insensitive title search and confirms a matching example.
+    expected: Add the rule and example to the same Search entry. No new feature, or id is needed.
   - name: A feature with technology but no rules
-    given: The project lists Deno and a game feature lists Phaser.
-    when: Run kjlint.
-    then: Report the game at Level 0 with no rules.
+    input:
+      state: The project lists Deno and a game feature lists Phaser.
+      action: Run kjlint.
+    expected: Report the game with no rules.
   - name: Presentation without behavior
-    given: A nested feature has styles and an example but no rules.
-    when: Change the outline color and compare the two specifications.
-    then: Report the style difference. The feature stays at Level 0.
+    input:
+      state: A nested feature has styles and an example but no rules.
+      action: Change the outline color and compare the two specifications.
+    expected: Report the style difference. The rule count stays at zero.

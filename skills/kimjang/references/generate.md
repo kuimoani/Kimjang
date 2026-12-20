@@ -2,7 +2,7 @@
 
 ## First build
 
-Start with the main `project.yml`. A project name or a single `desc` is enough. The number of requested trials is a task instruction. Design work alone requires no app, Output, history or empty folders.
+Start with the main `project.yml`. Write both required fields, `kimjang: "0.5"` and a nonblank `project`. No other field is required. The number of requested trials is a task instruction. Design work alone requires no app, Output, history or empty folders.
 
 For a single build, implement directly in the main project. Use `app/` by default for new code. Respect existing directory layouts, team instructions, package boundaries and build commands. Apply the [stack](specification.md#stack) of the target. Choose reversible defaults for unspecified details. Document actual technologies and requested behavior in the target spec. Leave provisional tuning and incidental choices out of requirements.
 
@@ -29,12 +29,12 @@ Read the target's own spec and check the relevant app first. Compare it against 
 ## Create an Output
 
 1. Use a fresh direct child of `outputs/`, normally the next free number and a short label such as `001-paper`. Never overwrite a destination or nest an outputs tree. Keep comparison inputs and unrelated conditions stable.
-2. Start from the requested source or main. Give each alternative its own complete `project.yml`, [features/ tree](specification.md#feature-files) when needed and runnable `app/` for a build. Include relevant rules, styles, examples and actual stack. Preserve requested differences. Keep an existing legacy `specs/` tree readable during migration. Do not duplicate history or copy Git state, caches, secrets or unrelated files.
+2. Start from the requested source or main. Give each alternative its own complete `project.yml`, [features/ tree](specification.md#feature-files) when needed and runnable `app/` for a build. Default to the main project name. Distinguish each alternative in its optional `desc` and record relevant rules, styles, tests and actual stack. Preserve requested differences. Keep an existing legacy `specs/` tree readable during migration. Do not duplicate history or copy Git state, caches, secrets or unrelated files.
 3. Keep runtime assets in the implementation. Follow [Styles and references](specification.md#styles-and-references). Copy necessary local materials so an alternative does not depend on a sibling. Update only the destination.
 
 ## Update the target specification
 
-Edit the owning rules, styles, cases and examples in place. Keep names and ids stable. Never regenerate an existing spec from another version. A bug fix may require no rule change. Apply [Capture Review](specification.md#capture-review) and [lint](specification.md#lint) each changed tree independently. No automatic synchronization.
+Edit the owning rules, styles, tests in place. Keep names and ids stable. Never regenerate an existing spec from another version. A bug fix may require no rule change. Apply [Capture Review](specification.md#capture-review) and [lint](specification.md#lint) each changed tree independently. No automatic synchronization.
 
 ## Implement and check
 

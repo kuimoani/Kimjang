@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>kjlint CLI · Kimjang</title>
-<meta name="description" content="Vergleichen Sie die Befehle in Python und Node.js sowie die Ergebnisse von kjlint anhand der Flappy Cat-Spezifikation.">
+<meta name="description" content="Prüfen Sie die Struktur einer Kimjang-Spezifikation, sehen Sie Regeln und Tests pro Funktion ein oder vergleichen Sie die Anforderungen zweier Projekte.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -27,7 +27,7 @@
 <body>
 <a href="#article" class="skip">Zum Inhalt</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/kjlint.html">English</option><option value="ko" lang="ko" data-page="../ko/kjlint.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/kjlint.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/kjlint.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/kjlint.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/kjlint.html">Español</option><option value="ru" lang="ru" data-page="../ru/kjlint.html">Русский</option><option value="fr" lang="fr" data-page="../fr/kjlint.html">Français</option><option value="de" lang="de" data-page="../de/kjlint.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/kjlint.html">English</option><option value="ko" lang="ko" data-page="../ko/kjlint.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/kjlint.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/kjlint.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/kjlint.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/kjlint.html">Español</option><option value="ru" lang="ru" data-page="../ru/kjlint.html">Русский</option><option value="fr" lang="fr" data-page="../fr/kjlint.html">Français</option><option value="de" lang="de" data-page="../de/kjlint.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -41,7 +41,7 @@
 <a href="concepts.html#context">KI und Spezifikation</a>
 <a href="concepts.html#iteration">Inkrementelle Entwicklung</a>
 <a href="concepts.html#markdown-and-yaml">Markdown und YAML</a>
-<a href="concepts.html#maturity">Reifegrad und Prüfung</a>
+<a href="concepts.html#checks">Spezifikation und Implementierung prüfen</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Alle Beispiele</a>
@@ -53,16 +53,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Versionen in outputs/</a>
-<a href="guides.html#compare">Zwei von der KI erstellte Ansichten vergleichen</a>
+<a href="outputs.html">Hauptversion und Varianten</a>
+<a href="guides.html#compare">Zwei Ansichten vergleichen und kombinieren</a>
 <a href="guides.html#existing">In bestehenden Projekten</a>
 <a href="guides.html#handoff">Im neuen Chat fortfahren</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Aufbau von project.yml</a>
-<a href="spec.html#maturity">Reifegrad pro Funktion</a>
+<a href="spec.html#structure">Projekt und Spezifikationsdateien</a>
+<a href="spec.html#requirements">Funktionen, Regeln und Tests</a>
 <a href="spec.html#yaml-fields">YAML-Felder</a>
 <a href="spec.html#files">Funktionen auf Dateien verteilen</a>
+<a href="spec.html#history">Änderungen dokumentieren</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -77,12 +78,13 @@
 <div id="article" class="doc-body">
 <article class="focus essay">
 <div class="intro">
-<h1>Die Befehle und Ergebnisse von kjlint</h1>
-<p>Sie haben bereits Tests für die Punktevergabe, aber Sie untersuchen immer noch die Flugsteuerung. Können Sie eine strengere Überprüfung für die Punktevergabe vorschreiben? Führen Sie fünf Überprüfungen an derselben Spezifikation durch und wählen Sie die Befehle für Ihren Terminal sowie für die Integration in den Entwicklungsprozess aus.</p></div>
-<section id="lint"><h2>Prüfen Sie die Spezifikationen von Flappy Cat.</h2>
-<p>In der <a href="sky.html#first-spec">ersten Spezifikation für Flappy Cat</a> enthält <code>Score</code> Regeln und ein Beispiel mit Ein- und Ausgabe. <code>Lift</code> beschreibt nur die Steuerung.</p>
+<h1>kjlint ausführen</h1>
+<p>Bei Änderungen an der Spezifikation übernimmt der Skill die Prüfung. Für eigene Prüfungen oder Versionsvergleiche können Sie dasselbe Werkzeug im Terminal starten.</p></div>
+<section id="lint"><h2>Beispielspezifikation vorbereiten</h2>
+<p>Im folgenden Spiel bekommt die Katze für jeden Durchflug einen Punkt. Die Punkteregeln stehen fest. Die Sprunghöhe probieren wir noch aus.</p>
 
-<div class="code"><div>Flappy Cat · project.yml<button data-copy>Kopieren</button></div><pre id="lint-spec">project: Flappy Cat
+<div class="code"><div><a href="sky.html#first-spec">Flappy Cat</a> · project.yml<button data-copy>Kopieren</button></div><pre id="lint-spec">kimjang: "0.5"
+project: Flappy Cat
 desc: &gt;
   A single-player game for short sessions in a desktop
   browser. Guide a flying cat through gaps and pass
@@ -95,46 +97,37 @@ features:
     rules:
       - Award one point for each gate cleared.
       - Reset the score to zero on retry.
-    examples:
-      - input: {gates: 3}
+    tests:
+      - name: Score three gates
+        input: {gates: 3}
         expected: 3
   - name: Lift
     desc: Click the game or press Space to lift the cat.</pre></div>
-<p>Speichern Sie den oben genannten Text als <code>project.yml</code> in einer separaten Datei. Wenn die <a href="installation.html#skills">Kimjang Skill installiert ist</a>, bitten Sie Ihren Agenten, die beiden Funktionen miteinander zu vergleichen.</p>
-<div class="agent-prompt"><blockquote>Prüfen Sie die Reifegrad der Spezifikationen für Score und Lift in project.yml. Erklären Sie, warum es Unterschiede zwischen ihnen gibt.</blockquote></div>
-<p><strong>Der „Level“ beschreibt inwieweit eine Funktion genau definiert ist.</strong> Testen Sie das Spiel selbst separat.</p>
-<p>Level 0 ohne Regeln, Level 1 mit Regeln, Level 2 zusätzlich mit vollständigem Fall oder Beispiel. <a href="spec.html#maturity">YAML-Beispiele</a></p>
-<p><code>--feature</code> wählt die Funktion, <code>--target</code> den Mindestwert. Im fünften Befehl verlangt <code>--feature Score --target case</code> nur für Score Level 2.</p>
+<p>Speichern Sie den Inhalt als <code>project.yml</code>. Im Projekt mit <a href="installation.html#skills">installiertem Skill</a> können Sie die KI direkt um die Prüfung bitten.</p>
+<div class="agent-prompt"><blockquote>Prüfe project.yml. Welche Regeln und Tests gibt es für Score und Lift? Ändere keine Dateien.</blockquote></div>
 <h3>Führen Sie den Befehl aus dem Terminal aus.</h3>
 <p>Führen Sie die Befehle im Projektstamm aus. Die Beispiele setzen voraus, dass der Skill für Codex im Projekt installiert ist. Ersetzen Sie für Claude Code <code>.agents/</code> durch <code>.claude/</code>. Verwenden Sie bei einer benutzerweiten Installation absolute Pfade.</p>
-<div class="palette" aria-label="Farben der kjlint-Ausgabe"><span class="ansi-36">Level 0 feature</span><span class="ansi-33">Level 1 rule</span><span class="ansi-35">Level 2 case</span><span class="ansi-32">PASS</span><span class="ansi-31">FAIL</span></div>
 <p class="note">Die Standardeinstellung ist <code>--color auto</code>. Verwenden Sie <code>--color never</code>, um die Farbe zu deaktivieren, oder <code>--color always</code>, um die Farbe in den Pipe-Operationen beizubehalten.</p>
 <div role="tablist" aria-label="kjlint-Laufzeitumgebung"><button id="py" role="tab" aria-controls="commands" aria-selected="true">Python 3.10+</button><button role="tab" id="node" aria-controls="commands" aria-selected="false" tabindex="-1">Node.js 20+</button></div>
-<div id="commands" role="tabpanel" aria-labelledby="py"><div class="code"><div><span id="setup">Installiere die Python-Pakete einmal.</span><button data-copy>Kopieren</button></div><pre>python -m pip install -r .agents/skills/kimjang/scripts/requirements.txt</pre></div><div class="command"><h3>01　Überprüfen Sie die gesamte Spezifikation.</h3><p>Kein Ziel. Score hat Regeln und ein Beispiel (Level 2), Lift nur eine Beschreibung (Level 0). Die Struktur ist gültig, die Prüfung bestanden.</p><div class="code"><div>Befehl<button data-copy>Kopieren</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml</pre><div class="out">Ausgabe<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
-<span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
-<span class="ansi-32">PASS</span> (2 features)</pre></div></div>
-<div class="command"><h3>02　Inspektion nur von Lift</h3><p>Fahren Sie weiter mit dem Bau, während Sie die Kontrollmechanismen vergleichen. Die Ausgabe zu einer einzigen Funktion zu filtern, bedeutet jedoch, dass die Struktur des gesamten Dateisatzes überprüft wird.</p><div class="code"><div>Befehl<button data-copy>Kopieren</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --feature Lift</pre><div class="out">Ausgabe<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
-<span class="ansi-32">PASS</span> (1 features)</pre></div></div>
-<div class="command"><h3>03　Level 2 für alle verlangen</h3><p>Jede Funktion benötigt Regeln sowie ein vollständiges Beispiel für die Anwendung. Lift schafft es jedoch nicht, daher ist das Ausgabecode 1.</p><div class="code"><div>Befehl<button data-copy>Kopieren</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --target case</pre><div class="out">Ausgabe<span class="fail">exit 1</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
-<span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
-project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an agreed behavior to rules. Complete given, when and then or add an input/expected pair to examples.
-<span class="ansi-31">FAIL</span> (2 features)</pre></div></div>
-<div class="command"><h3>04　Level 2 nur für Lift verlangen</h3><p>Die Position „<code>17:5</code>“ bedeutet Zeile 17, Spalte 5. Sobald Sie eine Hebungsgeschwindigkeit ausgewählt haben, fügen Sie eine Regel und einen Fallbeispiel hinzu, um das Ziel zu erreichen.</p><div class="code"><div>Befehl<button data-copy>Kopieren</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --feature Lift --target case</pre><div class="out">Ausgabe<span class="fail">exit 1</span></div><pre class="out"><span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
-project.yml:17:5 <span class="ansi-31">TARGET</span> /features/1 Lift — Add an agreed behavior to rules. Complete given, when and then or add an input/expected pair to examples.
-<span class="ansi-31">FAIL</span> (1 features)</pre></div></div>
-<div class="command"><h3>05　Level 2 nur für Score verlangen</h3><p>Nur Score hat ein Ziel und besteht trotz Level 0 bei Lift. Testen Sie die Punktevergabe separat.</p><div class="code"><div>Befehl<button data-copy>Kopieren</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --feature Score --target case</pre><div class="out">Ausgabe<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
-<span class="ansi-32">PASS</span> (1 features)</pre></div></div>
-<div class="command"><h3>Spec Diff</h3><p>Anfangs stieg die Katze nur per Mausklick auf. Mit <code>--compare</code> siehst du, wo die Leertaste hinzugekommen ist. Mit <code>--advice</code> findest du innerhalb einer Funktion doppelte Regeln und Beispiele mit derselben Eingabe, aber unterschiedlichen erwarteten Ergebnissen. Unterschiede und Hinweise allein führen zu keinem Fehler.</p><div class="code"><div>Befehl<button data-copy>Kopieren</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --compare outputs/001-cat/project.yml --advice</pre><div class="out">Ausgabe<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
-<span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
+<div id="commands" role="tabpanel" aria-labelledby="py"><div class="code"><div><span id="setup">Installiere die Python-Pakete einmal.</span><button data-copy>Kopieren</button></div><pre>python -m pip install -r .agents/skills/kimjang/scripts/requirements.txt</pre></div><div class="command"><h3>01　Überprüfen Sie die gesamte Spezifikation.</h3><p>Neben den zwei Regeln von <code>Score</code> zählen die beiden gemeinsamen Regeln am Dateianfang mit. Funktionen ohne Regeln wie <code>Lift</code> sind ebenfalls gültig.</p><div class="code"><div>Befehl<button data-copy>Kopieren</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml</pre><div class="out">Ausgabe<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-36">Score</span>  rules=2 tests=1
+<span class="ansi-36">Lift</span>  rules=0 tests=0
+<span class="ansi-32">PASS</span> (2 features, 4 rules, 1 test)</pre></div></div>
+<div class="command"><h3>02　Nur eine Funktion prüfen</h3><p>Nach einer Änderung der Punktevergabe wählen Sie mit <code>--feature Score</code> diese Funktion aus. Unterregeln und deren Tests zählen mit, Teilfunktionen separat. Bei gleichen Namen verwenden Sie den Pfad <code>Eltern/Kind</code> oder die <code>id</code>.</p><div class="code"><div>Befehl<button data-copy>Kopieren</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --feature Score</pre><div class="out">Ausgabe<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-36">Score</span>  rules=2 tests=1
+<span class="ansi-32">PASS</span> (1 feature, 2 rules, 1 test)</pre></div></div>
+<div class="command"><h3>03　Fehler bei Pflichtfeldern verstehen</h3><p>Ohne Anführungszeichen liest YAML <code>0.5</code> in der ersten Zeile als Zahl. Die Diagnose verweist auf den Wert ab Zeichen 10 in Zeile 1. Korrigieren Sie ihn zu <code>kimjang: "0.5"</code> und prüfen Sie erneut.</p><div class="code"><div>Befehl<button data-copy>Kopieren</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml</pre><div class="out">Ausgabe<span class="fail">exit 1</span></div><pre class="out">project.yml:1:10 <span class="ansi-31">SCHEMA</span> /kimjang Expected kimjang: "0.5". Check the format before changing the version.
+<span class="ansi-31">FAIL</span> (0 features, 0 rules, 0 tests)</pre></div></div>
+<div class="command"><h3>04　Hauptspezifikation mit einer Variante vergleichen</h3><p>Kopieren Sie die Datei auch nach <code>outputs/001-cat/project.yml</code>. Ändern Sie nur dort die Beschreibung von <code>Lift</code> in <code>Click the game to lift the cat.</code>. Die Kopie hinter <code>--compare</code> dient als Vergleichsbasis für die Änderungen in der Hauptversion.</p><p>Unten unterscheidet sich nur eine Zeile zur Leertaste. Aufgeteilte Dateien und Zeichenketten als Objekte mit nur <code>name</code> ergeben bei gleichem Inhalt keinen Unterschied. Die Historie wird nicht verglichen.</p><div class="code"><div>Befehl<button data-copy>Kopieren</button></div><pre>python .agents/skills/kimjang/scripts/kjlint.py project.yml --compare outputs/001-cat/project.yml</pre><div class="out">Ausgabe<span class="pass">exit 0</span></div><pre class="out"><span class="ansi-36">Score</span>  rules=2 tests=1
+<span class="ansi-36">Lift</span>  rules=0 tests=0
 Spec Diff: 1 change
 CHANGE /features/1/desc "Click the game to lift the cat." -&gt; "Click the game or press Space to lift the cat."
-<span class="ansi-32">PASS</span> (2 features)</pre></div></div></div>
-<h3>Exitcodes in der CI auswerten</h3>
-<p>Nehmen Sie den fünften Befehl in die CI auf, um beim Anpassen der Steuerung die Regeln und Szenarien für die Punktevergabe zu erhalten. Checken Sie den Projekt-Skill in Git ein und installieren Sie <a href="installation.html#runtime">Node.js oder Python mit den erforderlichen Abhängigkeiten</a>.</p>
+<span class="ansi-32">PASS</span> (2 features, 4 rules, 1 test)</pre></div></div>
+</div>
+<h3>Optionen und Exitcodes für die Automatisierung</h3>
+<p><code>--advice</code> meldet doppelte Regeln an derselben Stelle und Tests mit gleicher Eingabe, aber unterschiedlichen Erwartungen. Hinweise oder Unterschiede allein lassen die Prüfung nicht scheitern.</p>
 <table class="reference-grid"><thead><tr><th scope="col">Exit-Code</th><th scope="col">Bedeutung</th></tr></thead><tbody>
-<tr><td>0</td><td>Die Struktur ist gültig und alle geforderten Bedingungen werden erfüllt.</td></tr>
-<tr><td>1</td><td>Die Spezifikation ist ungültig oder enthält keine festgelegten Reifegradziele.</td></tr>
-<tr><td>2</td><td>Ungeeignete Optionen oder ungültige Ziele.</td></tr>
+<tr><td>0</td><td>Gültige Struktur. Die App-Tests sind separat zu prüfen.</td></tr>
+<tr><td>1</td><td>Ungültige Spezifikation, unlesbare Datei oder nicht eindeutig bestimmbare Funktion.</td></tr>
+<tr><td>2</td><td>Ungültige Option oder fehlerhaftes Argument.</td></tr>
 </tbody></table><p>Mit <code>--json</code> erhalten Sie maschinenlesbares JSON ohne Farbcodes.</p>
 </section>
 </article>

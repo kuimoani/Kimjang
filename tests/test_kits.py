@@ -12,6 +12,8 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+VERSION = 'kimjang: "0.5"\n'
+HEADER = VERSION + 'project: Demo\n'
 AGENTS = {"codex": ".agents", "claude-code": ".claude"}
 
 
@@ -38,7 +40,7 @@ class PortableTests(unittest.TestCase):
                 self.assertEqual(set(history), {"history"})
                 (root / "history.yml").write_text(yaml.safe_dump(history))
                 spec = root / "project.yml"
-                spec.write_text("project: Venue\nfeatures: [{name: Admission}]\n")
+                spec.write_text(VERSION + "project: Venue\nfeatures: [{name: Admission}]\n")
                 (root / "features").mkdir()
                 (root / "features/group.yml").write_text("name: Group\nrules: [Admit four together]\n")
                 reports = []
@@ -113,14 +115,14 @@ class PortableTests(unittest.TestCase):
                 skill = folder / "kimjang"
                 self.assertIn("specification.md#capture-checkpoint", (skill / "SKILL.md").read_text(encoding="utf8"))
                 spec = folder / "project.yml"
-                spec.write_text("stack: [Deno]\nfeatures: [{name: View, stack: [Phaser]}]", encoding="utf8")
+                spec.write_text(HEADER + "stack: [Deno]\nfeatures: [{name: View, stack: [Phaser]}]", encoding="utf8")
                 snapshot = folder / "trial.yml"
-                snapshot.write_text("stack: [Deno]\nfeatures: [{name: View, stack: [Godot]}]", encoding="utf8")
+                snapshot.write_text(HEADER + "stack: [Deno]\nfeatures: [{name: View, stack: [Godot]}]", encoding="utf8")
                 for runtime, script in (("node", "kjlint.mjs"), (sys.executable, "kjlint.py")):
                     result = subprocess.run([runtime, skill / "scripts" / script, spec, "--compare", snapshot, "--json"],
                                             cwd=folder, check=True, capture_output=True)
                     report = json.loads(result.stdout)
-                    self.assertEqual(report["features"][0]["level"], 0)
+                    self.assertEqual(report["features"][0]["tests"], 0)
                     self.assertEqual(report["changes"], [dict(kind="change", path="/features/0/stack/0",
                                                               before="Godot", after="Phaser")])
 
@@ -139,10 +141,10 @@ class PortableTests(unittest.TestCase):
                 for term in ("rendered", "NOT TESTED", "Decision Review", "Repair"):
                     self.assertIn(term, visual)
                 (root / 'project.yml').write_text(
-                    'styles: [Dark border]\nfeatures: [{name: Badge, styles: [Green]}]\n')
+                    HEADER + 'styles: [Dark border]\nfeatures: [{name: Badge, styles: [Green]}]\n')
                 report = self.run_lint(root, skill / 'scripts/kjlint.mjs')
-                self.assertEqual(report['features'][0]['level'], 0)
-                self.assertEqual(report['spec'], '0.3')
+                self.assertEqual(report['features'][0]['tests'], 0)
+                self.assertEqual(report['spec'], '0.5')
                 python = subprocess.check_output([sys.executable, skill / 'scripts/kjlint.py',
                                                   'project.yml', '--json'], cwd=root)
                 self.assertEqual(json.loads(python), report)
@@ -229,7 +231,7 @@ class PortableTests(unittest.TestCase):
                     self.assert_feedback_prompts((release / "references/specification.md").read_text(encoding="utf8"))
                     for body, code in [("features: [{name: Search}]", 0),
                                        ("features: [{name: Search, unknown: true}]", 1)]:
-                        spec.write_text(body+"\n", encoding="utf-8")
+                        spec.write_text(HEADER + body+"\n", encoding="utf-8")
                         report = self.run_lint(project, release / "scripts/kjlint.mjs", code)
                         self.assertEqual(report["ok"], code==0)
                         python = subprocess.run(
@@ -289,12 +291,12 @@ class PortableTests(unittest.TestCase):
                 root = Path(tmp)
                 scripts = root / "skills/kimjang/scripts"
                 spec = root / "project.yml"
-                spec.write_text("features: [{name: Search}]\n", encoding="utf-8")
-                for options, code in [([], 0), (["--target", "case"], 1)]:
+                spec.write_text(HEADER + "features: [{name: Search}]\n", encoding="utf-8")
+                for options, code in [([], 0), (["--feature", "Missing"], 1)]:
                     report = self.run_lint(root, scripts / "kjlint.mjs", code, *options)
-                    self.assertEqual(report["features"][0]["level"], 0)
+                    self.assertEqual(report["summary"]["tests"], 0)
                     if code:
-                        self.assertEqual(report["diagnostics"][0]["code"], "TARGET")
+                        self.assertEqual(report["diagnostics"][0]["code"], "SELECT")
                     python = subprocess.run(
                         [sys.executable, str(scripts / "kjlint.py"), "project.yml", "--json", *options],
                         cwd=root, capture_output=True)

@@ -179,11 +179,12 @@ if(typeof document!=='undefined'){
       '      - '+(shared?'Share one streak across both balls. Reset it on any paddle return.':
         'Track a separate streak for each ball. Reset only the returning ball.'),
       '      - Award 10 times the hit number in the streak for each broken brick.',
-      '    examples:',
-      '      - input: {events: [hit1, hit2, hit1, paddle1, hit2]}',
+      '    tests:',
+      '      - name: Score after a paddle return',
+      '        input: {events: [hit1, hit2, hit1, paddle1, hit2]}',
       '        expected: {awards: ['+[...result.hits,result.next].join(', ')+']}'
     ];
-    el('updated').textContent=source+(keep?'\n'+rules.join('\n'):'');
+    el('updated').textContent=keep?source.replace('  - Combo','  - name: Combo')+'\n'+rules.join('\n'):source;
     el('decision').textContent=(shared?'{{brickShared}}':'{{brickSeparate}}')+' · '+result.total+' · '+(keep?'{{brickDone}}':'{{brickTrial}}');
     el('keep').setAttribute('aria-pressed',String(keep));
     el('local').setAttribute('aria-pressed',String(!keep));

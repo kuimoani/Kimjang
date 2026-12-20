@@ -36,8 +36,8 @@ GROUPS = [
         ("guides#handoff", "nav12"),
     ]),
     ("Specification", [
-        ("spec#structure", "nav13"), ("spec#maturity", "nav14"),
-        ("spec#yaml-fields", "nav15"), ("spec#files", "nav16"),
+        ("spec#structure", "nav13"), ("spec#requirements", "nav14"),
+        ("spec#yaml-fields", "nav15"), ("spec#files", "nav16"), ("spec#history", "specHistory"),
     ]),
     ("Tools", [
         ("tools#lint", "kjlint"), ("tools#schema", "JSON Schema"), ("kjlint", "CLI Reference"),
@@ -177,7 +177,8 @@ def timer_examples(templates):
         return text + (
             "\n  - name: Break\n    rules:\n      - A break lasts 5 minutes."
             "\nstack: [HTML, CSS, JavaScript]"
-            "\nstyles:\n  - " + designs[kind])
+            "\nstyles:\n  - " + designs[kind]
+            + ("\nhistory:\n  - Extended focus sessions to 50 minutes." if kind == "orbit" and minutes == "50" else ""))
 
     page = Path("pomodoro.html")
     templates[page] = re.sub(r"<!-- timer:(root|orbit|bar):(25|50) -->", render_timer, templates[page])
@@ -190,7 +191,7 @@ def split_example(templates):
     inline = [root, "features:"]
     blocks = []
     for name in ("survival", "upgrades", "gems", "pause"):
-        filename = f"specs/{name}.yml"
+        filename = f"features/{name}.yml"
         content = (folder / filename).read_text(encoding="utf-8").rstrip()
         lines = content.splitlines()
         inline.append("  - " + lines[0])
@@ -203,8 +204,10 @@ def split_example(templates):
         + "\n".join(blocks))
 
 
-def render(site, check=False):
-    catalogs = {lang: catalog(lang) for lang in LANGUAGES}
+def render(site, check=False, *, preview=None):
+    # A source-language review must never publish stale translations.
+    languages = ['ko'] if preview else LANGUAGES
+    catalogs = {lang: catalog(lang) for lang in languages}
     write(site / "assets/return-language.js",
           "try {\n  const lang = localStorage.getItem('kimjang.lang');\n"
           f"  if ({json.dumps(list(LANGUAGES))}.includes(lang)) {{\n"
@@ -234,8 +237,8 @@ def render(site, check=False):
         raise ValueError(f"Unmatched template or message keys: {required ^ set(catalogs['ko'])}")
     # Keep the original entry points usable. Explicit /en/ links always win
     # over the optional saved language of a visitor returning to the root.
-    for folder in ['', *LANGUAGES]:
-        lang = folder or 'en'
+    for folder in ([''] if preview else ['', *LANGUAGES]):
+        lang = folder or ('ko' if preview else 'en')
         messages = catalogs[lang]
         prefix = '../' if folder else ''
         target = site / folder
@@ -252,11 +255,17 @@ def render(site, check=False):
             links = [f'<link rel="alternate" hreflang="{key}" href="{prefix}{key}/{name}.html">'
                      for key in LANGUAGES]
             links.append(f'<link rel="alternate" hreflang="x-default" href="{prefix}en/{name}.html">')
-            if name == 'index' and not folder:
+            if preview:
+                links = []
+                text = re.sub(r'<a class="edition".*?</a>',
+                              f'<span class="edition">{escape(preview)}</span>', text, count=1)
+                text = re.sub(r'<label class="locale">.*?</label>',
+                              '<span class="preview-label">한국어 미리보기</span>', text, count=1)
+            if name == 'index' and not folder and not preview:
                 links.append('<script src="assets/return-language.js"></script>')
             text = text.replace('</head>', '\n'.join(links) + '\n</head>')
             if folder:
                 text = re.sub(r'((?:src|href)=")(assets/[^"]+)"',
                               lambda m: m[1] + ('' if m[2] in local else prefix) + m[2] + '"', text)
             write(target / (name + '.html'), text, check)
-    print(f"{len(LANGUAGES)} languages, {len(pages)} pages each. English root entry points verified.")
+    print(f"{len(languages)} languages, {len(pages)} pages each.")

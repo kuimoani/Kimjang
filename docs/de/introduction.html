@@ -25,7 +25,7 @@
 <body>
 <a href="#article" class="skip">Zum Inhalt</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/introduction.html">English</option><option value="ko" lang="ko" data-page="../ko/introduction.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/introduction.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/introduction.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/introduction.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/introduction.html">Español</option><option value="ru" lang="ru" data-page="../ru/introduction.html">Русский</option><option value="fr" lang="fr" data-page="../fr/introduction.html">Français</option><option value="de" lang="de" data-page="../de/introduction.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/introduction.html">English</option><option value="ko" lang="ko" data-page="../ko/introduction.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/introduction.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/introduction.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/introduction.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/introduction.html">Español</option><option value="ru" lang="ru" data-page="../ru/introduction.html">Русский</option><option value="fr" lang="fr" data-page="../fr/introduction.html">Français</option><option value="de" lang="de" data-page="../de/introduction.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -39,7 +39,7 @@
 <a href="concepts.html#context">KI und Spezifikation</a>
 <a href="concepts.html#iteration">Inkrementelle Entwicklung</a>
 <a href="concepts.html#markdown-and-yaml">Markdown und YAML</a>
-<a href="concepts.html#maturity">Reifegrad und Prüfung</a>
+<a href="concepts.html#checks">Spezifikation und Implementierung prüfen</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Alle Beispiele</a>
@@ -51,16 +51,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Versionen in outputs/</a>
-<a href="guides.html#compare">Zwei von der KI erstellte Ansichten vergleichen</a>
+<a href="outputs.html">Hauptversion und Varianten</a>
+<a href="guides.html#compare">Zwei Ansichten vergleichen und kombinieren</a>
 <a href="guides.html#existing">In bestehenden Projekten</a>
 <a href="guides.html#handoff">Im neuen Chat fortfahren</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Aufbau von project.yml</a>
-<a href="spec.html#maturity">Reifegrad pro Funktion</a>
+<a href="spec.html#structure">Projekt und Spezifikationsdateien</a>
+<a href="spec.html#requirements">Funktionen, Regeln und Tests</a>
 <a href="spec.html#yaml-fields">YAML-Felder</a>
 <a href="spec.html#files">Funktionen auf Dateien verteilen</a>
+<a href="spec.html#history">Änderungen dokumentieren</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -75,33 +76,34 @@
 <div id="article" class="doc-body">
 <article class="focus essay introduction">
 <div class="intro">
-<h1>Müssen wir Funktionen einzeln hinzufügen?</h1>
-<p>Wenn KI den Aufwand fürs Programmieren senkt, können wir zuerst eine fast fertige Version ausprobieren und nur behalten, was wir brauchen.</p>
+<h1>Kennen wir von Anfang an alle nötigen Funktionen?</h1>
+<p>Mit KI kostet eine erste Umsetzung weniger. Warum nicht gleich eine fast fertige App ausprobieren und dann alles weglassen, was überflüssig ist?</p>
 <figure class="house-comparison">
 <img src="../assets/intro/development-approaches.png" width="800" height="735" alt="Das Wasserfallmodell beginnt mit Baumaterial und Fundament, die agile Entwicklung mit einem Zelt und die KI mit einem Schloss. Alle drei Wege führen zum selben blauen Haus.">
 <figcaption>Bildquelle · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7538631887972401153/" target="_blank" rel="noopener noreferrer">Beitrag auf LinkedIn</a></figcaption>
 </figure>
-<p>Kimjang ist ein Ansatz zur inkrementellen Entwicklung mit KI. Dabei <strong>halten Sie Anforderungen fest, die Sie beim Ausprobieren entdecken</strong>.</p>
+<p>Nach dem Ausprobieren wissen wir, was wir ändern wollen. Doch wo finden wir unsere Entscheidungen wieder, wenn der Chat immer länger wird und sich der Code mehrfach ändert?</p>
 </div>
 
 <section id="compiler">
 <h2>Wenn KI kompiliert, was ist dann unser Quellcode?</h2>
-<p>Sie beschreiben eine Funktion, die KI interpretiert den Auftrag und schreibt Code. Vergleicht man dies mit dem Kompilieren, bilden <strong>Prompts und YAML-Spezifikation den Quellcode</strong>.</p>
-<img class="compiler-sketch" src="../assets/intro/compiler.webp" width="1764" height="721" alt="Die KI dient als Compiler, liest Prompts und die YAML-Spezifikation und speichert mehrere Versionen in outputs/.">
-<p id="prompt">Ein Satz genügt als Einstieg. Der <strong>Prompt</strong> beschreibt den aktuellen Auftrag. Die <strong>YAML-Spezifikation</strong> hält fest, wie sich jede Funktion künftig verhalten soll.</p>
-<p id="structure">Neue Teammitglieder und Agenten finden die Regeln und Prüfverfahren in <a href="spec.html#structure"><code>project.yml</code></a>, ohne den ganzen Chat zu lesen.</p>
+<p>Im Prompt steht, was Sie jetzt ändern wollen. Die YAML-Spezifikation beschreibt, was auch künftig gelten soll. Wie ein Compiler liest die KI beides und erzeugt ein ausführbares Programm.</p>
+<img class="compiler-sketch" src="../assets/intro/compiler.webp" width="1764" height="721" alt="Die KI liest Prompt und YAML-Spezifikation und erstellt verschiedene Implementierungen">
+<p id="prompt">Anfangs genügt ein Satz zur gewünschten Funktion. Mit dem Kimjang Skill erstellt die KI die App und hält vereinbarte Anforderungen in <code>project.yml</code> im Projektstamm fest.</p>
+<p id="structure">Auch im nächsten Chat dient diese Datei als Grundlage. Die KI vergleicht den Code mit der Spezifikation und prüft nach der Änderung direkt, ob das vereinbarte Verhalten erhalten bleibt.</p>
 </section>
 
 <section id="alternatives">
-<h2>Warum mehrere Versionen aus derselben Spezifikation?</h2>
+<h2>Was tun, wenn beide Lösungen überzeugen?</h2>
 <div class="review-sketch">
 <div>
-<p>Offene Punkte lassen sich unterschiedlich lösen. Für den Vergleich <a href="outputs.html">speichert Kimjang jede Variante getrennt unter <code>outputs/</code></a>.</p>
-<p id="test">Testen Sie jede Version mit denselben Eingaben und vergleichen Sie die Ergebnisse mit Ihren Erwartungen. Bestehen beide den Test, probieren Sie sie nebeneinander aus. Welche passt besser zu Ihnen?</p>
+<p>Meist entwickeln Sie einfach die Hauptversion weiter. Nur wenn die Entscheidung schwerfällt, bitten Sie die KI um Varianten. Sie lässt die Hauptversion intakt und legt die Alternativen unter <code>outputs/</code> an.</p>
+<p id="test">Zwei Versionen können dieselben Anforderungen erfüllen und sich dennoch unterschiedlich bedienen lassen. Probieren Sie beide aus und wählen Sie, was Ihnen gefällt.</p>
 </div>
 <img src="../assets/intro/review.webp" width="840" height="560" alt="Ein Entwickler vergleicht zwei Versionen und notiert, welche Eigenschaften beibehalten werden sollen.">
 </div>
-<p>Arbeiten Sie mit Ihrer bevorzugten Variante weiter. Der Agent übernimmt Ihre Entscheidungen mit dem <a href="installation.html#skills">Kimjang Skill</a> in die Spezifikation für die nächste Version.</p>
+<p>Bitten Sie die KI, Ihre Auswahl in die Hauptversion zu übernehmen. Sie aktualisiert Code und Spezifikation. Danach arbeiten Sie im selben Projekt weiter.</p>
+<a class="link" href="outputs.html">Hauptversion und Varianten →</a>
 </section>
 <div class="inspiration" role="note" id="inspiration-title">
 <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21 3.5 12.4A5.7 5.7 0 0 1 12 4.8a5.7 5.7 0 0 1 8.5 7.6Z"/></svg>

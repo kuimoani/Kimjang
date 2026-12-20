@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">跳到正文</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html" aria-current="page">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/installation.html">English</option><option value="ko" lang="ko" data-page="../ko/installation.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/installation.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/installation.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/installation.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/installation.html">Español</option><option value="ru" lang="ru" data-page="../ru/installation.html">Русский</option><option value="fr" lang="fr" data-page="../fr/installation.html">Français</option><option value="de" lang="de" data-page="../de/installation.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html" aria-current="page">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/installation.html">English</option><option value="ko" lang="ko" data-page="../ko/installation.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/installation.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/installation.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/installation.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/installation.html">Español</option><option value="ru" lang="ru" data-page="../ru/installation.html">Русский</option><option value="fr" lang="fr" data-page="../fr/installation.html">Français</option><option value="de" lang="de" data-page="../de/installation.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="concepts.html#context">AI 编程与规范的作用</a>
 <a href="concepts.html#iteration">增量开发与反馈</a>
 <a href="concepts.html#markdown-and-yaml">Markdown 与 YAML</a>
-<a href="concepts.html#maturity">规范成熟度与实现验证</a>
+<a href="concepts.html#checks">规范检查与实现验证</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">全部示例</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">幼苗生存战</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">在 outputs/ 中管理版本</a>
-<a href="guides.html#compare">比较 AI 做的两个界面</a>
+<a href="outputs.html">主版本与对比版本</a>
+<a href="guides.html#compare">对比两个界面，选取所需部分</a>
 <a href="guides.html#existing">在现有项目中使用 Kimjang</a>
 <a href="guides.html#handoff">在新对话中继续开发</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">project.yml 的结构</a>
-<a href="spec.html#maturity">各功能的规范成熟度</a>
+<a href="spec.html#structure">项目与规范文件</a>
+<a href="spec.html#requirements">功能、规则和测试</a>
 <a href="spec.html#yaml-fields">YAML 字段说明</a>
 <a href="spec.html#files">按功能拆分文件</a>
+<a href="spec.html#history">记录变更历史</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -76,8 +77,8 @@
 <div id="article" class="doc-body">
 <article class="focus essay">
 <div class="intro"><h1>安装 Kimjang Skill</h1>
-<p>每次开始新对话都要重新说明如何编写和检查规范，未免太费时间。Kimjang Skill 把这些指令和检查工具打包在一起。安装一次，以后就可以像平常一样描述想要的功能。</p>
-<p><a href="guides.html#capture-review">Kimjang Skill v0.4.0 · Capture Review →</a> · <a href="guides.html#reverse-capture">Reverse Capture →</a></p></div>
+<p>Kimjang Skill 包含 AI 读取项目规范、实现和验证功能的操作步骤，以及规范检查工具 <code>kjlint</code>。</p>
+<p><a href="guides.html#capture-review">Kimjang Skill v0.5.0 · Capture Review →</a> · <a href="guides.html#reverse-capture">Reverse Capture →</a></p></div>
 <section id="skills">
 <h2>1. 选择工具和安装位置</h2>
 <p>要在所有项目中使用，选择用户主目录（<code>~</code>）。要与团队共享同一版本，选择项目根目录（<code>./</code>）。下载对应的 ZIP 并解压到所选位置。</p>
@@ -107,11 +108,12 @@
 <div class="code"><div>使用 Python 时，请在解压后的 kimjang/ 目录下运行。<button data-copy>复制</button></div><pre>python -m pip install -r scripts/requirements.txt</pre></div>
 </section>
 <section><h2>3. 在新对话中调用 Skill</h2>
-<p>在项目文件夹中新建对话，发送下面的请求。在生成的记事本里输入文字，并确认项目根目录中出现了 <code>project.yml</code>。<a href="quickstart.html#generate">Quickstart 将演示完整过程</a>。</p>
-<div class="agent-prompt"><blockquote>做两个网页版记事本。Paper 用黄色横线纸，Night 用深蓝色背景和浅色文字。两个版本都只在我点击保存按钮时保存。</blockquote></div>
-<h3 id="project-activation">Project Activation</h3>
-<p>第一次明确请 Kimjang 开发项目时，智能体会在项目指令文件（如 <code>AGENTS.md</code> 或 <code>CLAUDE.md</code>）中添加一行，提醒它在新对话中配合其他技能使用 Kimjang。</p>
-<p>如果只要求审查，文件会保持原样。如果只想在本次任务中使用 Kimjang，请在首次请求中说明。<a href="guides.html#task-report">查看工作结果和待定事项</a></p>
+<p>打开新项目目录，试试下面的请求。第一次运行时，起点与 <a href="quickstart.html#generate">Quickstart 中的记事本</a> 相同。</p>
+<div class="agent-prompt"><blockquote>做个能在浏览器里用的记事本，样子像黄色横线纸。点保存按钮后，再打开还能看到写过的内容。用一个 HTML 文件就能运行。</blockquote></div>
+<p>目录里会出现 <code>project.yml</code> 和 <code>app/index.html</code>。保存笔记，再次打开文件检查内容。这时没要求创建对比版本，没有 <code>outputs/</code> 也正常。</p>
+<h3 id="project-activation">如何在新对话里沿用相同的工作方式</h3>
+<p>首次调用 Kimjang 并委托开发时，AI 会在项目指令文件（<code>AGENTS.md</code> 或 <code>CLAUDE.md</code>）中加一行使用 Kimjang 的说明。已有相同指令就不会重复添加。</p>
+<p>原有的团队规则和其他 Skill 保持不变。只要求审查就不会加指令。如果只想用一次，在第一次请求时说明即可。</p>
 <p>如果找不到 Skill，请<a href="faq.html#setup">检查解压位置和打开对话的目录</a>。</p></section>
 </article>
 <!-- pager -->

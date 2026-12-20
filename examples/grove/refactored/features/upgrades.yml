@@ -1,0 +1,21 @@
+name: Upgrades
+desc: Collect gems dropped by defeated enemies to improve attacks.
+rules:
+  - Offer a shorter attack interval or one extra target per attack when enough gems are collected.
+  - Never hit the same enemy twice in one attack.
+tests:
+  - name: Faster attacks
+    input:
+      state: The first upgrade is available.
+      action: The player chooses faster attacks.
+    expected: The attack interval decreases and the target limit stays at one.
+  - name: Extra target
+    input:
+      state: The first upgrade is available.
+      action: The player chooses an extra target.
+    expected: Each attack can hit two different enemies at the original interval.
+  - name: One enemy
+    input:
+      state: The sprout can attack two targets.
+      action: An attack starts with only one enemy present.
+    expected: Only one hit occurs.

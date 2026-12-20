@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.5 · 2026-12-20 (KST)
+
+Kimjang Skill and both kjlint implementations ship as 0.5.0 and support [Specification v0.5](SPEC.md).
+
+- **Start with one app.** Work on the main project by default. Ask for alternatives in `outputs/` when you want to compare approaches, then apply selected changes to the main app with Selective Merge.
+- **Start small.** Every `project.yml` now requires `kimjang: "0.5"` and a nonblank `project` name. Features and rules can start as strings and expand into named objects. Rules can nest.
+- **Check behavior with `tests`.** Replace `cases` and `examples` with named tests using `input` and `expected`. Attach a test to a feature or to the specific rule it checks. An optional `desc` explains why it matters.
+- **Inspect the spec without maturity targets.** kjlint reports rule and test counts. Levels and `--target` have been removed. The agent verifies behavior by running the implementation.
+- **Organize growing projects.** Split features into `features/`. Existing `specs/` trees remain supported. Keep optional `history` inline or in `history.yml`. History is excluded from Spec Diff.
+- Try the revised [Quickstart](https://kuimoani.github.io/Kimjang/en/quickstart.html) and six interactive examples in nine languages.
+
 ## v0.4 · 2026-12-19 (KST)
 
 Kimjang Skill and both kjlint implementations ship as 0.4.0 and support [Specification v0.3](SPEC.md).

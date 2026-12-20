@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 488" role="img" aria-labelledby="title desc" lang="zh-CN">
-<title id="title">一份规范，多种实现，再回到规范</title>
-<desc id="desc">该代理会生成多个版本。对其进行测试，尝试使用这些版本，并记录下需要保留的内容。在学习的过程中，不断重复这个过程。</desc>
+<title id="title">发现需求、改进实现的过程</title>
+<desc id="desc">按规范开发应用，只在需要时创建备选版本。亲手试用并验证后，把确认的行为写进规范。</desc>
 <defs>
   <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M1 1 8 5 1 9" fill="none" stroke="#477b61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
   <pattern id="paper" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#639064" opacity=".15"/></pattern>
@@ -75,7 +75,7 @@
 <g class="body">
   <text x="212" y="233">把已确认的需求集中记录，</text><text x="212" y="258">以此为依据开发。</text>
   <text x="590" y="233">AI 阅读规范，</text><text x="590" y="258">生成可运行的程序。</text>
-  <text x="968" y="233">同一份规范生成多个版本，</text><text x="968" y="258">逐一试用并比较。</text>
+  <text x="968" y="233">遇到拿不准的地方，</text><text x="968" y="258">就做几个方案来比较。</text>
 </g>
 <!-- Verify each implementation and capture only decisions that carry forward. -->
 <g transform="translate(968 340)" class="ink">
@@ -101,6 +101,6 @@
 <g class="body">
   <text x="212" y="441">把今后要保留的行为</text><text x="212" y="466">写回规范。</text>
   <text x="590" y="441">反复构建和试用，</text><text x="590" y="466">逐步明确需求。</text>
-  <text x="968" y="441">Lint 检查规范的结构与成熟度，</text><text x="968" y="466">Test 验证各版本的实际行为。</text>
+  <text x="968" y="441">用 Lint 检查规范结构，</text><text x="968" y="466">Test 验证各版本的实际行为。</text>
 </g>
 </svg>

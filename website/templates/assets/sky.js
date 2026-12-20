@@ -191,6 +191,6 @@ function runCheck(el,chosen){
 
 walkthrough('sky',liftSpeeds.map((speed,i)=>({
   hint:i?'{{jssky14}}':'{{jssky15}}',
-  rule:'    rules:\n      - Each click or Space press sets upward speed to '+speed+' units per second.\n    cases:\n      - name: Reverse a descent\n        given: The cat is descending.\n        when: Click once during flight.\n        then: Upward speed immediately becomes '+speed+' units per second.'
+  rule:'    rules:\n      - Each click or Space press sets upward speed to '+speed+' units per second.\n    tests:\n      - name: Reverse a descent\n        input: Click once while the cat is descending.\n        expected: Upward speed immediately becomes '+speed+' units per second.'
 })),1,mount,runCheck);
 }

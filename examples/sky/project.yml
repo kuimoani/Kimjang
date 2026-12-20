@@ -1,3 +1,4 @@
+kimjang: "0.5"
 project: Flappy Cat
 desc: >
   A single-player game for short sessions in a desktop
@@ -11,8 +12,9 @@ features:
     rules:
       - Award one point for each gate cleared.
       - Reset the score to zero on retry.
-    examples:
-      - input: {gates: 3}
+    tests:
+      - name: Score three gates
+        input: {gates: 3}
         expected: 3
   - name: Lift
     desc: Click the game or press Space to lift the cat.

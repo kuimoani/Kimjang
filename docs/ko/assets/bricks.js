@@ -179,12 +179,13 @@ if(typeof document!=='undefined'){
       '      - '+(shared?'Share one streak across both balls. Reset it on any paddle return.':
         'Track a separate streak for each ball. Reset only the returning ball.'),
       '      - Award 10 times the hit number in the streak for each broken brick.',
-      '    examples:',
-      '      - input: {events: [hit1, hit2, hit1, paddle1, hit2]}',
+      '    tests:',
+      '      - name: Score after a paddle return',
+      '        input: {events: [hit1, hit2, hit1, paddle1, hit2]}',
       '        expected: {awards: ['+[...result.hits,result.next].join(', ')+']}'
     ];
-    el('updated').textContent=source+(keep?'\n'+rules.join('\n'):'');
-    el('decision').textContent=(shared?'콤보 공유':'공마다 따로')+' · '+result.total+' · '+(keep?'선택한 콤보 규칙과 두 공의 득점 사례를 명세에 남겼습니다. A, B, C는 그대로입니다.':'D에서만 점수 계산을 바꿨습니다. 공통 명세에는 아직 콤보 규칙이 없습니다.');
+    el('updated').textContent=keep?source.replace('  - Combo','  - name: Combo')+'\n'+rules.join('\n'):source;
+    el('decision').textContent=(shared?'콤보 공유':'공마다 따로')+' · '+result.total+' · '+(keep?'두 공의 동작을 메인에 적용하고 콤보 규칙과 득점 테스트를 기록했습니다. 비교용 게임은 그대로입니다.':'D에서만 시험 중입니다. 아래 메인 명세에는 콤보 규칙이 아직 없습니다.');
     el('keep').setAttribute('aria-pressed',String(keep));
     el('local').setAttribute('aria-pressed',String(!keep));
   }

@@ -21,54 +21,199 @@
 <div id="article" class="doc-body">
 <article class="focus essay">
 <div id="structure" class="intro"><h1>{{nav13}}</h1>
-<p>{{spec02}}</p>
+<p>{{spec02}}</p><p>{{specLayout}}</p><div class="code"><div>counter/</div><pre>├── project.yml
+└── app/index.html</pre></div>
 <p>{{specLanguage}}</p></div>
 <section><h2>{{spec03}}</h2>
 <p>{{spec04}}</p>
+<a class="link" href="installation.html#skills">Kimjang Skill · Installation →</a>
 <div class="agent-prompt"><blockquote>{{spec05}}</blockquote></div>
-<div class="code"><div>project.yml<button data-copy>{{installation22}}</button></div><pre>{{spec06}}</pre></div></section>
-<section id="maturity"><h2>{{spec07}}</h2>
+<div class="code"><div>project.yml<button data-copy>{{installation22}}</button></div><pre>{{spec06}}</pre></div><p>{{headerWhat}}</p><p>{{headerName}}</p><p>{{headerScope}}</p></section>
+<section id="requirements"><h2>{{spec07}}</h2>
 <p>{{spec08}}</p>
-<p>{{spec09}}</p>
-<h3>{{spec10}}</h3>
-<p>{{spec11}}</p>
-<div class="code"><div>project.yml</div><pre>{{spec12}}</pre></div>
+<h3>{{spec10}}</h3><div class="code"><div>project.yml</div><pre>{{spec12}}</pre></div>
 <p>{{spec13}}</p>
-<h3>{{spec14}}</h3>
-<p>{{spec15}}</p>
-<div class="code"><div>{{spec43}}</div><pre>  {{spec16}}</pre></div>
-<h3>{{spec17}}</h3>
-<p>{{spec18}}</p>
-<div class="code"><div>{{spec44}}</div><pre>    {{spec19}}</pre></div>
-<p>{{spec20}}</p>
-<p>{{spec21}}</p>
-</section>
-<section><h2>{{spec22}}</h2>
-<p>{{spec23}}</p>
-<div class="code"><div>{{spec45}} <button data-copy>{{installation22}}</button></div><pre id="full">{{spec24}}</pre></div>
-<p>{{spec25}}</p>
-<div class="code"><div>{{spec46}}</div><pre>    {{spec26}}</pre></div>
-<p>{{spec27}}</p>
-</section>
+<h3>{{spec14}}</h3><p>{{spec15}}</p>
+<div class="code"><div>project.yml</div><pre>{{spec16}}</pre></div>
+<h3>{{spec17}}</h3><p>{{spec18}}</p>
+<div class="code"><div>project.yml<button data-copy>{{installation22}}</button></div><pre id="full">{{spec24}}</pre></div>
+<p>{{spec20}}</p></section>
+<section id="test-scope"><h2>{{specComparisonTitle}}</h2><p>{{spec25}}</p>
+<div class="code"><div>{{spec46}}</div><pre>{{spec26}}</pre></div><p>{{specComparisonResult}}</p></section>
+<section><h2>{{specCheckTitle}}</h2><p>{{specCheck}}</p>
+<table class="reference-grid boundary-example">
+<thead><tr><th>{{limitInput}}</th><th>{{limitExpected}}</th><th>{{limitBug}}</th></tr></thead>
+<tbody><tr><td>{{overLimit}}</td><td>{{limitNo}}</td><td class="pass">{{limitPass}}</td></tr>
+<tr><td>{{atLimit}}</td><td>{{limitOk}}</td><td class="fail">{{limitFail}}</td></tr></tbody>
+</table>
+<p>{{limitTest}}</p></section>
 <section id="yaml-fields"><h2>{{nav15}}</h2>
 <p>{{spec28}}</p>
+<ul class="field-tree">
+  <li>
+    <div><code>kimjang</code> <span class="required">{{specRequired}}</span> · {{fieldString}} <small>{{fieldSample}} <code>{{versionSample}}</code></small></div>
+    {{fieldVersion}}
+  </li>
+  <li>
+    <div><code>project</code> <span class="required">{{specRequired}}</span> · {{fieldString}} <small>{{fieldSample}} <code>{{projectSample}}</code></small></div>
+    {{spec30}}
+  </li>
+  <li>
+    <div><code>desc</code> <span>{{specOptional}}</span> · {{fieldString}} <small>{{fieldSample}} <code>{{purposeSample}}</code></small></div>
+    {{spec31}}
+  </li>
+  <li>
+    <div><code>stack</code> <span>{{specOptional}}</span> · {{fieldStringList}} <small>{{fieldSample}} <code>{{stackSample}}</code></small></div>
+    {{stackField}}
+  </li>
+  <li>
+    <div><code>styles</code> <span>{{specOptional}}</span> · {{fieldStringList}} <small>{{fieldSample}} <code>{{stylesSample}}</code></small></div>
+    {{stylesField}}
+  </li>
+  <li>
+    <div><code>rules</code> <span>{{specOptional}}</span> · {{fieldChoiceList}} <small>{{fieldSample}} <code>{{rootRuleSample}}</code></small></div>
+    {{spec34}}
+    <ul>
+      <li>
+        <div><code>name</code> <span class="required">{{fieldRuleRequired}}</span> · {{fieldString}} <small>{{fieldSample}} <code>{{rootTextSample}}</code></small></div>
+        {{fieldRuleText}}
+      </li>
+      <li>
+        <div><code>desc</code> <span>{{fieldRuleExtra}}</span> · {{fieldString}} <small>{{fieldSample}} <code>{{rootReasonSample}}</code></small></div>
+        {{fieldRuleDesc}}
+      </li>
+      <li>
+        <div><code>rules</code> <span>{{specOptional}}</span> · {{fieldChoiceList}} <small>{{fieldSample}} <code>{{rootNestedSample}}</code></small></div>
+        {{ruleNested}}
+      </li>
+      <li>
+        <div><code>tests</code> <span>{{specOptional}}</span> · {{fieldObjectList}} <small>{{fieldSample}} <code>{{rootTestSample}}</code></small></div>
+        {{testInRule}}
+        <ul>
+          <li>
+            <div><code>name</code> <span class="required">{{specRequired}}</span> · {{fieldString}} <small>{{fieldSample}} <code>{{rootCaseN}}</code></small></div>
+            {{fieldTestName}}
+          </li>
+          <li>
+            <div><code>desc</code> <span>{{specOptional}}</span> · {{fieldString}} <small>{{fieldSample}} <code>{{rootTestReason}}</code></small></div>
+            {{fieldTestDesc}}
+          </li>
+          <li>
+            <div><code>input</code> <span class="required">{{specRequired}}</span> · {{fieldValue}} <small>{{fieldSample}} <code>{{rootCaseIn}}</code></small></div>
+            {{fieldInput}}
+          </li>
+          <li>
+            <div><code>expected</code> <span class="required">{{specRequired}}</span> · {{fieldValue}} <small>{{fieldSample}} <code>{{rootCaseOut}}</code></small></div>
+            {{fieldExpected}}
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li id="feature-fields">
+    <div><code>features</code> <span>{{specOptional}}</span> · {{fieldChoiceList}} <small>{{fieldSample}} <code>{{featureSample}}</code></small></div>
+    {{spec32}}
+    <ul>
+      <li>
+        <div><code>name</code> <span class="required">{{fieldRuleRequired}}</span> · {{fieldString}} <small>{{fieldSample}} <code>{{nameSample}}</code></small></div>
+        {{fieldName}}
+      </li>
+      <li>
+        <div><code>id</code> <span>{{specOptional}}</span> · {{fieldString}} <small>{{fieldSample}} <code>{{idSample}}</code></small></div>
+        {{spec33}}
+      </li>
+      <li>
+        <div><code>desc</code> <span>{{specOptional}}</span> · {{fieldString}} <small>{{fieldSample}} <code>{{featureDescSample}}</code></small></div>
+        {{fieldFeatureDesc}}
+      </li>
+      <li>
+        <div><code>stack</code> <span>{{specOptional}}</span> · {{fieldStringList}} <small>{{fieldSample}} <code>{{featureStackSample}}</code></small></div>
+        {{fieldFeatureStack}}
+      </li>
+      <li>
+        <div><code>styles</code> <span>{{specOptional}}</span> · {{fieldStringList}} <small>{{fieldSample}} <code>{{featureStyleSample}}</code></small></div>
+        {{fieldFeatureStyle}}
+      </li>
+      <li id="rule-fields">
+        <div><code>rules</code> <span>{{specOptional}}</span> · {{fieldChoiceList}} <small>{{fieldSample}} <code>{{featureRuleSample}}</code></small></div>
+        {{fieldFeatureRule}}
+        <ul>
+          <li>
+            <div><code>name</code> <span class="required">{{fieldRuleRequired}}</span> · {{fieldString}} <small>{{fieldSample}} <code>{{featureTextSample}}</code></small></div>
+            {{fieldRuleText}}
+          </li>
+          <li>
+            <div><code>desc</code> <span>{{fieldRuleExtra}}</span> · {{fieldString}} <small>{{fieldSample}} <code>{{featureReasonSample}}</code></small></div>
+            {{fieldRuleDesc}}
+          </li>
+          <li>
+            <div><code>rules</code> <span>{{specOptional}}</span> · {{fieldChoiceList}} <small>{{fieldSample}} <code>{{nestedRuleSample}}</code></small></div>
+            {{ruleNested}}
+          </li>
+          <li>
+            <div><code>tests</code> <span>{{specOptional}}</span> · {{fieldObjectList}} <small>{{fieldSample}} <code>{{featureTestSample}}</code></small></div>
+            {{testInRule}}
+            <ul>
+              <li>
+                <div><code>name</code> <span class="required">{{specRequired}}</span> · {{fieldString}} <small>{{fieldSample}} <code>{{testNameSample}}</code></small></div>
+                {{fieldTestName}}
+              </li>
+              <li>
+                <div><code>desc</code> <span>{{specOptional}}</span> · {{fieldString}} <small>{{fieldSample}} <code>{{testDescSample}}</code></small></div>
+                {{fieldTestDesc}}
+              </li>
+              <li>
+                <div><code>input</code> <span class="required">{{specRequired}}</span> · {{fieldValue}} <small>{{fieldSample}} <code>{{inputSample}}</code></small></div>
+                {{fieldInput}}
+              </li>
+              <li>
+                <div><code>expected</code> <span class="required">{{specRequired}}</span> · {{fieldValue}} <small>{{fieldSample}} <code>{{expectedSample}}</code></small></div>
+                {{fieldExpected}}
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <div><code>tests</code> <span>{{specOptional}}</span> · {{fieldObjectList}} <small>{{fieldSample}} <code>{{scopeSample}}</code></small></div>
+        {{testAcross}}
+        <ul>
+          <li>
+            <div><code>name</code> <span class="required">{{specRequired}}</span> · {{fieldString}} <small>{{fieldSample}} <code>{{scopeName}}</code></small></div>
+            {{fieldTestName}}
+          </li>
+          <li>
+            <div><code>desc</code> <span>{{specOptional}}</span> · {{fieldString}} <small>{{fieldSample}} <code>{{scopeReason}}</code></small></div>
+            {{fieldTestDesc}}
+          </li>
+          <li>
+            <div><code>input</code> <span class="required">{{specRequired}}</span> · {{fieldValue}} <small>{{fieldSample}} <code>{{scopeInput}}</code></small></div>
+            {{fieldInput}}
+          </li>
+          <li>
+            <div><code>expected</code> <span class="required">{{specRequired}}</span> · {{fieldValue}} <small>{{fieldSample}} <code>{{scopeExpected}}</code></small></div>
+            {{fieldExpected}}
+          </li>
+        </ul>
+      </li>
+      <li>
+        <div><code>features</code> <span>{{specOptional}}</span> · {{fieldChoiceList}} <small>{{fieldSample}} <code>{{nestedSample}}</code></small></div>
+        {{fieldNested}}
+      </li>
+    </ul>
+  </li>
+  <li>
+    <div><code>history</code> <span>{{specOptional}}</span> · {{fieldStringList}} <small>{{fieldSample}} <code>{{historySample}}</code></small></div>
+    {{historyHint}}
+  </li>
+</ul>
 <p>{{spec29}}</p>
-<dl class="lines">
-<dt>project</dt><dd>{{spec30}}</dd>
-<dt>desc</dt><dd>{{spec31}}</dd>
-<dt>features</dt><dd>{{spec32}}</dd>
-<dt>name · id</dt><dd>{{spec33}}</dd>
-<dt>stack</dt><dd>{{stackField}}</dd>
-<dt>styles</dt><dd>{{stylesField}} <a href="#styles">Visual Verification →</a></dd>
-<dt>rules</dt><dd>{{spec34}}</dd>
-<dt>cases</dt><dd>{{spec35}}</dd>
-<dt>examples</dt><dd>{{spec36}}</dd>
-</dl>
 </section>
 <section id="stack">
 <h2>{{stackTitle}}</h2>
 <p>{{stackIntro}}</p>
-<div class="code"><div>project.yml</div><pre>project: Arcade
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Arcade
 stack:
   - Deno
   - Hono
@@ -85,7 +230,8 @@ features:
 <section id="styles">
 <h2>{{stylesTitle}}</h2>
 <p>{{stylesIntro}}</p>
-<div class="code"><div>project.yml</div><pre>project: Garden
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Garden
 styles:
   - {{stylesOutline}}
 features:
@@ -107,16 +253,30 @@ features:
 <section id="files"><h2>{{nav16}}</h2>
 <p>{{spec38}}</p>
 <div class="code"><div>project.yml</div><pre>{{spec39}}</pre></div>
-<div class="code"><div>specs/count.yml</div><pre>{{spec40}}</pre></div>
+<div class="code"><div>features/count.yml</div><pre>{{spec40}}</pre></div>
 <p>{{spec37}}</p>
 <p>{{spec41}}</p>
 <div class="code"><pre>project.yml
-specs/
+features/
 ├── count.yml
 └── count/
     └── spaces.yml</pre></div>
 <p>{{spec47}}</p>
-<p>{{spec42}}</p>
+<p>{{spec42}}</p><p class="note">{{specLegacy}}</p>
+</section>
+<section id="history"><h2>{{specHistory}}</h2><p>{{historyStart}}</p><p>{{historyNote}}</p>
+<div class="pair"><div class="code"><div>{{historyInline}}</div><pre>kimjang: "0.5"
+project: {{projectSample}}
+features:
+  - name: {{nameSample}}
+    rules:
+      - {{specCountRule}}
+history:
+  - {{historyLine}}
+  - {{historyLineTwo}}</pre></div>
+<div class="code"><div>{{historySplit}}</div><pre>history:
+  - {{historyLine}}
+  - {{historyLineTwo}}</pre></div></div><p>{{historySummary}}</p>
 <a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">{{nav03}} ↗</a>
 </section>
 

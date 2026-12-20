@@ -39,12 +39,27 @@ function runCase(policy, before = meeting, after = changed) {
 }
 
 const designs = {Paper: 'Использовать тёмный текст на светло-жёлтой бумаге в линейку.', Night: 'Использовать светлый текст на тёмно-синем фоне без разлиновки.'};
+const manualRule = 'Сохранять только при нажатии кнопки «Сохранить».';
+
+function specLines(rule, design) {
+  return [
+    'kimjang: "0.5"',
+    'project: Notepad',
+    'stack: [HTML, CSS, JavaScript]',
+    ...(design ? ['styles:', '  - ' + designs[design]] : []),
+    'features:',
+    '  - name: Save',
+    '    rules:',
+    '      - '+'Если снова открыть блокнот, будет отображаться сохраненная запись.',
+    ...(rule ? ['      - ' + rule] : []),
+  ];
+}
 
 function configure(policy, design = 'Paper', local = false) {
   const options = {
     manual: {
       request: 'Сохраняй заметку только по кнопке «Сохранить». Если я снова открою блокнот без сохранения, покажи последнюю сохранённую версию.',
-      rule: 'Сохранять только при нажатии кнопки «Сохранить».',
+      rule: manualRule,
       expected: meeting,
     },
     auto: {
@@ -53,30 +68,29 @@ function configure(policy, design = 'Paper', local = false) {
       expected: changed,
     },
     open: {
-      request: 'Оставь только требование открывать сохранённую заметку. Когда сохранять, решу позже.',
+      request: 'Я ещё попробую оба способа. Сохрани ручное сохранение в основном приложении.',
       expected: null,
     },
   };
   const {request, rule, expected} = options[policy];
-  const yaml = [
-    'project: Notepad',
-    ...(local ? ['stack: [HTML, CSS, JavaScript]'] : []),
-    'styles:',
-    '  - ' + designs[design],
-    'features:',
-    '  - name: Save',
-    '    rules:',
-    '      - '+'Если снова открыть блокнот, будет отображаться сохраненная запись.',
-  ];
-  if (rule) yaml.push('      - ' + rule);
-  if (rule && !local) yaml.push(
-    '    cases:',
-    '      - name: '+'Снова открыть блокнот после изменения времени встречи',
-    '        given: '+'Сохранено «{note}».'.replace('{note}',meeting),
-    '        when: '+'Изменить на «{note}» и открыть без сохранения.'.replace('{note}',changed),
-    '        then: '+'Показано «{note}».'.replace('{note}',expected),
-  );
-  return {request: ['В дальнейшем используй оформление {design}.'.replace('{design}',design), request, 'Измени только общую спецификацию. Оба приложения оставь как есть.'].join(' '), expected, yaml: yaml.join('\n')};
+  const yaml = specLines(rule || manualRule, design);
+  if (rule && !local) {
+    // Expand only the rule that owns the regression test.
+    yaml[yaml.length - 1] = '      - name: ' + rule;
+    yaml.push(
+      '        tests:',
+      '          - name: Открытие без нажатия «Сохранить»',
+      '            input: ' + 'Сохранена запись «{note}».'.replace('{note}',meeting) + ' ' +
+                              'Изменить на «{note}» и открыть без сохранения.'.replace('{note}',changed),
+      '            expected: ' + 'Показано «{note}».'.replace('{note}',expected),
+    );
+  }
+  if (!local && (design === 'Night' || policy === 'auto')) {
+    yaml.push('history:');
+    if (design === 'Night') yaml.push('  - Перевели основной блокнот на оформление Night.');
+    if (policy === 'auto') yaml.push('  - Включили автосохранение после каждой правки.');
+  }
+  return {request: ['Примени оформление {design} к основному блокноту.'.replace('{design}',design), request, 'Проверь код и спецификацию основного приложения. Папки с вариантами не трогай.'].join(' '), expected, yaml: yaml.join('\n')};
 }
 
 function verify(policy) {
@@ -95,6 +109,45 @@ if (typeof module !== 'undefined') module.exports = {Notepad, runCase, configure
 
 if (typeof document !== 'undefined') {
   const find = selector => document.querySelector(selector);
+
+  // Preserve the first generation when the reader changes later choices.
+  find('#initial-spec').textContent = specLines(manualRule,'Paper').join('\n');
+  for (const [name, style] of Object.entries(designs)) {
+    const spec = find('#' + name + '-spec');
+    for (const line of specLines(manualRule, name)) {
+      if (spec.hasChildNodes()) spec.append('\n');
+      if (line === '  - ' + style) {
+        const highlight = document.createElement('mark');
+        highlight.textContent = style;
+        spec.append('  - ', highlight);
+      } else spec.append(line);
+    }
+  }
+
+  function interactivePad(root, initial, count) {
+    const input = root.querySelector('textarea');
+    const save = root.querySelector('[data-save]');
+    const pad = new Notepad('manual', initial);
+    function render() {
+      if (input.value !== pad.text) input.value = pad.text;
+      root.querySelector('output').textContent = (count ? 'Символов: {n}'.replace('{n}',Array.from(pad.text).length) + ' · ' : '') + 'Сохранено ' + (pad.saved || '(пусто)');
+    }
+    input.oninput = () => { pad.edit(input.value); render(); };
+    save.onclick = () => { pad.save(); render(); };
+    root.querySelector('[data-open]').onclick = () => { pad.reopen(); render(); };
+    render();
+    return (theme, mode) => {
+      root.dataset.theme = theme;
+      pad.policy = mode === 'auto' ? 'auto' : 'manual';
+      if (mode === 'auto') pad.save();
+      save.hidden = mode === 'auto';
+      root.querySelector('[data-auto]').hidden = mode !== 'auto';
+      root.querySelector('label').textContent = 'Основной · ' + theme;
+      render();
+    };
+  }
+  interactivePad(find('#main-first'), meeting, false);
+  const finish = interactivePad(find('#main-result'), changed, true);
 
   const previews = [...document.querySelectorAll('#designs .pad-demo')].map(root => {
     const input = root.querySelector('textarea');
@@ -160,23 +213,24 @@ if (typeof document !== 'undefined') {
   let design = 'Paper';
   let selectedPolicy = 'auto';
 
-  function selectDesign(name) {
-    design = name;
-    for (const button of document.querySelectorAll('[data-design]')) {
-      button.setAttribute('aria-pressed', String(button.dataset.design === name));
+  function selectTrial(design) {
+    for (const button of document.querySelectorAll('#design [data-design]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.design === design));
     }
     find('#pair-notes').dataset.theme = design;
-    find('#compare-request').textContent = 'Сделай ещё один блокнот с оформлением {design} и автосохранением. Сохраняй текст после каждой правки. Блокнот с ручным сохранением оставь как есть.'.replace('{design}', design);
-    find('#manual-path').textContent = design === 'Paper'
-      ? 'outputs/001-paper/project.yml' : 'outputs/002-night/project.yml';
+    find('#compare-request').textContent = 'Сделай ещё один блокнот с оформлением {design}. Сохраняй запись после каждой правки. Существующие блокноты не меняй.'.replace('{design}', design);
+    find('#manual-path').textContent = find('#' + design + '-path').textContent;
     for (const mode of ['manual', 'auto']) {
       find('#' + mode + '-spec').textContent = configure(mode, design, true).yaml;
     }
-    capture(selectedPolicy);
   }
 
   function capture(policy) {
     selectedPolicy = policy;
+    for (const button of document.querySelectorAll('#capture [data-design]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.design === design));
+    }
+    finish(design, policy);
     const {request, expected, yaml} = configure(policy, design);
     for (const button of choices) {
       button.setAttribute('aria-pressed', String(button.dataset.policy === policy));
@@ -205,13 +259,20 @@ if (typeof document !== 'undefined') {
       }
     }
     find('#note-verdict').textContent = expected === null
-      ? 'Пока вы не выбрали способ сохранения, мы только сравниваем два результата.'
-      : 'По выбранному правилу при повторном открытии должна появиться заметка «{note}».'.replace('{note}',expected);
+      ? 'Решение отложено. Основной блокнот сохраняет по кнопке.'
+      : 'По выбранному правилу должно отображаться «{note}». Здесь варианты проверяются по условию для основного приложения. Их код не меняется.'.replace('{note}',expected);
   }
 
   for (const button of choices) button.onclick = () => capture(button.dataset.policy);
-  for (const button of document.querySelectorAll('[data-design]')) {
-    button.onclick = () => selectDesign(button.dataset.design);
+  for (const button of document.querySelectorAll('#design [data-design]')) {
+    button.onclick = () => selectTrial(button.dataset.design);
   }
-  selectDesign(design);
+  for (const button of document.querySelectorAll('#capture [data-design]')) {
+    button.onclick = () => {
+      design = button.dataset.design;
+      capture(selectedPolicy);
+    };
+  }
+  selectTrial('Paper');
+  capture(selectedPolicy);
 }

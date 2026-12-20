@@ -29,7 +29,7 @@
 <body>
 <a href="#article" class="skip">Перейти к содержанию</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/pixel.html">English</option><option value="ko" lang="ko" data-page="../ko/pixel.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pixel.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pixel.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pixel.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pixel.html">Español</option><option value="ru" lang="ru" data-page="../ru/pixel.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/pixel.html">Français</option><option value="de" lang="de" data-page="../de/pixel.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/pixel.html">English</option><option value="ko" lang="ko" data-page="../ko/pixel.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pixel.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pixel.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pixel.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pixel.html">Español</option><option value="ru" lang="ru" data-page="../ru/pixel.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/pixel.html">Français</option><option value="de" lang="de" data-page="../de/pixel.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -43,7 +43,7 @@
 <a href="concepts.html#context">ИИ и роль спецификации</a>
 <a href="concepts.html#iteration">Разработка и обратная связь</a>
 <a href="concepts.html#markdown-and-yaml">Markdown и YAML</a>
-<a href="concepts.html#maturity">Зрелость и проверка</a>
+<a href="concepts.html#checks">Проверка спецификации и приложения</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Все примеры</a>
@@ -55,16 +55,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Версии в outputs/</a>
-<a href="guides.html#compare">Сравнение двух экранов, созданных ИИ</a>
+<a href="outputs.html">Основное приложение и варианты</a>
+<a href="guides.html#compare">Сравнение и выбор дизайна</a>
 <a href="guides.html#existing">В существующем проекте</a>
 <a href="guides.html#handoff">Продолжить в новом чате</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Структура project.yml</a>
-<a href="spec.html#maturity">Зрелость по функциям</a>
+<a href="spec.html#structure">Проект и спецификация</a>
+<a href="spec.html#requirements">Функции, правила и тесты</a>
 <a href="spec.html#yaml-fields">Поля YAML</a>
 <a href="spec.html#files">Разделение по файлам</a>
+<a href="spec.html#history">Ведение истории изменений</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -103,10 +104,11 @@
 <section><div class="tag">02　/　Evolve · Улучшение версии</div><h2>Сколько необходимо отменить?</h2>
 <p>Обе политики дают одинаковый результат, если вы рисуете одну ячейку. Удерживайте кнопку мыши и рисуйте пять ячеек за один раз, чтобы увидеть разницу.</p>
 <div class="agent-prompt">
-<blockquote>Добавь отмену и повтор действий. В одной версии отменяй по клетке, в другой — по штриху. Хочу сравнить результат после синей линии поверх пяти красных клеток.</blockquote>
+<blockquote>Оставь основное приложение как есть. Сделай два варианта с Undo и Redo. В A отменяй одну клетку, в B один штрих. Одним движением проведи синюю линию по пяти красным клеткам и нажми Undo в каждом варианте.</blockquote>
 </div>
-<p>Пока что в файле <code>History</code> указано лишь необходимость использования функций отмены и повторной выполнения операций. Мы решим, какую единицу изменений использовать, после того, как протестируем обе версии.</p>
-<div class="code"><div>project.yml · Первоначальные спецификации<button data-copy>Копировать</button></div><pre id="base">project: Pixel Paint
+<p>Функция редактора <code>History</code> описывает Undo и Redo. В поле YAML <code>history</code> записывают изменения самого проекта.</p>
+<div class="code"><div>project.yml · Первоначальные спецификации<button data-copy>Копировать</button></div><pre id="base">kimjang: "0.5"
+project: Pixel Paint
 desc: Draw a small icon on a 12 by 12 grid in a browser.
 features:
   - name: Drawing
@@ -126,10 +128,10 @@ features:
 <p>Только последняя ячейка в A окрашена в красный цвет. Все пять ячеек в B также окрашены в красный цвет. Теперь необходимо нарисовать еще одну ячейку сразу после действия „Отмена“. Ни одна из версий не позволяет повторно выполнить предыдущую операцию редактирования.</p></section>
 <section><div class="tag">03　/　Capture · Обновление спецификации</div><h2>Почему мы не можем протестировать функцию отмены только на готовом изображении?</h2>
 <p>Один штрих через пять клеток выглядит так же, как пять отдельных щелчков. При отмене одного штриха в первом случае восстановятся пять клеток, во втором — одна. Штрих начинается при нажатии кнопки мыши и заканчивается при отпускании.</p>
-<p>Выберите единицу отмены и посмотрите, как в спецификации связаны <strong>исходное состояние, последовательность действий и ожидаемый результат</strong>.</p>
+<p>Выберите, что отменяет одно нажатие Undo в основном приложении. Запрос, последовательность действий в спецификации и ожидаемый результат изменятся вместе.</p>
 <div class="actions"><button class="capture" data-pick="cell">A · Клетка</button><button class="capture" data-pick="stroke">B · Штрих</button><button class="clear" data-pick="">Решить позже</button></div>
 <div class="agent-prompt"><blockquote id="decision-request"></blockquote></div>
-<div class="code"><div>project.yml · История изменений<button data-copy>Копировать</button></div><pre id="updated"></pre></div>
+<div class="code"><div>project.yml · Правило отмены в основном приложении<button data-copy>Копировать</button></div><pre id="updated"></pre></div>
 <h3>Начните с той же картинки и измените последовательность элементов.</h3>
 <p>Первый тест подсчитывает красные клетки, восстановленные Undo. Следующие два сравнивают Redo сразу после Undo с Redo после нового редактирования.</p>
 <div class="checklist" id="checks" aria-live="polite"></div>
@@ -138,7 +140,7 @@ features:
 
 <section id="repair">
 <div class="tag">04　/　Lint · Test · Repair</div>
-<h2>Даже при верной спецификации в программе бывают ошибки</h2><p>Level показывает, насколько подробно описана функция. Выберите выше единицу отмены, и у History появятся правило и полный сценарий. Это Level 2. Даже если проверка kjlint прошла успешно, нужно запустить программу и проверить этот сценарий.</p>
+<h2>Даже при верной спецификации в программе бывают ошибки</h2><p>При одном и том же штрихе отмена может затронуть разное число клеток. После выбора шага в <code>History</code> появятся правило и тест. Проверьте, сколько клеток вернут прежний цвет.</p><p>Обычно основное приложение проверяют по его правилам. Здесь мы намеренно изменили поведение копии, чтобы показать ошибку и исправление.</p>
 <div class="agent-prompt"><blockquote>Сделай копию версии с другой единицей отмены и проверь её по выбранному правилу Undo. Убедись, что тест падает, исправь только копию и повтори тот же тест.</blockquote></div>
 <div class="diagnosis">
 <div class="actions"><button class="button" id="repair-run">Исправить копию и проверить</button><button class="clear" id="repair-reset">Воспроизвести ошибку</button></div>
@@ -159,7 +161,7 @@ features:
 
 <dl class="recap">
 <div><dt>Первый запрос</dt><dd>Сделай браузерный редактор иконок с сеткой 12 × 12. Хочу выбирать цвет, рисовать мышью и стирать. Добавь рисунок клубники для примера.</dd></div>
-<div><dt>Результат</dt><dd><span id="paint-now" data-a="Закрасьте пять клеток одним штрихом и нажмите Undo. Только последняя клетка вернёт исходный цвет." data-b="Закрасьте пять клеток одним штрихом и нажмите Undo. Все пять клеток вернут исходные цвета." data-later="Выбор пока открыт. Можно продолжить с этой настройкой. В спецификации остались только общие требования."></span></dd></div>
+<div><dt>Результат</dt><dd><span id="paint-now" data-a="Закрасьте пять клеток одним штрихом и нажмите Undo. Только последняя клетка вернёт исходный цвет." data-b="Закрасьте пять клеток одним штрихом и нажмите Undo. Все пять клеток вернут исходные цвета." data-later="Решение отложено. Вы можете ещё попробовать эти настройки. В основной спецификации их пока нет."></span></dd></div>
 </dl>
 <p class="takeaway">Изображение сохранит готовый значок. Записав действия и ожидаемые цвета в спецификации, вы сможете проверить, что после переработки Undo работает как прежде.</p>
 </section>

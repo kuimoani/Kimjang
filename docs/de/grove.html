@@ -29,7 +29,7 @@
 <body>
 <a href="#article" class="skip">Zum Inhalt</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/grove.html">English</option><option value="ko" lang="ko" data-page="../ko/grove.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/grove.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/grove.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/grove.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/grove.html">Español</option><option value="ru" lang="ru" data-page="../ru/grove.html">Русский</option><option value="fr" lang="fr" data-page="../fr/grove.html">Français</option><option value="de" lang="de" data-page="../de/grove.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/grove.html">English</option><option value="ko" lang="ko" data-page="../ko/grove.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/grove.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/grove.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/grove.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/grove.html">Español</option><option value="ru" lang="ru" data-page="../ru/grove.html">Русский</option><option value="fr" lang="fr" data-page="../fr/grove.html">Français</option><option value="de" lang="de" data-page="../de/grove.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -43,7 +43,7 @@
 <a href="concepts.html#context">KI und Spezifikation</a>
 <a href="concepts.html#iteration">Inkrementelle Entwicklung</a>
 <a href="concepts.html#markdown-and-yaml">Markdown und YAML</a>
-<a href="concepts.html#maturity">Reifegrad und Prüfung</a>
+<a href="concepts.html#checks">Spezifikation und Implementierung prüfen</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Alle Beispiele</a>
@@ -55,16 +55,17 @@
 <a href="grove.html" aria-current="page">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Versionen in outputs/</a>
-<a href="guides.html#compare">Zwei von der KI erstellte Ansichten vergleichen</a>
+<a href="outputs.html">Hauptversion und Varianten</a>
+<a href="guides.html#compare">Zwei Ansichten vergleichen und kombinieren</a>
 <a href="guides.html#existing">In bestehenden Projekten</a>
 <a href="guides.html#handoff">Im neuen Chat fortfahren</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Aufbau von project.yml</a>
-<a href="spec.html#maturity">Reifegrad pro Funktion</a>
+<a href="spec.html#structure">Projekt und Spezifikationsdateien</a>
+<a href="spec.html#requirements">Funktionen, Regeln und Tests</a>
 <a href="spec.html#yaml-fields">YAML-Felder</a>
 <a href="spec.html#files">Funktionen auf Dateien verteilen</a>
+<a href="spec.html#history">Änderungen dokumentieren</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -111,7 +112,8 @@
 <section><div class="tag">02　/　Evolve · Eine Version weiterverarbeiten</div>
 <h2>Sammle Edelsteine, um deine Angriffe zu verbessern.</h2>
 <p><code>Survival</code> beschreibt Bewegungen, automatische Angriffe sowie die Zeitbegrenzung. <code>Upgrades</code> hat bisher nur ein Ziel: Die Nutzung der von den Feinden weggeworfenen Gegenstände zur Verbesserung der Angriffe.</p>
-<div class="code"><div>project.yml · Anfangsspezifikation<button data-copy>Kopieren</button></div><pre id="base">project: Sprout Guard
+<div class="code"><div>project.yml · Anfangsspezifikation<button data-copy>Kopieren</button></div><pre id="base">kimjang: "0.5"
+project: Sprout Guard
 desc: Survive a swarm of shadows in a single-screen browser game.
 features:
   - name: Survival
@@ -121,7 +123,7 @@ features:
   - name: Upgrades
     desc: Collect gems dropped by defeated enemies to improve attacks.</pre></div>
 <div class="agent-prompt">
-<blockquote>Behalte die erste Version. In der neuen sollen besiegte Gegner Edelsteine fallen lassen. Sobald ich genug gesammelt habe, halte das Spiel an. Lass mich zwischen schnelleren Angriffen und mehreren Zielen wählen und setze das Spiel danach an derselben Stelle fort.</blockquote>
+<blockquote>Ergänze das Hauptspiel um Verbesserungen. Besiegte Gegner lassen Edelsteine fallen. Pausiere nach drei gesammelten Steinen und setze das Spiel fort, wenn ich zwischen schnellerem Angriff und mehreren Zielen gewählt habe.</blockquote>
 </div>
 <p>Sammeln Sie die türkisfarbenen Edelsteine ein. Beim dritten öffnet sich das Auswahlmenü. Warten Sie kurz. Bleiben Gegner und Timer stehen?</p>
 <div class="lab grove" id="enhanced">
@@ -157,77 +159,87 @@ features:
 <div class="agent-prompt">
 <blockquote>Behalte beide Verbesserungen. Ein Angriff darf denselben Gegner nie zweimal treffen. Prüfe, ob die Bewegungen von Spieler und Gegnern, die automatischen Angriffe und der Timer während der Auswahl pausieren und sofort danach weiterlaufen.</blockquote>
 </div>
-<div class="code"><div>project.yml · Die vier bisher festgelegten Funktionen<button data-copy>Kopieren</button></div><pre id="updated">project: Sprout Guard
+<div class="code"><div>project.yml · Die vier bisher festgelegten Funktionen<button data-copy>Kopieren</button></div><pre id="updated">kimjang: &quot;0.5&quot;
+project: Sprout Guard
 desc: Survive a swarm of shadows in a single-screen browser game.
 features:
   - name: Survival
     rules:
       - Let the player move while the sprout automatically attacks nearby enemies.
       - Survive for 30 seconds without losing all health.
-    cases:
+    tests:
       - name: Moving while attacking
-        given: Two enemies are nearby and the sprout has no upgrades.
-        when: The player moves right until the first automatic attack.
-        then: The sprout moves right and defeats the closer enemy.
+        input:
+          state: Two enemies are nearby and the sprout has no upgrades.
+          action: The player moves right until the first automatic attack.
+        expected: The sprout moves right and defeats the closer enemy.
       - name: Surviving the last hit
-        given: The sprout has two health points just before the time limit.
-        when: It takes one point of damage as the clock reaches 30 seconds.
-        then: The player wins with one health point.
+        input:
+          state: The sprout has two health points just before the time limit.
+          action: It takes one point of damage as the clock reaches 30 seconds.
+        expected: The player wins with one health point.
       - name: Losing the last health point
-        given: The sprout has one health point just before the time limit.
-        when: It takes one point of damage as the clock reaches 30 seconds.
-        then: The player loses.
+        input:
+          state: The sprout has one health point just before the time limit.
+          action: It takes one point of damage as the clock reaches 30 seconds.
+        expected: The player loses.
   - name: Upgrades
     desc: Collect gems dropped by defeated enemies to improve attacks.
     rules:
       - Offer a shorter attack interval or one extra target per attack when enough gems are collected.
       - Never hit the same enemy twice in one attack.
-    cases:
+    tests:
       - name: Faster attacks
-        given: The first upgrade is available.
-        when: The player chooses faster attacks.
-        then: The attack interval decreases and the target limit stays at one.
+        input:
+          state: The first upgrade is available.
+          action: The player chooses faster attacks.
+        expected: The attack interval decreases and the target limit stays at one.
       - name: Extra target
-        given: The first upgrade is available.
-        when: The player chooses an extra target.
-        then: Each attack can hit two different enemies at the original interval.
+        input:
+          state: The first upgrade is available.
+          action: The player chooses an extra target.
+        expected: Each attack can hit two different enemies at the original interval.
       - name: One enemy
-        given: The sprout can attack two targets.
-        when: An attack starts with only one enemy present.
-        then: Only one hit occurs.
+        input:
+          state: The sprout can attack two targets.
+          action: An attack starts with only one enemy present.
+        expected: Only one hit occurs.
   - name: Gems
     rules:
       - Defeated enemies drop gems.
       - Collect each gem once when the sprout approaches it.
-    cases:
+    tests:
       - name: A single pickup
-        given: The sprout has no gems and an enemy drops one gem.
-        when: The player moves into pickup range.
-        then: The gem disappears and the sprout has one gem.
+        input:
+          state: The sprout has no gems and an enemy drops one gem.
+          action: The player moves into pickup range.
+        expected: The gem disappears and the sprout has one gem.
   - name: Upgrade pause
     rules:
       - Pause the survival clock and combat while the player chooses an upgrade.
       - Resume play immediately after either choice.
-    cases:
+    tests:
       - name: Waiting for a choice
-        given: The player collects the last required gem.
-        when: Two seconds pass with movement input but no selection.
-        then: The clock, player, enemies and attacks stay frozen.
+        input:
+          state: The player collects the last required gem.
+          action: Two seconds pass with movement input but no selection.
+        expected: The clock, player, enemies and attacks stay frozen.
       - name: Resuming play
-        given: The upgrade menu is open.
-        when: The player selects either upgrade and moves right.
-        then: The clock advances and the sprout moves right on the next step.</pre></div>
+        input:
+          state: The upgrade menu is open.
+          action: The player selects either upgrade and moves right.
+        expected: The clock advances and the sprout moves right on the next step.</pre></div>
 <h3>Dauerhafte Regeln von Ergebnissen mit diesen Einstellungen trennen</h3>
 <p>Der Test sammelt im Spiel den letzten Edelstein ein und versucht zwei Sekunden lang, die Figur zu bewegen. Die ersten beiden Zeilen prüfen Pause und Fortsetzung. Die letzten beiden zählen die bei den aktuellen Angriffsintervallen besiegten Gegner.</p>
 <div class="checklist" id="checks"></div>
-<p>Ändern sich die Intervalle, berechnen Sie die erwartete Anzahl besiegter Gegner neu. Die Pausenregel und der zugehörige Testfall gelten weiterhin.</p></section>
+<p>Ändert sich das Angriffsintervall, müssen Sie die erwartete Zahl besiegter Gegner neu berechnen. Regel und Test für die Pause während der Auswahl bleiben gültig.</p></section>
 
 
 <section id="refactor">
 <div class="tag">05　/　Specification Refactoring</div>
-<h2>Teilen wir die gewachsene Spezifikation nach Funktionen auf</h2><p>Anfangs genügten wenige Zeilen. Mittlerweile enthält <code>project.yml</code> acht Regeln und neun Szenarien für vier Funktionen rund um das Überleben, das Sammeln von Edelsteinen, die Verbesserung der Angriffe und die Spielpause. Selbst für eine kleine Änderung beim Einsammeln müssen wir jedes Mal die passende Stelle in der langen Datei suchen.</p><p>Ebenso wie längeren Code können wir auch eine Spezifikation nach Funktionen auf mehrere Dateien verteilen. Diesmal ändern wir nur die Dateistruktur. Anforderungen und Spielverhalten bleiben gleich.</p>
-<div class="agent-prompt"><blockquote>Lege Überleben, Verbesserungen, Edelsteine und Pause in getrennten Dateien ab. Vergleiche die Spezifikationen und prüfe erneut die Pause bei der Auswahl.</blockquote></div>
-<p>Jede Funktion hat jetzt ihre eigene Datei. In der Hauptdatei bleiben nur der Projektname und die Beschreibung. Der Agent findet die Dateien in <code>specs/</code> automatisch. Sie müssen keine Pfade eintragen.</p>
+<h2>Teilen wir die gewachsene Spezifikation nach Funktionen auf</h2><p>Anfangs reichte eine Datei. Jetzt enthält sie 8 Regeln und 9 Tests zu Überleben, Edelsteinen, Verbesserungen und Pause. Müssen Sie selbst für eine Änderung am Einsammeln alle anderen Funktionen durchsehen, lohnt sich die Aufteilung.</p><p>Ebenso wie längeren Code können wir auch eine Spezifikation nach Funktionen auf mehrere Dateien verteilen. Diesmal ändern wir nur die Dateistruktur. Anforderungen und Spielverhalten bleiben gleich.</p>
+<div class="agent-prompt"><blockquote>Lege Überleben, Verbesserungen, Edelsteine und Pause unter features/ in getrennten Dateien ab. Behalte das Spielverhalten bei. Vergleiche beide Spezifikationen und prüfe, ob die Zeit während der Auswahl stillsteht.</blockquote></div>
+<p>Version, Projektname und Beschreibung bleiben in <code>project.yml</code>. Jede Datei in <code>features/</code> enthält eine der vier Funktionen. KI und <code>kjlint</code> folgen der Ordnerstruktur. Sie brauchen keine Pfade einzutragen.</p>
 <div class="spec-trees">
 <div class="code"><div>Vor der Aufteilung</div><pre>project.yml
 ├── Survival
@@ -235,75 +247,85 @@ features:
 ├── Gems
 └── Upgrade pause</pre></div>
 <div class="code"><div>Nach der Aufteilung</div><pre>project.yml
-specs/
+features/
 ├── survival.yml
 ├── upgrades.yml
 ├── gems.yml
 └── pause.yml</pre></div></div>
-<div class="code"><div>project.yml</div><pre data-yaml>project: Sprout Guard
-desc: Survive a swarm of shadows in a single-screen browser game.</pre></div><div class="code"><div>specs/survival.yml</div><pre data-yaml>name: Survival
+<div class="code"><div>project.yml</div><pre data-yaml>kimjang: &quot;0.5&quot;
+project: Sprout Guard
+desc: Survive a swarm of shadows in a single-screen browser game.</pre></div><div class="code"><div>features/survival.yml</div><pre data-yaml>name: Survival
 rules:
   - Let the player move while the sprout automatically attacks nearby enemies.
   - Survive for 30 seconds without losing all health.
-cases:
+tests:
   - name: Moving while attacking
-    given: Two enemies are nearby and the sprout has no upgrades.
-    when: The player moves right until the first automatic attack.
-    then: The sprout moves right and defeats the closer enemy.
+    input:
+      state: Two enemies are nearby and the sprout has no upgrades.
+      action: The player moves right until the first automatic attack.
+    expected: The sprout moves right and defeats the closer enemy.
   - name: Surviving the last hit
-    given: The sprout has two health points just before the time limit.
-    when: It takes one point of damage as the clock reaches 30 seconds.
-    then: The player wins with one health point.
+    input:
+      state: The sprout has two health points just before the time limit.
+      action: It takes one point of damage as the clock reaches 30 seconds.
+    expected: The player wins with one health point.
   - name: Losing the last health point
-    given: The sprout has one health point just before the time limit.
-    when: It takes one point of damage as the clock reaches 30 seconds.
-    then: The player loses.</pre></div>
-<div class="code"><div>specs/upgrades.yml</div><pre data-yaml>name: Upgrades
+    input:
+      state: The sprout has one health point just before the time limit.
+      action: It takes one point of damage as the clock reaches 30 seconds.
+    expected: The player loses.</pre></div>
+<div class="code"><div>features/upgrades.yml</div><pre data-yaml>name: Upgrades
 desc: Collect gems dropped by defeated enemies to improve attacks.
 rules:
   - Offer a shorter attack interval or one extra target per attack when enough gems are collected.
   - Never hit the same enemy twice in one attack.
-cases:
+tests:
   - name: Faster attacks
-    given: The first upgrade is available.
-    when: The player chooses faster attacks.
-    then: The attack interval decreases and the target limit stays at one.
+    input:
+      state: The first upgrade is available.
+      action: The player chooses faster attacks.
+    expected: The attack interval decreases and the target limit stays at one.
   - name: Extra target
-    given: The first upgrade is available.
-    when: The player chooses an extra target.
-    then: Each attack can hit two different enemies at the original interval.
+    input:
+      state: The first upgrade is available.
+      action: The player chooses an extra target.
+    expected: Each attack can hit two different enemies at the original interval.
   - name: One enemy
-    given: The sprout can attack two targets.
-    when: An attack starts with only one enemy present.
-    then: Only one hit occurs.</pre></div>
-<div class="code"><div>specs/gems.yml</div><pre data-yaml>name: Gems
+    input:
+      state: The sprout can attack two targets.
+      action: An attack starts with only one enemy present.
+    expected: Only one hit occurs.</pre></div>
+<div class="code"><div>features/gems.yml</div><pre data-yaml>name: Gems
 rules:
   - Defeated enemies drop gems.
   - Collect each gem once when the sprout approaches it.
-cases:
+tests:
   - name: A single pickup
-    given: The sprout has no gems and an enemy drops one gem.
-    when: The player moves into pickup range.
-    then: The gem disappears and the sprout has one gem.</pre></div>
-<div class="code"><div>specs/pause.yml</div><pre data-yaml>name: Upgrade pause
+    input:
+      state: The sprout has no gems and an enemy drops one gem.
+      action: The player moves into pickup range.
+    expected: The gem disappears and the sprout has one gem.</pre></div>
+<div class="code"><div>features/pause.yml</div><pre data-yaml>name: Upgrade pause
 rules:
   - Pause the survival clock and combat while the player chooses an upgrade.
   - Resume play immediately after either choice.
-cases:
+tests:
   - name: Waiting for a choice
-    given: The player collects the last required gem.
-    when: Two seconds pass with movement input but no selection.
-    then: The clock, player, enemies and attacks stay frozen.
+    input:
+      state: The player collects the last required gem.
+      action: Two seconds pass with movement input but no selection.
+    expected: The clock, player, enemies and attacks stay frozen.
   - name: Resuming play
-    given: The upgrade menu is open.
-    when: The player selects either upgrade and moves right.
-    then: The clock advances and the sprout moves right on the next step.</pre></div>
-<div class="code"><div>Vergleich der Spezifikationen · kjlint --compare</div><pre>Level 2 case    Gems           rules=2 examples+cases=1 incomplete=0
-Level 2 case    Upgrade pause  rules=2 examples+cases=2 incomplete=0
-Level 2 case    Survival       rules=2 examples+cases=3 incomplete=0
-Level 2 case    Upgrades       rules=2 examples+cases=3 incomplete=0
+    input:
+      state: The upgrade menu is open.
+      action: The player selects either upgrade and moves right.
+    expected: The clock advances and the sprout moves right on the next step.</pre></div>
+<div class="code"><div>Vergleich der Spezifikationen · kjlint --compare</div><pre>Gems  rules=2 tests=1
+Upgrade pause  rules=2 tests=2
+Survival  rules=2 tests=3
+Upgrades  rules=2 tests=3
 Spec Diff: 0 changes
-PASS (4 features)</pre></div>
+PASS (4 features, 8 rules, 9 tests)</pre></div>
 <p>Zeigt der Vergleich keine Unterschiede, sind die Anforderungen beim Aufteilen erhalten geblieben. Lassen Sie über die Schaltfläche unten im Spiel zwei Sekunden bei geöffnetem Auswahlmenü verstreichen.</p>
 <div class="diagnosis">
 <div class="actions"><button class="button" id="grove-retest">Zwei Sekunden Pause erneut prüfen</button></div>
@@ -314,22 +336,24 @@ PASS (4 features)</pre></div>
 <div class="tag">06　/　Evolve</div>
 <h2>Vergeben wir in einem neuen Chat Punkte für Edelsteine</h2>
 <p>Wenn Sie eine Verbesserung kaufen, sinkt Ihr Vorrat an Edelsteinen. Damit Sie trotzdem sehen, wie viele Sie in der Runde insgesamt gesammelt haben, zählen wir die Punkte getrennt von den verfügbaren Edelsteinen.</p>
-<div class="agent-prompt"><blockquote>Lies project.yml und die Dateien in specs/. Vergib für jeden eingesammelten Edelstein einen Punkt. Wenn ich Edelsteine für eine Verbesserung ausgebe, soll mein Punktestand gleich bleiben. Prüfe noch einmal die Voraussetzungen für Verbesserungen und das Pausenverhalten.</blockquote></div>
-<p>In der Spezifikation ändert sich nur <code>specs/gems.yml</code>. Im Spielcode ergänzen wir die Berechnung und Anzeige des Punktestands. Wie viele Edelsteine eine Verbesserung kostet und wann das Spiel pausiert, bleibt gleich.</p>
-<div class="code"><div>specs/gems.yml</div><pre id="score-spec" data-yaml>name: Gems
+<div class="agent-prompt"><blockquote>Lies project.yml und features/. Vergib für jeden eingesammelten Edelstein einen Punkt. Beim Kauf von Verbesserungen bleiben die Punkte erhalten. Prüfe erneut die Voraussetzungen für Verbesserungen und die Pausenfunktion.</blockquote></div>
+<p>In der Spezifikation ändert sich nur <code>features/gems.yml</code>. Im Spielcode ergänzen wir Berechnung und Anzeige der Punkte. Kosten der Verbesserungen und Pausenbedingungen bleiben gleich.</p>
+<div class="code"><div>features/gems.yml</div><pre id="score-spec" data-yaml>name: Gems
 rules:
   - Defeated enemies drop gems.
   - Collect each gem once when the sprout approaches it.
   - Earn one point per gem collected. Spending gems on upgrades never reduces the score.
-cases:
+tests:
   - name: A single pickup
-    given: The sprout has no gems and an enemy drops one gem.
-    when: The player moves into pickup range.
-    then: The gem disappears, the sprout has one gem and the score increases by one.
+    input:
+      state: The sprout has no gems and an enemy drops one gem.
+      action: The player moves into pickup range.
+    expected: The gem disappears, the sprout has one gem and the score increases by one.
   - name: Spending gems
-    given: The sprout has just collected enough gems for an upgrade.
-    when: The player buys either upgrade.
-    then: The gems are spent and the score stays the same.</pre></div>
+    input:
+      state: The sprout has just collected enough gems for an upgrade.
+      action: The player buys either upgrade.
+    expected: The gems are spent and the score stays the same.</pre></div>
 <p>Sammeln Sie 3 Edelsteine für 3 Punkte. Nach der Wahl einer Verbesserung haben Sie 0 Edelsteine und weiterhin 3 Punkte. Was passiert, wenn Sie den nächsten Edelstein einsammeln?</p>
 <table class="course-map score-check">
 <thead><tr><th>Wählen Sie eine Upgrades aus.</th><th>Edelsteine</th><th>Punkte</th></tr></thead>
@@ -359,7 +383,7 @@ cases:
 </section>
 </article>
 <!-- pager -->
-<div class="next"><a href="bricks.html">← Brick Breaker</a><a href="outputs.html">Versionen in outputs/ →</a></div>
+<div class="next"><a href="bricks.html">← Brick Breaker</a><a href="outputs.html">Hauptversion und Varianten →</a></div>
 <!-- /pager -->
 </div>
 </main>

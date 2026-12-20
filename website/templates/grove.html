@@ -113,18 +113,18 @@
 ├── Gems
 └── Upgrade pause</pre></div>
 <div class="code"><div>{{groveAfter}}</div><pre>project.yml
-specs/
+features/
 ├── survival.yml
 ├── upgrades.yml
 ├── gems.yml
 └── pause.yml</pre></div></div>
 <!-- split:grove -->
-<div class="code"><div>{{groveDiff}} · kjlint --compare</div><pre>Level 2 case    Gems           rules=2 examples+cases=1 incomplete=0
-Level 2 case    Upgrade pause  rules=2 examples+cases=2 incomplete=0
-Level 2 case    Survival       rules=2 examples+cases=3 incomplete=0
-Level 2 case    Upgrades       rules=2 examples+cases=3 incomplete=0
+<div class="code"><div>{{groveDiff}} · kjlint --compare</div><pre>Gems  rules=2 tests=1
+Upgrade pause  rules=2 tests=2
+Survival  rules=2 tests=3
+Upgrades  rules=2 tests=3
 Spec Diff: 0 changes
-PASS (4 features)</pre></div>
+PASS (4 features, 8 rules, 9 tests)</pre></div>
 <p>{{groveCheck}}</p>
 <div class="diagnosis">
 <div class="actions"><button class="button" id="grove-retest">{{groveRetest}}</button></div>
@@ -137,20 +137,22 @@ PASS (4 features)</pre></div>
 <p>{{groveReason}}</p>
 <div class="agent-prompt"><blockquote>{{groveScoreAsk}}</blockquote></div>
 <p>{{groveScope}}</p>
-<div class="code"><div>specs/gems.yml</div><pre id="score-spec" data-yaml>name: Gems
+<div class="code"><div>features/gems.yml</div><pre id="score-spec" data-yaml>name: Gems
 rules:
   - Defeated enemies drop gems.
   - Collect each gem once when the sprout approaches it.
   - Earn one point per gem collected. Spending gems on upgrades never reduces the score.
-cases:
+tests:
   - name: A single pickup
-    given: The sprout has no gems and an enemy drops one gem.
-    when: The player moves into pickup range.
-    then: The gem disappears, the sprout has one gem and the score increases by one.
+    input:
+      state: The sprout has no gems and an enemy drops one gem.
+      action: The player moves into pickup range.
+    expected: The gem disappears, the sprout has one gem and the score increases by one.
   - name: Spending gems
-    given: The sprout has just collected enough gems for an upgrade.
-    when: The player buys either upgrade.
-    then: The gems are spent and the score stays the same.</pre></div>
+    input:
+      state: The sprout has just collected enough gems for an upgrade.
+      action: The player buys either upgrade.
+    expected: The gems are spent and the score stays the same.</pre></div>
 <p>{{groveTry}}</p>
 <table class="course-map score-check">
 <thead><tr><th>{{grove03}}</th><th>{{groveBalance}}</th><th>{{grovePoints}}</th></tr></thead>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Pomodoro Timer · Kimjang</title>
-<meta name="description" content="怎么只改进其中一个版本，其他版本保持原样？">
+<meta name="description" content="想延长主版本的专注时间，同时让短任务用的计时器保持 25 分钟。">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -31,7 +31,7 @@
 <body>
 <a href="#article" class="skip">跳到正文</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/pomodoro.html">English</option><option value="ko" lang="ko" data-page="../ko/pomodoro.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pomodoro.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/pomodoro.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pomodoro.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pomodoro.html">Español</option><option value="ru" lang="ru" data-page="../ru/pomodoro.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pomodoro.html">Français</option><option value="de" lang="de" data-page="../de/pomodoro.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/pomodoro.html">English</option><option value="ko" lang="ko" data-page="../ko/pomodoro.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pomodoro.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/pomodoro.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pomodoro.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pomodoro.html">Español</option><option value="ru" lang="ru" data-page="../ru/pomodoro.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pomodoro.html">Français</option><option value="de" lang="de" data-page="../de/pomodoro.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -45,7 +45,7 @@
 <a href="concepts.html#context">AI 编程与规范的作用</a>
 <a href="concepts.html#iteration">增量开发与反馈</a>
 <a href="concepts.html#markdown-and-yaml">Markdown 与 YAML</a>
-<a href="concepts.html#maturity">规范成熟度与实现验证</a>
+<a href="concepts.html#checks">规范检查与实现验证</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">全部示例</a>
@@ -57,16 +57,17 @@
 <a href="grove.html">幼苗生存战</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">在 outputs/ 中管理版本</a>
-<a href="guides.html#compare">比较 AI 做的两个界面</a>
+<a href="outputs.html">主版本与对比版本</a>
+<a href="guides.html#compare">对比两个界面，选取所需部分</a>
 <a href="guides.html#existing">在现有项目中使用 Kimjang</a>
 <a href="guides.html#handoff">在新对话中继续开发</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">project.yml 的结构</a>
-<a href="spec.html#maturity">各功能的规范成熟度</a>
+<a href="spec.html#structure">项目与规范文件</a>
+<a href="spec.html#requirements">功能、规则和测试</a>
 <a href="spec.html#yaml-fields">YAML 字段说明</a>
 <a href="spec.html#files">按功能拆分文件</a>
+<a href="spec.html#history">记录变更历史</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -80,7 +81,7 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="essay focus"><div class="intro"><div class="tag">02　基础</div><h1>Pomodoro Timer</h1>
-<p>番茄钟交替安排专注和休息时间。假设你做了两种设计，后来只改了其中一种。几天后，你在新对话里想接着改另一个版本，需要向 AI 交代哪些背景？</p>
+<p>我们来做个交替提醒专注工作和短暂休息的计时器。常用的想延长到 50 分钟，又想给短任务保留原来的 25 分钟计时器。该改哪个文件？</p>
 </div>
 <section id="requirements" class="requirements">
 <div class="tag" lang="en">Requirements</div>
@@ -90,29 +91,19 @@
 </section>
 <section id="generate">
 <div class="tag">01　Generate</div>
-<h2>为同一个计时器设计两种界面</h2>
-<div class="agent-prompt"><blockquote>帮我做一个浏览器里用的番茄钟。专注时间定为 25 分钟，休息先试试 5 分钟。做两个版本，Orbit 用圆环显示剩余时间，Bar 用进度条。重置时恢复完整的专注时长。</blockquote></div>
-<p>根目录的 <code>project.yml</code> 记录两个计时器都要遵守的规则。专注时长为 25 分钟，重置后重新显示 25 分钟。</p>
-<div class="code"><div>project.yml</div><pre id="initial-root" data-yaml>project: Pomodoro Timer
-desc: Alternate focus sessions and breaks in a browser.
-features:
-  - name: Focus
-    rules:
-      - A new focus session lasts 25 minutes.
-      - Reset restores the full focus duration.
-    examples:
-      - input: Reset
-        expected: "25:00"</pre></div>
+<h2>用两种方式显示同样的 25 分钟</h2>
+<div class="agent-prompt"><blockquote>做个浏览器计时器，循环交替专注 25 分钟和休息 5 分钟。主版本 Orbit 用橙色圆环显示剩余时间。再在单独的目录里做个用绿色进度条显示的 Bar，方便比较。</blockquote></div>
+<p>主版本是 Orbit。用来对比的 Bar 放在 <code>outputs/001-bar/</code> 里。两个计时器的时长和重置行为相同。</p>
 <h3 id="timer-styles">如何显示剩余时间？</h3>
-<p>每个 Output 的 <code>project.yml</code> 除了记录共用规则，还记录该版本用到的技术、正在试用的 5 分钟休息设置和界面设计。下面是两个文件的完整内容。<a href="spec.html#styles"><code>styles</code></a> 是可选项，只有在需要指定界面设计时才用。</p>
+<p>左边是主版本的规范，右边是 Bar 的规范。起初只有 <code>styles</code> 不同。下面是两份文件的完整内容。</p>
 <div class="pomo-clock pomo-preview" id="Prototype" data-minutes="25">
 <div class="pomo-pair">
 <div class="pomo-preview-card">
-<strong>Orbit</strong>
+<strong>Orbit · 主版本</strong>
 <div class="pomo-dial"><span data-phase>专注</span><span role="timer">25:00</span></div>
 </div>
 <div class="pomo-preview-card pomo-bar">
-<strong>Bar</strong>
+<strong>Bar · 备选版本</strong>
 <div class="pomo-dial"><span data-phase>专注</span><span role="timer">25:00</span></div>
 </div>
 </div>
@@ -125,15 +116,17 @@ features:
 </div>
 <p>点击“查看 10 分钟后的效果”，两个计时器都会显示还剩 15 分钟。看看圆环和进度条的填充比例是否都是 60%。</p>
 <div class="pomo-pair pomo-specs">
-<div class="code"><div>outputs/001-orbit/project.yml</div><pre id="initial-orbit">project: Pomodoro Timer
+<div class="code"><div>project.yml</div><pre id="initial-orbit">kimjang: "0.5"
+project: Pomodoro Timer
 desc: Alternate focus sessions and breaks in a browser.
 features:
   - name: Focus
     rules:
       - A new focus session lasts 25 minutes.
       - Reset restores the full focus duration.
-    examples:
-      - input: Reset
+    tests:
+      - name: Reset after starting focus
+        input: Reset
         expected: "25:00"
   - name: Break
     rules:
@@ -141,15 +134,17 @@ features:
 stack: [HTML, CSS, JavaScript]
 styles:
   - Show time left as an orange ring.</pre></div>
-<div class="code"><div>outputs/002-bar/project.yml</div><pre id="initial-bar">project: Pomodoro Timer
+<div class="code"><div>outputs/001-bar/project.yml</div><pre id="initial-bar">kimjang: "0.5"
+project: Pomodoro Timer
 desc: Alternate focus sessions and breaks in a browser.
 features:
   - name: Focus
     rules:
       - A new focus session lasts 25 minutes.
       - Reset restores the full focus duration.
-    examples:
-      - input: Reset
+    tests:
+      - name: Reset after starting focus
+        input: Reset
         expected: "25:00"
   - name: Break
     rules:
@@ -158,64 +153,57 @@ stack: [HTML, CSS, JavaScript]
 styles:
   - Show time left as a green horizontal bar.</pre></div>
 </div>
-<p>只写 <code>styles</code> 也能通过格式校验，但无法说明计时多长时间，也没有规定重置后的行为。</p>
+<p>计时准确并不能说明哪个更容易看清。平时用 Orbit，短任务单独试试 Bar。</p>
 </section>
 <section id="evolve">
 <div class="tag">02　Capture · Evolve</div>
-<h2>先把一个版本的专注时间调长</h2>
-<div class="agent-prompt"><blockquote>我刚进入状态就到休息时间了。以后专注时间定为 50 分钟。这次只改 Orbit。</blockquote></div>
-<p>根目录的共用规格中，专注时长已改为 50 分钟，Orbit 也做了相应调整。圆环和进度条是两个版本各自的设计，所以 <code>styles</code> 仍保留在各自的 Output 中。Bar 的规格和应用里的专注时长仍是 25 分钟。</p>
-<div class="pomo-pair pomo-specs">
-<div class="code"><div>project.yml</div><pre id="updated-root">project: Pomodoro Timer
+<h2>只延长主版本的专注时间</h2>
+<div class="agent-prompt"><blockquote>进入状态需要一点时间。把专注时间改成 50 分钟，休息还是 5 分钟，检查重置后是不是也回到 50 分钟。</blockquote></div>
+<p>没指定要改哪个版本，AI 就修改主版本 Orbit。重置后的预期值也改成 50:00。Bar 的规范和应用都保持 25 分钟。</p>
+<div class="code"><div>project.yml</div><pre id="updated-orbit">kimjang: "0.5"
+project: Pomodoro Timer
 desc: Alternate focus sessions and breaks in a browser.
 features:
   - name: Focus
     rules:
       - A new focus session lasts 50 minutes.
       - Reset restores the full focus duration.
-    examples:
-      - input: Reset
-        expected: "50:00"</pre></div>
-<div class="code"><div>outputs/001-orbit/project.yml</div><pre id="updated-orbit">project: Pomodoro Timer
-desc: Alternate focus sessions and breaks in a browser.
-features:
-  - name: Focus
-    rules:
-      - A new focus session lasts 50 minutes.
-      - Reset restores the full focus duration.
-    examples:
-      - input: Reset
+    tests:
+      - name: Reset after starting focus
+        input: Reset
         expected: "50:00"
   - name: Break
     rules:
       - A break lasts 5 minutes.
 stack: [HTML, CSS, JavaScript]
 styles:
-  - Show time left as an orange ring.</pre></div>
-</div>
+  - Show time left as an orange ring.
+history:
+  - Extended focus sessions to 50 minutes.</pre></div>
 </section>
 <section id="compare">
 <div class="tag">03　Spec Diff</div>
-<h2>新对话如何了解之前的进展？</h2>
-<p>在同一个项目中开启新对话。请 AI 先检查两个版本，暂时别修改文件。</p>
-<div class="agent-prompt"><blockquote>把 Orbit 和 Bar 的规格与共同规格比较一下，也检查各自重置后显示几分钟。先别改动。</blockquote></div>
-<p>我们重置了两个计时器，并将结果与规格做了对照。看看表中两个计时器的专注时长和界面设计。</p>
+<h2>过了一段时间再打开，两个计时器的时长不同</h2>
+<p>哪一个错了？先把每个应用与各自的规范对照，再看看两份规范有何不同。</p>
+<div class="agent-prompt"><blockquote>对比主版本和 outputs/001-bar 的规范。分别重置两个计时器，告诉我它们是否符合各自的规范。不要改文件。</blockquote></div>
+<p>两个计时器的专注时长和重置结果对比表。</p>
 <table class="pomo-diff">
-<thead><tr><th>Output</th><th>Output / project.yml</th><th>Root / project.yml</th><th>重置结果</th><th>显示方式</th></tr></thead>
-<tbody><tr><th>Orbit</th><td>50:00</td><td>50:00</td><td>50:00</td><td>橙色圆环</td></tr>
-<tr><th>Bar</th><td>25:00</td><td>50:00</td><td><b>25:00</b></td><td>绿色进度条</td></tr></tbody>
+<thead><tr><th>计时器</th><th>专注时长规则</th><th>重置结果</th><th>显示方式</th></tr></thead>
+<tbody><tr><th>Orbit · 主版本</th><td>50:00</td><td>50:00</td><td>橙色圆环</td></tr>
+<tr><th>Bar · 备选版本</th><td>25:00</td><td><b>25:00</b></td><td>绿色进度条</td></tr></tbody>
 </table>
-<p>Orbit 的规格和应用都是 50 分钟，Bar 都是 25 分钟。与共同规则有差异并不意味着 Bar 有错误。</p>
+<p>两个计时器都符合各自的规范。<b>Spec Diff</b> 会指出哪里不同。该改哪一个，取决于你想做什么。</p>
 </section>
 <section id="scope" class="finish">
 <div class="tag">04　/　Evolve · 完成版</div>
-<h2>Bar 重置后从几分钟开始？</h2>
-<div class="agent-prompt"><blockquote>帮我改一下 Bar，重置后直接开始下一轮专注，不用再点一次开始。</blockquote></div>
-<p>AI 会先问你：“Bar 还是 25 分钟，当前规格是 50 分钟。重置后从几分钟开始？”选好时间后，分别重置两个计时器试试。</p>
-<div class="pomo-options"><button data-choice="25" aria-pressed="false">保留原来的 25 分钟</button><button data-choice="50" aria-pressed="false">按当前规格设为 50 分钟</button></div>
+<h2>这次只改 Bar</h2>
+<p>每次重置 Bar 后还得再点开始，挺麻烦。改成按一次就开始专注吧。选择下方的时长，就能看到对应的请求和运行结果。</p>
+<div class="pomo-options"><button data-choice="25" aria-pressed="false">Bar 保持 25 分钟</button><button data-choice="50" aria-pressed="false">Bar 也改为 50 分钟</button></div>
+<div class="agent-prompt"><blockquote id="timer-request" data-25="只改 Bar，按下重置按钮后立刻开始 25 分钟的专注。Orbit 保持不变。" data-50="把 Bar 的专注时间也延长到 50 分钟，按下重置按钮就立刻开始专注。Orbit 的重置行为保持不变。">只改 Bar，按下重置按钮后立刻开始 25 分钟的专注。Orbit 保持不变。</blockquote></div>
+<p>选好时长，在两个计时器上分别按重置。应该只有 Bar 立即开始倒计时。</p>
 <div class="pomo-pair">
 <div class="pomo-clock" id="Orbit" data-minutes="50">
-<strong>Orbit</strong>
+<strong>Orbit · 主版本</strong>
 <div class="pomo-dial"><span data-phase>专注</span><span role="timer">50:00</span></div>
 <div class="pomo-buttons">
 <button data-toggle data-start="开始" data-pause="暂停">开始</button>
@@ -224,7 +212,7 @@ styles:
 <button data-skip data-rest="休息" data-focus="专注">休息</button>
 </div>
 <div class="pomo-clock pomo-bar" id="Bar" data-minutes="25">
-<strong>Bar</strong>
+<strong>Bar · 备选版本</strong>
 <div class="pomo-dial"><span data-phase>专注</span><span role="timer">25:00</span></div>
 <div class="pomo-buttons">
 <button data-toggle data-start="开始" data-pause="暂停">开始</button>
@@ -235,33 +223,39 @@ styles:
 </div>
 
 
-<p>下面是两个 Output 当前的完整规格。在上方选择时长后，只有 Bar 的专注时长、重置规则和预期结果会改变。两个计时器的 <code>styles</code> 都保持不变。</p>
+<p>下面是两个文件当前的完整内容。留意 Bar 的重置规则、预期值和变更记录。Orbit 的文件没有改动。</p>
 <div class="pomo-pair pomo-specs">
-<div class="code"><div>outputs/001-orbit/project.yml</div><pre id="orbit-spec">project: Pomodoro Timer
+<div class="code"><div>project.yml</div><pre id="orbit-spec">kimjang: "0.5"
+project: Pomodoro Timer
 desc: Alternate focus sessions and breaks in a browser.
 features:
   - name: Focus
     rules:
       - A new focus session lasts 50 minutes.
       - Reset restores the full focus duration.
-    examples:
-      - input: Reset
+    tests:
+      - name: Reset after starting focus
+        input: Reset
         expected: "50:00"
   - name: Break
     rules:
       - A break lasts 5 minutes.
 stack: [HTML, CSS, JavaScript]
 styles:
-  - Show time left as an orange ring.</pre></div>
-<div class="code"><div>outputs/002-bar/project.yml</div><pre id="bar-spec" aria-live="polite">project: Pomodoro Timer
+  - Show time left as an orange ring.
+history:
+  - Extended focus sessions to 50 minutes.</pre></div>
+<div class="code"><div>outputs/001-bar/project.yml</div><pre id="bar-spec" aria-live="polite">kimjang: "0.5"
+project: Pomodoro Timer
 desc: Alternate focus sessions and breaks in a browser.
 features:
   - name: Focus
     rules:
       - A new focus session lasts 25 minutes.
       - Reset restores the full focus duration.
-    examples:
-      - input: Reset
+    tests:
+      - name: Reset after starting focus
+        input: Reset
         expected: "25:00"
   - name: Break
     rules:
@@ -271,10 +265,10 @@ styles:
   - Show time left as a green horizontal bar.</pre></div>
 </div>
 <dl class="recap">
-<div><dt>最初的请求</dt><dd>帮我做一个浏览器里用的番茄钟。专注时间定为 25 分钟，休息先试试 5 分钟。做两个版本，Orbit 用圆环显示剩余时间，Bar 用进度条。重置时恢复完整的专注时长。</dd></div>
-<div><dt>现在的效果</dt><dd><span id="timer-now" data-25="现在重置 Bar 就会立即从原来的 25 分钟开始倒计时。" data-50="现在重置 Bar 就会按当前规格立即从 50 分钟开始倒计时。">修改前，重置后 Orbit 显示 50 分钟，Bar 显示 25 分钟。</span> Orbit 和共同规格仍为 50 分钟。</dd></div>
+<div><dt>最初的请求</dt><dd>做个浏览器计时器，循环交替专注 25 分钟和休息 5 分钟。主版本 Orbit 用橙色圆环显示剩余时间。再在单独的目录里做个用绿色进度条显示的 Bar，方便比较。</dd></div>
+<div><dt>现在的效果</dt><dd><span id="timer-now" data-25="现在重置 Bar 就会立即从原来的 25 分钟开始倒计时。" data-50="现在重置 Bar 就会按当前规格立即从 50 分钟开始倒计时。">修改前，重置后 Orbit 显示 50 分钟，Bar 显示 25 分钟。</span> 主版本 Orbit 回到 50 分钟，等待按下开始按钮。</dd></div>
 </dl>
-<p class="takeaway">调整时长不会改变界面设计。下次继续开发时，指定要修改的 Output 即可。</p>
+<p class="takeaway">下次只说“加个结束提示音”，就会改主版本 Orbit。即使上一次改的是 Bar，默认操作对象也不会变。</p>
 </section>
 </article>
 <!-- pager -->

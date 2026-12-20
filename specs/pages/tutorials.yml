@@ -2,43 +2,49 @@ name: Tutorials
 rules:
   - Choose several familiar applications for public examples. Exclude internal experiments.
   - Show each example as an interactive sequence with its own development process.
-  - End every tutorial with a usable result that reflects the reader's choices. Compare the initial request with the outcome and explain what carries forward. Keep deferred decisions out of the shared spec.
-  - Order the course by implementation and learning difficulty. Use today's tasks for Generate and Capture, Pomodoro Timer for Evolve and comparison of local and shared requirements, Pixel Paint for a failing test and repair, Flappy Cat for Reverse Capture, Brick Breaker for Selective Merge and Sprout Guard for Specification Refactoring.
+  - End every tutorial with a usable result that reflects the reader's choices. Compare the initial request with the outcome and explain what carries forward. Keep deferred decisions out of the main spec.
+  - Order the course by implementation and learning difficulty. Use today's tasks for Generate and Capture, Pomodoro Timer for Evolve and comparison of the main and alternative specifications, Pixel Paint for a failing test and repair, Flappy Cat for Reverse Capture, Brick Breaker for Selective Merge and Sprout Guard for Specification Refactoring.
   - Phrase each gallery card as a developer question so readers can select a tutorial by their situation.
   - Start Flappy Cat by installing the Skill in an existing game project. Show the first project.yml draft before asking readers to play. Separate observations from confirmed requirements, then use the spec to build and compare new versions.
   - Combine paddle control, multiball and combos in a fourth Brick Breaker build. Let the reader resolve shared versus individual streaks and choose separately whether to capture the rule.
   - Show how the survival game outgrows one project.yml. Split it by feature, compare against the inline specification and rerun the pause test. Add scoring in a fresh session by changing only the Gems specification and the game.
   - In the survival game, let players move while attacks fire automatically. Collecting enough gems pauses combat and the survival clock until the player chooses faster attacks or more simultaneous targets.
   - Compare both upgrades with the same time window and enemy availability in the advanced tutorial.
-  - Add one learning objective per tutorial. Distinguish tutorial difficulty from the maturity of a specification. Keep each tutorial playable independently.
+  - Add one learning objective per tutorial. Keep each tutorial playable independently.
   - Start each walkthrough with a product goal, target environment and a usable first build.
   - Use the Examples page as a course map and gallery. Each card opens a dedicated page with every stage and result visible in order. Never use tabs or disclosure controls to navigate the stages.
   - Before step one in each example, give Skill installation its own Requirements section. Distinguish developing locally from trying the embedded demo.
   - Identify each specification by scope and path. Show complete files in the timer tutorial, retaining the Output's styles as its timing rules evolve. Clearly label excerpts elsewhere.
   - In Guides, identify what the reader is comparing in outputs/. Explain the situation, the decision and the expected result, and let readers try both selection methods on the same images.
   - Keep tutorial numbers and difficulty labels without app or game categories. Omit redundant page and section labels.
-cases:
+tests:
   - name: Compare timer styles
-    given: Orbit and Bar start with the same 25-minute focus session.
-    when: A reader previews the timers after 10 minutes.
-    then: Both show 15 minutes remaining. The ring and the bar each show 60 percent remaining. Show each Output's styles next to its rendering and keep visual choices out of the shared rules.
+    input:
+      state: Orbit and Bar start with the same 25-minute focus session.
+      action: A reader previews the timers after 10 minutes.
+    expected: Both show 15 minutes remaining. The ring and the bar each show 60 percent remaining. Show each timer's styles in its own complete specification.
   - name: Use the resulting task list
-    given: A reader compares the two completion orders.
-    when: They select an order, add a task, check it and remove it in the final app.
-    then: The app respects the selected order, and removing a task leaves the others intact. Deferring the choice keeps the preview usable without recording an order.
+    input:
+      state: A reader compares the two completion orders.
+      action: They select an order, add a task, check it and remove it in the final app.
+    expected: The app respects the selected order, and removing a task leaves the others intact. Deferring the choice keeps the preview usable without recording an order.
   - name: Resume an older timer in a new conversation
-    given: Both timers were created for 25 minutes. The shared requirement is now 50 minutes and only one timer has been updated.
-    when: A reader chooses which duration to use when changing the older timer's reset behavior.
-    then: Show the resulting local requirement and behavior for that timer. Leave the other version and shared requirement alone.
+    input:
+      state: Both timers were created for 25 minutes. The main timer now uses 50 minutes. The alternative still uses 25 minutes.
+      action: A reader chooses which duration to use when changing the older timer's reset behavior.
+    expected: Show the resulting local requirement and behavior for that timer. Leave the main timer and its specification unchanged.
   - name: Compare multiball streaks
-    given: Two balls break three bricks in the order one, two, one without a paddle return.
-    when: The reader compares shared and individual streaks before deciding what to capture.
-    then: Show 60 versus 40 points. Only build D changes. Keep the shared spec unchanged until the reader explicitly captures a rule.
+    input:
+      state: Two balls break three bricks in the order one, two, one without a paddle return.
+      action: The reader compares shared and individual streaks before deciding what to capture.
+    expected: Show 60 versus 40 points. Only build D changes. Keep the main spec unchanged until the reader explicitly captures a rule.
   - name: Split a working game specification
-    given: The survival game has separate requirements for survival, gems, upgrades and pausing.
-    when: The agent moves each feature to its own file.
-    then: Both CLIs report an empty comparison. Combat and the timer still freeze during a choice and resume on selection.
+    input:
+      state: The survival game has separate requirements for survival, gems, upgrades and pausing.
+      action: The agent moves each feature to its own file.
+    expected: Both CLIs report an empty comparison. Combat and the timer still freeze during a choice and resume on selection.
   - name: Keep earned points when spending gems
-    given: The player has picked up three gems in the final game.
-    when: The player takes either upgrade and collects another gem.
-    then: Spending three gems leaves three points. The next gem brings the balance to one gem and four points.
+    input:
+      state: The player has picked up three gems in the final game.
+      action: The player takes either upgrade and collects another gem.
+    expected: Spending three gems leaves three points. The next gem brings the balance to one gem and four points.

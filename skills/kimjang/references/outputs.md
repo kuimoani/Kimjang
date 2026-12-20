@@ -28,7 +28,7 @@ history:
 
 - Append short plain strings, oldest first, for completed, meaningful user-visible changes and significant fixes. No dates required. Skip first creation, internal edits, pure specification changes, rechecks, pending plans and duplicates. Never invent past events.
 - Record only what changed in this destination. Do not inherit a source's history during a branch or merge. Preserve existing history and unrelated text. Recheck for concurrent edits. Keep test results in chat.
-- History is context only. Never treat it as requirements, implementation evidence or input to maturity and [Spec Diff](specification.md#spec-diff). Validate the history format separately during [lint](specification.md#lint).
+- History is context only. Never treat it as requirements, implementation evidence or input to counts and [Spec Diff](specification.md#spec-diff). Validate the history format separately during [lint](specification.md#lint).
 
 ## Legacy projects
 

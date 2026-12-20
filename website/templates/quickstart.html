@@ -36,13 +36,42 @@
 
 <section id="generate">
 <div class="sketch-step">
-  <div><div class="tag">01　/　styles</div>
+  <div><div class="tag">01　/　Generate</div>
     <h2>{{quickstart14}}</h2>
     <p>{{quickstart15}}</p>
   </div>
   <img src="assets/notepad/generate.webp" width="600" height="400" alt="{{quickstart04}}">
 </div>
 <div class="agent-prompt"><blockquote>{{installation15}}</blockquote></div>
+<p>{{qsFirstOutputs}}</p>
+<div class="pair output-specs" id="first-files">
+  <div class="code note-tree"><div>notepad/</div><pre>├── project.yml
+└── app/
+    └── index.html</pre></div>
+  <div class="code"><div>project.yml</div><pre id="initial-spec"></pre></div>
+</div>
+<p>{{qsHeader}}</p>
+<p>{{qsFirstSpecs}}</p>
+<div class="pad-demo" id="main-first" data-theme="Paper">
+<div class="pad-head"><label for="first-note">Paper</label><button class="button" type="button" data-save>{{quickstart54}}</button></div>
+<textarea id="first-note" rows="2">{{quickstart52}}</textarea>
+<div class="pad-bar"><output></output><button class="capture" data-open>{{qsReopen}}</button></div></div>
+<p class="demo-note">{{quickstart45}}</p>
+</section>
+<section id="design"><div class="tag">02　/　styles</div><h2>{{qsStyleTitle}}</h2>
+<p>{{qsTry}}</p>
+<div class="agent-prompt"><blockquote>{{qsNightPrompt}}</blockquote></div>
+<p>{{qsSplit}}</p>
+<div class="code note-tree"><div>notepad/</div><pre>├── project.yml
+├── app/index.html
+└── <b>outputs/001-night/</b>
+    ├── project.yml
+    └── app/index.html</pre></div>
+<p>{{qsPair}}</p>
+<div class="pair output-specs" id="design-specs">
+  <div class="code"><div id="Paper-path">project.yml</div><pre id="Paper-spec"></pre></div>
+  <div class="code"><div id="Night-path">outputs/001-night/project.yml</div><pre id="Night-spec"></pre></div>
+</div>
 <p>{{quickstart16}}</p>
 <div id="designs" class="pair">
 <div class="pad-demo" data-theme="Paper">
@@ -56,7 +85,6 @@
   <div class="pad-bar"><output></output></div>
 </div>
 </div>
-<p class="demo-note">{{quickstart45}}</p>
 <p>{{qsStyleChoice}}</p>
 <div class="pad-choices" role="group" aria-label="{{qsDesignLabel}}">
 <button class="capture" type="button" data-design="Paper" aria-pressed="true">Paper</button>
@@ -65,7 +93,7 @@
 
 <section id="compare">
 <div class="sketch-step">
-  <div><div class="tag">02　/　features</div>
+  <div><div class="tag">03　/　features</div>
     <h2>{{quickstart23}}</h2>
     <p>{{quickstart24}}</p>
   </div>
@@ -92,13 +120,13 @@
 <p>{{qsCompare}}</p>
 <div class="pair output-specs">
   <div class="code"><div id="manual-path"></div><pre id="manual-spec"></pre></div>
-  <div class="code"><div>outputs/003-auto/project.yml</div><pre id="auto-spec"></pre></div>
+  <div class="code"><div>outputs/002-auto/project.yml</div><pre id="auto-spec"></pre></div>
 </div>
 </section>
 
 <section id="capture">
 <div class="sketch-step">
-  <div><div class="tag">03　/　Capture</div>
+  <div><div class="tag">04　/　Selective Merge · Capture</div>
     <h2>{{quickstart28}}</h2>
     <p>{{quickstart29}}</p>
   </div>
@@ -117,6 +145,7 @@
 </div>
 </div>
 <div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
+<p>{{qsTestWhy}}</p>
 <div class="code"><div>{{quickstart62}}</div><pre id="chosen"></pre></div>
 <div id="verify"><h3>{{qsResult}}</h3>
 <div id="checks" aria-live="polite">
@@ -127,7 +156,16 @@
   <p id="note-verdict"></p>
 </div>
 </div>
-<p>{{quickstart41}}</p>
+</section>
+<section id="continue">
+<div class="tag">05　/　Evolve</div>
+<h2>{{quickstart41}}</h2><p>{{qsContinue}}</p>
+<div class="agent-prompt"><blockquote>{{qsCount}}</blockquote></div>
+<div class="pad-demo" id="main-result" data-theme="Paper">
+<div class="pad-head"><label for="final-note">{{qsMain}}</label><button class="button" data-save>{{quickstart54}}</button><span data-auto>{{qsAuto}}</span></div>
+<textarea id="final-note" rows="2"></textarea>
+<div class="pad-bar"><output></output><button class="capture" data-open>{{qsReopen}}</button></div></div>
+<p>{{qsFinish}}</p><p>{{qsNoteLink}}</p>
 </section>
 </article>
 <!-- pager --><!-- /pager -->

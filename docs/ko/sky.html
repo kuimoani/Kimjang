@@ -30,7 +30,7 @@
 <body>
 <a href="#article" class="skip">본문으로 건너뛰기</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/sky.html">English</option><option value="ko" lang="ko" data-page="../ko/sky.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/sky.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/sky.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/sky.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/sky.html">Español</option><option value="ru" lang="ru" data-page="../ru/sky.html">Русский</option><option value="fr" lang="fr" data-page="../fr/sky.html">Français</option><option value="de" lang="de" data-page="../de/sky.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/sky.html">English</option><option value="ko" lang="ko" data-page="../ko/sky.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/sky.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/sky.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/sky.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/sky.html">Español</option><option value="ru" lang="ru" data-page="../ru/sky.html">Русский</option><option value="fr" lang="fr" data-page="../fr/sky.html">Français</option><option value="de" lang="de" data-page="../de/sky.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -44,7 +44,7 @@
 <a href="concepts.html#context">AI 코딩과 명세의 역할</a>
 <a href="concepts.html#iteration">점진적 개발과 피드백</a>
 <a href="concepts.html#markdown-and-yaml">Markdown과 YAML</a>
-<a href="concepts.html#maturity">명세 성숙도와 구현 검증</a>
+<a href="concepts.html#checks">명세 검사와 구현 검증</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">전체 예제</a>
@@ -56,16 +56,17 @@
 <a href="grove.html">새싹 서바이벌</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">outputs 폴더와 버전 관리</a>
-<a href="guides.html#compare">AI가 만든 두 화면 비교하기</a>
+<a href="outputs.html">메인과 비교용 버전</a>
+<a href="guides.html#compare">두 화면을 비교해 반영하기</a>
 <a href="guides.html#existing">기존 프로젝트에 적용하기</a>
 <a href="guides.html#handoff">새 대화에서 이어서 개발하기</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">project.yml 구조</a>
-<a href="spec.html#maturity">기능별 명세 성숙도</a>
+<a href="spec.html#structure">프로젝트와 명세 파일</a>
+<a href="spec.html#requirements">기능, 규칙, 테스트</a>
 <a href="spec.html#yaml-fields">YAML 필드별 작성 방법</a>
 <a href="spec.html#files">기능별로 파일 나누기</a>
+<a href="spec.html#history">변경 이력 남기기</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -90,14 +91,15 @@
 <section data-index="0"><div class="tag">01　/　Reverse Capture</div>
 <h2>기존 소스코드에서 첫 명세를 만들어 봅시다.</h2><p>AI에게 게임의 목적과 주요 기능을 먼저 정리해 달라고 요청합니다. 지금까지 나눈 대화를 찾아서 다시 설명할 필요는 없습니다.</p>
 <div class="agent-prompt"><blockquote>이 게임에 Kimjang을 도입하고 싶어. 기존 코드를 읽고 프로젝트 루트에 project.yml을 만들어 줘. 게임의 목적과 주요 기능만 먼저 적고, 득점과 재시작, 비행 방식은 확인한 내용을 따로 알려 줘. 게임 코드는 그대로 둬.</blockquote></div>
-<div class="code"><div>project.yml · Draft</div><pre data-yaml id="sky-draft">project: Flappy Cat
+<div class="code"><div>project.yml · Draft</div><pre data-yaml id="sky-draft">kimjang: "0.5"
+project: Flappy Cat
 desc: >
   A single-player game for short sessions in a desktop
   browser. Guide a flying cat through gaps and pass
   as many gates as possible before crashing.
 features:
-  - name: Score
-  - name: Lift</pre></div>
+  - Score
+  - Lift</pre></div>
 <p>처음 만든 <code>project.yml</code>에는 점수와 비행 기능이 있습니다. 어떤 동작을 다음 버전에서도 유지할지는 이제부터 정합니다.</p></section>
 
 <section data-index="1"><div class="tag">02　/　Capture Review</div>
@@ -111,7 +113,8 @@ features:
 <tr><td>배경은 푸른 하늘입니다.</td><td>버전마다 바꿀 수 있도록 둡니다.</td></tr>
 </tbody></table>
 <div class="agent-prompt"><blockquote>설치나 로그인 없이 바로 플레이할 수 있다는 점과 득점, 충돌, 재시작 규칙을 project.yml에 추가해 줘. 통로 3개를 지나면 3점이 되는 예시도 넣어 줘. 상승 속도와 배경색은 아직 적지 마.</blockquote></div>
-<div class="code" id="first-spec"><div>project.yml · 첫 명세<button data-copy>복사</button></div><pre id="base">project: Flappy Cat
+<div class="code" id="first-spec"><div>project.yml · 첫 명세<button data-copy>복사</button></div><pre id="base">kimjang: "0.5"
+project: Flappy Cat
 desc: &gt;
   A single-player game for short sessions in a desktop
   browser. Guide a flying cat through gaps and pass
@@ -124,18 +127,19 @@ features:
     rules:
       - Award one point for each gate cleared.
       - Reset the score to zero on retry.
-    examples:
-      - input: {gates: 3}
+    tests:
+      - name: Score three gates
+        input: {gates: 3}
         expected: 3
   - name: Lift
     desc: Click the game or press Space to lift the cat.</pre></div>
 <p>이제 원본을 플레이하면서 명세와 대조해 보세요. 화면을 클릭하거나 Space를 눌러 고양이를 띄우세요.</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat 게임 화면. 클릭하거나 Space를 누르면 날아오릅니다."></canvas><div class="controls between"><button data-part="start" class="button">시작</button><button data-part="pause" class="clear">일시 정지</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>써 보고 발견한 점</b><br>통로를 세 개 지나면 3점, 충돌 후 다시 시작하면 0점입니다. 새 버전에서도 이 두 결과는 같아야 합니다.</div></div>
-<p>이제부터 AI는 <code>project.yml</code>을 기준으로 새 버전을 만듭니다. 점수 규칙은 지키면서 아직 정하지 않은 상승 속도만 바꿔 볼 수 있습니다.</p></section>
+<p>이제 기존 게임이 메인입니다. 기존 소스 폴더는 옮기지 않아도 됩니다. 점수와 재시작은 명세대로 유지하고, 아직 정하지 않은 비행 방식은 대안을 만들어 비교하겠습니다.</p></section>
 <section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>원래 조작감과 대안을 비교합니다</h2><p>고양이가 한 번에 높이 올라가면 클릭을 덜 해도 되지만 낮은 통로에 맞추기는 어려울 수 있습니다. 원본과 같은 코스에서 두 가지 속도를 비교해 봅시다.</p><div class="agent-prompt">
 <blockquote>project.yml을 기준으로 원본은 그대로 두고 outputs/에 두 버전을 만들어 줘. 같은 코스에서 클릭 직후의 상승 속도만 A는 초당 165단위, B는 원래대로 224단위로 해 줘. 두 버전 모두 득점과 재시작 규칙을 확인해 줘.</blockquote>
 </div>
 
-<p>두 버전 모두 게임 화면의 높이를 380단위로 봅니다. 높은 통로까지 몇 번 클릭해야 하나요? 낮은 통로에서는 어느 쪽이 조절하기 편한가요? 다른 버전을 시작하면 이전 게임은 잠시 멈춥니다.</p><div class="studio pair"><div class="build surface" data-variant="0"><h4>A · 초당 165단위</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat 게임 화면. 클릭하거나 Space를 누르면 날아오릅니다."></canvas><div class="controls between"><button data-part="start" class="button">시작</button><button data-part="pause" class="clear">일시 정지</button><b data-part="score" aria-live="polite"></b></div></div><div class="build surface" data-variant="1"><h4>B · 초당 224단위</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat 게임 화면. 클릭하거나 Space를 누르면 날아오릅니다."></canvas><div class="controls between"><button data-part="start" class="button">시작</button><button data-part="pause" class="clear">일시 정지</button><b data-part="score" aria-live="polite"></b></div></div></div><div class="review"><b>써 보고 발견한 점</b><br>두 버전 모두 빠르게 떨어지다가 클릭해도 즉시 위로 올라갑니다. 이 동작을 재현하려면 숫자 하나만 정해도 될까요?</div></section><section data-index="3"><div class="tag">04　/　Capture · 명세에 반영</div><h2>클릭 직후의 속도를 규칙으로 남깁니다</h2>
+<p>두 버전 모두 게임 화면의 높이를 380단위로 봅니다. 높은 통로까지 몇 번 클릭해야 하나요? 낮은 통로에서는 어느 쪽이 조절하기 편한가요? 다른 버전을 시작하면 이전 게임은 잠시 멈춥니다.</p><div class="studio pair"><div class="build surface" data-variant="0"><h4>A · 초당 165단위</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat 게임 화면. 클릭하거나 Space를 누르면 날아오릅니다."></canvas><div class="controls between"><button data-part="start" class="button">시작</button><button data-part="pause" class="clear">일시 정지</button><b data-part="score" aria-live="polite"></b></div></div><div class="build surface" data-variant="1"><h4>B · 초당 224단위</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat 게임 화면. 클릭하거나 Space를 누르면 날아오릅니다."></canvas><div class="controls between"><button data-part="start" class="button">시작</button><button data-part="pause" class="clear">일시 정지</button><b data-part="score" aria-live="polite"></b></div></div></div><div class="review"><b>써 보고 발견한 점</b><br>두 버전 모두 빠르게 떨어지다가 클릭해도 즉시 위로 올라갑니다. 이 동작을 재현하려면 숫자 하나만 정해도 될까요?</div></section><section data-index="3"><div class="tag">04　/　Capture · 명세에 반영</div><h2>비교를 마치고 메인에 적용할 조작감을 고릅니다</h2>
 <p>고양이가 멈춰 있을 때는 속도를 224로 <strong>지정</strong>해도, 현재 속도에 224를 <strong>더해도</strong> 결과가 같습니다. 이미 위나 아래로 움직이고 있을 때 클릭하면 두 계산의 차이가 드러납니다.</p>
 <p>B에서 초당 100단위로 하강할 때 클릭해 보겠습니다. 현재 속도에 224를 더하면 <code>−100 + 224 = 124</code>입니다. 속도를 지정하면 떨어지던 속도와 관계없이 초당 224단위로 올라갑니다.</p>
 <div class="actions"><button class="capture" data-choice="0">A · 초당 165단위</button><button class="capture" data-choice="1">B · 초당 224단위</button><button class="clear" data-choice="-1">결정 보류</button></div>
@@ -161,19 +165,19 @@ features:
 <circle data-part="setMarker" r="6" fill="#157050" stroke="#fff" stroke-width="1.5"/>
 <circle data-part="addMarker" r="4.5" fill="#fff9f3" stroke="#bd4d22" stroke-width="2.5"/>
 </svg></figure></div>
-<p>선택한 조작감을 다음 버전에서도 재현하려면 클릭 전후의 속도를 함께 기록하세요. 나중에 AI가 속도를 더하는 방식으로 바꾸면 아래 하강 사례에서 오류를 발견할 수 있습니다. 결정을 보류하면 상승 속도 규칙과 사례를 추가하지 않습니다.</p>
+<p>클릭하는 순간에 속도를 바꾸는 방식과 속도를 더하는 방식은 고양이가 떨어지는 중에 차이가 납니다. 세기를 고르면 이 상황을 테스트로 남깁니다. 결정을 보류하면 상승 속도에 관한 규칙이나 테스트를 추가하지 않습니다.</p>
 <div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>복사</button></div><pre id="updated"></pre></div></section>
 <section class="finish" id="result">
 <div class="tag">05　/　완성된 버전</div>
 <h2>이번에는 명세를 기준으로 배경을 바꿔 봅시다.</h2>
-<div class="agent-prompt"><blockquote>원본은 남기고 노을 지는 배경으로 새 버전을 만들어 줘. 명세에 적은 득점과 재시작, 선택한 비행 규칙을 다시 검사해 줘.</blockquote></div>
+<div class="agent-prompt"><blockquote>메인은 보존하고 노을 배경을 입힌 대안 하나를 더 만들어 줘. 득점과 재시작 규칙을 확인하고, 비행 속도까지 정해 뒀으면 그 규칙도 확인해 줘.</blockquote></div>
 <div class="result-app cat-console" id="final-flight">
 <div class="result-bar"><strong>Flappy Cat</strong><output class="result-setting" id="result-setting" data-a="A · 초당 165단위" data-b="B · 초당 224단위" data-trial="임시 설정"></output></div>
 <canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat 게임 화면. 클릭하거나 Space를 누르면 날아오릅니다."></canvas><div class="controls between"><button data-part="start" class="button">시작</button><button data-part="pause" class="clear">일시 정지</button><b data-part="score" aria-live="polite"></b></div></div>
 
 <dl class="recap">
 <div><dt>처음 요청</dt><dd>이 게임에 Kimjang을 도입하고 싶어. 기존 코드를 읽고 프로젝트 루트에 project.yml을 만들어 줘. 게임의 목적과 주요 기능만 먼저 적고, 득점과 재시작, 비행 방식은 확인한 내용을 따로 알려 줘. 게임 코드는 그대로 둬.</dd></div>
-<div><dt>지금은</dt><dd><span id="flight-now" data-done="통로마다 높이가 달라집니다. 고양이가 아무리 빠르게 떨어지고 있어도 한 번 클릭하면 초당 {speed}단위로 올라갑니다." data-later="아직 어느 쪽을 쓸지 정하지 않았습니다. 지금 설정으로 더 써 보셔도 됩니다. 명세에는 두 버전이 함께 지킬 내용만 남아 있습니다."></span></dd></div>
+<div><dt>지금은</dt><dd><span id="flight-now" data-done="통로마다 높이가 달라집니다. 고양이가 아무리 빠르게 떨어지고 있어도 한 번 클릭하면 초당 {speed}단위로 올라갑니다." data-later="아직 결정을 보류한 상태입니다. 지금 보이는 설정은 더 써 볼 수 있지만 메인 명세에는 이 선택을 추가하지 않았습니다."></span></dd></div>
 </dl>
 <p class="takeaway">기존 게임에서 출발해 다음 버전이 지켜야 할 동작을 <code>project.yml</code>에 남겼습니다. 이제 새 대화에서도 이 명세를 기준으로 개발을 이어갈 수 있습니다. 노을 배경은 이번 버전에만 적용했습니다.</p>
 </section>

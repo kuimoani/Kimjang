@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">Zum Inhalt</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html" aria-current="page">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/installation.html">English</option><option value="ko" lang="ko" data-page="../ko/installation.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/installation.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/installation.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/installation.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/installation.html">Español</option><option value="ru" lang="ru" data-page="../ru/installation.html">Русский</option><option value="fr" lang="fr" data-page="../fr/installation.html">Français</option><option value="de" lang="de" data-page="../de/installation.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html" aria-current="page">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/installation.html">English</option><option value="ko" lang="ko" data-page="../ko/installation.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/installation.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/installation.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/installation.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/installation.html">Español</option><option value="ru" lang="ru" data-page="../ru/installation.html">Русский</option><option value="fr" lang="fr" data-page="../fr/installation.html">Français</option><option value="de" lang="de" data-page="../de/installation.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="concepts.html#context">KI und Spezifikation</a>
 <a href="concepts.html#iteration">Inkrementelle Entwicklung</a>
 <a href="concepts.html#markdown-and-yaml">Markdown und YAML</a>
-<a href="concepts.html#maturity">Reifegrad und Prüfung</a>
+<a href="concepts.html#checks">Spezifikation und Implementierung prüfen</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Alle Beispiele</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Versionen in outputs/</a>
-<a href="guides.html#compare">Zwei von der KI erstellte Ansichten vergleichen</a>
+<a href="outputs.html">Hauptversion und Varianten</a>
+<a href="guides.html#compare">Zwei Ansichten vergleichen und kombinieren</a>
 <a href="guides.html#existing">In bestehenden Projekten</a>
 <a href="guides.html#handoff">Im neuen Chat fortfahren</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Aufbau von project.yml</a>
-<a href="spec.html#maturity">Reifegrad pro Funktion</a>
+<a href="spec.html#structure">Projekt und Spezifikationsdateien</a>
+<a href="spec.html#requirements">Funktionen, Regeln und Tests</a>
 <a href="spec.html#yaml-fields">YAML-Felder</a>
 <a href="spec.html#files">Funktionen auf Dateien verteilen</a>
+<a href="spec.html#history">Änderungen dokumentieren</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -76,8 +77,8 @@
 <div id="article" class="doc-body">
 <article class="focus essay">
 <div class="intro"><h1>Kimjang Skill installieren</h1>
-<p>Der Kimjang Skill enthält Anweisungen zum Schreiben und Prüfen von Spezifikationen sowie einen Linter. Nach der Installation müssen Sie diese Anweisungen nicht in jedem Chat wiederholen. Beschreiben Sie einfach wie gewohnt die gewünschte Funktion.</p>
-<p><a href="guides.html#capture-review">Kimjang Skill v0.4.0 · Capture Review →</a> · <a href="guides.html#reverse-capture">Reverse Capture →</a></p></div>
+<p>Der Kimjang Skill erklärt der KI, wie sie die Spezifikation liest, umsetzt und das Ergebnis prüft. Zur Prüfung der Spezifikation enthält er <code>kjlint</code>.</p>
+<p><a href="guides.html#capture-review">Kimjang Skill v0.5.0 · Capture Review →</a> · <a href="guides.html#reverse-capture">Reverse Capture →</a></p></div>
 <section id="skills">
 <h2>1. Agent und Installationsort wählen</h2>
 <p>Wählen Sie für alle Projekte das Heimatverzeichnis (<code>~</code>) oder für die gemeinsame Version im Team den Projektordner (<code>./</code>). Entpacken Sie dort die ZIP-Datei für Ihren Agenten.</p>
@@ -107,11 +108,12 @@
 <div class="code"><div>Python · Im entpackten Ordner kimjang/ ausführen<button data-copy>Kopieren</button></div><pre>python -m pip install -r scripts/requirements.txt</pre></div>
 </section>
 <section><h2>3. Skill in einem neuen Chat aufrufen</h2>
-<p>Öffnen Sie im Projektordner einen neuen Chat und senden Sie die Anfrage. Testen Sie den Notizblock und prüfen Sie, ob <code>project.yml</code> im Stammverzeichnis liegt. <a href="quickstart.html#generate">Im Quickstart können Sie den Ablauf ausprobieren</a>.</p>
-<div class="agent-prompt"><blockquote>Erstelle zwei Notizblöcke für den Browser. Gib Paper gelbes, liniertes Papier und Night helle Schrift auf dunkelblauem Hintergrund. Beide sollen nur speichern, wenn ich auf Speichern klicke.</blockquote></div>
-<h3 id="project-activation">Project Activation</h3>
-<p>Wenn du Kimjang zum ersten Mal mit der Entwicklung beauftragst, ergänzt der Agent die Projektanweisungen, etwa in <code>AGENTS.md</code> oder <code>CLAUDE.md</code>, um eine Zeile. Sie erinnert ihn in neuen Chats daran, Kimjang zusammen mit anderen Skills zu verwenden.</p>
-<p>Bei einer reinen Prüfung bleiben die Dateien unverändert. Wenn du Kimjang nur einmal nutzen möchtest, sag das gleich zu Beginn. <a href="guides.html#task-report">Ergebnisse und offene Entscheidungen ansehen</a></p>
+<p>Öffnen Sie einen neuen Projektordner und stellen Sie die folgende Anfrage. Sie starten wie beim <a href="quickstart.html#generate">Notizblock im Quickstart</a>.</p>
+<div class="agent-prompt"><blockquote>Erstelle einen Notizblock für den Browser mit gelbem, liniertem Papier. Wenn ich auf Speichern klicke, soll der Text nach dem erneuten Öffnen noch da sein. Eine einzige HTML-Datei soll genügen.</blockquote></div>
+<p>Im Ordner entstehen <code>project.yml</code> und <code>app/index.html</code>. Speichern Sie eine Notiz und öffnen Sie die Datei erneut. Da Sie keine Variante angefordert haben, darf <code>outputs/</code> fehlen.</p>
+<h3 id="project-activation">Im nächsten Chat genauso weiterarbeiten</h3>
+<p>Beim ersten Entwicklungsauftrag mit Kimjang ergänzt die KI die Projektanweisungen (<code>AGENTS.md</code> oder <code>CLAUDE.md</code>) um eine Zeile zur Nutzung von Kimjang, sofern sie noch fehlt.</p>
+<p>Teamregeln und andere Skills bleiben erhalten. Bei reiner Prüfung wird nichts ergänzt. Für eine einmalige Nutzung geben Sie dies in der ersten Anfrage an.</p>
 <p>Falls der Skill fehlt, <a href="faq.html#setup">prüfen Sie den Installationsort und den Chat-Ordner</a>.</p></section>
 </article>
 <!-- pager -->

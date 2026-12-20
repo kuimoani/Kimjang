@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Guides · Kimjang</title>
-<meta name="description" content="了解如何比较不同实现、引入 Kimjang 以及切换 Agent。">
+<meta name="description" content="比较照片选择界面的两种实现，只把需要的行为合并到主应用。也会介绍如何从现有应用或新对话开始。">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -29,7 +29,7 @@
 <body>
 <a href="#article" class="skip">跳到正文</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/guides.html">English</option><option value="ko" lang="ko" data-page="../ko/guides.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/guides.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/guides.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/guides.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/guides.html">Español</option><option value="ru" lang="ru" data-page="../ru/guides.html">Русский</option><option value="fr" lang="fr" data-page="../fr/guides.html">Français</option><option value="de" lang="de" data-page="../de/guides.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/guides.html">English</option><option value="ko" lang="ko" data-page="../ko/guides.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/guides.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/guides.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/guides.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/guides.html">Español</option><option value="ru" lang="ru" data-page="../ru/guides.html">Русский</option><option value="fr" lang="fr" data-page="../fr/guides.html">Français</option><option value="de" lang="de" data-page="../de/guides.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -43,7 +43,7 @@
 <a href="concepts.html#context">AI 编程与规范的作用</a>
 <a href="concepts.html#iteration">增量开发与反馈</a>
 <a href="concepts.html#markdown-and-yaml">Markdown 与 YAML</a>
-<a href="concepts.html#maturity">规范成熟度与实现验证</a>
+<a href="concepts.html#checks">规范检查与实现验证</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">全部示例</a>
@@ -55,16 +55,17 @@
 <a href="grove.html">幼苗生存战</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">在 outputs/ 中管理版本</a>
-<a href="#compare">比较 AI 做的两个界面</a>
+<a href="outputs.html">主版本与对比版本</a>
+<a href="#compare">对比两个界面，选取所需部分</a>
 <a href="#existing">在现有项目中使用 Kimjang</a>
 <a href="#handoff">在新对话中继续开发</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">project.yml 的结构</a>
-<a href="spec.html#maturity">各功能的规范成熟度</a>
+<a href="spec.html#structure">项目与规范文件</a>
+<a href="spec.html#requirements">功能、规则和测试</a>
 <a href="spec.html#yaml-fields">YAML 字段说明</a>
 <a href="spec.html#files">按功能拆分文件</a>
+<a href="spec.html#history">记录变更历史</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -78,11 +79,11 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="focus essay">
-<div class="intro" id="compare"><h1>比较 AI 做的两个界面</h1>
-<p>我们正在给照片管理应用添加一项功能，让用户可以一次选中多张照片并分享。选照片时，应该要求用户点击照片角落的复选框吗？点击照片的任意位置就能选中，会不会更方便？</p></div>
+<div class="intro" id="compare"><h1>对比两个界面，选取所需部分</h1>
+<p>假设你想在照片管理应用里选几张照片分享。只能点小小的复选框来选不太方便，可如果点照片就选中，以后预览入口放哪儿呢？</p></div>
 <section><h2>让 AI 做两个只有选择方式不同的界面</h2>
-<p>如果连照片的大小也改了，就很难判断到底是哪项改动让操作更方便。用 <a href="installation.html#skills">Kimjang Skill</a> 做两个界面，让它们按相同的顺序显示同一组照片。</p>
-<div class="agent-prompt"><blockquote>帮我做两个能多选照片的界面。照片大小和排列顺序要一样。A 版只能点复选框来选照片，B 版点照片的任意位置都能选中。两个版本都要能再点一下取消选择。</blockquote></div>
+<p>先比一比哪种选择方式更顺手。如果连照片大小和顺序也改了，就很难判断到底是什么让操作更方便。</p>
+<div class="agent-prompt"><blockquote>保留现在的应用，另做两个照片选择界面。A 只能点复选框选中，B 点照片任意位置都能选中。再点一次取消选择。照片大小和顺序都要相同。</blockquote></div>
 <p>下面是 AI 在 <code>outputs/</code> 里做的两个界面。试着在两个界面中各选三张照片，然后只取消中间那张的选中状态，比较一下操作体验。</p>
 <div class="picker-pair">
 <fieldset class="photo-picker">
@@ -105,40 +106,40 @@
 </fieldset>
 </div>
 <p>两个界面中都只有第一张和第三张照片仍处于选中状态。用 B 版时，不用特意瞄准小小的复选框。不过，想点开照片看大图时，也会选中它。</p>
-<h3 id="capture-review">以后也想用 B 版的选择方式，该怎么做？</h3>
-<div class="agent-prompt"><blockquote>以后点照片的任意位置都能选中它。只在 B 版里试试把预览图放大。一次最多能选几张，以后再定。</blockquote></div>
+<h3 id="capture-review">哪些改动要用到主版本上？</h3>
+<div class="agent-prompt"><blockquote>主版本要像 B 一样，点照片任意位置都能选中。放大照片只在 B 里试试。最多能选多少张以后再定。</blockquote></div>
 <div class="capture-reply">
 <strong>Capture Review</strong>
-<p><strong>共用规格</strong> 点击照片的任意位置即可选中。</p>
-<p><strong>B 版的规格和应用</strong> 只在 B 版放大了预览图。</p>
+<p><strong>主版本</strong> 整张照片都可以点击选中，再点一次同一张照片就取消选择。这条规则已写入代码和规范。</p>
+<p><strong>仅在 B 中试用</strong> 放大了照片。主版本和 A 的照片大小不变。</p>
 <p><strong>待定</strong> 一次最多能选几张照片，还没决定。</p>
 </div>
 </section>
 <section id="selective-merge">
-<h2>Selective Merge</h2>
-<p>试着把 B 版的照片放大后，发现一屏能显示的照片太少了。我们把 A 版的小图和 B 版的选择方式结合起来，做一个新界面。</p>
-<div class="agent-prompt"><blockquote>把 A 的紧凑布局和 B 点照片任意位置就能选中的方式结合起来。</blockquote></div>
+<h2>Selective Merge · 如何先只确认改动范围</h2>
+<p>如果不放心一次做完上面的改动，可以先确认影响范围。即使 B 放大了照片，也可以只引入选择方式。</p>
+<div class="agent-prompt"><blockquote>只把 B 的选择方式用到主版本，会改哪些文件？照片大小不变。先别修改，只给我看计划。</blockquote></div>
 <div class="capture-reply">
-<p><strong>结果</strong> AI 保留 A 版和 B 版，在 <code>outputs/</code> 下创建 C 版，并把这两项选择一起写进 C 版的 <code>project.yml</code>。</p>
-<p><strong>验证</strong> 在 C 版里，试着点两次同一张小图的边缘。第一次应该只选中这张照片，第二次应该取消选择。</p>
+<p><strong>应用范围</strong> 主界面的可选区域和 <code>project.yml</code> 的选择规则。不会引入 B 的照片大小和变更记录。</p>
+<p><strong>验证方法</strong> 点同一张照片的边缘两次，应该只选中这张再取消选中。还要对比改动前后的照片大小。</p>
 </div>
-<h3>Merge Preview</h3>
-<div class="agent-prompt"><blockquote>现在点照片就会选中它，我还想加个预览功能。先别改文件，帮我想想怎么让这两个功能一起用。</blockquote></div>
-<p>例如，可以点击照片进行选择，用单独的按钮打开预览。这次只让 AI 提方案，所以文件不会改动。</p>
+<h3>两个行为都用同一种操作怎么办？</h3>
+<div class="agent-prompt"><blockquote>我想保留点照片选中的功能，还想加上预览。提个让两种操作互不冲突的方案。</blockquote></div>
+<p>比如，点照片进行选择，点放大按钮打开预览。只要建议时，应用和规范都不变。</p>
 </section>
 <section id="checkpoint"><h2>Capture Checkpoint</h2>
-<p>如果只说“我喜欢 B 版”，AI 就不知道你想保留的是选择方式还是照片大小。这时，AI 会向你确认哪些改动要沿用。</p>
+<p>反过来，只说“我更喜欢 B”还没说明想保留哪些差异。AI 会指出两个版本的区别，确认应用范围。</p>
 <div class="capture-reply"><p>“只保留点击照片任意位置就能选中的方式吗？以后也要继续显示大图吗？”</p></div>
 <h3 id="task-report">Task Report</h3>
-<p>较长的任务结束后，智能体会在对话中回顾你的要求和实际结果，区分已写入规格的决定和本次试验，列出验证结果，并将后续工作标为必需、建议或可选。</p>
+<p>工作结束后，AI 会在对话里汇总你的请求、实际改动和验证结果。以上面的照片选择为例，你会看到这样的反馈。</p>
 <div class="capture-reply">
-<p><strong>改动</strong> 已将点击照片任意位置即可选中的规则写入共用规格。只有 B 的缩略图放大了。</p>
-<p><strong>验证</strong> 在 B 中选中三张照片，再点一下中间那张。只有第一张和第三张仍处于选中状态。</p>
+<p><strong>改动</strong> 主版本中点击照片任意位置即可选中。只有 B 放大了照片。</p>
+<p><strong>验证</strong> 在主版本和 B 中选中 3 张照片，再点一次中间那张。两个界面都只保留了第一张和第三张的选中状态。</p>
 <p><strong>建议</strong> 找一个有很多相似照片的相册，对比 A 和 B。缩略图放大后更容易分辨照片，但一屏能显示的照片会变少。</p>
 </div>
 <h3 id="decision-review">Decision Review</h3>
 <p>需要你做出决定才能继续的步骤，智能体会提前询问。其他问题会留到最后一起提出，并说明各选项的利弊和推荐理由。只落实你已回答的部分。</p>
-<div class="capture-reply"><p>“第 1 个问题，就用点照片任意位置都能选中的方式吧。第 2 个问题说的照片大小，我想再用一阵子再定。”像这样只回答一部分问题也可以。</p></div>
+<div class="capture-reply"><p>也可以只回答一部分。“主版本要能点照片任意位置选中。照片大小等我再试试再定。”</p></div>
 </section>
 <section id="existing"><h2>在现有项目中使用 Kimjang</h2>
 <p>准备重做一款现有照片管理应用的选择界面时，哪些操作应该保留？</p>
@@ -148,24 +149,26 @@
 <p>AI 会在根目录的 <code>project.yml</code> 中列出功能。接下来检查一个在改版时容易忽略的操作。</p>
 <div class="agent-prompt"><blockquote>从未选中任何照片开始，依次点击 A、B、C，再点一次 B。还选中了哪些照片？如果已有相关规则，就对比一下。别修改文件。</blockquote></div>
 <p>假设只剩 A 和 C 被选中。这是应用当前的表现。希望以后也这样运行，就把它写进规格。如果三张都取消了选择，先确认是否有问题。</p>
-<div class="agent-prompt"><blockquote>以后也只取消再次点击的那张照片。把刚才的例子写进规格，最多选几张以后再定。</blockquote></div>
-<div class="code"><div>project.yml<button data-copy>复制</button></div><pre id="base">project: Photo Library
+<div class="agent-prompt"><blockquote>以后也只取消选中再次点击的那张照片。把刚确认过的行为作为测试写进规范。可选张数以后再定。</blockquote></div>
+<div class="code"><div>project.yml<button data-copy>复制</button></div><pre id="base">kimjang: "0.5"
+project: Photo Library
 features:
   - name: Selection
     rules:
       - Clicking a selected photo deselects only that photo.
-    examples:
-      - input: [A, B, C, B]
+    tests:
+      - name: Toggle the middle photo
+        input: [A, B, C, B]
         expected: [A, C]</pre></div>
 <p>改版后按同样的顺序点击，就能确认是否只剩 A 和 C 被选中。测试时用了三张照片，最多能选几张仍未决定。</p></section>
 <section id="handoff"><h2>在新对话中继续开发</h2>
-<p>在新对话中，把规格和<a href="outputs.html">需要修改的版本路径</a>告诉 Agent。多个版本都可能符合相同的规格，单看文件无法判断该修改哪一个。</p>
-<p>若要显示选择的数量，请尝试使用以下提示语。请将“folder”替换为您所选择的版本名称。</p>
-<div class="agent-prompt"><blockquote>读一下 project.yml，接着改 outputs/photo-grid/。在顶部显示已选照片的数量。修改前后各跑一次选图场景，比较结果。</blockquote></div>
-<p>在取消选择中间的照片之后，第一张和第三张照片应该仍然被选中，而数量则应该是 2。请检查现有的行为以及新的数量是否正确。</p></section>
+<p>昨天在 B 里调整了照片大小，今天想在日常使用的应用里显示已选张数。新开一个对话，打开主项目目录，试试下面的请求。</p>
+<div class="agent-prompt"><blockquote>在屏幕上方显示已选照片张数。保留当前选择方式，选 3 张照片，再点一次中间那张，检查结果。</blockquote></div>
+<p>没有指定目标，AI 就会读取主版本的规范和代码。昨天最后改过的 B 不会变。</p>
+<p>应该只选中第一张和第三张，界面显示 2 张。要是只想在 B 里试，在请求前加上“仅在 <code>outputs/002-b/</code> 里”即可。</p></section>
 </article>
 <!-- pager -->
-<div class="next"><a href="outputs.html">← 在 outputs/ 中管理版本</a><a href="spec.html">Specification →</a></div>
+<div class="next"><a href="outputs.html">← 主版本与对比版本</a><a href="spec.html">Specification →</a></div>
 <!-- /pager -->
 </div>
 </main>

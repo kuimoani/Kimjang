@@ -49,17 +49,19 @@ progress();
   let useLinks=location.protocol==='file:';
   let current;
   const chooser = document.getElementById('locale');
-  chooser.value = document.documentElement.lang;
-  chooser.onchange = () => {
-    const lang = chooser.value;
-    const url = new URL(chooser.selectedOptions[0].dataset.page, location.href);
-    url.search = location.search;
-    url.hash = location.hash;
-    if (useLinks && current) url.searchParams.set('agent', current);
-    try { localStorage.setItem('kimjang.lang', lang); } catch {}
-    location.assign(url);
-  };
-  window.addEventListener('pageshow', () => { chooser.value = document.documentElement.lang; });
+  if (chooser) {
+    chooser.value = document.documentElement.lang;
+    chooser.onchange = () => {
+      const lang = chooser.value;
+      const url = new URL(chooser.selectedOptions[0].dataset.page, location.href);
+      url.search = location.search;
+      url.hash = location.hash;
+      if (useLinks && current) url.searchParams.set('agent', current);
+      try { localStorage.setItem('kimjang.lang', lang); } catch {}
+      location.assign(url);
+    };
+    window.addEventListener('pageshow', () => { chooser.value = document.documentElement.lang; });
+  }
   function preference(){
     let saved;
     try{saved=localStorage.getItem(key)}

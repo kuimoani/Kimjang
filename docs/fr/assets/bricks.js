@@ -179,12 +179,13 @@ if(typeof document!=='undefined'){
       '      - '+(shared?'Share one streak across both balls. Reset it on any paddle return.':
         'Track a separate streak for each ball. Reset only the returning ball.'),
       '      - Award 10 times the hit number in the streak for each broken brick.',
-      '    examples:',
-      '      - input: {events: [hit1, hit2, hit1, paddle1, hit2]}',
+      '    tests:',
+      '      - name: Score after a paddle return',
+      '        input: {events: [hit1, hit2, hit1, paddle1, hit2]}',
       '        expected: {awards: ['+[...result.hits,result.next].join(', ')+']}'
     ];
-    el('updated').textContent=source+(keep?'\n'+rules.join('\n'):'');
-    el('decision').textContent=(shared?'Combo partagé':'Par balle')+' · '+result.total+' · '+(keep?'La spécification contient maintenant la règle de combo choisie et un exemple de score à deux balles. A, B et C restent intacts.':'Seule la version D applique ce calcul des points. La spécification commune laisse encore les combos ouverts.');
+    el('updated').textContent=keep?source.replace('  - Combo','  - name: Combo')+'\n'+rules.join('\n'):source;
+    el('decision').textContent=(shared?'Combo partagé':'Par balle')+' · '+result.total+' · '+(keep?'La version principale reprend le comportement à deux balles. La règle de combo et le test du score sont enregistrés. Les variantes restent intactes.':'L’essai se limite à D. La spécification principale ci-dessous ne contient pas encore de règle de combo.');
     el('keep').setAttribute('aria-pressed',String(keep));
     el('local').setAttribute('aria-pressed',String(!keep));
   }

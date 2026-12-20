@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Specification · Kimjang</title>
-<meta name="description" content="Learn how project.yml is structured, how feature maturity works and when to move features into specs/.">
+<meta name="description" content="Start with the two required fields in Kimjang v0.5, then add features, rules and tests and split them into files.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">Skip to content</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="../en/spec.html" selected>English</option><option value="ko" lang="ko" data-page="../ko/spec.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html">Français</option><option value="de" lang="de" data-page="../de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="../en/spec.html" selected>English</option><option value="ko" lang="ko" data-page="../ko/spec.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html">Français</option><option value="de" lang="de" data-page="../de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="concepts.html#context">AI coding and specifications</a>
 <a href="concepts.html#iteration">Incremental development and feedback</a>
 <a href="concepts.html#markdown-and-yaml">Markdown and YAML</a>
-<a href="concepts.html#maturity">Maturity and verification</a>
+<a href="concepts.html#checks">Checking the spec and testing the app</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">All examples</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Managing versions in outputs/</a>
-<a href="guides.html#compare">Compare two UI designs</a>
+<a href="outputs.html">Main app and alternatives</a>
+<a href="guides.html#compare">Compare two designs and apply your choice</a>
 <a href="guides.html#existing">Adopt Kimjang in an existing project</a>
 <a href="guides.html#handoff">Continue in a new chat</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="#structure">Structure of project.yml</a>
-<a href="#maturity">Maturity by feature</a>
+<a href="#structure">Projects and specifications</a>
+<a href="#requirements">Features, rules and tests</a>
 <a href="#yaml-fields">YAML field reference</a>
 <a href="#files">Split features into files</a>
+<a href="#history">Record change history</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -75,80 +76,238 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="focus essay">
-<div id="structure" class="intro"><h1>Structure of project.yml</h1>
-<p>People and agents maintain requirements together in <code>project.yml</code>. Let’s build a character counter for a short bio and follow one request as it turns into rules and test cases.</p>
-<p>Unless instructed otherwise, the agent writes new specifications in your conversation language and keeps the language of existing ones. YAML keys stay in English.</p></div>
-<section><h2>Do we need every field up front?</h2>
-<p>Invoke the <a href="installation.html#skills">Kimjang Skill</a> and describe the feature. If you haven’t decided how to count characters, start with just a goal in <code>desc</code>.</p>
-<div class="agent-prompt"><blockquote>Build a web app that counts characters as I type my bio.</blockquote></div>
-<div class="code"><div>project.yml<button data-copy>Copy</button></div><pre>desc: Count characters as I type my bio.</pre></div></section>
-<section id="maturity"><h2>Maturity varies by feature</h2>
-<p><strong>Specification maturity</strong> measures how precisely you’ve described a feature. You may know how to count characters but still be exploring how to warn users about a limit.</p>
-<p>A <strong>Level</strong> describes that maturity. <a href="concepts.html#maturity">The kjlint specification checker</a> evaluates each feature’s rules and cases. You can start building at any level.</p>
-<h3>Level 0 · Name the feature</h3>
-<p>A project description alone has no feature to assess. Add “Count characters” to <code>features</code> and it starts at Level 0.</p>
-<div class="code"><div>project.yml</div><pre>project: Character counter
-desc: Count characters as I type my bio.
+<div id="structure" class="intro"><h1>Projects and specifications</h1>
+<p>Describe what you want to build. AI uses the Kimjang Skill to create <code>project.yml</code> in your working folder. Here’s how to read and edit that file.</p><p>Imagine a browser tool that counts characters. Here are the files after the first build. If you already have a project, leave your source files where they are.</p><div class="code"><div>counter/</div><pre>├── project.yml
+└── app/index.html</pre></div>
+<p>New specifications use the language of your conversation. Keys such as <code>project</code> and <code>features</code> stay the same in every language.</p></div>
+<section><h2>Two lines are enough to start</h2>
+<p>You can decide how to count characters later. Start by telling AI what you want to do.</p>
+<a class="link" href="installation.html#skills">Kimjang Skill · Installation →</a>
+<div class="agent-prompt"><blockquote>Build a web app that counts characters as I write my bio.</blockquote></div>
+<div class="code"><div>project.yml<button data-copy>Copy</button></div><pre>kimjang: "0.5"
+project: Character counter</pre></div><p>These two lines form a minimal specification. <code>kimjang</code> declares the format this file uses, independent of the app release and Skill patch version. Quote it so YAML reads it as a string.</p><p>If you don’t name the project, AI gives <code>project</code> a working name based on your request. You can rename it later. Either field may come first.</p><p>The main app and each <a href="outputs.html">alternative</a> need both fields in <code>project.yml</code>. Keep the same project name across alternatives and describe differences in <code>desc</code>.</p></section>
+<section id="requirements"><h2>Add rules and tests to a feature</h2>
+<p>Start with just the names under <code>features</code>. When a detail matters, expand that one entry and write the behavior underneath.</p>
+<h3>Start with feature names</h3><div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Character counter
 features:
-  - name: Count characters</pre></div>
-<p>The first version reports 2 for “A B”. The publishing site counts the space too, so it reports 3.</p>
-<h3>Level 1 · Add a rule</h3>
-<p>“Count each space as one character.” The request is clear, so the agent adds a rule to the feature and fixes the implementation.</p>
-<div class="code"><div>Count characters in the features list</div><pre>  - name: Count characters
-    rules:
-      - Count each space as one character.</pre></div>
-<h3>Level 2 · Add a case or an example</h3>
-<p>Record the input and expected count to catch the same mistake later. Ask the agent to check that “A B” always counts as 3. It adds a case. Put <code>cases</code> and <code>rules</code> at the same indentation.</p>
-<div class="code"><div>Add to Count characters</div><pre>    cases:
-      - name: Space between two letters
-        given: The field is empty.
-        when: Type “A B”.
-        then: The count is 3.</pre></div>
-<p>A feature reaches Level 2 with rules and at least one complete case or input/output example. This case leaves line breaks and emoji undecided.</p>
-<p>The agent checks the specification with <code>kjlint</code>, then separately types “A B” in the app to verify the count is 3.</p>
-</section>
-<section><h2>Manage several features in one file</h2>
-<p>Below, counting is at Level 2. Reset has only a rule, so it’s at Level 1. The limit warning has only a name, so it’s at Level 0. Don’t declare <code>level</code> in the file.</p>
-<div class="code"><div>Complete project.yml <button data-copy>Copy</button></div><pre id="full">project: Character counter
-desc: Count characters as I type my bio.
+  - Count characters
+  - Clear input
+  - Warn at the character limit</pre></div>
+<p>You type “A B” and the counter shows 2. The site where you’ll post your bio counts spaces, so the app can’t tell you how many characters you have left.</p>
+<h3>Use rules for behavior you want to preserve</h3><p>“Count each space as one character.” AI changes <code>Count characters</code> to <code>name: Count characters</code> and adds a rule beneath it. The other features stay as they were.</p>
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Character counter
 features:
   - name: Count characters
     rules:
-      - Count each space as one character.
-    cases:
-      - name: Space between two letters
-        given: The field is empty.
-        when: Type “A B”.
-        then: The count is 3.
-  - name: Reset input
+      - Each space counts as one character.
+  - Clear input
+  - Warn at the character limit</pre></div>
+<h3>Add a regression check under tests</h3><p>Even if the algorithm changes, “A B” should still count as 3. Expand the rule into a <code>name</code> field and put the failing input and correct result directly underneath. That makes it clear which rule the test covers.</p>
+<div class="code"><div>project.yml<button data-copy>Copy</button></div><pre id="full">kimjang: "0.5"
+project: Character counter
+features:
+  - name: Count characters
     rules:
-      - Reset clears the field and sets the count to zero.
-  - name: Character limit warning</pre></div>
-<p>Use <code>cases</code> to describe what users do. For a function’s input and return value, <code>examples</code> can be simpler. You only need to record each condition once.</p>
-<div class="code"><div>The same behavior as an input/output example</div><pre>    examples:
-      - input: "A B"
-        expected: 3</pre></div>
-<p>A named case is valid. It’s complete once it includes <code>given</code>, <code>when</code> and <code>then</code>. Without its own rules, a feature stays at Level 0 even with complete cases or shared project rules.</p>
-</section>
+      - name: Each space counts as one character.
+        tests:
+          - name: Space between letters
+            desc: Match the site where the bio will appear.
+            input: "A B"
+            expected: 3
+  - Clear input
+  - Warn at the character limit</pre></div>
+<p>For features and rules, a string means the same as an object with only a <code>name</code>. Add context in <code>desc</code> and more specific conditions in nested <code>rules</code>. Add tests where they help.</p></section>
+<section id="test-scope"><h2>Does a test belong under a rule or a feature?</h2><p>Counting “A B” checks only the space rule. Clearing the text involves the input, the counter and whether you can type again immediately. Put a test that spans those behaviors under the feature.</p>
+<div class="code"><div>project.yml · Clear input</div><pre>kimjang: "0.5"
+project: Character counter
+features:
+  - name: Clear input
+    rules:
+      - name: Reset restores the initial state.
+        rules:
+          - Clear the input.
+          - Show a count of 0.
+      - Keep the cursor in the input after reset.
+    tests:
+      - name: Clear all text
+        input: Type “A B” and press Reset.
+        expected: The input is empty and focused, and the count is 0.</pre></div><p>You can also describe the situation and action in <code>input</code>. Group several inputs in an array or object. Write an observable or comparable result in <code>expected</code>.</p></section>
+<section><h2>Check both sides of a boundary</h2><p>Suppose a bio can contain up to 100 characters. Testing only that 101 characters are rejected can miss a bug that rejects 100 too.</p>
+<table class="reference-grid boundary-example">
+<thead><tr><th>Input length</th><th>Expected result</th><th>App rejecting 100 or more</th></tr></thead>
+<tbody><tr><td>101 characters</td><td>Reject</td><td class="pass">PASS · Rejected</td></tr>
+<tr><td>100 characters</td><td>Accept</td><td class="fail">FAIL · Rejected</td></tr></tbody>
+</table>
+<p>AI tests the last allowed value and the first disallowed one in the running app. Here the implementation rejecting 100 characters needs fixing. The rule is clear, so AI corrects the code and reruns the check.</p></section>
 <section id="yaml-fields"><h2>YAML field reference</h2>
-<p>When reviewing a change, look for the behavior to preserve in <code>rules</code>. Would a check in <code>cases</code> or <code>examples</code> fail if it disappeared?</p>
-<p>Use the English keys below and write descriptions and rules in your team’s language. Save as UTF-8, omit empty lists and quote strings that could parse as numbers or dates.</p>
-<dl class="lines">
-<dt>project</dt><dd>Project name. Include at least one top-level field from <code>project</code>, <code>desc</code>, <code>rules</code> and <code>features</code>.</dd>
-<dt>desc</dt><dd>Purpose or context for a project, feature, rule or case. Formulas and pseudocode are welcome. Code in the specification never runs automatically.</dd>
-<dt>features</dt><dd>List of features. Nest <code>features</code> inside a feature to group smaller features.</dd>
-<dt>name · id</dt><dd>Features and cases require a <code>name</code>. Use an <code>id</code> only when you need to track a feature through a rename or move.</dd>
-<dt>stack</dt><dd>List the technologies you plan to use. Put shared choices at the root and add a technology to a feature when only that feature needs it.</dd>
-<dt>styles</dt><dd>List visual directions for the project or one feature. This field is optional and does not affect maturity. <a href="#styles">Visual Verification →</a></dd>
-<dt>rules</dt><dd>Agreed behavior or constraints as strings. To explain a rule, separate <code>text</code> and <code>desc</code>. Write shared rules once at the project level.</dd>
-<dt>cases</dt><dd>Describe the starting conditions (given), action (when) and observable outcome (then). The format draws on <a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">Gherkin</a> scenarios.</dd>
-<dt>examples</dt><dd>Pair an input (<code>input</code>) with its expected result (<code>expected</code>). Keep actual results in the test report for that build.</dd>
-</dl>
+<p>Each field lists its type, whether it’s required and an example. Indented fields belong to an object in the array above. Nest <code>features</code> and <code>rules</code> as deeply as needed.</p>
+<ul class="field-tree">
+  <li>
+    <div><code>kimjang</code> <span class="required">Required</span> · String <small>Example <code>"0.5"</code></small></div>
+    The Kimjang Specification version for this file, written as a string.
+  </li>
+  <li>
+    <div><code>project</code> <span class="required">Required</span> · String <small>Example <code>Character counter</code></small></div>
+    The project name. Use a recognizable working name until you decide.
+  </li>
+  <li>
+    <div><code>desc</code> <span>Optional</span> · String <small>Example <code>Check the character count while writing a bio.</code></small></div>
+    Describe who uses the project and why in one sentence.
+  </li>
+  <li>
+    <div><code>stack</code> <span>Optional</span> · Array of strings <small>Example <code>[TypeScript, Lit]</code></small></div>
+    List project-wide technologies. Clarify their role if it could be ambiguous.
+  </li>
+  <li>
+    <div><code>styles</code> <span>Optional</span> · Array of strings <small>Example <code>[Use dark text on a light background.]</code></small></div>
+    Describe the overall appearance and colors. <a href="#styles">Check the design</a>
+  </li>
+  <li>
+    <div><code>rules</code> <span>Optional</span> · Array of strings or objects <small>Example <code>[Keep entered text off the server.]</code></small></div>
+    Project-wide rules. Start with a sentence. Expand it into an object for context, nested rules or tests.
+    <ul>
+      <li>
+        <div><code>name</code> <span class="required">Required in objects</span> · String <small>Example <code>Keep entered text off the server.</code></small></div>
+        Write a sentence that makes sense on its own.
+      </li>
+      <li>
+        <div><code>desc</code> <span>Optional in objects</span> · String <small>Example <code>The text may be an unpublished draft.</code></small></div>
+        Explain why this rule exists.
+      </li>
+      <li>
+        <div><code>rules</code> <span>Optional</span> · Array of strings or objects <small>Example <code>[Keep autosaved notes on this device too.]</code></small></div>
+        Detailed rules under a parent rule. Repeat the <a href="#rule-fields">same structure</a>.
+      </li>
+      <li>
+        <div><code>tests</code> <span>Optional</span> · Array of objects <small>Example <code>[{name: Save offline, input: Save without a connection, expected: Saved locally}]</code></small></div>
+        Give a specific input and result that would expose a missing rule.
+        <ul>
+          <li>
+            <div><code>name</code> <span class="required">Required</span> · String <small>Example <code>Save offline</code></small></div>
+            Name the situation you’d revisit if the check failed.
+          </li>
+          <li>
+            <div><code>desc</code> <span>Optional</span> · String <small>Example <code>Drafts must stay on the device.</code></small></div>
+            Explain why this behavior deserves its own check.
+          </li>
+          <li>
+            <div><code>input</code> <span class="required">Required</span> · Scalar, array or object <small>Example <code>Disconnect from the internet and save.</code></small></div>
+            The value to test. Group multiple values in an array or object.
+          </li>
+          <li>
+            <div><code>expected</code> <span class="required">Required</span> · Scalar, array or object <small>Example <code>The note reopens on this device.</code></small></div>
+            Give the result the rule requires for this input. Match the type you’ll compare, such as a number, string, array or object.
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li id="feature-fields">
+    <div><code>features</code> <span>Optional</span> · Array of strings or objects <small>Example <code>[Count characters, Clear input]</code></small></div>
+    List feature names as strings. Expand only entries that need a description or rules.
+    <ul>
+      <li>
+        <div><code>name</code> <span class="required">Required in objects</span> · String <small>Example <code>Count characters</code></small></div>
+        Choose a name unique among siblings.
+      </li>
+      <li>
+        <div><code>id</code> <span>Optional</span> · String <small>Example <code>character-count</code></small></div>
+        Use a stable ID only if you need to track a feature across renames or moves.
+      </li>
+      <li>
+        <div><code>desc</code> <span>Optional</span> · String <small>Example <code>See the character count as you type.</code></small></div>
+        Describe what the feature lets you do. A formula or pseudocode can explain a calculation.
+      </li>
+      <li>
+        <div><code>stack</code> <span>Optional</span> · Array of strings <small>Example <code>[Use Intl.Segmenter to identify characters.]</code></small></div>
+        List technologies specific to this feature.
+      </li>
+      <li>
+        <div><code>styles</code> <span>Optional</span> · Array of strings <small>Example <code>[Show the count at the bottom right of the input.]</code></small></div>
+        Describe visible details of this feature.
+      </li>
+      <li id="rule-fields">
+        <div><code>rules</code> <span>Optional</span> · Array of strings or objects <small>Example <code>[Each space counts as one character.]</code></small></div>
+        Rules specific to this feature. Group detailed conditions under the rule they qualify.
+        <ul>
+          <li>
+            <div><code>name</code> <span class="required">Required in objects</span> · String <small>Example <code>Each space counts as one character.</code></small></div>
+            Write a sentence that makes sense on its own.
+          </li>
+          <li>
+            <div><code>desc</code> <span>Optional in objects</span> · String <small>Example <code>The publishing site counts spaces too.</code></small></div>
+            Explain why this rule exists.
+          </li>
+          <li>
+            <div><code>rules</code> <span>Optional</span> · Array of strings or objects <small>Example <code>[Count consecutive spaces individually.]</code></small></div>
+            Detailed rules under a parent rule. Repeat the <a href="#rule-fields">same structure</a>.
+          </li>
+          <li>
+            <div><code>tests</code> <span>Optional</span> · Array of objects <small>Example <code>[{name: Count spaces, input: "A B", expected: 3}]</code></small></div>
+            Give a specific input and result that would expose a missing rule.
+            <ul>
+              <li>
+                <div><code>name</code> <span class="required">Required</span> · String <small>Example <code>Count spaces</code></small></div>
+                Name the situation you’d revisit if the check failed.
+              </li>
+              <li>
+                <div><code>desc</code> <span>Optional</span> · String <small>Example <code>Match the site where the bio will appear.</code></small></div>
+                Explain why this behavior deserves its own check.
+              </li>
+              <li>
+                <div><code>input</code> <span class="required">Required</span> · Scalar, array or object <small>Example <code>"A B"</code></small></div>
+                The value to test. Group multiple values in an array or object.
+              </li>
+              <li>
+                <div><code>expected</code> <span class="required">Required</span> · Scalar, array or object <small>Example <code>3</code></small></div>
+                Give the result the rule requires for this input. Match the type you’ll compare, such as a number, string, array or object.
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <div><code>tests</code> <span>Optional</span> · Array of objects <small>Example <code>[{name: Clear all, input: Delete all text, expected: 0}]</code></small></div>
+        Use this to check several rules of one feature together. <a href="#test-scope">Compare test placement</a>
+        <ul>
+          <li>
+            <div><code>name</code> <span class="required">Required</span> · String <small>Example <code>Clear all</code></small></div>
+            Name the situation you’d revisit if the check failed.
+          </li>
+          <li>
+            <div><code>desc</code> <span>Optional</span> · String <small>Example <code>Check for a stale count after clearing the text.</code></small></div>
+            Explain why this behavior deserves its own check.
+          </li>
+          <li>
+            <div><code>input</code> <span class="required">Required</span> · Scalar, array or object <small>Example <code>Delete all text.</code></small></div>
+            The value to test. Group multiple values in an array or object.
+          </li>
+          <li>
+            <div><code>expected</code> <span class="required">Required</span> · Scalar, array or object <small>Example <code>0</code></small></div>
+            Give the result the rule requires for this input. Match the type you’ll compare, such as a number, string, array or object.
+          </li>
+        </ul>
+      </li>
+      <li>
+        <div><code>features</code> <span>Optional</span> · Array of strings or objects <small>Example <code>[{name: Count characters per line}]</code></small></div>
+        Use this to divide a feature into smaller parts. Each entry follows the <a href="#feature-fields">same feature structure</a>.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <div><code>history</code> <span>Optional</span> · Array of strings <small>Example <code>[Fixed the counter to include spaces.]</code></small></div>
+    List important changes, oldest first. To <a href="#history">move history into a separate file</a>, put just this field in <code>history.yml</code> and remove it here.
+  </li>
+</ul>
+<p>Save as UTF-8. Write keys in English and values in your team’s language. Omit unused arrays. For <code>input</code> and <code>expected</code>, an empty array, <code>false</code>, <code>0</code> and <code>null</code> are all valid values.</p>
 </section>
 <section id="stack">
 <h2>Do I need to choose a stack up front?</h2>
 <p>If you already have a stack in mind, list it under <code>stack</code>. In this browser game, the project specifies the server and UI technologies. Only the game view needs Phaser.</p>
-<div class="code"><div>project.yml</div><pre>project: Arcade
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Arcade
 stack:
   - Deno
   - Hono
@@ -159,13 +318,14 @@ features:
     stack:
       - Phaser</pre></div>
 <p>A name is enough when the role is clear. Add a few words when the choice matters, such as where SQLite stores data. The AI asks before making a consequential assumption or choosing between incompatible technologies.</p>
-<p>Omit <code>stack</code> to let the AI choose. Put mandatory constraints in <code>rules</code>. The stack has no effect on a feature’s Level.</p>
+<p>Omit <code>stack</code> to let AI choose the technology. Put mandatory technical constraints under <code>rules</code>.</p>
 <a class="link" href="outputs.html#stack">Compare different engines for the same game →</a>
 </section>
 <section id="styles">
 <h2>Which part of a reference image should the app use?</h2>
 <p>A garden app marks watered plants with a green badge. To use just the leaf color from the logo below, say so in <code>styles</code>.</p>
-<div class="code"><div>project.yml</div><pre>project: Garden
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Garden
 styles:
   - Use a dark green outline.
 features:
@@ -185,32 +345,44 @@ features:
 <p><a href="pomodoro.html#timer-styles">Compare two styles for the same countdown in Pomodoro Timer →</a></p>
 </section>
 <section id="files"><h2>Split features into files</h2>
-<p>As the list of character-counting cases grows, the other features get harder to find. Move the entire counting feature out of the example above. Leave the other two in place.</p>
-<div class="code"><div>project.yml</div><pre>project: Character counter
-desc: Count characters as I type my bio.
+<p>As features accumulate, finding the right place to edit gets harder. If the character counter changes often, move that whole feature, including its rules and tests, to a file.</p>
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Character counter
 features:
-  - name: Reset input
-    rules:
-      - Reset clears the field and sets the count to zero.
-  - name: Character limit warning</pre></div>
-<div class="code"><div>specs/count.yml</div><pre>name: Count characters
+  - Clear input
+  - Warn at the character limit</pre></div>
+<div class="code"><div>features/count.yml</div><pre>name: Count characters
 rules:
-  - Count each space as one character.
-cases:
-  - name: Space between two letters
-    given: The field is empty.
-    when: Type “A B”.
-    then: The count is 3.</pre></div>
-<p>Each <code>.yml</code> file under <code>specs/</code> defines one feature. Discovery is automatic. Leaving the same name at the original level causes a duplicate error.</p>
-<p>Features in <code>specs/count/</code> become children of <code>specs/count.yml</code>. Each folder needs a matching parent file.</p>
+  - name: Each space counts as one character.
+    tests:
+      - name: Space between letters
+        desc: Match the site where the bio will appear.
+        input: "A B"
+        expected: 3</pre></div>
+<p>Begin <code>features/count.yml</code> with the <code>name</code> of a single feature. The version and project name come from <code>project.yml</code>. Leaving the same feature in the original list creates a duplicate.</p>
+<p>If you later create <code>features/count/</code>, its features become children of <code>features/count.yml</code>. The parent file must have the same base name as the folder.</p>
 <div class="code"><pre>project.yml
-specs/
+features/
 ├── count.yml
 └── count/
     └── spaces.yml</pre></div>
 <p>Try asking the Skill, “Move character counting to a separate file without changing behavior.” The agent compares the two specifications. Moving files alone yields <code>Spec Diff: 0 changes</code>.</p>
-<p>Child features don’t inherit parent rules automatically. Only the feature’s own content determines its maturity.</p>
-<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang specification v0.3 ↗</a>
+<p>Give a child feature its own rules. For finer details of an existing rule, add <code>rules</code> under that rule.</p><p class="note">Older projects can keep <code>specs/</code>. Use <code>features/</code> for new splits. With both folders present, <code>kjlint</code> reports an error because the source is ambiguous.</p>
+</section>
+<section id="history"><h2>Record change history</h2><p>“Count spaces” describes behavior to preserve in <code>rules</code>. “Fixed the counter to include spaces” describes completed work you may want to record in <code>history</code>.</p><p>When the list grows, move it from <code>project.yml</code> to an adjacent <code>history.yml</code>. Choose one of the two layouts below and keep the list in just one place.</p>
+<div class="pair"><div class="code"><div>project.yml · Inline history</div><pre>kimjang: "0.5"
+project: Character counter
+features:
+  - name: Count characters
+    rules:
+      - Count spaces as characters.
+history:
+  - Updated the counter to count each space.
+  - Added a remaining character count below the input.</pre></div>
+<div class="code"><div>history.yml · Separate history</div><pre>history:
+  - Updated the counter to count each space.
+  - Added a remaining character count below the input.</pre></div></div><p>Store history in one place. The separate file contains only <code>history</code>. <code>kjlint</code> validates its format and excludes it from <code>Spec Diff</code>.</p>
+<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang specification v0.5 ↗</a>
 </section>
 
 </article>

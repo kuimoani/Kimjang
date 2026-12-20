@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Si l’IA est le compilateur, où se trouve notre code source ? · Kimjang</title>
-<meta name="description" content="Kimjang est une méthode de développement incrémental avec l’IA. Consignez les exigences découvertes en pratique dans un fichier YAML et testez les versions suivantes.">
+<meta name="description" content="Kimjang propose de développer par étapes avec l’IA, de consigner dans un fichier YAML les exigences découvertes en chemin et de vérifier le comportement de l’application à chaque évolution du code.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -26,22 +26,22 @@
 <body class="home">
 <a href="#main" class="skip">Aller au contenu</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Menu principal"><a href="index.html" aria-current="page">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choisir la langue"><option value="en" lang="en" data-page="../en/index.html">English</option><option value="ko" lang="ko" data-page="../ko/index.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/index.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/index.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/index.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/index.html">Español</option><option value="ru" lang="ru" data-page="../ru/index.html">Русский</option><option value="fr" lang="fr" data-page="../fr/index.html" selected>Français</option><option value="de" lang="de" data-page="../de/index.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Menu principal"><a href="index.html" aria-current="page">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choisir la langue"><option value="en" lang="en" data-page="../en/index.html">English</option><option value="ko" lang="ko" data-page="../ko/index.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/index.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/index.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/index.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/index.html">Español</option><option value="ru" lang="ru" data-page="../ru/index.html">Русский</option><option value="fr" lang="fr" data-page="../fr/index.html" selected>Français</option><option value="de" lang="de" data-page="../de/index.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main">
 <div class="jacket"><div class="frame jacket-grid">
 <div>
 <h1>Si l’IA est le compilateur,<br>où se trouve notre<br><em>code source</em> ?</h1>
 <p>Avec Kimjang, ce sont <strong>vos prompts et la spécification YAML</strong>.</p>
-<p>Décrivez la fonctionnalité souhaitée et essayez plusieurs versions créées par l’IA. Une fois votre choix fait, l’agent consigne dans le fichier YAML les comportements à conserver et teste les versions suivantes selon les mêmes critères.</p>
+<p>Décrivez à l’IA la fonction souhaitée, puis essayez l’application. Consignez vos découvertes dans la spécification pour poursuivre le développement sur les mêmes bases dans la prochaine conversation.</p>
 </div>
 <figure><img src="../assets/harvest.svg" width="570" height="470" alt="Une jarre de kimchi remplie de chou et de radis"><figcaption><strong>Kimjang, 김장</strong> désigne la tradition coréenne de préparer et de partager le kimchi ensemble. Chacun apporte son savoir-faire, puis on laisse le temps au kimchi de fermenter.</figcaption></figure>
 </div></div>
 <section class="home-loop frame" aria-labelledby="loop-title">
-<h2 id="loop-title">De la spécification au logiciel, puis retour</h2>
-<p>Difficile de connaître tous les besoins dès le départ. Kimjang propose un <a href="concepts.html#iteration"><strong>développement incrémental avec l’IA</strong></a> qui intègre à la version suivante ce que l’usage révèle.</p>
+<h2 id="loop-title">De la première demande aux exigences pour la suite</h2>
+<p>C’est souvent à l’usage qu’on découvre ce dont on a besoin. Avec Kimjang, vous alternez réalisation et vérification avec l’IA pour préciser vos exigences au fil du développement.</p>
 <figure>
-<img src="assets/kimjang-loop.svg" width="1180" height="488" alt="Une spécification commune guide le développement (SDD) et fait référence pour les exigences (SSOT). L’IA écrit le code (AI Coding). On compare les versions (Multiple Outputs), on vérifie la spécification et le comportement du logiciel (Lint &amp; Test), puis on consigne les décisions (Capture). Les exigences se précisent à chaque cycle (Incremental Development).">
+<img src="assets/kimjang-loop.svg" width="1180" height="488" alt="Vous convenez d’une spécification avec l’IA pour créer et vérifier l’application. En cas de doute, comparez des variantes. Complétez ensuite la spécification avec les exigences découvertes à l’usage.">
 <figcaption><a href="introduction.html">Quels rôles jouent les prompts et la spécification ? →</a></figcaption>
 </figure>
 </section>

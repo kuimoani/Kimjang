@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">跳到正文</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/concepts.html">English</option><option value="ko" lang="ko" data-page="../ko/concepts.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/concepts.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/concepts.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/concepts.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/concepts.html">Español</option><option value="ru" lang="ru" data-page="../ru/concepts.html">Русский</option><option value="fr" lang="fr" data-page="../fr/concepts.html">Français</option><option value="de" lang="de" data-page="../de/concepts.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/concepts.html">English</option><option value="ko" lang="ko" data-page="../ko/concepts.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/concepts.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/concepts.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/concepts.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/concepts.html">Español</option><option value="ru" lang="ru" data-page="../ru/concepts.html">Русский</option><option value="fr" lang="fr" data-page="../fr/concepts.html">Français</option><option value="de" lang="de" data-page="../de/concepts.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="#context">AI 编程与规范的作用</a>
 <a href="#iteration">增量开发与反馈</a>
 <a href="#markdown-and-yaml">Markdown 与 YAML</a>
-<a href="#maturity">规范成熟度与实现验证</a>
+<a href="#checks">规范检查与实现验证</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">全部示例</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">幼苗生存战</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">在 outputs/ 中管理版本</a>
-<a href="guides.html#compare">比较 AI 做的两个界面</a>
+<a href="outputs.html">主版本与对比版本</a>
+<a href="guides.html#compare">对比两个界面，选取所需部分</a>
 <a href="guides.html#existing">在现有项目中使用 Kimjang</a>
 <a href="guides.html#handoff">在新对话中继续开发</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">project.yml 的结构</a>
-<a href="spec.html#maturity">各功能的规范成熟度</a>
+<a href="spec.html#structure">项目与规范文件</a>
+<a href="spec.html#requirements">功能、规则和测试</a>
 <a href="spec.html#yaml-fields">YAML 字段说明</a>
 <a href="spec.html#files">按功能拆分文件</a>
+<a href="spec.html#history">记录变更历史</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -84,8 +85,9 @@
 <p>即使采用<a target="_blank" rel="noopener noreferrer" href="https://github.com/github/spec-kit/blob/main/spec-driven.md">规范驱动开发（SDD）</a>，如果计划和功能文档不一致、最终决定只留在对话中，人和 AI 仍然很难判断该以什么为准。</p>
 <p id="source">Kimjang 按功能将约定的行为记录在 <code>project.yml</code> 中。这份 YAML 规范是需求的<a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Single_source_of_truth">唯一事实来源（SSOT）</a>。</p>
 <figure><img src="assets/requirements.svg" width="800" height="270" alt="将对话和设计文档中确定的需求写入 project.yml。A 和 B 都要通过相同的测试。"></figure>
+<a class="link" href="outputs.html">主版本与对比版本 →</a>
 <h3>代码是消耗品</h3>
-<p>把行为和验收条件写进规范，即使重写全部代码也能运行相同的测试。<a href="outputs.html">把多个实现分别放在 <code>outputs/</code> 下</a>，就可以从任意一个版本继续开发。</p>
+<p>把确认过的行为和验证标准写进规范后，就可以替换实现。这样能分清哪些只是当前代码碰巧如此，哪些是重写后也必须保留的行为。</p>
 </div></section>
 
 <section class="unit" id="iteration" data-toc="增量开发与反馈">
@@ -96,15 +98,17 @@
 <blockquote>实现本身也是发现需求的手段。</blockquote>
 <p>因此 Kimjang 采用<a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Iterative_and_incremental_development">增量开发</a>。先把想要的功能做出来，试用后再按需改进。初版够用就可以停下来。</p>
 <figure><img src="assets/cycle.svg" width="680" height="336" alt="用 Generate 生成多个版本，试用并测试。用 Evolve 改进其中一个版本，用 Capture 记录要保留的行为。"></figure>
-<h3 id="workflow">只改这个版本，还是让以后的版本都遵守这条规则？</h3>
+<h3 id="workflow">什么时候更新规范？</h3>
 <table><thead><tr><th scope="col">操作</th><th scope="col">改进聊天输入框</th></tr></thead><tbody>
-<tr><td>Generate</td><td>比较两个版本。A 按 Enter 发送，B 按 Enter 换行。</td></tr>
-<tr><td>Evolve</td><td>为了与 B 对比，请 AI 单独创建一个只放大发送按钮的 B.1 版本。</td></tr>
-<tr><td>Capture</td><td>如果只决定保留换行行为，就只记录这条规则。放大发送按钮仍然只是 B.1 的设计。</td></tr>
+<tr><td>Generate</td><td>先做一个按 Enter 发送消息的聊天窗口。</td></tr>
+<tr><td>Output</td><td>另做一个按 Enter 换行的版本，比较两种输入方式。</td></tr>
+<tr><td>Selective Merge</td><td>主版本只引入备选版本的换行方式，发送按钮大小不变。</td></tr>
+<tr><td>Capture</td><td>决定用 Enter 换行后，把输入规则和预期结果写进主版本的规范。</td></tr>
+<tr><td>Evolve</td><td>把主版本的聊天输入框改成多行，方便换行。</td></tr>
 </tbody></table>
-<p id="decisions">使用 <a href="installation.html#skills">Kimjang Skill</a> 时，AI 会先用临时默认值做出可体验的版本，不把这些值写入规格。等你试用后，只有在仍不清楚哪些重要行为需要保留到后续版本时，AI 才会询问。</p>
-<blockquote class="talk"><p><strong>你</strong> B.1 用起来更舒服。</p><p><strong>AI</strong> 以后也要保留按 Enter 换行和加大的发送按钮吗？</p><p><strong>你</strong> Enter 就用来换行，只有点击发送按钮才能发送。按钮大小以后再定。</p></blockquote>
-<p>如果你已经明确知道自己想要什么，那么代理会直接记录下来。</p>
+<p id="decisions">只说“第二个好用”，还不清楚是换行方便，还是新界面的大号发送按钮好用。如果不同选择会改变行为，AI 就会问清楚。</p>
+<blockquote class="talk"><p><b>用户</b> 第二个更好用。</p><p><b>AI</b> 要把 Enter 换行和大号发送按钮都用到主版本上吗？</p><p><b>用户</b> 只加换行。消息只能点发送按钮发出去，按钮大小保持不变。</p></blockquote>
+<p>AI 会修改主版本聊天框的输入行为，检查是否符合规范。请求足够明确时，就不用再问了。</p>
 </div></section>
 
 <section class="unit" id="markdown-and-yaml" data-toc="Markdown 与 YAML">
@@ -113,52 +117,50 @@
 <div class="prose">
 <p>“使 Enter 键能插入换行符”这个说明已经足够清晰了。但是，面对如此多的功能，代理程序和工具要如何找到每个功能的规则以及测试条件呢？</p>
 <div class="pair samples">
-<div class="code"><div>Markdown</div><pre>## Compose a message
+<div class="code"><div>Markdown</div><pre>## 编写消息
 
-Enter starts a new line.
-Only the Send button sends a message.
+按 Enter 换行。
+只能用发送按钮发送消息。
 
-Type “Hi” and press Enter.
+输入“你好”后按 Enter
 
-- The field has two lines.
-- No messages are sent.</pre></div>
-<div class="code"><div>YAML · project.yml<button data-copy>复制</button></div><pre>features:
-  - name: Compose a message
+- 输入框变为两行。
+- 发送 0 条消息。</pre></div>
+<div class="code"><div>YAML · project.yml<button data-copy>复制</button></div><pre>kimjang: "0.5"
+project: 即时通讯
+features:
+  - name: 编写消息
     rules:
-      - Enter starts a new line.
-      - Only the Send button sends a message.
-    examples:
-      - input:
-          text: Hi
-          key: Enter
-        expected:
-          lines: 2
-          sent: 0</pre></div>
+      - 按 Enter 换行。
+      - 只能用发送按钮发送。
+    tests:
+      - name: 输入时换行
+        input: 输入“你好”后按 Enter。
+        expected: 变为两行，发送 0 条。</pre></div>
 </div>
-<p>人可以根据 Markdown 的标题和上下文区分规则与示例。Kimjang 用 YAML 的 <code>rules</code> 和 <code>examples</code> 字段区分两者。即使改写或调整顺序，AI 和工具仍能按字段名查找。</p>
+<p>读 Markdown 时，要从段落里找出确认过的行为。用 YAML，可以直接在 <code>rules</code> 里找行为，在 <code>tests</code> 里找验证条件。把功能移到另一个文件时，规则和测试也会一起移过去。</p>
 <a class="link" href="spec.html#yaml-fields">请参阅 YAML 字段参考 →</a>
 </div></section>
 
-<section class="unit" id="maturity" data-toc="规范成熟度与实现验证">
-<div class="locator"><span>04</span> 规范成熟度与实现验证</div>
-<h2>规范写得清楚，就能保证实现正确吗？</h2>
+<section class="unit" id="checks" data-toc="规范检查与实现验证">
+<div class="locator"><span>04</span> 规范检查与实现验证</div>
+<h2>规范检查通过，应用就能正常工作吗？</h2>
 <div class="prose">
-<p>聊天框的换行方式已经确定，通知的发送时机还在讨论。<strong>规范成熟度</strong>反映每个功能定义得有多具体。</p>
-<p>Kimjang Skill包含<a href="tools.html#lint"><code>kjlint</code></a>。它负责检查YAML结构，并根据规则、案例和示例来判定其成熟度，将其分为三个等级之一。</p>
-<table><thead><tr><th scope="col">Level</th><th scope="col">判定标准</th><th scope="col">编写消息</th></tr></thead><tbody>
-<tr><td>Level 0</td><td>目前还没有任何规则。</td><td>在聊天框中输入一条消息。</td></tr>
-<tr><td>Level 1</td><td>已有规则，缺少完整场景或输入输出示例。</td><td>按 Enter 换行，只有点击发送按钮才能发送消息。</td></tr>
-<tr><td>Level 2</td><td>有规则和至少一个完整场景或输入输出示例。</td><td>输入“Hi”，然后按 Enter 键。此时会出现一条新行，但没有任何消息被发送出去。</td></tr>
+<p>刚开始做聊天应用时，很难定下所有快捷键的行为。先做个输入框试用一下，再决定下次实现也要保留哪些行为。</p>
+<p>AI 修改规范后，要检查两件事。文件能否正确读取，实际的聊天应用能否按约定运行。</p>
+<table><thead><tr><th scope="col">检查项</th><th scope="col">检查方法</th><th scope="col">能确认什么</th></tr></thead><tbody>
+<tr><td>规范结构</td><td>用 kjlint 检查 YAML</td><td>必填字段是否齐全，各个值的位置是否正确</td></tr>
+<tr><td>实现的实际行为</td><td>输入消息并按 Enter</td><td>是否换行且不发送消息</td></tr>
 </tbody></table>
-<p><strong>任何阶段都可以开始实现。</strong> 即使是 Level 0，只要结构正确就能通过默认检查。需要时再为<a href="kjlint.html">单个功能设定目标</a>。</p>
-<h3 id="verification">测试每个版本的运作情况</h3>
-<p>在两个聊天框中分别输入“Hi”，按 Enter，检查是否按规则换行。</p>
+<p>规则和测试的数量有助于估计检查范围。已经写清楚的内容，不必为了凑数再写一遍。</p>
+<h3 id="verification">要确认规则是否得到落实，还得实际运行</h3>
+<p>决定用 Enter 换行后，可以对两种实现做同一个测试。在输入框里写“你好”，再按一次 Enter。下面比较的是应用新规则前两个界面的表现。</p>
 <table><thead><tr><th scope="col">预期的行为</th><th scope="col">A · Enter 发送</th><th scope="col">B · Enter 换行</th></tr></thead><tbody>
 <tr><td>光标移动到第二行。</td><td><b class="fail">FAIL</b> · 输入框为空</td><td><b class="pass">PASS</b> · 第二行</td></tr>
 <tr><td>没有发送任何消息。</td><td><b class="fail">FAIL</b> · 发送 1 条</td><td><b class="pass">PASS</b> · 发送 0 条</td></tr>
 </tbody></table>
-<p>在实施过程中，该代理会修复规则违反的情况，并重新运行测试。而当只需要进行验证时，它会保持代码和规格说明不变。对于那些无法运行的检查项，它会标记为“<code>NOT TESTED</code>”，并解释原因。</p>
-<p>新对话里的 AI 也会读取同一份规范。你不必每次都重新解释 Enter 键的行为。</p>
+<p>主版本采用这条规则后，既要看是否换了行，也要看消息有没有发出去。保留作对比的旧版本不动。即便规范相同，不同实现的测试结果也可能不同。</p>
+<p>亲手用过之后，你看重的行为可能会变。把今后要保留的行为写进规范就好。对现在的应用满意了，随时可以停下来。</p>
 </div></section>
 </article>
 <!-- pager -->

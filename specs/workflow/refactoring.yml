@@ -5,14 +5,16 @@ rules:
   - Preview the scope of structural edits. Use a temporary baseline of the complete current specification. Keep apps and unselected specifications untouched.
   - Preserve names, ids, descriptions, conditions, exceptions and evidence when splitting files. Require an empty resolved diff for layout-only work. Review any necessary path rewrites separately and confirm that they preserve reference targets.
   - For rewrites, consolidation or regrouping, account for each original requirement and its scope. Retain uncertain distinctions. Treat disputed outcomes as separate Capture decisions.
-  - Check the proposed specification with kjlint, --compare and --advice. Review meaning and per-feature maturity separately. Do not apply unverified or unintended changes.
-  - Report affected features, rules, cases, examples, maturity changes and remaining questions. Keep review notes outside YAML.
-cases:
+  - Check the proposed specification with kjlint, --compare and --advice. Review meaning and per-feature counts separately. Do not apply unverified or unintended changes.
+  - Report affected features, rules, tests, count changes and remaining questions. Keep review notes outside YAML.
+tests:
   - name: Reorganize a long specification
-    given: A feature has rules and cases in project.yml.
-    when: The user asks to move it into features/ without changing its meaning.
-    then: The resolved comparison is empty. The same feature has the same maturity.
+    input:
+      state: A feature has rules and tests in project.yml.
+      action: The user asks to move it into features/ without changing its meaning.
+    expected: The resolved comparison is empty. The same feature has the same counts.
   - name: Similar wording can describe separate events
-    given: Starting and restarting have separate rules. Two examples also disagree about the same input.
-    when: The user requests a cleanup.
-    then: Preserve both events and show the conflicting outcomes for a decision. Do not select a new requirement.
+    input:
+      state: Starting and restarting have separate rules. Two examples also disagree about the same input.
+      action: The user requests a cleanup.
+    expected: Preserve both events and show the conflicting outcomes for a decision. Do not select a new requirement.

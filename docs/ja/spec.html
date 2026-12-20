@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Specification · Kimjang</title>
-<meta name="description" content="project.yml の構造と項目、機能ごとの仕様の成熟度、specs/ への分割方法を説明します。">
+<meta name="description" content="Kimjang v0.5 の2つの必須フィールドから、機能・ルール・テストの書き方、ファイルの分け方までを紹介します。">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">本文に移動</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/spec.html">English</option><option value="ko" lang="ko" data-page="../ko/spec.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html">Français</option><option value="de" lang="de" data-page="../de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/spec.html">English</option><option value="ko" lang="ko" data-page="../ko/spec.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html">Français</option><option value="de" lang="de" data-page="../de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="concepts.html#context">AI コーディングと仕様の役割</a>
 <a href="concepts.html#iteration">段階的な開発とフィードバック</a>
 <a href="concepts.html#markdown-and-yaml">Markdown と YAML</a>
-<a href="concepts.html#maturity">仕様の成熟度と実装の検証</a>
+<a href="concepts.html#checks">仕様のチェックと実装の検証</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">すべての例</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">新芽のサバイバル</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">outputs/ でのバージョン管理</a>
-<a href="guides.html#compare">AI が作った2つの画面を比べる</a>
+<a href="outputs.html">メイン版と比較用のバージョン</a>
+<a href="guides.html#compare">2つの画面を比べて取り入れる</a>
 <a href="guides.html#existing">既存のプロジェクトに導入する</a>
 <a href="guides.html#handoff">新しいチャットで作業を続ける</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="#structure">project.yml の構成</a>
-<a href="#maturity">機能ごとの仕様の成熟度</a>
+<a href="#structure">プロジェクトと仕様ファイル</a>
+<a href="#requirements">機能、ルール、テスト</a>
 <a href="#yaml-fields">YAML フィールド一覧</a>
 <a href="#files">機能ごとにファイルを分ける</a>
+<a href="#history">変更履歴を残す</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -75,80 +76,238 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="focus essay">
-<div id="structure" class="intro"><h1>project.yml の構成</h1>
-<p>人々やエージェントは、要件をまとめて<code>project.yml</code>に記録しています。ここでは、短いプロフィール用のキャラクターカウンターを作成し、ある要求がルールやテストケースへと進化する過程を見てみましょう。</p>
-<p>指定がなければ、新しい仕様は会話の言語で書き、既存の仕様は元の言語を維持します。YAML のキーは英語です。</p></div>
-<section><h2>すべてのフィールドを事前に記載する必要がありますか？</h2>
-<p><a href="installation.html#skills">Kimjang Skill</a>を呼び出し、その機能について説明してください。文字数の計算方法をまだ決めていない場合は、<code>desc</code>に単純に目標を記述してください。</p>
-<div class="agent-prompt"><blockquote>私が私のバイオを入力するときに文字を数えるWebアプリを作成します。</blockquote></div>
-<div class="code"><div>project.yml<button data-copy>コピー</button></div><pre>desc: Count characters as I type my bio.</pre></div></section>
-<section id="maturity"><h2>成熟度は、機能によって異なります。</h2>
-<p><strong>仕様の成熟度</strong>とは、機能をどれだけ正確に記述しているかを示すものです。文字数を数えることはできるかもしれませんが、ユーザーに制限について警告する方法については、まだ検討中かもしれません。</p>
-<p><strong>レベル</strong>とは、その成熟度を表します。<a href="concepts.html#maturity">kjlintスペックチェッカー</a>は、各機能のルールやケースを評価します。どのレベルからでも構築を始めることができます。</p>
-<h3>Level 0 · 機能に名前を付ける</h3>
-<p>プロジェクトの説明だけでは評価する機能がありません。<code>features</code> に Count characters を追加すると Level 0 になります。</p>
-<div class="code"><div>project.yml</div><pre>project: Character counter
-desc: Count characters as I type my bio.
+<div id="structure" class="intro"><h1>プロジェクトと仕様ファイル</h1>
+<p>最初から自分で仕様を書く必要はありません。作りたいソフトウェアを説明すると、Kimjang Skill を使う AI が作業フォルダーに <code>project.yml</code> を作ります。ここでは、そのファイルを読み、編集する方法を見ていきます。</p><p>ブラウザで使える文字数カウンターを作るとします。以下は最初の実装が終わった時点のファイル構成です。すでに開発中のプロジェクトでソースファイルを移動する必要はありません。</p><div class="code"><div>counter/</div><pre>├── project.yml
+└── app/index.html</pre></div>
+<p>新しい仕様は会話で使った言語で書きます。<code>project</code> や <code>features</code> などのフィールド名はどの言語でも共通です。</p></div>
+<section><h2>最初は2行で十分です</h2>
+<p>文字の数え方がまだ決まっていなくてもかまいません。思いついた機能から AI に話してみましょう。</p>
+<a class="link" href="installation.html#skills">Kimjang Skill · Installation →</a>
+<div class="agent-prompt"><blockquote>プロフィールを書きながら文字数を確認できる Web アプリを作って。</blockquote></div>
+<div class="code"><div>project.yml<button data-copy>コピー</button></div><pre>kimjang: "0.5"
+project: 文字数カウンター</pre></div><p>上の2行が最小の仕様です。<code>kimjang</code> は、このファイルを読むときの仕様バージョンです。アプリのリリース番号や Skill のパッチバージョンとは別です。数値として読まれないよう引用符で囲みます。</p><p>プロジェクト名を伝えなければ、AI が依頼に合う仮の名前を <code>project</code> に書きます。後から変更できます。2つのフィールドはどちらが先でもかまいません。</p><p>メイン版と各<a href="outputs.html">比較用のバージョン</a>の <code>project.yml</code> に、どちらのフィールドも書きます。同じプロジェクトの別案なら、名前は変えず、違いを <code>desc</code> で説明できます。</p></section>
+<section id="requirements"><h2>機能ごとにルールとテストを加えます</h2>
+<p>最初は <code>features</code> に機能名だけを書きます。大切な挙動が決まったら、その項目だけ展開し、下に書き足します。</p>
+<h3>機能名だけで始める</h3><div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: 文字数カウンター
 features:
-  - name: Count characters</pre></div>
-<p>最初の版で「A B」と入力すると2文字と表示されます。投稿先では空白も数えるので3文字です。</p>
-<h3>Level 1 · ルールを追加する</h3>
-<p>「各スペースを1文字としてカウントする」という要求は明確です。したがって、エージェントはこの機能にルールを追加し、実装も修正します。</p>
-<div class="code"><div>フィーチャーリスト内の文字数を数えてください。</div><pre>  - name: Count characters
-    rules:
-      - Count each space as one character.</pre></div>
-<h3>Level 2 · シナリオや入出力例を追加する</h3>
-<p>同じ不具合を再発させないため、「A B」が常に3文字になるか確認するよう AI に依頼します。AI は <code>cases</code> を <code>rules</code> と同じ深さに置きます。</p>
-<div class="code"><div>文字数を計測するように</div><pre>    cases:
-      - name: Space between two letters
-        given: The field is empty.
-        when: Type “A B”.
-        then: The count is 3.</pre></div>
-<p>ルールと、完全なシナリオまたは入出力例が1つ以上あれば Level 2 です。改行や絵文字の数え方はまだ未定です。</p>
-<p>AI は <code>kjlint</code> で構造を検査し、実際に「A B」と入力して3文字になるかも確かめます。</p>
-</section>
-<section><h2>1つのファイルで、複数の機能を管理することができます。</h2>
-<p>文字数の計算は Level 2、ルールだけのリセットは Level 1、名前だけの上限通知は Level 0 です。<code>level</code> はファイルに書きません。</p>
-<div class="code"><div>project.yml の全体 <button data-copy>コピー</button></div><pre id="full">project: Character counter
-desc: Count characters as I type my bio.
+  - 文字数の計算
+  - 入力のリセット
+  - 文字数制限の通知</pre></div>
+<p>実際に「A B」と入力すると、2文字と表示されました。プロフィールを載せるサイトでは空白も1文字と数えるので、これでは残りの文字数が正しくわかりません。</p>
+<h3>今後も守る挙動は rules に書きます</h3><p>「空白も1文字と数えて」と頼むと、AI は <code>文字数の計算</code> を <code>name: 文字数の計算</code> に書き換え、その下にルールを加えます。ほかの機能はそのままです。</p>
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: 文字数カウンター
 features:
-  - name: Count characters
+  - name: 文字数の計算
     rules:
-      - Count each space as one character.
-    cases:
-      - name: Space between two letters
-        given: The field is empty.
-        when: Type “A B”.
-        then: The count is 3.
-  - name: Reset input
+      - 空白も1文字と数える。
+  - 入力のリセット
+  - 文字数制限の通知</pre></div>
+<h3>再発を防ぎたい問題は tests に残します</h3><p>数え方を変えても「A B」は3文字のままです。対象のルールを <code>name</code> で展開し、問題が起きた入力と正しい結果を直下に残すと、どのルールを検証するのかが明確になります。</p>
+<div class="code"><div>project.yml<button data-copy>コピー</button></div><pre id="full">kimjang: "0.5"
+project: 文字数カウンター
+features:
+  - name: 文字数の計算
     rules:
-      - Reset clears the field and sets the count to zero.
-  - name: Character limit warning</pre></div>
-<p>ユーザーが行う操作を記述するには、<code>cases</code>を使用します。関数の入力値や返り値については、<code>examples</code>を使う方が簡潔です。各条件を一度だけ記録すれば十分です。</p>
-<div class="code"><div>入力/出力の例と同じ動作です。</div><pre>    examples:
-      - input: "A B"
-        expected: 3</pre></div>
-<p>名前だけでも有効ですが、<code>given</code>、<code>when</code>、<code>then</code> が揃って初めて完全なシナリオになります。機能自体にルールがなければ Level 0 です。</p>
-</section>
+      - name: 空白も1文字と数える。
+        tests:
+          - name: 2文字の間の空白
+            desc: プロフィールの掲載先と数え方をそろえる。
+            input: "A B"
+            expected: 3
+  - 入力のリセット
+  - 文字数制限の通知</pre></div>
+<p>機能とルールは、文字列で書いても <code>name</code> だけのオブジェクトで書いても同じ意味です。補足は <code>desc</code> に、より細かな条件は該当ルールの <code>rules</code> に書きます。テストは必要な箇所だけに加えます。</p></section>
+<section id="test-scope"><h2>テストはルールと機能のどちらに置きますか？</h2><p>「A B」の文字数を調べるテストは、空白のルールだけを確認します。一方、全文を消したら入力欄と文字数がリセットされ、すぐ入力を再開できるかを確認するには、複数の挙動を見ます。この場合は機能の下にテストを置きます。</p>
+<div class="code"><div>project.yml · 入力のリセット</div><pre>kimjang: "0.5"
+project: 文字数カウンター
+features:
+  - name: 入力のリセット
+    rules:
+      - name: リセットボタンで入力前の状態に戻す。
+        rules:
+          - 入力欄を空にする。
+          - 文字数を0と表示する。
+      - リセット後も入力欄にカーソルを置く。
+    tests:
+      - name: 全文の消去
+        input: 「A B」と入力し、リセットボタンを押す。
+        expected: 入力欄は空で、文字数は0、カーソルは入力欄にある。</pre></div><p>このように <code>input</code> には状況や操作を文章で書けます。複数の入力値は配列やオブジェクトにまとめます。<code>expected</code> には実際に観察したり比較したりできる結果を書きます。</p></section>
+<section><h2>ルールの境界で確かめる2つの値</h2><p>プロフィールを100文字まで投稿できるとします。101文字で拒否されるかだけを見ると、100文字から拒否する不具合を見逃すかもしれません。</p>
+<table class="reference-grid boundary-example">
+<thead><tr><th>入力文字数</th><th>期待結果</th><th>100文字から拒否する実装</th></tr></thead>
+<tbody><tr><td>101文字</td><td>投稿を拒否</td><td class="pass">PASS · 投稿を拒否</td></tr>
+<tr><td>100文字</td><td>投稿を許可</td><td class="fail">FAIL · 投稿を拒否</td></tr></tbody>
+</table>
+<p>AI は許可される最大値と、最初に拒否される値を実際のアプリに入力します。上の結果では、100文字で拒否した実装に修正が必要です。仕様は明確なので、ルールを変えずに実装を直し、再確認します。</p></section>
 <section id="yaml-fields"><h2>YAML フィールド一覧</h2>
-<p>変更内容を確認する際は、<code>rules</code>内で保持される動作が失われないかを確認してください。もし<code>cases</code>や<code>examples</code>内のチェックがなくなったら、どのように動作するでしょうか？</p>
-<p>以下の英語のキーを使用して、チームの言語で説明やルールを記述してください。ファイルの保存形式はUTF-8にしてください。空のリストは省略し、数字や日付として解釈される可能性のある文字列は引用符で囲んでください。</p>
-<dl class="lines">
-<dt>project</dt><dd>プロジェクト名です。<code>project</code>、<code>desc</code>、<code>rules</code>、<code>features</code>から、少なくとも1つのトップレベルフィールドを含める必要があります。</dd>
-<dt>desc</dt><dd>プロジェクトや機能、ルール、ケースの目的や背景を明確にしてください。公式や疑似コードも歓迎します。仕様書に記載されているコードは、自動的に実行されることはありません。</dd>
-<dt>features</dt><dd>機能の一覧。より小さな機能をまとめるために、<code>features</code>要素内にグループ化します。</dd>
-<dt>name · id</dt><dd>フィーチャーやケースには、<code>name</code>が必要です。<code>id</code>を使用するのは、フィーチャーを名前で管理する必要がある場合のみです。</dd>
-<dt>stack</dt><dd>使用する技術をリストにします。プロジェクト全体で使う技術はルートに一度だけ書き、特定の機能に必要な技術は該当する Feature に追加します。</dd>
-<dt>styles</dt><dd>プロジェクト全体や個別の機能の見た目を列挙します。任意の項目で、成熟度には影響しません。 <a href="#styles">Visual Verification →</a></dd>
-<dt>rules</dt><dd>一致した振る舞いや制約は、文字列として記述します。ルールを説明する場合は、<code>text</code>と<code>desc</code>を区別してください。共有されるルールは、プロジェクトレベルで一度だけ記述します。</dd>
-<dt>cases</dt><dd>与えられた初期状態、行動、そして観察可能な結果について説明してください。この形式は、<a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">ガーキン</a>シナリオを参考にしています。</dd>
-<dt>examples</dt><dd><code>input</code>と、その期待される結果を<code>expected</code>として対応させてください。そのビルドにおける実際の結果は、テストレポートに記録してください。</dd>
-</dl>
+<p>各フィールドの横に、必須かどうか、値の形式と例を示します。字下げしたフィールドは、直上の配列に入るオブジェクトの項目です。<code>features</code> と <code>rules</code> は必要なだけ入れ子にできます。</p>
+<ul class="field-tree">
+  <li>
+    <div><code>kimjang</code> <span class="required">必須</span> · 文字列 <small>例 <code>"0.5"</code></small></div>
+    ファイルに適用する Kimjang Specification のバージョンです。文字列で書きます。
+  </li>
+  <li>
+    <div><code>project</code> <span class="required">必須</span> · 文字列 <small>例 <code>文字数カウンター</code></small></div>
+    プロジェクト名です。未定ならわかりやすい仮の名前を付けます。
+  </li>
+  <li>
+    <div><code>desc</code> <span>任意</span> · 文字列 <small>例 <code>プロフィールを書きながら文字数を確認します。</code></small></div>
+    誰が何のために使うかを一文で書きます。
+  </li>
+  <li>
+    <div><code>stack</code> <span>任意</span> · 文字列の配列 <small>例 <code>[TypeScript, Lit]</code></small></div>
+    プロジェクト全体で使う技術を書きます。用途がわかりにくければ、使う箇所も書き添えます。
+  </li>
+  <li>
+    <div><code>styles</code> <span>任意</span> · 文字列の配列 <small>例 <code>[明るい背景に濃い色の文字を使う。]</code></small></div>
+    画面全体の形や色を指定します。<a href="#styles">画面の確認方法</a>
+  </li>
+  <li>
+    <div><code>rules</code> <span>任意</span> · 文字列またはオブジェクトの配列 <small>例 <code>[入力した文章をサーバーに送らない。]</code></small></div>
+    プロジェクト全体のルールです。短い文から始め、説明、下位ルール、テストが必要ならオブジェクトに展開します。
+    <ul>
+      <li>
+        <div><code>name</code> <span class="required">オブジェクトなら必須</span> · 文字列 <small>例 <code>入力した文章をサーバーに送らない。</code></small></div>
+        このルールだけで必要な動作がわかるよう、一文で書きます。
+      </li>
+      <li>
+        <div><code>desc</code> <span>オブジェクトなら任意</span> · 文字列 <small>例 <code>公開前の原稿も入力できます。</code></small></div>
+        このルールを決めた理由を書きます。
+      </li>
+      <li>
+        <div><code>rules</code> <span>任意</span> · 文字列またはオブジェクトの配列 <small>例 <code>[自動保存でも端末内だけに保存する。]</code></small></div>
+        上位ルールに属する詳細なルールです。<a href="#rule-fields">同じ構造</a>を繰り返します。
+      </li>
+      <li>
+        <div><code>tests</code> <span>任意</span> · オブジェクトの配列 <small>例 <code>[{name: オフラインで保存, input: オフライン保存, expected: 端末に保存済み}]</code></small></div>
+        このルールが抜けたら失敗するような具体的な入力と結果を書きます。
+        <ul>
+          <li>
+            <div><code>name</code> <span class="required">必須</span> · 文字列 <small>例 <code>オフラインで保存</code></small></div>
+            失敗したときに、どの状況を再確認すればよいかわかる名前を付けます。
+          </li>
+          <li>
+            <div><code>desc</code> <span>任意</span> · 文字列 <small>例 <code>原稿が端末の外に送信されてはいけません。</code></small></div>
+            この動作を個別に確認する理由を書きます。
+          </li>
+          <li>
+            <div><code>input</code> <span class="required">必須</span> · 値・配列・オブジェクト <small>例 <code>インターネット接続を切って保存する。</code></small></div>
+            検証に使う値を書きます。複数の値は配列やオブジェクトにまとめられます。
+          </li>
+          <li>
+            <div><code>expected</code> <span class="required">必須</span> · 値・配列・オブジェクト <small>例 <code>端末で文章を開き直せる。</code></small></div>
+            この入力に対してルールが定める結果を書きます。数値、文字列、配列、オブジェクトなど、実際に比較する型を使います。
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li id="feature-fields">
+    <div><code>features</code> <span>任意</span> · 文字列またはオブジェクトの配列 <small>例 <code>[文字数の計算, 入力のリセット]</code></small></div>
+    機能名を文字列で並べます。説明やルールを加える機能だけをオブジェクトに展開します。
+    <ul>
+      <li>
+        <div><code>name</code> <span class="required">オブジェクトなら必須</span> · 文字列 <small>例 <code>文字数の計算</code></small></div>
+        同じ親の下で区別できる名前を付けます。
+      </li>
+      <li>
+        <div><code>id</code> <span>任意</span> · 文字列 <small>例 <code>character-count</code></small></div>
+        名前や位置が変わっても同じ機能を追跡したい場合だけ、固定の識別子を付けます。
+      </li>
+      <li>
+        <div><code>desc</code> <span>任意</span> · 文字列 <small>例 <code>入力しながら現在の文字数を確認します。</code></small></div>
+        この機能でできることを書きます。計算方法は数式や疑似コードで説明できます。
+      </li>
+      <li>
+        <div><code>stack</code> <span>任意</span> · 文字列の配列 <small>例 <code>[文字の区切りに Intl.Segmenter を使う。]</code></small></div>
+        この機能だけで使う技術を書きます。
+      </li>
+      <li>
+        <div><code>styles</code> <span>任意</span> · 文字列の配列 <small>例 <code>[入力欄の右下に文字数を表示する。]</code></small></div>
+        この機能の見た目の特徴を書きます。
+      </li>
+      <li id="rule-fields">
+        <div><code>rules</code> <span>任意</span> · 文字列またはオブジェクトの配列 <small>例 <code>[空白も1文字と数える。]</code></small></div>
+        この機能だけに適用するルールです。あるルールだけに関わる詳細条件は、その下にまとめます。
+        <ul>
+          <li>
+            <div><code>name</code> <span class="required">オブジェクトなら必須</span> · 文字列 <small>例 <code>空白も1文字と数える。</code></small></div>
+            このルールだけで必要な動作がわかるよう、一文で書きます。
+          </li>
+          <li>
+            <div><code>desc</code> <span>オブジェクトなら任意</span> · 文字列 <small>例 <code>掲載先のサイトでも空白を数えます。</code></small></div>
+            このルールを決めた理由を書きます。
+          </li>
+          <li>
+            <div><code>rules</code> <span>任意</span> · 文字列またはオブジェクトの配列 <small>例 <code>[連続する空白も1つずつ数える。]</code></small></div>
+            上位ルールに属する詳細なルールです。<a href="#rule-fields">同じ構造</a>を繰り返します。
+          </li>
+          <li>
+            <div><code>tests</code> <span>任意</span> · オブジェクトの配列 <small>例 <code>[{name: 空白を含める, input: "A B", expected: 3}]</code></small></div>
+            このルールが抜けたら失敗するような具体的な入力と結果を書きます。
+            <ul>
+              <li>
+                <div><code>name</code> <span class="required">必須</span> · 文字列 <small>例 <code>空白を含める</code></small></div>
+                失敗したときに、どの状況を再確認すればよいかわかる名前を付けます。
+              </li>
+              <li>
+                <div><code>desc</code> <span>任意</span> · 文字列 <small>例 <code>プロフィールの掲載先と数え方をそろえる。</code></small></div>
+                この動作を個別に確認する理由を書きます。
+              </li>
+              <li>
+                <div><code>input</code> <span class="required">必須</span> · 値・配列・オブジェクト <small>例 <code>"A B"</code></small></div>
+                検証に使う値を書きます。複数の値は配列やオブジェクトにまとめられます。
+              </li>
+              <li>
+                <div><code>expected</code> <span class="required">必須</span> · 値・配列・オブジェクト <small>例 <code>3</code></small></div>
+                この入力に対してルールが定める結果を書きます。数値、文字列、配列、オブジェクトなど、実際に比較する型を使います。
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <div><code>tests</code> <span>任意</span> · オブジェクトの配列 <small>例 <code>[{name: 全文の消去, input: 全文を消去, expected: 0}]</code></small></div>
+        同じ機能の複数のルールをまとめて確認するときに使います。<a href="#test-scope">テストを置く場所の比較</a>
+        <ul>
+          <li>
+            <div><code>name</code> <span class="required">必須</span> · 文字列 <small>例 <code>全文の消去</code></small></div>
+            失敗したときに、どの状況を再確認すればよいかわかる名前を付けます。
+          </li>
+          <li>
+            <div><code>desc</code> <span>任意</span> · 文字列 <small>例 <code>全文を消しても以前の文字数が残っていた問題を確認します。</code></small></div>
+            この動作を個別に確認する理由を書きます。
+          </li>
+          <li>
+            <div><code>input</code> <span class="required">必須</span> · 値・配列・オブジェクト <small>例 <code>文章をすべて消去する。</code></small></div>
+            検証に使う値を書きます。複数の値は配列やオブジェクトにまとめられます。
+          </li>
+          <li>
+            <div><code>expected</code> <span class="required">必須</span> · 値・配列・オブジェクト <small>例 <code>0</code></small></div>
+            この入力に対してルールが定める結果を書きます。数値、文字列、配列、オブジェクトなど、実際に比較する型を使います。
+          </li>
+        </ul>
+      </li>
+      <li>
+        <div><code>features</code> <span>任意</span> · 文字列またはオブジェクトの配列 <small>例 <code>[{name: 行ごとの文字数の計算}]</code></small></div>
+        機能を細かく分けるときに使います。各項目には<a href="#feature-fields">同じ機能の構造</a>を繰り返します。
+      </li>
+    </ul>
+  </li>
+  <li>
+    <div><code>history</code> <span>任意</span> · 文字列の配列 <small>例 <code>[空白も1文字と数えるよう修正した。]</code></small></div>
+    完了した主な変更を古い順に書きます。<a href="#history">別ファイルに分ける</a>ときは、<code>history.yml</code> にこのフィールドだけを書き、ここからは削除します。
+  </li>
+</ul>
+<p>ファイルは UTF-8 で保存します。フィールド名は英語、内容はチームで使う言語で書きます。使わない配列フィールドは省略します。ただし、<code>input</code> と <code>expected</code> には空配列、<code>false</code>、<code>0</code>、<code>null</code> も使えます。</p>
 </section>
 <section id="stack">
 <h2>使う技術も最初から決めておく必要がありますか？</h2>
 <p>使う技術が決まっていれば、<code>stack</code> に書きましょう。たとえばブラウザゲームなら、サーバーや画面に使う技術はプロジェクト全体の設定に、ゲームの描画だけに使う Phaser はその機能の設定に書けます。</p>
-<div class="code"><div>project.yml</div><pre>project: Arcade
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Arcade
 stack:
   - Deno
   - Hono
@@ -159,13 +318,14 @@ features:
     stack:
       - Phaser</pre></div>
 <p>名前だけで用途がわかる技術は、名前だけで十分です。SQLite のように使い道によって設計が変わる場合は、用途も添えましょう。重要な判断に迷う点があるときや、選んだ技術が互いに競合するときは、AI が先に確認します。</p>
-<p>まだ技術を決めていなければ、<code>stack</code> は省略できます。実装に必要な技術は AI が選びます。必ず守るべき制約は <code>rules</code> に書きましょう。技術の一覧は Feature の Level に影響しません。</p>
+<p>まだ技術が決まっていなければ <code>stack</code> は省略できます。AI が適切な技術を選びます。必ず守る技術上の制約は <code>rules</code> に書きます。</p>
 <a class="link" href="outputs.html#stack">同じゲームを異なる技術で作って比べる →</a>
 </section>
 <section id="styles">
 <h2>参考画像のどこを取り入れますか？</h2>
 <p>園芸アプリで水やり済みの鉢に緑色の印を付けます。下のロゴから葉の色だけを使う場合は、その範囲を <code>styles</code> に書きます。</p>
-<div class="code"><div>project.yml</div><pre>project: Garden
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Garden
 styles:
   - 濃い緑の輪郭線を使う。
 features:
@@ -185,32 +345,44 @@ features:
 <p><a href="pomodoro.html#timer-styles">Pomodoro Timer で同じ残り時間の表示を2通り見比べる →</a></p>
 </section>
 <section id="files"><h2>機能ごとにファイルを分ける</h2>
-<p>文字数を数えるケースが増えると、ほかの機能を探しにくくなります。上の例から文字数のカウントだけを丸ごと移し、残りの2つはそのままにします。</p>
-<div class="code"><div>project.yml</div><pre>project: Character counter
-desc: Count characters as I type my bio.
+<p>機能が増えると、ファイルの長さよりも、どこを修正すればよいか探すのが大変になります。文字数の計算を頻繁に直すなら、機能ごとルールとテストも一緒に取り出しましょう。</p>
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: 文字数カウンター
 features:
-  - name: Reset input
-    rules:
-      - Reset clears the field and sets the count to zero.
-  - name: Character limit warning</pre></div>
-<div class="code"><div>specs/count.yml</div><pre>name: Count characters
+  - 入力のリセット
+  - 文字数制限の通知</pre></div>
+<div class="code"><div>features/count.yml</div><pre>name: 文字数の計算
 rules:
-  - Count each space as one character.
-cases:
-  - name: Space between two letters
-    given: The field is empty.
-    when: Type “A B”.
-    then: The count is 3.</pre></div>
-<p><code>specs/</code> 内の <code>.yml</code> ファイルごとに機能を1つ定義します。自動で読み込まれるため、元の場所に同じ名前を残すと重複エラーになります。</p>
-<p><code>specs/count/</code> に置いた機能は <code>specs/count.yml</code> の子になります。各フォルダーには同名の親ファイルが必要です。</p>
+  - name: 空白も1文字と数える。
+    tests:
+      - name: 2文字の間の空白
+        desc: プロフィールの掲載先と数え方をそろえる。
+        input: "A B"
+        expected: 3</pre></div>
+<p><code>features/count.yml</code> には、機能を1つだけ <code>name</code> から書きます。バージョンとプロジェクト名は <code>project.yml</code> から読み取ります。元の一覧に同じ機能を残すと重複エラーになります。</p>
+<p>後から <code>features/count/</code> フォルダーを作ると、中の機能は <code>features/count.yml</code> の下位機能になります。フォルダーと同名の親ファイルが必要です。</p>
 <div class="code"><pre>project.yml
-specs/
+features/
 ├── count.yml
 └── count/
     └── spaces.yml</pre></div>
 <p>Skill に「動作を変えずに文字数のカウントだけを別ファイルに移して」と頼んでみましょう。AI が分割前後の仕様を比較します。場所だけが変わった場合は <code>Spec Diff: 0 changes</code> と表示されます。</p>
-<p>子機能は、親機能のルールを自動的に継承しません。子機能の内容そのものが、その成熟度を決定します。</p>
-<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang 仕様 v0.3 ↗</a>
+<p>下位機能には、その機能だけのルールを書きます。既存のルールを詳しく説明するだけなら、その下に <code>rules</code> を追加します。</p><p class="note">既存のプロジェクトで <code>specs/</code> を使っていればそのまま読めます。これから分割するときは <code>features/</code> を使います。両方あるとどちらを読むか決められないため、<code>kjlint</code> がエラーを出します。</p>
+</section>
+<section id="history"><h2>変更履歴を残す</h2><p>「空白も文字数に含める」は今後も守るルールで、「空白を除外していた計算方法を変えた」は完了した作業です。前者は <code>rules</code> に、後者は必要に応じて <code>history</code> に書きます。</p><p>履歴が長くなったら、一覧全体を <code>project.yml</code> と同じ階層の <code>history.yml</code> に移します。二重に記録せず、以下のどちらかを選びます。</p>
+<div class="pair"><div class="code"><div>project.yml · 1ファイルで管理</div><pre>kimjang: "0.5"
+project: 文字数カウンター
+features:
+  - name: 文字数の計算
+    rules:
+      - 空白を含めて文字数を数える。
+history:
+  - 空白も1文字と数えるように計算方法を変えた。
+  - 入力欄の下に残り文字数を表示した。</pre></div>
+<div class="code"><div>history.yml · 別ファイルで管理</div><pre>history:
+  - 空白も1文字と数えるように計算方法を変えた。
+  - 入力欄の下に残り文字数を表示した。</pre></div></div><p>履歴は1か所にだけ置きます。別ファイルに書くのは <code>history</code> だけです。<code>kjlint</code> は形式をチェックしますが、履歴は <code>Spec Diff</code> の対象外です。</p>
+<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang 仕様 v0.5 ↗</a>
 </section>
 
 </article>

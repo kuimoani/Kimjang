@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">本文に移動</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/tools.html">English</option><option value="ko" lang="ko" data-page="../ko/tools.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/tools.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/tools.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/tools.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/tools.html">Español</option><option value="ru" lang="ru" data-page="../ru/tools.html">Русский</option><option value="fr" lang="fr" data-page="../fr/tools.html">Français</option><option value="de" lang="de" data-page="../de/tools.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/tools.html">English</option><option value="ko" lang="ko" data-page="../ko/tools.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/tools.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/tools.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/tools.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/tools.html">Español</option><option value="ru" lang="ru" data-page="../ru/tools.html">Русский</option><option value="fr" lang="fr" data-page="../fr/tools.html">Français</option><option value="de" lang="de" data-page="../de/tools.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="concepts.html#context">AI コーディングと仕様の役割</a>
 <a href="concepts.html#iteration">段階的な開発とフィードバック</a>
 <a href="concepts.html#markdown-and-yaml">Markdown と YAML</a>
-<a href="concepts.html#maturity">仕様の成熟度と実装の検証</a>
+<a href="concepts.html#checks">仕様のチェックと実装の検証</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">すべての例</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">新芽のサバイバル</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">outputs/ でのバージョン管理</a>
-<a href="guides.html#compare">AI が作った2つの画面を比べる</a>
+<a href="outputs.html">メイン版と比較用のバージョン</a>
+<a href="guides.html#compare">2つの画面を比べて取り入れる</a>
 <a href="guides.html#existing">既存のプロジェクトに導入する</a>
 <a href="guides.html#handoff">新しいチャットで作業を続ける</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">project.yml の構成</a>
-<a href="spec.html#maturity">機能ごとの仕様の成熟度</a>
+<a href="spec.html#structure">プロジェクトと仕様ファイル</a>
+<a href="spec.html#requirements">機能、ルール、テスト</a>
 <a href="spec.html#yaml-fields">YAML フィールド一覧</a>
 <a href="spec.html#files">機能ごとにファイルを分ける</a>
+<a href="spec.html#history">変更履歴を残す</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="#lint">kjlint</a>
@@ -76,19 +77,19 @@
 <div id="article" class="doc-body">
 <article class="focus essay">
 <div class="intro" id="lint"><h1>スペックツール</h1>
-<p>JSONスキーマを使って、入力する際に誤って入力されたフィールドを特定できます。<code>kjlint</code>を使って、テストケースがない機能を特定してください。これらはすべて、「<a href="installation.html#skills">Kimjang Skill</a>」と共に提供されます。</p></div>
+<p>Kimjang Skill には仕様をチェックする <code>kjlint</code> と、エディターでフィールドの誤りを見つける JSON Schema が含まれています。どちらも <a href="installation.html#skills">Skill と一緒にインストール</a>されます。</p></div>
 <section>
-<h2>各機能をkjlintで確認してください。</h2>
-<p>仕様を編集した後、エージェントは<code>kjlint</code>を実行してYAML構造をチェックします。<a href="spec.html#maturity">Level</a>は、各機能がどれだけ正確に定義されているかを示します。</p>
+<h2>kjlint で仕様の構造を確認する</h2>
+<p>AI は仕様を修正すると <code>kjlint</code> を実行します。Python 版も Node.js 版も <code>project.yml</code>、分割した <code>features/</code>、任意の <code>history.yml</code> を読みます。別のプロジェクトや <code>outputs/</code> 内の別案は個別にチェックします。</p><p>チェックしたファイルの一覧は、<code>--json</code> の結果の <code>files</code> で確認できます。履歴しか変わっていなければ、仕様の差分は0件です。</p>
 <p>確認のために、Skillを呼び出し、「<code>project.yml</code>を確認してください。結果を報告してください」と尋ねてみましょう。</p>
-<p>「<a href="sky.html#first-spec">最初の Flappy Cat 仕様</a>」は、どのようにしてスコアやリフトの処理を定義しているのでしょうか？この <a href="installation.html#runtime">Node.js</a> コマンドを実行して、それを比較してみましょう。</p>
+<p>以下は <a href="sky.html#first-spec">Flappy Cat の最初の仕様</a>をチェックした結果です。プロジェクトに Codex Skill をインストールしていれば、ルートで次のコマンドを実行できます。</p>
 <div class="code"><div>プロジェクトルートから・Codexのプロジェクトインストール<button data-copy>コピー</button></div><pre>node .agents/skills/kimjang/scripts/kjlint.mjs project.yml</pre>
 <div class="out">サンプル出力 · Flappy Cat</div>
-<!-- lint-preview --><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
-<span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
-<span class="ansi-32">PASS</span> (2 features)</pre><!-- /lint-preview -->
+<!-- lint-preview --><pre class="out"><span class="ansi-36">Score</span>  rules=2 tests=1
+<span class="ansi-36">Lift</span>  rules=0 tests=0
+<span class="ansi-32">PASS</span> (2 features, 4 rules, 1 test)</pre><!-- /lint-preview -->
 </div>
-<p><code>Score</code>には2つのルールと1つの例があります。<code>Lift</code>にはルールがありません。結果は<strong>PASS</strong>です。なぜなら、このコマンドは構造のみをチェックするからです。<code>--target case</code>を<code>--feature</code>と組み合わせることで、特定の機能に対してはその機能が必要であることを指定できます。</p>
+<p>得点計算（<code>Score</code>）にはルールが2件、テストが1件あります。上昇動作（<code>Lift</code>）にルールはまだありません。合計にはプロジェクト共通のルール2件も含みます。<code>PASS</code> はファイル構造が正しいという意味です。</p>
 <a class="link" href="kjlint.html">結果を含むPythonやNode.jsのコマンド →</a>
 </section>
 <section id="schema">

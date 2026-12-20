@@ -29,7 +29,7 @@
 <body>
 <a href="#article" class="skip">本文に移動</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/pixel.html">English</option><option value="ko" lang="ko" data-page="../ko/pixel.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pixel.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pixel.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pixel.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pixel.html">Español</option><option value="ru" lang="ru" data-page="../ru/pixel.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pixel.html">Français</option><option value="de" lang="de" data-page="../de/pixel.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/pixel.html">English</option><option value="ko" lang="ko" data-page="../ko/pixel.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pixel.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pixel.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pixel.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pixel.html">Español</option><option value="ru" lang="ru" data-page="../ru/pixel.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pixel.html">Français</option><option value="de" lang="de" data-page="../de/pixel.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -43,7 +43,7 @@
 <a href="concepts.html#context">AI コーディングと仕様の役割</a>
 <a href="concepts.html#iteration">段階的な開発とフィードバック</a>
 <a href="concepts.html#markdown-and-yaml">Markdown と YAML</a>
-<a href="concepts.html#maturity">仕様の成熟度と実装の検証</a>
+<a href="concepts.html#checks">仕様のチェックと実装の検証</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">すべての例</a>
@@ -55,16 +55,17 @@
 <a href="grove.html">新芽のサバイバル</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">outputs/ でのバージョン管理</a>
-<a href="guides.html#compare">AI が作った2つの画面を比べる</a>
+<a href="outputs.html">メイン版と比較用のバージョン</a>
+<a href="guides.html#compare">2つの画面を比べて取り入れる</a>
 <a href="guides.html#existing">既存のプロジェクトに導入する</a>
 <a href="guides.html#handoff">新しいチャットで作業を続ける</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">project.yml の構成</a>
-<a href="spec.html#maturity">機能ごとの仕様の成熟度</a>
+<a href="spec.html#structure">プロジェクトと仕様ファイル</a>
+<a href="spec.html#requirements">機能、ルール、テスト</a>
 <a href="spec.html#yaml-fields">YAML フィールド一覧</a>
 <a href="spec.html#files">機能ごとにファイルを分ける</a>
+<a href="spec.html#history">変更履歴を残す</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -103,10 +104,11 @@
 <section><div class="tag">02　/　Evolve · 既存の実装を改良</div><h2>どれだけ元に戻すべきでしょうか？</h2>
 <p>1マスだけ塗った場合はどちらも同じ結果です。マウスボタンを押したまま、一筆で5マス塗って比べてみましょう。</p>
 <div class="agent-prompt">
-<blockquote>Undo と Redo を追加して。A は1マス、B は一筆ずつ戻せるようにして。赤い5マスの上に青い線を引いて比べたい。</blockquote>
+<blockquote>メイン版は残して、Undo と Redo ができる別案を2つ作って。A は1マスずつ、B は1ストロークずつ戻して。赤い5マスの上に青い線を一筆で引き、Undo を押して比べてね。</blockquote>
 </div>
-<p>今のところ、<code>History</code>は、undo機能とredo機能が必要だとだけ述べられています。どちらのバージョンを使うかは、両方を試した後に決めます。</p>
-<div class="code"><div>project.yml · 初期仕様<button data-copy>コピー</button></div><pre id="base">project: Pixel Paint
+<p>ペイントの編集履歴を管理する機能名は <code>History</code> です。ここに Undo と Redo の動作を書きます。プロジェクトの変更を記録する YAML フィールド <code>history</code> とは用途が異なります。</p>
+<div class="code"><div>project.yml · 初期仕様<button data-copy>コピー</button></div><pre id="base">kimjang: "0.5"
+project: Pixel Paint
 desc: Draw a small icon on a 12 by 12 grid in a browser.
 features:
   - name: Drawing
@@ -126,10 +128,10 @@ features:
 <p>A は最後の1マスだけ、B は5マスすべてが赤に戻ります。元に戻した後で別のマスを塗ると、どちらも Redo で直前の編集を復元できなくなります。</p></section>
 <section><div class="tag">03　/　Capture · 仕様に反映</div><h2>完成した絵だけでは、なぜ Undo をテストできないのでしょうか？</h2>
 <p>5つのセルに一気にマウスを移動させると、5回の個別のクリックと同じ効果になります。1回の操作で元に戻すと、最初の場合は5つのセルが、2番目の場合は1つのセルが元に戻ります。マウスボタンを押した後、離すまでの動作が、この操作の一部です。</p>
-<p>戻す単位を選び、仕様のシナリオで<strong>初期状態、編集の手順、期待する結果</strong>をどう結び付けるか確認しましょう。</p>
+<p>メイン版で戻す単位を選んでください。AI への依頼と、仕様に記録する編集手順や期待結果が一緒に変わります。</p>
 <div class="actions"><button class="capture" data-pick="cell">A · 1マス</button><button class="capture" data-pick="stroke">B · 1ストローク</button><button class="clear" data-pick="">保留</button></div>
 <div class="agent-prompt"><blockquote id="decision-request"></blockquote></div>
-<div class="code"><div>project.yml · 編集履歴<button data-copy>コピー</button></div><pre id="updated"></pre></div>
+<div class="code"><div>project.yml · メイン版の Undo ルール<button data-copy>コピー</button></div><pre id="updated"></pre></div>
 <h3>同じ画像を使いながら、順序を変えてみましょう。</h3>
 <p>最初のテストでは Undo で赤に戻ったマスの数を確認します。次の2つでは、Undo の直後と、新たに描いた後で Redo の結果を比べます。</p>
 <div class="checklist" id="checks" aria-live="polite"></div>
@@ -138,7 +140,7 @@ features:
 
 <section id="repair">
 <div class="tag">04　/　Lint · Test · Repair</div>
-<h2>仕様が正しくても実装に誤りはあり得ます</h2><p>Level は各機能の仕様がどれだけ具体的かを示します。上で単位を選ぶと History にルールと必要な項目がそろったケースが加わり、Level 2 になります。kjlint に通っても、そのケースどおりに動くかは実際にプログラムを動かして確かめましょう。</p>
+<h2>仕様が正しくても実装に誤りはあり得ます</h2><p>同じ描き方でも、取り消す単位によって元に戻るマスが変わります。選ぶと <code>History</code> にルールとテストが加わります。画面で何マス戻るかを確かめましょう。</p><p>通常はメイン版のルールに沿って実装を検証します。ここでは失敗と修正を体験できるよう、あえて違う動きをするコピーを使います。</p>
 <div class="agent-prompt"><blockquote>選んだ Undo の単位とは逆の単位を使うバージョンをコピーしてテストして。失敗を確認したらコピーだけを直して、同じテストをもう一度実行して。</blockquote></div>
 <div class="diagnosis">
 <div class="actions"><button class="button" id="repair-run">コピーを修正して再テスト</button><button class="clear" id="repair-reset">不具合を再現</button></div>
@@ -159,7 +161,7 @@ features:
 
 <dl class="recap">
 <div><dt>最初の依頼</dt><dd>ブラウザ内で、マウスを使ってアイコンを描くための12×12ピクセルのエディターを作成します。色を選んだり、線を引いたり、消したりすることができます。また、絵を描くためのイチゴの形も含まれています。</dd></div>
-<div><dt>現在の動作</dt><dd><span id="paint-now" data-a="一筆で5マス塗って Undo を押すと、最後の1マスだけ元の色に戻ります。" data-b="一筆で5マス塗って Undo を押すと、5マスすべてが元の色に戻ります。" data-later="まだ決めていないので、この設定でもう少し試せます。仕様には両方に共通する要件だけが残っています。"></span></dd></div>
+<div><dt>現在の動作</dt><dd><span id="paint-now" data-a="一筆で5マス塗って Undo を押すと、最後の1マスだけ元の色に戻ります。" data-b="一筆で5マス塗って Undo を押すと、5マスすべてが元の色に戻ります。" data-later="まだ保留中です。表示中の設定を引き続き試せますが、この選択はメイン版の仕様に加えていません。"></span></dd></div>
 </dl>
 <p class="takeaway">画像には完成した絵が残ります。編集手順と戻るはずの色を仕様に残せば、Undo を作り直しても同じ操作で確認できます。</p>
 </section>

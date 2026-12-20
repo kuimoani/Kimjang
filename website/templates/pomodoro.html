@@ -38,17 +38,16 @@
 <h2>{{pomoFirst}}</h2>
 <div class="agent-prompt"><blockquote>{{pomoBuild}}</blockquote></div>
 <p>{{pomoStyleScope}}</p>
-<div class="code"><div>project.yml</div><pre id="initial-root" data-yaml><!-- timer:root:25 --></pre></div>
 <h3 id="timer-styles">{{pomoStyleTitle}}</h3>
 <p>{{pomoLocal}}</p>
 <div class="pomo-clock pomo-preview" id="Prototype" data-minutes="25">
 <div class="pomo-pair">
 <div class="pomo-preview-card">
-<strong>Orbit</strong>
+<strong>{{pomoMain}}</strong>
 <div class="pomo-dial"><span data-phase>{{pomoFocus}}</span><span role="timer">25:00</span></div>
 </div>
 <div class="pomo-preview-card pomo-bar">
-<strong>Bar</strong>
+<strong>{{pomoAlternative}}</strong>
 <div class="pomo-dial"><span data-phase>{{pomoFocus}}</span><span role="timer">25:00</span></div>
 </div>
 </div>
@@ -61,8 +60,8 @@
 </div>
 <p>{{pomoTrial}}</p>
 <div class="pomo-pair pomo-specs">
-<div class="code"><div>outputs/001-orbit/project.yml</div><pre id="initial-orbit"><!-- timer:orbit:25 --></pre></div>
-<div class="code"><div>outputs/002-bar/project.yml</div><pre id="initial-bar"><!-- timer:bar:25 --></pre></div>
+<div class="code"><div>project.yml</div><pre id="initial-orbit"><!-- timer:orbit:25 --></pre></div>
+<div class="code"><div>outputs/001-bar/project.yml</div><pre id="initial-bar"><!-- timer:bar:25 --></pre></div>
 </div>
 <p>{{pomoValidity}}</p>
 </section>
@@ -71,10 +70,7 @@
 <h2>{{pomoSecond}}</h2>
 <div class="agent-prompt"><blockquote>{{pomoChange}}</blockquote></div>
 <p>{{pomoRoot}}</p>
-<div class="pomo-pair pomo-specs">
-<div class="code"><div>project.yml</div><pre id="updated-root"><!-- example:pomodoro --></pre></div>
-<div class="code"><div>outputs/001-orbit/project.yml</div><pre id="updated-orbit"><!-- timer:orbit:50 --></pre></div>
-</div>
+<div class="code"><div>project.yml</div><pre id="updated-orbit"><!-- timer:orbit:50 --></pre></div>
 </section>
 <section id="compare">
 <div class="tag">03　Spec Diff</div>
@@ -83,21 +79,22 @@
 <div class="agent-prompt"><blockquote>{{pomoCheck}}</blockquote></div>
 <p>{{pomoCompare}}</p>
 <table class="pomo-diff">
-<thead><tr><th>Output</th><th>Output / project.yml</th><th>Root / project.yml</th><th>{{pomoActual}}</th><th>{{pomoDesign}}</th></tr></thead>
-<tbody><tr><th>Orbit</th><td>50:00</td><td>50:00</td><td>50:00</td><td>{{pomoOrbitStyle}}</td></tr>
-<tr><th>Bar</th><td>25:00</td><td>50:00</td><td><b>25:00</b></td><td>{{pomoBarStyle}}</td></tr></tbody>
+<thead><tr><th>{{pomoClock}}</th><th>{{pomoFile}}</th><th>{{pomoActual}}</th><th>{{pomoDesign}}</th></tr></thead>
+<tbody><tr><th>{{pomoMain}}</th><td>50:00</td><td>50:00</td><td>{{pomoOrbitStyle}}</td></tr>
+<tr><th>{{pomoAlternative}}</th><td>25:00</td><td><b>25:00</b></td><td>{{pomoBarStyle}}</td></tr></tbody>
 </table>
 <p>{{pomoReason}}</p>
 </section>
 <section id="scope" class="finish">
 <div class="tag">04　/　Evolve · {{endResult}}</div>
 <h2>{{pomoFourth}}</h2>
-<div class="agent-prompt"><blockquote>{{pomoEdit}}</blockquote></div>
 <p>{{pomoAsk}}</p>
 <div class="pomo-options"><button data-choice="25" aria-pressed="false">{{pomoKeep}}</button><button data-choice="50" aria-pressed="false">{{pomoApply}}</button></div>
+<div class="agent-prompt"><blockquote id="timer-request" data-25="{{pomoEdit}}" data-50="{{pomoEditLong}}">{{pomoEdit}}</blockquote></div>
+<p>{{pomoChoiceTest}}</p>
 <div class="pomo-pair">
 <div class="pomo-clock" id="Orbit" data-minutes="50">
-<strong>Orbit</strong>
+<strong>{{pomoMain}}</strong>
 <div class="pomo-dial"><span data-phase>{{pomoFocus}}</span><span role="timer">50:00</span></div>
 <div class="pomo-buttons">
 <button data-toggle data-start="{{pomoStart}}" data-pause="{{sky27}}">{{pomoStart}}</button>
@@ -106,7 +103,7 @@
 <button data-skip data-rest="{{pomoRest}}" data-focus="{{pomoFocus}}">{{pomoRest}}</button>
 </div>
 <div class="pomo-clock pomo-bar" id="Bar" data-minutes="25">
-<strong>Bar</strong>
+<strong>{{pomoAlternative}}</strong>
 <div class="pomo-dial"><span data-phase>{{pomoFocus}}</span><span role="timer">25:00</span></div>
 <div class="pomo-buttons">
 <button data-toggle data-start="{{pomoStart}}" data-pause="{{sky27}}">{{pomoStart}}</button>
@@ -119,8 +116,8 @@
 
 <p>{{pomoFinal}}</p>
 <div class="pomo-pair pomo-specs">
-<div class="code"><div>outputs/001-orbit/project.yml</div><pre id="orbit-spec"><!-- timer:orbit:50 --></pre></div>
-<div class="code"><div>outputs/002-bar/project.yml</div><pre id="bar-spec" aria-live="polite"><!-- timer:bar:25 --></pre></div>
+<div class="code"><div>project.yml</div><pre id="orbit-spec"><!-- timer:orbit:50 --></pre></div>
+<div class="code"><div>outputs/001-bar/project.yml</div><pre id="bar-spec" aria-live="polite"><!-- timer:bar:25 --></pre></div>
 </div>
 <dl class="recap">
 <div><dt>{{endBefore}}</dt><dd>{{pomoBuild}}</dd></div>

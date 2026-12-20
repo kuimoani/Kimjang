@@ -4,16 +4,19 @@ rules:
   - On the first explicit use of Kimjang for project development or specification changes, add one scoped reminder to the active project instructions without asking for approval again. Report the changed path.
   - Keep the workflow in the Skill. Preserve existing instructions and let other skills handle their specialties. Do not add an equivalent instruction twice.
   - Respect one-off and read-only requests. Do not activate on automatic selection alone. Ask about a conflicting rule or unclear target before that edit.
-cases:
+tests:
   - name: Join an existing team
-    given: AGENTS.md already requires another skill for accessibility checks.
-    when: A developer explicitly starts a Kimjang build, then requests a second change.
-    then: Keep the accessibility directive and one Kimjang reminder. Follow both for relevant work.
+    input:
+      state: AGENTS.md already requires another skill for accessibility checks.
+      action: A developer explicitly starts a Kimjang build, then requests a second change.
+    expected: Keep the accessibility directive and one Kimjang reminder. Follow both for relevant work.
   - name: Continue in another session
-    given: The project has an active reminder and an Output with local requirements.
-    when: A developer requests a change to that Output without naming Kimjang.
-    then: Compare first, update only the selected version's affected files, verify the change and report the outcome.
+    input:
+      state: The project has an active reminder and an Output with local requirements.
+      action: A developer requests a change to that Output without naming Kimjang.
+    expected: Compare first, update only the selected version's affected files, verify the change and report the outcome.
   - name: Inspection only
-    given: An existing project has no Kimjang instruction.
-    when: A developer invokes Kimjang only to review a proposed change.
-    then: Leave all project files unchanged.
+    input:
+      state: An existing project has no Kimjang instruction.
+      action: A developer invokes Kimjang only to review a proposed change.
+    expected: Leave all project files unchanged.

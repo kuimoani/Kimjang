@@ -14,7 +14,7 @@ function walkthrough(name, choices, sample, mount, check){
   function apply(choice){
     for(const b of buttons)b.setAttribute('aria-pressed',String(Number(b.dataset.choice)===choice));
     el('updated').textContent=initial+(choice<0?'':'\n'+choices[choice].rule);
-    el('state').textContent=choice<0?'Decidir luego':(choice?'B':'A')+' Se han añadido reglas y casos.';
+    el('state').textContent=choice<0?'Decidir luego':(choice?'B':'A')+' Regla y prueba aplicadas';
     check(parts(el('check')),choice);
   }
   buttons.forEach(b=>b.onclick=()=>apply(Number(b.dataset.choice)));

@@ -4,19 +4,18 @@
   // These are the fields in the tutorial previews. Example data such as
   // "items" and "gates" belongs to the individual app, not the spec format.
   const fields = {
+    stack: 'Technologies utilisées',
+    history: 'Principaux changements du projet',
+    kimjang: 'Version de la spécification pour ce fichier',
     project: 'Nom du projet',
     desc: 'Objectif du projet ou de la fonctionnalité',
     styles: 'Aspect visuel, par exemple les couleurs et les formes',
     features: 'Caractéristiques pour la construction',
-    name: 'Nom de fonctionnalité ou de cas',
+    name: 'Nom de fonction, de règle ou de test',
     rules: 'Comportement et contraintes requis',
-    examples: 'Paires d’entrées et de résultats attendus',
+    tests: 'Entrée à revérifier et résultat attendu',
     input: 'Entrée de test',
     expected: 'Résultat attendu pour cette entrée :',
-    cases: 'Scénarios pour vérifier le comportement',
-    given: 'État ou conditions de départ',
-    when: 'Action ou événement utilisateur',
-    then: 'Résultat observable'
   };
 
   function annotate(pre) {
@@ -42,7 +41,7 @@
         const entry = document.createElement('div');
         const term = document.createElement('dt');
         const link = document.createElement('a');
-        link.href = key === 'styles' ? 'spec.html#styles' : 'spec.html#yaml-fields';
+        link.href = 'spec.html#' + (['stack','styles','history'].includes(key) ? key : 'yaml-fields');
         link.textContent = key;
         term.append(link);
         const definition = document.createElement('dd');

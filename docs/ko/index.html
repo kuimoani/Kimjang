@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>AI가 Compiler라면, 우리의 Source Code는 무엇일까요? · Kimjang</title>
-<meta name="description" content="Kimjang은 AI와 함께 소프트웨어를 만들며 발견한 요구사항을 YAML에 기록하고, 다음 구현에서도 같은 동작을 검증하는 점진적 개발 방법론입니다.">
+<meta name="description" content="Kimjang은 AI와 함께 소프트웨어를 만들면서 발견한 요구사항을 YAML에 기록하고, 코드가 바뀌어도 그 동작을 검증하는 점진적 개발 방법론입니다.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -26,22 +26,22 @@
 <body class="home">
 <a href="#main" class="skip">본문으로 건너뛰기</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="주요 메뉴"><a href="index.html" aria-current="page">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/index.html">English</option><option value="ko" lang="ko" data-page="../ko/index.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/index.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/index.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/index.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/index.html">Español</option><option value="ru" lang="ru" data-page="../ru/index.html">Русский</option><option value="fr" lang="fr" data-page="../fr/index.html">Français</option><option value="de" lang="de" data-page="../de/index.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="주요 메뉴"><a href="index.html" aria-current="page">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/index.html">English</option><option value="ko" lang="ko" data-page="../ko/index.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/index.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/index.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/index.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/index.html">Español</option><option value="ru" lang="ru" data-page="../ru/index.html">Русский</option><option value="fr" lang="fr" data-page="../fr/index.html">Français</option><option value="de" lang="de" data-page="../de/index.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main">
 <div class="jacket"><div class="frame jacket-grid">
 <div>
 <h1>AI가 Compiler라면,<br>우리의 <em>Source Code</em>는<br>무엇일까요?</h1>
 <p>Kimjang에서는 <strong>프롬프트와 YAML 명세</strong>가 그 역할을 합니다.</p>
-<p>만들고 싶은 기능을 설명하고 AI가 구현한 여러 버전을 직접 써 보세요. 다음에도 꼭 지켜야 할 동작을 정하면 AI가 그 결정을 YAML 명세에 기록하고, 새 버전에서도 같은 기준으로 테스트합니다.</p>
+<p>AI에게 원하는 기능을 설명하고, 완성된 앱을 직접 써 보세요. 그 과정에서 알게 된 요구사항을 명세에 남기면 다음 대화에서도 같은 기준으로 개발을 이어 갈 수 있습니다.</p>
 </div>
 <figure><img src="../assets/harvest.svg" width="570" height="470" alt="배추와 무가 담긴 김치 항아리"><figcaption><strong>Kimjang, 김장</strong>　김장은 여럿이 함께 김치를 담가 나누는 한국의 풍습입니다. 각자 잘하는 일을 맡아 함께 만들고, 시간을 두고 익혀 가는 과정에서 이름을 따왔습니다.</figcaption></figure>
 </div></div>
 <section class="home-loop frame" aria-labelledby="loop-title">
-<h2 id="loop-title">명세에서 구현으로, 다시 명세로</h2>
-<p>처음부터 모든 요구사항을 알 수는 없습니다. Kimjang은 직접 써 보면서 알게 된 요구사항을 다음 구현에 반영하는 <a href="concepts.html#iteration"><strong>AI 기반 점진적 개발 방법론</strong></a>입니다.</p>
+<h2 id="loop-title">한 번의 요청이 다음 개발의 기준이 되기까지</h2>
+<p>어떤 기능이 필요한지는 써 봐야 알 때가 많습니다. Kimjang은 구현과 검증을 반복하면서 요구사항을 구체화하는 AI 기반 점진적 개발 방법론입니다.</p>
 <figure>
-<img src="assets/kimjang-loop.svg" width="1180" height="488" alt="명세를 기준으로 개발하고(SDD) 합의한 요구사항을 한곳에서 관리합니다(SSOT). AI가 명세를 바탕으로 코드를 작성하면(AI Coding) 여러 구현을 실행하고 비교합니다(Multiple Outputs). 명세의 구조와 실제 동작을 각각 검사하고(Lint &amp; Test) 사용자가 유지하기로 한 동작을 명세에 반영합니다(Capture). 이 과정을 반복하며 요구사항을 구체화합니다(Incremental Development).">
+<img src="assets/kimjang-loop.svg" width="1180" height="488" alt="사람과 AI가 합의한 명세를 기준으로 앱을 만들고 검증합니다. 선택이 어려울 때는 대안을 비교합니다. 사용하면서 발견한 요구사항을 다시 명세에 반영합니다.">
 <figcaption><a href="introduction.html">AI와 함께 개발할 때 프롬프트와 명세는 각각 어떤 역할을 할까요? →</a></figcaption>
 </figure>
 </section>

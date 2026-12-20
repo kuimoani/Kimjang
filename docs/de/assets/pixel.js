@@ -200,23 +200,21 @@ function startEditor(){
     showResult('paint-now',pick?side:'',side);
     const each=pick==='cell';
     el('decision-request').textContent=pick
-      ? 'Stell mit Undo die ursprünglichen Farben wieder her. Umfang der Änderung – {unit}. Lösche den Redo-Verlauf, wenn ich nach Undo eine neue Zelle ausmale.'.replace('{unit}',each?'nur die zuletzt geänderte Zelle':'der gesamte letzte Strich')
-      : 'Ich probiere beide Varianten noch etwas aus. Füge noch keine Regeln oder Szenarien zum Bearbeitungsverlauf hinzu.';
+      ? 'In der Hauptversion soll durch einmaliges Undo {unit} wieder die ursprüngliche Farbe erhalten. Wenn ich danach ein anderes Feld färbe, darf Redo die vorherige Änderung nicht wiederherstellen.'.replace('{unit}',each?'nur die zuletzt geänderte Zelle':'der gesamte letzte Strich')
+      : 'Ich probiere noch beide Varianten aus. Ergänze vorerst keine Regeln oder Tests zur Undo-Einheit.';
     const expected=[each?1:5,true,true];
     const rule=each?'Undo the last changed cell.':'Undo all cells changed in one pointer stroke.';
     const spec=[
       '    rules:','      - '+rule,
       '      - Redo restores the last edit undone.',
       '      - Discard redo history when a new edit changes the picture.',
-      '    cases:',
+      '    tests:',
       '      - name: Restore previous colors',
-      '        given: Five red cells in a row.',
-      '        when: Paint all five blue in one stroke and undo once.',
-      '        then: '+(each?'Only the last cell is red.':'All five cells are red.'),
+      '        input: Paint five red cells blue in one stroke and undo once.',
+      '        expected: '+(each?'Only the last cell is red.':'All five cells are red.'),
       '      - name: Branch after undo',
-      '        given: An edit was undone.',
-      '        when: Paint a different cell and try to redo.',
-      '        then: The new picture stays unchanged.'
+      '        input: Undo an edit, paint a different cell and try to redo.',
+      '        expected: The new picture stays unchanged.'
     ];
     el('updated').textContent=el('base').textContent.trimEnd()+(pick?'\n'+spec.join('\n'):'');
     document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pick===pick)));

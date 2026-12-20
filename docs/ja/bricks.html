@@ -30,7 +30,7 @@
 <body>
 <a href="#article" class="skip">本文に移動</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/bricks.html">English</option><option value="ko" lang="ko" data-page="../ko/bricks.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/bricks.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/bricks.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/bricks.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/bricks.html">Español</option><option value="ru" lang="ru" data-page="../ru/bricks.html">Русский</option><option value="fr" lang="fr" data-page="../fr/bricks.html">Français</option><option value="de" lang="de" data-page="../de/bricks.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/bricks.html">English</option><option value="ko" lang="ko" data-page="../ko/bricks.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/bricks.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/bricks.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/bricks.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/bricks.html">Español</option><option value="ru" lang="ru" data-page="../ru/bricks.html">Русский</option><option value="fr" lang="fr" data-page="../fr/bricks.html">Français</option><option value="de" lang="de" data-page="../de/bricks.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -44,7 +44,7 @@
 <a href="concepts.html#context">AI コーディングと仕様の役割</a>
 <a href="concepts.html#iteration">段階的な開発とフィードバック</a>
 <a href="concepts.html#markdown-and-yaml">Markdown と YAML</a>
-<a href="concepts.html#maturity">仕様の成熟度と実装の検証</a>
+<a href="concepts.html#checks">仕様のチェックと実装の検証</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">すべての例</a>
@@ -56,16 +56,17 @@
 <a href="grove.html">新芽のサバイバル</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">outputs/ でのバージョン管理</a>
-<a href="guides.html#compare">AI が作った2つの画面を比べる</a>
+<a href="outputs.html">メイン版と比較用のバージョン</a>
+<a href="guides.html#compare">2つの画面を比べて取り入れる</a>
 <a href="guides.html#existing">既存のプロジェクトに導入する</a>
 <a href="guides.html#handoff">新しいチャットで作業を続ける</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">project.yml の構成</a>
-<a href="spec.html#maturity">機能ごとの仕様の成熟度</a>
+<a href="spec.html#structure">プロジェクトと仕様ファイル</a>
+<a href="spec.html#requirements">機能、ルール、テスト</a>
 <a href="spec.html#yaml-fields">YAML フィールド一覧</a>
 <a href="spec.html#files">機能ごとにファイルを分ける</a>
+<a href="spec.html#history">変更履歴を残す</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -107,14 +108,15 @@
 <div class="court-controls"><button class="button" data-go>スタート</button><button class="clear" data-reset aria-label="↺ リセット">↺</button></div>
 <p>ボールが戻る前にいくつも壊してみましょう。</p></div>
 </div>
-<div class="code"><div>project.yml · 初期仕様</div><pre id="base">project: Brick Breaker
+<div class="code"><div>project.yml · 初期仕様</div><pre id="base">kimjang: "0.5"
+project: Brick Breaker
 desc: Clear a wall of bricks by bouncing balls off a paddle.
 features:
   - name: Play
     rules:
       - Clear all the bricks to win.
       - Lose only when no balls remain and bricks are still standing.
-  - name: Combo</pre></div>
+  - Combo</pre></div>
 </section>
 <section><div class="tag">02　/　Selective Merge</div>
 <h2>3つの機能を合わせると、新たな疑問が生まれます</h2>
@@ -122,7 +124,7 @@ features:
 <div class="merge-preview">
 <strong>Merge Preview</strong>
 <div class="merge-source"><span>A　↗</span><span>B　● ●</span><span>C　×3</span><b>→　D</b></div>
-<p>元の3つを残し、D を別に作ります。C にはボールが1個しかないので、2個が交互にブロックを壊すときの得点はまだ決まっていません。</p></div>
+<p>A、B、C を残して4つ目の案 D を作る計画です。C ではボールが1個だけだったため、2個のボールが交互にブロックを壊したときの得点は未定です。</p></div>
 <p>1個目、2個目、また1個目の順に、ボールがブロックを一つずつ壊しました。どちらもまだパドルに触れていません。コンボを共有すると60点、別々に数えると40点です。どちらが楽しそうですか？</p>
 <div class="actions">
 <button class="capture" data-policy="shared" aria-pressed="true">コンボを共有</button>
@@ -138,7 +140,7 @@ features:
 </section>
 <section class="finish" id="result"><div class="tag">04　/　完成版</div>
 <h2>組み合わせたバージョンで遊んでみましょう</h2>
-<p>上の選択を変えると D だけが最初から始まります。遊んでみて、次のバージョンにも同じルールが必要なら仕様に残しましょう。</p>
+<p>コンボの方式を変えるたびに D が再起動します。実際に遊んで、D だけで試すかメイン版にも取り入れるかを選んでください。下の仕様にはメイン版に反映する内容が表示されます。</p>
 <div class="brick-final"><div class="result-bar"><strong>ブロック崩し · D</strong><span id="game-policy"></span></div>
 <div class="court" id="court-D">
 <div class="court-label"><strong>D</strong><span class="ball-count" title="残りのボール"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>得点 <b data-score>0</b></span></div>
@@ -146,14 +148,14 @@ features:
 <div class="court-controls"><button class="button" data-go>スタート</button><button class="clear" data-reset aria-label="↺ リセット">↺</button></div>
 </div>
 </div>
-<div class="actions"><button class="capture" id="keep" aria-pressed="false">次のバージョンにもこのルールを残す</button>
+<div class="actions"><button class="capture" id="keep" aria-pressed="false">D のルールをメイン版に適用</button>
 <button class="capture" id="local" aria-pressed="true">D だけで試す</button></div>
-<div class="code"><div>project.yml</div><pre id="updated"></pre></div>
+<div class="code"><div>project.yml · メイン版</div><pre id="updated"></pre></div>
 <dl class="recap">
 <div><dt>最初の依頼</dt><dd>ブラウザで遊べるブロック崩しを3通り作って。A はボールがパドルに当たる位置で反射角を調整できるようにして。B はアイテムを取るとボールが2個になるようにして。C はパドルに当たるまでに連続で壊したブロックに10点、20点、30点と加点して。</dd></div>
 <div><dt>現在の動作</dt><dd id="decision" aria-live="polite"></dd></div>
 </dl>
-<p class="takeaway">どれか一つのバージョンを丸ごと選ぶ必要はありません。組み合わせて初めて必要になるルールも、実際に遊んでから決められます。</p>
+<p class="takeaway">D は組み合わせを試すために作りました。メイン版への反映を決めると、AI が必要な機能とルールを取り込み、まとめて検証します。D のファイルで丸ごと上書きすることはありません。</p>
 </section>
 </article>
 <!-- pager -->

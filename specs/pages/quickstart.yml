@@ -1,14 +1,22 @@
 name: Quickstart
 rules:
   - Use the same browser notepad prompt in Installation and Quickstart. Let readers try the entire tutorial without installing a Skill.
-  - Teach styles and features in three steps. Compare two designs with identical behavior, then compare two save policies in the chosen design. Capture the chosen combination and show the result of reopening the note.
-  - Start the notepad Quickstart with a large sketch of the reader imagining an app and a smaller sketch for each step. Use conversational headings and introduce the situation before giving instructions.
-cases:
+  - Show a single working main app and its project.yml first. Show the project tree and full specifications when a reader requests an alternative. Distinguish styling decisions from behavior.
+  - Compare two designs with identical behavior and two save policies in the chosen design. Integrate only chosen differences into main. Follow with an ordinary request that changes main without naming a target.
+  - Start the notepad Quickstart with a large sketch of the reader imagining an app and smaller sketches to illustrate key choices. Use conversational headings and introduce the situation before giving instructions.
+tests:
+  - name: Trace the first prompt to its results
+    input:
+      state: The first prompt asks for one Paper notepad with manual saving.
+      action: The reader requests a Night alternative and then an automatic save alternative.
+    expected: Show project.yml and app/index.html at the root, then outputs/001-night/ and outputs/002-auto/ with their independent files. Keep the main save behavior until an explicit change.
   - name: Compare designs independently of behavior
-    given: Paper and Night both save only on request.
-    when: Choose Night, edit the meeting and switch back to Paper.
-    then: Both save variants adopt the same appearance. Their saved contents and save policies stay intact. The shared YAML reflects the chosen style.
+    input:
+      state: Paper and Night both save only on request.
+      action: Choose Night, edit the meeting and switch back to Paper.
+    expected: Both save variants adopt the same appearance. Their saved contents and save policies stay intact. Only the comparison changes. Choosing a style for main later does not rewrite the earlier experiment.
   - name: Compare save policies in Quickstart
-    given: Both notepads contain a saved meeting at 3 PM.
-    when: Change it to 4 PM without pressing Save and reopen both.
-    then: Manual saving restores 3 PM and automatic saving restores 4 PM. Switching the selected policy changes the YAML and which version passes the same test.
+    input:
+      state: Both notepads contain a saved meeting at 3 PM.
+      action: Change it to 4 PM without pressing Save and reopen both.
+    expected: Manual saving restores 3 PM and automatic saving restores 4 PM. Switching the selected policy changes the YAML and which version passes the same test.

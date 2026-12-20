@@ -29,7 +29,7 @@
 <body>
 <a href="#article" class="skip">본문으로 건너뛰기</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/pixel.html">English</option><option value="ko" lang="ko" data-page="../ko/pixel.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pixel.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pixel.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pixel.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pixel.html">Español</option><option value="ru" lang="ru" data-page="../ru/pixel.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pixel.html">Français</option><option value="de" lang="de" data-page="../de/pixel.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/pixel.html">English</option><option value="ko" lang="ko" data-page="../ko/pixel.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pixel.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pixel.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pixel.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pixel.html">Español</option><option value="ru" lang="ru" data-page="../ru/pixel.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pixel.html">Français</option><option value="de" lang="de" data-page="../de/pixel.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -43,7 +43,7 @@
 <a href="concepts.html#context">AI 코딩과 명세의 역할</a>
 <a href="concepts.html#iteration">점진적 개발과 피드백</a>
 <a href="concepts.html#markdown-and-yaml">Markdown과 YAML</a>
-<a href="concepts.html#maturity">명세 성숙도와 구현 검증</a>
+<a href="concepts.html#checks">명세 검사와 구현 검증</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">전체 예제</a>
@@ -55,16 +55,17 @@
 <a href="grove.html">새싹 서바이벌</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">outputs 폴더와 버전 관리</a>
-<a href="guides.html#compare">AI가 만든 두 화면 비교하기</a>
+<a href="outputs.html">메인과 비교용 버전</a>
+<a href="guides.html#compare">두 화면을 비교해 반영하기</a>
 <a href="guides.html#existing">기존 프로젝트에 적용하기</a>
 <a href="guides.html#handoff">새 대화에서 이어서 개발하기</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">project.yml 구조</a>
-<a href="spec.html#maturity">기능별 명세 성숙도</a>
+<a href="spec.html#structure">프로젝트와 명세 파일</a>
+<a href="spec.html#requirements">기능, 규칙, 테스트</a>
 <a href="spec.html#yaml-fields">YAML 필드별 작성 방법</a>
 <a href="spec.html#files">기능별로 파일 나누기</a>
+<a href="spec.html#history">변경 이력 남기기</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -103,10 +104,11 @@
 <section><div class="tag">02　/　Evolve · 기존 버전 개선</div><h2>한 번의 Undo로 어디까지 되돌릴까요?</h2>
 <p>한 칸만 칠해 보면 어느 방식이든 같은 결과가 나옵니다. 차이가 드러나도록 마우스 버튼을 누른 채로 다섯 칸을 한 번에 칠해 보겠습니다.</p>
 <div class="agent-prompt">
-<blockquote>되돌리기(Undo)랑 다시 실행하기(Redo)를 추가해 줘. A는 한 칸씩, B는 한 획씩 되돌리게 해 줘. 빨간 다섯 칸 위에 파란 선을 한 번에 그어서 두 버전을 비교해 보고 싶어.</blockquote>
+<blockquote>메인은 그대로 두고 Undo와 Redo가 있는 두 가지 대안을 만들어 줘. A는 한 칸씩, B는 한 획씩 되돌리게 해 줘. 빨간 다섯 칸 위에 파란 선을 한 번에 긋고 Undo를 눌러서 비교해 줘.</blockquote>
 </div>
-<p>편집 기록(<code>History</code>)에는 우선 Undo와 Redo가 필요하다는 점만 적습니다. 한 번에 어디까지 되돌릴지는 두 버전을 써 보고 결정합니다.</p>
-<div class="code"><div>project.yml · 첫 명세<button data-copy>복사</button></div><pre id="base">project: Pixel Paint
+<p>그림판의 편집 기록을 관리하는 기능 이름은 <code>History</code>입니다. 여기에는 Undo와 Redo 동작을 적습니다. 프로젝트의 변경 사항을 기록하는 YAML 필드 <code>history</code>와는 용도가 다릅니다.</p>
+<div class="code"><div>project.yml · 첫 명세<button data-copy>복사</button></div><pre id="base">kimjang: "0.5"
+project: Pixel Paint
 desc: Draw a small icon on a 12 by 12 grid in a browser.
 features:
   - name: Drawing
@@ -126,10 +128,10 @@ features:
 <p>A에서는 마지막 한 칸이, B에서는 다섯 칸이 빨간색으로 돌아옵니다. 이번에는 Undo 직후 다른 칸을 칠해 보세요. 두 버전 모두 이전 편집을 Redo로 복원할 수 없게 됩니다.</p></section>
 <section><div class="tag">03　/　Capture · 명세에 반영</div><h2>왜 완성된 그림만으로는 Undo를 테스트할 수 없을까요?</h2>
 <p>다섯 칸을 한 번에 그은 그림과 한 칸씩 다섯 번 칠한 그림은 똑같이 보입니다. 하지만 한 획씩 되돌리는 버전에서는 각각 다섯 칸과 한 칸이 복원됩니다. 마우스 버튼을 누른 뒤 손을 뗄 때까지가 한 획이기 때문입니다.</p>
-<p>아래에서 단위를 고르면 <strong>시작 상태와 편집 순서, 기대 결과</strong>를 묶은 사례(Case)가 명세에 어떻게 들어가는지 볼 수 있습니다.</p>
+<p>메인에 적용할 단위를 고르세요. AI에게 보낼 요청과 명세에 남길 편집 순서, 기대 결과가 함께 바뀝니다.</p>
 <div class="actions"><button class="capture" data-pick="cell">A · 한 칸</button><button class="capture" data-pick="stroke">B · 한 획</button><button class="clear" data-pick="">결정 보류</button></div>
 <div class="agent-prompt"><blockquote id="decision-request"></blockquote></div>
-<div class="code"><div>project.yml · 편집 기록<button data-copy>복사</button></div><pre id="updated"></pre></div>
+<div class="code"><div>project.yml · 메인의 Undo 규칙<button data-copy>복사</button></div><pre id="updated"></pre></div>
 <h3>같은 그림에서 시작해 편집 순서를 바꿉니다</h3>
 <p>첫 검사는 Undo로 돌아온 빨간 칸의 수를 셉니다. 다음 두 검사는 Undo 직후 Redo를 누를 때와, 새로 칠한 뒤 Redo를 누를 때를 비교합니다.</p>
 <div class="checklist" id="checks" aria-live="polite"></div>
@@ -138,7 +140,7 @@ features:
 
 <section id="repair">
 <div class="tag">04　/　Lint · Test · Repair</div>
-<h2>명세가 맞아도 구현은 틀릴 수 있습니다</h2><p>기능별 명세가 얼마나 구체적인지를 Level로 표시합니다. 위에서 단위를 고르면 History에 규칙과 완성된 사례가 생겨 Level 2가 됩니다. kjlint가 통과해도 프로그램이 그 사례대로 동작하는지는 직접 실행해 봐야 합니다.</p>
+<h2>명세가 맞아도 구현은 틀릴 수 있습니다</h2><p>그리기 방식이 같아도 실행 취소의 단위에 따라 되돌아가는 칸이 달라집니다. 선택하면 <code>History</code>에 규칙과 테스트가 생깁니다. 화면이 실제로 몇 칸을 되돌리는지 확인해 보세요.</p><p>실제로는 메인의 규칙에 맞춰 구현을 검사합니다. 아래에서는 실패와 수정을 직접 확인할 수 있도록 일부러 다른 방식으로 동작하는 복사본을 씁니다.</p>
 <div class="agent-prompt"><blockquote>선택한 Undo 규칙과 반대로 동작하는 버전을 복사해서 테스트해 줘. 실패를 확인한 다음 복사본만 고치고 같은 테스트를 다시 실행해 줘.</blockquote></div>
 <div class="diagnosis">
 <div class="actions"><button class="button" id="repair-run">복사본 수정 후 재검사</button><button class="clear" id="repair-reset">오류 재현</button></div>
@@ -159,7 +161,7 @@ features:
 
 <dl class="recap">
 <div><dt>처음 요청</dt><dd>브라우저에서 마우스로 작은 아이콘을 그릴 수 있는 12×12 픽셀 그림판을 만들어 줘. 색을 골라 선을 긋고 지울 수 있으면 돼. 덧칠해 볼 수 있게 딸기 그림도 하나 넣어 줘.</dd></div>
-<div><dt>지금은</dt><dd><span id="paint-now" data-a="다섯 칸을 한 번에 칠하고 Undo를 누르면 마지막 한 칸만 원래 색으로 돌아옵니다." data-b="다섯 칸을 한 번에 칠하고 Undo를 누르면 한 획 전체가 원래 색으로 돌아옵니다." data-later="아직 어느 쪽을 쓸지 정하지 않았습니다. 지금 설정으로 더 써 보셔도 됩니다. 명세에는 두 버전이 함께 지킬 내용만 남아 있습니다."></span></dd></div>
+<div><dt>지금은</dt><dd><span id="paint-now" data-a="다섯 칸을 한 번에 칠하고 Undo를 누르면 마지막 한 칸만 원래 색으로 돌아옵니다." data-b="다섯 칸을 한 번에 칠하고 Undo를 누르면 한 획 전체가 원래 색으로 돌아옵니다." data-later="아직 결정을 보류한 상태입니다. 지금 보이는 설정은 더 써 볼 수 있지만 메인 명세에는 이 선택을 추가하지 않았습니다."></span></dd></div>
 </dl>
 <p class="takeaway">이미지 파일에는 완성된 그림이 남습니다. 명세에 편집 순서와 복원할 색까지 남겨 두면, 편집 기록을 저장하는 코드를 바꾼 뒤에도 같은 그림으로 Undo를 검사할 수 있습니다.</p>
 </section>

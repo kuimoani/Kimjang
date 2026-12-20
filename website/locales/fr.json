@@ -32,12 +32,12 @@
     "text": "Sprout Guard"
   },
   "nav09": {
-    "source": "33a4e38b4fb696ae",
-    "text": "Versions dans outputs/"
+    "source": "1c05070e85f4b08a",
+    "text": "Version principale et variantes"
   },
   "nav10": {
-    "source": "bbda158fe52cadad",
-    "text": "Comparer deux écrans créés par l’IA"
+    "source": "03c7b37b8019ed73",
+    "text": "Comparer deux interfaces et retenir les changements"
   },
   "nav11": {
     "source": "9afc79749d8a5a0f",
@@ -48,12 +48,12 @@
     "text": "Reprendre dans un autre chat"
   },
   "nav13": {
-    "source": "892d7ae5ee3ee354",
-    "text": "Structure de project.yml"
+    "source": "cc7e2da6282c14b4",
+    "text": "Projet et fichiers de spécification"
   },
   "nav14": {
-    "source": "2d6d73eb8ec7bae2",
-    "text": "Maturité par fonctionnalité"
+    "source": "97902357e93e8fc0",
+    "text": "Fonctionnalités, règles et tests"
   },
   "nav15": {
     "source": "84c2dc9d65521db4",
@@ -72,16 +72,16 @@
     "text": "Haut de page ↑"
   },
   "index01": {
-    "source": "25dc34035c9ef81e",
-    "text": "Kimjang est une méthode de développement incrémental avec l’IA. Consignez les exigences découvertes en pratique dans un fichier YAML et testez les versions suivantes."
+    "source": "9f711ba8364a7d15",
+    "text": "Kimjang propose de développer par étapes avec l’IA, de consigner dans un fichier YAML les exigences découvertes en chemin et de vérifier le comportement de l’application à chaque évolution du code."
   },
   "index02": {
     "source": "d844d97830ae05ea",
     "text": "Une jarre de kimchi remplie de chou et de radis"
   },
   "index03": {
-    "source": "cbf2dd70bb5f02e6",
-    "text": "Une spécification commune guide le développement (SDD) et fait référence pour les exigences (SSOT). L’IA écrit le code (AI Coding). On compare les versions (Multiple Outputs), on vérifie la spécification et le comportement du logiciel (Lint & Test), puis on consigne les décisions (Capture). Les exigences se précisent à chaque cycle (Incremental Development)."
+    "source": "85796274fe171d18",
+    "text": "Vous convenez d’une spécification avec l’IA pour créer et vérifier l’application. En cas de doute, comparez des variantes. Complétez ensuite la spécification avec les exigences découvertes à l’usage."
   },
   "index04": {
     "source": "757cacd4fab5759b",
@@ -92,20 +92,20 @@
     "text": "Avec Kimjang, ce sont <strong>vos prompts et la spécification YAML</strong>."
   },
   "index06": {
-    "source": "0d81a7cee15f735a",
-    "text": "Décrivez la fonctionnalité souhaitée et essayez plusieurs versions créées par l’IA. Une fois votre choix fait, l’agent consigne dans le fichier YAML les comportements à conserver et teste les versions suivantes selon les mêmes critères."
+    "source": "9348b15316a2a7cc",
+    "text": "Décrivez à l’IA la fonction souhaitée, puis essayez l’application. Consignez vos découvertes dans la spécification pour poursuivre le développement sur les mêmes bases dans la prochaine conversation."
   },
   "index07": {
     "source": "0997e09168c4a773",
     "text": "<strong>Kimjang, 김장</strong> désigne la tradition coréenne de préparer et de partager le kimchi ensemble. Chacun apporte son savoir-faire, puis on laisse le temps au kimchi de fermenter."
   },
   "index08": {
-    "source": "16a0c700dbbe6827",
-    "text": "De la spécification au logiciel, puis retour"
+    "source": "f0709f53c7675c3c",
+    "text": "De la première demande aux exigences pour la suite"
   },
   "index09": {
-    "source": "168d9b5d22f350b8",
-    "text": "Difficile de connaître tous les besoins dès le départ. Kimjang propose un <a href=\"concepts.html#iteration\"><strong>développement incrémental avec l’IA</strong></a> qui intègre à la version suivante ce que l’usage révèle."
+    "source": "4d5800f49b660d58",
+    "text": "C’est souvent à l’usage qu’on découvre ce dont on a besoin. Avec Kimjang, vous alternez réalisation et vérification avec l’IA pour préciser vos exigences au fil du développement."
   },
   "index10": {
     "source": "da759bda3a5140db",
@@ -124,60 +124,60 @@
     "text": "Le modèle en cascade commence par les matériaux et les fondations, la méthode agile par une tente et l’IA par un château. Tous trois aboutissent à la même maison bleue."
   },
   "introduction03": {
-    "source": "4c2cd97a14b762e7",
-    "text": "L’IA joue le rôle de compilateur, lit les prompts et la spécification YAML et enregistre plusieurs versions dans outputs/."
+    "source": "c14e5179bd4b949d",
+    "text": "L’IA lit le prompt et la spécification YAML pour produire plusieurs implémentations"
   },
   "introduction04": {
     "source": "49e21712bd321d90",
     "text": "Un développeur compare deux versions et note les comportements qu’il souhaite conserver."
   },
   "introduction05": {
-    "source": "206b65fda07f6abb",
-    "text": "Faut-il ajouter les fonctionnalités une par une ?"
+    "source": "2d80b0f274d1da74",
+    "text": "Peut-on prévoir toutes les fonctionnalités dès le départ ?"
   },
   "introduction06": {
-    "source": "57f5c76693efaa13",
-    "text": "Avec l’IA, écrire du code coûte moins cher. On peut essayer un produit presque fini et ne garder que les fonctions utiles."
+    "source": "1829a1d803726be5",
+    "text": "Grâce à l’IA, une première réalisation coûte moins cher. Et si on commençait par essayer une application presque complète, puis qu’on retirait le superflu pour arriver au résultat souhaité ?"
   },
   "introduction07": {
     "source": "ce4fb44d0e3a947c",
     "text": "Illustration · <a href=\"https://www.linkedin.com/feed/update/urn:li:activity:7538631887972401153/\" target=\"_blank\" rel=\"noopener noreferrer\">Publication LinkedIn</a>"
   },
   "introduction08": {
-    "source": "ed0aa8bbaab6a656",
-    "text": "Kimjang propose un développement incrémental avec l’IA qui permet de <strong>consigner les besoins découverts à l’usage</strong>."
+    "source": "a45154a4a4ba259d",
+    "text": "Après un essai, on sait quoi changer. Mais à mesure que la conversation s’allonge et que le code évolue, où retrouver les décisions prises en chemin ?"
   },
   "introduction09": {
     "source": "0861a0947e6aa3ff",
     "text": "Si l’IA est le compilateur, où se trouve notre code source ?"
   },
   "introduction10": {
-    "source": "1fca18c09b7f72f4",
-    "text": "Décrivez la fonctionnalité souhaitée. L’IA interprète la demande et écrit le code. Par analogie avec la compilation, <strong>vos prompts et la spécification YAML constituent le code source</strong>."
+    "source": "35f54a13ae37fd49",
+    "text": "Le prompt décrit ce que vous voulez changer maintenant. La spécification YAML précise ce qui doit rester vrai par la suite. On peut comparer l’IA à un compilateur qui lit ces deux entrées pour produire un programme exécutable."
   },
   "introduction11": {
-    "source": "dce8cc79797dc72d",
-    "text": "Une phrase suffit pour commencer. Le <strong>prompt</strong> décrit la tâche du moment. La <strong>spécification YAML</strong> précise le comportement à conserver pour chaque fonctionnalité."
+    "source": "7484973c440e0987",
+    "text": "Au départ, une phrase peut suffire pour décrire la fonction souhaitée. Avec le Skill Kimjang, l’IA crée l’application et inscrit les exigences convenues dans <code>project.yml</code> à la racine du projet."
   },
   "introduction12": {
-    "source": "0556f33088b52bc5",
-    "text": "Les nouveaux membres de l’équipe et les agents retrouvent les règles et leurs tests dans <a href=\"spec.html#structure\"><code>project.yml</code></a> sans relire tous les échanges."
+    "source": "9161758d2c9c8493",
+    "text": "Ce fichier sert aussi de référence dans une nouvelle conversation. L’IA compare le code à la spécification pour repérer ce qu’il faut préserver, puis vérifie le comportement après modification."
   },
   "introduction13": {
-    "source": "a987dee5afe02fff",
-    "text": "Pourquoi créer plusieurs versions à partir de la même spécification ?"
+    "source": "af36eb682b7ad415",
+    "text": "Et si les deux solutions semblent convenir ?"
   },
   "introduction14": {
-    "source": "377bf008390c1f88",
-    "text": "L’IA peut faire des choix différents sur les points encore ouverts. Pour les comparer, Kimjang <a href=\"outputs.html\">conserve chaque version séparément dans <code>outputs/</code></a>."
+    "source": "ef43177c0d205d8e",
+    "text": "En général, vous améliorez une seule application. Si vous hésitez entre deux approches, demandez à l’IA de créer des variantes dans <code>outputs/</code>. Elle préserve la version principale."
   },
   "introduction15": {
-    "source": "698449328fcb7eee",
-    "text": "Testez chaque version avec les mêmes données et comparez les résultats à vos attentes. Si les deux passent les tests, essayez-les côte à côte pour voir laquelle vous convient le mieux."
+    "source": "a24733ab3fcd9001",
+    "text": "Deux versions qui répondent aux mêmes exigences peuvent offrir des expériences différentes. Essayez-les et choisissez ce qui vous convient."
   },
   "introduction16": {
-    "source": "2e394133a7600a28",
-    "text": "Poursuivez le développement à partir de votre version préférée. L’agent utilise le <a href=\"installation.html#skills\">Skill Kimjang</a> pour consigner vos choix dans la spécification qui guidera la prochaine version."
+    "source": "b866737d1c00dd95",
+    "text": "Demandez à l’IA d’intégrer votre sélection à la version principale. Elle met à jour le code et la spécification. Vous poursuivez dans le même projet."
   },
   "introduction17": {
     "source": "734d8ac7340f43be",
@@ -192,8 +192,8 @@
     "text": "Installer le Skill Kimjang"
   },
   "installation03": {
-    "source": "d2713aa332667636",
-    "text": "Le Skill Kimjang regroupe les consignes de rédaction et de vérification des spécifications et fournit un linter. Installez-le une fois pour éviter de répéter ces consignes à chaque conversation. Ensuite, décrivez la fonctionnalité souhaitée comme d’habitude."
+    "source": "09dc107c6b78e6d7",
+    "text": "Le Skill Kimjang indique à l’IA comment lire la spécification, réaliser l’application et la vérifier. Il inclut <code>kjlint</code> pour contrôler la spécification."
   },
   "installation04": {
     "source": "452104a9904c479f",
@@ -236,12 +236,12 @@
     "text": "3. Appelez le Skill dans une nouvelle conversation"
   },
   "installation14": {
-    "source": "ca5129a42e29f9d2",
-    "text": "Ouvrez une discussion dans le dossier du projet et envoyez cette demande. Écrivez dans le bloc-notes et vérifiez la présence de <code>project.yml</code> à la racine. <a href=\"quickstart.html#generate\">Suivez le même parcours dans Quickstart</a>."
+    "source": "b3c6058d9349de17",
+    "text": "Ouvrez un nouveau dossier de projet et formulez la demande suivante. Vous partez des mêmes conditions que pour le <a href=\"quickstart.html#generate\">bloc-notes du Quickstart</a>."
   },
   "installation15": {
-    "source": "dfef7ab333b20b95",
-    "text": "Crée deux blocs-notes pour le navigateur. Pour Paper, utilise du papier jaune ligné. Pour Night, du texte clair sur fond bleu marine. Les deux doivent enregistrer uniquement quand je clique sur Enregistrer."
+    "source": "6171b66fcdd413f0",
+    "text": "Crée un bloc-notes pour navigateur avec du papier jaune ligné. Quand je clique sur Enregistrer, je veux retrouver mon texte à la réouverture. Tout doit tenir dans un seul fichier HTML."
   },
   "installation16": {
     "source": "c79803406bfbfb21",
@@ -272,8 +272,8 @@
     "text": "Copier"
   },
   "quickstart01": {
-    "source": "b67d527d917840f5",
-    "text": "Comparez les présentations et les modes d’enregistrement d’un bloc-notes, puis consignez votre combinaison préférée dans la spécification."
+    "source": "c2bf24870a4381f9",
+    "text": "Créez un bloc-notes, comparez les interfaces et les modes d’enregistrement, puis intégrez votre combinaison à la version principale et ajoutez un compteur de caractères."
   },
   "quickstart02": {
     "source": "8634ad0b563bb90d",
@@ -304,48 +304,48 @@
     "text": "Créons un bloc-notes pour commencer"
   },
   "quickstart12": {
-    "source": "6658088c68f1069c",
-    "text": "En pleine réunion, vous devez noter rapidement le prochain rendez-vous. Faites quelques essais pour voir quelle présentation vous paraît la plus lisible et si vous préférez cliquer sur « Enregistrer » à chaque fois."
+    "source": "b67c1f8ee1cf9e8d",
+    "text": "Créons un bloc-notes pour noter la date de la prochaine réunion et la retrouver plus tard. La sauvegarde automatique et le mode nuit peuvent attendre. Commençons par enregistrer une note."
   },
   "quickstart13": {
     "source": "86c717a8031509ab",
     "text": "Pour travailler dans votre projet, installez le <a href=\"installation.html#skills\">Skill Kimjang</a> et <a href=\"installation.html#runtime\">Node.js ou Python</a>."
   },
   "quickstart14": {
-    "source": "d78d1dbd294fee89",
-    "text": "Quelle version trouvez-vous la plus lisible ?"
+    "source": "a9329e16026ec157",
+    "text": "Enregistrons une note et rouvrons-la"
   },
   "quickstart15": {
-    "source": "4f6264ae1277c212",
-    "text": "Commençons par afficher la même note de deux façons. Gardons le même mode d’enregistrement pour comparer uniquement les deux présentations."
+    "source": "a4a1d8cb2ee0dea5",
+    "text": "Ouvrez un dossier de projet vide et faites la demande suivante. Appelons ce premier bloc-notes Paper."
   },
   "quickstart16": {
-    "source": "06e2dfbf72c3fc82",
-    "text": "Ce que vous écrivez dans un bloc-notes apparaît aussi dans l’autre. Dans les deux cas, vous devez cliquer sur « Enregistrer » pour conserver vos modifications."
+    "source": "11136a8645c58bb3",
+    "text": "Les deux interfaces affichent le même texte pour faciliter la comparaison de la lisibilité. Sur cette page, seul le texte saisi est commun aux deux."
   },
   "quickstart23": {
-    "source": "ec08987d44214b91",
-    "text": "Que se passe-t-il si vous oubliez d’enregistrer ?"
+    "source": "b01fb5f0c62cd5b9",
+    "text": "L’heure de la réunion change. Et si vous oubliez d’enregistrer ?"
   },
   "quickstart24": {
-    "source": "ad5ccc10d60e8cc5",
-    "text": "La réunion de vendredi est décalée de 15 h à 16 h. Gardons la présentation choisie et comparons cette fois les modes d’enregistrement à décrire dans <code>features</code>."
+    "source": "37c5539a01c3e6c8",
+    "text": "La réunion de vendredi passe de 15 h à 16 h. Si vous fermez la fenêtre juste après la modification, retrouverez-vous le nouvel horaire ? Gardons le même design et changeons seulement le mode d’enregistrement."
   },
   "quickstart25": {
-    "source": "301cdaacef52a31b",
-    "text": "Crée aussi un bloc-notes avec la présentation {design} et l’enregistrement automatique. Enregistre le texte à chaque modification. Laisse le bloc-notes à enregistrement manuel tel quel."
+    "source": "703d456bff74e0d4",
+    "text": "Crée une autre version avec le design {design} et l’enregistrement automatique à chaque modification du texte. Laisse les autres blocs-notes intacts."
   },
   "quickstart26": {
-    "source": "aedf3a1f21da4f02",
-    "text": "Dans les deux blocs-notes, la réunion est enregistrée pour 15 h. Cliquez sur <strong>Passer à 16 h</strong>, puis directement sur <strong>Rouvrir les deux</strong> sans cliquer sur « Enregistrer »."
+    "source": "7fd1648149f54bed",
+    "text": "Cliquez sur <b>Passer à 16 h</b>, puis sur <b>Rouvrir les deux</b> sans enregistrer."
   },
   "quickstart28": {
-    "source": "e3805529152e2a6b",
-    "text": "Quel bloc-notes créer la prochaine fois ?"
+    "source": "0022beffcadf14d0",
+    "text": "Quel bloc-notes souhaitez-vous garder ?"
   },
   "quickstart29": {
-    "source": "6b2d45013efed0a0",
-    "text": "Choisissez la présentation et le mode d’enregistrement à conserver pour les prochaines versions. Indiquez votre choix à l’IA pour qu’elle l’ajoute aux exigences communes dans le fichier <code>project.yml</code> à la racine du projet."
+    "source": "93aca3b97c344aba",
+    "text": "Quelle que soit l’interface essayée, choisissez séparément le design et le mode d’enregistrement de la version principale. Vous pouvez essayer l’enregistrement automatique dans Night et le reprendre en gardant le design Paper. Cette intégration ciblée s’appelle <b>Selective Merge</b>."
   },
   "quickstart36": {
     "source": "b8acf443c468b10a",
@@ -364,8 +364,8 @@
     "text": "B · Automatique"
   },
   "quickstart41": {
-    "source": "7b15296476234aaf",
-    "text": "Pour changer uniquement la présentation, modifiez <code>styles</code>. Pour changer le mode d’enregistrement, modifiez <code>features</code>. <a href=\"pomodoro.html#timer-styles\">Découvrez aussi comment modifier une seule des deux versions du Pomodoro Timer.</a>"
+    "source": "76c45a9eb0b68a60",
+    "text": "Ajoutons un compteur de caractères à la version principale"
   },
   "quickstart42": {
     "source": "d75b7d5283bdffa3",
@@ -376,8 +376,8 @@
     "text": "01　/　Generate · Créer la première version"
   },
   "quickstart45": {
-    "source": "be2d7e3bd3cef354",
-    "text": "Recharger la page réinitialise les démos."
+    "source": "b756a2f16cadfc68",
+    "text": "Essayez ici d’enregistrer et de rouvrir une note. Recharger la page rétablit l’état initial."
   },
   "quickstart51": {
     "source": "762853367f72709d",
@@ -416,8 +416,8 @@
     "text": "Décider plus tard"
   },
   "quickstart62": {
-    "source": "9cce4b42d4374287",
-    "text": "project.yml · Bloc-notes"
+    "source": "6c787b786011e33a",
+    "text": "project.yml · Spécification principale après intégration"
   },
   "concepts01": {
     "source": "4c4166b0392b5287",
@@ -444,8 +444,8 @@
     "text": "Markdown et YAML"
   },
   "concepts07": {
-    "source": "f77a921778e97be7",
-    "text": "Maturité et vérification"
+    "source": "68e3ba4d9db43488",
+    "text": "Vérifier la spécification et la réalisation"
   },
   "concepts08": {
     "source": "448df5ae24ab16dc",
@@ -472,8 +472,8 @@
     "text": "Le code est remplaçable"
   },
   "concepts14": {
-    "source": "4f1b2f2fe4a4ccbb",
-    "text": "Les critères de vérification permettent de refaire les mêmes tests après une réécriture complète. <a href=\"outputs.html\">Gardez chaque version dans <code>outputs/</code></a> pour reprendre celle de votre choix."
+    "source": "518b49a8a03d3c1d",
+    "text": "En consignant les comportements convenus et les critères de vérification, vous pouvez remplacer l’implémentation. Vous savez ce qui tient au code actuel et ce qu’il faudra préserver dans la prochaine version."
   },
   "concepts15": {
     "source": "9694992631cdc0bf",
@@ -492,8 +492,8 @@
     "text": "C’est pourquoi Kimjang adopte le <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://en.wikipedia.org/wiki/Iterative_and_incremental_development\">développement incrémental</a>. Créez, essayez et ajustez selon vos besoins. Si la première version suffit, vous pouvez vous arrêter là."
   },
   "concepts19": {
-    "source": "36b0bdd6153950e7",
-    "text": "La modification concerne-t-elle uniquement cette version ou aussi les suivantes ?"
+    "source": "c67345fa36e90e5f",
+    "text": "Quand mettre à jour la spécification ?"
   },
   "concepts20": {
     "source": "01dfd369cfa718dd",
@@ -504,36 +504,36 @@
     "text": "Amélioration du champ de saisie"
   },
   "concepts22": {
-    "source": "d7d06ee6b93d919d",
-    "text": "Comparez A, où Entrée envoie le message, et B, où Entrée insère un saut de ligne."
+    "source": "32f4fa0f6920b867",
+    "text": "Dans la première fenêtre de chat, Entrée envoie le message."
   },
   "concepts23": {
-    "source": "99e955f99f47a156",
-    "text": "Pour comparer avec B, demandez une variante B.1 distincte où seul le bouton Envoyer est agrandi."
+    "source": "68c04c56e407a75f",
+    "text": "Nous agrandissons le champ de saisie de la version principale pour permettre les retours à la ligne."
   },
   "concepts24": {
-    "source": "7cd202ed3b5915e1",
-    "text": "Si vous retenez uniquement le saut de ligne, consignez cette règle. Le bouton agrandi reste propre à B.1."
+    "source": "411f230d8cece477",
+    "text": "Si Entrée doit insérer un saut de ligne, consignons cette règle et le résultat attendu dans la spécification principale."
   },
   "concepts25": {
-    "source": "d18381b210cbca74",
-    "text": "Avec <a href=\"installation.html#skills\">Kimjang Skill</a>, l’IA peut essayer des valeurs provisoires dans la première version sans les inscrire dans la spécification. Après votre essai, elle ne pose de question que si un doute subsiste sur les comportements importants à conserver."
+    "source": "ffe85de5e1aaf024",
+    "text": "« Je préfère la deuxième » ne dit pas si vous appréciez le saut de ligne ou le grand bouton d’envoi. L’IA précise la question si la réponse change le comportement à conserver."
   },
   "concepts26": {
-    "source": "d113bf558ea584cd",
-    "text": "<strong>Vous</strong>　Je préfère B.1."
+    "source": "12b16fab2b56f71e",
+    "text": "<b>Utilisateur</b> La deuxième est plus pratique."
   },
   "concepts27": {
-    "source": "341435ac933057ef",
-    "text": "<strong>IA</strong>　Faut-il garder à la fois le saut de ligne avec Entrée et le bouton Envoyer agrandi ?"
+    "source": "bf5a64f789fdb0a3",
+    "text": "<b>IA</b> Dois-je intégrer à la version principale le saut de ligne avec Entrée et le grand bouton d’envoi ?"
   },
   "concepts28": {
-    "source": "a42ceacd0ca3ebfa",
-    "text": "<strong>Vous</strong>　Garde le saut de ligne avec Entrée. N’envoie le message que si je clique sur Envoyer. Je déciderai plus tard de la taille du bouton."
+    "source": "4f52439f54961b58",
+    "text": "<b>Utilisateur</b> Seulement le saut de ligne. Garde la taille actuelle du bouton et fais en sorte que seul ce bouton envoie le message."
   },
   "concepts29": {
-    "source": "3368ceedde8ff4fa",
-    "text": "Si votre demande est claire, l’agent la consigne directement."
+    "source": "c664d3dbeed44d22",
+    "text": "L’IA modifie alors la saisie dans le chat principal et vérifie sa conformité à la spécification. Si la demande est déjà claire, elle n’a pas à reposer la question."
   },
   "concepts30": {
     "source": "97648238df5a96d2",
@@ -545,75 +545,75 @@
   },
   "concepts32": {
     "source": "1104f55730341d91",
-    "text": "## Compose a message\n\nEnter starts a new line.\nOnly the Send button sends a message.\n\nType “Hi” and press Enter.\n\n- The field has two lines.\n- No messages are sent."
+    "text": "## Rédiger un message\n\nEntrée insère un saut de ligne.\nSeul le bouton Envoyer envoie le message.\n\nSaisissez « Hi » et appuyez sur Entrée.\n\n- Le champ contient deux lignes.\n- Aucun message n’est envoyé."
   },
   "concepts33": {
-    "source": "41f4d69d80e93462",
-    "text": "features:\n  - name: Compose a message\n    rules:\n      - Enter starts a new line.\n      - Only the Send button sends a message.\n    examples:\n      - input:\n          text: Hi\n          key: Enter\n        expected:\n          lines: 2\n          sent: 0"
+    "source": "a2307b2a21b05556",
+    "text": "kimjang: \"0.5\"\nproject: Messagerie\nfeatures:\n  - name: Rédiger un message\n    rules:\n      - Entrée insère un saut de ligne.\n      - Seul le bouton Envoyer envoie le message.\n    tests:\n      - name: Saut de ligne en cours de saisie\n        input: Saisir « Hi » et appuyer sur Entrée.\n        expected: Deux lignes et 0 message envoyé."
   },
   "concepts34": {
-    "source": "896dfcc24ae56534",
-    "text": "Le contexte suffit souvent pour distinguer règles et exemples en Markdown. Avec les champs YAML <code>rules</code> et <code>examples</code> de Kimjang, les outils les retrouvent même si le texte ou l’ordre change."
+    "source": "a61339bb5b227acc",
+    "text": "Avec Markdown, il faut lire le texte pour repérer les comportements convenus. En YAML, <code>rules</code> les regroupe et <code>tests</code> précise comment les vérifier. Déplacez une fonctionnalité dans un autre fichier et ses règles et tests suivent."
   },
   "concepts35": {
-    "source": "405f78d46bd8d828",
-    "text": "Une spécification précise garantit-elle une implémentation correcte ?"
+    "source": "4dd27610306ba44c",
+    "text": "Une spécification valide garantit-elle le bon fonctionnement de l’application ?"
   },
   "concepts36": {
-    "source": "b1a005e04625529f",
-    "text": "Vous savez peut-être déjà comment insérer un saut de ligne, mais vous hésitez encore sur le moment d’envoyer les notifications. La <strong>maturité de la spécification</strong> indique à quel point chaque fonctionnalité est définie."
+    "source": "883785b8ac815b57",
+    "text": "Difficile de définir tous les raccourcis clavier dès le début. Essayez le champ de saisie avant de décider du comportement à conserver."
   },
   "concepts37": {
-    "source": "3a38b9f449914725",
-    "text": "Le Skill Kimjang inclut <a href=\"tools.html#lint\"><code>kjlint</code></a>. Cet outil vérifie la structure YAML et détermine l’un des trois niveaux de maturité à partir des règles, des scénarios et des exemples."
+    "source": "9ba783c244226fa5",
+    "text": "Après une modification, l’IA vérifie que le fichier est lisible et que la messagerie se comporte comme prévu."
   },
   "concepts38": {
-    "source": "29ee1bb7ff289989",
-    "text": "Level"
+    "source": "a27cb9a67d3402f0",
+    "text": "Élément à vérifier"
   },
   "concepts39": {
-    "source": "0e82224a40ad1153",
-    "text": "Critères"
+    "source": "69deb85697b25386",
+    "text": "Méthode"
   },
   "concepts40": {
-    "source": "2a9a89a8e0429cee",
-    "text": "Rédiger un message"
+    "source": "e83fd6e99a58341e",
+    "text": "Ce que l’on apprend"
   },
   "concepts41": {
-    "source": "bd7d98ccc5fcfe95",
-    "text": "Aucune règle pour le moment."
+    "source": "d231b9e2c76e1acf",
+    "text": "Structure de la spécification"
   },
   "concepts42": {
-    "source": "cd7bc492ccd0b5e1",
-    "text": "Rédiger un message dans le champ de saisie."
+    "source": "66c626e62dedf4d7",
+    "text": "Vérifier le YAML avec kjlint"
   },
   "concepts43": {
-    "source": "746a0de50616b39a",
-    "text": "Des règles, sans scénario complet ni exemple."
+    "source": "cc65af98d53f77b3",
+    "text": "Les champs requis sont-ils présents et les valeurs à leur place ?"
   },
   "concepts44": {
-    "source": "d7ac17f7a1751d54",
-    "text": "Entrée insère un saut de ligne. Seul un clic sur Envoyer envoie le message."
+    "source": "c00b99c8da4d2a55",
+    "text": "Comportement de l’application"
   },
   "concepts45": {
-    "source": "f81ed882ca3cb43a",
-    "text": "Des règles et au moins un scénario complet ou un exemple."
+    "source": "b292b64a31a4d3fe",
+    "text": "Saisir un message et appuyer sur Entrée"
   },
   "concepts46": {
-    "source": "e7b5d166a2e1545a",
-    "text": "Saisissez « Hi » et appuyez sur Entrée. Une nouvelle ligne apparaît, mais aucun message n’est envoyé."
+    "source": "57610e466acfa900",
+    "text": "Passe-t-on à la ligne sans envoyer le message ?"
   },
   "concepts47": {
-    "source": "1986b1b3fe061d12",
-    "text": "<strong>On peut commencer à tout moment.</strong> Une structure valide passe le contrôle par défaut dès le Level 0. Définissez une <a href=\"kjlint.html\">cible par fonctionnalité</a> au besoin."
+    "source": "de48184c38337f1f",
+    "text": "Le nombre de règles et de tests donne une idée de l’étendue des vérifications. Inutile de répéter des consignes claires pour gonfler ces chiffres."
   },
   "concepts48": {
-    "source": "8d75fc8b49c146c4",
-    "text": "Testez le comportement de chaque version."
+    "source": "5f6b2de77d74c1d1",
+    "text": "Il faut exécuter l’application pour vérifier les règles"
   },
   "concepts49": {
-    "source": "6bc7f29d9213894c",
-    "text": "Pour vérifier la règle de séparation des lignes, tapez « Hi » dans les deux boîtes de chat et appuyez sur Entrée."
+    "source": "63cae50fdc2762be",
+    "text": "Si Entrée doit insérer un saut de ligne, appliquons le même test aux deux versions. Saisissez « Hi » et appuyez une fois sur Entrée. Voici les deux interfaces avant l’application de la nouvelle règle."
   },
   "concepts50": {
     "source": "846b2e3eff675ac2",
@@ -652,24 +652,24 @@
     "text": "<b class=\"pass\">PASS</b> · 0 envoyé"
   },
   "concepts59": {
-    "source": "bbc3d496d0770de0",
-    "text": "Lors de la mise en œuvre, l’agent corrige les violations des règles et relance les tests. Lorsqu’il est demandé uniquement de vérifier les choses, il laisse le code et les spécifications inchangés. Il marque les tests qu’il ne peut pas exécuter comme <code>NOT TESTED</code>, et explique pourquoi."
+    "source": "aa36d81aa0867099",
+    "text": "Après intégration dans la version principale, vérifiez le saut de ligne et l’absence d’envoi. L’ancienne version reste disponible pour comparaison. À spécification identique, les résultats peuvent varier selon l’implémentation."
   },
   "concepts60": {
-    "source": "fdba74524ca184d3",
-    "text": "Dans une nouvelle conversation, l’agent peut relire la même spécification. Plus besoin de lui réexpliquer le rôle de la touche Entrée."
+    "source": "7fcfd0b0812e9777",
+    "text": "L’usage peut changer vos priorités. Consignez uniquement ce que vous souhaitez conserver. Vous pouvez arrêter le développement dès que l’application vous convient."
   },
   "concepts61": {
     "source": "48c62a11c569ea07",
     "text": "Voir la référence des champs YAML →"
   },
   "examples01": {
-    "source": "fe24f3c49a80856b",
-    "text": "Essayez des applications et des jeux pour apprendre à définir vos exigences et à reprendre une ancienne version avec Kimjang."
+    "source": "385b8c163e1b1307",
+    "text": "Six exemples pour apprendre à améliorer une application, à rédiger une spécification à partir du code existant et à combiner des variantes."
   },
   "examples02": {
-    "source": "3356d421f3305814",
-    "text": "Créez deux versions à partir d’une seule spécification. Améliorez celle que vous préférez et enregistrez le comportement que vous souhaitez obtenir."
+    "source": "67760a2d3f75875f",
+    "text": "Essai et comparaison de plusieurs réalisations d’une même idée"
   },
   "examples03": {
     "source": "7665b892a1ebece5",
@@ -692,12 +692,12 @@
     "text": "Apprendre Kimjang par l’exemple"
   },
   "examples08": {
-    "source": "be33f6eef41f7806",
-    "text": "Commencez par décrire la fonctionnalité que vous souhaitez. Une fois la première version en main, vous verrez mieux ce que vous voulez changer ou conserver. Chacun de ces six projets aborde une question qui se pose au fil du développement."
+    "source": "84ef76e48c0f7337",
+    "text": "Vous savez quelle fonction créer mais hésitez sur le comportement le plus pratique ? Commencez par une petite application. Chacun des six exemples aborde un problème de développement. Essayez la démo et comparez les demandes adressées à l’IA avec les résultats."
   },
   "examples09": {
-    "source": "b235d2256103e4d9",
-    "text": "Si vous débutez, commencez par le projet 01. Sinon, choisissez le problème qui vous occupe. Les numéros suggèrent un ordre d’apprentissage. Le Level indique la maturité de la spécification de chaque fonctionnalité."
+    "source": "0b96c94039872960",
+    "text": "Commencez par Tâches du jour. Pour adopter Kimjang dans une application existante, passez directement au quatrième exemple, Flappy Cat."
   },
   "examples10": {
     "source": "56d63a9c94407850",
@@ -772,20 +772,20 @@
     "text": "Avons-nous besoin d’une règle d’ordre pour vérifier que les tâches sont bien exécutées ?"
   },
   "tasks06": {
-    "source": "63221024cdd2afac",
-    "text": "Créons une application web pour afficher et cocher les tâches du jour. Créer une version à partir des exigences actuelles, c’est l’étape <strong>Generate</strong>."
+    "source": "f1ac71da8e75a45a",
+    "text": "Créons une application web pour noter des tâches et cocher celles qui sont faites. La création d’une première version utilisable par l’IA s’appelle <b>Generate</b>."
   },
   "tasks07": {
     "source": "1e06e14679137ebe",
     "text": "Crée une liste de tâches à cocher dans le navigateur. Affiche dans l’ordre Répondre au courriel, Relire le code et Préparer la réunion."
   },
   "tasks08": {
-    "source": "8cb0b66f012bd94f",
-    "text": "Nous n’avons pas encore décidé où placer les tâches terminées. Si l’agent vous pose la question, demandez deux versions de la même liste. Cochez la même tâche dans les deux et observez l’ordre."
+    "source": "d4aca1bd2b05bd77",
+    "text": "Si une tâche cochée reste en place, on la retrouve facilement. Si elle descend, la suivante ressort mieux. Essayons les deux options à part de la version principale."
   },
   "tasks09": {
-    "source": "2f6625aabf27befa",
-    "text": "Crée deux versions avec les mêmes tâches. Dans A, laisse les tâches cochées en place. Dans B, déplace-les sous les tâches restantes."
+    "source": "77cdd6e8be99c19d",
+    "text": "Garde la version principale intacte et crée deux listes à comparer. Dans A, laisse les tâches cochées en place. Dans B, déplace-les sous les tâches restantes. Je veux pouvoir cocher la même tâche dans les deux listes."
   },
   "tasks10": {
     "source": "f493848cb409bfd6",
@@ -804,40 +804,40 @@
     "text": "Comparez la première ligne de chaque liste. Cliquez de nouveau au même endroit. Dans A, vous décochez « Répondre au courriel ». Dans B, vous cochez « Relire le code »."
   },
   "tasks14": {
-    "source": "98324088d370edc3",
-    "text": "Dans la première spécification, <code>desc</code> décrit l’objectif de vérifier que les tâches ont été accomplies. La fonctionnalité <code>Completed task order</code> n’a qu’un nom, car nous n’avons pas encore décidé où les tâches accomplies seront placées."
+    "source": "7a326fe2cf143849",
+    "text": "La première spécification prévoit de cocher les tâches et nomme la fonction de tri. Une fois la position choisie, on développe <code>Completed task order</code> en une entrée avec <code>name</code> et on y ajoute la règle."
   },
   "tasks15": {
     "source": "c68613001bd49828",
     "text": "L’agrandissement du texte dans B nous oblige-t-il également à le réorganiser de manière appropriée ?"
   },
   "tasks16": {
-    "source": "9af71aad475289a0",
-    "text": "Avec B, on peut cocher plusieurs tâches à la suite. Essayons une police plus grande. Gardez B et demandez une nouvelle version qui ne change que ce détail."
+    "source": "b1840d919b057a11",
+    "text": "Dans B, les tâches terminées descendent. Essayons une police plus grande. On pourrait modifier B directement, mais nous demandons une copie pour comparer les deux tailles."
   },
   "tasks17": {
     "source": "d69194d6fddf187e",
     "text": "Crée B.1 à partir de B en augmentant uniquement la taille de la police. Ne modifie ni A ni B."
   },
   "tasks18": {
-    "source": "8f6a273c1122f64e",
-    "text": "L’amélioration d’une version sélectionnée est appelée <strong>Evolve</strong>. Comparez les mêmes tâches que celles que vous avez vérifiées ci-dessus dans les deux versions ci-dessous."
+    "source": "49196244ae1804b0",
+    "text": "Améliorer une version existante s’appelle <b>Evolve</b>. Pour conserver B, l’IA crée B.1 avec une police plus grande dans un autre dossier. Vérifiez que les deux listes suivent le même ordre."
   },
   "tasks19": {
-    "source": "a2e497ab1b2c7c7c",
-    "text": "Dans B.1, les tâches terminées passent toujours en bas. Agrandir le texte ne fait pas de cet ordre une règle pour toutes les versions."
+    "source": "5a7a026174205fbd",
+    "text": "Dans B.1 aussi, les tâches terminées descendent. Seule la taille de police a changé dans la copie de B. L’ordre et la taille du texte restent intacts dans la version principale."
   },
   "tasks20": {
-    "source": "988afa07e050a9f4",
-    "text": "Décidez quelles versions futures devraient être conservées."
+    "source": "f9e3c764567aab6e",
+    "text": "Choisissons le tri de la version principale"
   },
   "tasks21": {
-    "source": "3395b05724f48375",
-    "text": "Consigner règles et exemples dans <code>project.yml</code>, c’est l’étape <strong>Capture</strong>. Vous pouvez préférer la taille du texte de B.1 mais l’ordre de A."
+    "source": "f5cb977f9939d2dc",
+    "text": "On appelle <b>Capture</b> l’inscription dans la spécification des exigences découvertes en essayant A et B. Seul le tri est à décider ici. La version principale garde sa taille de police."
   },
   "tasks22": {
-    "source": "7025b12e2828a9ff",
-    "text": "Choisissez une règle de tri pour actualiser le prompt, la spécification et les tests ci-dessous. Ce choix reste limité à cette page."
+    "source": "fc733bb7b68519c9",
+    "text": "Votre choix modifie la demande et la spécification de la version principale. La même entrée permet de vérifier les deux variantes selon le nouveau critère."
   },
   "tasks23": {
     "source": "4696be031782bc4e",
@@ -848,8 +848,8 @@
     "text": "Chaque test repart de la liste initiale et coche uniquement « Répondre au courriel », quels que soient vos choix précédents."
   },
   "tasks25": {
-    "source": "0b553ea177b50f56",
-    "text": "Essayez les deux règles de tri. Le code reste identique, mais la version qui réussit le test change. Si vous décidez plus tard, vous pouvez comparer les résultats sans évaluer l’ordre."
+    "source": "c2228e3407998e44",
+    "text": "Selon le tri retenu, ce n’est pas la même variante qui réussit le test, même si le code reste identique. Si vous reportez la décision, on compare seulement les interfaces sans tester le tri."
   },
   "tasks26": {
     "source": "bac36dd65883ac0f",
@@ -932,8 +932,8 @@
     "text": "Jouez maintenant à la version d’origine pour vérifier qu’elle correspond à la spécification. Cliquez sur le jeu ou appuyez sur la barre d’espace pour faire monter le chat."
   },
   "sky08": {
-    "source": "cfc11e15347d2091",
-    "text": "L’IA peut désormais s’appuyer sur <code>project.yml</code> pour créer de nouvelles versions. Nous pouvons faire varier la vitesse de montée, encore à définir, tout en gardant les mêmes règles de score."
+    "source": "cd0b00f0c92f9873",
+    "text": "Le jeu existant est désormais la version principale. Laissez son code à sa place. Conservons les règles de score et de redémarrage et comparons des variantes pour le vol."
   },
   "sky09": {
     "source": "fa6e37c6f86fe28d",
@@ -972,8 +972,8 @@
     "text": "B · 224 unités/s"
   },
   "sky19": {
-    "source": "4a8f2e6b1bab2af2",
-    "text": "Enregistrez la vitesse immédiatement après un touche."
+    "source": "8df0d380f14467ba",
+    "text": "Choisissons les commandes à intégrer à la version principale"
   },
   "sky20": {
     "source": "f1cdfc6a54056e36",
@@ -996,8 +996,8 @@
     "text": "La vitesse ascendante est positive, tandis que la vitesse descendante est négative. Les valeurs sont exprimées en unités par seconde."
   },
   "sky25": {
-    "source": "59255e965ca144bf",
-    "text": "Consignez les vitesses avant et après un clic pour retrouver les mêmes sensations dans la prochaine version. Si l’agent se met à additionner les vitesses, le test en chute le révélera. En reportant votre choix, vous n’ajoutez ni règle ni scénario de montée."
+    "source": "a9424f1d9417e26a",
+    "text": "En pleine chute, fixer la vitesse ou l’augmenter au clic donne des résultats différents. Si vous choisissez une vitesse, nous enregistrons ce test. Sinon, aucune règle ni aucun test de montée ne s’ajoute."
   },
   "sky26": {
     "source": "b1f28cd21af730b2",
@@ -1100,12 +1100,12 @@
     "text": "Les deux politiques produisent le même résultat si l’on dessine une seule cellule. Maintenez le bouton de la souris enfoncé et dessinez cinq cellules en une seule fois pour voir la différence."
   },
   "pixel15": {
-    "source": "b4dfb096e0e60413",
-    "text": "Ajoute les commandes Annuler et Rétablir. Dans A, annule une seule case. Dans B, annule un trait entier. Je veux comparer les deux après avoir tracé un trait bleu sur cinq cases rouges."
+    "source": "794a90008d7001ef",
+    "text": "Garde la version principale intacte. Crée deux variantes avec Undo et Redo. A annule une case à la fois, B un trait entier. Trace une ligne bleue en un seul geste sur cinq cases rouges, puis compare les résultats après Undo."
   },
   "pixel16": {
-    "source": "c9e94e3746e3927d",
-    "text": "Pour l’instant, <code>History</code> indique simplement que nous avons besoin de fonctionnalités de révision et de répétition. Nous déciderons de l’unité de modification après avoir essayé les deux versions."
+    "source": "35062d0381cac1e7",
+    "text": "La fonctionnalité <code>History</code> de l’éditeur décrit Undo et Redo. Le champ YAML <code>history</code> sert à consigner les changements du projet."
   },
   "pixel17": {
     "source": "d913cb6e04ef0787",
@@ -1132,8 +1132,8 @@
     "text": "Un trait sur cinq cases et cinq clics séparés donnent la même image. Annuler le dernier trait restaure cinq cases dans le premier cas, une seule dans le second. Un trait commence quand on appuie sur le bouton de la souris et finit quand on le relâche."
   },
   "pixel23": {
-    "source": "39e50edc4f450ed8",
-    "text": "Choisissez une unité ci-dessous pour voir comment un cas regroupe l’<strong>état de départ, la séquence d’édition et le résultat attendu</strong> dans la spécification."
+    "source": "00663d9b58425162",
+    "text": "Choisissez l’unité à utiliser dans la version principale. La demande à l’IA, la séquence des actions et le résultat attendu dans la spécification s’adaptent à votre choix."
   },
   "pixel24": {
     "source": "3bbc5b016db8733c",
@@ -1172,8 +1172,8 @@
     "text": "Réinitialiser cinq cellules."
   },
   "pixel33": {
-    "source": "c60e7482412fb124",
-    "text": "project.yml · Historique des modifications"
+    "source": "e8b4d54abd213dd2",
+    "text": "project.yml · Règle Undo de la version principale"
   },
   "grove01": {
     "source": "a20c0b7b1bfb933a",
@@ -1228,8 +1228,8 @@
     "text": "<code>Survival</code> décrit les mouvements, les attaques automatiques et le délai imparti. <code>Upgrades</code> n’a pour l’instant qu’un seul objectif : utiliser les objets que les ennemis abandonnent pour améliorer ses attaques."
   },
   "grove14": {
-    "source": "f3e244ea4a5d1c79",
-    "text": "Garde la première version. Dans la nouvelle, fais tomber des gemmes quand je bats un ennemi. Quand j’en ai assez, mets le jeu en pause et laisse-moi choisir entre attaquer plus vite et toucher plusieurs cibles. Reprends la partie au même endroit après mon choix."
+    "source": "2333e24cbda70ce4",
+    "text": "Ajoute des améliorations au jeu principal. Les ennemis vaincus laissent tomber des gemmes. Mets le jeu en pause quand j’en ai ramassé trois. Reprends dès que je choisis entre attaque rapide et cibles multiples."
   },
   "grove15": {
     "source": "cafbe641e6cd3a67",
@@ -1288,8 +1288,8 @@
     "text": "Le test utilise le code du jeu pour ramasser la dernière gemme et tenter de se déplacer pendant deux secondes. Les deux premières lignes vérifient la pause et la reprise du jeu. Les deux dernières comptent les ennemis vaincus avec les intervalles actuels."
   },
   "grove29": {
-    "source": "4f5cea96f9aa1b50",
-    "text": "Si les intervalles changent, recalculez le nombre attendu d’ennemis vaincus. La règle de pause et son scénario restent valables."
+    "source": "d702c1a42c209619",
+    "text": "Si l’intervalle entre attaques change, recalculez le nombre attendu d’ennemis vaincus. La règle et le test de pause pendant le choix restent valables."
   },
   "grove30": {
     "source": "dd56be47cdd31eb1",
@@ -1360,172 +1360,60 @@
     "text": "project.yml · Les quatre fonctionnalités définies jusqu’ici"
   },
   "outputs01": {
-    "source": "2f4e4e4b8ea100fb",
-    "text": "Créez plusieurs versions d’un minuteur dans outputs/ et reprenez le développement à partir de celle de votre choix."
+    "source": "3faa6d21031aabb2",
+    "text": "Continuez à développer la version principale, créez des variantes au besoin et intégrez les changements retenus."
   },
   "outputs02": {
-    "source": "508f08f021fa0a18",
-    "text": "Si l’agent écrase l’application à chaque modification, difficile de retrouver ce qui vous plaisait hier. Gardez un seul fichier <code>project.yml</code> et placez chaque version dans son propre dossier sous <code>outputs/</code>. Vous pourrez les comparer côte à côte ou reprendre une ancienne version."
-  },
-  "outputs03": {
-    "source": "aa1205c4964bfb13",
-    "text": "Créez deux versions d’un même timer."
-  },
-  "outputs04": {
-    "source": "92c33407a1ca9bdd",
-    "text": "Il vous faut un compte à rebours pour une présentation de cinq minutes. Le compte à rebours doit s’arrêter à zéro. Devrait-il afficher uniquement des chiffres, ou une barre qui diminue progressivement ? Essayez les deux avant de prendre une décision."
-  },
-  "outputs05": {
-    "source": "8ae02037f76a02f9",
-    "text": "Appelez le <a href=\"installation.html#skills\">Skill Kimjang</a> et précisez où placer les versions."
-  },
-  "outputs06": {
-    "source": "6471858f4735d943",
-    "text": "Crée deux minuteurs pour le navigateur, de 05:00 à 00:00 avec arrêt à zéro. Place A avec les chiffres seuls dans outputs/001-digits/ et B avec une barre de temps restant sous les chiffres dans outputs/002-bar/. Ouvre chacun avec app/index.html."
-  },
-  "outputs07": {
-    "source": "29859d5f16afeb3f",
-    "text": "Ouvrez chaque fichier <code>app/index.html</code> dans une fenêtre distincte. Les deux minuteurs doivent décompter la même durée. La barre reste facultative pour l’instant."
-  },
-  "outputs08": {
-    "source": "057aabd90425bd98",
-    "text": "Issué de la version que vous préférez."
-  },
-  "outputs09": {
-    "source": "55bcbbaf2c2e5e58",
-    "text": "La barre B est facile à lire pendant une discussion, mais les chiffres sont difficiles à lire de loin. Il est donc conseillé de tester des chiffres plus grands et un contraste plus élevé."
-  },
-  "outputs10": {
-    "source": "73327fa10c0da17a",
-    "text": "À partir de outputs/002-bar/, crée 003-bar-large avec des chiffres plus grands et 004-bar-dark avec un fond plus sombre. Ne change rien d’autre. Place les deux dans outputs/ et garde 001 et 002."
-  },
-  "outputs11": {
-    "source": "235ad41aa4c32b41",
-    "text": "Nous avons maintenant quatre versions. Nous pouvons aussi repartir de 001 pour explorer une autre piste. En répétant ce processus, on arrive vite à des dizaines de versions."
-  },
-  "outputs12": {
-    "source": "6073a14614333e59",
-    "text": "Ici, les dossiers suivent le modèle <code>sequence-display-change</code>. La dernière version créée, <code>040-bar-keys</code>, dérive de <code>003-bar-large</code>. <strong>Adaptez les noms et le nombre de versions à votre projet.</strong>"
-  },
-  "outputs13": {
-    "source": "1848288c7878d1e2",
-    "text": "Qu’est-ce qu’il faut insérer dans la spécification après avoir choisi une version ?"
-  },
-  "outputs14": {
-    "source": "459f2b292d6639ab",
-    "text": "Supposons que vous repartiez de 003. Vous voulez conserver la barre dans les prochaines versions tout en continuant à essayer différentes tailles de chiffres."
-  },
-  "outputs15": {
-    "source": "a0b51b90d1b2d4b6",
-    "text": "Continue dans outputs/003-bar-large/. Garde désormais la barre sous les chiffres. Je ne modifierai la taille que dans cette version."
-  },
-  "outputs16": {
-    "source": "4111e3853a2d267d",
-    "text": "L’IA inscrit la règle d’affichage de la barre dans le fichier <code>project.yml</code> à la racine. La version 003 affiche déjà la barre. L’IA ajuste donc uniquement la taille des chiffres sans vous redemander confirmation."
+    "source": "17fed6baeb9cca0a",
+    "text": "Quel dossier l’IA modifie-t-elle si vous lui demandez d’agrandir le texte ? Sans autre précision, elle travaille toujours sur la version principale, quelle que soit la dernière variante ouverte ou créée."
   },
   "outputs17": {
-    "source": "fa41550444a2a7da",
-    "text": "Versions dans outputs/ · Kimjang"
-  },
-  "outputs18": {
-    "source": "c2360ff8255002b7",
-    "text": "Exemple de espace de travail pour le chronomètre de présentation"
+    "source": "3a14c443d632c41a",
+    "text": "Version principale et variantes · Kimjang"
   },
   "outputs19": {
     "source": "dd0ab506090fb1ed",
     "text": "Exigences retenues"
   },
-  "outputs20": {
-    "source": "6bbf3cd3426f7fdf",
-    "text": "Chaque dossier contient un chronomètre indépendant."
-  },
-  "outputs21": {
-    "source": "0b811d9474b0eac8",
-    "text": "Affiche le temps restant en chiffres."
-  },
-  "outputs22": {
-    "source": "0630bf2d15346757",
-    "text": "Ajoutez une barre en dessous des chiffres."
-  },
-  "outputs23": {
-    "source": "0068441e52d9b51f",
-    "text": "Depuis 002"
-  },
-  "outputs24": {
-    "source": "77ed49b37e0c3acb",
-    "text": "Augmentez les chiffres uniquement."
-  },
-  "outputs25": {
-    "source": "3df21dd9266f8b66",
-    "text": "Seule l’arrière-plan doit être assombri."
-  },
-  "outputs26": {
-    "source": "51d4e2f0ba714102",
-    "text": "Depuis 001"
-  },
-  "outputs27": {
-    "source": "fd98f54c5280c0b9",
-    "text": "Ajoutez des raccourcis clavier."
-  },
-  "outputs28": {
-    "source": "5b71fc073109a656",
-    "text": "Ajoutez un son de fin."
-  },
-  "outputs29": {
-    "source": "ecd3921405e5d516",
-    "text": "007 à 039 omis"
-  },
-  "outputs30": {
-    "source": "62d02c927ec7e6b4",
-    "text": "Depuis 003"
-  },
-  "outputs31": {
-    "source": "46bb37ce5c63ac68",
-    "text": "Conservez les chiffres importants et ajoutez des abréviations."
-  },
-  "outputs32": {
-    "source": "958eba8a2923139e",
-    "text": "Évoluer vers une seule version ou capturer une règle commune →"
-  },
   "guides01": {
-    "source": "23689bf55bcac046",
-    "text": "Guides pratiques pour comparer des versions, adopter Kimjang et changer d’agent."
+    "source": "a8d9d3dc296756de",
+    "text": "Comparez deux interfaces de sélection de photos et intégrez le comportement retenu à la version principale. Voyez aussi comment démarrer avec une application existante ou dans une nouvelle conversation."
   },
   "guides02": {
-    "source": "973783ed0af52781",
-    "text": "Dans une application de gestion de photos, vous ajoutez la possibilité de sélectionner plusieurs clichés pour les partager. Faut-il cliquer sur la case dans le coin de chaque photo ? Serait-il plus pratique de pouvoir cliquer n’importe où sur la photo pour la sélectionner ?"
+    "source": "eef89700ca3adda8",
+    "text": "Vous souhaitez sélectionner plusieurs photos à partager. Les petites cases sont peu pratiques. Mais si un clic sur la photo la sélectionne, comment ouvrira-t-on l’aperçu ?"
   },
   "guides03": {
     "source": "2f8378a25028ae69",
     "text": "Demandez à l’IA de faire varier uniquement le mode de sélection"
   },
   "guides04": {
-    "source": "9437610638909e0d",
-    "text": "Si vous modifiez aussi la taille des photos, il sera difficile de savoir ce qui a facilité la sélection. Avec le <a href=\"installation.html#skills\">Skill Kimjang</a>, créons deux écrans qui affichent les mêmes photos dans le même ordre."
+    "source": "4c9b7a3651d88c58",
+    "text": "Comparons d’abord la sélection seule. En changeant aussi la taille ou l’ordre des photos, on saurait difficilement ce qui facilite la tâche."
   },
   "guides05": {
-    "source": "5672cb39e0d76801",
-    "text": "Crée deux écrans où je peux sélectionner plusieurs photos. Garde la même taille et le même ordre pour les photos. Dans A, je dois cliquer sur la case à cocher. Dans B, je peux cliquer n’importe où sur la photo. Un deuxième clic doit désélectionner la photo."
+    "source": "e32588a6f5fc44bb",
+    "text": "Garde l’application intacte et crée deux variantes de la sélection de photos. Dans A, seule la case sélectionne une photo. Dans B, un clic n’importe où sur la photo suffit. Un second clic la désélectionne. Conserve la taille et l’ordre des photos."
   },
   "guides06": {
     "source": "70dc02685b396182",
     "text": "Comparez ci-dessous les deux écrans que l’IA a créés dans <code>outputs/</code>. Sur chacun, sélectionnez trois photos puis désélectionnez uniquement celle du milieu."
   },
   "guides08": {
-    "source": "8933a098ee9b150f",
-    "text": "Comment conserver le mode de sélection de B dans les prochaines versions ?"
+    "source": "206c103fbf14e5f8",
+    "text": "Que retenir pour la version principale ?"
   },
   "captureRequest": {
-    "source": "8c0ef7b71d992616",
-    "text": "Désormais, je veux pouvoir sélectionner une photo en cliquant n’importe où dessus. Essaie des vignettes plus grandes uniquement dans B. Je déciderai plus tard combien de photos on peut sélectionner à la fois."
+    "source": "390df20984a91c8d",
+    "text": "Dans la version principale, rends toute la photo cliquable comme dans B. Essaie des photos plus grandes uniquement dans B. Je fixerai la limite de sélection plus tard."
   },
   "captureSaved": {
-    "source": "e4828a44661be50e",
-    "text": "<strong>Spécification commune</strong> Un clic n’importe où sur une photo la sélectionne."
+    "source": "5bbe683011d9a1f0",
+    "text": "<strong>Version principale</strong> Le code et la spécification prévoient désormais qu’un clic sur toute la surface de la photo la sélectionne et qu’un second clic la désélectionne."
   },
   "captureTrial": {
-    "source": "4fbe95c05c0e8cbd",
-    "text": "<strong>Spécification et application de B</strong> J’ai agrandi les vignettes uniquement dans B."
+    "source": "a999329a89fdfc41",
+    "text": "<strong>Essai limité à B</strong> Les photos ont été agrandies. Leur taille reste identique dans A et dans la version principale."
   },
   "captureOpen": {
     "source": "6df69e4f1f8f30e2",
@@ -1548,204 +1436,320 @@
     "text": "Supposons que seules A et C restent sélectionnées. C’est le comportement actuel. Consignez-le si vous voulez le conserver. Si les trois photos sont désélectionnées, vérifiez d’abord s’il s’agit d’un bug."
   },
   "guides14": {
-    "source": "a414e58fc43d4e4a",
-    "text": "Dans une nouvelle conversation, donnez à l’agent la spécification et <a href=\"outputs.html\">le chemin de la version à modifier</a>. Plusieurs versions peuvent respecter la même spécification. Les fichiers seuls ne permettent pas de savoir laquelle modifier."
+    "source": "6abbd4f45edfe44a",
+    "text": "Hier, vous avez ajusté la taille des photos dans B. Aujourd’hui, vous voulez afficher le nombre de photos sélectionnées dans l’application que vous utilisez. Ouvrez le dossier principal dans une nouvelle conversation et faites la demande suivante."
   },
   "guides15": {
-    "source": "ef9dfc2cfc16637d",
-    "text": "Pour afficher le nombre de sélections, essayez le prompt suivant. Remplacez le chemin du dossier par la version que vous avez choisie."
+    "source": "8018e3cf71724cdc",
+    "text": "Sans cible explicite, l’IA lit la spécification et le code de la version principale. B, la dernière variante modifiée hier, reste intacte."
   },
   "guides16": {
-    "source": "081d0f23d06bbafe",
-    "text": "Lis project.yml et travaille dans outputs/photo-grid/. Affiche le nombre de photos sélectionnées en haut de l’écran. Exécute le scénario de sélection avant et après la modification, puis compare les résultats."
+    "source": "291ddfd9b72b0ba8",
+    "text": "Affiche en haut le nombre de photos sélectionnées. Garde le mode de sélection actuel. Sélectionne trois photos, clique à nouveau sur celle du milieu uniquement et vérifie le résultat."
   },
   "guides17": {
-    "source": "243c25aeca3b920b",
-    "text": "Après désélection de la photo du milieu, la première et la troisième doivent rester sélectionnées et le compteur doit afficher 2. Vérifiez à la fois la sélection et le nouveau compteur."
+    "source": "84feff9411e858c8",
+    "text": "Seules la première et la troisième photo restent sélectionnées. Le compteur doit afficher 2. Pour limiter l’essai à B, commencez par « Uniquement dans <code>outputs/002-b/</code> »."
   },
   "spec01": {
-    "source": "74da18968019d7c2",
-    "text": "Découvrez la structure de project.yml, la maturité de chaque fonctionnalité et le découpage de la spécification dans specs/."
+    "source": "e655f2fc3f4c4c14",
+    "text": "Des deux champs obligatoires de Kimjang v0.5 aux fonctionnalités, règles et tests, puis à la répartition en fichiers."
   },
   "spec02": {
-    "source": "76b15aa0caa0e948",
-    "text": "Les personnes et les agents travaillent ensemble sur les exigences de <code>project.yml</code>. Créons un compteur de caractères pour une brève biographie, et suivons une demande jusqu’à ce qu’elle devienne des règles et des cas d’essai."
+    "source": "f049da6ea0d629e9",
+    "text": "Décrivez le logiciel souhaité. Grâce au Skill Kimjang, l’IA crée <code>project.yml</code> dans votre dossier de travail. Voyons comment lire et modifier ce fichier."
   },
   "spec03": {
-    "source": "1d195d2c3bd74321",
-    "text": "Avons-nous besoin de tous les champs à l’avance ?"
+    "source": "a29931eaadd48f75",
+    "text": "Deux lignes suffisent pour commencer"
   },
   "spec04": {
-    "source": "258d7bddded79327",
-    "text": "Appelez la <a href=\"installation.html#skills\">Compétence Kimjang</a> et décrivez cette fonctionnalité. Si vous n’avez pas encore décidé de la manière de compter les caractères, commencez simplement par indiquer un objectif dans <code>desc</code>."
+    "source": "5aa09d1d5b13b8dd",
+    "text": "Vous pouvez préciser la méthode de comptage plus tard. Commencez par décrire la fonction à l’IA."
   },
   "spec05": {
-    "source": "3952b77d4b9cfdea",
-    "text": "Créez une application web qui comptera les caractères lorsque je taperai mon bio."
+    "source": "3c8e5552f33a1d83",
+    "text": "Crée une application web qui compte les caractères pendant que je rédige ma présentation."
   },
   "spec06": {
-    "source": "752631c7b65eb51c",
-    "text": "desc: Count characters as I type my bio."
+    "source": "bda6b116cae7981e",
+    "text": "kimjang: \"0.5\"\nproject: Compteur de caractères"
   },
   "spec07": {
-    "source": "a4fa2cece42c5db8",
-    "text": "La maturité varie en fonction des caractéristiques."
+    "source": "fcadc5806c7d49e9",
+    "text": "Ajoutons des règles et des tests par fonctionnalité"
   },
   "spec08": {
-    "source": "ba12fb4d7e8632bb",
-    "text": "<strong>Matureté de la spécification</strong> mesure la précision avec laquelle vous avez décrit une fonctionnalité. Vous savez peut-être comment compter les caractères, mais vous continuez à chercher des moyens de prévenir les utilisateurs lorsqu’une limite est atteinte."
-  },
-  "spec09": {
-    "source": "d93bae054212556c",
-    "text": "Un <strong>niveau</strong> décrit le degré de maturité d’un projet. Le <a href=\"concepts.html#maturity\">outil de vérification des spécifications kjlint</a> évalue les règles et les cas applicables à chaque fonctionnalité. Vous pouvez commencer à construire un projet à n’importe quel niveau."
+    "source": "bc696812dc565f99",
+    "text": "Dans <code>features</code>, commencez par nommer les fonctionnalités. Lorsqu’un comportement devient important, développez seulement l’entrée concernée pour l’y inscrire."
   },
   "spec10": {
-    "source": "77249feda563e95c",
-    "text": "Level 0 · Nommer la fonctionnalité"
-  },
-  "spec11": {
-    "source": "af67b96441d031a5",
-    "text": "La description seule ne définit aucune fonctionnalité à évaluer. Ajoutez Count characters à <code>features</code> pour obtenir le Level 0."
+    "source": "d711aee6e7826e03",
+    "text": "Commencer par les noms des fonctionnalités"
   },
   "spec12": {
-    "source": "c066fa59008bb341",
-    "text": "project: Character counter\ndesc: Count characters as I type my bio.\nfeatures:\n  - name: Count characters"
+    "source": "11c229370323fd4e",
+    "text": "kimjang: \"0.5\"\nproject: Compteur de caractères\nfeatures:\n  - Compter les caractères\n  - Réinitialiser la saisie\n  - Signaler la limite de caractères"
   },
   "spec13": {
-    "source": "7db4fc46a5815580",
-    "text": "La première version compte 2 caractères dans « A B ». Le site de publication compte aussi l’espace et affiche donc 3."
+    "source": "19630361b6ab2797",
+    "text": "Pour « A B », l’application affiche 2 caractères. Le site de publication compte aussi les espaces. Impossible donc de connaître le nombre exact de caractères restants."
   },
   "spec14": {
-    "source": "c03ea26260270b72",
-    "text": "Level 1 · Ajouter une règle"
+    "source": "f78c10646eb67912",
+    "text": "Consigner les comportements à conserver dans rules"
   },
   "spec15": {
-    "source": "bfcfc7b9e43ff263",
-    "text": "« Chaque espace est considéré comme un caractère. » La demande est claire, donc l’agent ajoute une règle à cette fonctionnalité et corrige la mise en œuvre de celle-ci."
+    "source": "589082c5e52d3c96",
+    "text": "À la demande « Compte aussi les espaces », l’IA remplace <code>Compter les caractères</code> par <code>name: Compter les caractères</code> et ajoute la règle dessous. Les autres fonctions restent intactes."
   },
   "spec16": {
-    "source": "481359511f788dd0",
-    "text": "- name: Count characters\n    rules:\n      - Count each space as one character."
+    "source": "c750ecc2f6bf5285",
+    "text": "kimjang: \"0.5\"\nproject: Compteur de caractères\nfeatures:\n  - name: Compter les caractères\n    rules:\n      - Chaque espace compte pour un caractère.\n  - Réinitialiser la saisie\n  - Signaler la limite de caractères"
   },
   "spec17": {
-    "source": "690210644e7c43a9",
-    "text": "Level 2 · Ajouter un scénario ou un exemple"
+    "source": "c917a3e4b662e7fe",
+    "text": "Prévenir les régressions avec tests"
   },
   "spec18": {
-    "source": "f0a69f43383aa628",
-    "text": "Pour éviter une régression, demandez à l’IA de vérifier que « A B » compte toujours pour 3. Elle ajoute un scénario dans <code>cases</code>, au même niveau que <code>rules</code>."
-  },
-  "spec19": {
-    "source": "50f4cdfc8e30ba5a",
-    "text": "cases:\n      - name: Space between two letters\n        given: The field is empty.\n        when: Type “A B”.\n        then: The count is 3."
+    "source": "15ff944375159500",
+    "text": "Même si le calcul change, « A B » doit toujours compter 3 caractères. Développez la règle avec <code>name</code> et placez juste dessous la saisie problématique et le résultat attendu pour indiquer clairement quelle règle vérifier."
   },
   "spec20": {
-    "source": "cfc39e8defca9f04",
-    "text": "Des règles et au moins un scénario complet ou un exemple suffisent pour le Level 2. Le traitement des retours à la ligne et des émojis reste ouvert."
-  },
-  "spec21": {
-    "source": "596ea5e8a3f25140",
-    "text": "L’IA contrôle la structure avec <code>kjlint</code>, puis vérifie dans l’application que « A B » donne 3."
-  },
-  "spec22": {
-    "source": "0e4f066c6c010fa5",
-    "text": "Gérer plusieurs fonctionnalités dans un seul fichier."
-  },
-  "spec23": {
-    "source": "1a227016812a985a",
-    "text": "Le comptage atteint le Level 2, la réinitialisation avec une règle le Level 1 et l’alerte avec son seul nom le Level 0. N’ajoutez pas <code>level</code> au fichier."
+    "source": "033d1af6cd9cf790",
+    "text": "Pour une fonction ou une règle, une chaîne équivaut à un objet contenant uniquement <code>name</code>. Ajoutez les précisions dans <code>desc</code> et les conditions détaillées dans <code>rules</code> sous la règle concernée. Placez les tests là où ils sont utiles."
   },
   "spec24": {
-    "source": "815ee4d3dd52f747",
-    "text": "project: Character counter\ndesc: Count characters as I type my bio.\nfeatures:\n  - name: Count characters\n    rules:\n      - Count each space as one character.\n    cases:\n      - name: Space between two letters\n        given: The field is empty.\n        when: Type “A B”.\n        then: The count is 3.\n  - name: Reset input\n    rules:\n      - Reset clears the field and sets the count to zero.\n  - name: Character limit warning"
+    "source": "d4e8988022940095",
+    "text": "kimjang: \"0.5\"\nproject: Compteur de caractères\nfeatures:\n  - name: Compter les caractères\n    rules:\n      - name: Chaque espace compte pour un caractère.\n        tests:\n          - name: Espace entre deux lettres\n            desc: Utiliser le même calcul que le site de publication.\n            input: \"A B\"\n            expected: 3\n  - Réinitialiser la saisie\n  - Signaler la limite de caractères"
+  },
+  "specComparisonTitle": {
+    "source": "05bc57d5222cb504",
+    "text": "Placer le test sous la règle ou sous la fonctionnalité ?"
   },
   "spec25": {
-    "source": "62e149ba9248be2c",
-    "text": "Utilisez <code>cases</code> pour décrire les actions que les utilisateurs effectuent. Pour les valeurs d’entrée et de sortie d’une fonction, <code>examples</code> peut être plus simple. Il suffit de consigner chaque condition une seule fois."
+    "source": "70e1905f109d823f",
+    "text": "Le test « A B » vérifie uniquement la règle des espaces. Effacer tout le texte exige de contrôler à la fois le champ vide, le compteur à zéro et la possibilité de retaper aussitôt. Placez ce test sous la fonctionnalité."
   },
   "spec26": {
-    "source": "fe56ebe3d6becdbb",
-    "text": "examples:\n      - input: \"A B\"\n        expected: 3"
-  },
-  "spec27": {
-    "source": "7feef61dd31c8447",
-    "text": "Un scénario nommé est valide. Il faut <code>given</code>, <code>when</code> et <code>then</code> pour le compléter. Sans règle propre, la fonctionnalité reste au Level 0 même avec des scénarios ou des règles communes."
+    "source": "48438ee38192af7e",
+    "text": "kimjang: \"0.5\"\nproject: Compteur de caractères\nfeatures:\n  - name: Réinitialiser la saisie\n    rules:\n      - name: Le bouton Réinitialiser rétablit l’état initial.\n        rules:\n          - Vider le champ.\n          - Afficher 0 caractère.\n      - Garder le curseur dans le champ après réinitialisation.\n    tests:\n      - name: Effacer tout le texte\n        input: Saisir « A B » et cliquer sur Réinitialiser.\n        expected: Le champ est vide, le compteur indique 0 et le curseur reste dans le champ."
   },
   "spec28": {
-    "source": "085671ddd1bdf3b7",
-    "text": "Lors de l’examen d’un changement, veillez à ce que le comportement de l’application soit conservé dans les <code>rules</code>. Un contrôle effectué dans les <code>cases</code> ou les <code>examples</code> échouerait-il si ce contrôle disparaissait ?"
+    "source": "b4cd2bdd6384481a",
+    "text": "Chaque champ indique s’il est obligatoire, son format et un exemple. Les champs en retrait appartiennent à un objet du tableau précédent. <code>features</code> et <code>rules</code> peuvent s’imbriquer autant que nécessaire."
   },
   "spec29": {
-    "source": "38af6296eeebceef",
-    "text": "Utilisez les touches en anglais ci-dessous et écrivez les descriptions ainsi que les règles dans le langage de votre équipe. Sauvegardez le fichier en format UTF-8. Omettez les listes vides et citez les chaînes de caractères qui pourraient être interprétées comme des nombres ou des dates."
+    "source": "85a6481f2d91b0d3",
+    "text": "Enregistrez en UTF-8. Gardez les noms de champs en anglais et rédigez le contenu dans la langue de l’équipe. Omettez les tableaux inutilisés. Les valeurs de <code>input</code> et <code>expected</code> peuvent aussi être un tableau vide, <code>false</code>, <code>0</code> ou <code>null</code>."
+  },
+  "specRequired": {
+    "source": "9825053d04ac1829",
+    "text": "Obligatoire"
+  },
+  "specOptional": {
+    "source": "8d1a750c9351d1b8",
+    "text": "Facultatif"
+  },
+  "fieldRuleRequired": {
+    "source": "7d65e65e8b4d4223",
+    "text": "Requis dans un objet"
+  },
+  "fieldString": {
+    "source": "6ca8363c8567d414",
+    "text": "Chaîne"
+  },
+  "fieldStringList": {
+    "source": "c6c88b83fd161287",
+    "text": "Tableau de chaînes"
+  },
+  "fieldObjectList": {
+    "source": "34b7c57fdc87a5c9",
+    "text": "Tableau d’objets"
+  },
+  "fieldValue": {
+    "source": "8349f88520dd688e",
+    "text": "Valeur · tableau · objet"
+  },
+  "fieldSample": {
+    "source": "fc21b1af43c60107",
+    "text": "Exemple"
   },
   "spec30": {
-    "source": "fe2fe8780b40dced",
-    "text": "Nom du projet. Inclure au moins un champ de niveau supérieur provenant de <code>project</code>, <code>desc</code>, <code>rules</code> et <code>features</code>."
+    "source": "4343419b99408139",
+    "text": "Nom du projet. Au besoin, choisissez un nom provisoire facile à reconnaître."
+  },
+  "projectSample": {
+    "source": "508b54e047521822",
+    "text": "Compteur de caractères"
   },
   "spec31": {
-    "source": "9212f27fca35c6f4",
-    "text": "But ou contexte d’un projet, d’une fonctionnalité, d’une règle ou d’un cas. Les formules et le pseudocode sont les bienvenus. Le code présenté dans la spécification ne s’exécute jamais automatiquement."
+    "source": "6c71b8608920efd4",
+    "text": "Précisez en une phrase le public et l’objectif."
   },
-  "spec32": {
-    "source": "6876467000be9093",
-    "text": "Liste des fonctionnalités. Placez les <code>features</code> à l’intérieur d’une section pour regrouper des fonctionnalités plus petites."
+  "purposeSample": {
+    "source": "227403bfb9a418c7",
+    "text": "Compter les caractères pendant la rédaction de ma présentation."
   },
-  "spec33": {
-    "source": "af792850e3bfe4c9",
-    "text": "Les fonctionnalités et les cas nécessitent un <code>name</code>. Utilisez un <code>id</code> uniquement lorsque vous devez suivre une fonctionnalité après un renommé ou un déplacement."
+  "stackSample": {
+    "source": "8e10266e8ac12de8",
+    "text": "[TypeScript, Lit]"
+  },
+  "stylesSample": {
+    "source": "a904caa33fdf7a45",
+    "text": "[Texte foncé sur fond clair.]"
   },
   "spec34": {
-    "source": "de2081b819425f2f",
-    "text": "Les comportements ou contraintes acceptés sont indiqués sous forme de chaînes de caractères. Pour expliquer une règle, séparez les éléments <code>text</code> et <code>desc</code>. Écrivez les règles communes une seule fois au niveau du projet."
+    "source": "9e4d26102d0ad383",
+    "text": "Règles du projet. Commencez par une phrase courte. Développez-la en objet pour ajouter des précisions, des sous-règles ou des tests."
   },
-  "spec35": {
-    "source": "aad447aefb8f496e",
-    "text": "Décrivez les conditions de départ données, l’action qui sera effectuée et le résultat observable. Le format utilisé est basé sur les scénarios de type <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://cucumber.io/docs/gherkin/reference/\">Gherkin</a>."
+  "rootRuleSample": {
+    "source": "366e2fded25b0cd6",
+    "text": "[Le texte saisi n’est pas envoyé au serveur.]"
   },
-  "spec36": {
-    "source": "58d1c422f8b481f4",
-    "text": "Associez une entrée (<code>input</code>) avec son résultat attendu (<code>expected</code>). Conservez les résultats réels dans le rapport de test pour cette build."
+  "fieldRuleText": {
+    "source": "f87a708c80a87b7c",
+    "text": "Décrivez le comportement requis en une phrase autonome."
+  },
+  "rootTextSample": {
+    "source": "27ee8f6204239404",
+    "text": "Le texte saisi n’est pas envoyé au serveur."
+  },
+  "fieldRuleDesc": {
+    "source": "f692ed8a461b3afd",
+    "text": "Expliquez la raison de cette règle."
+  },
+  "rootReasonSample": {
+    "source": "5c29a8e051826b0b",
+    "text": "Le texte peut être un brouillon inédit."
+  },
+  "historySample": {
+    "source": "8d05380f0b684977",
+    "text": "[Chaque espace compte désormais pour un caractère.]"
+  },
+  "spec32": {
+    "source": "f4e6f185e444a87d",
+    "text": "Listez les noms des fonctions sous forme de chaînes. Passez à un objet pour ajouter des précisions ou des règles."
+  },
+  "featureSample": {
+    "source": "333fe3c9b6ebd65e",
+    "text": "[Compter les caractères, Réinitialiser la saisie]"
+  },
+  "fieldName": {
+    "source": "d8cebc926a05d487",
+    "text": "Choisissez un nom unique parmi les éléments du même parent."
+  },
+  "nameSample": {
+    "source": "46a6133e70dbe77d",
+    "text": "Compter les caractères"
+  },
+  "spec33": {
+    "source": "4b8cc9aa2f8894c1",
+    "text": "Ajoutez un identifiant stable uniquement pour suivre une fonction renommée ou déplacée."
+  },
+  "idSample": {
+    "source": "186b34e5b34287bc",
+    "text": "character-count"
+  },
+  "fieldFeatureDesc": {
+    "source": "be53798b1c3360df",
+    "text": "Décrivez la fonction. Une formule ou du pseudocode peut préciser un calcul."
+  },
+  "featureDescSample": {
+    "source": "a0bd5cd21d5feee8",
+    "text": "Voir le nombre de caractères pendant la saisie."
+  },
+  "fieldFeatureStack": {
+    "source": "d496a94f3595178e",
+    "text": "Technologies propres à cette fonction."
+  },
+  "featureStackSample": {
+    "source": "671035d99b1c64d7",
+    "text": "[Utiliser Intl.Segmenter pour distinguer les caractères.]"
+  },
+  "fieldFeatureStyle": {
+    "source": "aac1dabcdad5c64b",
+    "text": "Caractéristiques visuelles de cette fonction."
+  },
+  "featureStyleSample": {
+    "source": "f657842088442b2b",
+    "text": "[Afficher le compteur en bas à droite du champ.]"
+  },
+  "fieldFeatureRule": {
+    "source": "cd0c3a0601404b84",
+    "text": "Règles propres à cette fonction. Regroupez les conditions particulières sous la règle concernée."
+  },
+  "featureRuleSample": {
+    "source": "dd903bbc9ebead65",
+    "text": "[Chaque espace compte pour un caractère.]"
+  },
+  "featureTextSample": {
+    "source": "89fe2befb6a41bb4",
+    "text": "Chaque espace compte pour un caractère."
+  },
+  "featureReasonSample": {
+    "source": "d777f36b045f0dc4",
+    "text": "Le site de publication compte aussi les espaces."
+  },
+  "fieldInput": {
+    "source": "645fc1142e7b0213",
+    "text": "Valeur à tester. Regroupez plusieurs valeurs dans un tableau ou un objet."
+  },
+  "inputSample": {
+    "source": "247c3f5b5a2b47c0",
+    "text": "\"A B\""
+  },
+  "fieldExpected": {
+    "source": "618ee3e4282ac8e3",
+    "text": "Résultat prévu par la règle pour cette entrée. Utilisez le type à comparer, par exemple nombre, chaîne, tableau ou objet."
+  },
+  "expectedSample": {
+    "source": "4e07408562bedb8b",
+    "text": "3"
+  },
+  "fieldNested": {
+    "source": "86d2251b905227a9",
+    "text": "Pour subdiviser une fonction, reprenez <a href=\"#feature-fields\">la même structure</a> à chaque entrée."
+  },
+  "nestedSample": {
+    "source": "c90750b4c9d27006",
+    "text": "[{name: Compter les caractères par ligne}]"
+  },
+  "fieldRuleExtra": {
+    "source": "bd15373e1be4a45e",
+    "text": "Facultatif dans un objet"
   },
   "spec37": {
-    "source": "7ace8bf37e711174",
-    "text": "Chaque fichier <code>.yml</code> de <code>specs/</code> définit une fonctionnalité. Les fichiers sont détectés automatiquement. Si vous gardez le même nom au même niveau, kjlint signale un doublon."
+    "source": "8b5d8deb7472f178",
+    "text": "Dans <code>features/count.yml</code>, décrivez une seule fonction à partir de <code>name</code>. La version et le nom du projet proviennent de <code>project.yml</code>. Laisser la fonction dans la liste initiale provoque une erreur de doublon."
   },
   "spec38": {
-    "source": "770e7796e46f882c",
-    "text": "À mesure que les cas de comptage de caractères se multiplient, les autres fonctionnalités deviennent difficiles à repérer. Déplacez tout le bloc de comptage de l’exemple précédent et laissez les deux autres en place."
+    "source": "689bedcad4596a1d",
+    "text": "Quand les fonctions se multiplient, le plus difficile est de retrouver où intervenir. Si vous modifiez souvent le comptage, déplacez cette fonction avec ses règles et tests."
   },
   "spec39": {
-    "source": "7d19589d420c3658",
-    "text": "project: Character counter\ndesc: Count characters as I type my bio.\nfeatures:\n  - name: Reset input\n    rules:\n      - Reset clears the field and sets the count to zero.\n  - name: Character limit warning"
+    "source": "f9fc1e8b2f8f50b9",
+    "text": "kimjang: \"0.5\"\nproject: Compteur de caractères\nfeatures:\n  - Réinitialiser la saisie\n  - Signaler la limite de caractères"
   },
   "spec40": {
-    "source": "f4a4e2eff1aede9a",
-    "text": "name: Count characters\nrules:\n  - Count each space as one character.\ncases:\n  - name: Space between two letters\n    given: The field is empty.\n    when: Type “A B”.\n    then: The count is 3."
+    "source": "9f6e76cac6e981aa",
+    "text": "name: Compter les caractères\nrules:\n  - name: Chaque espace compte pour un caractère.\n    tests:\n      - name: Espace entre deux lettres\n        desc: Utiliser le même calcul que le site de publication.\n        input: \"A B\"\n        expected: 3"
   },
   "spec41": {
-    "source": "a0bbf47606a2ac3c",
-    "text": "Les fonctionnalités de <code>specs/count/</code> dépendent de la fonctionnalité définie dans <code>specs/count.yml</code>. Chaque dossier doit avoir un fichier parent du même nom."
+    "source": "df256dee991bb6c9",
+    "text": "Les fonctions placées ensuite dans <code>features/count/</code> deviennent des sous-fonctions de <code>features/count.yml</code>. Le fichier parent doit porter le même nom que le dossier."
   },
   "spec42": {
-    "source": "3cdbca4e13bbc977",
-    "text": "Les caractéristiques enfants ne héritent pas automatiquement des règles de la caractéristique parent. Seul le contenu propre de la caractéristique détermine son niveau de maturité."
-  },
-  "spec43": {
-    "source": "7ba1ab060a6caf42",
-    "text": "Comptez les caractères de la liste des fonctionnalités."
-  },
-  "spec44": {
-    "source": "3a307e256e329b0f",
-    "text": "Ajouter le nombre de caractères."
-  },
-  "spec45": {
-    "source": "08b57640019ea0a9",
-    "text": "Fichier project.yml complet"
+    "source": "60369655000c4d7e",
+    "text": "Dans une sous-fonction, indiquez uniquement ses règles propres. Pour préciser une règle existante, ajoutez <code>rules</code> sous celle-ci."
   },
   "spec46": {
-    "source": "56d6d26984792a46",
-    "text": "Le comportement est le même que celui d’un exemple d’entrée/sortie."
+    "source": "4ec322914231255c",
+    "text": "project.yml · Réinitialiser la saisie"
+  },
+  "specComparisonResult": {
+    "source": "7c922b4d7cf69e6d",
+    "text": "Dans <code>input</code>, décrivez le contexte et l’action en toutes lettres ou regroupez les valeurs dans un tableau ou un objet. Dans <code>expected</code>, indiquez un résultat observable ou comparable."
   },
   "spec47": {
     "source": "c296040f61ece883",
@@ -1760,28 +1764,28 @@
     "text": "Outils de spécification"
   },
   "tools03": {
-    "source": "035830f5ec4e8c61",
-    "text": "Associez le schéma JSON pour identifier les champs qui ont été tapés de manière incorrecte pendant l’écriture. Utilisez <code>kjlint</code> pour trouver les fonctionnalités qui ne disposent pas de tests correspondants. Tout cela fait partie intégrante de l’<a href=\"installation.html#skills\">Kimjang Skill</a>."
+    "source": "9c0b9f4f7a0a3759",
+    "text": "Le Skill Kimjang inclut <code>kjlint</code> pour vérifier la spécification et un JSON Schema pour repérer les erreurs de champs dans l’éditeur. Les deux <a href=\"installation.html#skills\">s’installent avec le Skill</a>."
   },
   "tools04": {
-    "source": "621f397cad7a80a6",
-    "text": "Vérifiez chaque fonctionnalité à l’aide de kjlint."
+    "source": "f29b0bd75c714440",
+    "text": "Vérifier la structure avec kjlint"
   },
   "tools05": {
-    "source": "c5f6b4337a2d1d20",
-    "text": "Après avoir modifié une spécification, l'agent s'exécute <code>kjlint</code> Pour vérifier la structure de la YAML. <a href=\"spec.html#maturity\">Level</a> Il montre à quel point chaque caractère est spécifié."
+    "source": "ee5b7d199ce53829",
+    "text": "Après modification de la spécification, l’IA lance <code>kjlint</code>. Les versions Python et Node.js lisent <code>project.yml</code>, les fichiers de <code>features/</code> et, le cas échéant, <code>history.yml</code>. Vérifiez séparément les autres projets et les variantes de <code>outputs/</code>."
   },
   "tools06": {
     "source": "4343593311dcab8d",
     "text": "Pour une simple vérification, appelez la fonction Skill et demandez : « Vérifiez le fichier <code>project.yml</code> et rapportez simplement les résultats. »"
   },
   "tools07": {
-    "source": "f77985c84db0f531",
-    "text": "Comment <a href=\"sky.html#first-spec\">la première spécification de Flappy Cat</a> définit précisément le système de score et les actions de levage ? Exécutez cette commande <a href=\"installation.html#runtime\">Node.js</a> pour les comparer."
+    "source": "55c4828169b6bfda",
+    "text": "Voici le résultat du contrôle de la <a href=\"sky.html#first-spec\">première spécification de Flappy Cat</a>. Si le Skill Codex est installé dans ce projet, lancez cette commande à la racine."
   },
   "tools08": {
-    "source": "6bff39e3173867e9",
-    "text": "<code>Score</code> suit deux règles et un exemple. <code>Lift</code> ne suit aucune règle. Le résultat est <strong>PASS</strong>, car cette commande vérifie uniquement la structure. Combinez <code>--target case</code> avec <code>--feature</code> pour exiger qu’un cas soit spécifié pour une fonctionnalité donnée."
+    "source": "b34546cd3e9a3306",
+    "text": "Le score (<code>Score</code>) a deux règles et un test. La montée (<code>Lift</code>) n’a pas encore de règle. Le total inclut aussi deux règles du projet. <code>PASS</code> confirme la validité de la structure."
   },
   "tools09": {
     "source": "9a5844e9035491dc",
@@ -1816,52 +1820,36 @@
     "text": "Commandes en Python et Node.js avec les résultats →"
   },
   "kjlint01": {
-    "source": "e0aff9ba0eec4820",
-    "text": "Comparez les commandes en Python et Node.js, ainsi que les résultats obtenus avec kjlint, en utilisant la spécification Flappy Cat."
-  },
-  "kjlint02": {
-    "source": "fd1d779d97ef37ec",
-    "text": "Couleurs de sortie de kjlint"
+    "source": "ba0ec1cb4fe51001",
+    "text": "Vérifiez la structure d’une spécification Kimjang, consultez les règles et tests par fonction ou comparez les exigences de deux projets."
   },
   "kjlint03": {
     "source": "10d07781a0db92f5",
     "text": "Exécution en temps réel avec kjlint"
   },
   "kjlint04": {
-    "source": "0d1f54c72da9dfda",
-    "text": "Commandes et résultats de kjlint"
+    "source": "6d1c692b5c8b85fd",
+    "text": "Lancer kjlint"
   },
   "kjlint05": {
-    "source": "3fce775fb2990b24",
-    "text": "Vous disposez déjà de tests pour le scoring, mais vous continuez à explorer les contrôles de vol. Pouvez-vous exiger une vérification plus stricte uniquement pour le scoring ? Exécutez cinq vérifications sur la même spécification, et choisissez les commandes à utiliser pour votre terminal et votre système de contrôle de qualité."
+    "source": "7dfdb270ca234e0a",
+    "text": "Quand l’IA modifie la spécification, le Skill la contrôle. Lancez le même outil dans le terminal pour consulter les résultats ou comparer deux versions."
   },
   "kjlint06": {
-    "source": "7636581a3815a560",
-    "text": "Vérifiez les spécifications de Flappy Cat."
+    "source": "c8d0b3e06c13ab5c",
+    "text": "Préparer la spécification d’exemple"
   },
   "kjlint07": {
-    "source": "0ed265e5532a6641",
-    "text": "Dans <a href=\"sky.html#first-spec\">la spécification initiale de Flappy Cat</a>, <code>Score</code> comporte des règles et un exemple d’entrée et de sortie. <code>Lift</code> décrit uniquement les commandes."
+    "source": "4f16523832ede958",
+    "text": "Dans ce jeu, le chat marque un point par passage. Le score suit déjà des règles précises. La hauteur du saut reste à tester."
   },
   "kjlint08": {
-    "source": "03073115384de741",
-    "text": "Sauvegardez le texte ci-dessus sous le nom de fichier <code>project.yml</code>, dans un dossier séparé. Une fois que le <a href=\"installation.html#skills\">Kimjang Skill est installé</a>, demandez à votre agent de comparer les deux fonctionnalités."
+    "source": "be83214ca1482fe1",
+    "text": "Enregistrez ce contenu sous <code>project.yml</code>. Si vous avez <a href=\"installation.html#skills\">installé le Skill</a> dans le projet, demandez directement le contrôle à l’IA."
   },
   "kjlint09": {
-    "source": "545e12e9ca817884",
-    "text": "Vérifiez l’état de maturité des spécifications de Score et Lift dans le fichier project.yml. Expliquez pourquoi ils diffèrent."
-  },
-  "kjlint10": {
-    "source": "20276071a3212f7f",
-    "text": "<strong>Le niveau indique avec quelle précision une fonctionnalité est définie.</strong> Il est nécessaire de tester le jeu lui-même séparément."
-  },
-  "kjlint11": {
-    "source": "d01bdc1a26db025e",
-    "text": "Level 0 sans règle, Level 1 avec règles, Level 2 avec en plus un scénario complet ou un exemple. <a href=\"spec.html#maturity\">Exemples YAML</a>"
-  },
-  "kjlint12": {
-    "source": "f33ebba8b6d755c8",
-    "text": "<code>--feature</code> choisit la fonctionnalité et <code>--target</code> fixe le minimum. La cinquième commande <code>--feature Score --target case</code> exige le Level 2 uniquement pour Score."
+    "source": "204b8ca6aa92a91b",
+    "text": "Vérifie project.yml. Indique-moi les règles et les tests de Score et de Lift. Ne modifie aucun fichier."
   },
   "kjlint13": {
     "source": "e9f3d81a6fce2df3",
@@ -1880,48 +1868,36 @@
     "text": "01　Vérifiez l’ensemble des spécifications."
   },
   "kjlint17": {
-    "source": "0a48dca5da523091",
-    "text": "Sans cible, Score atteint le Level 2 avec des règles et un exemple. Lift reste au Level 0 avec sa description. La structure est valide."
+    "source": "df2e478fba15e6cd",
+    "text": "Le total comprend les deux règles de <code>Score</code> et les deux règles communes en tête du fichier. Une fonction sans règle comme <code>Lift</code> reste valide."
   },
   "kjlint18": {
-    "source": "6843e8d1e9e52055",
-    "text": "02　Inspect uniquement Lift."
+    "source": "febfc9efac28b6b7",
+    "text": "02　Vérifier une seule fonction"
   },
   "kjlint19": {
-    "source": "b33bedf36f2a2790",
-    "text": "Continuez à construire les contrôles, tout en les comparant entre eux. Le filtrage de l’output pour une seule fonctionnalité permet encore de vérifier la structure de tout le fichier."
+    "source": "c44e206f34bd6a3c",
+    "text": "Après modification du score, ciblez cette fonction avec <code>--feature Score</code>. Les sous-règles et leurs tests sont inclus, les sous-fonctions comptées séparément. En cas d’homonymie, utilisez le chemin <code>parent/enfant</code> ou l’<code>id</code>."
   },
   "kjlint20": {
-    "source": "52717fc08affaef4",
-    "text": "03　Exiger le Level 2 partout"
+    "source": "73932e4367b9e7f4",
+    "text": "03　Comprendre les erreurs de champs obligatoires"
   },
   "kjlint21": {
-    "source": "b29f051bad8d81c7",
-    "text": "Chaque fonctionnalité nécessite des règles à respecter, ainsi qu’un exemple complet de son utilisation ou de ses sorties. L’exécution de la fonctionnalité ne se fait pas correctement, donc le code d’échec est 1."
+    "source": "e2b74a3123c78190",
+    "text": "Sans guillemets, YAML lit <code>0.5</code> comme un nombre. Le diagnostic signale une valeur incorrecte à partir du dixième caractère de la première ligne. Remplacez la ligne par <code>kimjang: \"0.5\"</code> et relancez le contrôle."
   },
   "kjlint22": {
-    "source": "74fc51ff867a75d2",
-    "text": "04　Exiger le Level 2 pour Lift uniquement"
-  },
-  "kjlint23": {
-    "source": "7bbd5d4832d78f00",
-    "text": "La position <code>17:5</code> désigne la ligne 17, la colonne 5. Une fois que vous avez choisi une vitesse de levage, ajoutez une règle et un cas pour permettre le saut pendant la chute, afin de répondre aux exigences."
-  },
-  "kjlint24": {
-    "source": "f362c57adcc38da6",
-    "text": "05　Exiger le Level 2 pour Score uniquement"
-  },
-  "kjlint25": {
-    "source": "34c730bc0ffc8a9b",
-    "text": "Seul Score a une cible. Le contrôle passe même si Lift reste au Level 0. Testez le score du jeu séparément."
+    "source": "8c39ab4b4b077c83",
+    "text": "04　Comparer la spécification principale à celle d’une variante"
   },
   "kjlint26": {
-    "source": "1851c7e1ad22d2c2",
-    "text": "Interpréter les codes de sortie en CI"
+    "source": "028e34582f45ce37",
+    "text": "Options et codes de sortie pour l’automatisation"
   },
   "kjlint27": {
-    "source": "b17a5493d789633b",
-    "text": "Ajoutez la cinquième commande à la CI pour préserver les règles et les scénarios de score pendant le réglage des commandes. Versionnez le Skill du projet dans Git et installez <a href=\"installation.html#runtime\">Node.js ou Python avec les dépendances nécessaires</a>."
+    "source": "4a1892efb6406778",
+    "text": "<code>--advice</code> signale les règles répétées au même endroit et les tests qui attendent des résultats différents pour une même entrée. Les conseils et les écarts seuls ne font pas échouer le contrôle."
   },
   "kjlint28": {
     "source": "d0b0db881a951e80",
@@ -1932,16 +1908,16 @@
     "text": "Signification"
   },
   "kjlint30": {
-    "source": "57c4137868b27ac1",
-    "text": "La structure est valide, et toutes les conditions requises sont remplies."
+    "source": "0e77984f8819f83d",
+    "text": "Structure valide. Vérifiez séparément les tests de l’application."
   },
   "kjlint31": {
-    "source": "be52975344861525",
-    "text": "La spécification est invalide ou ne respecte pas un objectif de maturité prévu."
+    "source": "bfbf9781e9310483",
+    "text": "Spécification invalide, fichier illisible ou fonction impossible à identifier de façon unique."
   },
   "kjlint32": {
-    "source": "ca07064f0fa4a343",
-    "text": "Option non supportée ou objectif non valide."
+    "source": "30e44946fd4f022a",
+    "text": "Option ou argument de ligne de commande incorrect."
   },
   "kjlint33": {
     "source": "65b3d140d913d135",
@@ -1992,8 +1968,8 @@
     "text": "Devrais-je apprendre YAML en premier ?"
   },
   "faq09": {
-    "source": "5ffd5cef0e92dc55",
-    "text": "Commencez par décrire la fonctionnalité. Lorsque l’agent écrit les spécifications, assurez-vous que celles-ci couvrent ce qui doit être conservé dans les versions futures. <a href=\"quickstart.html#capture\">La étape “Capture” dans le Quickstart montre comment votre choix affecte le fichier YAML.</a>"
+    "source": "ab76d084c2533e3a",
+    "text": "Décrivez la fonction souhaitée et l’IA rédige la spécification. <a href=\"quickstart.html#generate\">Créer un bloc-notes</a> présente côte à côte la première demande et son résultat."
   },
   "faq10": {
     "source": "9d296650220f4872",
@@ -2004,40 +1980,40 @@
     "text": "Pourquoi les constructions issues de la même spécification diffèrent-elles ?"
   },
   "faq12": {
-    "source": "89adf924f9c52c5f",
-    "text": "La spécification définit un comportement commun pour les agents. Les agents peuvent traiter les détails non décidés de manière différente. Si vous constatez une différence, cherchez une règle applicable. Si une telle règle existe, testez chaque version sous les mêmes conditions."
+    "source": "363f24fc69104cf5",
+    "text": "Les détails non spécifiés peuvent varier. Comparez les résultats pour une même entrée. Corrigez tout écart aux règles. Si les deux solutions conviennent, essayez-les avant de choisir."
   },
   "faq13": {
     "source": "69e9260c3d2c9bf5",
     "text": "Devez-je modifier les spécifications après chaque modification de code ?"
   },
   "faq14": {
-    "source": "f203ad0820aadf53",
-    "text": "Le corrigement d’un bug afin de respecter une règle existante permet de conserver les spécifications inchangées. Lorsque le comportement souhaité change, il suffit de signaler cela à l’agent. La compétence Kimjang guide l’agent pour qu’il mette à jour les règles et les cas de test liés à cette fonctionnalité."
+    "source": "75872fc1fdc1e7e3",
+    "text": "Si la correction rétablit le comportement prévu, gardez la règle. En cas de risque de récidive, notez les étapes et le résultat attendu dans <code>tests</code>. Si vous décidez de changer le comportement, modifiez la règle et ses tests ensemble."
   },
   "faq15": {
-    "source": "5e2c147ae2d0f062",
-    "text": "Faut-il choisir une seule version pour que chaque détail devienne une exigence ?"
+    "source": "5d923c9dd04214e3",
+    "text": "Si je dis « Je préfère B », l’IA travaillera-t-elle désormais sur B ?"
   },
   "faq16": {
-    "source": "4e8e3ad418b54559",
-    "text": "Votre choix détermine le point de départ pour les travaux ultérieurs. Seuls les comportements que vous acceptez de conserver doivent être spécifiés. Si cela n’est pas clair, l’agent demande de l’aide. <a href=\"concepts.html#workflow\">Évoluer et capturer</a>"
+    "source": "85e6c0ef90139b7b",
+    "text": "Non. Une préférence ne change ni les fichiers ni la cible du travail. « Intègre seulement la recherche de B à la version principale » et « Modifie seulement la recherche dans B » sont deux demandes différentes. <a href=\"outputs.html#workflow\">Comparer les demandes →</a>"
   },
   "faq17": {
     "source": "8522ccf270040fe3",
     "text": "Les versions anciennes changent-elles lorsque je met à jour les spécifications ?"
   },
   "faq18": {
-    "source": "64309fca5c1fbb76",
-    "text": "Les versions plus anciennes restent inchangées. Désignez la version que vous souhaitez améliorer. Pour comparer sans modifications, indiquez simplement « Laissez le code et les spécifications inchangés, et rapportez simplement les résultats de la vérification »."
+    "source": "f6d9c57dfa11e22f",
+    "text": "La version principale et la variante sont indépendantes. Précisez où appliquer la règle pour la suite. Une simple comparaison ne modifie rien."
   },
   "faq19": {
     "source": "b0d6cae49be4e98b",
     "text": "Pourquoi l’application peut-elle avoir des erreurs après que kjlint ait passé le test ?"
   },
   "faq20": {
-    "source": "cc1952f16501ae09",
-    "text": "<a href=\"tools.html#lint\"><code>kjlint</code></a> vérifie la structure du fichier YAML et les objectifs de maturité requis. Exécutez l’application et comparez le comportement réel avec les attentes. <code>NOT TESTED</code> signifie que la vérification n’a pas pu être effectuée ou que les résultats ne peuvent être confirmés."
+    "source": "5b2ec32b79ec7736",
+    "text": "<code>kjlint</code> contrôle la structure de la spécification. Une structure valide suffit même sans tests. L’IA exécute séparément l’application pour vérifier ses règles. <code>NOT TESTED</code> indique une exécution impossible ou des éléments insuffisants pour conclure."
   },
   "svgcycle01": {
     "source": "ecfc73ff88f0e8b5",
@@ -2064,12 +2040,12 @@
     "text": "À conserver"
   },
   "svgkimjangloop01": {
-    "source": "60c19a804896c3d7",
-    "text": "Une spécification, plusieurs versions et des retours"
+    "source": "208b238001f72282",
+    "text": "Découvrir les exigences et affiner la réalisation"
   },
   "svgkimjangloop02": {
-    "source": "1ca24d4cd52de333",
-    "text": "L'agent construit plusieurs versions. Testez-les, essayez-les et enregistrez ce que vous devez garder."
+    "source": "90e09b34ae536c0a",
+    "text": "Réalisez l’application selon la spécification et créez des variantes au besoin. Essayez et vérifiez le résultat, puis consignez les comportements convenus."
   },
   "svgkimjangloop03": {
     "source": "0cb572ca5ca748ee",
@@ -2088,12 +2064,12 @@
     "text": "et produit un logiciel fonctionnel."
   },
   "svgkimjangloop07": {
-    "source": "9168f74acbb3a0a2",
-    "text": "Essayez plusieurs versions issues"
+    "source": "9570af08319b81b1",
+    "text": "En cas de doute,"
   },
   "svgkimjangloop08": {
-    "source": "056c8758ccc17092",
-    "text": "du même texte et comparez-les."
+    "source": "7c1ec4a861744866",
+    "text": "comparez des variantes."
   },
   "svgkimjangloop09": {
     "source": "b06eeffed8c2074d",
@@ -2112,8 +2088,8 @@
     "text": "cycle de création et d’essai."
   },
   "svgkimjangloop13": {
-    "source": "de8d708dbc53fb6c",
-    "text": "Lint vérifie la spécification."
+    "source": "799ab5fb5bde23a4",
+    "text": "Lint vérifie la structure."
   },
   "svgkimjangloop14": {
     "source": "5d86baf3c154731b",
@@ -2244,20 +2220,20 @@
     "text": "Enregistrer automatiquement chaque modification."
   },
   "jsnotepad06": {
-    "source": "4d9234f64d1f7926",
-    "text": "Garde seulement la possibilité de rouvrir une note enregistrée. Je déciderai plus tard du moment de l’enregistrement."
+    "source": "9b7b906bafc6aac5",
+    "text": "Je vais encore essayer les deux modes. Garde l’enregistrement manuel dans la version principale."
   },
   "jsnotepad07": {
     "source": "68635c6b12050638",
     "text": "En rouvrant le bloc-notes, on voit la note sauvegardée."
   },
   "jsnotepad08": {
-    "source": "38483cd0484195e7",
-    "text": "Rouvrir le bloc-notes après avoir changé l’heure de la réunion"
+    "source": "30c87c52a3d86c00",
+    "text": "Rouvrir sans enregistrer"
   },
   "jsnotepad09": {
-    "source": "aa158552c9bac433",
-    "text": "« {note} » est enregistré."
+    "source": "0b32d50a4baae4e5",
+    "text": "La note « {note} » est enregistrée."
   },
   "jsnotepad10": {
     "source": "1ab71cd094d1fd02",
@@ -2268,8 +2244,8 @@
     "text": "« {note} » s’affiche."
   },
   "jsnotepad12": {
-    "source": "df8e68631c376004",
-    "text": "Modifie uniquement la spécification commune et laisse les deux applications intactes."
+    "source": "d20744ea49041049",
+    "text": "Vérifie ensemble le code et la spécification de la version principale. Ne touche pas aux dossiers des variantes."
   },
   "jsnotepad13": {
     "source": "645684146f05f37c",
@@ -2316,12 +2292,12 @@
     "text": "A a conservé le dernier enregistrement manuel. B a conservé la dernière modification."
   },
   "jsnotepad34": {
-    "source": "fd0eaa3f883c0a43",
-    "text": "En attendant votre choix du mode d’enregistrement, nous nous limitons à comparer les deux résultats."
+    "source": "dae7bc96f30be623",
+    "text": "Décision reportée. La version principale garde l’enregistrement manuel."
   },
   "jsnotepad35": {
-    "source": "76ca56fef5301a24",
-    "text": "D’après la règle choisie, vous devriez voir « {note} » à la réouverture."
+    "source": "127eae5af21c215d",
+    "text": "La règle retenue prévoit « {note} ». Ce contrôle compare les conditions à appliquer à la version principale. Le code des variantes reste intact."
   },
   "jspixel01": {
     "source": "91515f9862243a0c",
@@ -2352,8 +2328,8 @@
     "text": "Gomme"
   },
   "jspixel08": {
-    "source": "f8147603f36299c4",
-    "text": "Avec Undo, rétablis les couleurs d’origine pour {unit}. Si je peins une autre case après l’annulation, vide l’historique de Redo."
+    "source": "31792c9597b009e2",
+    "text": "Dans la version principale, un seul Undo doit rétablir la couleur initiale de {unit}. Si je colorie ensuite une autre case, Redo ne doit plus restaurer la modification précédente."
   },
   "jspixel09": {
     "source": "ffc297e18752347a",
@@ -2364,8 +2340,8 @@
     "text": "tout le dernier trait"
   },
   "jspixel11": {
-    "source": "3ed81ce4ccd59651",
-    "text": "Je vais encore essayer les deux versions. N’ajoute pas encore de règles ni de scénarios pour l’historique des modifications."
+    "source": "48c713842b05d2c9",
+    "text": "Je vais encore essayer les deux modes. N’ajoute pas encore de règle ni de test sur l’unité d’annulation."
   },
   "jspixel12": {
     "source": "00da1ce082443a8b",
@@ -2432,8 +2408,8 @@
     "text": "Je vais encore comparer les vitesses. Garde les règles de score et laisse la vitesse de montée en suspens."
   },
   "jssky10": {
-    "source": "c1a19984f5c699de",
-    "text": "Garde les commandes de la version {version}. Quelle que soit sa vitesse de chute, le chat doit monter à {speed} unités par seconde dès que je clique ou que j’appuie sur la barre d’espace. Ne change pas le score."
+    "source": "af197e153d3cd44e",
+    "text": "Intègre uniquement le vol de {version} à la version principale. Quelle que soit la vitesse de chute, un clic ou la touche Espace doit faire remonter le chat immédiatement à {speed} unités par seconde. Garde les règles de score."
   },
   "jssky11": {
     "source": "8dce146bd5e6d822",
@@ -2500,20 +2476,20 @@
     "text": "Cocher « Répondre au courriel »"
   },
   "jstrial11": {
-    "source": "eac516f37d66c492",
-    "text": "Conservez les tâches accomplies telles qu’elles sont, afin que je puisse les retrouver à nouveau. Je déciderai plus tard de la taille du texte à utiliser."
+    "source": "0d6aac4c7b64a1aa",
+    "text": "Dans la version principale, garde les tâches terminées en place et conserve la taille du texte."
   },
   "jstrial12": {
-    "source": "d6420495e3f0c7c2",
-    "text": "Placez les tâches terminées en dessous de celles qui ne sont pas encore terminées, afin que je puisse commencer la prochaine tâche immédiatement. Je déciderai du format de la taille du texte plus tard."
+    "source": "64b3449d36ad9dbd",
+    "text": "Dans la version principale, reprends seulement le déplacement des tâches terminées vers le bas comme dans B. Garde la taille du texte."
   },
   "jstrial13": {
     "source": "7cb69f333fa10970",
     "text": "Je continuerai à essayer les deux versions. Ne mettez pas de règle d’ordre pour l’instant."
   },
   "jstrial14": {
-    "source": "c6e9a293e1bcd892",
-    "text": "Règles et exemples ajoutés."
+    "source": "d6e2d127ec566357",
+    "text": "Règle et test ajoutés."
   },
   "jstrial15": {
     "source": "7d66a6056754330f",
@@ -2540,16 +2516,16 @@
     "text": "Caractéristiques pour la construction"
   },
   "jstutorial04": {
-    "source": "2480478e2baa272c",
-    "text": "Nom de fonctionnalité ou de cas"
+    "source": "baaec14622a24a53",
+    "text": "Nom de fonction, de règle ou de test"
   },
   "jstutorial05": {
     "source": "c65f991fca694588",
     "text": "Comportement et contraintes requis"
   },
   "jstutorial06": {
-    "source": "f6fe8948a582b39b",
-    "text": "Paires d’entrées et de résultats attendus"
+    "source": "597528a1537af274",
+    "text": "Entrée à revérifier et résultat attendu"
   },
   "jstutorial07": {
     "source": "90043ef08d022bd3",
@@ -2558,22 +2534,6 @@
   "jstutorial08": {
     "source": "5ecb5eadf9f23f77",
     "text": "Résultat attendu pour cette entrée :"
-  },
-  "jstutorial09": {
-    "source": "0179673360d30248",
-    "text": "Scénarios pour vérifier le comportement"
-  },
-  "jstutorial10": {
-    "source": "c34f8fb438610b09",
-    "text": "État ou conditions de départ"
-  },
-  "jstutorial11": {
-    "source": "fd32da8a5a70a0e3",
-    "text": "Action ou événement utilisateur"
-  },
-  "jstutorial12": {
-    "source": "aa3fa536878e9239",
-    "text": "Résultat observable"
   },
   "jstutorial13": {
     "source": "71424f2128d5136a",
@@ -2588,48 +2548,28 @@
     "text": "Dans ce jeu, <code>gates</code> compte les obstacles que le chat a traversés."
   },
   "jswalk01": {
-    "source": "4e19f4c5fe318799",
-    "text": "Des règles et des cas ont été ajoutés."
-  },
-  "outputs33": {
-    "source": "d9469734bb55b46c",
-    "text": "Les règles communes aux deux minuteurs figurent à la racine. Dans chaque dossier, à côté de <code>app/</code>, le fichier <code>project.yml</code> décrit la version complète. Comparons les règles d’affichage."
-  },
-  "outputs34": {
-    "source": "1c6f735488cfef92",
-    "text": "Quand une version évolue, sa spécification évolue aussi. Pour garder l’original, demandez d’abord une copie distincte."
-  },
-  "outputs35": {
-    "source": "1dead86fef0d44ec",
-    "text": "Spécification actuelle de cette version"
-  },
-  "outputs36": {
-    "source": "2b5a699f78d482cc",
-    "text": "Application exécutable et tests"
-  },
-  "outputs37": {
-    "source": "20fdbfbcab11e23c",
-    "text": "L’agent compare les deux spécifications avant toute modification. Agrandir les chiffres de 001 modifie son application et sa règle d’affichage, sans ajouter de barre."
+    "source": "bd06abe0bf73d4e5",
+    "text": "Règle et test intégrés"
   },
   "kjlintDiff": {
-    "source": "e08e66b5ea7c4c5e",
-    "text": "Au départ, seul un clic faisait monter le chat. Avec <code>--compare</code>, repérez l’ajout de la touche Espace. L’option <code>--advice</code> signale les règles en double et les exemples dont les résultats attendus divergent pour une même entrée dans une fonctionnalité. Les écarts et suggestions ne font pas échouer le contrôle à eux seuls."
+    "source": "77a3a337b9911321",
+    "text": "Copiez aussi le fichier dans <code>outputs/001-cat/project.yml</code>. Dans la copie seulement, remplacez la description de <code>Lift</code> par <code>Click the game to lift the cat.</code>. La copie indiquée après <code>--compare</code> sert de référence pour repérer les changements de la version principale."
   },
   "pomoTag": {
     "source": "2b021df020e0e30c",
     "text": "02　Bases"
   },
   "pomoSummary": {
-    "source": "5e5c04b866e4326f",
-    "text": "Comment améliorer une version sans toucher aux autres ?"
+    "source": "762f3a4adb1da49c",
+    "text": "Je veux allonger la période de concentration principale et garder un minuteur de 25 minutes pour les tâches courtes."
   },
   "pomoLink": {
     "source": "78414936dbef4e6c",
     "text": "Comparer les minuteurs →"
   },
   "pomoIntro": {
-    "source": "4feff52af1aa520a",
-    "text": "Un minuteur Pomodoro alterne travail et pauses. Vous avez créé deux variantes et mis à jour une seule. Quelques jours plus tard, que devez-vous expliquer à l’IA pour reprendre l’autre dans une nouvelle conversation ?"
+    "source": "0ed15192e4f8cc87",
+    "text": "Créons un minuteur qui alterne travail et courtes pauses. Passons à 50 minutes pour l’usage courant en gardant 25 minutes pour les tâches brèves. Quel fichier modifier ?"
   },
   "pomoFocus": {
     "source": "2f4a31aaf5bcafa6",
@@ -2640,72 +2580,72 @@
     "text": "Repos"
   },
   "pomoFirst": {
-    "source": "732318e084718825",
-    "text": "Créer un minuteur avec deux présentations"
+    "source": "136a0e684d05cbe8",
+    "text": "25 minutes, deux affichages"
   },
   "pomoBuild": {
-    "source": "d6b2b466de47cb7e",
-    "text": "Crée un minuteur Pomodoro pour le navigateur. Fixons le travail à 25 minutes et essayons des pauses de 5 minutes. Fais deux versions pour afficher le temps restant, Orbit avec un cercle et Bar avec une barre. La réinitialisation doit rétablir la durée complète de travail."
+    "source": "438beba49b855c85",
+    "text": "Crée un minuteur web alternant 25 minutes de concentration et 5 minutes de pause. Dans la version principale Orbit, affiche le temps restant par un anneau orange. Pour comparer, crée aussi Bar avec une barre verte dans un dossier séparé."
   },
   "pomoTrial": {
     "source": "a9f07efcd86e230f",
     "text": "Cliquez sur « Voir après 10 minutes ». Il reste alors 15 minutes sur les deux minuteurs. Vérifiez que l’anneau et la barre sont tous deux remplis à 60 %."
   },
   "pomoSecond": {
-    "source": "caaefc38126569c6",
-    "text": "Allongeons la séance dans une seule version"
+    "source": "436561eca3ad7c67",
+    "text": "Allonger la concentration dans la version principale uniquement"
   },
   "pomoChange": {
-    "source": "f848610c887457ee",
-    "text": "La pause commence juste quand j’arrive à me concentrer. Passons désormais à 50 minutes de travail. Pour le moment, modifie uniquement Orbit."
+    "source": "9314fa41e965ae75",
+    "text": "Il me faut du temps pour me concentrer. Passe à 50 minutes de travail et garde 5 minutes de pause. Vérifie que la réinitialisation rétablit bien les 50 minutes."
   },
   "pomoRoot": {
-    "source": "918de310e733088c",
-    "text": "La durée de travail est passée à 50 minutes dans la spécification à la racine et dans Orbit. L’anneau et la barre sont propres à chaque version, donc chacune conserve son champ <code>styles</code>. La spécification et l’application de Bar indiquent encore 25 minutes."
+    "source": "0bc3b95a38783540",
+    "text": "Sans cible explicite, l’IA modifie Orbit, la version principale. Le résultat attendu après réinitialisation passe aussi à 50:00. Dans Bar, la spécification et l’application restent à 25 minutes."
   },
   "pomoThird": {
-    "source": "9fa729ab7a8cd9c3",
-    "text": "Comment retrouver le contexte dans une nouvelle conversation ?"
+    "source": "ecff16fef05c807a",
+    "text": "À votre retour, les deux minuteurs indiquent des durées différentes"
   },
   "pomoChat": {
-    "source": "ad41fe7f3e21ae11",
-    "text": "Ouvrez une nouvelle conversation dans le même projet. Demandez à l’IA de vérifier les deux versions avant de modifier les fichiers."
+    "source": "636946f59937a341",
+    "text": "Quel minuteur se trompe ? Vérifions chaque application selon sa propre spécification, puis comparons les deux fichiers."
   },
   "pomoCheck": {
-    "source": "f6eb2e3199c5fbc3",
-    "text": "Compare les spécifications d’Orbit et de Bar à la spécification commune. Vérifie le temps affiché après réinitialisation. Ne modifie rien pour le moment."
+    "source": "ff107e6c2772bab8",
+    "text": "Compare les spécifications du projet principal et de outputs/001-bar. Réinitialise chaque minuteur et vérifie son comportement selon sa propre spécification. Ne modifie aucun fichier."
   },
   "pomoActual": {
     "source": "00fa62c317da78ef",
     "text": "Après réinitialisation"
   },
   "pomoReason": {
-    "source": "2080c954af833964",
-    "text": "Pour Orbit, la spécification et l’application indiquent 50 minutes. Pour Bar, les deux indiquent 25 minutes. Cet écart ne suffit pas à prouver une erreur."
+    "source": "2cdd003840d8a637",
+    "text": "Chaque minuteur respecte sa spécification. <b>Spec Diff</b> indique les écarts. C’est votre objectif qui détermine ce qu’il faut changer."
   },
   "pomoFourth": {
-    "source": "51d741384180bf6d",
-    "text": "Sur quelle durée faut-il réinitialiser Bar ?"
+    "source": "43b08478dbe352a1",
+    "text": "Modifions seulement Bar"
   },
   "pomoEdit": {
-    "source": "a0afe43be398c379",
-    "text": "Dans Bar, fais démarrer la séance suivante dès la réinitialisation, sans que j’aie à appuyer à nouveau sur le bouton de démarrage."
+    "source": "42c4f15247991fb2",
+    "text": "Dans Bar seulement, lance 25 minutes de concentration dès la réinitialisation. Garde Orbit intact."
   },
   "pomoAsk": {
-    "source": "42acc95910dee895",
-    "text": "L’IA demande « Bar est encore à 25 minutes, mais la spécification actuelle en prévoit 50. Quelle durée utiliser à la réinitialisation ? » Choisissez une durée et réinitialisez les deux minuteurs."
+    "source": "837b492d7a345ed8",
+    "text": "Dans Bar, il faut relancer le minuteur après chaque réinitialisation. Faisons-le démarrer en un clic. Choisissez une durée pour voir la demande et son résultat."
   },
   "pomoKeep": {
-    "source": "327026d1b271343f",
-    "text": "Garder 25 minutes"
+    "source": "a053613a4c5fa186",
+    "text": "Garder Bar à 25 min"
   },
   "pomoApply": {
-    "source": "bf7e76bbc0245541",
-    "text": "Passer à 50 minutes"
+    "source": "67c0a93d0ed9c1fb",
+    "text": "Passer aussi Bar à 50 min"
   },
   "pomoEnd": {
-    "source": "4b4e3f31d821f21b",
-    "text": "Orbit et la spécification commune restent à 50 minutes."
+    "source": "83c782fed86a3726",
+    "text": "Orbit, la version principale, revient à 50 minutes et attend que vous appuyiez sur Démarrer."
   },
   "pomoStart": {
     "source": "b1f28cd21af730b2",
@@ -2728,8 +2668,8 @@
     "text": "À l’essai"
   },
   "endLater": {
-    "source": "99917dfbd2563ad4",
-    "text": "Le choix reste ouvert. Vous pouvez continuer à essayer ce réglage. Seules les exigences communes figurent dans la spécification."
+    "source": "62adc05c479a9499",
+    "text": "La décision reste en suspens. Vous pouvez encore essayer ce réglage. Il ne figure pas dans la spécification principale."
   },
   "endTaskTitle": {
     "source": "fc3bca3642a805d0",
@@ -2816,8 +2756,8 @@
     "text": "Après réinitialisation, Bar démarre aussitôt avec les 50 minutes actuelles."
   },
   "endTime": {
-    "source": "5b592752ef31989a",
-    "text": "La présentation reste la même quand vous changez la durée. La prochaine fois, il vous suffira de préciser quelle version vous souhaitez modifier."
+    "source": "f49a55a50063b45a",
+    "text": "La prochaine demande « Ajoute un signal sonore à la fin » s’appliquera à Orbit. Avoir modifié Bar en dernier ne change pas la cible par défaut."
   },
   "reverseStart": {
     "source": "696b07579aeed374",
@@ -2828,36 +2768,36 @@
     "text": "L’IA dresse la liste des fonctionnalités dans le fichier <code>project.yml</code> à la racine. Vérifions un geste qu’on pourrait oublier lors de la refonte."
   },
   "reverseKeep": {
-    "source": "5976713cd19119e0",
-    "text": "Je veux que seul un nouveau clic sur une photo la désélectionne, sans toucher aux autres. Ajoute cet exemple à la spécification. Je déciderai plus tard de la limite de sélection."
+    "source": "d47b4436dd8d49b3",
+    "text": "Continue à désélectionner seulement la photo sur laquelle je reclique. Consigne ce comportement dans la spécification sous forme de test. Je déciderai de la limite de sélection plus tard."
   },
   "reverseEnd": {
     "source": "b9b18d0b33612e39",
     "text": "Après la refonte, répétez les clics et vérifiez que seules A et C restent sélectionnées. Nous avons testé trois photos. La limite de sélection reste à définir."
   },
   "mergeIntro": {
-    "source": "f9fb47a95178fe75",
-    "text": "Depuis que vous avez agrandi les photos dans B, trop peu de photos tiennent à l’écran. Créons un nouvel écran qui associe les petites photos de A au mode de sélection de B."
+    "source": "3c447658a73cb48e",
+    "text": "Si vous hésitez, vérifiez d’abord la portée de la demande. Même si les photos de B sont plus grandes, vous pouvez reprendre seulement le mode de sélection."
   },
   "mergeRequest": {
-    "source": "70748abb1b42c586",
-    "text": "Combine la grille compacte de A et la sélection de B, où je peux cliquer n’importe où sur une photo pour la sélectionner."
+    "source": "a1c28328fd4338fb",
+    "text": "Quels fichiers changeraient si on intégrait seulement la sélection de B à la version principale ? Conserve la taille des photos. Montre-moi le plan sans rien modifier."
   },
   "mergeOutcome": {
-    "source": "3695f73914c4d1e5",
-    "text": "<strong>Résultat</strong> L’IA conserve A et B et crée C dans <code>outputs/</code>. Elle consigne les deux choix dans le fichier <code>project.yml</code> de C."
+    "source": "1a820d4addbc9b7d",
+    "text": "<strong>Changements</strong> Zone de sélection de la version principale et règle de sélection dans <code>project.yml</code>. La taille des photos et l’historique de B restent à part."
   },
   "mergeCheck": {
-    "source": "c97042b7fc8e324e",
-    "text": "<strong>Vérification</strong> Dans C, cliquez deux fois sur le bord d’une petite photo. Le premier clic doit sélectionner cette photo uniquement et le second la désélectionner."
+    "source": "4c4e58c23e11c373",
+    "text": "<strong>Vérification</strong> Deux clics sur le bord doivent sélectionner puis désélectionner uniquement cette photo. Comparons aussi sa taille avant et après."
   },
   "mergePlan": {
-    "source": "7154e7164dd481cf",
-    "text": "Quand je clique sur une photo, elle est sélectionnée. Je voudrais aussi pouvoir afficher un aperçu. Propose-moi une façon de combiner les deux fonctions sans modifier les fichiers."
+    "source": "bc3d0a417e976056",
+    "text": "Je veux garder la sélection au clic et ajouter un aperçu. Propose une solution sans conflit entre les deux actions."
   },
   "mergeReply": {
-    "source": "4c63a22d7ef9013a",
-    "text": "Par exemple, un clic sur la photo pourrait la sélectionner et un bouton distinct ouvrir l’aperçu. Comme vous avez seulement demandé une proposition, les fichiers restent inchangés."
+    "source": "564ab53335c63177",
+    "text": "Un clic pourrait sélectionner la photo et une loupe ouvrir l’aperçu. Une simple demande de proposition laisse l’application et la spécification intactes."
   },
   "courseApp": {
     "source": "f05481bea1ddf15b",
@@ -2876,8 +2816,8 @@
     "text": "Et si je devais essayer avant de choisir ?"
   },
   "cq2": {
-    "source": "1c3df6828801c5db",
-    "text": "Comment reprendre une ancienne version dans une nouvelle conversation ?"
+    "source": "64719fccb1a9efed",
+    "text": "Comment demander de modifier un seul minuteur ?"
   },
   "cq3": {
     "source": "f8dfdefb47c65db0",
@@ -2900,16 +2840,16 @@
     "text": "Commencez par <a href=\"installation.html#skills\">installer le Skill Kimjang</a> et vérifiez que vous disposez de <a href=\"installation.html#runtime\">Node.js ou Python</a>. Ouvrez le dossier source du jeu dans Codex ou Claude Code. Le fichier <code>project.yml</code> peut encore être absent."
   },
   "skyRebuild": {
-    "source": "a98ff5eaf093570b",
-    "text": "Garde l’original et crée une version avec un coucher de soleil en arrière-plan. Vérifie de nouveau le score, le redémarrage et les règles de vol que j’ai retenues dans la spécification."
+    "source": "9ce8ab85e3dc923b",
+    "text": "Préserve la version principale et crée une variante avec un coucher de soleil. Vérifie le score, le redémarrage et la vitesse de vol si elle est définie."
   },
   "fixTitle": {
     "source": "0d75438096aee0ad",
     "text": "Une spécification valide ne garantit pas un programme sans erreur"
   },
   "fixIntro": {
-    "source": "a4436d183607bf50",
-    "text": "Le Level indique la précision de la spécification d’une fonctionnalité. Choisissez ci-dessus ce qu’annule un clic. Avec une règle et un cas complet, History atteint le Level 2. Même si kjlint valide la spécification, il reste à vérifier ce cas dans le programme."
+    "source": "207819f626ceb0f4",
+    "text": "Pour un même dessin, l’unité d’annulation détermine les cases restaurées. Votre choix ajoute une règle et un test à <code>History</code>. Vérifiez combien de cases changent réellement."
   },
   "fixPrompt": {
     "source": "f75ffa88d8d643ec",
@@ -2944,12 +2884,12 @@
     "text": "Après correction"
   },
   "taskFresh": {
-    "source": "d402e93f7f9d5f9e",
-    "text": "Une fois la règle de tri choisie, demandez une nouvelle version. Cochez la première tâche de la liste ci-dessous pour vérifier que votre choix a été respecté."
+    "source": "91528bd8b77e2817",
+    "text": "Ajoutons la création et la suppression de tâches à la version principale. Vérifiez que le tri choisi s’applique aussi aux nouvelles tâches."
   },
   "taskBuild": {
-    "source": "b2afa5e92d9d7d4a",
-    "text": "Crée une nouvelle version qui respecte les règles convenues. Permets-moi aussi d’ajouter et de supprimer des tâches."
+    "source": "79c6c1460e87fec7",
+    "text": "Permets-moi d’ajouter et de supprimer des tâches. Garde le tri convenu et vérifie l’ordre quand je coche la première tâche."
   },
   "brickName": {
     "source": "770a46b201c77cfe",
@@ -3004,8 +2944,8 @@
     "text": "Je veux réunir dans D l’angle de rebond de A, le mode multiballe de B et les combos de C. Garde les originaux intacts et montre-moi d’abord seulement le plan."
   },
   "brickPreview": {
-    "source": "6fb9cdf29e436f88",
-    "text": "Gardons les trois versions originales et créons D à part. C n’avait qu’une balle. Comment compter les points si deux balles cassent des briques à tour de rôle ?"
+    "source": "879cccdefe064dad",
+    "text": "Créons une quatrième variante D en conservant A, B et C. C n’a qu’une balle. Le calcul des points quand deux balles cassent des briques à tour de rôle reste à décider."
   },
   "brickQuestion": {
     "source": "b205f0bf7b6bf739",
@@ -3052,28 +2992,28 @@
     "text": "Jouez à votre version combinée"
   },
   "brickChoice": {
-    "source": "7eb8f917b9db8e72",
-    "text": "Si vous changez le choix ci-dessus, seule la partie D redémarre. Après avoir joué, consignez la règle uniquement si les versions suivantes doivent aussi la respecter."
+    "source": "297633f3fab4c592",
+    "text": "Changer le mode de combo relance D. Jouez, puis choisissez de limiter l’essai à D ou de l’intégrer à la version principale. La spécification ci-dessous montre ce qui est repris."
   },
   "brickCapture": {
-    "source": "3c08e759b29ad88e",
-    "text": "Garder cette règle pour les prochaines versions"
+    "source": "75d5df01e0a475ce",
+    "text": "Intégrer la règle de D à la version principale"
   },
   "brickLocal": {
     "source": "20ff0db501f338ed",
     "text": "Essayer uniquement dans D"
   },
   "brickDone": {
-    "source": "bbb93ab0fd70057f",
-    "text": "La spécification contient maintenant la règle de combo choisie et un exemple de score à deux balles. A, B et C restent intacts."
+    "source": "12e66ef374f85b70",
+    "text": "La version principale reprend le comportement à deux balles. La règle de combo et le test du score sont enregistrés. Les variantes restent intactes."
   },
   "brickTrial": {
-    "source": "4dd34e03f42bff75",
-    "text": "Seule la version D applique ce calcul des points. La spécification commune laisse encore les combos ouverts."
+    "source": "96408eb60598008b",
+    "text": "L’essai se limite à D. La spécification principale ci-dessous ne contient pas encore de règle de combo."
   },
   "brickLesson": {
-    "source": "6a7c51b3914d52a9",
-    "text": "Vous pouvez retenir une partie de chaque version. Essayez le résultat avant de fixer les règles qui découlent de la fusion."
+    "source": "5f4fe092f9d6f9aa",
+    "text": "D sert à tester la combinaison. Sur demande, l’IA intègre les fonctions et règles retenues à la version principale et les vérifie ensemble. Elle ne remplace pas tous les fichiers par ceux de D."
   },
   "brickClear": {
     "source": "92792cb16ac4ae5b",
@@ -3092,16 +3032,16 @@
     "text": "Répartissons la spécification par fonctionnalité"
   },
   "groveWhy": {
-    "source": "eaaae2d7e2a98971",
-    "text": "Quelques lignes suffisaient au départ. Le fichier <code>project.yml</code> contient maintenant 8 règles et 9 scénarios couvrant la survie, la collecte des gemmes, les améliorations des attaques et la pause. Même pour une petite modification de la collecte, il faut retrouver le bon passage dans ce long fichier."
+    "source": "c9d9995a6685b945",
+    "text": "Un fichier suffisait au départ. Il regroupe maintenant 8 règles et 9 tests sur la survie, les gemmes, les améliorations et la pause. Si vous devez parcourir les autres fonctions pour modifier la collecte, il est temps de les séparer."
   },
   "groveRequest": {
-    "source": "28fc206571dc996f",
-    "text": "Sépare la survie, les améliorations, les gemmes et la pause en quatre fichiers sans changer le comportement. Compare les spécifications et vérifie la pause pendant le choix."
+    "source": "11dbd015ab707ca9",
+    "text": "Crée dans features/ un fichier par fonction pour la survie, les améliorations, les gemmes et la pause. Préserve le comportement, compare les spécifications et vérifie que le temps s’arrête pendant le choix."
   },
   "groveExplain": {
-    "source": "3f52fb6248df28fc",
-    "text": "Chaque fonctionnalité a désormais son fichier. Seuls le nom et la description du projet restent à la racine. L’agent repère automatiquement les fichiers de <code>specs/</code>. Inutile d’en indiquer les chemins."
+    "source": "dbf9cd5f2e5f8a09",
+    "text": "La version, le nom et la description restent dans <code>project.yml</code>. Chaque fichier de <code>features/</code> décrit une seule des quatre fonctions. L’IA et <code>kjlint</code> suivent l’arborescence sans qu’on ait à indiquer les chemins."
   },
   "groveCheck": {
     "source": "5783a814878224de",
@@ -3180,12 +3120,12 @@
     "text": "Acheter une amélioration réduit le nombre de gemmes disponibles. Pour savoir combien vous en avez ramassé depuis le début de la partie, comptons séparément le score et les gemmes qu’il vous reste à dépenser."
   },
   "groveScoreAsk": {
-    "source": "b6b5bd9cf66c1287",
-    "text": "Lis project.yml et les fichiers de specs/. Ajoute un point par gemme ramassée. Le score doit rester intact quand on dépense des gemmes pour une amélioration. Vérifie à nouveau les conditions d’amélioration et le fonctionnement de la pause."
+    "source": "e5297b01d19e7b88",
+    "text": "Lis project.yml et features/. Ajoute un point par gemme ramassée. Garde les points quand on dépense des gemmes. Vérifie à nouveau les conditions d’amélioration et le fonctionnement de la pause."
   },
   "groveScope": {
-    "source": "ddc51d98f31d0898",
-    "text": "Dans la spécification, seul <code>specs/gems.yml</code> change. Dans le code du jeu, nous ajoutons le calcul et l’affichage du score. Le nombre de gemmes requis pour une amélioration et les conditions de mise en pause restent les mêmes."
+    "source": "84fb98d01e5ac598",
+    "text": "Dans la spécification, seul <code>features/gems.yml</code> change. Le code calcule et affiche désormais le score. Le coût des améliorations et les conditions de pause restent les mêmes."
   },
   "groveTry": {
     "source": "79ae7eaf9bd2a074",
@@ -3212,8 +3152,8 @@
     "text": "Avant le choix"
   },
   "stackField": {
-    "source": "eb8237725e85dbe7",
-    "text": "Énumérez les technologies à utiliser. Indiquez une seule fois à la racine celles qui sont communes au projet. Ajoutez les autres à la fonctionnalité qui en a besoin."
+    "source": "199d6c67a856b81a",
+    "text": "Technologies communes au projet. Précisez leur usage en cas de doute."
   },
   "stackTitle": {
     "source": "616ba20b06d61a40",
@@ -3228,8 +3168,8 @@
     "text": "Le nom d’une technologie suffit si son rôle est évident. Si son usage influence la conception, comme pour SQLite, précisez à quoi elle servira. L’IA vous consulte avant de poursuivre si un choix important reste ambigu ou si deux technologies sont incompatibles."
   },
   "stackRules": {
-    "source": "f9e764d96abbe9dc",
-    "text": "Si vous n’avez encore rien décidé, omettez <code>stack</code>. L’IA choisira les technologies nécessaires. Indiquez les contraintes impératives dans <code>rules</code>. La liste des technologies n’a aucune incidence sur le Level d’une fonctionnalité."
+    "source": "bc0ccbf9385696ce",
+    "text": "Si vous hésitez encore, omettez <code>stack</code>. L’IA choisira les technologies adaptées. Placez les contraintes techniques impératives dans <code>rules</code>."
   },
   "stackMore": {
     "source": "0ae96b601e988efa",
@@ -3239,65 +3179,53 @@
     "source": "6442a3246009407c",
     "text": "Comment essayer plusieurs technologies pour un même jeu ?"
   },
-  "outputsStackIntro": {
-    "source": "6d102f6abc8f478d",
-    "text": "Imaginez que les règles du jeu vous conviennent, mais que vous hésitiez encore sur le moteur à utiliser pour la suite. Même si la spécification commune indique Phaser, vous pouvez comparer cette version à celles réalisées avec d’autres moteurs."
-  },
   "outputsStackAsk": {
-    "source": "e5fe28e243ba82ad",
-    "text": "Crée trois versions du même jeu avec Phaser, Godot et Unity. Garde le même parcours et les mêmes règles de score. Je veux juste comparer les versions, donc laisse la spécification commune intacte."
+    "source": "95f7fca4aa4da258",
+    "text": "Garde le jeu original intact et crée une version d’essai avec chacun des moteurs Phaser, Godot et Unity. Conserve le score et les commandes."
   },
   "outputsStackDiff": {
     "source": "bd732187685f12cf",
     "text": "Chaque version indique les technologies utilisées dans <code>stack</code>. Voici les trois listes."
   },
-  "outputsStackKeep": {
-    "source": "d29157b0d6a59af9",
-    "text": "Espacer les obstacles dans la version Godot met aussi à jour sa règle. Le moteur reste Godot même si la spécification commune indique Phaser."
-  },
-  "outputsStackCapture": {
-    "source": "2f66e2270c9ca7ae",
-    "text": "Vous décidez d’utiliser Godot pour toutes les prochaines versions ? L’IA met alors à jour le champ <code>stack</code> de la spécification commune. Si vous retenez seulement les sensations de jeu de la version Godot, l’IA n’inscrit pas ce moteur dans la spécification commune."
-  },
   "checkpointIntro": {
-    "source": "dffd297a38ada0d9",
-    "text": "Si vous dites simplement « Je préfère B », difficile de savoir si vous souhaitez conserver le mode de sélection ou la taille des photos. L’IA vous demande alors de préciser ce qui doit s’appliquer aux prochaines versions."
+    "source": "1f329a129d5acee2",
+    "text": "« Je préfère B » ne précise pas quels écarts conserver. L’IA relève les différences entre les versions et demande quoi reprendre."
   },
   "checkpointQuestion": {
     "source": "a4d46031fd509411",
     "text": "« Souhaitez-vous seulement garder la possibilité de sélectionner une photo en cliquant n’importe où dessus ? Voulez-vous aussi conserver les grandes vignettes dans les prochaines versions ? »"
   },
   "activationStart": {
-    "source": "50ba884054a48e97",
-    "text": "La première fois que vous demandez à Kimjang de développer votre projet, l’agent ajoute une ligne aux consignes du projet, généralement dans <code>AGENTS.md</code> ou <code>CLAUDE.md</code>. Elle lui rappelle d’utiliser Kimjang avec les autres compétences dans les prochaines conversations."
+    "source": "f89ab0650082532a",
+    "text": "À la première demande de développement avec Kimjang, l’IA ajoute aux instructions du projet (<code>AGENTS.md</code> ou <code>CLAUDE.md</code>) une ligne pour utiliser Kimjang, sauf si elle y figure déjà."
   },
   "activationScope": {
-    "source": "c54ac3e9cdff026d",
-    "text": "Une simple revue laisse les fichiers intacts. Pour un usage ponctuel, précisez-le dès la première demande. <a href=\"guides.html#task-report\">Consulter les résultats et les décisions en attente</a>"
+    "source": "a4dfac1f512af39e",
+    "text": "Les règles de l’équipe et les autres Skills restent intacts. Un simple examen n’ajoute aucune instruction. Pour un usage ponctuel, précisez-le dès la première demande."
   },
   "reportSummary": {
-    "source": "ad873a3756bd65fc",
-    "text": "Après une tâche longue, l’agent résume votre demande et le résultat dans la conversation. Il distingue les décisions inscrites dans la spécification des essais, indique ce qu’il a vérifié et classe les prochaines étapes comme nécessaires, recommandées ou facultatives."
+    "source": "9ff4a383611010b5",
+    "text": "Pour finir, l’IA résume dans la conversation la demande, les changements effectués et les résultats des vérifications. Voici un exemple pour la sélection de photos."
   },
   "decisionTiming": {
     "source": "a67873cec35beec5",
     "text": "Si une étape dépend de votre réponse, l’agent vous interroge avant de la lancer. Il regroupe les autres questions à la fin, présente les avantages et les inconvénients de chaque option et justifie ses recommandations. Il applique uniquement vos décisions."
   },
   "decisionExample": {
-    "source": "67af8a045121b973",
-    "text": "Vous pouvez répondre à une partie des questions seulement. « Pour la question 1, gardons la sélection par clic n’importe où sur la photo. Pour la question 2, je préfère essayer encore un peu avant de décider de la taille des photos. »"
+    "source": "3bf4af02d5890711",
+    "text": "Vous pouvez répondre en partie. « Rends toute la photo cliquable dans la version principale. J’essaierai encore plusieurs tailles avant de choisir. »"
   },
   "pomoCompare": {
-    "source": "4fe55798e61da049",
-    "text": "Nous avons réinitialisé les deux minuteurs et comparé les résultats aux spécifications. Consultez le tableau pour vérifier la durée de travail et la présentation de chaque minuteur."
+    "source": "e223be81538cdd0d",
+    "text": "Le tableau compare les durées de concentration et les résultats de la réinitialisation des deux minuteurs."
   },
   "specLanguage": {
-    "source": "b2606b7bef77a0cf",
-    "text": "Sauf indication contraire, les nouvelles spécifications reprennent la langue de la conversation. Les textes existants gardent leur langue. Les clés YAML restent en anglais."
+    "source": "c3616ad64fc27ca0",
+    "text": "Les nouvelles spécifications reprennent la langue de la conversation. Les noms de champs comme <code>project</code> et <code>features</code> restent identiques."
   },
   "stylesField": {
-    "source": "a6bc9a11c9011636",
-    "text": "Liste facultative des choix visuels du projet ou d’une fonctionnalité. Elle ne change pas la maturité."
+    "source": "b01a1464095f9e00",
+    "text": "Aspect et couleurs de l’interface. <a href=\"#styles\">Vérifier le rendu</a>"
   },
   "stylesTitle": {
     "source": "b912f9b985ad3422",
@@ -3336,8 +3264,8 @@
     "text": "Comment afficher le temps restant ?"
   },
   "pomoStyleScope": {
-    "source": "3b9ca64bdeebe5d9",
-    "text": "Le fichier <code>project.yml</code> à la racine définit les règles communes aux deux minuteurs. Une séance de travail dure 25 minutes. Après réinitialisation, les deux minuteurs affichent de nouveau 25 minutes."
+    "source": "e91cc3cf093ea69a",
+    "text": "Orbit est la version principale. La variante Bar se trouve dans <code>outputs/001-bar/</code>. Les durées et la réinitialisation sont identiques."
   },
   "pomoAdvance": {
     "source": "6dc0ea59e567df19",
@@ -3348,12 +3276,12 @@
     "text": "Comparer deux styles pour un même compte à rebours dans Pomodoro Timer →"
   },
   "reportChange": {
-    "source": "103555801a4cf904",
-    "text": "<strong>Modifications</strong> J’ai inscrit dans la spécification commune qu’un clic n’importe où sur une photo la sélectionne. Seule la version B a des vignettes agrandies."
+    "source": "0fb06f9abde179bb",
+    "text": "<strong>Changement</strong> Toute la photo est cliquable dans la version principale. Seule B affiche des photos plus grandes."
   },
   "reportCheck": {
-    "source": "f6cfd56f789c89fe",
-    "text": "<strong>Vérification</strong> Dans B, j’ai sélectionné trois photos, puis cliqué à nouveau sur celle du milieu. Seules la première et la troisième sont restées sélectionnées."
+    "source": "b7cf556d800a51d8",
+    "text": "<strong>Vérification</strong> Dans la version principale et B, nous avons sélectionné trois photos puis recliqué sur celle du milieu. Seules la première et la troisième sont restées sélectionnées dans les deux cas."
   },
   "reportNext": {
     "source": "1bde9b931c1e1e9b",
@@ -3376,8 +3304,8 @@
     "text": "Sur les deux écrans, la première et la troisième photo restent sélectionnées. Dans B, plus besoin de viser la petite case à cocher. En revanche, vous sélectionnez aussi la photo quand vous cliquez dessus pour l’agrandir."
   },
   "pomoLocal": {
-    "source": "52d076f5c26b6204",
-    "text": "Le fichier <code>project.yml</code> de chaque version reprend les règles communes et précise les technologies utilisées, la pause de 5 minutes à l’essai et la présentation du minuteur. Les deux fichiers sont reproduits en entier ci-dessous. Le champ facultatif <a href=\"spec.html#styles\"><code>styles</code></a> ne sert que si vous souhaitez définir la présentation."
+    "source": "e7fb201d1690f442",
+    "text": "La spécification principale est à gauche, celle de Bar à droite. Au départ, seul <code>styles</code> diffère. Les deux fichiers sont reproduits intégralement."
   },
   "pomoDesign": {
     "source": "0793034c1ef26e61",
@@ -3392,16 +3320,16 @@
     "text": "Barre verte"
   },
   "pomoFinal": {
-    "source": "93cd291fbfd86012",
-    "text": "Voici les spécifications complètes des deux versions dans leur état actuel. Votre choix de durée ci-dessus modifie uniquement la durée de travail, la règle de réinitialisation et le résultat attendu dans Bar. Le champ <code>styles</code> reste inchangé pour les deux minuteurs."
+    "source": "ef106f25f6fc0300",
+    "text": "Voici les deux fichiers actuels en entier. Comparez la règle et le résultat attendu de la réinitialisation de Bar ainsi que son historique. Le fichier d’Orbit reste intact."
   },
   "pomoValidity": {
-    "source": "c894935b33d23d4f",
-    "text": "Un fichier qui contient seulement <code>styles</code> passe la validation, mais ne précise ni la durée du minuteur ni le comportement du bouton de réinitialisation."
+    "source": "a389221916db5633",
+    "text": "Un calcul exact ne dit pas quel affichage est le plus lisible. Gardons Orbit au quotidien et essayons Bar pour les tâches courtes."
   },
   "qsStyleChoice": {
-    "source": "83bc269df7d6dbf1",
-    "text": "Choisissez la présentation à essayer à l’étape suivante. Chaque version (Output) créée par l’IA possède son propre fichier <code>project.yml</code>. Le champ <a href=\"spec.html#styles\"><code>styles</code></a> y définit la présentation."
+    "source": "5aab31bf57185846",
+    "text": "Choisissez l’interface pour comparer les modes d’enregistrement à l’étape suivante. Ce choix vaut uniquement pour la comparaison."
   },
   "qsPaper": {
     "source": "0937cbb6964569b9",
@@ -3416,19 +3344,543 @@
     "text": "Présentation du bloc-notes"
   },
   "qsCompare": {
-    "source": "f165d3e69b8cf9d7",
-    "text": "A affiche de nouveau la dernière heure enregistrée, 15 h. B affiche l’heure que vous venez de saisir, 16 h. Voici les spécifications complètes des deux versions. La section <code>styles</code> est identique, mais les règles d’enregistrement dans <code>features</code> diffèrent."
+    "source": "3dc0e6743f95803f",
+    "text": "La sauvegarde manuelle rétablit 15 h, l’automatique conserve 16 h. Pour la seconde variante <code>002-auto</code>, nous avons gardé <code>styles</code> et changé uniquement la règle d’enregistrement dans <code>features</code>."
   },
   "qsKeep": {
-    "source": "1e00827e290abf4a",
-    "text": "Utilise désormais la présentation {design}."
+    "source": "09c0b6b16d83c0f7",
+    "text": "Utilise le design {design} pour le bloc-notes principal."
   },
   "qsResult": {
-    "source": "614d155a7ccd7ed1",
-    "text": "Passer à 16 h et rouvrir sans enregistrer"
+    "source": "7a6bf89b7c7e4ae7",
+    "text": "Vérifier les deux modes selon la nouvelle règle"
   },
   "qsStylesHint": {
     "source": "858e70c235ee39fe",
     "text": "Aspect visuel, par exemple les couleurs et les formes"
+  },
+  "qsFirstOutputs": {
+    "source": "8606a362cc183f3f",
+    "text": "Pour la première demande, un bloc-notes suffit. L’IA crée la spécification principale <code>project.yml</code> et le fichier <code>app/index.html</code> à ouvrir."
+  },
+  "qsFirstSpecs": {
+    "source": "7f670096aa853298",
+    "text": "Écrivez et enregistrez une note, modifiez-la un peu, puis rouvrez-la. Vous retrouvez le texte du dernier clic sur Enregistrer."
+  },
+  "installResult": {
+    "source": "b69f2227ff83cf65",
+    "text": "Le dossier contient <code>project.yml</code> et <code>app/index.html</code>. Enregistrez une note puis rouvrez le fichier. Sans demande de variante, il est normal que <code>outputs/</code> soit absent."
+  },
+  "conceptTrial": {
+    "source": "8cd512ed13eeaf5e",
+    "text": "Comparons les deux modes de saisie en créant une variante où Entrée insère un saut de ligne."
+  },
+  "conceptMerge": {
+    "source": "03ec9b963c22c9f5",
+    "text": "Intégrer uniquement le saut de ligne à la version principale et conserver la taille du bouton d’envoi."
+  },
+  "activateTitle": {
+    "source": "caf4ffd41506e611",
+    "text": "Poursuivre de la même façon dans une nouvelle conversation"
+  },
+  "qsStyleTitle": {
+    "source": "c858acc1eef6e411",
+    "text": "Le texte reste-t-il lisible sur fond sombre ?"
+  },
+  "qsTry": {
+    "source": "2885c4a6939cc241",
+    "text": "Le soir, le fond clair du papier attire le regard. Gardons le bloc-notes actuel et créons une variante sombre pour comparer."
+  },
+  "qsNightPrompt": {
+    "source": "980dc92db89d469f",
+    "text": "Garde le bloc-notes actuel. Crée Night avec un texte clair sur fond bleu marine, sans lignes, en conservant le mode d’enregistrement."
+  },
+  "qsSplit": {
+    "source": "214764f4368efc64",
+    "text": "La première demande de variante crée <code>outputs/</code>. Le sous-dossier <code>001-night/</code> contient la variante. La version principale et Night ont chacune leur spécification et leur fichier exécutable."
+  },
+  "qsPair": {
+    "source": "5dab061963e65b0e",
+    "text": "Les deux fichiers ont le même nom de projet et la même version de spécification. Dans Night, seul <code>styles</code> change. La section <code>features</code> qui définit l’enregistrement reste identique."
+  },
+  "qsContinue": {
+    "source": "a55763346e3a3fcc",
+    "text": "Cette fois, ne précisons pas la cible. Même si le dernier dossier créé est <code>002-auto</code>, la prochaine demande concerne la version principale."
+  },
+  "qsCount": {
+    "source": "129780ddd0707eeb",
+    "text": "Affiche le nombre de caractères sous le champ. Garde le design et le mode d’enregistrement et vérifie le compteur à la réouverture du texte enregistré."
+  },
+  "qsFinish": {
+    "source": "3dcbfce96d0f08bc",
+    "text": "Modifiez la note et rouvrez-la. Le compteur évolue sans changer le design ni l’enregistrement. Continuez ainsi à enrichir la version principale. Les deux variantes restent disponibles pour comparaison."
+  },
+  "qsReopen": {
+    "source": "b8fca4992bf2c91c",
+    "text": "Rouvrir"
+  },
+  "qsChars": {
+    "source": "b890b1f45180a8c5",
+    "text": "{n} caractères"
+  },
+  "qsHistoryNight": {
+    "source": "9e380a36cf4462f0",
+    "text": "Adoption du design Night dans la version principale."
+  },
+  "qsHistoryAuto": {
+    "source": "ea600312c6e677c9",
+    "text": "Activation de l’enregistrement automatique à chaque modification."
+  },
+  "qsMain": {
+    "source": "0b39b6a4e252fa63",
+    "text": "Version principale"
+  },
+  "qsAuto": {
+    "source": "2e857e49c7fd14f9",
+    "text": "Enregistrement automatique"
+  },
+  "qsNoteLink": {
+    "source": "28d34ab607036a4c",
+    "text": "<a href=\"outputs.html\">Choisir le dossier de travail et consulter l’historique →</a>"
+  },
+  "hintStack": {
+    "source": "dbbc6d690652c9ac",
+    "text": "Technologies utilisées"
+  },
+  "hintHistory": {
+    "source": "6b62597489f56bd6",
+    "text": "Principaux changements du projet"
+  },
+  "mainTitle": {
+    "source": "029894a3d3e9fbe7",
+    "text": "Commençons par une seule application"
+  },
+  "mainIntro": {
+    "source": "126119665998ff0b",
+    "text": "Créons un minuteur pour les présentations. Il affiche en chiffres le temps restant à partir de 5 minutes. Si cela suffit, seuls ces deux fichiers sont à maintenir."
+  },
+  "fiveMinutes": {
+    "source": "d1055668f93f1d8f",
+    "text": "Au démarrage, afficher le temps restant de 5 minutes à 0 seconde."
+  },
+  "mainPlacement": {
+    "source": "6b8ea15ccfa56c51",
+    "text": "<code>project.yml</code> contient les exigences de la version principale. <code>app/</code> accueille la première réalisation par défaut. Dans un projet existant, conservez la structure de l’équipe, par exemple <code>src/</code>."
+  },
+  "branchTitle": {
+    "source": "05e4c0851d5ad489",
+    "text": "Créer des variantes pour comparer"
+  },
+  "branchReason": {
+    "source": "32b2205fde2b724c",
+    "text": "Pendant un exposé, on aimerait voir d’un coup d’œil le temps restant. Essayons une barre sous les chiffres et un anneau autour pour les départager."
+  },
+  "branchAsk": {
+    "source": "e04110d143eefffd",
+    "text": "Garde le minuteur actuel et crée deux variantes, une barre sous les chiffres et un anneau autour. Les deux doivent diminuer proportionnellement au temps restant."
+  },
+  "digitsOnly": {
+    "source": "b31b9bfc6137166f",
+    "text": "Chiffres seuls"
+  },
+  "barStyle": {
+    "source": "d74fdd03273e97e6",
+    "text": "Chiffres et barre"
+  },
+  "ringStyle": {
+    "source": "54bab3b360941fb5",
+    "text": "Chiffres et anneau"
+  },
+  "sameClock": {
+    "source": "6e38412b4f05eb46",
+    "text": "Après 2 minutes · 3 minutes restantes (60 %)"
+  },
+  "branchIndependence": {
+    "source": "55d8caf83a80f695",
+    "text": "Chaque réalisation distincte est un <b>Output</b>. Son dossier contient les fichiers nécessaires à l’exécution et un fichier <code>project.yml</code> avec ses exigences. Modifier la spécification principale ne modifie pas automatiquement les variantes."
+  },
+  "branchMany": {
+    "source": "7e62ef913b987701",
+    "text": "Pour comparer aussi une barre plus grande, l’IA ajoute un dossier au même niveau, par exemple <code>outputs/003-large-bar/</code>. Pour simplement agrandir la barre existante, elle intervient dans <code>001-bar</code>."
+  },
+  "scopeTitle": {
+    "source": "7b94d550dfa5bc92",
+    "text": "Que modifie chaque demande ?"
+  },
+  "scopeIntro": {
+    "source": "b7cbbca70de3bb4e",
+    "text": "Chaque demande est indépendante et part des trois minuteurs ci-dessus."
+  },
+  "scopeAsk": {
+    "source": "ef182faf04913778",
+    "text": "Demande à l’IA"
+  },
+  "scopeChanges": {
+    "source": "75679083bf8e6392",
+    "text": "Résultat"
+  },
+  "scopeAsk1": {
+    "source": "6f717facc40a5bd0",
+    "text": "« Agrandis les chiffres. »"
+  },
+  "scopeEffect1": {
+    "source": "a09395504f623f1e",
+    "text": "Seule la version principale affiche de plus grands chiffres."
+  },
+  "scopeAsk2": {
+    "source": "16cef6fafe72edd3",
+    "text": "« Agrandis les chiffres dans 001-bar uniquement. »"
+  },
+  "scopeEffect2": {
+    "source": "e9ef15c7762b841a",
+    "text": "Seule la version à barre change."
+  },
+  "scopeAsk3": {
+    "source": "b87005851cf246b2",
+    "text": "« Compare les deux. J’aime bien l’anneau. »"
+  },
+  "scopeEffect3": {
+    "source": "c69abe5fb62176e8",
+    "text": "L’IA explique les différences sans modifier les fichiers."
+  },
+  "scopeAsk4": {
+    "source": "63d8feb6f10b0425",
+    "text": "« Crée trois variantes de plus en changeant seulement la couleur de l’anneau. »"
+  },
+  "scopeEffect4": {
+    "source": "527cf86b09bb419a",
+    "text": "Trois variantes s’ajoutent sans toucher aux dossiers existants."
+  },
+  "scopeAsk5": {
+    "source": "6266a990ea6ef5d3",
+    "text": "« Reprends l’affichage de la version à barre. »"
+  },
+  "scopeEffect5": {
+    "source": "a0d94f444c4efdb9",
+    "text": "La version principale reçoit la barre. Les deux variantes restent intactes."
+  },
+  "scopeDefault": {
+    "source": "063f77c7ee2f2f95",
+    "text": "Aucune demande ne change la cible par défaut du travail suivant. Pour continuer à tester la même variante, indiquez son dossier."
+  },
+  "applyTitle": {
+    "source": "a987df74fccb4573",
+    "text": "Intégrer uniquement les éléments retenus"
+  },
+  "applyTimer": {
+    "source": "0c30596ec84bcdaf",
+    "text": "Intègre seulement la barre de 001-bar à la version principale. Conserve la durée et la taille des chiffres."
+  },
+  "applyResult": {
+    "source": "79cc439e67edda9d",
+    "text": "Ce choix ciblé s’appelle <b>Selective Merge</b>. L’IA ajoute la barre à la version principale et vérifie que le minuteur démarre à 5 minutes et que la barre reste à 60 % après 2 minutes."
+  },
+  "barRule": {
+    "source": "c722ee639eb403c7",
+    "text": "Afficher sous les chiffres une barre proportionnelle au temps restant."
+  },
+  "barHistory": {
+    "source": "c73404e139fd2f95",
+    "text": "Ajout d’une barre pour estimer le temps restant pendant l’exposé."
+  },
+  "applyWhat": {
+    "source": "616ba9d715bf2822",
+    "text": "<code>styles</code> décrit l’affichage à conserver. <code>history</code> résume le travail effectué. Les changements antérieurs de la variante à barre ne sont pas copiés. <a href=\"spec.html#history\">Gérer l’historique →</a>"
+  },
+  "stackTrial": {
+    "source": "4369ea50c64380d3",
+    "text": "Comparez aussi les technologies. Avant de migrer un jeu web vers un autre moteur, testez les commandes dans les mêmes conditions."
+  },
+  "stackTrialEnd": {
+    "source": "96563c66d70802ea",
+    "text": "Le champ <code>stack</code> de chaque variante indique les technologies utilisées. Si le saut de la version Godot vous plaît, demandez « Intègre seulement le saut à la version principale ». L’IA le reproduit avec les technologies en place. Pour changer de moteur, elle examine d’abord la portée et les effets de la migration."
+  },
+  "mergeDetails": {
+    "source": "26906b2f8a8e5321",
+    "text": "Vérifier d’abord la portée du changement"
+  },
+  "specLayout": {
+    "source": "0609af4ed9a10df7",
+    "text": "Prenons un compteur de caractères pour navigateur. Voici les fichiers après la première réalisation. Dans un projet existant, inutile de déplacer les sources."
+  },
+  "specLegacy": {
+    "source": "6ddf5d3dff0a5d1e",
+    "text": "Les projets utilisant déjà <code>specs/</code> restent lisibles. Utilisez <code>features/</code> pour toute nouvelle séparation. Si les deux dossiers coexistent, <code>kjlint</code> signale une erreur car la source est ambiguë."
+  },
+  "specHistory": {
+    "source": "8aec0ee960ba91f4",
+    "text": "Consigner les changements"
+  },
+  "historyHint": {
+    "source": "3671f0bbad9e39be",
+    "text": "Changements importants terminés, du plus ancien au plus récent. Si vous les <a href=\"#history\">séparez</a>, placez ce seul champ dans <code>history.yml</code> et retirez-le d’ici."
+  },
+  "historyStart": {
+    "source": "a9ef85d3371d7d82",
+    "text": "« Compter les espaces » est une règle à conserver. « Modification du calcul qui excluait les espaces » décrit un travail terminé. Placez la première dans <code>rules</code> et la seconde, si nécessaire, dans <code>history</code>."
+  },
+  "historyNote": {
+    "source": "d7d48f86c6e1cede",
+    "text": "Si la liste s’allonge, déplacez-la entièrement de <code>project.yml</code> vers <code>history.yml</code> dans le même dossier. Choisissez une seule des deux formes suivantes."
+  },
+  "historyLine": {
+    "source": "5648bdb1ea440023",
+    "text": "Modification du calcul pour compter chaque espace."
+  },
+  "historyLineTwo": {
+    "source": "cf77dba9ac41f1ab",
+    "text": "Ajout du nombre de caractères restants sous le champ."
+  },
+  "historyInline": {
+    "source": "025b526a90514e2b",
+    "text": "project.yml · Fichier unique"
+  },
+  "historySplit": {
+    "source": "37a7c6ea59335db2",
+    "text": "history.yml · Fichier séparé"
+  },
+  "historySummary": {
+    "source": "2888388580f8ffbd",
+    "text": "Conservez un seul historique. Le fichier séparé contient uniquement <code>history</code>. <code>kjlint</code> vérifie son format, mais l’historique est exclu de <code>Spec Diff</code>."
+  },
+  "specCheckTitle": {
+    "source": "eabff4206dbb7c05",
+    "text": "Deux vérifications à la limite"
+  },
+  "specCheck": {
+    "source": "704c3c5017e452bd",
+    "text": "Une présentation accepte jusqu’à 100 caractères. Vérifier seulement le refus de 101 peut masquer un bug qui bloque déjà 100 caractères."
+  },
+  "toolsScope": {
+    "source": "d168c9cdeb28c671",
+    "text": "Dans la sortie <code>--json</code>, <code>files</code> liste les fichiers vérifiés. Si seul l’historique change, la comparaison indique 0 différence."
+  },
+  "kjMore": {
+    "source": "16841daf4c3cd14f",
+    "text": "Seule la ligne sur la touche Espace diffère. Répartir le contenu en fichiers ou remplacer une chaîne par un objet avec seulement <code>name</code> ne crée aucun écart à contenu égal. L’historique est ignoré."
+  },
+  "faqSingle": {
+    "source": "428f1839d4104903",
+    "text": "Faut-il un dossier outputs/ pour une seule application ?"
+  },
+  "faqSingleA": {
+    "source": "859c127f2330789a",
+    "text": "Non. L’application principale et la spécification à la racine suffisent. Le dossier <code>outputs/</code> apparaît à la première demande de variante distincte."
+  },
+  "faqOld": {
+    "source": "d9caa41bf2706556",
+    "text": "Et si un ancien projet contient uniquement outputs/ sans application principale ?"
+  },
+  "faqOldA": {
+    "source": "8031b5ae1c87fc0d",
+    "text": "Demandez d’abord « Explique les différences sans modifier les fichiers », puis par exemple « Fais de 003 la version principale ». L’IA vérifie les conflits avec la spécification existante et préserve les originaux. Un ancien champ <code>active</code> ne suffit pas à déclencher un déplacement."
+  },
+  "faqHistory": {
+    "source": "0df635f5e78d495a",
+    "text": "L’historique remplace-t-il Git ?"
+  },
+  "faqHistoryA": {
+    "source": "b9d757c7476e3225",
+    "text": "Le champ facultatif <code>history</code> résume les changements importants. Utilisez Git pour restaurer les fichiers ou consulter le détail des modifications. <a href=\"spec.html#history\">Rédiger l’historique →</a>"
+  },
+  "previewQuestion": {
+    "source": "38bab84c28811eb6",
+    "text": "Et si deux actions utilisent le même geste ?"
+  },
+  "specCountRule": {
+    "source": "9e1f6314704afaf1",
+    "text": "Compter les caractères, espaces compris."
+  },
+  "pixelFix": {
+    "source": "6e5a4e984bd0231d",
+    "text": "En pratique, on vérifie l’application selon les règles de la version principale. Ici, une copie volontairement différente permet d’observer l’échec puis la correction."
+  },
+  "pomoMain": {
+    "source": "1d2e824be8950643",
+    "text": "Orbit · Version principale"
+  },
+  "pomoAlternative": {
+    "source": "ddfc0942650c3025",
+    "text": "Bar · Variante"
+  },
+  "pomoFile": {
+    "source": "993a3ed1255f1960",
+    "text": "Règle de durée de concentration"
+  },
+  "pomoClock": {
+    "source": "39434f4dbd6aa9ad",
+    "text": "Minuteur"
+  },
+  "exampleLanguage": {
+    "source": "bacc43c22917801e",
+    "text": "Le YAML de cet exemple reprend l’anglais du fichier public. Par défaut, la spécification d’un nouveau projet suit la langue de la conversation."
+  },
+  "pomoEditLong": {
+    "source": "eb68567a005c26ec",
+    "text": "Passe aussi Bar à 50 minutes de concentration avec démarrage immédiat à la réinitialisation. Ne change pas la réinitialisation d’Orbit."
+  },
+  "pomoChoiceTest": {
+    "source": "8a6103fb8778038a",
+    "text": "Choisissez une durée et réinitialisez les deux minuteurs. Seul Bar doit démarrer immédiatement."
+  },
+  "limitTest": {
+    "source": "9ff5616ac01ed8d1",
+    "text": "L’IA essaie la dernière valeur acceptée et la première à refuser dans l’application. Ici, l’application refuse déjà 100 caractères. La règle est claire. L’IA corrige le code puis vérifie à nouveau."
+  },
+  "limitInput": {
+    "source": "a7f3ece55acebb6c",
+    "text": "Caractères saisis"
+  },
+  "limitExpected": {
+    "source": "1d82a79ec4a393c2",
+    "text": "Résultat attendu"
+  },
+  "limitBug": {
+    "source": "eadebce6467fe9ef",
+    "text": "Blocage dès 100 caractères"
+  },
+  "atLimit": {
+    "source": "d480bc642a0c73a0",
+    "text": "100 caractères"
+  },
+  "overLimit": {
+    "source": "12bb6f9d46a05b09",
+    "text": "101 caractères"
+  },
+  "limitOk": {
+    "source": "ed3a5af50dc9c1eb",
+    "text": "Accepté"
+  },
+  "limitNo": {
+    "source": "e81d0f4d0cab5484",
+    "text": "Refusé"
+  },
+  "limitFail": {
+    "source": "5db7f0e48480252c",
+    "text": "FAIL · Refusé"
+  },
+  "limitPass": {
+    "source": "2590ab3aff88f742",
+    "text": "PASS · Refusé"
+  },
+  "engineReview": {
+    "source": "7f7c2ebe0304b60a",
+    "text": "Quand l’IA demande-t-elle quoi conserver ? →"
+  },
+  "headerWhat": {
+    "source": "62692632670fa703",
+    "text": "Ces deux lignes forment la spécification minimale. <code>kimjang</code> indique la version de la spécification à appliquer en lecture. Elle est indépendante de la version de l’application et du correctif du Skill. Les guillemets évitent une interprétation numérique."
+  },
+  "headerName": {
+    "source": "2ee7c0fd645526fb",
+    "text": "Sans nom de projet, l’IA propose dans <code>project</code> un nom provisoire adapté à la demande. Vous pouvez le changer. Les deux champs peuvent figurer dans n’importe quel ordre."
+  },
+  "headerScope": {
+    "source": "55f67edd097c622c",
+    "text": "La version principale et chaque <a href=\"outputs.html\">variante</a> doivent avoir ces deux champs dans <code>project.yml</code>. Gardez le même nom pour un projet et décrivez les différences dans <code>desc</code>."
+  },
+  "fieldVersion": {
+    "source": "cfaff8aa0d725614",
+    "text": "Version de la Kimjang Specification utilisée pour ce fichier, sous forme de chaîne."
+  },
+  "versionSample": {
+    "source": "55a1a301b2e39a34",
+    "text": "\"0.5\""
+  },
+  "ruleNested": {
+    "source": "297276ddbbc8c5fd",
+    "text": "Sous-règles de la règle parente. Reprenez <a href=\"#rule-fields\">la même structure</a>."
+  },
+  "nestedRuleSample": {
+    "source": "716e2f9d78dfc6a5",
+    "text": "[Compter séparément les espaces consécutifs.]"
+  },
+  "rootNestedSample": {
+    "source": "0122ee2e614ca584",
+    "text": "[Limiter aussi la sauvegarde automatique à cet appareil.]"
+  },
+  "rootCaseN": {
+    "source": "3b3b1efa4c326ee0",
+    "text": "Enregistrement hors ligne"
+  },
+  "rootCaseIn": {
+    "source": "9a5fd4af3938c468",
+    "text": "Couper la connexion et enregistrer."
+  },
+  "rootCaseOut": {
+    "source": "63636c3167aac53e",
+    "text": "Le texte peut être rouvert sur l’appareil."
+  },
+  "rootTestSample": {
+    "source": "30cb510272d79a03",
+    "text": "[{name: Enregistrement hors ligne, input: Enregistrer hors ligne, expected: Enregistré sur l’appareil}]"
+  },
+  "featureTestSample": {
+    "source": "2e03fb661473b493",
+    "text": "[{name: Espaces compris, input: \"A B\", expected: 3}]"
+  },
+  "testInRule": {
+    "source": "c56dc54d476faeb0",
+    "text": "Choisissez une entrée et un résultat qui révéleraient l’absence de cette règle."
+  },
+  "testAcross": {
+    "source": "a4069a186f37875f",
+    "text": "Pour vérifier ensemble plusieurs règles d’une fonction. <a href=\"#test-scope\">Comparer les emplacements des tests</a>"
+  },
+  "scopeSample": {
+    "source": "bfdce62f5b59e90f",
+    "text": "[{name: Tout effacer, input: Effacer le texte entier, expected: 0}]"
+  },
+  "scopeName": {
+    "source": "76c7bd194db0f950",
+    "text": "Tout effacer"
+  },
+  "scopeInput": {
+    "source": "6f3969e0f4ab52e6",
+    "text": "Effacer le texte entier."
+  },
+  "scopeExpected": {
+    "source": "5feceb66ffc86f38",
+    "text": "0"
+  },
+  "fieldTestName": {
+    "source": "69ebdd1002251f5c",
+    "text": "Choisissez un nom qui indique quoi revérifier en cas d’échec."
+  },
+  "fieldTestDesc": {
+    "source": "a31696ff78ffe87d",
+    "text": "Précisez pourquoi vérifier ce comportement séparément."
+  },
+  "testNameSample": {
+    "source": "d6eb957e51978372",
+    "text": "Espaces compris"
+  },
+  "testDescSample": {
+    "source": "0cefb240475b13e9",
+    "text": "Utiliser le même calcul que le site de publication."
+  },
+  "rootTestReason": {
+    "source": "1bb13610dd3e28e9",
+    "text": "Le brouillon ne doit pas quitter l’appareil."
+  },
+  "scopeReason": {
+    "source": "9a8d41bb376970d2",
+    "text": "Vérifier si l’ancien nombre de caractères reste affiché après effacement."
+  },
+  "fieldChoiceList": {
+    "source": "7c731c8b523e809b",
+    "text": "Tableau de chaînes ou d’objets"
+  },
+  "qsHeader": {
+    "source": "d62d3d2c6b4a1735",
+    "text": "En première ligne, <code>kimjang: \"0.5\"</code> indique la version de la syntaxe. <code>project: Notepad</code> donne le nom choisi par l’IA. Seuls ces deux champs sont obligatoires. La suite dépend de votre demande."
+  },
+  "qsTestWhy": {
+    "source": "86e39c2f18e7574e",
+    "text": "Les deux règles semblent proches. Modifiez l’heure, fermez sans enregistrer puis rouvrez pour voir la différence. Une fois le mode choisi, on inscrit cette situation dans <code>tests</code> sous la règle."
+  },
+  "hintKimjang": {
+    "source": "cee48ebfb28eee8a",
+    "text": "Version de la spécification pour ce fichier"
   }
 }

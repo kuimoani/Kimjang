@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 488" role="img" aria-labelledby="title desc" lang="es">
-<title id="title">De una especificación a varias versiones y de vuelta</title>
-<desc id="desc">El agente crea varias versiones. Pruebelas, intente utilizarlas y anote qué versiones deben mantenerse. Repita este proceso a medida que avanza el aprendizaje.</desc>
+<title id="title">Descubrir requisitos y mejorar la implementación</title>
+<desc id="desc">Crea la aplicación según la especificación y genera alternativas solo si las necesitas. Prueba y verifica el resultado antes de registrar lo acordado.</desc>
 <defs>
   <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M1 1 8 5 1 9" fill="none" stroke="#477b61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
   <pattern id="paper" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#639064" opacity=".15"/></pattern>
@@ -75,7 +75,7 @@
 <g class="body">
   <text x="212" y="233">Reúne los requisitos acordados</text><text x="212" y="258">y úsalos como base del desarrollo.</text>
   <text x="590" y="233">La IA lee la especificación</text><text x="590" y="258">y genera un programa funcional.</text>
-  <text x="968" y="233">Prueba y compara versiones</text><text x="968" y="258">de la misma especificación.</text>
+  <text x="968" y="233">Si cuesta decidir,</text><text x="968" y="258">crea y compara alternativas.</text>
 </g>
 <!-- Verify each implementation and capture only decisions that carry forward. -->
 <g transform="translate(968 340)" class="ink">
@@ -101,6 +101,6 @@
 <g class="body">
   <text x="212" y="441">Registra qué comportamiento</text><text x="212" y="466">quieres conservar.</text>
   <text x="590" y="441">Crea, prueba y ajusta</text><text x="590" y="466">los requisitos en cada ciclo.</text>
-  <text x="968" y="441">Lint revisa la especificación.</text><text x="968" y="466">Test comprueba cada versión.</text>
+  <text x="968" y="441">Lint valida la estructura,</text><text x="968" y="466">Test comprueba cada versión.</text>
 </g>
 </svg>

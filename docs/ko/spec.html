@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Specification · Kimjang</title>
-<meta name="description" content="project.yml의 구조와 필드, 기능별 명세 성숙도, specs/로 파일을 나누는 방법을 설명합니다.">
+<meta name="description" content="Kimjang v0.5의 두 필수 필드부터 기능, 규칙, 테스트를 작성하고 파일로 나누는 방법까지 살펴봅니다.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">본문으로 건너뛰기</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/spec.html">English</option><option value="ko" lang="ko" data-page="../ko/spec.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html">Français</option><option value="de" lang="de" data-page="../de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/spec.html">English</option><option value="ko" lang="ko" data-page="../ko/spec.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html">Français</option><option value="de" lang="de" data-page="../de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="concepts.html#context">AI 코딩과 명세의 역할</a>
 <a href="concepts.html#iteration">점진적 개발과 피드백</a>
 <a href="concepts.html#markdown-and-yaml">Markdown과 YAML</a>
-<a href="concepts.html#maturity">명세 성숙도와 구현 검증</a>
+<a href="concepts.html#checks">명세 검사와 구현 검증</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">전체 예제</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">새싹 서바이벌</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">outputs 폴더와 버전 관리</a>
-<a href="guides.html#compare">AI가 만든 두 화면 비교하기</a>
+<a href="outputs.html">메인과 비교용 버전</a>
+<a href="guides.html#compare">두 화면을 비교해 반영하기</a>
 <a href="guides.html#existing">기존 프로젝트에 적용하기</a>
 <a href="guides.html#handoff">새 대화에서 이어서 개발하기</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="#structure">project.yml 구조</a>
-<a href="#maturity">기능별 명세 성숙도</a>
+<a href="#structure">프로젝트와 명세 파일</a>
+<a href="#requirements">기능, 규칙, 테스트</a>
 <a href="#yaml-fields">YAML 필드별 작성 방법</a>
 <a href="#files">기능별로 파일 나누기</a>
+<a href="#history">변경 이력 남기기</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -75,80 +76,238 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="focus essay">
-<div id="structure" class="intro"><h1>project.yml 구조</h1>
-<p><code>project.yml</code>은 사람과 AI가 함께 관리하는 요구사항 명세입니다. 짧은 소개 글을 작성할 때 쓸 글자 수 계산기를 예로 들어, 한 줄짜리 요청에서 기능별 규칙과 검증 사례가 어떻게 나오는지 살펴보겠습니다.</p>
-<p>별도 지시가 없으면 새 명세는 대화에 쓰는 언어로 작성합니다. 기존 명세는 원래 언어를 유지하고 YAML 키는 영어로 씁니다.</p></div>
-<section><h2>처음부터 모든 필드를 채워야 할까요?</h2>
-<p><a href="installation.html#skills">Kimjang Skill</a>을 호출하고 만들고 싶은 기능을 설명해 보세요. 아직 글자 수를 세는 기준을 정하지 않았다면 <code>desc</code>에 목적만 적고 시작할 수 있습니다.</p>
-<div class="agent-prompt"><blockquote>소개 글을 쓰면서 글자 수를 바로 확인할 수 있는 웹 앱을 만들어 줘.</blockquote></div>
-<div class="code"><div>project.yml<button data-copy>복사</button></div><pre>desc: 소개 글을 쓰면서 글자 수를 확인합니다.</pre></div></section>
-<section id="maturity"><h2>명세 성숙도는 기능마다 다릅니다</h2>
-<p>기능(Feature)별로 요구사항을 얼마나 구체적으로 적었는지를 <strong>명세 성숙도</strong>라고 합니다. 글자 수 계산 방법은 정해도, 제한을 넘었을 때 어떻게 알릴지는 아직 모를 수 있습니다.</p>
-<p>성숙도를 나타내는 단계가 <strong>Level</strong>입니다. <a href="concepts.html#maturity">명세 검사 도구 kjlint</a>가 기능별 규칙과 사례를 읽고 판정합니다. 어느 단계에서든 구현을 시작할 수 있습니다.</p>
-<h3>Level 0 · 기능의 이름을 정합니다</h3>
-<p>프로젝트 설명만 있을 때는 아직 판정할 기능이 없습니다. <code>features</code> 목록에 ‘글자 수 계산’을 추가하면 이 기능의 성숙도는 Level 0입니다.</p>
-<div class="code"><div>project.yml</div><pre>project: 글자 수 계산기
-desc: 소개 글을 쓰면서 글자 수를 확인합니다.
+<div id="structure" class="intro"><h1>프로젝트와 명세 파일</h1>
+<p>처음부터 명세를 직접 작성할 필요는 없습니다. 만들고 싶은 소프트웨어를 설명하면 Kimjang Skill을 사용하는 AI가 작업 폴더에 <code>project.yml</code>을 만듭니다. 이 페이지에서는 AI가 남긴 파일을 어떻게 읽고 고칠 수 있는지 살펴봅니다.</p><p>브라우저에서 글자 수를 세는 도구를 만든다고 해 보겠습니다. 아래는 첫 구현을 마친 시점의 파일 구성입니다. 이미 개발 중인 프로젝트라면 소스 파일을 옮길 필요가 없습니다.</p><div class="code"><div>counter/</div><pre>├── project.yml
+└── app/index.html</pre></div>
+<p>새 명세는 대화에 사용한 언어로 작성합니다. <code>project</code>와 <code>features</code> 같은 필드 이름은 어느 언어에서나 같습니다.</p></div>
+<section><h2>처음에는 두 줄이면 됩니다</h2>
+<p>글자 수를 어떻게 셀지 아직 정하지 못했어도 괜찮습니다. 지금 떠오른 기능부터 AI에게 이야기해 보세요.</p>
+<a class="link" href="installation.html#skills">Kimjang Skill · Installation →</a>
+<div class="agent-prompt"><blockquote>소개 글을 쓰면서 글자 수를 확인할 수 있는 웹 앱을 만들어 줘.</blockquote></div>
+<div class="code"><div>project.yml<button data-copy>복사</button></div><pre>kimjang: "0.5"
+project: 글자 수 계산기</pre></div><p>위 두 줄이 가장 짧은 명세입니다. <code>kimjang</code>은 이 파일을 읽을 때 적용할 명세 버전입니다. 앱의 출시 버전이나 Skill의 패치 버전과는 별개입니다. 숫자로 해석되지 않도록 따옴표로 감쌉니다.</p><p>프로젝트 이름을 알려 주지 않으면 AI가 요청에 어울리는 임시 이름을 <code>project</code>에 적습니다. 나중에 바꿔도 됩니다. 두 필드의 순서는 자유롭습니다.</p><p>메인과 각 <a href="outputs.html">비교용 버전</a>의 <code>project.yml</code>에 두 필드를 모두 적습니다. 같은 프로젝트의 대안이라면 이름은 그대로 두고, 차이는 <code>desc</code>에 설명할 수 있습니다.</p></section>
+<section id="requirements"><h2>기능에 맞춰 규칙과 테스트를 추가합니다</h2>
+<p>처음에는 <code>features</code>에 기능 이름만 적어 두세요. 중요하게 생각하는 동작이 생기면 해당 항목만 펼쳐서 그 아래에 적습니다.</p>
+<h3>기능 이름만으로 시작하기</h3><div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: 글자 수 계산기
 features:
-  - name: 글자 수 계산</pre></div>
-<p>첫 버전에서 ‘한 줄’을 입력하니 2자라고 나옵니다. 그런데 글을 올릴 사이트에서는 가운데 공백도 한 글자로 세기 때문에 3자로 표시됩니다.</p>
-<h3>Level 1 · 규칙을 추가합니다</h3>
-<p>“띄어쓰기도 한 글자로 세 줘.” 원하는 동작이 분명하므로 AI는 해당 기능에 규칙(Rule)을 추가하고 구현을 고칩니다.</p>
-<div class="code"><div>features 목록의 글자 수 계산 항목</div><pre>  - name: 글자 수 계산
-    rules:
-      - 공백도 한 글자로 셉니다.</pre></div>
-<h3>Level 2 · 규칙을 확인할 사례나 입출력 예시를 추가합니다</h3>
-<p>다음에 계산 방식을 바꿀 때도 같은 실수를 발견하려면 어떤 글을 입력했을 때 몇 자로 나와야 하는지 적어 두면 됩니다. “앞으로도 ‘한 줄’이 3자로 나오는지 확인해 줘”라고 요청하면 AI가 사례(Case)를 기록합니다. <code>cases</code>와 <code>rules</code>는 같은 깊이에 둡니다.</p>
-<div class="code"><div>글자 수 계산 항목에 추가</div><pre>    cases:
-      - name: 두 글자 사이의 공백
-        given: 입력창이 비어 있습니다.
-        when: ‘한 줄’을 입력합니다.
-        then: 3자로 표시됩니다.</pre></div>
-<p>규칙과 함께 완성된 사례나 입출력 예시(Example)가 하나 이상 있으면 Level 2입니다. 이 사례만으로 줄바꿈이나 이모지를 어떻게 셀지까지 정해지지는 않습니다.</p>
-<p>AI는 <code>kjlint</code>로 명세 구조를 검사하고, 실제 앱에 ‘한 줄’을 입력해 3자로 표시되는지 별도로 확인합니다.</p>
-</section>
-<section><h2>한 파일에서 여러 기능을 관리합니다</h2>
-<p>아래 명세에서 ‘글자 수 계산’은 Level 2, 규칙만 있는 ‘입력 초기화’는 Level 1, 이름만 있는 ‘글자 수 제한 알림’은 Level 0입니다. 파일에 <code>level</code>을 직접 적지 않습니다.</p>
-<div class="code"><div>project.yml · 전체 <button data-copy>복사</button></div><pre id="full">project: 글자 수 계산기
-desc: 소개 글을 쓰면서 글자 수를 확인합니다.
+  - 글자 수 계산
+  - 입력 초기화
+  - 글자 수 제한 알림</pre></div>
+<p>직접 써 보니 ‘한 줄’을 입력해도 2자로 표시됩니다. 소개 글을 올릴 사이트에서는 공백도 한 글자로 세기 때문에 이대로는 남은 글자 수를 정확히 알 수 없습니다.</p>
+<h3>계속 지켜야 할 동작은 rules에 적습니다</h3><p>“공백도 한 글자로 세 줘.” 이 요청을 받은 AI는 <code>글자 수 계산</code>을 <code>name: 글자 수 계산</code>으로 바꾸고 그 아래에 규칙을 추가합니다. 나머지 기능은 그대로 둡니다.</p>
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: 글자 수 계산기
 features:
   - name: 글자 수 계산
     rules:
       - 공백도 한 글자로 셉니다.
-    cases:
-      - name: 두 글자 사이의 공백
-        given: 입력창이 비어 있습니다.
-        when: ‘한 줄’을 입력합니다.
-        then: 3자로 표시됩니다.
+  - 입력 초기화
+  - 글자 수 제한 알림</pre></div>
+<h3>다시 겪고 싶지 않은 문제는 tests에 남깁니다</h3><p>나중에 계산 방식을 바꾸더라도 ‘한 줄’은 여전히 3자여야 합니다. 이때는 해당 규칙을 <code>name</code>으로 펼치고, 문제가 생겼던 입력과 정답을 바로 아래에 남겨 두면 어떤 규칙을 확인하는지 분명해집니다.</p>
+<div class="code"><div>project.yml<button data-copy>복사</button></div><pre id="full">kimjang: "0.5"
+project: 글자 수 계산기
+features:
+  - name: 글자 수 계산
+    rules:
+      - name: 공백도 한 글자로 셉니다.
+        tests:
+          - name: 두 글자 사이의 공백
+            desc: 소개 글을 올릴 사이트와 계산 기준을 맞춥니다.
+            input: "한 줄"
+            expected: 3
+  - 입력 초기화
+  - 글자 수 제한 알림</pre></div>
+<p>기능과 규칙은 문자열로 쓴 항목과 <code>name</code>만 있는 객체를 같은 뜻으로 읽습니다. 부가 설명은 <code>desc</code>에, 더 구체적인 조건은 해당 규칙 아래의 <code>rules</code>에 적습니다. 테스트는 필요한 곳에만 둡니다.</p></section>
+<section id="test-scope"><h2>테스트를 규칙 아래에 둘까요, 기능 아래에 둘까요?</h2><p>‘한 줄’의 글자 수를 세는 테스트는 공백 규칙 하나만 확인합니다. 반면 글 전체를 지웠을 때 입력창과 글자 수가 초기화되고 바로 다시 쓸 수 있는지 확인하려면 여러 동작을 모두 봐야 합니다. 이럴 때는 기능 아래에 테스트를 둡니다.</p>
+<div class="code"><div>project.yml · 입력 초기화</div><pre>kimjang: "0.5"
+project: 글자 수 계산기
+features:
   - name: 입력 초기화
     rules:
-      - 초기화 버튼을 누르면 입력창이 비고 글자 수는 0이 됩니다.
-  - name: 글자 수 제한 알림</pre></div>
-<p>사용자가 화면에서 하는 일을 설명하려면 <code>cases</code>가 읽기 쉽습니다. 계산 함수의 입력과 반환값만 필요하다면 아래처럼 <code>examples</code>로 표현할 수도 있습니다. 같은 조건을 두 번 적을 필요는 없습니다.</p>
-<div class="code"><div>같은 동작을 입출력 예시로 표현한 경우</div><pre>    examples:
-      - input: "한 줄"
-        expected: 3</pre></div>
-<p>사례는 이름만 적어도 유효합니다. <code>given</code>, <code>when</code>, <code>then</code>을 모두 적어야 완성된 사례로 셉니다. 기능 자체에 규칙이 없으면 완성된 사례나 프로젝트 공통 규칙이 있어도 Level 0입니다.</p>
-</section>
+      - name: 초기화 버튼을 누르면 작성 전 상태로 돌아갑니다.
+        rules:
+          - 입력창을 비웁니다.
+          - 글자 수를 0으로 표시합니다.
+      - 초기화한 뒤에도 입력창에 커서를 둡니다.
+    tests:
+      - name: 글 전체 지우기
+        input: ‘한 줄’을 입력하고 초기화 버튼을 누릅니다.
+        expected: 입력창이 비어 있고 글자 수는 0이며 입력창에 커서가 있습니다.</pre></div><p>이렇게 <code>input</code>에 상황과 조작을 문장으로 적을 수도 있습니다. 입력값이 여러 개라면 배열이나 객체로 묶으세요. <code>expected</code>에는 직접 관찰하거나 비교할 수 있는 결과를 적습니다.</p></section>
+<section><h2>규칙의 경계에서 확인할 두 가지</h2><p>소개 글을 100자까지 허용한다고 가정해 봅시다. 101자를 거절하는지만 확인하면 100자부터 거절하는 버그를 놓칠 수 있습니다.</p>
+<table class="reference-grid boundary-example">
+<thead><tr><th>입력한 글자 수</th><th>기대 결과</th><th>100자부터 막은 구현</th></tr></thead>
+<tbody><tr><td>101자</td><td>등록 거절</td><td class="pass">PASS · 등록 거절</td></tr>
+<tr><td>100자</td><td>등록 허용</td><td class="fail">FAIL · 등록 거절</td></tr></tbody>
+</table>
+<p>AI는 허용되는 마지막 값과 거절되는 첫 값을 실제 구현에 넣어 봅니다. 위 결과에서 고칠 부분은 100자를 거절한 구현입니다. 명세가 이미 분명하므로 규칙을 바꾸지 않고 구현을 수정한 뒤 다시 확인합니다.</p></section>
 <section id="yaml-fields"><h2>YAML 필드별 작성 방법</h2>
-<p>AI가 바꾼 명세를 검토할 때는 두 가지를 확인하세요. 다음 버전에서도 지킬 동작이 <code>rules</code>에 들어 있나요? 그 동작이 빠졌을 때 실패할 조건이 <code>cases</code>나 <code>examples</code>에 있나요?</p>
-<p>필드 이름은 아래의 영어 키를 사용하고, 설명과 규칙은 팀의 언어로 적습니다. UTF-8로 저장하고 빈 목록은 생략하세요. 숫자나 날짜로 해석될 수 있는 문자열은 따옴표로 감쌉니다.</p>
-<dl class="lines">
-<dt>project</dt><dd>프로젝트 이름입니다. 최상위에는 <code>project</code>, <code>desc</code>, <code>rules</code>, <code>features</code> 중 하나 이상이 필요합니다.</dd>
-<dt>desc</dt><dd>프로젝트, 기능, 규칙, 사례의 목적이나 배경을 적습니다. 수식이나 Pseudocode도 쓸 수 있습니다. 명세에 넣은 코드는 자동으로 실행되지 않습니다.</dd>
-<dt>features</dt><dd>기능 목록입니다. 기능 안에 <code>features</code>를 두면 하위 기능을 묶을 수 있습니다.</dd>
-<dt>name · id</dt><dd>기능과 사례에는 <code>name</code>이 필요합니다. 이름이나 위치가 바뀌어도 같은 기능을 추적해야 할 때만 <code>id</code>를 붙입니다.</dd>
-<dt>stack</dt><dd>사용할 기술을 목록으로 적습니다. 프로젝트 공통 기술은 루트에 한 번만 적고, 특정 기능에 필요한 기술은 해당 Feature에 추가합니다.</dd>
-<dt>styles</dt><dd>프로젝트 전체나 특정 Feature의 모양과 색을 목록으로 적습니다. 생략해도 되고, 항목 수는 Level에 영향을 주지 않습니다. <a href="#styles">Visual Verification →</a></dd>
-<dt>rules</dt><dd>합의한 동작이나 제약을 문자열로 적습니다. 설명이 필요하면 <code>text</code>와 <code>desc</code>로 나눕니다. 공통 규칙은 프로젝트에 한 번만 적습니다.</dd>
-<dt>cases</dt><dd>시작 조건(given), 행동(when), 관찰 가능한 기대 결과(then)를 적습니다. <a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">Gherkin</a>의 시나리오 구조를 참고했습니다.</dd>
-<dt>examples</dt><dd>입력(<code>input</code>)과 기대 결과(<code>expected</code>)를 쌍으로 적습니다. 실제 결과는 해당 구현의 테스트 기록에 남깁니다.</dd>
-</dl>
+<p>각 필드 옆에서 필수 여부와 값의 형태, 예시를 확인할 수 있습니다. 들여쓴 필드는 바로 위 배열에 들어가는 객체의 항목입니다. <code>features</code>와 <code>rules</code>는 아래처럼 필요한 만큼 중첩할 수 있습니다.</p>
+<ul class="field-tree">
+  <li>
+    <div><code>kimjang</code> <span class="required">필수</span> · 문자열 <small>예시 <code>"0.5"</code></small></div>
+    파일에 적용할 Kimjang Specification 버전입니다. 문자열로 적습니다.
+  </li>
+  <li>
+    <div><code>project</code> <span class="required">필수</span> · 문자열 <small>예시 <code>글자 수 계산기</code></small></div>
+    프로젝트 이름입니다. 아직 정하지 않았다면 알아보기 쉬운 임시 이름을 씁니다.
+  </li>
+  <li>
+    <div><code>desc</code> <span>선택</span> · 문자열 <small>예시 <code>소개 글을 쓰면서 글자 수를 확인합니다.</code></small></div>
+    누가 어떤 목적으로 쓰는지 한 문장으로 적습니다.
+  </li>
+  <li>
+    <div><code>stack</code> <span>선택</span> · 문자열 배열 <small>예시 <code>[TypeScript, Lit]</code></small></div>
+    프로젝트 전반에 쓸 기술을 적습니다. 용도가 모호하면 어디에 쓸지도 적어 주세요.
+  </li>
+  <li>
+    <div><code>styles</code> <span>선택</span> · 문자열 배열 <small>예시 <code>[밝은 배경에 짙은 글씨를 사용합니다.]</code></small></div>
+    화면 전반에 적용할 모양과 색을 적습니다. <a href="#styles">화면 확인 방법</a>
+  </li>
+  <li>
+    <div><code>rules</code> <span>선택</span> · 문자열 또는 객체의 배열 <small>예시 <code>[입력한 글을 서버에 보내지 않습니다.]</code></small></div>
+    프로젝트 전체에서 지킬 규칙입니다. 짧은 문장으로 시작하고, 설명이나 하위 규칙, 테스트가 필요하면 객체로 펼칩니다.
+    <ul>
+      <li>
+        <div><code>name</code> <span class="required">객체일 때 필수</span> · 문자열 <small>예시 <code>입력한 글을 서버에 보내지 않습니다.</code></small></div>
+        이 규칙만 읽어도 필요한 동작을 알 수 있도록 한 문장으로 적습니다.
+      </li>
+      <li>
+        <div><code>desc</code> <span>객체일 때 선택</span> · 문자열 <small>예시 <code>공개 전인 원고도 입력할 수 있습니다.</code></small></div>
+        이 규칙을 정한 이유를 적습니다.
+      </li>
+      <li>
+        <div><code>rules</code> <span>선택</span> · 문자열 또는 객체의 배열 <small>예시 <code>[자동 저장할 때도 기기에만 보관합니다.]</code></small></div>
+        상위 규칙에 속하는 세부 규칙입니다. <a href="#rule-fields">같은 구조</a>를 반복합니다.
+      </li>
+      <li>
+        <div><code>tests</code> <span>선택</span> · 객체 배열 <small>예시 <code>[{name: 오프라인에서 저장, input: 오프라인 저장, expected: 기기에 저장됨}]</code></small></div>
+        이 규칙이 빠지면 실패할 만한 구체적인 입력과 결과를 적습니다.
+        <ul>
+          <li>
+            <div><code>name</code> <span class="required">필수</span> · 문자열 <small>예시 <code>오프라인에서 저장</code></small></div>
+            실패했을 때 어떤 상황을 다시 확인해야 할지 알아볼 수 있게 적습니다.
+          </li>
+          <li>
+            <div><code>desc</code> <span>선택</span> · 문자열 <small>예시 <code>원고가 기기 밖으로 전송되지 않아야 합니다.</code></small></div>
+            이 동작을 따로 확인하는 이유를 적습니다.
+          </li>
+          <li>
+            <div><code>input</code> <span class="required">필수</span> · 값 · 배열 · 객체 <small>예시 <code>인터넷 연결을 끊고 저장합니다.</code></small></div>
+            검증에 사용할 값을 적습니다. 여러 값이 필요하면 배열이나 객체로 묶을 수 있습니다.
+          </li>
+          <li>
+            <div><code>expected</code> <span class="required">필수</span> · 값 · 배열 · 객체 <small>예시 <code>기기에서 글을 다시 열 수 있습니다.</code></small></div>
+            이 입력에 대해 규칙이 정한 결과를 적습니다. 숫자, 문자열, 배열, 객체 등 실제로 비교할 타입을 사용하세요.
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li id="feature-fields">
+    <div><code>features</code> <span>선택</span> · 문자열 또는 객체의 배열 <small>예시 <code>[글자 수 계산, 입력 초기화]</code></small></div>
+    기능 이름을 문자열로 나열합니다. 설명이나 규칙을 추가할 기능만 객체로 펼치세요.
+    <ul>
+      <li>
+        <div><code>name</code> <span class="required">객체일 때 필수</span> · 문자열 <small>예시 <code>글자 수 계산</code></small></div>
+        같은 부모 아래에서 구별할 수 있는 이름을 씁니다.
+      </li>
+      <li>
+        <div><code>id</code> <span>선택</span> · 문자열 <small>예시 <code>character-count</code></small></div>
+        이름이나 위치가 바뀌어도 같은 기능을 추적해야 할 때만 고정된 식별자를 붙입니다.
+      </li>
+      <li>
+        <div><code>desc</code> <span>선택</span> · 문자열 <small>예시 <code>글을 쓰는 동안 현재 글자 수를 확인합니다.</code></small></div>
+        이 기능으로 할 수 있는 일을 적습니다. 계산 방식은 수식이나 Pseudocode로 설명해도 됩니다.
+      </li>
+      <li>
+        <div><code>stack</code> <span>선택</span> · 문자열 배열 <small>예시 <code>[글자 구분에 Intl.Segmenter를 사용합니다.]</code></small></div>
+        이 기능에서만 사용할 기술을 적습니다.
+      </li>
+      <li>
+        <div><code>styles</code> <span>선택</span> · 문자열 배열 <small>예시 <code>[입력창 오른쪽 아래에 글자 수를 표시합니다.]</code></small></div>
+        이 기능에서 눈으로 확인할 수 있는 특징을 적습니다.
+      </li>
+      <li id="rule-fields">
+        <div><code>rules</code> <span>선택</span> · 문자열 또는 객체의 배열 <small>예시 <code>[공백도 한 글자로 셉니다.]</code></small></div>
+        이 기능에서만 지킬 규칙입니다. 한 규칙에만 해당하는 세부 조건은 그 규칙 아래에 묶습니다.
+        <ul>
+          <li>
+            <div><code>name</code> <span class="required">객체일 때 필수</span> · 문자열 <small>예시 <code>공백도 한 글자로 셉니다.</code></small></div>
+            이 규칙만 읽어도 필요한 동작을 알 수 있도록 한 문장으로 적습니다.
+          </li>
+          <li>
+            <div><code>desc</code> <span>객체일 때 선택</span> · 문자열 <small>예시 <code>글을 올릴 사이트에서도 공백을 셉니다.</code></small></div>
+            이 규칙을 정한 이유를 적습니다.
+          </li>
+          <li>
+            <div><code>rules</code> <span>선택</span> · 문자열 또는 객체의 배열 <small>예시 <code>[연속된 공백도 각각 셉니다.]</code></small></div>
+            상위 규칙에 속하는 세부 규칙입니다. <a href="#rule-fields">같은 구조</a>를 반복합니다.
+          </li>
+          <li>
+            <div><code>tests</code> <span>선택</span> · 객체 배열 <small>예시 <code>[{name: 공백 포함, input: "한 줄", expected: 3}]</code></small></div>
+            이 규칙이 빠지면 실패할 만한 구체적인 입력과 결과를 적습니다.
+            <ul>
+              <li>
+                <div><code>name</code> <span class="required">필수</span> · 문자열 <small>예시 <code>공백 포함</code></small></div>
+                실패했을 때 어떤 상황을 다시 확인해야 할지 알아볼 수 있게 적습니다.
+              </li>
+              <li>
+                <div><code>desc</code> <span>선택</span> · 문자열 <small>예시 <code>소개 글을 올릴 사이트와 계산 기준을 맞춥니다.</code></small></div>
+                이 동작을 따로 확인하는 이유를 적습니다.
+              </li>
+              <li>
+                <div><code>input</code> <span class="required">필수</span> · 값 · 배열 · 객체 <small>예시 <code>"한 줄"</code></small></div>
+                검증에 사용할 값을 적습니다. 여러 값이 필요하면 배열이나 객체로 묶을 수 있습니다.
+              </li>
+              <li>
+                <div><code>expected</code> <span class="required">필수</span> · 값 · 배열 · 객체 <small>예시 <code>3</code></small></div>
+                이 입력에 대해 규칙이 정한 결과를 적습니다. 숫자, 문자열, 배열, 객체 등 실제로 비교할 타입을 사용하세요.
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <div><code>tests</code> <span>선택</span> · 객체 배열 <small>예시 <code>[{name: 전체 삭제, input: 전체 글 삭제, expected: 0}]</code></small></div>
+        같은 기능의 여러 규칙을 함께 확인할 때 씁니다. <a href="#test-scope">테스트 위치 비교하기</a>
+        <ul>
+          <li>
+            <div><code>name</code> <span class="required">필수</span> · 문자열 <small>예시 <code>전체 삭제</code></small></div>
+            실패했을 때 어떤 상황을 다시 확인해야 할지 알아볼 수 있게 적습니다.
+          </li>
+          <li>
+            <div><code>desc</code> <span>선택</span> · 문자열 <small>예시 <code>글을 지운 뒤 이전 글자 수가 남았던 문제를 확인합니다.</code></small></div>
+            이 동작을 따로 확인하는 이유를 적습니다.
+          </li>
+          <li>
+            <div><code>input</code> <span class="required">필수</span> · 값 · 배열 · 객체 <small>예시 <code>글을 모두 지웁니다.</code></small></div>
+            검증에 사용할 값을 적습니다. 여러 값이 필요하면 배열이나 객체로 묶을 수 있습니다.
+          </li>
+          <li>
+            <div><code>expected</code> <span class="required">필수</span> · 값 · 배열 · 객체 <small>예시 <code>0</code></small></div>
+            이 입력에 대해 규칙이 정한 결과를 적습니다. 숫자, 문자열, 배열, 객체 등 실제로 비교할 타입을 사용하세요.
+          </li>
+        </ul>
+      </li>
+      <li>
+        <div><code>features</code> <span>선택</span> · 문자열 또는 객체의 배열 <small>예시 <code>[{name: 줄별 글자 수 계산}]</code></small></div>
+        더 작은 기능으로 나눌 때 사용합니다. 각 항목에는 <a href="#feature-fields">같은 기능 구조</a>를 반복합니다.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <div><code>history</code> <span>선택</span> · 문자열 배열 <small>예시 <code>[공백도 한 글자로 세도록 수정했습니다.]</code></small></div>
+    완료한 주요 변경을 오래된 순서대로 적습니다. <a href="#history">별도 파일로 분리</a>하면 <code>history.yml</code>에 이 필드만 두고 여기서는 뺍니다.
+  </li>
+</ul>
+<p>파일은 UTF-8로 저장합니다. 필드 이름은 영어로, 내용은 팀에서 쓰는 언어로 적으세요. 사용하지 않는 배열 필드는 생략합니다. 단, <code>input</code>과 <code>expected</code>에는 빈 배열, <code>false</code>, <code>0</code>, <code>null</code>도 값으로 쓸 수 있습니다.</p>
 </section>
 <section id="stack">
 <h2>어떤 기술로 만들지도 처음부터 정해야 할까요?</h2>
 <p>정해 둔 기술이 있다면 <code>stack</code>에 적어 주세요. 예를 들어 브라우저 게임의 서버와 화면에 쓸 기술은 프로젝트에, 게임을 그릴 때만 쓸 Phaser는 해당 기능에 적을 수 있습니다.</p>
-<div class="code"><div>project.yml</div><pre>project: Arcade
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Arcade
 stack:
   - Deno
   - Hono
@@ -159,13 +318,14 @@ features:
     stack:
       - Phaser</pre></div>
 <p>이름만으로 용도가 분명하면 기술 이름만 적어도 됩니다. SQLite처럼 어디에 쓰느냐에 따라 설계가 달라질 때는 용도를 덧붙이세요. 중요한 선택이 모호하거나 기술이 서로 충돌하면 AI가 먼저 묻습니다.</p>
-<p>정해 둔 기술이 없으면 <code>stack</code>을 생략하세요. AI가 구현에 필요한 기술을 선택합니다. 반드시 지켜야 하는 제약은 <code>rules</code>에 적습니다. 기술 목록은 Feature의 Level에 영향을 주지 않습니다.</p>
+<p>기술을 아직 정하지 않았다면 <code>stack</code>을 생략해도 됩니다. AI가 적절한 기술을 고릅니다. 반드시 지켜야 하는 기술 제약은 <code>rules</code>에 적습니다.</p>
 <a class="link" href="outputs.html#stack">여러 기술로 같은 게임을 만들어 비교하기 →</a>
 </section>
 <section id="styles">
 <h2>참고 이미지에서 어떤 부분을 가져올까요?</h2>
 <p>정원 관리 앱에서 물을 준 화분에 초록색 표시를 붙이려고 합니다. 아래 로고에서 잎 색만 가져오고 싶다면 <code>styles</code>에 그 범위를 적어 주세요.</p>
-<div class="code"><div>project.yml</div><pre>project: Garden
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Garden
 styles:
   - 짙은 녹색 테두리를 사용한다.
 features:
@@ -185,32 +345,44 @@ features:
 <p><a href="pomodoro.html#timer-styles">Pomodoro Timer에서 같은 시간을 두 가지 스타일로 비교하기 →</a></p>
 </section>
 <section id="files"><h2>기능별로 파일 나누기</h2>
-<p>글자 수 계산 사례가 많아지면 다른 기능을 찾기가 어려워집니다. 위 명세에서 글자 수 계산 항목만 통째로 옮겨 보겠습니다. 나머지 두 기능은 그대로 둡니다.</p>
-<div class="code"><div>project.yml</div><pre>project: 글자 수 계산기
-desc: 소개 글을 쓰면서 글자 수를 확인합니다.
+<p>기능이 늘어나면 파일 길이보다 수정할 곳을 찾는 일이 더 큰 문제가 됩니다. 글자 수 계산만 자주 고친다면 해당 기능과 규칙, 테스트를 통째로 꺼내 보세요.</p>
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: 글자 수 계산기
 features:
-  - name: 입력 초기화
-    rules:
-      - 초기화 버튼을 누르면 입력창이 비고 글자 수는 0이 됩니다.
-  - name: 글자 수 제한 알림</pre></div>
-<div class="code"><div>specs/count.yml</div><pre>name: 글자 수 계산
+  - 입력 초기화
+  - 글자 수 제한 알림</pre></div>
+<div class="code"><div>features/count.yml</div><pre>name: 글자 수 계산
 rules:
-  - 공백도 한 글자로 셉니다.
-cases:
-  - name: 두 글자 사이의 공백
-    given: 입력창이 비어 있습니다.
-    when: ‘한 줄’을 입력합니다.
-    then: 3자로 표시됩니다.</pre></div>
-<p><code>specs/</code> 아래의 <code>.yml</code> 파일 하나가 기능 하나를 정의합니다. 파일은 자동으로 읽어 오므로 원래 위치에 같은 이름의 항목을 남겨 두면 중복 오류가 납니다.</p>
-<p>나중에 <code>specs/count/</code> 폴더를 만들면 그 안의 기능은 <code>specs/count.yml</code>의 하위 기능이 됩니다. 폴더와 같은 이름의 상위 파일이 있어야 합니다.</p>
+  - name: 공백도 한 글자로 셉니다.
+    tests:
+      - name: 두 글자 사이의 공백
+        desc: 소개 글을 올릴 사이트와 계산 기준을 맞춥니다.
+        input: "한 줄"
+        expected: 3</pre></div>
+<p><code>features/count.yml</code>에는 기능 하나를 <code>name</code>부터 적습니다. 버전과 프로젝트 이름은 <code>project.yml</code>에서 읽습니다. 원래 목록에 같은 기능을 남겨 두면 중복 오류가 납니다.</p>
+<p>나중에 <code>features/count/</code> 폴더를 만들면 그 안의 기능은 <code>features/count.yml</code>의 하위 기능이 됩니다. 폴더와 같은 이름의 상위 파일이 있어야 합니다.</p>
 <div class="code"><pre>project.yml
-specs/
+features/
 ├── count.yml
 └── count/
     └── spaces.yml</pre></div>
 <p>파일을 나누는 일은 Skill에 맡겨도 됩니다. “동작은 그대로 두고 글자 수 계산만 별도 파일로 옮겨 줘.” AI는 분리 전후의 명세를 비교합니다. 파일 위치만 달라졌다면 <code>Spec Diff: 0 changes</code>가 나옵니다.</p>
-<p>상위 기능의 규칙은 하위 기능에 자동으로 적용되지 않습니다. 성숙도는 각 기능에 직접 적은 내용으로 판정합니다.</p>
-<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang 명세 v0.3 ↗</a>
+<p>하위 기능을 새로 만들 때는 그 기능에서만 지킬 규칙을 적으세요. 기존 규칙을 더 자세히 설명하려는 경우에는 그 규칙 아래에 <code>rules</code>를 추가하면 됩니다.</p><p class="note">이전 프로젝트에서 <code>specs/</code>를 쓰고 있다면 그대로 읽을 수 있습니다. 새로 나눌 때는 <code>features/</code>를 쓰세요. 한 프로젝트에 두 폴더가 모두 있으면 어느 쪽을 읽을지 결정할 수 없어 <code>kjlint</code>가 오류를 표시합니다.</p>
+</section>
+<section id="history"><h2>변경 이력 남기기</h2><p>“공백을 글자 수에 포함한다”는 앞으로도 지켜야 할 규칙입니다. “공백을 제외하던 계산 방식을 바꿨다”는 이미 끝난 작업입니다. 전자는 <code>rules</code>에, 후자는 필요할 때 <code>history</code>에 남깁니다.</p><p>이력이 길어지면 목록 전체를 <code>project.yml</code> 옆의 <code>history.yml</code>로 옮깁니다. 두 곳에 동시에 기록하지 않습니다. 아래 두 방식 중 하나를 선택하세요.</p>
+<div class="pair"><div class="code"><div>project.yml · 한 파일로 관리</div><pre>kimjang: "0.5"
+project: 글자 수 계산기
+features:
+  - name: 글자 수 계산
+    rules:
+      - 공백을 포함해 글자 수를 센다.
+history:
+  - 공백도 한 글자로 세도록 계산 방식을 바꿨다.
+  - 입력창 아래에 남은 글자 수를 표시했다.</pre></div>
+<div class="code"><div>history.yml · 따로 관리할 때</div><pre>history:
+  - 공백도 한 글자로 세도록 계산 방식을 바꿨다.
+  - 입력창 아래에 남은 글자 수를 표시했다.</pre></div></div><p>변경 이력은 한 곳에만 둡니다. 별도 파일에는 <code>history</code>만 적습니다. <code>kjlint</code>는 형식을 확인하되 이력은 <code>Spec Diff</code>에 포함하지 않습니다.</p>
+<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang 명세 v0.5 ↗</a>
 </section>
 
 </article>

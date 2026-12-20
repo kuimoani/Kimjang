@@ -1,0 +1,20 @@
+name: Survival
+rules:
+  - Let the player move while the sprout automatically attacks nearby enemies.
+  - Survive for 30 seconds without losing all health.
+tests:
+  - name: Moving while attacking
+    input:
+      state: Two enemies are nearby and the sprout has no upgrades.
+      action: The player moves right until the first automatic attack.
+    expected: The sprout moves right and defeats the closer enemy.
+  - name: Surviving the last hit
+    input:
+      state: The sprout has two health points just before the time limit.
+      action: It takes one point of damage as the clock reaches 30 seconds.
+    expected: The player wins with one health point.
+  - name: Losing the last health point
+    input:
+      state: The sprout has one health point just before the time limit.
+      action: It takes one point of damage as the clock reaches 30 seconds.
+    expected: The player loses.

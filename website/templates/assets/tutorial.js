@@ -4,19 +4,18 @@
   // These are the fields in the tutorial previews. Example data such as
   // "items" and "gates" belongs to the individual app, not the spec format.
   const fields = {
+    stack: '{{hintStack}}',
+    history: '{{hintHistory}}',
+    kimjang: '{{hintKimjang}}',
     project: '{{jstutorial01}}',
     desc: '{{jstutorial02}}',
     styles: '{{qsStylesHint}}',
     features: '{{jstutorial03}}',
     name: '{{jstutorial04}}',
     rules: '{{jstutorial05}}',
-    examples: '{{jstutorial06}}',
+    tests: '{{jstutorial06}}',
     input: '{{jstutorial07}}',
     expected: '{{jstutorial08}}',
-    cases: '{{jstutorial09}}',
-    given: '{{jstutorial10}}',
-    when: '{{jstutorial11}}',
-    then: '{{jstutorial12}}'
   };
 
   function annotate(pre) {
@@ -42,7 +41,7 @@
         const entry = document.createElement('div');
         const term = document.createElement('dt');
         const link = document.createElement('a');
-        link.href = key === 'styles' ? 'spec.html#styles' : 'spec.html#yaml-fields';
+        link.href = 'spec.html#' + (['stack','styles','history'].includes(key) ? key : 'yaml-fields');
         link.textContent = key;
         term.append(link);
         const definition = document.createElement('dd');

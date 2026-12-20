@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">본문으로 건너뛰기</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/concepts.html">English</option><option value="ko" lang="ko" data-page="../ko/concepts.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/concepts.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/concepts.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/concepts.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/concepts.html">Español</option><option value="ru" lang="ru" data-page="../ru/concepts.html">Русский</option><option value="fr" lang="fr" data-page="../fr/concepts.html">Français</option><option value="de" lang="de" data-page="../de/concepts.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/concepts.html">English</option><option value="ko" lang="ko" data-page="../ko/concepts.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/concepts.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/concepts.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/concepts.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/concepts.html">Español</option><option value="ru" lang="ru" data-page="../ru/concepts.html">Русский</option><option value="fr" lang="fr" data-page="../fr/concepts.html">Français</option><option value="de" lang="de" data-page="../de/concepts.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="#context">AI 코딩과 명세의 역할</a>
 <a href="#iteration">점진적 개발과 피드백</a>
 <a href="#markdown-and-yaml">Markdown과 YAML</a>
-<a href="#maturity">명세 성숙도와 구현 검증</a>
+<a href="#checks">명세 검사와 구현 검증</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">전체 예제</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">새싹 서바이벌</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">outputs 폴더와 버전 관리</a>
-<a href="guides.html#compare">AI가 만든 두 화면 비교하기</a>
+<a href="outputs.html">메인과 비교용 버전</a>
+<a href="guides.html#compare">두 화면을 비교해 반영하기</a>
 <a href="guides.html#existing">기존 프로젝트에 적용하기</a>
 <a href="guides.html#handoff">새 대화에서 이어서 개발하기</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">project.yml 구조</a>
-<a href="spec.html#maturity">기능별 명세 성숙도</a>
+<a href="spec.html#structure">프로젝트와 명세 파일</a>
+<a href="spec.html#requirements">기능, 규칙, 테스트</a>
 <a href="spec.html#yaml-fields">YAML 필드별 작성 방법</a>
 <a href="spec.html#files">기능별로 파일 나누기</a>
+<a href="spec.html#history">변경 이력 남기기</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -84,8 +85,9 @@
 <p><a target="_blank" rel="noopener noreferrer" href="https://github.com/github/spec-kit/blob/main/spec-driven.md">명세 주도 개발(SDD)</a>을 도입해도 기획서와 기능별 문서가 서로 다르고 마지막 결정은 대화에만 남아 있다면, 사람도 AI도 어느 쪽을 따라야 할지 알기 어렵습니다.</p>
 <p id="source">Kimjang은 <code>project.yml</code>에 합의한 동작을 기능별로 기록합니다. 이 YAML 명세를 요구사항의 <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Single_source_of_truth">단일 기준(SSOT)</a>으로 삼습니다.</p>
 <figure><img src="assets/requirements.svg" width="800" height="270" alt="이전 대화와 기획 문서에서 합의한 요구사항을 project.yml로 옮기고, 구현 A와 B를 같은 기준으로 검증합니다."></figure>
+<a class="link" href="outputs.html">메인과 비교용 버전 →</a>
 <h3>코드는 소모품입니다</h3>
-<p>지켜야 할 동작과 검증 기준을 명세에 남겨 두면 코드를 통째로 바꿔도 같은 조건으로 테스트할 수 있습니다. 여러 구현을 <a href="outputs.html"><code>outputs/</code> 아래에 따로 보관</a>하면 어느 버전에서든 개발을 이어 갈 수 있습니다.</p>
+<p>합의한 동작과 검증 기준을 명세에 남겨 두면 구현을 교체할 수 있습니다. 기존 코드에서 우연히 그렇게 동작하는 부분과, 새로 만들어도 반드시 지켜야 할 부분을 구분할 수 있기 때문입니다.</p>
 </div></section>
 
 <section class="unit" id="iteration" data-toc="점진적 개발과 피드백">
@@ -96,15 +98,17 @@
 <blockquote>구현 자체가 요구사항을 발견하는 수단입니다.</blockquote>
 <p>Kimjang이 <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Iterative_and_incremental_development">점진적 개발</a>을 택한 이유입니다. 만들고 싶은 기능부터 구현해 써 보고, 필요한 만큼만 개선합니다. 첫 버전으로 충분하면 그대로 쓰셔도 됩니다.</p>
 <figure><img src="assets/cycle.svg" width="680" height="336" alt="Generate로 원하는 기능을 구현하고 검증합니다. 써 보면서 불편한 점은 Evolve로 개선하고, 다음 구현에도 유지할 동작은 Capture로 명세에 남깁니다."></figure>
-<h3 id="workflow">한 버전만 고칠까요, 다음 버전에도 적용할까요?</h3>
+<h3 id="workflow">어느 시점에 명세를 고칠까요?</h3>
 <table><thead><tr><th scope="col">작업</th><th scope="col">채팅창을 개선하는 과정</th></tr></thead><tbody>
-<tr><td>Generate</td><td>Enter로 바로 전송하는 A와 줄을 바꾸는 B를 만들어 비교합니다.</td></tr>
-<tr><td>Evolve</td><td>원래 B와 비교하려고 전송 버튼만 키운 B.1을 따로 만들어 달라고 합니다.</td></tr>
-<tr><td>Capture</td><td>줄바꿈만 유지하기로 했다면 그 규칙만 명세에 남깁니다. 버튼 크기는 B.1에만 적용됩니다.</td></tr>
+<tr><td>Generate</td><td>먼저 Enter를 누르면 메시지가 전송되는 채팅창을 만듭니다.</td></tr>
+<tr><td>Output</td><td>Enter로 줄을 바꾸는 대안을 만들어 두 입력 방식을 비교합니다.</td></tr>
+<tr><td>Selective Merge</td><td>대안에서 줄바꿈만 메인에 반영하고 전송 버튼 크기는 유지합니다.</td></tr>
+<tr><td>Capture</td><td>Enter로 줄을 바꾸기로 정했다면 메인 명세에 입력 규칙과 기대 결과를 남깁니다.</td></tr>
+<tr><td>Evolve</td><td>줄을 바꿀 수 있도록 메인 채팅창의 입력란을 여러 줄로 늘립니다.</td></tr>
 </tbody></table>
-<p id="decisions"><a href="installation.html#skills">Kimjang Skill</a>을 쓰면 아직 정하지 않은 부분은 AI가 우선 구현해 보여 줍니다. AI가 임시로 고른 값은 명세에 넣지 않습니다. 직접 써 본 뒤에는 다음 버전에서도 유지할 중요한 동작이 무엇인지 모호할 때만 묻습니다.</p>
-<blockquote class="talk"><p><strong>사용자</strong>　B.1이 더 편하네.</p><p><strong>AI</strong>　Enter로 줄을 바꾸는 방식과 커진 전송 버튼을 둘 다 유지할까요?</p><p><strong>사용자</strong>　앞으로도 Enter로 줄을 바꾸고, 전송 버튼으로만 보내 줘. 버튼 크기는 좀 더 써 보고 정할게.</p></blockquote>
-<p>처음부터 원하는 동작이 분명하다면 AI가 바로 명세에 기록합니다.</p>
+<p id="decisions">“두 번째가 좋네요”만으로는 줄바꿈이 편한 건지, 새 화면에 있는 큰 전송 버튼이 편한 건지 분명하지 않습니다. 무엇을 유지할지에 따라 동작이 달라진다면 AI가 확인합니다.</p>
+<blockquote class="talk"><p><b>사용자</b> 두 번째가 더 편하네.</p><p><b>AI</b> Enter로 줄을 바꾸는 방식과 큰 전송 버튼을 모두 메인에 적용할까요?</p><p><b>사용자</b> 줄바꿈만 적용해 줘. 메시지는 전송 버튼으로만 보내고, 버튼 크기는 지금 그대로 둬.</p></blockquote>
+<p>이제 AI는 메인 채팅창의 입력 동작을 고치고, 명세에 적은 대로 작동하는지 확인합니다. 이미 요청이 명확하다면 다시 물을 필요가 없습니다.</p>
 </div></section>
 
 <section class="unit" id="markdown-and-yaml" data-toc="Markdown과 YAML">
@@ -122,43 +126,41 @@ Enter로 줄을 바꿉니다.
 
 - 입력창은 두 줄이 됩니다.
 - 전송한 메시지는 0건입니다.</pre></div>
-<div class="code"><div>YAML · project.yml<button data-copy>복사</button></div><pre>features:
+<div class="code"><div>YAML · project.yml<button data-copy>복사</button></div><pre>kimjang: "0.5"
+project: 메신저
+features:
   - name: 메시지 작성
     rules:
       - Enter로 줄을 바꿉니다.
       - 전송 버튼으로만 보냅니다.
-    examples:
-      - input:
-          text: 안녕
-          key: Enter
-        expected:
-          lines: 2
-          sent: 0</pre></div>
+    tests:
+      - name: 작성 중 줄바꿈
+        input: ‘안녕’을 쓰고 Enter를 누릅니다.
+        expected: 두 줄이 되고 전송은 0건입니다.</pre></div>
 </div>
-<p>사람은 Markdown의 제목과 문맥만으로도 규칙과 예시를 구분할 수 있습니다. Kimjang은 YAML에서 이 둘을 <code>rules</code>와 <code>examples</code>로 구분합니다. 덕분에 문장이나 항목 순서가 달라져도 AI와 도구는 필드 이름으로 필요한 내용을 찾을 수 있습니다.</p>
+<p>Markdown에서는 문장을 읽고 어느 부분이 합의한 동작인지 찾아야 합니다. YAML에서는 <code>rules</code>로 동작을 찾고 <code>tests</code>에서 그 동작을 확인할 조건을 꺼낼 수 있습니다. 기능을 다른 파일로 옮겨도 규칙과 테스트가 함께 따라갑니다.</p>
 <a class="link" href="spec.html#yaml-fields">YAML 필드별 작성 방법 보기 →</a>
 </div></section>
 
-<section class="unit" id="maturity" data-toc="명세 성숙도와 구현 검증">
-<div class="locator"><span>04</span> 명세 성숙도와 구현 검증</div>
-<h2>명세가 구체적이면 구현도 정확할까요?</h2>
+<section class="unit" id="checks" data-toc="명세 검사와 구현 검증">
+<div class="locator"><span>04</span> 명세 검사와 구현 검증</div>
+<h2>명세가 맞으면 앱도 제대로 동작할까요?</h2>
 <div class="prose">
-<p>메신저에서 줄바꿈 방식은 정했어도 알림을 언제 보낼지는 아직 논의 중일 수 있습니다. <strong>명세 성숙도</strong>는 각 기능의 요구사항을 얼마나 구체적으로 적었는지 나타냅니다.</p>
-<p>Kimjang Skill에 포함된 <a href="tools.html#lint"><code>kjlint</code></a>는 YAML 구조를 검사하고 규칙과 사례를 바탕으로 성숙도를 세 단계(Level)로 구분합니다.</p>
-<table><thead><tr><th scope="col">단계</th><th scope="col">판정 기준</th><th scope="col">메시지 작성 기능</th></tr></thead><tbody>
-<tr><td>Level 0</td><td>아직 규칙이 없습니다.</td><td>채팅창에서 메시지를 작성합니다.</td></tr>
-<tr><td>Level 1</td><td>규칙은 있지만 완성된 사례나 입출력 예시가 없습니다.</td><td>Enter로 줄을 바꾸고 전송 버튼으로만 보냅니다.</td></tr>
-<tr><td>Level 2</td><td>규칙과 함께 완성된 사례나 입출력 예시가 하나 이상 있습니다.</td><td>‘안녕’을 쓰고 Enter를 누르면 줄이 바뀌고 메시지는 전송되지 않습니다.</td></tr>
+<p>메신저를 처음 만들 때부터 단축키의 동작을 모두 정하기는 어렵습니다. 우선 입력창을 만들어 써 보고, 어떤 동작을 다음 구현에서도 유지할지 결정하면 됩니다.</p>
+<p>AI가 명세를 수정한 뒤에는 두 가지를 확인합니다. 파일을 올바르게 읽을 수 있는지, 그리고 실제 메신저가 약속한 대로 동작하는지입니다.</p>
+<table><thead><tr><th scope="col">확인할 내용</th><th scope="col">확인 방법</th><th scope="col">알 수 있는 것</th></tr></thead><tbody>
+<tr><td>명세 구조</td><td>kjlint로 YAML 검사</td><td>필수 필드가 있고 각 값이 올바른 위치에 있는지</td></tr>
+<tr><td>구현 동작</td><td>메시지를 입력하고 Enter 누르기</td><td>줄이 바뀌고 메시지는 전송되지 않는지</td></tr>
 </tbody></table>
-<p><strong>어느 단계에서든 구현할 수 있습니다.</strong> 명세의 구조가 유효하면 Level 0도 기본 검사를 통과합니다. 필요할 때만 <a href="kjlint.html">기능별 목표 단계</a>를 지정하세요.</p>
-<h3 id="verification">실제 동작은 버전마다 테스트합니다</h3>
-<p>줄바꿈을 규칙으로 정했다면 두 채팅창에 똑같이 ‘안녕’을 쓰고 Enter를 눌러 봅니다.</p>
+<p>규칙과 테스트가 몇 개인지는 확인할 범위를 파악하는 데 도움이 됩니다. 개수를 늘리려고 이미 분명한 문장을 반복해서 적을 필요는 없습니다.</p>
+<h3 id="verification">규칙을 실제로 지켰는지는 실행해 봐야 합니다</h3>
+<p>Enter로 줄을 바꾸기로 결정했다면 두 구현에 같은 검사를 해 볼 수 있습니다. 입력창에 ‘안녕’을 쓴 뒤 Enter를 한 번 눌러 봅니다. 아래 결과는 새 규칙을 적용하기 전의 두 화면을 비교한 것입니다.</p>
 <table><thead><tr><th scope="col">기대하는 동작</th><th scope="col">A · Enter로 전송</th><th scope="col">B · Enter로 줄바꿈</th></tr></thead><tbody>
 <tr><td>커서가 둘째 줄로 이동합니다.</td><td><b class="fail">FAIL</b> · 입력창이 비어 있음</td><td><b class="pass">PASS</b> · 둘째 줄</td></tr>
 <tr><td>메시지가 전송되지 않습니다.</td><td><b class="fail">FAIL</b> · 1건 전송</td><td><b class="pass">PASS</b> · 0건 전송</td></tr>
 </tbody></table>
-<p>구현을 맡기면 AI가 규칙을 어긴 부분을 고치고 다시 테스트합니다. 검증만 요청하면 코드와 명세를 그대로 둡니다. 실행하지 못한 테스트는 <code>NOT TESTED</code>로 표시하고 이유를 남깁니다.</p>
-<p>새 대화에서도 AI가 같은 명세를 읽으면, Enter를 눌렀을 때 어떤 동작을 지켜야 하는지 다시 설명할 필요가 없습니다.</p>
+<p>메인에 이 규칙을 적용했다면 줄바꿈과 전송 여부를 모두 확인합니다. 비교용으로 보관한 예전 구현은 그대로 둡니다. 명세가 같아도 구현에 따라 검사 결과가 달라질 수 있습니다.</p>
+<p>어떤 동작이 중요한지는 직접 써 보면서 달라질 수 있습니다. 다음에도 지킬 동작만 명세에 남기면, 지금 쓰는 앱에 만족하는 시점에 개발을 멈춰도 됩니다.</p>
 </div></section>
 </article>
 <!-- pager -->

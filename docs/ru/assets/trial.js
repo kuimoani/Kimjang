@@ -92,13 +92,13 @@ function choose(key){
   document.querySelectorAll('[data-rule]').forEach(b=>b.setAttribute('aria-pressed',String(key===b.dataset.rule)));
   const selected=decisions[key];
   el('decision-request').textContent=key==='A'
-    ? 'Сохраните завершенные задачи в том виде, в котором они находятся, чтобы можно было снова их найти. Размер текста я решу позже.'
+    ? 'В основном приложении оставляй выполненные задачи на месте. Размер шрифта не меняй.'
     : key==='B'
-      ? 'Переместите завершенные задачи под задачи, которые еще не выполнены. Таким образом я смогу сразу начать выполнение следующей задачи. Размер текста я решу позже.'
+      ? 'Перенеси из B в основное приложение только перемещение выполненных задач вниз. Размер шрифта не меняй.'
       : 'Я буду продолжать пробовать обе версии. Пока не добавляйте правила порядка расположения элементов.';
   const base=el('base').textContent.trimEnd();
-  el('stage').textContent=selected?'Добавлены правила и примеры.':'Не решено';
-  el('chosen').textContent=base+(selected?'\n    rules:\n      - '+selected.rule+'\n    examples:\n      - input:\n          items: ['+tasks.join(', ')+']\n          done: ['+tasks[0]+']\n        expected: ['+selected.expected.join(', ')+']':'');
+  el('stage').textContent=selected?'Добавлены правило и тест.':'Не решено';
+  el('chosen').textContent=selected?base.replace('  - Completed task order','  - name: Completed task order')+'\n    rules:\n      - '+selected.rule+'\n    tests:\n      - name: Complete the first task\n        input:\n          items: ['+tasks.join(', ')+']\n          done: ['+tasks[0]+']\n        expected: ['+selected.expected.join(', ')+']':base;
   el('reports').replaceChildren();
   for(const [label,fn] of Object.entries(versions)){
     const row=document.createElement('div'), status=document.createElement('b');

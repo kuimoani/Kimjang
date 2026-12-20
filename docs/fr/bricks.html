@@ -30,7 +30,7 @@
 <body>
 <a href="#article" class="skip">Aller au contenu</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choisir la langue"><option value="en" lang="en" data-page="../en/bricks.html">English</option><option value="ko" lang="ko" data-page="../ko/bricks.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/bricks.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/bricks.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/bricks.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/bricks.html">Español</option><option value="ru" lang="ru" data-page="../ru/bricks.html">Русский</option><option value="fr" lang="fr" data-page="../fr/bricks.html" selected>Français</option><option value="de" lang="de" data-page="../de/bricks.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choisir la langue"><option value="en" lang="en" data-page="../en/bricks.html">English</option><option value="ko" lang="ko" data-page="../ko/bricks.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/bricks.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/bricks.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/bricks.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/bricks.html">Español</option><option value="ru" lang="ru" data-page="../ru/bricks.html">Русский</option><option value="fr" lang="fr" data-page="../fr/bricks.html" selected>Français</option><option value="de" lang="de" data-page="../de/bricks.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -44,7 +44,7 @@
 <a href="concepts.html#context">IA et rôle de la spécification</a>
 <a href="concepts.html#iteration">Développement incrémental</a>
 <a href="concepts.html#markdown-and-yaml">Markdown et YAML</a>
-<a href="concepts.html#maturity">Maturité et vérification</a>
+<a href="concepts.html#checks">Vérifier la spécification et la réalisation</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Tous les exemples</a>
@@ -56,16 +56,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Versions dans outputs/</a>
-<a href="guides.html#compare">Comparer deux écrans créés par l’IA</a>
+<a href="outputs.html">Version principale et variantes</a>
+<a href="guides.html#compare">Comparer deux interfaces et retenir les changements</a>
 <a href="guides.html#existing">Sur un projet existant</a>
 <a href="guides.html#handoff">Reprendre dans un autre chat</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Structure de project.yml</a>
-<a href="spec.html#maturity">Maturité par fonctionnalité</a>
+<a href="spec.html#structure">Projet et fichiers de spécification</a>
+<a href="spec.html#requirements">Fonctionnalités, règles et tests</a>
 <a href="spec.html#yaml-fields">Champs YAML</a>
 <a href="spec.html#files">Répartir les fonctionnalités par fichier</a>
+<a href="spec.html#history">Consigner les changements</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -107,14 +108,15 @@
 <div class="court-controls"><button class="button" data-go>Jouer</button><button class="clear" data-reset aria-label="↺ Réinitialiser">↺</button></div>
 <p>Cassez plusieurs briques avant le retour de la balle.</p></div>
 </div>
-<div class="code"><div>project.yml · Spécification initiale</div><pre id="base">project: Brick Breaker
+<div class="code"><div>project.yml · Spécification initiale</div><pre id="base">kimjang: "0.5"
+project: Brick Breaker
 desc: Clear a wall of bricks by bouncing balls off a paddle.
 features:
   - name: Play
     rules:
       - Clear all the bricks to win.
       - Lose only when no balls remain and bricks are still standing.
-  - name: Combo</pre></div>
+  - Combo</pre></div>
 </section>
 <section><div class="tag">02　/　Selective Merge</div>
 <h2>Une question surgit au moment de la fusion</h2>
@@ -122,7 +124,7 @@ features:
 <div class="merge-preview">
 <strong>Merge Preview</strong>
 <div class="merge-source"><span>A　↗</span><span>B　● ●</span><span>C　×3</span><b>→　D</b></div>
-<p>Gardons les trois versions originales et créons D à part. C n’avait qu’une balle. Comment compter les points si deux balles cassent des briques à tour de rôle ?</p></div>
+<p>Créons une quatrième variante D en conservant A, B et C. C n’a qu’une balle. Le calcul des points quand deux balles cassent des briques à tour de rôle reste à décider.</p></div>
 <p>La balle 1 casse une brique, puis la balle 2 en casse une, puis la balle 1 en casse une autre. Aucune n’a touché la raquette entre-temps. Un combo partagé rapporte 60 points, des combos séparés en rapportent 40. Que préférez-vous ?</p>
 <div class="actions">
 <button class="capture" data-policy="shared" aria-pressed="true">Combo partagé</button>
@@ -138,7 +140,7 @@ features:
 </section>
 <section class="finish" id="result"><div class="tag">04　/　Version finale</div>
 <h2>Jouez à votre version combinée</h2>
-<p>Si vous changez le choix ci-dessus, seule la partie D redémarre. Après avoir joué, consignez la règle uniquement si les versions suivantes doivent aussi la respecter.</p>
+<p>Changer le mode de combo relance D. Jouez, puis choisissez de limiter l’essai à D ou de l’intégrer à la version principale. La spécification ci-dessous montre ce qui est repris.</p>
 <div class="brick-final"><div class="result-bar"><strong>Casse-briques · D</strong><span id="game-policy"></span></div>
 <div class="court" id="court-D">
 <div class="court-label"><strong>D</strong><span class="ball-count" title="Balles en jeu"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>Score <b data-score>0</b></span></div>
@@ -146,14 +148,14 @@ features:
 <div class="court-controls"><button class="button" data-go>Jouer</button><button class="clear" data-reset aria-label="↺ Réinitialiser">↺</button></div>
 </div>
 </div>
-<div class="actions"><button class="capture" id="keep" aria-pressed="false">Garder cette règle pour les prochaines versions</button>
+<div class="actions"><button class="capture" id="keep" aria-pressed="false">Intégrer la règle de D à la version principale</button>
 <button class="capture" id="local" aria-pressed="true">Essayer uniquement dans D</button></div>
-<div class="code"><div>project.yml</div><pre id="updated"></pre></div>
+<div class="code"><div>project.yml · Version principale</div><pre id="updated"></pre></div>
 <dl class="recap">
 <div><dt>Demande initiale</dt><dd>Crée trois versions du casse-briques pour navigateur. Dans A, fais varier l’angle de rebond selon le point d’impact sur la raquette. Dans B, donne-moi deux balles quand j’attrape un bonus. Dans C, accorde 10, 20, 30 points et ainsi de suite pour les briques cassées à la suite, jusqu’à ce que la balle touche la raquette.</dd></div>
 <div><dt>Résultat</dt><dd id="decision" aria-live="polite"></dd></div>
 </dl>
-<p class="takeaway">Vous pouvez retenir une partie de chaque version. Essayez le résultat avant de fixer les règles qui découlent de la fusion.</p>
+<p class="takeaway">D sert à tester la combinaison. Sur demande, l’IA intègre les fonctions et règles retenues à la version principale et les vérifie ensemble. Elle ne remplace pas tous les fichiers par ceux de D.</p>
 </section>
 </article>
 <!-- pager -->

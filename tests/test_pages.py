@@ -125,16 +125,16 @@ class PagesTests(unittest.TestCase):
         html = (site / "concepts.html").read_text(encoding="utf-8")
         chapters = dict(re.findall(
             r'<section class="unit" id="([^"]+)"[^>]*>(.*?)</section>', html, re.S))
-        self.assertEqual(list(chapters), ["context", "iteration", "markdown-and-yaml", "maturity"])
+        self.assertEqual(list(chapters), ["context", "iteration", "markdown-and-yaml", "checks"])
         for chapter, targets in {"context": ["source"], "iteration": ["workflow", "decisions"],
-                                 "maturity": ["verification"]}.items():
+                                 "checks": ["verification"]}.items():
             for target in targets:
                 self.assertIn(f'id="{target}"', chapters[chapter])
         self.assertIn('src="assets/requirements.svg"', chapters["context"])
         self.assertIn('src="assets/cycle.svg"', chapters["iteration"])
         self.assertIn('class="pair samples"', chapters["markdown-and-yaml"])
-        for label in ("Level 0", "Level 1", "Level 2", "NOT TESTED"):
-            self.assertIn(label, chapters["maturity"])
+        for label in ("kjlint", "PASS", "FAIL"):
+            self.assertIn(label, chapters["checks"])
 
     def test_local_references(self):
         site = Path(__file__).resolve().parents[1] / "docs"
@@ -209,7 +209,8 @@ class PagesTests(unittest.TestCase):
                 self.assertEqual(html.count('id="selective-merge"'), 1)
                 section = html.split('id="selective-merge"', 1)[1].split('</section>', 1)[0]
                 self.assertEqual(section.count('class="agent-prompt"'), 2)
-                self.assertIn("Merge Preview", section)
+                self.assertIn("Selective Merge", section)
+                self.assertIn('class="capture-reply"', section)
                 self.assertIn("project.yml", section)
 
     def test_reverse_capture_guide(self):
@@ -223,7 +224,10 @@ class PagesTests(unittest.TestCase):
                 preview = yaml.safe_load(section.split('<pre id="base">')[1].split('</pre>')[0])
                 feature, = preview["features"]
                 self.assertEqual(feature["name"], "Selection")
-                self.assertEqual(feature["examples"], [{"input": ["A","B","C","B"], "expected": ["A","C"]}])
+                check, = feature["tests"]
+                self.assertTrue(check["name"])
+                self.assertEqual(check["input"], ["A", "B", "C", "B"])
+                self.assertEqual(check["expected"], ["A", "C"])
                 self.assertIn('guides.html#reverse-capture', page.with_name("installation.html").read_text(encoding="utf-8"))
 
     def test_outputs_guide_is_reachable_from_concepts_and_introduction(self):
@@ -235,17 +239,20 @@ class PagesTests(unittest.TestCase):
         guide = (site / "outputs.html").read_text(encoding="utf-8")
         self.assertIn('href="outputs.html" aria-current="page"', guide)
         self.assertIn('<code>project.yml</code>', guide)
-        self.assertIn('<code>outputs/</code>', guide)
-        self.assertIn('href="concepts.html#workflow"', guide)
-        folders = set(re.findall(r'<li><code>([0-9]{3}-[a-z-]+/)</code>', guide))
-        self.assertGreaterEqual(len(folders), 5)
-        self.assertTrue(set(re.findall(r'outputs/([0-9]{3}-[a-z-]+/)', guide)) <= folders)
+        tree = guide.split("<b>outputs/</b>", 1)[1].split("</pre>", 1)[0]
+        self.assertIn("001-bar/", tree)
+        self.assertIn("002-ring/", tree)
+        self.assertEqual(tree.count("project.yml"), 2)
+        self.assertEqual(tree.count("app/index.html"), 2)
+        self.assertIn("outputs/003-large-bar/", guide)
+        self.assertIn('href="guides.html#checkpoint"', guide)
+        self.assertIn('href="spec.html#history"', guide)
 
     def test_notepad_quickstart(self):
         site = Path(__file__).resolve().parents[1] / "docs"
         guide = (site / "quickstart.html").read_text(encoding="utf-8")
         self.assertEqual(re.findall(r'<section id="([^"]+)"', guide), [
-            "requirements", "generate", "compare", "capture"])
+            "requirements", "generate", "design", "compare", "capture", "continue"])
         self.assertEqual(guide.count("<section"), guide.count("</section>"))
         intro, *steps = guide.split('<div class="sketch-step">')
         self.assertEqual(len(steps), 3)
@@ -253,7 +260,7 @@ class PagesTests(unittest.TestCase):
             image = f"assets/notepad/{sketch}.webp"
             self.assertRegex(area, rf'<img [^>]*src="{re.escape(image)}"[^>]*alt="[^"]+"')
             self.assertTrue((site / image).is_file())
-        self.assertEqual(guide.count("<textarea"), 4)
+        self.assertEqual(guide.count("<textarea"), 6)
         self.assertEqual(re.findall(r'data-design="(\w+)"', guide), ["Paper", "Night"] * 2)
         self.assertIn('id="verify"', guide)
         self.assertEqual(re.findall(r'data-policy="([^"]+)"', guide), ["manual", "auto", "open"])
@@ -279,28 +286,29 @@ class PagesTests(unittest.TestCase):
             if page.stem not in {"sky", "examples"} and "Flappy Cat" in body:
                 self.assertIn('href="sky.html#first-spec"', body)
             if page.stem == "concepts":
-                self.assertNotIn("kjlint", body.split('id="maturity"')[0])
-                self.assertIn("kjlint", body.split('id="maturity"')[1].split("</section>")[0])
+                self.assertNotIn("kjlint", body.split('id="checks"')[0])
+                self.assertIn("kjlint", body.split('id="checks"')[1].split("</section>")[0])
 
     def test_specification_examples_within_one_page(self):
         site = Path(__file__).resolve().parents[1] / "docs/ko"
         html = (site / "spec.html").read_text(encoding="utf-8")
         complete = yaml.safe_load(re.search(r'<pre id="full">(.*?)</pre>', html, re.S)[1])
         counter, reset, alert = complete["features"]
-        self.assertTrue(counter["rules"] and counter["cases"])
-        self.assertTrue(reset["rules"])
-        self.assertNotIn("cases", reset)
-        self.assertNotIn("rules", alert)
-        fragments = [yaml.safe_load(block) for block in re.findall(r"<pre>(.*?)</pre>", html, re.S)]
-        example = next(block["examples"][0] for block in fragments if "examples" in block)
-        case = counter["cases"][0]
-        self.assertIn(example["input"], case["when"])
-        self.assertIn(str(example["expected"]) + "자", case["then"])
+        self.assertIsInstance(reset, str)
+        self.assertIsInstance(alert, str)
+        example, = counter["rules"][0]["tests"]
         self.assertEqual(len(example["input"]), example["expected"])
         self.assertNotEqual(len(example["input"].replace(" ", "")), example["expected"])
-        # Splitting out the feature must preserve the complete rule and scenario.
-        child = next(block for block in fragments if "cases" in block and "rules" in block)
-        self.assertEqual({"name": counter["name"], **child}, counter)
+        fragments = [yaml.safe_load(block) for block in re.findall(r"<pre>(.*?)</pre>", html, re.S)
+                     if block.startswith(("kimjang:", "name:"))]
+        child = next(block for block in fragments if "name" in block)
+        self.assertEqual(child, counter)
+        clear = next(block["features"][0] for block in fragments
+                     if block.get("features") and isinstance(block["features"][0], dict)
+                     and block["features"][0]["name"] == reset)
+        self.assertEqual(len(clear["rules"][0]["rules"]), 2)
+        self.assertIn(example["input"], clear["tests"][0]["input"])
+        self.assertIn("0", clear["tests"][0]["expected"])
 
     def test_external_references_open_in_new_tabs(self):
         site = Path(__file__).resolve().parents[1] / "docs"

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Exemples interactifs · Kimjang</title>
-<meta name="description" content="Essayez des applications et des jeux pour apprendre à définir vos exigences et à reprendre une ancienne version avec Kimjang.">
+<meta name="description" content="Six exemples pour apprendre à améliorer une application, à rédiger une spécification à partir du code existant et à combiner des variantes.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">Aller au contenu</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choisir la langue"><option value="en" lang="en" data-page="../en/examples.html">English</option><option value="ko" lang="ko" data-page="../ko/examples.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/examples.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/examples.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/examples.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/examples.html">Español</option><option value="ru" lang="ru" data-page="../ru/examples.html">Русский</option><option value="fr" lang="fr" data-page="../fr/examples.html" selected>Français</option><option value="de" lang="de" data-page="../de/examples.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choisir la langue"><option value="en" lang="en" data-page="../en/examples.html">English</option><option value="ko" lang="ko" data-page="../ko/examples.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/examples.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/examples.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/examples.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/examples.html">Español</option><option value="ru" lang="ru" data-page="../ru/examples.html">Русский</option><option value="fr" lang="fr" data-page="../fr/examples.html" selected>Français</option><option value="de" lang="de" data-page="../de/examples.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="concepts.html#context">IA et rôle de la spécification</a>
 <a href="concepts.html#iteration">Développement incrémental</a>
 <a href="concepts.html#markdown-and-yaml">Markdown et YAML</a>
-<a href="concepts.html#maturity">Maturité et vérification</a>
+<a href="concepts.html#checks">Vérifier la spécification et la réalisation</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html" aria-current="page">Tous les exemples</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Versions dans outputs/</a>
-<a href="guides.html#compare">Comparer deux écrans créés par l’IA</a>
+<a href="outputs.html">Version principale et variantes</a>
+<a href="guides.html#compare">Comparer deux interfaces et retenir les changements</a>
 <a href="guides.html#existing">Sur un projet existant</a>
 <a href="guides.html#handoff">Reprendre dans un autre chat</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Structure de project.yml</a>
-<a href="spec.html#maturity">Maturité par fonctionnalité</a>
+<a href="spec.html#structure">Projet et fichiers de spécification</a>
+<a href="spec.html#requirements">Fonctionnalités, règles et tests</a>
 <a href="spec.html#yaml-fields">Champs YAML</a>
 <a href="spec.html#files">Répartir les fonctionnalités par fichier</a>
+<a href="spec.html#history">Consigner les changements</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -76,23 +77,23 @@
 <div id="article" class="doc-body">
 <div class="examples-hub">
 <div class="intro overview"><div><h1>Apprendre Kimjang par l’exemple</h1>
-<p>Commencez par décrire la fonctionnalité que vous souhaitez. Une fois la première version en main, vous verrez mieux ce que vous voulez changer ou conserver. Chacun de ces six projets aborde une question qui se pose au fil du développement.</p>
-<p class="note">Si vous débutez, commencez par le projet 01. Sinon, choisissez le problème qui vous occupe. Les numéros suggèrent un ordre d’apprentissage. Le Level indique la maturité de la spécification de chaque fonctionnalité.</p></div><img src="../assets/iteration.png" width="360" height="240" alt="Créez deux versions à partir d’une seule spécification. Améliorez celle que vous préférez et enregistrez le comportement que vous souhaitez obtenir."></div>
+<p>Vous savez quelle fonction créer mais hésitez sur le comportement le plus pratique ? Commencez par une petite application. Chacun des six exemples aborde un problème de développement. Essayez la démo et comparez les demandes adressées à l’IA avec les résultats.</p>
+<p class="note">Commencez par Tâches du jour. Pour adopter Kimjang dans une application existante, passez directement au quatrième exemple, Flappy Cat.</p></div><img src="../assets/iteration.png" width="360" height="240" alt="Essai et comparaison de plusieurs réalisations d’une même idée"></div>
 <table class="course-map">
 <thead><tr><th>Projet</th><th>Question de développement</th><th>Ce que vous allez pratiquer</th></tr></thead>
 <tbody>
 <tr><th scope="row"><a href="tasks.html"><small>01</small>Tâches du jour</a></th><td>Et si je devais essayer avant de choisir ?</td><td>Generate · Capture</td></tr>
-<tr><th scope="row"><a href="pomodoro.html"><small>02</small>Pomodoro Timer</a></th><td>Comment reprendre une ancienne version dans une nouvelle conversation ?</td><td>styles · Evolve · Spec Diff</td></tr>
+<tr><th scope="row"><a href="pomodoro.html"><small>02</small>Pomodoro Timer</a></th><td>Comment demander de modifier un seul minuteur ?</td><td>styles · Evolve · Spec Diff</td></tr>
 <tr><th scope="row"><a href="pixel.html"><small>03</small>Dessin en pixels</a></th><td>Pourquoi la commande Annuler échoue-t-elle alors que la spécification passe le contrôle ?</td><td>Case · Test</td></tr>
 <tr><th scope="row"><a href="sky.html"><small>04</small>Flappy Cat</a></th><td>Comment garder les mêmes sensations de jeu dans la prochaine version ?</td><td>Reverse Capture</td></tr>
 <tr><th scope="row"><a href="bricks.html"><small>05</small>Casse-briques</a></th><td>Puis-je retenir une fonctionnalité de chacune des trois versions ?</td><td>Selective Merge</td></tr>
 <tr><th scope="row"><a href="grove.html"><small>06</small>Sprout Guard</a></th><td>Quelles règles faut-il modifier pour que les gemmes rapportent des points ?</td><td>Specification Refactoring</td></tr>
-</tbody></table>
+</tbody></table><p class="note">Le YAML de cet exemple reprend l’anglais du fichier public. Par défaut, la spécification d’un nouveau projet suit la langue de la conversation.</p>
 <div class="pair discover course">
 <a class="card" href="tasks.html"><div class="art list-art"><img src="../assets/choices.svg" alt="Deux listes avec des éléments cochés, situés à des positions différentes."></div><div class="copy"><div class="tag">01　Débutant</div><h2>Tâches du jour</h2><p>Faut-il définir toutes les exigences dès le départ ?</p><span class="link">Choisir l’ordre des tâches →</span></div></a>
 <a class="card pomo-card" href="pomodoro.html">
 <div class="art" aria-hidden="true"><span>25:00</span>→<span>50:00</span></div>
-<div class="copy"><div class="tag">02　Bases</div><h2>Pomodoro Timer</h2><p>Comment améliorer une version sans toucher aux autres ?</p><span class="link">Comparer les minuteurs →</span></div></a>
+<div class="copy"><div class="tag">02　Bases</div><h2>Pomodoro Timer</h2><p>Je veux allonger la période de concentration principale et garder un minuteur de 25 minutes pour les tâches courtes.</p><span class="link">Comparer les minuteurs →</span></div></a>
 <a class="card" href="pixel.html"><div class="art pixel-art"><img src="../assets/pixel.svg" alt="Une fraise en pixels et un crayon sur une grille."></div><div class="copy"><div class="tag">03　Intermédiaire</div><h2>Dessin en pixels</h2><p>Comment vérifier que l’IA a bien réalisé ce que j’attendais ?</p><span class="link">Dessiner en pixels →</span></div></a>
 <a class="card" href="sky.html"><div class="art"><img src="../assets/flappy-cat.png" alt="Un chat avec des ailes"></div><div class="copy"><div class="tag">04　Mise en pratique</div><h2>Flappy Cat</h2><p>Peut-on adopter Kimjang pour un projet existant ?</p><span class="link">Partir du jeu pour rédiger la spécification →</span></div></a>
 <a class="card" href="bricks.html"><div class="art bricks-art"><img src="../assets/bricks.svg" alt=""></div><div class="copy"><div class="tag">05　Avancé</div><h2>Casse-briques</h2><p>Comment réunir dans une seule version mes fonctionnalités préférées de chaque variante ?</p><span class="link">Réunir trois versions →</span></div></a>

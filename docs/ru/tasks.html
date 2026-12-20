@@ -30,7 +30,7 @@
 <body>
 <a href="#article" class="skip">Перейти к содержанию</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/tasks.html">English</option><option value="ko" lang="ko" data-page="../ko/tasks.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/tasks.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/tasks.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/tasks.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/tasks.html">Español</option><option value="ru" lang="ru" data-page="../ru/tasks.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/tasks.html">Français</option><option value="de" lang="de" data-page="../de/tasks.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/tasks.html">English</option><option value="ko" lang="ko" data-page="../ko/tasks.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/tasks.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/tasks.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/tasks.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/tasks.html">Español</option><option value="ru" lang="ru" data-page="../ru/tasks.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/tasks.html">Français</option><option value="de" lang="de" data-page="../de/tasks.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -44,7 +44,7 @@
 <a href="concepts.html#context">ИИ и роль спецификации</a>
 <a href="concepts.html#iteration">Разработка и обратная связь</a>
 <a href="concepts.html#markdown-and-yaml">Markdown и YAML</a>
-<a href="concepts.html#maturity">Зрелость и проверка</a>
+<a href="concepts.html#checks">Проверка спецификации и приложения</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Все примеры</a>
@@ -56,16 +56,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Версии в outputs/</a>
-<a href="guides.html#compare">Сравнение двух экранов, созданных ИИ</a>
+<a href="outputs.html">Основное приложение и варианты</a>
+<a href="guides.html#compare">Сравнение и выбор дизайна</a>
 <a href="guides.html#existing">В существующем проекте</a>
 <a href="guides.html#handoff">Продолжить в новом чате</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Структура project.yml</a>
-<a href="spec.html#maturity">Зрелость по функциям</a>
+<a href="spec.html#structure">Проект и спецификация</a>
+<a href="spec.html#requirements">Функции, правила и тесты</a>
 <a href="spec.html#yaml-fields">Поля YAML</a>
 <a href="spec.html#files">Разделение по файлам</a>
+<a href="spec.html#history">Ведение истории изменений</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -90,12 +91,12 @@
 <section id="experiment">
 <div class="tag">01　/　Generate · Первая версия</div>
 <h2>Нужно ли выбирать порядок задач, чтобы отмечать их выполненными?</h2>
-<p>Создадим веб-приложение со списком задач на сегодня и отметками о выполнении. Создание версии по текущим требованиям — этап <strong>Generate</strong>.</p>
+<p>Создадим веб-приложение, где можно добавлять задачи и отмечать их выполнение. Этап, на котором ИИ создаёт первую рабочую версию, называется <b>Generate</b>.</p>
 <div class="agent-prompt">
 <blockquote>Создай веб-приложение со списком дел и отметками выполнения. Порядок задач — «Ответить на письмо», «Проверить код», «Подготовить встречу».</blockquote>
 </div>
-<p>Мы пока не решили, куда поместить выполненные задачи. Если агент спросит о порядке, запросите две версии списка. Отметьте одну и ту же задачу в обеих и проследите, как меняется порядок.</p>
-<div class="agent-prompt"><blockquote>Создать две версии с одинаковыми задачами. В версии А задачи, которые уже выполнены, остаются на своих местах. В версии B эти задачи перемещаются под задачи, которые еще не выполнены.</blockquote></div>
+<p>Если выполненная задача останется на месте, её легко найти. Если она переместится вниз, станет лучше видна следующая. Опробуем оба варианта отдельно от основного приложения.</p>
+<div class="agent-prompt"><blockquote>Оставь основное приложение как есть и создай два списка для сравнения. В A оставляй отмеченные задачи на месте, в B перемещай их под невыполненные. Дай мне отметить одну и ту же задачу в обоих списках.</blockquote></div>
 <div class="lab" id="trial">
 <div class="labhead"><b>Запустить с одинаковыми данными</b><button id="reset" class="clear" type="button">↺ Сбросить</button></div>
 <p>Отметьте «Ответить на письмо». Задача будет выполнена в обоих списках.</p>
@@ -109,26 +110,27 @@
 </div>
 <p>Сравните первые строки списков. Щёлкните в том же месте ещё раз. В A снимется отметка с «Ответить на письмо», а в B будет отмечена задача «Проверить код».</p>
 
-<p>В первом описании <code>desc</code> указывает цель выполнения задач. Функция <code>Completed task order</code> имеет только название, так как мы еще не решили, где должны располагаться завершенные задачи.</p>
-<div class="code"><div>project.yml · Первоначальные спецификации<button data-copy>Копировать</button></div><pre id="base">project: Today
+<p>В первой спецификации указано, что задачи можно отмечать, а для сортировки записано только название функции. Когда определите порядок, перенесите <code>Completed task order</code> в поле <code>name</code> и добавьте правило ниже.</p>
+<div class="code"><div>project.yml · Первоначальные спецификации<button data-copy>Копировать</button></div><pre id="base">kimjang: "0.5"
+project: Today
 desc: Check off completed tasks in a browser.
 features:
-  - name: Completed task order</pre></div></section>
+  - Completed task order</pre></div></section>
 <section id="evolve">
 <div class="tag">02　/　Evolve · Улучшение версии</div>
 <h2>Если увеличить шрифт в B, означает ли это, что мы выбрали и порядок задач в B?</h2>
-<p>В B удобно отмечать задачи подряд. Проверим, станет ли удобнее с крупным шрифтом. Сохраним B и запросим ещё одну версию.</p>
+<p>Попробуем увеличить шрифт в B, где выполненные задачи перемещаются вниз. Обычно достаточно изменить B. Сейчас мы попросим копию, чтобы сравнить размеры шрифта.</p>
 <div class="agent-prompt">
 <blockquote>Создай B.1 на основе B. Увеличь только шрифт. Оставь A и B без изменений.</blockquote>
 </div>
-<p>Доработка выбранной версии — этап <strong>Evolve</strong>. В обеих версиях ниже отметьте те же задачи, что и раньше.</p>
+<p>Доработка существующей реализации называется <b>Evolve</b>. Мы попросили сохранить B, поэтому вариант B.1 с крупным шрифтом появится в отдельной папке. Убедитесь, что порядок задач одинаков.</p>
 <div class="lab pair"><div class="todo"><h4>B <span>Исходный размер шрифта</span></h4><div id="todo-original"></div></div><div class="todo"><h4>B.1 <span>Крупный шрифт</span></h4><div id="todo-larger"></div></div></div>
-<p>B.1 по-прежнему перемещает выполненные задачи вниз. Просьба увеличить шрифт не делает этот порядок обязательным для всех версий.</p></section>
-<section id="capture"><div class="tag">03　/　Capture · Обновление спецификации</div><h2>Выберите, какие элементы будут сохранены в будущих версиях.</h2><p>Запись правил и примеров в <code>project.yml</code> называется <strong>Capture</strong>. Можно выбрать шрифт B.1 и порядок A.</p>
+<p>В B.1 выполненные задачи тоже перемещаются вниз. В копии B мы изменили только шрифт. В основном приложении и порядок, и шрифт пока прежние.</p></section>
+<section id="capture"><div class="tag">03　/　Capture · Обновление спецификации</div><h2>Выберите порядок задач в основном приложении</h2><p>На этапе <b>Capture</b> вы записываете требования, выявленные при сравнении A и B. Сейчас выберем только порядок задач. Размер шрифта в основном приложении останется прежним.</p>
 <div class="lab" id="decision">
 <div class="labhead"><b>Правила поведения, которые необходимо соблюдать:</b></div>
 <div class="actions"><button class="capture" data-rule="A">A · На месте</button><button class="capture" data-rule="B" aria-pressed="true">B · В конец</button><button class="clear" data-rule="">Решить позже</button></div>
-<p>Выберите порядок. Ниже обновятся промпт, спецификация и тесты. Выбор действует только на этой странице.</p>
+<p>Выберите порядок ниже. Запрос и основная спецификация изменятся. Оба варианта проверяются по новому правилу на одинаковых данных.</p>
 <div class="agent-prompt"><blockquote id="decision-request"></blockquote></div>
 <div class="code"><div>project.yml <span id="stage"></span><button data-copy>Копировать</button></div><pre id="chosen"></pre></div>
 <h4>Повторно протестируйте обе версии с теми же входными данными.</h4>
@@ -136,14 +138,14 @@ features:
 <div id="reports" aria-live="polite"></div>
 <p id="verdict"></p>
 </div>
-<p>Переключайтесь между «На месте» и «В конец». Код останется прежним, но проверку пройдёт другая версия. Выберите «Решить позже», чтобы сравнить результаты без оценки порядка.</p>
+<p>При смене правила проверку пройдёт другой вариант, хотя код остался прежним. Если отложить решение, можно сравнить экраны без оценки сортировки.</p>
 </section>
 
 <section class="finish" id="result">
 <div class="tag">04　/　Готовая версия</div>
 <h2>Запишите дела на сегодня</h2>
-<p>Выберите правило сортировки и попросите создать по нему новую версию. Отметьте первую задачу в списке ниже и проверьте, сохранился ли выбранный порядок.</p>
-<div class="agent-prompt"><blockquote>Сделай новую версию по согласованным правилам. Добавь возможность создавать и удалять задачи.</blockquote></div>
+<p>Добавим в основное приложение создание и удаление задач. Если выбрали порядок, проверьте его и на новых задачах.</p>
+<div class="agent-prompt"><blockquote>Дай мне добавлять и удалять задачи. Сохрани согласованный порядок и проверь его после завершения первой задачи.</blockquote></div>
 <div class="result-app task-sheet">
 <div class="result-bar"><strong>Задачи на сегодня</strong><output id="task-count"></output></div>
 <div class="task-progress"><div></div></div>
@@ -153,7 +155,7 @@ features:
 
 <dl class="recap">
 <div><dt>Первый запрос</dt><dd>Создай веб-приложение со списком дел и отметками выполнения. Порядок задач — «Ответить на письмо», «Проверить код», «Подготовить встречу».</dd></div>
-<div><dt>Результат</dt><dd><span id="task-now" data-a="Выполненная задача остаётся на месте. Повторный щелчок там же снимает отметку. Порядок закреплён в спецификации для следующих версий." data-b="Выполненные задачи перемещаются вниз, а следующая оказывается наверху. Порядок закреплён в спецификации для следующих версий." data-later="Выбор пока открыт. Можно продолжить с этой настройкой. В спецификации остались только общие требования."></span></dd></div>
+<div><dt>Результат</dt><dd><span id="task-now" data-a="Выполненная задача остаётся на месте. Повторный щелчок там же снимает отметку. Порядок закреплён в спецификации для следующих версий." data-b="Выполненные задачи перемещаются вниз, а следующая оказывается наверху. Порядок закреплён в спецификации для следующих версий." data-later="Решение отложено. Вы можете ещё попробовать эти настройки. В основной спецификации их пока нет."></span></dd></div>
 </dl>
 <p class="takeaway">Если список вас устраивает, на этом можно закончить. Вернитесь к проекту, когда понадобятся сроки. ИИ найдёт принятые решения в спецификации.</p>
 </section>

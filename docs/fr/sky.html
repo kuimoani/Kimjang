@@ -30,7 +30,7 @@
 <body>
 <a href="#article" class="skip">Aller au contenu</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choisir la langue"><option value="en" lang="en" data-page="../en/sky.html">English</option><option value="ko" lang="ko" data-page="../ko/sky.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/sky.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/sky.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/sky.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/sky.html">Español</option><option value="ru" lang="ru" data-page="../ru/sky.html">Русский</option><option value="fr" lang="fr" data-page="../fr/sky.html" selected>Français</option><option value="de" lang="de" data-page="../de/sky.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choisir la langue"><option value="en" lang="en" data-page="../en/sky.html">English</option><option value="ko" lang="ko" data-page="../ko/sky.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/sky.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/sky.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/sky.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/sky.html">Español</option><option value="ru" lang="ru" data-page="../ru/sky.html">Русский</option><option value="fr" lang="fr" data-page="../fr/sky.html" selected>Français</option><option value="de" lang="de" data-page="../de/sky.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -44,7 +44,7 @@
 <a href="concepts.html#context">IA et rôle de la spécification</a>
 <a href="concepts.html#iteration">Développement incrémental</a>
 <a href="concepts.html#markdown-and-yaml">Markdown et YAML</a>
-<a href="concepts.html#maturity">Maturité et vérification</a>
+<a href="concepts.html#checks">Vérifier la spécification et la réalisation</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Tous les exemples</a>
@@ -56,16 +56,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Versions dans outputs/</a>
-<a href="guides.html#compare">Comparer deux écrans créés par l’IA</a>
+<a href="outputs.html">Version principale et variantes</a>
+<a href="guides.html#compare">Comparer deux interfaces et retenir les changements</a>
 <a href="guides.html#existing">Sur un projet existant</a>
 <a href="guides.html#handoff">Reprendre dans un autre chat</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Structure de project.yml</a>
-<a href="spec.html#maturity">Maturité par fonctionnalité</a>
+<a href="spec.html#structure">Projet et fichiers de spécification</a>
+<a href="spec.html#requirements">Fonctionnalités, règles et tests</a>
 <a href="spec.html#yaml-fields">Champs YAML</a>
 <a href="spec.html#files">Répartir les fonctionnalités par fichier</a>
+<a href="spec.html#history">Consigner les changements</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -90,14 +91,15 @@
 <section data-index="0"><div class="tag">01　/　Reverse Capture</div>
 <h2>Rédigeons une première spécification à partir du code existant</h2><p>Demandez à l’IA de décrire d’abord le but du jeu et ses principales fonctionnalités. Inutile de retrouver vos anciennes conversations pour tout lui réexpliquer.</p>
 <div class="agent-prompt"><blockquote>Je veux utiliser Kimjang pour ce jeu. Lis le code existant et crée un fichier project.yml à la racine du projet. Pour commencer, inscris-y seulement le but du jeu et ses principales fonctionnalités. Décris-moi à part ce que tu as observé sur le score, le redémarrage et le vol. Ne touche pas au code du jeu.</blockquote></div>
-<div class="code"><div>project.yml · Draft</div><pre data-yaml id="sky-draft">project: Flappy Cat
+<div class="code"><div>project.yml · Draft</div><pre data-yaml id="sky-draft">kimjang: "0.5"
+project: Flappy Cat
 desc: >
   A single-player game for short sessions in a desktop
   browser. Guide a flying cat through gaps and pass
   as many gates as possible before crashing.
 features:
-  - name: Score
-  - name: Lift</pre></div>
+  - Score
+  - Lift</pre></div>
 <p>Le premier fichier <code>project.yml</code> mentionne le score et le vol. Reste à choisir les comportements à conserver dans la prochaine version.</p></section>
 
 <section data-index="1"><div class="tag">02　/　Capture Review</div>
@@ -111,7 +113,8 @@ features:
 <tr><td>Le décor est un ciel bleu.</td><td>Laisser chaque version choisir son décor.</td></tr>
 </tbody></table>
 <div class="agent-prompt"><blockquote>Ajoute dans project.yml qu’on peut jouer sans installation ni connexion. Inscris aussi les règles de score, de collision et de redémarrage. Donne l’exemple de trois passages qui rapportent trois points. Pour l’instant, laisse de côté la vitesse de montée et la couleur du ciel.</blockquote></div>
-<div class="code" id="first-spec"><div>project.yml · Spécification initiale<button data-copy>Copier</button></div><pre id="base">project: Flappy Cat
+<div class="code" id="first-spec"><div>project.yml · Spécification initiale<button data-copy>Copier</button></div><pre id="base">kimjang: "0.5"
+project: Flappy Cat
 desc: &gt;
   A single-player game for short sessions in a desktop
   browser. Guide a flying cat through gaps and pass
@@ -124,18 +127,19 @@ features:
     rules:
       - Award one point for each gate cleared.
       - Reset the score to zero on retry.
-    examples:
-      - input: {gates: 3}
+    tests:
+      - name: Score three gates
+        input: {gates: 3}
         expected: 3
   - name: Lift
     desc: Click the game or press Space to lift the cat.</pre></div>
 <p>Jouez maintenant à la version d’origine pour vérifier qu’elle correspond à la spécification. Cliquez sur le jeu ou appuyez sur la barre d’espace pour faire monter le chat.</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Cliquez ou appuyez sur la barre d’espace pour voler."></canvas><div class="controls between"><button data-part="start" class="button">Jouer</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>Ce que nous avons appris</b><br>Après trois passages, le score est de 3 points. Une nouvelle partie après une collision commence à 0. Les nouvelles versions doivent donner les mêmes résultats.</div></div>
-<p>L’IA peut désormais s’appuyer sur <code>project.yml</code> pour créer de nouvelles versions. Nous pouvons faire varier la vitesse de montée, encore à définir, tout en gardant les mêmes règles de score.</p></section>
+<p>Le jeu existant est désormais la version principale. Laissez son code à sa place. Conservons les règles de score et de redémarrage et comparons des variantes pour le vol.</p></section>
 <section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>Comparez les commandes d’origine à une autre variante</h2><p>Si le chat monte plus haut en un clic, on clique moins souvent, mais les passages bas deviennent plus difficiles à négocier. Comparons deux vitesses sur le parcours d’origine.</p><div class="agent-prompt">
 <blockquote>À partir de project.yml, crée deux versions dans outputs/ sans modifier le jeu d’origine. Sur le même parcours, fais varier uniquement la vitesse de montée juste après le clic. Fixe-la à 165 unités par seconde dans A et conserve les 224 d’origine dans B. Vérifie les règles de score et de redémarrage dans les deux versions.</blockquote>
 </div>
 
-<p>Les deux jeux utilisent une hauteur de 380 unités. Combien de tapotements est-il nécessaire pour franchir un espace de hauteur élevée ? Quelle version est plus facile à manœuvrer lorsqu’elle se trouve dans un espace de basse hauteur ? L’exécution d’un jeu entraîne une pause dans l’exécution de l’autre jeu.</p><div class="studio pair"><div class="build surface" data-variant="0"><h4>A · 165 unités/s</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Cliquez ou appuyez sur la barre d’espace pour voler."></canvas><div class="controls between"><button data-part="start" class="button">Jouer</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="build surface" data-variant="1"><h4>B · 224 unités/s</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Cliquez ou appuyez sur la barre d’espace pour voler."></canvas><div class="controls between"><button data-part="start" class="button">Jouer</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div></div><div class="review"><b>Ce que nous avons appris</b><br>Dans les deux versions, même une chute rapide se reverse instantanément. Un seul nombre suffit-t-il pour reproduire cette situation ?</div></section><section data-index="3"><div class="tag">04　/　Capture · Mettre à jour la spécification</div><h2>Enregistrez la vitesse immédiatement après un touche.</h2>
+<p>Les deux jeux utilisent une hauteur de 380 unités. Combien de tapotements est-il nécessaire pour franchir un espace de hauteur élevée ? Quelle version est plus facile à manœuvrer lorsqu’elle se trouve dans un espace de basse hauteur ? L’exécution d’un jeu entraîne une pause dans l’exécution de l’autre jeu.</p><div class="studio pair"><div class="build surface" data-variant="0"><h4>A · 165 unités/s</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Cliquez ou appuyez sur la barre d’espace pour voler."></canvas><div class="controls between"><button data-part="start" class="button">Jouer</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="build surface" data-variant="1"><h4>B · 224 unités/s</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Cliquez ou appuyez sur la barre d’espace pour voler."></canvas><div class="controls between"><button data-part="start" class="button">Jouer</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div></div><div class="review"><b>Ce que nous avons appris</b><br>Dans les deux versions, même une chute rapide se reverse instantanément. Un seul nombre suffit-t-il pour reproduire cette situation ?</div></section><section data-index="3"><div class="tag">04　/　Capture · Mettre à jour la spécification</div><h2>Choisissons les commandes à intégrer à la version principale</h2>
 <p>À l’arrêt, <strong>fixer</strong> la vitesse à 224 ou <strong>ajouter</strong> 224 donne le même résultat. Cliquez en mouvement pour voir la différence.</p>
 <p>Dans B, cliquez quand le chat descend à 100 unités par seconde. Ajouter 224 donne <code>−100 + 224 = 124</code>. Fixer la vitesse à 224 fait remonter le chat à 224 unités par seconde, quelle que soit sa vitesse de chute.</p>
 <div class="actions"><button class="capture" data-choice="0">A · 165 unités/s</button><button class="capture" data-choice="1">B · 224 unités/s</button><button class="clear" data-choice="-1">Décider plus tard</button></div>
@@ -161,19 +165,19 @@ features:
 <circle data-part="setMarker" r="6" fill="#157050" stroke="#fff" stroke-width="1.5"/>
 <circle data-part="addMarker" r="4.5" fill="#fff9f3" stroke="#bd4d22" stroke-width="2.5"/>
 </svg></figure></div>
-<p>Consignez les vitesses avant et après un clic pour retrouver les mêmes sensations dans la prochaine version. Si l’agent se met à additionner les vitesses, le test en chute le révélera. En reportant votre choix, vous n’ajoutez ni règle ni scénario de montée.</p>
+<p>En pleine chute, fixer la vitesse ou l’augmenter au clic donne des résultats différents. Si vous choisissez une vitesse, nous enregistrons ce test. Sinon, aucune règle ni aucun test de montée ne s’ajoute.</p>
 <div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>Copier</button></div><pre id="updated"></pre></div></section>
 <section class="finish" id="result">
 <div class="tag">05　/　Version finale</div>
 <h2>Changeons le décor en respectant la spécification</h2>
-<div class="agent-prompt"><blockquote>Garde l’original et crée une version avec un coucher de soleil en arrière-plan. Vérifie de nouveau le score, le redémarrage et les règles de vol que j’ai retenues dans la spécification.</blockquote></div>
+<div class="agent-prompt"><blockquote>Préserve la version principale et crée une variante avec un coucher de soleil. Vérifie le score, le redémarrage et la vitesse de vol si elle est définie.</blockquote></div>
 <div class="result-app cat-console" id="final-flight">
 <div class="result-bar"><strong>Flappy Cat</strong><output class="result-setting" id="result-setting" data-a="A · 165 unités/s" data-b="B · 224 unités/s" data-trial="À l’essai"></output></div>
 <canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Cliquez ou appuyez sur la barre d’espace pour voler."></canvas><div class="controls between"><button data-part="start" class="button">Jouer</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div>
 
 <dl class="recap">
 <div><dt>Demande initiale</dt><dd>Je veux utiliser Kimjang pour ce jeu. Lis le code existant et crée un fichier project.yml à la racine du projet. Pour commencer, inscris-y seulement le but du jeu et ses principales fonctionnalités. Décris-moi à part ce que tu as observé sur le score, le redémarrage et le vol. Ne touche pas au code du jeu.</dd></div>
-<div><dt>Résultat</dt><dd><span id="flight-now" data-done="La hauteur des passages varie. Quelle que soit la vitesse de chute, un clic fait remonter le chat à {speed} unités par seconde." data-later="Le choix reste ouvert. Vous pouvez continuer à essayer ce réglage. Seules les exigences communes figurent dans la spécification."></span></dd></div>
+<div><dt>Résultat</dt><dd><span id="flight-now" data-done="La hauteur des passages varie. Quelle que soit la vitesse de chute, un clic fait remonter le chat à {speed} unités par seconde." data-later="La décision reste en suspens. Vous pouvez encore essayer ce réglage. Il ne figure pas dans la spécification principale."></span></dd></div>
 </dl>
 <p class="takeaway">Nous avons consigné dans <code>project.yml</code> les comportements à conserver du jeu d’origine. Vous pouvez maintenant poursuivre le développement dans une nouvelle conversation à partir de ce fichier. Le coucher de soleil reste propre à cette version.</p>
 </section>

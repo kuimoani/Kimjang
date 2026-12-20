@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 488" role="img" aria-labelledby="title desc" lang="ja">
-<title id="title">一つの仕様から複数の実装へ、そして仕様へ</title>
-<desc id="desc">エージェントは、いくつかのバージョンを作成します。それらをテストし、どのバージョンを保持するかを記録します。学習を続ける間、このプロセスを繰り返します。</desc>
+<title id="title">要件を見つけ、実装を磨く流れ</title>
+<desc id="desc">仕様に沿ってアプリを作り、必要なときだけ別案を用意します。実際に使って検証し、合意した挙動を仕様に残します。</desc>
 <defs>
   <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M1 1 8 5 1 9" fill="none" stroke="#477b61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
   <pattern id="paper" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#639064" opacity=".15"/></pattern>
@@ -75,7 +75,7 @@
 <g class="body">
   <text x="212" y="233">合意した要件を一か所に集め、</text><text x="212" y="258">その仕様に基づいて開発します。</text>
   <text x="590" y="233">AI が仕様書を読み、</text><text x="590" y="258">動くプログラムを作ります。</text>
-  <text x="968" y="233">同じ仕様から作った複数の実装を</text><text x="968" y="258">使い比べます。</text>
+  <text x="968" y="233">迷うところは</text><text x="968" y="258">複数の案を作って比べます。</text>
 </g>
 <!-- Verify each implementation and capture only decisions that carry forward. -->
 <g transform="translate(968 340)" class="ink">
@@ -101,6 +101,6 @@
 <g class="body">
   <text x="212" y="441">今後も残したい動作を</text><text x="212" y="466">仕様書に記録します。</text>
   <text x="590" y="441">実装と試用を繰り返し、</text><text x="590" y="466">要件を具体化します。</text>
-  <text x="968" y="441">Lint で仕様の構造と成熟度を、</text><text x="968" y="466">Test で実装の動作を確かめます。</text>
+  <text x="968" y="441">Lint で仕様の構造を、</text><text x="968" y="466">Test で実装の動作を確かめます。</text>
 </g>
 </svg>

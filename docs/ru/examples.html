@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Интерактивные примеры · Kimjang</title>
-<meta name="description" content="Попробуйте приложения и игры, чтобы научиться фиксировать требования и возвращаться к прежним версиям с Kimjang.">
+<meta name="description" content="В шести примерах вы пройдёте от доработки одного приложения до составления спецификации по готовому коду и объединения функций из разных вариантов.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">Перейти к содержанию</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/examples.html">English</option><option value="ko" lang="ko" data-page="../ko/examples.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/examples.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/examples.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/examples.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/examples.html">Español</option><option value="ru" lang="ru" data-page="../ru/examples.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/examples.html">Français</option><option value="de" lang="de" data-page="../de/examples.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/examples.html">English</option><option value="ko" lang="ko" data-page="../ko/examples.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/examples.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/examples.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/examples.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/examples.html">Español</option><option value="ru" lang="ru" data-page="../ru/examples.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/examples.html">Français</option><option value="de" lang="de" data-page="../de/examples.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="concepts.html#context">ИИ и роль спецификации</a>
 <a href="concepts.html#iteration">Разработка и обратная связь</a>
 <a href="concepts.html#markdown-and-yaml">Markdown и YAML</a>
-<a href="concepts.html#maturity">Зрелость и проверка</a>
+<a href="concepts.html#checks">Проверка спецификации и приложения</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html" aria-current="page">Все примеры</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Версии в outputs/</a>
-<a href="guides.html#compare">Сравнение двух экранов, созданных ИИ</a>
+<a href="outputs.html">Основное приложение и варианты</a>
+<a href="guides.html#compare">Сравнение и выбор дизайна</a>
 <a href="guides.html#existing">В существующем проекте</a>
 <a href="guides.html#handoff">Продолжить в новом чате</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Структура project.yml</a>
-<a href="spec.html#maturity">Зрелость по функциям</a>
+<a href="spec.html#structure">Проект и спецификация</a>
+<a href="spec.html#requirements">Функции, правила и тесты</a>
 <a href="spec.html#yaml-fields">Поля YAML</a>
 <a href="spec.html#files">Разделение по файлам</a>
+<a href="spec.html#history">Ведение истории изменений</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -76,23 +77,23 @@
 <div id="article" class="doc-body">
 <div class="examples-hub">
 <div class="intro overview"><div><h1>Kimjang на примерах</h1>
-<p>Для начала достаточно описать нужную функцию. Когда вы попробуете первую версию, станет проще решить, что изменить и что сохранить в следующей. В каждом из шести проектов мы разберём один вопрос, который возникает по ходу разработки.</p>
-<p class="note">Начните с 01 или выберите задачу, с которой уже столкнулись. Номера подсказывают порядок изучения. Зрелость спецификации каждой функции обозначается отдельно с помощью Level.</p></div><img src="../assets/iteration.png" width="360" height="240" alt="Создайте две версии по одной спецификации. Доработайте ту, которая вам понравится, и запишите выбранное поведение."></div>
+<p>Вы уже знаете, что хотите создать, но пока не уверены, как этим будет удобно пользоваться? Начните с малого. В каждом примере разбирается одна задача. Попробуйте приложение, посмотрите запрос к ИИ и результат.</p>
+<p class="note">Для первого знакомства начните с примера «Задачи на сегодня». Если хотите применить Kimjang к готовому приложению, перейдите к четвёртому примеру, Flappy Cat.</p></div><img src="../assets/iteration.png" width="360" height="240" alt="Пробуем и сравниваем несколько реализаций одной идеи"></div>
 <table class="course-map">
 <thead><tr><th>Проект</th><th>Вопрос разработчика</th><th>Чему вы научитесь</th></tr></thead>
 <tbody>
 <tr><th scope="row"><a href="tasks.html"><small>01</small>Задачи на сегодня</a></th><td>Что, если для выбора нужно сначала попробовать?</td><td>Generate · Capture</td></tr>
-<tr><th scope="row"><a href="pomodoro.html"><small>02</small>Pomodoro Timer</a></th><td>Как доработать старую версию в новом чате?</td><td>styles · Evolve · Spec Diff</td></tr>
+<tr><th scope="row"><a href="pomodoro.html"><small>02</small>Pomodoro Timer</a></th><td>Как попросить изменить только один таймер?</td><td>styles · Evolve · Spec Diff</td></tr>
 <tr><th scope="row"><a href="pixel.html"><small>03</small>Пиксельный редактор</a></th><td>Почему Undo работает неверно, хотя спецификация прошла проверку?</td><td>Case · Test</td></tr>
 <tr><th scope="row"><a href="sky.html"><small>04</small>Flappy Cat</a></th><td>Как сохранить привычное управление в следующей версии игры?</td><td>Reverse Capture</td></tr>
 <tr><th scope="row"><a href="bricks.html"><small>05</small>Разбей кирпичи</a></th><td>Как взять по одной функции из трёх версий?</td><td>Selective Merge</td></tr>
 <tr><th scope="row"><a href="grove.html"><small>06</small>Sprout Guard</a></th><td>Какие правила изменятся, если начислять очки за самоцветы?</td><td>Specification Refactoring</td></tr>
-</tbody></table>
+</tbody></table><p class="note">Здесь YAML приведён на английском, как в открытых примерах. В новых проектах спецификация по умолчанию пишется на языке разговора.</p>
 <div class="pair discover course">
 <a class="card" href="tasks.html"><div class="art list-art"><img src="../assets/choices.svg" alt="Два списка, где отмеченные пункты занимают разные позиции."></div><div class="copy"><div class="tag">01　Введение</div><h2>Задачи на сегодня</h2><p>Обязательно ли сразу определить все требования?</p><span class="link">Выбрать порядок задач →</span></div></a>
 <a class="card pomo-card" href="pomodoro.html">
 <div class="art" aria-hidden="true"><span>25:00</span>→<span>50:00</span></div>
-<div class="copy"><div class="tag">02　Основы</div><h2>Pomodoro Timer</h2><p>Как доработать одну версию, не меняя остальные?</p><span class="link">Сравнить таймеры →</span></div></a>
+<div class="copy"><div class="tag">02　Основы</div><h2>Pomodoro Timer</h2><p>Сохраним таймер на 25 минут для коротких задач, даже если увеличим время на основном.</p><span class="link">Сравнить таймеры →</span></div></a>
 <a class="card" href="pixel.html"><div class="art pixel-art"><img src="../assets/pixel.svg" alt="Пиксельная клубника и карандаш на сетке"></div><div class="copy"><div class="tag">03　Средний уровень</div><h2>Пиксельный редактор</h2><p>Как проверить, что ИИ реализовал именно то, что я хотел?</p><span class="link">Рисовать по пикселям →</span></div></a>
 <a class="card" href="sky.html"><div class="art"><img src="../assets/flappy-cat.png" alt="Крылатый кот"></div><div class="copy"><div class="tag">04　На практике</div><h2>Flappy Cat</h2><p>Можно ли внедрить Kimjang в существующий проект?</p><span class="link">Составить спецификацию по коду игры →</span></div></a>
 <a class="card" href="bricks.html"><div class="art bricks-art"><img src="../assets/bricks.svg" alt=""></div><div class="copy"><div class="tag">05　Углублённый курс</div><h2>Разбей кирпичи</h2><p>Можно ли объединить понравившиеся функции из разных версий?</p><span class="link">Объединить три версии →</span></div></a>

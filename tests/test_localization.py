@@ -85,9 +85,12 @@ class TranslationTests(unittest.TestCase):
                     if name=='spec.html':
                         full=yaml.safe_load(re.search(r'<pre id="full">(.*?)</pre>',html,re.S)[1])
                         self.assertEqual(len(full["features"]),3)
-                        sample=next(yaml.safe_load(x) for x in re.findall(r'<pre>(.*?)</pre>',html,re.S)
-                                    if 'expected: 3' in x)
-                        self.assertEqual(len(sample['examples'][0]['input']),3)
+                        self.assertEqual(full["kimjang"], "0.5")
+                        self.assertTrue(full["project"].strip())
+                        test, = full["features"][0]["rules"][0]["tests"]
+                        self.assertEqual(test["expected"], 3)
+                        self.assertEqual(len(test["input"]), test["expected"])
+                        self.assertIn(" ", test["input"])
                     if name in ('quickstart.html', 'installation.html'):
                         prompt=re.search(r'class="agent-prompt"><blockquote>([^<]+)</blockquote>',html)[1]
                         self.assertEqual(prompt,messages['installation15'])

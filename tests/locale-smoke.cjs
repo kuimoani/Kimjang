@@ -1,7 +1,8 @@
 // Optional end-to-end checks. Run with Playwright and Chromium installed.
 const {chromium}=require('playwright');
 const fs=require('fs'),path=require('path'),{pathToFileURL}=require('url'),assert=require('assert').strict;
-const locales=['en','ko','zh-CN','ja','pt-BR','es','ru','fr','de'];
+const preview=process.argv.includes('--preview-ko');
+const locales=preview?['ko']:['en','ko','zh-CN','ja','pt-BR','es','ru','fr','de'];
 const dir=path.resolve(process.argv[2]||path.join(__dirname,'../docs'));
 const base=pathToFileURL(dir).href+'/';
 const errors=[],sizes=[];
@@ -24,31 +25,34 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
     const pick=async (lang,file,hash='')=>{await page.selectOption('#locale',lang);await page.waitForURL(u=>u.pathname.endsWith('/'+lang+'/'+file+'.html')&&u.hash===hash);assert.equal(await page.locator('html').getAttribute('lang'),lang)};
     const value=s=>page.inputValue(s);
     const text=s=>page.textContent(s);
-    await go('index.html');
-    assert.equal(await value('#locale'),'en');
-    await go('quickstart.html#compare');
-    await click('.prompt-tabs [data-agent="claude-code"]');
-    for(const lang of locales){
-      await pick(lang,'quickstart','#compare');
-      assert.equal(await text('.prompt-call'),'/kimjang');
+    if(!preview){
+      await go('index.html');
+      assert.equal(await value('#locale'),'en');
+      await go('quickstart.html#compare');
+      await click('.prompt-tabs [data-agent="claude-code"]');
+      for(const lang of locales){
+        await pick(lang,'quickstart','#compare');
+        assert.equal(await text('.prompt-call'),'/kimjang');
+      }
+      // The remembered locale triggers an immediate redirect on this page.
+      await go('index.html').catch(error=>{if(!String(error).includes('ERR_ABORTED'))throw error;});
+      await page.waitForURL('**/de/index.html');
+      await go('en/index.html');
+      assert.equal(await value('#locale'),'en');
     }
-    // The remembered locale triggers an immediate redirect on this page.
-    await go('index.html').catch(error=>{if(!String(error).includes('ERR_ABORTED'))throw error;});
-    await page.waitForURL('**/de/index.html');
-    await go('en/index.html');
-    assert.equal(await value('#locale'),'en');
     for (const lang of locales){
-      const pfx=lang+'/';
+      const pfx=preview?'':lang+'/';
       try{
         const cat=JSON.parse(fs.readFileSync(path.join(__dirname,'../website/locales',lang+'.json'),'utf8'));
         const msg=k=>cat[k].text||cat[k];
-        for(const name of fs.readdirSync(dir+'/'+lang).filter(s=>s.endsWith('.html'))){
+        for(const name of fs.readdirSync(dir+'/'+pfx).filter(s=>s.endsWith('.html'))){
           await go(pfx+name);
-          assert.equal(await value('#locale'),lang);
+          if(preview)assert.equal(await page.locator('html').getAttribute('lang'),'ko');
+          else assert.equal(await value('#locale'),lang);
           const problems=await page.evaluate(()=>{
             const defects=[];
             if(document.body.scrollWidth>1280)defects.push('global overflow');
-            if(document.querySelectorAll('option').length!==9)defects.push('options');
+            if(document.querySelectorAll('option').length!==(document.querySelector('.preview-label')?0:9))defects.push('options');
             for (const img of document.images) if(!img.complete||!img.naturalWidth) defects.push(img.src);
             for(const node of document.querySelectorAll('h1,h2,h3,p,button,.card,td,th,.command,.actions,.doc-body,.pad-demo,.doc-menu,.field-notes,.lab,textarea,.pair,.button,.agent-prompt')){
               if(node.clientWidth>1 && node.scrollWidth>node.clientWidth+6&&!node.classList.contains('visually-hidden'))defects.push(node.tagName+':'+node.className+'+'+(node.scrollWidth-node.clientWidth));
@@ -61,7 +65,7 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
             assert.equal(stacks.length,3);
             ['Phaser','Godot','Unity'].forEach((engine,i)=>assert.ok(stacks[i].includes(engine)));
             const target=new URL(await page.getAttribute('#stack a.link','href'),page.url());
-            assert.ok(target.pathname.endsWith('/'+lang+'/guides.html'));
+            assert.ok(target.pathname.endsWith('/'+pfx+'guides.html'));
             assert.equal(target.hash,'#checkpoint');
             await click('#stack a.link');
             await page.waitForURL(target.href);
@@ -114,35 +118,51 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
             assert.ok(!(await text('#yaml-fields')).includes('file:'));
           }
           if(name==='quickstart.html'){
+            const tree=await text('#first-files .note-tree pre');
+            assert.ok(tree.includes('project.yml') && tree.includes('index.html') && !tree.includes('outputs/'));
+            const main=await text('#initial-spec');
+            assert.equal(main,await text('#Paper-spec'));
+            assert.equal(await text('#Paper-path'),'project.yml');
+            assert.equal(await text('#Night-path'),'outputs/001-night/project.yml');
+            assert.equal(await text('#Night-spec'),main.replace(msg('qsPaper'),msg('qsNight')));
+            assert.equal(await text('#manual-spec'),main);
             const padColor=()=>page.locator('#pair-notes textarea').evaluateAll(ns=>ns.map(n=>getComputedStyle(n).backgroundImage));
             await page.fill('#Night-text','A short note');
             assert.equal(await value('#Paper-text'),'A short note');
-            await click('[data-theme=Paper] [data-save]');
+            await click('#designs [data-theme=Paper] [data-save]');
             assert.ok((await text('#designs [data-theme=Paper] output')).includes('A short note'));
             assert.ok(!(await text('#designs [data-theme=Night] output')).includes('A short note'));
-            await click('#generate [data-design=Night]');
+            await click('#design [data-design=Night]');
             assert.deepEqual(await padColor(),['none','none']);
             assert.ok((await text('#compare-request')).includes('Night'));
-            assert.equal(await text('#manual-path'),'outputs/002-night/project.yml');
+            assert.equal(await text('#manual-path'),'outputs/001-night/project.yml');
+            assert.equal(await text('#manual-spec'),await text('#Night-spec'));
             assert.ok((await text('#manual-spec')).includes(msg('qsNight')));
             assert.ok((await text('#auto-spec')).includes(msg('qsNight')));
+            assert.ok((await text('#chosen')).includes(msg('qsPaper')));
+            await click('#capture [data-design=Night]');
             assert.ok((await text('#chosen')).includes(msg('qsNight')));
+            await click('#design [data-design=Paper]');
+            assert.equal(await page.getAttribute('#main-result','data-theme'),'Night');
             await click('#reschedule');await click('#reopen-pair');
             assert.equal(await value('#manual-text'),msg('quickstart52'));assert.equal(await value('#auto-text'),msg('jsnotepad01'));
             await click('[data-policy="manual"]');assert.ok((await text('#chosen')).includes(msg('quickstart52')));assert.ok((await text('#test-rows')).includes('FAIL'));
             await click('#capture [data-design=Paper]');
+            assert.equal(await text('#initial-spec'),main);
+            assert.equal(await text('#manual-spec'),await text('#Paper-spec'));
             assert.ok((await padColor()).every(v=>v.includes('repeating-linear-gradient')));
             assert.equal(await value('#manual-text'),msg('quickstart52'));
             assert.equal(await value('#auto-text'),msg('jsnotepad01'));
             assert.ok((await text('#chosen')).includes(msg('qsPaper')));
             assert.ok((await text('#chosen')).includes(msg('jsnotepad03')));
             await click('[data-policy="auto"]');assert.ok((await text('#chosen')).includes(msg('jsnotepad01')));
+            assert.ok((await text('#chosen')).includes('tests:'));
             await click('[data-policy="open"]');
-            assert.ok(!(await text('#chosen')).includes('cases:'));
+            assert.ok(!(await text('#chosen')).includes('tests:'));
             assert.equal(await page.locator('#test-rows .pass,#test-rows .fail').count(),0);
           }else if(name==='installation.html'){
             await click('a[href*="guides.html"][href$="#capture-review"]');
-            await page.waitForURL(u=>u.pathname.endsWith('/'+lang+'/guides.html')&&u.hash==='#capture-review');
+            await page.waitForURL(u=>u.pathname.endsWith('/'+pfx+'guides.html')&&u.hash==='#capture-review');
             const merge='#selective-merge';
             const prompts=page.locator(merge+' .agent-prompt');
             assert.equal(await prompts.count(),2);
@@ -161,7 +181,7 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
             await go(pfx+name);
             await click('.prompt-tabs [data-agent="claude-code"]');
             await click('a[href*="guides.html"][href$="#reverse-capture"]');
-            await page.waitForURL(u=>u.pathname.endsWith('/'+lang+'/guides.html')&&u.hash==='#reverse-capture');
+            await page.waitForURL(u=>u.pathname.endsWith('/'+pfx+'guides.html')&&u.hash==='#reverse-capture');
             const steps=page.locator('#existing .agent-prompt');
             assert.equal(await steps.count(),3);
             for(const [index,key] of ['reverseStart','guides12','reverseKeep'].entries()){
@@ -267,13 +287,12 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
             const digits=id=>text('#'+id+' [role=timer]');
             const comparison=await text('.pomo-diff');
             assert.deepEqual(await page.locator('.pomo-diff td').allTextContents(),
-              ['50:00','50:00','50:00',msg('pomoOrbitStyle'),'25:00','50:00','25:00',msg('pomoBarStyle')]);
+              ['50:00','50:00',msg('pomoOrbitStyle'),'25:00','25:00',msg('pomoBarStyle')]);
             assert.ok((await text('#bar-spec')).includes('expected: "25:00"'));
-            const spec=await text('#updated-root');
             const orbit=await text('#updated-orbit');
             const bar=await text('#initial-bar');
             assert.ok(orbit.includes('orange ring') && bar.includes('green horizontal bar'));
-            assert.ok(spec.includes('50:00'));
+            assert.ok(orbit.includes('50:00'));
             const preview=()=>page.locator('#Prototype [role=timer]').allTextContents();
             assert.deepEqual(await preview(),['25:00','25:00']);
             await click('#Prototype [data-preview]');
@@ -311,9 +330,9 @@ const log=(...v)=>{errors.push(v);console.error(...v)};
               assert.ok(local.includes('lasts '+minutes+' minutes.'));
               assert.ok(local.includes('immediately.'));
               assert.ok(local.includes('expected: "'+minutes+':00"'));
-              assert.equal(local.split('styles:')[1],bar.split('styles:')[1]);
+              assert.equal(local.split('styles:')[1].split('\nhistory:')[0],bar.split('styles:')[1]);
               assert.equal(await text('#orbit-spec'),orbit);
-              assert.equal(await text('#updated-root'),spec);
+              assert.ok((await text('#timer-request')).includes(minutes));
             }
           }else if(name==='grove.html'){
             assert.deepEqual(await page.locator('.score-check td').allTextContents(),['3','3','0','3','1','4']);

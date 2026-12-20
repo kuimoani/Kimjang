@@ -7,36 +7,44 @@ rules:
   - Ask a focused question before proceeding only if the difference affects the request and scope is unclear, or its impact cannot be determined.
   - A specification difference does not prove a missing behavior. Respect the confirmed scope and never invent a missing baseline.
   - Keep the actual technology of the selected app unless a change is requested. A stack difference alone does not require a migration or a question. Clarify only an unresolved impact on the requested work.
-cases:
+tests:
   - name: Edit in place
-    given: B is selected and its local specification matches the current specification.
-    when: Enlarge the digits in B.
-    then: Update B and its display requirement only. Do not add an Output.
+    input:
+      state: B is selected and its local specification matches the current specification.
+      action: Enlarge the digits in B.
+    expected: Update B and its display requirement only. Do not add an Output.
   - name: Unrelated difference
-    given: The local specification and app use five minutes and the current specification says ten.
-    when: Enlarge the digits.
-    then: Enlarge the digits without asking. Keep five minutes and briefly note the difference from ten.
+    input:
+      state: The local specification and app use five minutes and the current specification says ten.
+      action: Enlarge the digits.
+    expected: Enlarge the digits without asking. Keep five minutes and briefly note the difference from ten.
   - name: Already implemented
-    given: The local specification says five minutes but the app and current specification both use ten.
-    when: Create two visual variants.
-    then: Compare first, then branch without asking about the duration. Keep ten minutes in both.
+    input:
+      state: The local specification says five minutes but the app and current specification both use ten.
+      action: Create two visual variants.
+    expected: Compare first, then branch without asking about the duration. Keep ten minutes in both.
   - name: Explicit scope
-    given: The timer runs for five minutes and the current specification says ten.
-    when: The user asks to apply the latest specification.
-    then: Apply ten minutes without asking again. Update the local duration rule and dependent cases to ten minutes.
+    input:
+      state: The timer runs for five minutes and the current specification says ten.
+      action: The user asks to apply the latest specification.
+    expected: Apply ten minutes without asking again. Update the local duration rule and dependent tests to ten minutes.
   - name: Unclear scope
-    given: The app runs for five minutes and the current specification says ten.
-    when: The user asks to change how the timer resets without specifying its duration.
-    then: Ask whether Reset should restore five or ten minutes and wait before changing the timer.
+    input:
+      state: The app runs for five minutes and the current specification says ten.
+      action: The user asks to change how the timer resets without specifying its duration.
+    expected: Ask whether Reset should restore five or ten minutes and wait before changing the timer.
   - name: Unknown impact
-    given: A shared schedule rule changed and its effect on the requested branch cannot be established.
-    when: The user asks for a variant using that schedule.
-    then: Explain the uncertainty and ask for direction before branching.
+    input:
+      state: A shared schedule rule changed and its effect on the requested branch cannot be established.
+      action: The user asks for a variant using that schedule.
+    expected: Explain the uncertainty and ask for direction before branching.
   - name: Branch from a selected output
-    given: A and B implement the same feature. The user chooses B for another experiment.
-    when: The user asks to compare two changes to B's ordering.
-    then: Keep A and B available. Both trials retain the rest of B's behavior and leave the shared ordering rule unchanged.
+    input:
+      state: A and B implement the same feature. The user chooses B for another experiment.
+      action: The user asks to compare two changes to B's ordering.
+    expected: Keep A and B available. Both trials retain the rest of B's behavior and leave the shared ordering rule unchanged.
   - name: Edit a different engine
-    given: The app uses Godot while the shared stack lists Phaser.
-    when: Widen the gaps between obstacles in the Godot version.
-    then: Keep Godot without asking about migration. Update the local gap rule and preserve the shared stack.
+    input:
+      state: The app uses Godot while the shared stack lists Phaser.
+      action: Widen the gaps between obstacles in the Godot version.
+    expected: Keep Godot without asking about migration. Update the local gap rule and preserve the shared stack.

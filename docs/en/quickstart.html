@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Quickstart · Build a notepad · Kimjang</title>
-<meta name="description" content="Compare two notepad designs and two ways to save edits. Keep the combination you prefer in the shared specification.">
+<meta name="description" content="Start with one notepad. Compare designs and save behavior, apply your choices to the main app, then add a character count.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -29,7 +29,7 @@
 <body>
 <a href="#article" class="skip">Skip to content</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="../en/quickstart.html" selected>English</option><option value="ko" lang="ko" data-page="../ko/quickstart.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/quickstart.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/quickstart.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/quickstart.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/quickstart.html">Español</option><option value="ru" lang="ru" data-page="../ru/quickstart.html">Русский</option><option value="fr" lang="fr" data-page="../fr/quickstart.html">Français</option><option value="de" lang="de" data-page="../de/quickstart.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="../en/quickstart.html" selected>English</option><option value="ko" lang="ko" data-page="../ko/quickstart.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/quickstart.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/quickstart.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/quickstart.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/quickstart.html">Español</option><option value="ru" lang="ru" data-page="../ru/quickstart.html">Русский</option><option value="fr" lang="fr" data-page="../fr/quickstart.html">Français</option><option value="de" lang="de" data-page="../de/quickstart.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -43,7 +43,7 @@
 <a href="concepts.html#context">AI coding and specifications</a>
 <a href="concepts.html#iteration">Incremental development and feedback</a>
 <a href="concepts.html#markdown-and-yaml">Markdown and YAML</a>
-<a href="concepts.html#maturity">Maturity and verification</a>
+<a href="concepts.html#checks">Checking the spec and testing the app</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">All examples</a>
@@ -55,16 +55,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Managing versions in outputs/</a>
-<a href="guides.html#compare">Compare two UI designs</a>
+<a href="outputs.html">Main app and alternatives</a>
+<a href="guides.html#compare">Compare two designs and apply your choice</a>
 <a href="guides.html#existing">Adopt Kimjang in an existing project</a>
 <a href="guides.html#handoff">Continue in a new chat</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Structure of project.yml</a>
-<a href="spec.html#maturity">Maturity by feature</a>
+<a href="spec.html#structure">Projects and specifications</a>
+<a href="spec.html#requirements">Features, rules and tests</a>
 <a href="spec.html#yaml-fields">YAML field reference</a>
 <a href="spec.html#files">Split features into files</a>
+<a href="spec.html#history">Record change history</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -80,7 +81,7 @@
 <article class="focus essay notepad-guide">
 <div class="intro">
 <h1>Let’s build a notepad as our first project.</h1>
-<p>You need a place to jot down the next meeting time. Try two layouts and see what happens if you forget to press Save.</p>
+<p>Let’s build a notepad where you can jot down the next meeting time and look it up later. Autosave and a dark theme can wait. First, let’s save one note.</p>
 <img class="notepad-vision" src="../assets/notepad/vision.webp" width="1740" height="696" alt="Someone at a laptop imagines a notepad that looks like lined paper.">
 </div>
 
@@ -91,14 +92,43 @@
 
 <section id="generate">
 <div class="sketch-step">
-  <div><div class="tag">01　/　styles</div>
-    <h2>Which notepad is easier to read?</h2>
-    <p>Start with the same note and the same Save button. Change only the way the notepad looks.</p>
+  <div><div class="tag">01　/　Generate</div>
+    <h2>Save and reopen a note</h2>
+    <p>Open an empty project folder and try this prompt. We’ll call the first notepad Paper.</p>
   </div>
   <img src="../assets/notepad/generate.webp" width="600" height="400" alt="A pencil writes the first line of a note.">
 </div>
-<div class="agent-prompt"><blockquote>Build two browser notepads. Give Paper yellow lined paper and Night a navy background with light text. Both should save only when I press Save.</blockquote></div>
-<p>Type in either notepad to edit both. Each one saves only when you press its Save button.</p>
+<div class="agent-prompt"><blockquote>Build a browser notepad that looks like yellow lined paper. When I click Save, keep the note so I can reopen it later. Make it run from a single HTML file.</blockquote></div>
+<p>One notepad is enough for the first request. AI creates the main specification in <code>project.yml</code> and a working app in <code>app/index.html</code>.</p>
+<div class="pair output-specs" id="first-files">
+  <div class="code note-tree"><div>notepad/</div><pre>├── project.yml
+└── app/
+    └── index.html</pre></div>
+  <div class="code"><div>project.yml</div><pre id="initial-spec"></pre></div>
+</div>
+<p>The first line, <code>kimjang: "0.5"</code>, identifies the specification format. <code>project: Notepad</code> is the project name AI chose. Only these two fields are required. The rest follow from your request.</p>
+<p>Write a note, save it, edit it a little and reopen it. You’ll see the text as it was when you last clicked Save.</p>
+<div class="pad-demo" id="main-first" data-theme="Paper">
+<div class="pad-head"><label for="first-note">Paper</label><button class="button" type="button" data-save>Save</button></div>
+<textarea id="first-note" rows="2">Friday meeting at 3 PM</textarea>
+<div class="pad-bar"><output></output><button class="capture" data-open>Reopen</button></div></div>
+<p class="demo-note">Try saving and reopening a note here. Refreshing the page resets the demo.</p>
+</section>
+<section id="design"><div class="tag">02　/　styles</div><h2>Would a dark background be easier to read?</h2>
+<p>At night the bright paper stands out. Keep the notepad you have and try a darker version alongside it.</p>
+<div class="agent-prompt"><blockquote>Keep my current notepad. Add a Night version with light text on a navy background. Remove the lines and keep the save behavior.</blockquote></div>
+<p>The first request for an alternative creates <code>outputs/</code>. Inside it, <code>001-night/</code> holds the comparison version. The main app and Night each have their own spec and runnable files.</p>
+<div class="code note-tree"><div>notepad/</div><pre>├── project.yml
+├── app/index.html
+└── <b>outputs/001-night/</b>
+    ├── project.yml
+    └── app/index.html</pre></div>
+<p>Both files use the same project name and specification version. Only <code>styles</code> changes in Night. The save behavior under <code>features</code> is identical.</p>
+<div class="pair output-specs" id="design-specs">
+  <div class="code"><div id="Paper-path">project.yml</div><pre id="Paper-spec"></pre></div>
+  <div class="code"><div id="Night-path">outputs/001-night/project.yml</div><pre id="Night-spec"></pre></div>
+</div>
+<p>Both designs show the same note so you can compare legibility. In this demo, only the text you type is shared.</p>
 <div id="designs" class="pair">
 <div class="pad-demo" data-theme="Paper">
   <div class="pad-head"><label for="Paper-text">Paper</label><button class="button" type="button" data-save>Save</button></div>
@@ -111,8 +141,7 @@
   <div class="pad-bar"><output></output></div>
 </div>
 </div>
-<p class="demo-note">Refreshing resets these demos.</p>
-<p>Pick a design for the next step. Each build (Output) has its own <code>project.yml</code>. Its <a href="spec.html#styles"><code>styles</code></a> field describes the appearance.</p>
+<p>Choose the design for the save comparison in the next step. This choice affects only the comparison.</p>
 <div class="pad-choices" role="group" aria-label="Notepad design">
 <button class="capture" type="button" data-design="Paper" aria-pressed="true">Paper</button>
 <button class="capture" type="button" data-design="Night" aria-pressed="false">Night</button>
@@ -120,14 +149,14 @@
 
 <section id="compare">
 <div class="sketch-step">
-  <div><div class="tag">02　/　features</div>
-    <h2>What if you forget to press Save?</h2>
-    <p>Friday’s meeting moves from 3 PM to 4 PM. Keep your chosen design and compare two ways to save your edits. This behavior goes in <code>features</code>.</p>
+  <div><div class="tag">03　/　features</div>
+    <h2>What if the meeting moves and you forget to save?</h2>
+    <p>Friday’s meeting has moved from 3 PM to 4 PM. If you edit the note and close the window, which time will you see when you reopen it? Keep the design fixed and change only how the app saves.</p>
   </div>
   <img src="../assets/notepad/compare.webp" width="600" height="400" alt="One notepad has a Save button. The other saves as you type.">
 </div>
 <div class="agent-prompt"><blockquote id="compare-request"></blockquote></div>
-<p>Both notepads have a meeting saved for 3 PM. Click <strong>Change both to 4 PM</strong>, then <strong>Reopen both</strong> without pressing Save.</p>
+<p>Click <b>Change both to 4 PM</b>. Then click <b>Reopen both</b> without saving.</p>
 <div class="pad-comparison" id="pair-notes">
   <div class="pair">
     <div class="pad-demo" id="manual-note">
@@ -144,18 +173,18 @@
   <div class="pad-tools"><button class="capture" type="button" id="reschedule">Change both to 4 PM</button><button class="button" type="button" id="reopen-pair">Reopen both</button><button class="clear" type="button" data-reset>↺ Reset</button></div>
   <output role="status">Both versions have saved the same meeting.</output>
 </div>
-<p>A returns to the saved time of 3 PM. B shows the edit to 4 PM. Here are both Output specifications in full. Their <code>styles</code> match. The save rules in <code>features</code> differ.</p>
+<p>Manual save reopens at 3 PM. Autosave keeps 4 PM. For the second alternative, <code>002-auto</code>, we kept <code>styles</code> and changed only the save rule in <code>features</code>.</p>
 <div class="pair output-specs">
   <div class="code"><div id="manual-path"></div><pre id="manual-spec"></pre></div>
-  <div class="code"><div>outputs/003-auto/project.yml</div><pre id="auto-spec"></pre></div>
+  <div class="code"><div>outputs/002-auto/project.yml</div><pre id="auto-spec"></pre></div>
 </div>
 </section>
 
 <section id="capture">
 <div class="sketch-step">
-  <div><div class="tag">03　/　Capture</div>
-    <h2>What should the next notepad keep?</h2>
-    <p>Choose the design and saving behavior you want to keep. Ask the agent to record the combination in the root <code>project.yml</code>.</p>
+  <div><div class="tag">04　/　Selective Merge · Capture</div>
+    <h2>Which notepad would you keep using?</h2>
+    <p>Choose the design and save behavior independently. Even if you tried autosave in Night, you can keep Paper in the main app and bring over just autosave. Applying only selected changes is called <b>Selective Merge</b>.</p>
   </div>
   <img src="../assets/notepad/capture.webp" width="600" height="400" alt="A developer records a decision after trying the notepad.">
 </div>
@@ -172,8 +201,9 @@
 </div>
 </div>
 <div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
-<div class="code"><div>project.yml · Notepad</div><pre id="chosen"></pre></div>
-<div id="verify"><h3>Reopen after changing the time to 4 PM without pressing Save</h3>
+<p>The difference becomes clear when you edit the time, close without saving and reopen. Choosing a save policy records that situation in <code>tests</code> under the relevant rule.</p>
+<div class="code"><div>project.yml · Main specification after the merge</div><pre id="chosen"></pre></div>
+<div id="verify"><h3>How the two implementations handle the new rule</h3>
 <div id="checks" aria-live="polite">
   <table class="reference-grid">
     <thead><tr><th scope="col">Check</th><th scope="col">Expected</th><th scope="col">A · Manual</th><th scope="col">B · Autosave</th></tr></thead>
@@ -182,7 +212,16 @@
   <p id="note-verdict"></p>
 </div>
 </div>
-<p>Change <code>styles</code> to try a new look or <code>features</code> to change how saving works. <a href="pomodoro.html#timer-styles">See how to update just one Output in Pomodoro Timer.</a></p>
+</section>
+<section id="continue">
+<div class="tag">05　/　Evolve</div>
+<h2>Add a character count to the main app</h2><p>This time we’ll leave the target unspecified. The last folder AI created was <code>002-auto</code>, but the next request goes to the main app.</p>
+<div class="agent-prompt"><blockquote>Show the character count below the input. Keep the design and save behavior. Check that the count is still correct when I reopen a saved note.</blockquote></div>
+<div class="pad-demo" id="main-result" data-theme="Paper">
+<div class="pad-head"><label for="final-note">Main</label><button class="button" data-save>Save</button><span data-auto>Autosave</span></div>
+<textarea id="final-note" rows="2"></textarea>
+<div class="pad-bar"><output></output><button class="capture" data-open>Reopen</button></div></div>
+<p>Edit the note and reopen it. The count changes while the design and save behavior stay as you chose them. Keep adding features to the main app and revisit the alternatives whenever you want to compare them.</p><p><a href="outputs.html">How AI chooses a folder and records changes →</a></p>
 </section>
 </article>
 <!-- pager -->

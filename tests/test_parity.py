@@ -8,6 +8,8 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+VERSION = 'kimjang: "0.5"\n'
+HEADER = VERSION + 'project: Demo\n'
 COMMANDS = ([sys.executable, ROOT / "cli/python/kjlint.py"], ["node", ROOT / "cli/node/kjlint.js"])
 
 
@@ -18,7 +20,7 @@ def run_both(*args):
 class ParityTests(unittest.TestCase):
     def test_reports(self):
         for args in ([], ["--feature", "Implementation and experiments/Capture"],
-                     ["examples/sky/project.yml", "--target", "case"]):
+                     ["examples/sky/project.yml", "--feature", "Lift"]):
             with self.subTest(args=args):
                 a, b = run_both(*args, "--json")
                 self.assertEqual(a.returncode, b.returncode)
@@ -30,21 +32,20 @@ class ParityTests(unittest.TestCase):
         self.assertEqual(a.stdout.splitlines(), b.stdout.splitlines())
 
     def test_color_output(self):
-        # The live project can advance past any level as decisions are captured.
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         spec = Path(folder.name) / "project.yml"
         spec.write_text(
-            "features:\n"
+            HEADER + "features:\n"
             "  - name: Sort\n"
             "  - name: Bookmark\n"
             "    rules: [Show saved articles]\n"
             "  - name: Search\n"
             "    rules: [Ignore case]\n"
-            "    examples: [{input: Kimjang, expected: kimjang}]\n",
+            "    tests: [{name: Fold, input: Kimjang, expected: kimjang}]\n",
             encoding="utf-8",
         )
-        for args in ([], ["--target", "case"]):
+        for args in ([], ["--feature", "Missing"]):
             plain = run_both(str(spec), *args)
             colored = run_both(str(spec), *args, "--color", "always")
             self.assertEqual(colored[0].stdout.splitlines(), colored[1].stdout.splitlines())
@@ -52,11 +53,12 @@ class ParityTests(unittest.TestCase):
                 self.assertEqual(raw.returncode, ansi.returncode)
                 self.assertNotIn(b"\x1b", raw.stdout)
                 self.assertEqual(re.sub(rb"\x1b\[[0-9;]+m", b"", ansi.stdout), raw.stdout)
-                for token in (b"36mLevel 0 feature", b"33mLevel 1 rule", b"35mLevel 2 case"):
-                    self.assertIn(b"\x1b[1;" + token + b"\x1b[0m", ansi.stdout)
+                if not args:
+                    for token in (b"36mSort", b"36mBookmark", b"36mSearch"):
+                        self.assertIn(b"\x1b[1;" + token + b"\x1b[0m", ansi.stdout)
                 self.assertIn(b"31mFAIL" if args else b"32mPASS", ansi.stdout)
                 if args:
-                    self.assertIn(b"31mTARGET", ansi.stdout)
+                    self.assertIn(b"31mSELECT", ansi.stdout)
         for result in run_both("--json", "--color", "always"):
             self.assertNotIn(b"\x1b", result.stdout)
             self.assertTrue(json.loads(result.stdout)["ok"])
@@ -77,7 +79,7 @@ class ParityTests(unittest.TestCase):
                 ("features: [{name: X, rules: [false]}]", "SCHEMA"),
                 ("features: [{name: X, file: project.yml}]", "SCHEMA"),
             ]:
-                file.write_text(text, encoding="utf-8")
+                file.write_text(HEADER + text, encoding="utf-8")
                 for r in run_both(file, "--json"):
                     with self.subTest(text=text, command=r.args[0]):
                         self.assertEqual(r.returncode, 1)

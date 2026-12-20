@@ -10,7 +10,6 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 // Portable builds embed the version and keep the schema next to the executable.
 const portable = typeof KJLINT_BUNDLE_VERSION !== 'undefined';
 const version = portable ? KJLINT_BUNDLE_VERSION : JSON.parse(fs.readFileSync(path.join(here, 'package.json'))).version;
-const levels = ['feature', 'rule', 'case'];
 const schemaPath = portable ? path.join(here, 'kimjang.schema.json') :
   ['..', '../..'].map(dir => path.resolve(here, dir, 'schema/kimjang.schema.json')).find(p => fs.existsSync(p));
 const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
@@ -23,7 +22,7 @@ const historyFile = ajv.compile({ $defs: schema.$defs, $ref: '#/$defs/historyFil
 function snapshotValidators() {
   const copy = structuredClone(schema);
   const def = copy.$defs.feature;
-  const fields = ['features', 'rules', 'cases', 'examples'];
+  const fields = ['features', 'rules', 'tests'];
   def.properties.file = { type: 'string', pattern: '^(?!/)(?!.*[:\\\\])[^\\r\\n]+\\.yml$' };
   def.if = { required: ['file'] };
   def.then = { properties: Object.fromEntries(fields.map(k => [k, false])) };
@@ -48,12 +47,15 @@ function parse(text, marks) {
   }
   const error = doc.errors[0] ?? doc.warnings[0];
   if (error) fail(error.message, error.pos[0]);
-  if (!doc.contents) fail('Empty document. Start with a desc field.');
+  if (!doc.contents) fail('Empty document. Add kimjang and project.');
   function index(node, ptr) {
     if (!node) return;
     const offset = node.range[0];
     marks.set(ptr, lines.linePos(offset));
     if (isAlias(node)) fail('Replace the YAML alias with its value.', offset);
+    if (isScalar(node) && typeof node.value === 'number' && Math.abs(node.value) > Number.MAX_SAFE_INTEGER) {
+      fail('Quote numbers outside the safe integer range.', offset);
+    }
     if (isScalar(node) && (node.value instanceof Date || Buffer.isBuffer(node.value)
         || (typeof node.value === 'number' && !Number.isFinite(node.value)))) {
       fail('Use a JSON-compatible value or quote this scalar.', offset);
@@ -72,7 +74,7 @@ function parse(text, marks) {
 }
 
 function changes(before, after, ptr = '', result = [], oldPtr = '') {
-  // Match siblings by name only in the feature tree, never inside example data.
+  // Match siblings by name only in the feature tree, never inside test data.
   if (Array.isArray(before) && Array.isArray(after) && /^(?:\/features\/\d+)*\/features$/.test(ptr)) {
     const old = new Map(before.map((item, i) => [item.name, { item, i }]));
     after.forEach((item, i) => {
@@ -98,32 +100,51 @@ function changes(before, after, ptr = '', result = [], oldPtr = '') {
   return result;
 }
 
+// Normalize only specification lists, never application data in input or expected.
+function expand(body) {
+  for (const key of ['features', 'rules']) {
+    if (Object.hasOwn(body, key)) body[key] = body[key].map(item =>
+      expand(typeof item === 'string' ? { name: item } : item));
+  }
+  return body;
+}
+
+function counts(body) {
+  let rules = 0, tests = body.tests?.length ?? 0;
+  for (const child of body.rules ?? []) {
+    const nested = counts(child);
+    rules += 1 + nested.rules;
+    tests += nested.tests;
+  }
+  return { rules, tests };
+}
+
 function adviceFor(doc, add) {
   const seen = new Map();
   for (const [i, rule] of (doc.rules ?? []).entries()) {
-    const text = typeof rule === 'string' ? rule : rule.text;
-    if (seen.has(text)) add('/rules/' + i, 'DUPLICATE_RULE', 'Same rule text as rules/' + seen.get(text) + '. Review both.');
-    else seen.set(text, i);
+    if (seen.has(rule.name)) add('/rules/' + i, 'DUPLICATE_RULE', 'Same rule as rules/' + seen.get(rule.name) + '. Review both.');
+    else seen.set(rule.name, i);
+    adviceFor(rule, (suffix, code, message) => add('/rules/' + i + suffix, code, message));
   }
-  for (const [i, row] of (doc.examples ?? []).entries()) {
+  for (const [i, row] of (doc.tests ?? []).entries()) {
     for (let j = 0; j < i; j++) {
-      const other = doc.examples[j];
+      const other = doc.tests[j];
       if (isDeepStrictEqual(row.input, other.input) && !isDeepStrictEqual(row.expected, other.expected)) {
-        add('/examples/' + i, 'CONFLICTING_EXAMPLE', 'Same input as examples/' + j + ' with a different expected result.');
+        add('/tests/' + i, 'CONFLICTING_TEST', 'Same input as tests/' + j + ' with a different expected result.');
         break;
       }
     }
   }
 }
 
-function lint(entry, target, selector, advise = false, baseline = false) {
+function lint(entry, selector, advise = false, baseline = false) {
   const snapshot = baseline && snapshotValidators();
   if (fs.existsSync(entry)) entry = fs.realpathSync(entry);
   const root = path.dirname(path.resolve(entry));
   const cache = new Map(), marks = new Map(), diagnostics = [], advice = [];
   let features = [];
   function location(file, ptr = '') {
-    const pos = marks.get(file)?.get(ptr);
+    const pos = marks.get(file)?.get(ptr) ?? marks.get(file)?.get(ptr.slice(0, ptr.lastIndexOf('/')));
     return { file: path.relative(root, file).split(path.sep).join('/'), path: ptr,
       line: pos?.line ?? 1, column: pos?.col ?? 1 };
   }
@@ -144,7 +165,15 @@ function lint(entry, target, selector, advise = false, baseline = false) {
         { ...location(file), line: e.line ?? 1, column: e.col ?? 1 });
       return null;
     }
-    if (!validate(data)) {
+    let valid;
+    try {
+      valid = validate(data);
+    } catch (e) {
+      if (!(e instanceof RangeError)) throw e;
+      error('SCHEMA', 'Nesting is too deep. Split the feature or rule tree.', location(file, ''));
+      return null;
+    }
+    if (!valid) {
       for (const issue of validate.errors) {
         if (issue.keyword === 'if') continue;
         let ptr = issue.instancePath, message = issue.message;
@@ -152,8 +181,12 @@ function lint(entry, target, selector, advise = false, baseline = false) {
           const key = issue.params.additionalProperty;
           ptr += '/' + escape(key);
           message = key === 'file' ? 'Move the complete named feature into features/ and remove file.' : 'Unknown key ' + key;
-        } else if (issue.keyword === 'minProperties' && ptr === '' && Object.hasOwn(data, 'history')) {
-          message = 'Add project information or requirements alongside history.';
+        } else if (issue.keyword === 'const' && ptr === '/kimjang') {
+          message = 'Expected kimjang: "0.5". Check the format before changing the version.';
+        } else if (issue.keyword === 'required' && !ptr && ['kimjang', 'project'].includes(issue.params.missingProperty)) {
+          message = issue.params.missingProperty === 'kimjang'
+            ? 'Missing kimjang. Use kimjang: "0.5" for a v0.5 specification.'
+            : 'Missing project. Add a nonblank project name.';
         } else if (ptr === '/history' && ['type', 'minItems'].includes(issue.keyword)) {
           message = 'Use a nonempty list of changes or omit history.';
         } else if (/^\/history\/\d+$/.test(ptr) && ['type', 'pattern'].includes(issue.keyword)) {
@@ -175,7 +208,7 @@ function lint(entry, target, selector, advise = false, baseline = false) {
       }
       return null;
     }
-    cache.set(file, data);
+    cache.set(file, expand(data));
     return data;
   }
 
@@ -283,12 +316,7 @@ function lint(entry, target, selector, advise = false, baseline = false) {
         if (!body) continue;
         key = '';
       }
-      const rules = body.rules?.length ?? 0, cases = body.cases ?? [];
-      const complete = cases.filter(c => c.given && c.when && c.then).length;
-      const evidence = complete + (body.examples?.length ?? 0);
-      const level = !rules ? 0 : evidence ? 2 : 1;
-      features.push({ name: f.name, id: f.id ?? null, hierarchy, level, stage: levels[level],
-        rules, evidence, incomplete: cases.length - complete, ...location(file, ptr),
+      features.push({ name: f.name, id: f.id ?? null, hierarchy, ...counts(body), ...location(file, ptr),
         definition: location(src, key) });
       const child = walk(src, body, key, hierarchy, [...stack, file], subdir);
       resolved.features ??= [];
@@ -311,48 +339,42 @@ function lint(entry, target, selector, advise = false, baseline = false) {
     features = features.filter(f => [f.id, f.name, f.hierarchy.join('/')].includes(selector));
     if (features.length !== 1) error('SELECT', 'Select one feature by name, parent/child path or id.', location(entry));
   }
-  if (!diagnostics.length && target) {
-    if (!features.length) error('TARGET', 'Add a named feature to features.', location(entry));
-    for (const f of features) {
-      if (f.level >= levels.indexOf(target)) continue;
-      const tips = [];
-      if (!f.rules) tips.push('Add an agreed behavior to rules.');
-      if (target === 'case' && !f.evidence) tips.push('Complete given, when and then or add an input/expected pair to examples.');
-      error('TARGET', f.hierarchy.join('/') + ' — ' + tips.join(' '), f.definition);
-    }
+  const summary = { features: features.length, ...counts(selector === undefined ? resolved ?? {} : {}) };
+  for (const row of features) {
+    summary.rules += row.rules;
+    summary.tests += row.tests;
   }
   const files = [...cache.keys()].map(file => path.relative(root, file).split(path.sep).join('/'));
-  const report = { version, spec: '0.3', ok: !diagnostics.length, target: target ?? null, features, diagnostics, files };
+  const report = { version, spec: '0.5', ok: !diagnostics.length, summary, features, diagnostics, files };
   if (advise) report.advice = advice;
   return { report, resolved, valid };
 }
 
-const usage = 'node kjlint.js [file] [--target feature|rule|case] [--feature name/path/id] [--compare SNAPSHOT] [--advice] [--color auto|always|never] [--json]';
+const usage = 'node kjlint.js [file] [--feature name/path/id] [--compare SNAPSHOT] [--advice] [--color auto|always|never] [--json]';
 function main() {
   let args;
   try {
     args = parseArgs({ allowPositionals: true, options: {
-      target: { type: 'string' }, feature: { type: 'string' }, json: { type: 'boolean' },
+      feature: { type: 'string' }, json: { type: 'boolean' },
       compare: { type: 'string' }, advice: { type: 'boolean' },
       color: { type: 'string', default: 'auto' },
       help: { type: 'boolean', short: 'h' }, version: { type: 'boolean' }
     } });
-    if (!['auto', 'always', 'never'].includes(args.values.color) || args.positionals.length > 1 ||
-        (args.values.target !== undefined && !levels.includes(args.values.target))) {
+    if (!['auto', 'always', 'never'].includes(args.values.color) || args.positionals.length > 1) {
       throw new Error('Invalid arguments.');
     }
   } catch (e) {
     console.error(e.message, usage);
     return 2;
   }
-  const { help, version: showVersion, json, target, feature, color } = args.values;
+  const { help, version: showVersion, json, feature, color } = args.values;
   if (help || showVersion) {
     console.log(help ? usage : 'kjlint ' + version);
     return 0;
   }
-  const { report, resolved, valid } = lint(args.positionals[0] ?? 'project.yml', target, feature, args.values.advice);
+  const { report, resolved, valid } = lint(args.positionals[0] ?? 'project.yml', feature, args.values.advice);
   if (args.values.compare !== undefined) {
-    const old = lint(args.values.compare, undefined, undefined, false, true);
+    const old = lint(args.values.compare, undefined, false, true);
     for (const item of old.report.diagnostics) {
       report.diagnostics.push({ ...item, source: 'baseline', message: 'Baseline: ' + item.message });
     }
@@ -365,9 +387,7 @@ function main() {
       !process.env.NO_COLOR && process.env.TERM !== 'dumb');
     const paint = (text, code) => enabled ? '\x1b[1;' + code + 'm' + text + '\x1b[0m' : text;
     for (const f of report.features) {
-      const label = paint('Level ' + f.level + ' ' + f.stage, [36, 33, 35][f.level]);
-      console.log(label + ' '.repeat(7 - f.stage.length), f.hierarchy.join(' / ') +
-        '  rules=' + f.rules + ' examples+cases=' + f.evidence + ' incomplete=' + f.incomplete);
+      console.log(paint(f.hierarchy.join(' / '), 36), ' rules=' + f.rules + ' tests=' + f.tests);
     }
     for (const d of report.advice ?? []) console.log([d.file, d.line, d.column].join(':'), paint(d.code, 33), d.path, d.message);
     if (report.changes) {
@@ -379,7 +399,8 @@ function main() {
       }
     }
     for (const d of report.diagnostics) console.log([d.file, d.line, d.column].join(':'), paint(d.code, 31), d.path, d.message);
-    console.log(report.ok ? paint('PASS', 32) : paint('FAIL', 31), '(' + report.features.length + ' features)');
+    const totals = Object.entries(report.summary).map(([key, n]) => n + ' ' + (n === 1 ? key.slice(0, -1) : key));
+    console.log(report.ok ? paint('PASS', 32) : paint('FAIL', 31), '(' + totals.join(', ') + ')');
   }
   return report.ok ? 0 : 1;
 }

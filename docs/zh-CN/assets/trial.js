@@ -92,13 +92,13 @@ function choose(key){
   document.querySelectorAll('[data-rule]').forEach(b=>b.setAttribute('aria-pressed',String(key===b.dataset.rule)));
   const selected=decisions[key];
   el('decision-request').textContent=key==='A'
-    ? '请保留已完成的任务，这样我就可以再次找到它们了。关于文本大小的设置，我会在之后再做决定。'
+    ? '在主版本里，已完成的事项留在原位。字号保持不变。'
     : key==='B'
-      ? '请将已完成的任务移到未完成的任务下方，这样我就可以立即开始下一个任务了。文本大小的确定方式将在之后决定。'
+      ? '主版本只引入 B 把已完成事项下移的功能。字号保持不变。'
       : '两个版本我再试试，先别把排序规则写进规范。';
   const base=el('base').textContent.trimEnd();
-  el('stage').textContent=selected?'已添加规则与示例':'未决定';
-  el('chosen').textContent=base+(selected?'\n    rules:\n      - '+selected.rule+'\n    examples:\n      - input:\n          items: ['+tasks.join(', ')+']\n          done: ['+tasks[0]+']\n        expected: ['+selected.expected.join(', ')+']':'');
+  el('stage').textContent=selected?'已添加规则和测试':'未决定';
+  el('chosen').textContent=selected?base.replace('  - Completed task order','  - name: Completed task order')+'\n    rules:\n      - '+selected.rule+'\n    tests:\n      - name: Complete the first task\n        input:\n          items: ['+tasks.join(', ')+']\n          done: ['+tasks[0]+']\n        expected: ['+selected.expected.join(', ')+']':base;
   el('reports').replaceChildren();
   for(const [label,fn] of Object.entries(versions)){
     const row=document.createElement('div'), status=document.createElement('b');

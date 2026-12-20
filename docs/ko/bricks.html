@@ -30,7 +30,7 @@
 <body>
 <a href="#article" class="skip">본문으로 건너뛰기</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/bricks.html">English</option><option value="ko" lang="ko" data-page="../ko/bricks.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/bricks.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/bricks.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/bricks.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/bricks.html">Español</option><option value="ru" lang="ru" data-page="../ru/bricks.html">Русский</option><option value="fr" lang="fr" data-page="../fr/bricks.html">Français</option><option value="de" lang="de" data-page="../de/bricks.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/bricks.html">English</option><option value="ko" lang="ko" data-page="../ko/bricks.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/bricks.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/bricks.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/bricks.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/bricks.html">Español</option><option value="ru" lang="ru" data-page="../ru/bricks.html">Русский</option><option value="fr" lang="fr" data-page="../fr/bricks.html">Français</option><option value="de" lang="de" data-page="../de/bricks.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -44,7 +44,7 @@
 <a href="concepts.html#context">AI 코딩과 명세의 역할</a>
 <a href="concepts.html#iteration">점진적 개발과 피드백</a>
 <a href="concepts.html#markdown-and-yaml">Markdown과 YAML</a>
-<a href="concepts.html#maturity">명세 성숙도와 구현 검증</a>
+<a href="concepts.html#checks">명세 검사와 구현 검증</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">전체 예제</a>
@@ -56,16 +56,17 @@
 <a href="grove.html">새싹 서바이벌</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">outputs 폴더와 버전 관리</a>
-<a href="guides.html#compare">AI가 만든 두 화면 비교하기</a>
+<a href="outputs.html">메인과 비교용 버전</a>
+<a href="guides.html#compare">두 화면을 비교해 반영하기</a>
 <a href="guides.html#existing">기존 프로젝트에 적용하기</a>
 <a href="guides.html#handoff">새 대화에서 이어서 개발하기</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">project.yml 구조</a>
-<a href="spec.html#maturity">기능별 명세 성숙도</a>
+<a href="spec.html#structure">프로젝트와 명세 파일</a>
+<a href="spec.html#requirements">기능, 규칙, 테스트</a>
 <a href="spec.html#yaml-fields">YAML 필드별 작성 방법</a>
 <a href="spec.html#files">기능별로 파일 나누기</a>
+<a href="spec.html#history">변경 이력 남기기</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -107,14 +108,15 @@
 <div class="court-controls"><button class="button" data-go>시작</button><button class="clear" data-reset aria-label="↺ 초기화">↺</button></div>
 <p>공이 돌아오기 전에 여러 개를 깨 보세요.</p></div>
 </div>
-<div class="code"><div>project.yml · 첫 명세</div><pre id="base">project: Brick Breaker
+<div class="code"><div>project.yml · 첫 명세</div><pre id="base">kimjang: "0.5"
+project: Brick Breaker
 desc: Clear a wall of bricks by bouncing balls off a paddle.
 features:
   - name: Play
     rules:
       - Clear all the bricks to win.
       - Lose only when no balls remain and bricks are still standing.
-  - name: Combo</pre></div>
+  - Combo</pre></div>
 </section>
 <section><div class="tag">02　/　Selective Merge</div>
 <h2>세 기능이 만나면 새 질문이 생깁니다</h2>
@@ -122,7 +124,7 @@ features:
 <div class="merge-preview">
 <strong>Merge Preview</strong>
 <div class="merge-source"><span>A　↗</span><span>B　● ●</span><span>C　×3</span><b>→　D</b></div>
-<p>세 원본은 보존하고 D를 따로 만듭니다. C에는 공이 하나뿐이라 두 공이 번갈아 벽돌을 깼을 때의 점수는 아직 정해지지 않았습니다.</p></div>
+<p>계획은 A, B, C를 보존하고 네 번째 대안 D를 만드는 것입니다. C에는 공이 하나뿐이어서 두 공이 번갈아 벽돌을 깼을 때의 점수는 아직 정하지 않았습니다.</p></div>
 <p>첫 번째 공, 두 번째 공, 다시 첫 번째 공 순으로 벽돌을 하나씩 깼습니다. 그동안 패들에 닿은 공은 없습니다. 콤보를 공유하면 60점, 따로 세면 40점입니다. 어느 쪽이 더 재미있을까요?</p>
 <div class="actions">
 <button class="capture" data-policy="shared" aria-pressed="true">콤보 공유</button>
@@ -138,7 +140,7 @@ features:
 </section>
 <section class="finish" id="result"><div class="tag">04　/　완성된 버전</div>
 <h2>직접 합친 버전으로 한 판 해 봅시다</h2>
-<p>위에서 방식을 바꾸면 D만 처음부터 다시 시작합니다. 플레이한 뒤 다음 버전에도 같은 규칙이 필요할 때만 명세에 반영하세요.</p>
+<p>콤보 방식을 바꿀 때마다 D가 다시 시작합니다. 직접 플레이한 뒤 D에서만 시험할지, 메인에도 적용할지 선택하세요. 아래 명세는 메인에 반영되는 내용을 보여 줍니다.</p>
 <div class="brick-final"><div class="result-bar"><strong>벽돌 깨기 · D</strong><span id="game-policy"></span></div>
 <div class="court" id="court-D">
 <div class="court-label"><strong>D</strong><span class="ball-count" title="남은 공"><span aria-hidden="true">● × </span><b data-balls>1</b></span><span>점수 <b data-score>0</b></span></div>
@@ -146,14 +148,14 @@ features:
 <div class="court-controls"><button class="button" data-go>시작</button><button class="clear" data-reset aria-label="↺ 초기화">↺</button></div>
 </div>
 </div>
-<div class="actions"><button class="capture" id="keep" aria-pressed="false">다음 버전에도 이 규칙 유지</button>
+<div class="actions"><button class="capture" id="keep" aria-pressed="false">D의 규칙을 메인에 적용</button>
 <button class="capture" id="local" aria-pressed="true">D에서만 시험</button></div>
-<div class="code"><div>project.yml</div><pre id="updated"></pre></div>
+<div class="code"><div>project.yml · 메인</div><pre id="updated"></pre></div>
 <dl class="recap">
 <div><dt>처음 요청</dt><dd>브라우저에서 할 수 있는 벽돌 깨기 게임을 세 가지로 만들어 줘. A는 공이 패들에 닿는 위치로 반사각을 조절하고, B는 아이템을 받으면 공이 두 개가 되게 해 줘. C는 패들에 닿기 전까지 연속으로 깬 벽돌에 10점, 20점, 30점씩 줘.</dd></div>
 <div><dt>지금은</dt><dd id="decision" aria-live="polite"></dd></div>
 </dl>
-<p class="takeaway">세 버전 중 하나를 통째로 선택할 필요는 없습니다. 합친 뒤 새로 생긴 규칙도 직접 플레이한 다음에 결정할 수 있습니다.</p>
+<p class="takeaway">D를 만든 것은 조합을 시험하기 위해서입니다. 메인에 반영하겠다고 정하면 AI는 필요한 기능과 규칙을 메인에 가져와 함께 검증합니다. D의 파일을 통째로 덮어쓰지는 않습니다.</p>
 </section>
 </article>
 <!-- pager -->

@@ -29,7 +29,7 @@
 <body>
 <a href="#article" class="skip">Ir para o conteúdo</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Escolher idioma"><option value="en" lang="en" data-page="../en/pixel.html">English</option><option value="ko" lang="ko" data-page="../ko/pixel.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pixel.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pixel.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pixel.html" selected>Português (Brasil)</option><option value="es" lang="es" data-page="../es/pixel.html">Español</option><option value="ru" lang="ru" data-page="../ru/pixel.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pixel.html">Français</option><option value="de" lang="de" data-page="../de/pixel.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Escolher idioma"><option value="en" lang="en" data-page="../en/pixel.html">English</option><option value="ko" lang="ko" data-page="../ko/pixel.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pixel.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pixel.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pixel.html" selected>Português (Brasil)</option><option value="es" lang="es" data-page="../es/pixel.html">Español</option><option value="ru" lang="ru" data-page="../ru/pixel.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pixel.html">Français</option><option value="de" lang="de" data-page="../de/pixel.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -43,7 +43,7 @@
 <a href="concepts.html#context">IA e especificações</a>
 <a href="concepts.html#iteration">Desenvolvimento incremental</a>
 <a href="concepts.html#markdown-and-yaml">Markdown e YAML</a>
-<a href="concepts.html#maturity">Maturidade e verificação</a>
+<a href="concepts.html#checks">Validação da especificação e verificação da implementação</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Todos os exemplos</a>
@@ -55,16 +55,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Versões em outputs/</a>
-<a href="guides.html#compare">Comparar duas telas criadas pela IA</a>
+<a href="outputs.html">Versão principal e alternativas</a>
+<a href="guides.html#compare">Compare duas interfaces e aplique as mudanças</a>
 <a href="guides.html#existing">Usar em um projeto existente</a>
 <a href="guides.html#handoff">Continuar em outro chat</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Estrutura do project.yml</a>
-<a href="spec.html#maturity">Maturidade por recurso</a>
+<a href="spec.html#structure">Projeto e arquivos de especificação</a>
+<a href="spec.html#requirements">Recursos, regras e testes</a>
 <a href="spec.html#yaml-fields">Campos YAML</a>
 <a href="spec.html#files">Separar funcionalidades em arquivos</a>
+<a href="spec.html#history">Registrar o histórico de mudanças</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -103,10 +104,11 @@
 <section><div class="tag">02　/　Evolve · Aperfeiçoar uma versão</div><h2>Quanto é necessário para reverter as alterações feitas?</h2>
 <p>Ambas as políticas produzem o mesmo resultado, mesmo quando se desenha uma única célula. Mantenha o botão do mouse pressionado e desenhe cinco células de uma só vez para ver a diferença.</p>
 <div class="agent-prompt">
-<blockquote>Adicione o recurso de desfazer e refazer. Que haja um modo de desfazer uma célula, e outro modo de desfazer um traço. Quero compará-los depois de desenhar uma linha azul através de cinco células vermelhas.</blockquote>
+<blockquote>Preserve a versão principal e crie duas alternativas com Desfazer e Refazer. Em A, desfaça uma célula por vez e em B, um traço inteiro. Faça uma linha azul de uma só vez sobre cinco células vermelhas e clique em Desfazer para comparar.</blockquote>
 </div>
-<p>Por enquanto, o <code>History</code> apenas indica que precisamos de funções de desfazer e refazer. Vamos decidir qual unidade de mudança usar depois de testarmos as duas versões.</p>
-<div class="code"><div>project.yml · Especificação inicial<button data-copy>Copiar</button></div><pre id="base">project: Pixel Paint
+<p>O recurso <code>History</code> gerencia o histórico de edição do desenho e define como funcionam Desfazer e Refazer. O campo YAML <code>history</code> registra as mudanças no projeto.</p>
+<div class="code"><div>project.yml · Especificação inicial<button data-copy>Copiar</button></div><pre id="base">kimjang: "0.5"
+project: Pixel Paint
 desc: Draw a small icon on a 12 by 12 grid in a browser.
 features:
   - name: Drawing
@@ -126,10 +128,10 @@ features:
 <p>Apenas a última célula fica vermelha em A. Todas as cinco células ficam vermelhas em B. Agora, desenhe outra célula logo após a operação de “Desfazer”. Nenhuma das versões permite que você edite novamente o conteúdo anterior.</p></section>
 <section><div class="tag">03　/　Capture · Atualize as especificações</div><h2>Por que não podemos testar o “Undo” apenas com a imagem pronta?</h2>
 <p>Um único movimento ao longo de cinco células parece ser o mesmo que cinco cliques separados. Desfazer esse movimento restaura cinco células no primeiro caso e apenas uma no segundo caso. Um movimento é caracterizado pelo ato de pressionar o botão do mouse e, em seguida, soltá-lo.</p>
-<p>Escolha uma unidade abaixo para ver como um caso organiza o <strong>estado inicial, a sequência de edição e o resultado esperado</strong> na especificação.</p>
+<p>Escolha a unidade para a versão principal. O pedido à IA, a sequência de edição e o resultado esperado na especificação serão atualizados juntos.</p>
 <div class="actions"><button class="capture" data-pick="cell">A · Uma célula</button><button class="capture" data-pick="stroke">B · Um traço</button><button class="clear" data-pick="">Decidir depois</button></div>
 <div class="agent-prompt"><blockquote id="decision-request"></blockquote></div>
-<div class="code"><div>project.yml · Histórico de edições<button data-copy>Copiar</button></div><pre id="updated"></pre></div>
+<div class="code"><div>project.yml · Regra de Desfazer da versão principal<button data-copy>Copiar</button></div><pre id="updated"></pre></div>
 <h3>Comece com a mesma imagem e altere a sequência.</h3>
 <p>O primeiro teste avalia o número de células vermelhas restauradas por meio do recurso “Undo”. Os próximos dois testes comparam o processo de “Redo” imediatamente após o “Undo”, com o processo de “Redo” após uma nova edição.</p>
 <div class="checklist" id="checks" aria-live="polite"></div>
@@ -138,7 +140,7 @@ features:
 
 <section id="repair">
 <div class="tag">04　/　Lint · Test · Repair</div>
-<h2>Uma especificação válida pode ter uma implementação com erros</h2><p>O Level indica a precisão com que um recurso foi especificado. Escolha acima o que desfazer de cada vez. Com uma regra e um caso completo, History chega ao Level 2. Mesmo que o kjlint aprove a especificação, você ainda precisa testar esse caso na implementação.</p>
+<h2>Uma especificação válida pode ter uma implementação com erros</h2><p>Mesmo desenhando da mesma forma, a unidade de Desfazer define quais células são restauradas. Sua escolha adiciona uma regra e um teste a <code>History</code>. Confira quantas células mudam de fato na tela.</p><p>Em um projeto real, verificamos a implementação conforme as regras da versão principal. Aqui usamos uma cópia com comportamento diferente de propósito para mostrar a falha e a correção.</p>
 <div class="agent-prompt"><blockquote>Teste uma cópia da versão que usa a outra unidade para desfazer edições. Confirme a falha, corrija apenas a cópia e repita o mesmo teste.</blockquote></div>
 <div class="diagnosis">
 <div class="actions"><button class="button" id="repair-run">Corrigir a cópia e testar de novo</button><button class="clear" id="repair-reset">Reproduzir a falha</button></div>
@@ -159,7 +161,7 @@ features:
 
 <dl class="recap">
 <div><dt>Pedido inicial</dt><dd>Crie um editor de 12×12 pixels para desenhar ícones usando o mouse no navegador. Permita-me escolher uma cor, desenhar linhas e apagar elas. Inclua também um botão de morango que eu possa pintar.</dd></div>
-<div><dt>Resultado atual</dt><dd><span id="paint-now" data-a="Pinte cinco células em um traço e use Undo. Só a última volta à cor original." data-b="Pinte cinco células em um traço e use Undo. Todas as cinco voltam às cores originais." data-later="A escolha continua em aberto. Você pode seguir testando esta configuração. Só os requisitos em comum entram na especificação."></span></dd></div>
+<div><dt>Resultado atual</dt><dd><span id="paint-now" data-a="Pinte cinco células em um traço e use Undo. Só a última volta à cor original." data-b="Pinte cinco células em um traço e use Undo. Todas as cinco voltam às cores originais." data-later="Decisão adiada. Você pode continuar testando estes ajustes. A escolha ainda não entrou na especificação principal."></span></dd></div>
 </dl>
 <p class="takeaway">A imagem guarda o ícone pronto. Ao registrar os passos e as cores esperadas na especificação, você pode conferir se Undo continua funcionando do mesmo jeito depois de reescrevê-lo.</p>
 </section>

@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">跳到正文</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/tools.html">English</option><option value="ko" lang="ko" data-page="../ko/tools.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/tools.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/tools.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/tools.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/tools.html">Español</option><option value="ru" lang="ru" data-page="../ru/tools.html">Русский</option><option value="fr" lang="fr" data-page="../fr/tools.html">Français</option><option value="de" lang="de" data-page="../de/tools.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/tools.html">English</option><option value="ko" lang="ko" data-page="../ko/tools.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/tools.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/tools.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/tools.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/tools.html">Español</option><option value="ru" lang="ru" data-page="../ru/tools.html">Русский</option><option value="fr" lang="fr" data-page="../fr/tools.html">Français</option><option value="de" lang="de" data-page="../de/tools.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="concepts.html#context">AI 编程与规范的作用</a>
 <a href="concepts.html#iteration">增量开发与反馈</a>
 <a href="concepts.html#markdown-and-yaml">Markdown 与 YAML</a>
-<a href="concepts.html#maturity">规范成熟度与实现验证</a>
+<a href="concepts.html#checks">规范检查与实现验证</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">全部示例</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">幼苗生存战</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">在 outputs/ 中管理版本</a>
-<a href="guides.html#compare">比较 AI 做的两个界面</a>
+<a href="outputs.html">主版本与对比版本</a>
+<a href="guides.html#compare">对比两个界面，选取所需部分</a>
 <a href="guides.html#existing">在现有项目中使用 Kimjang</a>
 <a href="guides.html#handoff">在新对话中继续开发</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">project.yml 的结构</a>
-<a href="spec.html#maturity">各功能的规范成熟度</a>
+<a href="spec.html#structure">项目与规范文件</a>
+<a href="spec.html#requirements">功能、规则和测试</a>
 <a href="spec.html#yaml-fields">YAML 字段说明</a>
 <a href="spec.html#files">按功能拆分文件</a>
+<a href="spec.html#history">记录变更历史</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="#lint">kjlint</a>
@@ -76,19 +77,19 @@
 <div id="article" class="doc-body">
 <article class="focus essay">
 <div class="intro" id="lint"><h1>规范工具</h1>
-<p>将 JSON 模式与系统连接起来，以便在输入时及时发现拼写错误的字段。使用 <code>kjlint</code> 来查找缺少测试案例的功能。这两种工具都附带了 <a href="installation.html#skills">Kimjang Skill</a>。</p></div>
+<p>Kimjang Skill 包含检查规范的 <code>kjlint</code> 和帮助编辑器发现字段错误的 JSON Schema。两者都<a href="installation.html#skills">随 Skill 一起安装</a>。</p></div>
 <section>
-<h2>使用 kjlint 工具来检查每个功能是否正常运行。</h2>
-<p>在编辑规范之后，代理会运行 <code>kjlint</code> 来检查 YAML 结构。<a href="spec.html#maturity">Level</a> 表示每个功能的详细程度。</p>
+<h2>用 kjlint 检查规范结构</h2>
+<p>AI 修改规范后会运行 <code>kjlint</code>。Python 和 Node.js 两个版本都读取 <code>project.yml</code>、拆分后的 <code>features/</code> 和可选的 <code>history.yml</code>。其他项目或 <code>outputs/</code> 下的备选版本单独检查。</p><p>检查过哪些文件，可以查看 <code>--json</code> 结果中的 <code>files</code>。如果只改了变更记录，规范差异为 0 条。</p>
 <p>仅用于验证目的，请调用 Skill 并询问：“检查 <code>project.yml</code>，然后报告结果。”</p>
-<p>那么，<a href="sky.html#first-spec">第一个 Flappy Cat 规范</a>究竟是如何定义得分和抬升机制的呢？请运行这个 <a href="installation.html#runtime">Node.js</a> 命令来对比一下吧。</p>
+<p>以下是检查 <a href="sky.html#first-spec">Flappy Cat 第一份规范</a>的结果。若已为本项目安装 Codex Skill，可以在根目录运行以下命令。</p>
 <div class="code"><div>從項目根目錄開始· Codex的項目安裝<button data-copy>复制</button></div><pre>node .agents/skills/kimjang/scripts/kjlint.mjs project.yml</pre>
 <div class="out">示例输出 · Flappy Cat</div>
-<!-- lint-preview --><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
-<span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
-<span class="ansi-32">PASS</span> (2 features)</pre><!-- /lint-preview -->
+<!-- lint-preview --><pre class="out"><span class="ansi-36">Score</span>  rules=2 tests=1
+<span class="ansi-36">Lift</span>  rules=0 tests=0
+<span class="ansi-32">PASS</span> (2 features, 4 rules, 1 test)</pre><!-- /lint-preview -->
 </div>
-<p><code>Score</code>有两个规则和一个示例。<code>Lift</code>没有规则。因此，结果为<strong>PASS</strong>，因为该命令仅检查结构。将<code>--target case</code>与<code>--feature</code>结合使用，可以要求为特定特性提供一个案例。</p>
+<p>计分（<code>Score</code>）有两条规则和一个测试。上升动作（<code>Lift</code>）还没有规则。总数还包含整个项目共用的两条规则。<code>PASS</code> 表示文件结构正确。</p>
 <a class="link" href="kjlint.html">使用 Python 和 Node.js 命令得到的结果 →</a>
 </section>
 <section id="schema">

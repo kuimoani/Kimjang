@@ -92,13 +92,13 @@ function choose(key){
   document.querySelectorAll('[data-rule]').forEach(b=>b.setAttribute('aria-pressed',String(key===b.dataset.rule)));
   const selected=decisions[key];
   el('decision-request').textContent=key==='A'
-    ? '방금 체크한 일을 다시 찾기 편하게 원래 자리에 그대로 둬. 글자 크기는 나중에 정할게.'
+    ? '메인에서 완료한 일은 원래 자리에 그대로 둬. 글자 크기는 유지해 줘.'
     : key==='B'
-      ? '다음 일을 바로 처리할 수 있게 앞으로도 완료한 일은 목록 아래로 옮겨 줘. 글자 크기는 나중에 정할게.'
+      ? 'B처럼 완료한 일을 아래로 보내는 기능만 메인에 적용해 줘. 글자 크기는 유지해 줘.'
       : '두 버전을 좀 더 써 볼게. 정렬 규칙은 아직 명세에 추가하지 마.';
   const base=el('base').textContent.trimEnd();
-  el('stage').textContent=selected?'규칙과 예시 추가':'아직 결정하지 않음';
-  el('chosen').textContent=base+(selected?'\n    rules:\n      - '+selected.rule+'\n    examples:\n      - input:\n          items: ['+tasks.join(', ')+']\n          done: ['+tasks[0]+']\n        expected: ['+selected.expected.join(', ')+']':'');
+  el('stage').textContent=selected?'규칙과 테스트 추가':'아직 결정하지 않음';
+  el('chosen').textContent=selected?base.replace('  - Completed task order','  - name: Completed task order')+'\n    rules:\n      - '+selected.rule+'\n    tests:\n      - name: Complete the first task\n        input:\n          items: ['+tasks.join(', ')+']\n          done: ['+tasks[0]+']\n        expected: ['+selected.expected.join(', ')+']':base;
   el('reports').replaceChildren();
   for(const [label,fn] of Object.entries(versions)){
     const row=document.createElement('div'), status=document.createElement('b');

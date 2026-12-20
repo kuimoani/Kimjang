@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Quickstart · 最初のプロジェクトはメモ帳にしましょう · Kimjang</title>
-<meta name="description" content="メモ帳のデザインと保存方法を実際に使い比べて、気に入った組み合わせを仕様に残してみましょう。">
+<meta name="description" content="メモ帳を1つ作り、画面と保存方法を比べます。気に入った組み合わせをメイン版に取り入れて、文字数の表示も追加します。">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -29,7 +29,7 @@
 <body>
 <a href="#article" class="skip">本文に移動</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/quickstart.html">English</option><option value="ko" lang="ko" data-page="../ko/quickstart.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/quickstart.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/quickstart.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/quickstart.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/quickstart.html">Español</option><option value="ru" lang="ru" data-page="../ru/quickstart.html">Русский</option><option value="fr" lang="fr" data-page="../fr/quickstart.html">Français</option><option value="de" lang="de" data-page="../de/quickstart.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/quickstart.html">English</option><option value="ko" lang="ko" data-page="../ko/quickstart.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/quickstart.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/quickstart.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/quickstart.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/quickstart.html">Español</option><option value="ru" lang="ru" data-page="../ru/quickstart.html">Русский</option><option value="fr" lang="fr" data-page="../fr/quickstart.html">Français</option><option value="de" lang="de" data-page="../de/quickstart.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -43,7 +43,7 @@
 <a href="concepts.html#context">AI コーディングと仕様の役割</a>
 <a href="concepts.html#iteration">段階的な開発とフィードバック</a>
 <a href="concepts.html#markdown-and-yaml">Markdown と YAML</a>
-<a href="concepts.html#maturity">仕様の成熟度と実装の検証</a>
+<a href="concepts.html#checks">仕様のチェックと実装の検証</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">すべての例</a>
@@ -55,16 +55,17 @@
 <a href="grove.html">新芽のサバイバル</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">outputs/ でのバージョン管理</a>
-<a href="guides.html#compare">AI が作った2つの画面を比べる</a>
+<a href="outputs.html">メイン版と比較用のバージョン</a>
+<a href="guides.html#compare">2つの画面を比べて取り入れる</a>
 <a href="guides.html#existing">既存のプロジェクトに導入する</a>
 <a href="guides.html#handoff">新しいチャットで作業を続ける</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">project.yml の構成</a>
-<a href="spec.html#maturity">機能ごとの仕様の成熟度</a>
+<a href="spec.html#structure">プロジェクトと仕様ファイル</a>
+<a href="spec.html#requirements">機能、ルール、テスト</a>
 <a href="spec.html#yaml-fields">YAML フィールド一覧</a>
 <a href="spec.html#files">機能ごとにファイルを分ける</a>
+<a href="spec.html#history">変更履歴を残す</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -80,7 +81,7 @@
 <article class="focus essay notepad-guide">
 <div class="intro">
 <h1>最初のプロジェクトはメモ帳にしましょう</h1>
-<p>会議中に次の予定をさっと書き留められるメモ帳が必要です。どんな画面が読みやすいか、毎回「保存」を押すほうがよいか、実際に使って決めてみましょう。</p>
+<p>会議中に次の予定を書き留め、後で読み返せるメモ帳を作ってみましょう。自動保存やダークモードは後で考えるとして、まずはメモを1件保存してみます。</p>
 <img class="notepad-vision" src="../assets/notepad/vision.webp" width="1740" height="696" alt="ノートパソコンの前で、罫線の入った紙のようなメモ帳を思い描く人。">
 </div>
 
@@ -91,14 +92,43 @@
 
 <section id="generate">
 <div class="sketch-step">
-  <div><div class="tag">01　/　styles</div>
-    <h2>どちらが読みやすいですか？</h2>
-    <p>まずは同じメモを2通りのデザインで表示してみましょう。保存方法は同じにして、画面だけを比べます。</p>
+  <div><div class="tag">01　/　Generate</div>
+    <h2>メモを保存して開き直しましょう</h2>
+    <p>空のプロジェクトフォルダーを開き、次のように依頼します。ここでは最初のメモ帳を Paper と呼びます。</p>
   </div>
   <img src="../assets/notepad/generate.webp" width="600" height="400" alt="鉛筆がメモの最初の行を書いています。">
 </div>
-<div class="agent-prompt"><blockquote>ブラウザで使えるメモ帳を2種類作って。Paper は黄色い罫線入りの紙、Night は紺色の背景に明るい文字にして。どちらも保存ボタンを押したときだけ保存して。</blockquote></div>
-<p>片方に入力すると、もう片方にも同じ内容が表示されます。どちらのメモ帳も「保存」を押したときだけ保存されます。</p>
+<div class="agent-prompt"><blockquote>ブラウザで使えるメモ帳を作って。黄色い罫線入りノートみたいな見た目にして、保存ボタンを押したら、開き直しても書いた内容が残るようにして。HTML ファイル1つで動かしたい。</blockquote></div>
+<p>最初の依頼ではメモ帳が1つあれば十分です。AI はメイン版の仕様 <code>project.yml</code> と、実行するファイル <code>app/index.html</code> を作ります。</p>
+<div class="pair output-specs" id="first-files">
+  <div class="code note-tree"><div>notepad/</div><pre>├── project.yml
+└── app/
+    └── index.html</pre></div>
+  <div class="code"><div>project.yml</div><pre id="initial-spec"></pre></div>
+</div>
+<p>仕様の1行目の <code>kimjang: "0.5"</code> はこのファイルの記法のバージョンです。<code>project: Notepad</code> は AI が付けたプロジェクト名です。必須なのはこの2つだけで、残りは依頼に合わせて記入します。</p>
+<p>メモを書いて保存し、少し書き換えてから開き直しましょう。最後に保存ボタンを押した時点の文章が残っています。</p>
+<div class="pad-demo" id="main-first" data-theme="Paper">
+<div class="pad-head"><label for="first-note">Paper</label><button class="button" type="button" data-save>保存</button></div>
+<textarea id="first-note" rows="2">金曜の会議は15時</textarea>
+<div class="pad-bar"><output></output><button class="capture" data-open>開き直す</button></div></div>
+<p class="demo-note">このページで保存と開き直しを試せます。ページを再読み込みすると初期状態に戻ります。</p>
+</section>
+<section id="design"><div class="tag">02　/　styles</div><h2>暗い背景でも読みやすいでしょうか？</h2>
+<p>夜にメモを読むと、紙のように明るい背景がまぶしく感じられます。今のメモ帳は残して、暗い背景の画面も作って比べましょう。</p>
+<div class="agent-prompt"><blockquote>今のメモ帳はそのまま残して、紺色の背景に明るい文字を使う Night 版を作って。罫線は消して、保存方法は変えないで。</blockquote></div>
+<p>初めて別案を頼んだので <code>outputs/</code> ができました。中の <code>001-night/</code> が比較用のバージョンです。メイン版と Night はそれぞれ独自の仕様と実行ファイルを持ちます。</p>
+<div class="code note-tree"><div>notepad/</div><pre>├── project.yml
+├── app/index.html
+└── <b>outputs/001-night/</b>
+    ├── project.yml
+    └── app/index.html</pre></div>
+<p>どちらもプロジェクト名と仕様のバージョンは同じです。Night で変わったのは <code>styles</code> だけです。保存方法を定める <code>features</code> は同じです。</p>
+<div class="pair output-specs" id="design-specs">
+  <div class="code"><div id="Paper-path">project.yml</div><pre id="Paper-spec"></pre></div>
+  <div class="code"><div id="Night-path">outputs/001-night/project.yml</div><pre id="Night-spec"></pre></div>
+</div>
+<p>2つの画面に同じ文章を表示しています。文字の読みやすさを比べられるよう、このページでは入力した文章だけを両方の画面に反映します。</p>
 <div id="designs" class="pair">
 <div class="pad-demo" data-theme="Paper">
   <div class="pad-head"><label for="Paper-text">Paper</label><button class="button" type="button" data-save>保存</button></div>
@@ -111,8 +141,7 @@
   <div class="pad-bar"><output></output></div>
 </div>
 </div>
-<p class="demo-note">ページを再読み込みするとデモがリセットされます。</p>
-<p>次のステップで試すデザインを選んでください。AI が作った各成果物（Output）の <code>project.yml</code> で、こうした画面の見た目を指定する項目が <a href="spec.html#styles"><code>styles</code></a> です。</p>
+<p>次のステップで保存方法を比べる画面を選びます。この選択は比較画面にだけ反映されます。</p>
 <div class="pad-choices" role="group" aria-label="メモ帳のデザイン">
 <button class="capture" type="button" data-design="Paper" aria-pressed="true">Paper</button>
 <button class="capture" type="button" data-design="Night" aria-pressed="false">Night</button>
@@ -120,14 +149,14 @@
 
 <section id="compare">
 <div class="sketch-step">
-  <div><div class="tag">02　/　features</div>
-    <h2>保存し忘れるとどうなるでしょうか？</h2>
-    <p>金曜の会議が15時から16時に延期になりました。選んだデザインはそのままに、今度は <code>features</code> に書く保存方法を比べてみましょう。</p>
+  <div><div class="tag">03　/　features</div>
+    <h2>会議の時間が変わったのに、保存し忘れたら？</h2>
+    <p>金曜の会議が15時から16時に延期されました。メモを直してすぐに閉じたら、新しい予定は残るでしょうか。今度は見た目を変えずに、保存方法だけを変えてみます。</p>
   </div>
   <img src="../assets/notepad/compare.webp" width="600" height="400" alt="一方のメモ帳には保存ボタンがあり、もう一方は入力中に自動で保存します。">
 </div>
 <div class="agent-prompt"><blockquote id="compare-request"></blockquote></div>
-<p>どちらのメモ帳にも「金曜の会議は15時」と保存してあります。<strong>両方を16時に変更</strong>を押したら、「保存」を押さずに<strong>両方を開き直す</strong>を押してみてください。</p>
+<p>まず <b>両方を16時に変更</b> を押します。保存ボタンは押さずに <b>両方を開き直す</b> を押してください。</p>
 <div class="pad-comparison" id="pair-notes">
   <div class="pair">
     <div class="pad-demo" id="manual-note">
@@ -144,18 +173,18 @@
   <div class="pad-tools"><button class="capture" type="button" id="reschedule">両方を16時に変更</button><button class="button" type="button" id="reopen-pair">両方を開き直す</button><button class="clear" type="button" data-reset>↺ リセット</button></div>
   <output role="status">どちらのバージョンも、同じ会議を保存しています。</output>
 </div>
-<p>A は最後に保存した15時に戻り、B には先ほど変更した16時が表示されます。以下は2つの Output の仕様の全文です。<code>styles</code> は同じですが、<code>features</code> の保存ルールが異なります。</p>
+<p>手動保存は15時に戻り、自動保存では16時のままです。2つ目の別案 <code>002-auto</code> は <code>styles</code> を変えずに、<code>features</code> の保存ルールだけを変えました。</p>
 <div class="pair output-specs">
   <div class="code"><div id="manual-path"></div><pre id="manual-spec"></pre></div>
-  <div class="code"><div>outputs/003-auto/project.yml</div><pre id="auto-spec"></pre></div>
+  <div class="code"><div>outputs/002-auto/project.yml</div><pre id="auto-spec"></pre></div>
 </div>
 </section>
 
 <section id="capture">
 <div class="sketch-step">
-  <div><div class="tag">03　/　Capture</div>
-    <h2>次はどんなメモ帳を作りましょうか？</h2>
-    <p>今後も使いたいデザインと保存方法を選びましょう。その組み合わせを AI に伝えると、AI が共通の要件としてルートの <code>project.yml</code> に記録します。</p>
+  <div><div class="tag">04　/　Selective Merge · Capture</div>
+    <h2>どのメモ帳を使い続けたいですか？</h2>
+    <p>先ほどどちらの画面を試したかにかかわらず、ここではメイン版のデザインと保存方法を別々に選べます。たとえば Night で自動保存を試した後、メイン版には Paper のデザインを残し、自動保存だけを取り入れられます。必要な部分だけを取り込む操作を <b>Selective Merge</b> と呼びます。</p>
   </div>
   <img src="../assets/notepad/capture.webp" width="600" height="400" alt="メモ帳を試し、残すと決めた動作を書き留める開発者。">
 </div>
@@ -172,8 +201,9 @@
 </div>
 </div>
 <div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
-<div class="code"><div>project.yml · メモ帳</div><pre id="chosen"></pre></div>
-<div id="verify"><h3>16時に変更して保存せずに開き直したとき</h3>
+<p>保存ルールの違いは小さく見えますが、時刻を書き換え、保存せずに閉じて開き直すと違いがはっきりします。保存方法を選ぶと、この状況を該当ルールの <code>tests</code> に記録します。</p>
+<div class="code"><div>project.yml · 反映後のメイン版の仕様</div><pre id="chosen"></pre></div>
+<div id="verify"><h3>新しい保存ルールで両方を確かめると</h3>
 <div id="checks" aria-live="polite">
   <table class="reference-grid">
     <thead><tr><th scope="col">確認項目</th><th scope="col">期待結果</th><th scope="col">A · 手動保存</th><th scope="col">B · 自動保存</th></tr></thead>
@@ -182,7 +212,16 @@
   <p id="note-verdict"></p>
 </div>
 </div>
-<p>デザインだけを変えるなら <code>styles</code> を、保存方法を変えるなら <code>features</code> を編集します。<a href="pomodoro.html#timer-styles">Pomodoro Timer で片方の Output だけを変更する手順も見てみましょう。</a></p>
+</section>
+<section id="continue">
+<div class="tag">05　/　Evolve</div>
+<h2>メイン版に文字数を表示してみましょう</h2><p>今回は作業先を指定しません。AI が最後に作ったフォルダーは <code>002-auto</code> ですが、次の依頼はメイン版に適用されます。</p>
+<div class="agent-prompt"><blockquote>入力欄の下に今の文字数を表示して。デザインと保存方法は変えずに、保存した文章を開き直したときも文字数が合っているか確かめて。</blockquote></div>
+<div class="pad-demo" id="main-result" data-theme="Paper">
+<div class="pad-head"><label for="final-note">メイン版</label><button class="button" data-save>保存</button><span data-auto>自動保存</span></div>
+<textarea id="final-note" rows="2"></textarea>
+<div class="pad-bar"><output></output><button class="capture" data-open>開き直す</button></div></div>
+<p>メモを直して開き直しましょう。文字数が変わっても、選んだデザインと保存方法はそのままです。こうしてメイン版に機能を追加し続けられます。また比べたくなったら、2つの別案を開いてみてください。</p><p><a href="outputs.html">作業フォルダーの選び方と変更履歴を見る →</a></p>
 </section>
 </article>
 <!-- pager -->

@@ -9,6 +9,10 @@ metadata:
 
 Start with the main project's `project.yml` and its [features/ tree](references/specification.md#feature-files). This is the default target in every conversation. A single specification is enough. Preserve an existing source layout. For a new implementation use `app/` by default. Follow [Scope and language](references/specification.md#scope-and-language) and reply in the user's language. Resolve Skill resources from this SKILL.md directory.
 
+Start every main and alternative `project.yml` with `kimjang: "0.5"` and `project: <name>`. Use the requested or established name, or choose a short working name without interrupting the user. Keep feature files and `history.yml` header-free. Never stamp an incompatible spec as current.
+
+Write `features` and `rules` as **strings first**. Expand a string in place to `name` only when adding detail. Rules may contain rules. For [tests](references/specification.md#tests) use `name`, optional `desc`, `input` and `expected` on the owning rule or feature. No score or test quota. [Check older syntax](references/specification.md#earlier-formats) before editing existing YAML.
+
 Read [Alternatives](references/outputs.md) when comparing versions, editing an experiment or adopting an older layout. Only create Outputs on request. Apply selected results to the main project through [Selective Merge](references/generate.md#selective-merge). Never switch the default, create a registry or sync specifications. If a legacy registry exists and no main app is identifiable, [resolve the transition](references/outputs.md#legacy-projects) before editing.
 
 For reference material or visual requirements, follow [Styles and references](references/specification.md#styles-and-references). Include [Visual Verification](references/verify.md#visual-verification) even when the request uses ordinary rules without a styles list.
@@ -46,15 +50,15 @@ Use [Decision Review](#decision-review) throughout the task and finish substanti
 
 - **Generate or Evolve**. Follow [Build](references/generate.md) on the main project unless the user targets an alternative. Respect [stack](references/specification.md#stack) and the requested scope. Use a [Capture Checkpoint](references/specification.md#capture-checkpoint) for important open choices. Verify the result, then check its [description and history](references/outputs.md#history).
 - **Review or verify only**. Follow the requested scope. Leave the implementation and specification unchanged. A review alone can stop after [Review](references/review.md).
-- **Write, Capture or lint**. Read [Specification](references/specification.md). Apply clear decisions without a separate approval step. Never require a maturity level before prototyping.
+- **Write, Capture or lint**. Read [Specification](references/specification.md). Apply clear decisions without a separate approval step. Build as soon as a useful first version is possible.
 
 ## Verify each implementation
 
-1. Read [Review](references/review.md) and list what each version must do. Check both sides of confirmed limits. During scoped development, [capture useful cases and examples](references/specification.md#cases-and-examples) for confirmed behavior before testing.
+1. Read [Review](references/review.md) and list what each version must do. Check both sides of confirmed limits. During scoped development, [capture useful tests](references/specification.md#tests) for confirmed behavior before testing.
 2. **Delegate verification** to one independent subagent when supported and allowed. Give it the absolute paths to [Verify](references/verify.md), each target specification and app, relevant source versions and agreed exceptions. For merges include the requested behaviors, source observations, exclusions and interaction checks. Ask it to follow Verify, run the checks and return evidence without changing the builds or spec. Pass on user constraints. Wait for its results. The verifier must not delegate again.
 3. If delegation is unavailable, fails or leaves gaps, read [Verify](references/verify.md) and run those checks yourself. A blocked tool should stop only the checks that require it.
 4. For implementation requests, follow [Repair](references/repair.md) for failures and retest. For verification only, report failures without repairs.
-5. During development, review any new boundary or transition the checks revealed. Apply the same [capture criteria](references/specification.md#cases-and-examples) and run affected checks again if expectations changed. Only the implementing agent updates specifications.
+5. During development, review any new boundary or transition the checks revealed. Apply the same [capture criteria](references/specification.md#tests) and run affected checks again if expectations changed. Only the implementing agent updates specifications.
 
 Report what ran, expected and observed outcomes, and evidence for each version. Separate PASS, FAIL and NOT TESTED. Identify who performed verification. Report unresolved gaps even when lint passes. Put subjective choices in Decision Review, outside the test scores.
 

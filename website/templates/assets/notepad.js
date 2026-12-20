@@ -39,12 +39,27 @@ function runCase(policy, before = meeting, after = changed) {
 }
 
 const designs = {Paper: '{{qsPaper}}', Night: '{{qsNight}}'};
+const manualRule = '{{jsnotepad03}}';
+
+function specLines(rule, design) {
+  return [
+    'kimjang: "0.5"',
+    'project: Notepad',
+    'stack: [HTML, CSS, JavaScript]',
+    ...(design ? ['styles:', '  - ' + designs[design]] : []),
+    'features:',
+    '  - name: Save',
+    '    rules:',
+    '      - '+'{{jsnotepad07}}',
+    ...(rule ? ['      - ' + rule] : []),
+  ];
+}
 
 function configure(policy, design = 'Paper', local = false) {
   const options = {
     manual: {
       request: '{{jsnotepad02}}',
-      rule: '{{jsnotepad03}}',
+      rule: manualRule,
       expected: meeting,
     },
     auto: {
@@ -58,24 +73,23 @@ function configure(policy, design = 'Paper', local = false) {
     },
   };
   const {request, rule, expected} = options[policy];
-  const yaml = [
-    'project: Notepad',
-    ...(local ? ['stack: [HTML, CSS, JavaScript]'] : []),
-    'styles:',
-    '  - ' + designs[design],
-    'features:',
-    '  - name: Save',
-    '    rules:',
-    '      - '+'{{jsnotepad07}}',
-  ];
-  if (rule) yaml.push('      - ' + rule);
-  if (rule && !local) yaml.push(
-    '    cases:',
-    '      - name: '+'{{jsnotepad08}}',
-    '        given: '+'{{jsnotepad09}}'.replace('{note}',meeting),
-    '        when: '+'{{jsnotepad10}}'.replace('{note}',changed),
-    '        then: '+'{{jsnotepad11}}'.replace('{note}',expected),
-  );
+  const yaml = specLines(rule || manualRule, design);
+  if (rule && !local) {
+    // Expand only the rule that owns the regression test.
+    yaml[yaml.length - 1] = '      - name: ' + rule;
+    yaml.push(
+      '        tests:',
+      '          - name: {{jsnotepad08}}',
+      '            input: ' + '{{jsnotepad09}}'.replace('{note}',meeting) + ' ' +
+                              '{{jsnotepad10}}'.replace('{note}',changed),
+      '            expected: ' + '{{jsnotepad11}}'.replace('{note}',expected),
+    );
+  }
+  if (!local && (design === 'Night' || policy === 'auto')) {
+    yaml.push('history:');
+    if (design === 'Night') yaml.push('  - {{qsHistoryNight}}');
+    if (policy === 'auto') yaml.push('  - {{qsHistoryAuto}}');
+  }
   return {request: ['{{qsKeep}}'.replace('{design}',design), request, '{{jsnotepad12}}'].join(' '), expected, yaml: yaml.join('\n')};
 }
 
@@ -95,6 +109,45 @@ if (typeof module !== 'undefined') module.exports = {Notepad, runCase, configure
 
 if (typeof document !== 'undefined') {
   const find = selector => document.querySelector(selector);
+
+  // Preserve the first generation when the reader changes later choices.
+  find('#initial-spec').textContent = specLines(manualRule,'Paper').join('\n');
+  for (const [name, style] of Object.entries(designs)) {
+    const spec = find('#' + name + '-spec');
+    for (const line of specLines(manualRule, name)) {
+      if (spec.hasChildNodes()) spec.append('\n');
+      if (line === '  - ' + style) {
+        const highlight = document.createElement('mark');
+        highlight.textContent = style;
+        spec.append('  - ', highlight);
+      } else spec.append(line);
+    }
+  }
+
+  function interactivePad(root, initial, count) {
+    const input = root.querySelector('textarea');
+    const save = root.querySelector('[data-save]');
+    const pad = new Notepad('manual', initial);
+    function render() {
+      if (input.value !== pad.text) input.value = pad.text;
+      root.querySelector('output').textContent = (count ? '{{qsChars}}'.replace('{n}',Array.from(pad.text).length) + ' · ' : '') + '{{jsnotepad27}} ' + (pad.saved || '{{jsnotepad28}}');
+    }
+    input.oninput = () => { pad.edit(input.value); render(); };
+    save.onclick = () => { pad.save(); render(); };
+    root.querySelector('[data-open]').onclick = () => { pad.reopen(); render(); };
+    render();
+    return (theme, mode) => {
+      root.dataset.theme = theme;
+      pad.policy = mode === 'auto' ? 'auto' : 'manual';
+      if (mode === 'auto') pad.save();
+      save.hidden = mode === 'auto';
+      root.querySelector('[data-auto]').hidden = mode !== 'auto';
+      root.querySelector('label').textContent = '{{qsMain}} · ' + theme;
+      render();
+    };
+  }
+  interactivePad(find('#main-first'), meeting, false);
+  const finish = interactivePad(find('#main-result'), changed, true);
 
   const previews = [...document.querySelectorAll('#designs .pad-demo')].map(root => {
     const input = root.querySelector('textarea');
@@ -160,23 +213,24 @@ if (typeof document !== 'undefined') {
   let design = 'Paper';
   let selectedPolicy = 'auto';
 
-  function selectDesign(name) {
-    design = name;
-    for (const button of document.querySelectorAll('[data-design]')) {
-      button.setAttribute('aria-pressed', String(button.dataset.design === name));
+  function selectTrial(design) {
+    for (const button of document.querySelectorAll('#design [data-design]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.design === design));
     }
     find('#pair-notes').dataset.theme = design;
     find('#compare-request').textContent = '{{quickstart25}}'.replace('{design}', design);
-    find('#manual-path').textContent = design === 'Paper'
-      ? 'outputs/001-paper/project.yml' : 'outputs/002-night/project.yml';
+    find('#manual-path').textContent = find('#' + design + '-path').textContent;
     for (const mode of ['manual', 'auto']) {
       find('#' + mode + '-spec').textContent = configure(mode, design, true).yaml;
     }
-    capture(selectedPolicy);
   }
 
   function capture(policy) {
     selectedPolicy = policy;
+    for (const button of document.querySelectorAll('#capture [data-design]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.design === design));
+    }
+    finish(design, policy);
     const {request, expected, yaml} = configure(policy, design);
     for (const button of choices) {
       button.setAttribute('aria-pressed', String(button.dataset.policy === policy));
@@ -210,8 +264,15 @@ if (typeof document !== 'undefined') {
   }
 
   for (const button of choices) button.onclick = () => capture(button.dataset.policy);
-  for (const button of document.querySelectorAll('[data-design]')) {
-    button.onclick = () => selectDesign(button.dataset.design);
+  for (const button of document.querySelectorAll('#design [data-design]')) {
+    button.onclick = () => selectTrial(button.dataset.design);
   }
-  selectDesign(design);
+  for (const button of document.querySelectorAll('#capture [data-design]')) {
+    button.onclick = () => {
+      design = button.dataset.design;
+      capture(selectedPolicy);
+    };
+  }
+  selectTrial('Paper');
+  capture(selectedPolicy);
 }

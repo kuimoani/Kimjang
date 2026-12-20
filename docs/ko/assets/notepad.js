@@ -39,12 +39,27 @@ function runCase(policy, before = meeting, after = changed) {
 }
 
 const designs = {Paper: '연노란 종이에 줄을 긋고 짙은 글씨를 쓴다.', Night: '남색 바탕에 밝은 글씨를 쓰고 줄은 긋지 않는다.'};
+const manualRule = '저장 버튼을 눌렀을 때만 내용을 저장합니다.';
+
+function specLines(rule, design) {
+  return [
+    'kimjang: "0.5"',
+    'project: Notepad',
+    'stack: [HTML, CSS, JavaScript]',
+    ...(design ? ['styles:', '  - ' + designs[design]] : []),
+    'features:',
+    '  - name: Save',
+    '    rules:',
+    '      - '+'메모장을 다시 열면 저장한 내용이 보입니다.',
+    ...(rule ? ['      - ' + rule] : []),
+  ];
+}
 
 function configure(policy, design = 'Paper', local = false) {
   const options = {
     manual: {
       request: '메모는 내가 저장 버튼을 눌렀을 때만 저장해 줘. 저장하지 않고 닫았다가 다시 열면 마지막으로 저장한 내용이 보여야 해.',
-      rule: '저장 버튼을 눌렀을 때만 내용을 저장합니다.',
+      rule: manualRule,
       expected: meeting,
     },
     auto: {
@@ -53,30 +68,29 @@ function configure(policy, design = 'Paper', local = false) {
       expected: changed,
     },
     open: {
-      request: '일단 저장한 메모를 다시 열 수 있어야 한다는 조건만 남겨 줘. 언제 저장할지는 좀 더 써 보고 정할게.',
+      request: '저장 방식은 더 써 보고 정할게. 메인의 수동 저장은 그대로 둬.',
       expected: null,
     },
   };
   const {request, rule, expected} = options[policy];
-  const yaml = [
-    'project: Notepad',
-    ...(local ? ['stack: [HTML, CSS, JavaScript]'] : []),
-    'styles:',
-    '  - ' + designs[design],
-    'features:',
-    '  - name: Save',
-    '    rules:',
-    '      - '+'메모장을 다시 열면 저장한 내용이 보입니다.',
-  ];
-  if (rule) yaml.push('      - ' + rule);
-  if (rule && !local) yaml.push(
-    '    cases:',
-    '      - name: '+'회의 시간 변경 후 다시 열기',
-    '        given: '+'‘{note}’가 저장돼 있습니다.'.replace('{note}',meeting),
-    '        when: '+'‘{note}’로 고치고 저장 버튼을 누르지 않은 채 다시 엽니다.'.replace('{note}',changed),
-    '        then: '+'‘{note}’가 보입니다.'.replace('{note}',expected),
-  );
-  return {request: ['앞으로는 {design} 디자인을 써 줘.'.replace('{design}',design), request, '두 앱은 그대로 두고 공통 명세만 수정해 줘.'].join(' '), expected, yaml: yaml.join('\n')};
+  const yaml = specLines(rule || manualRule, design);
+  if (rule && !local) {
+    // Expand only the rule that owns the regression test.
+    yaml[yaml.length - 1] = '      - name: ' + rule;
+    yaml.push(
+      '        tests:',
+      '          - name: 저장 버튼을 누르지 않고 다시 열기',
+      '            input: ' + '‘{note}’가 저장된 상태에서'.replace('{note}',meeting) + ' ' +
+                              '‘{note}’로 고치고 저장 버튼을 누르지 않은 채 다시 엽니다.'.replace('{note}',changed),
+      '            expected: ' + '‘{note}’가 보입니다.'.replace('{note}',expected),
+    );
+  }
+  if (!local && (design === 'Night' || policy === 'auto')) {
+    yaml.push('history:');
+    if (design === 'Night') yaml.push('  - 메인 화면을 Night 디자인으로 변경했다.');
+    if (policy === 'auto') yaml.push('  - 글을 수정할 때 자동으로 저장하도록 변경했다.');
+  }
+  return {request: ['메인 메모장은 {design} 디자인으로 해 줘.'.replace('{design}',design), request, '메인의 코드와 명세를 함께 확인하고 비교용 폴더는 건드리지 마.'].join(' '), expected, yaml: yaml.join('\n')};
 }
 
 function verify(policy) {
@@ -95,6 +109,45 @@ if (typeof module !== 'undefined') module.exports = {Notepad, runCase, configure
 
 if (typeof document !== 'undefined') {
   const find = selector => document.querySelector(selector);
+
+  // Preserve the first generation when the reader changes later choices.
+  find('#initial-spec').textContent = specLines(manualRule,'Paper').join('\n');
+  for (const [name, style] of Object.entries(designs)) {
+    const spec = find('#' + name + '-spec');
+    for (const line of specLines(manualRule, name)) {
+      if (spec.hasChildNodes()) spec.append('\n');
+      if (line === '  - ' + style) {
+        const highlight = document.createElement('mark');
+        highlight.textContent = style;
+        spec.append('  - ', highlight);
+      } else spec.append(line);
+    }
+  }
+
+  function interactivePad(root, initial, count) {
+    const input = root.querySelector('textarea');
+    const save = root.querySelector('[data-save]');
+    const pad = new Notepad('manual', initial);
+    function render() {
+      if (input.value !== pad.text) input.value = pad.text;
+      root.querySelector('output').textContent = (count ? '{n}자'.replace('{n}',Array.from(pad.text).length) + ' · ' : '') + '저장된 내용 ' + (pad.saved || '(비어 있음)');
+    }
+    input.oninput = () => { pad.edit(input.value); render(); };
+    save.onclick = () => { pad.save(); render(); };
+    root.querySelector('[data-open]').onclick = () => { pad.reopen(); render(); };
+    render();
+    return (theme, mode) => {
+      root.dataset.theme = theme;
+      pad.policy = mode === 'auto' ? 'auto' : 'manual';
+      if (mode === 'auto') pad.save();
+      save.hidden = mode === 'auto';
+      root.querySelector('[data-auto]').hidden = mode !== 'auto';
+      root.querySelector('label').textContent = '메인 · ' + theme;
+      render();
+    };
+  }
+  interactivePad(find('#main-first'), meeting, false);
+  const finish = interactivePad(find('#main-result'), changed, true);
 
   const previews = [...document.querySelectorAll('#designs .pad-demo')].map(root => {
     const input = root.querySelector('textarea');
@@ -160,23 +213,24 @@ if (typeof document !== 'undefined') {
   let design = 'Paper';
   let selectedPolicy = 'auto';
 
-  function selectDesign(name) {
-    design = name;
-    for (const button of document.querySelectorAll('[data-design]')) {
-      button.setAttribute('aria-pressed', String(button.dataset.design === name));
+  function selectTrial(design) {
+    for (const button of document.querySelectorAll('#design [data-design]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.design === design));
     }
     find('#pair-notes').dataset.theme = design;
-    find('#compare-request').textContent = '{design} 디자인으로 자동 저장 메모장도 만들어 줘. 글을 고칠 때마다 저장되게 해 줘. 기존 수동 저장 메모장은 그대로 둬.'.replace('{design}', design);
-    find('#manual-path').textContent = design === 'Paper'
-      ? 'outputs/001-paper/project.yml' : 'outputs/002-night/project.yml';
+    find('#compare-request').textContent = '{design} 디자인으로 자동 저장 버전을 하나 더 만들어 줘. 글을 고칠 때마다 저장하고 기존 메모장들은 그대로 둬.'.replace('{design}', design);
+    find('#manual-path').textContent = find('#' + design + '-path').textContent;
     for (const mode of ['manual', 'auto']) {
       find('#' + mode + '-spec').textContent = configure(mode, design, true).yaml;
     }
-    capture(selectedPolicy);
   }
 
   function capture(policy) {
     selectedPolicy = policy;
+    for (const button of document.querySelectorAll('#capture [data-design]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.design === design));
+    }
+    finish(design, policy);
     const {request, expected, yaml} = configure(policy, design);
     for (const button of choices) {
       button.setAttribute('aria-pressed', String(button.dataset.policy === policy));
@@ -205,13 +259,20 @@ if (typeof document !== 'undefined') {
       }
     }
     find('#note-verdict').textContent = expected === null
-      ? '저장 방식을 정할 때까지는 두 결과만 비교합니다.'
-      : '지금 선택한 규칙대로라면 다시 열었을 때 ‘{note}’가 보여야 합니다.'.replace('{note}',expected);
+      ? '저장 방식은 보류했습니다. 메인에는 지금 쓰는 수동 저장이 남습니다.'
+      : '선택한 규칙대로라면 ‘{note}’가 보여야 합니다. 이 검사는 메인에 적용할 조건을 비교한 결과입니다. 대안의 코드는 고치지 않습니다.'.replace('{note}',expected);
   }
 
   for (const button of choices) button.onclick = () => capture(button.dataset.policy);
-  for (const button of document.querySelectorAll('[data-design]')) {
-    button.onclick = () => selectDesign(button.dataset.design);
+  for (const button of document.querySelectorAll('#design [data-design]')) {
+    button.onclick = () => selectTrial(button.dataset.design);
   }
-  selectDesign(design);
+  for (const button of document.querySelectorAll('#capture [data-design]')) {
+    button.onclick = () => {
+      design = button.dataset.design;
+      capture(selectedPolicy);
+    };
+  }
+  selectTrial('Paper');
+  capture(selectedPolicy);
 }

@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">Skip to content</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="en/faq.html" selected>English</option><option value="ko" lang="ko" data-page="ko/faq.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="zh-CN/faq.html">简体中文</option><option value="ja" lang="ja" data-page="ja/faq.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="pt-BR/faq.html">Português (Brasil)</option><option value="es" lang="es" data-page="es/faq.html">Español</option><option value="ru" lang="ru" data-page="ru/faq.html">Русский</option><option value="fr" lang="fr" data-page="fr/faq.html">Français</option><option value="de" lang="de" data-page="de/faq.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="en/faq.html" selected>English</option><option value="ko" lang="ko" data-page="ko/faq.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="zh-CN/faq.html">简体中文</option><option value="ja" lang="ja" data-page="ja/faq.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="pt-BR/faq.html">Português (Brasil)</option><option value="es" lang="es" data-page="es/faq.html">Español</option><option value="ru" lang="ru" data-page="ru/faq.html">Русский</option><option value="fr" lang="fr" data-page="fr/faq.html">Français</option><option value="de" lang="de" data-page="de/faq.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="concepts.html#context">AI coding and specifications</a>
 <a href="concepts.html#iteration">Incremental development and feedback</a>
 <a href="concepts.html#markdown-and-yaml">Markdown and YAML</a>
-<a href="concepts.html#maturity">Maturity and verification</a>
+<a href="concepts.html#checks">Checking the spec and testing the app</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">All examples</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Managing versions in outputs/</a>
-<a href="guides.html#compare">Compare two UI designs</a>
+<a href="outputs.html">Main app and alternatives</a>
+<a href="guides.html#compare">Compare two designs and apply your choice</a>
 <a href="guides.html#existing">Adopt Kimjang in an existing project</a>
 <a href="guides.html#handoff">Continue in a new chat</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Structure of project.yml</a>
-<a href="spec.html#maturity">Maturity by feature</a>
+<a href="spec.html#structure">Projects and specifications</a>
+<a href="spec.html#requirements">Features, rules and tests</a>
 <a href="spec.html#yaml-fields">YAML field reference</a>
 <a href="spec.html#files">Split features into files</a>
+<a href="spec.html#history">Record change history</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -84,18 +85,20 @@
 <h3>Do I need both Node.js and Python?</h3>
 <p>One is enough. Node.js 20 or later runs the bundled tool directly. For Python 3.10 or later, install the <a href="installation.html#runtime">required packages</a>.</p>
 <h3>Should I learn YAML first?</h3>
-<p>Start by describing the feature. When the agent writes the specification, check that it captures what future builds must preserve. <a href="quickstart.html#capture">The Capture step in Quickstart</a> shows how your choice changes YAML.</p></section>
+<p>Describe what you want and AI writes the spec. See the first request and its result in <a href="quickstart.html#generate">Build a notepad</a>.</p></section>
 <section><h2>Development and verification</h2>
+<h3>Do I need outputs/ for a single app?</h3><p>No. Start with the root specification and the main app. <code>outputs/</code> appears when you request a separate alternative.</p>
 <h3>Why do builds from the same specification differ?</h3>
-<p>The specification defines shared behavior. Agents can fill in undecided details differently. If you find a difference, look for an applicable rule. If one exists, test each build under the same conditions.</p>
+<p>Details left open in the specification may vary. Compare results on the same input. Fix any rule violations. If both approaches work, try them and decide.</p>
 <h3>Do I need to edit the specification after every code change?</h3>
-<p>Fixing a bug to meet an existing rule leaves the specification intact. When the desired behavior changes, tell the agent. The Kimjang Skill guides it to update the feature’s rules and test cases together.</p>
-<h3>Does picking one version make every detail a requirement?</h3>
-<p>Your choice sets the starting point for further work. Only behavior you agree to preserve enters the specification. If that’s unclear, the agent asks. <a href="concepts.html#workflow">Evolve and Capture</a></p>
+<p>When a fix restores the agreed behavior, keep the rule. If the bug could recur, record steps and expected results under <code>tests</code>. When changing behavior intentionally, update both the rule and its tests.</p>
+<h3>If I say “I like B”, will AI work on B next?</h3>
+<p>No. Expressing a preference doesn’t change files or select a target. “Bring B’s search into the main app” and “Fix search only in B” are different requests. <a href="outputs.html#workflow">Compare requests →</a></p>
 <h3>Do old versions change when I update the specification?</h3>
-<p>Older versions stay intact. Name the version you want to improve. To compare without changes, say “Leave code and specifications alone and just report the verification results.”</p>
+<p>The main app and alternatives are independent. Specify where to apply the rule you want to keep. If you ask only for a comparison, neither side changes.</p>
+<h3>What if an older project has only outputs/ and no main app?</h3><p>First ask AI to explain the differences without editing files. Then specify a starting point, such as “Bring 003 into the main app.” AI checks for conflicts with the current spec and preserves the originals. A legacy <code>active</code> entry alone won’t trigger a move.</p><h3>Does history replace Git?</h3><p>Use the optional <code>history</code> for a quick overview of important changes. Use Git to recover files and inspect detailed changes. <a href="spec.html#history">Write a history entry →</a></p>
 <h3>Why can the app have bugs after kjlint passes?</h3>
-<p><a href="tools.html#lint"><code>kjlint</code></a> checks YAML structure and requested maturity targets. Run the app and compare actual behavior with expectations. <code>NOT TESTED</code> means the check couldn’t run or the result couldn’t be confirmed.</p></section>
+<p><code>kjlint</code> checks file structure. A valid spec can pass with no tests. AI runs the app separately to check its rules. <code>NOT TESTED</code> means the check couldn’t run or evidence was insufficient.</p></section>
 </article>
 <!-- pager -->
 <div class="next"><a href="kjlint.html">← CLI Reference</a><a href="index.html">Home →</a></div>

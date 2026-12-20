@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
-<title>Versiones en outputs/ · Kimjang</title>
-<meta name="description" content="Construye varios temporizadores. Guárdalos en la carpeta outputs/. Continúa desde cualquier versión.">
+<title>Versión principal y alternativas · Kimjang</title>
+<meta name="description" content="Sigue trabajando en la versión principal, crea alternativas solo cuando las necesites y aplica los cambios que elijas.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">Saltar al contenido</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Menú principal"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Elegir idioma"><option value="en" lang="en" data-page="../en/outputs.html">English</option><option value="ko" lang="ko" data-page="../ko/outputs.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/outputs.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/outputs.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/outputs.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/outputs.html" selected>Español</option><option value="ru" lang="ru" data-page="../ru/outputs.html">Русский</option><option value="fr" lang="fr" data-page="../fr/outputs.html">Français</option><option value="de" lang="de" data-page="../de/outputs.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Menú principal"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Elegir idioma"><option value="en" lang="en" data-page="../en/outputs.html">English</option><option value="ko" lang="ko" data-page="../ko/outputs.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/outputs.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/outputs.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/outputs.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/outputs.html" selected>Español</option><option value="ru" lang="ru" data-page="../ru/outputs.html">Русский</option><option value="fr" lang="fr" data-page="../fr/outputs.html">Français</option><option value="de" lang="de" data-page="../de/outputs.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="concepts.html#context">IA y especificaciones</a>
 <a href="concepts.html#iteration">Desarrollo incremental</a>
 <a href="concepts.html#markdown-and-yaml">Markdown y YAML</a>
-<a href="concepts.html#maturity">Madurez y verificación</a>
+<a href="concepts.html#checks">Validar la especificación y verificar la implementación</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Todos los ejemplos</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html" aria-current="page">Versiones en outputs/</a>
-<a href="guides.html#compare">Comparar dos pantallas creadas por la IA</a>
+<a href="outputs.html" aria-current="page">Versión principal y alternativas</a>
+<a href="guides.html#compare">Comparar dos interfaces y aplicar los cambios</a>
 <a href="guides.html#existing">Usar en un proyecto existente</a>
 <a href="guides.html#handoff">Continuar en otro chat</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Estructura de project.yml</a>
-<a href="spec.html#maturity">Madurez por función</a>
+<a href="spec.html#structure">Proyecto y archivos de especificación</a>
+<a href="spec.html#requirements">Funciones, reglas y pruebas</a>
 <a href="spec.html#yaml-fields">Campos de YAML</a>
 <a href="spec.html#files">Separar funciones en archivos</a>
+<a href="spec.html#history">Registrar el historial de cambios</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -75,78 +76,88 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="focus essay">
-<div class="intro"><h1>Versiones en outputs/</h1>
-<p>Si el agente sobrescribe la aplicación en cada cambio, cuesta recuperar lo que te gustó ayer. Usa un único <code>project.yml</code> y guarda cada versión por separado en <code>outputs/</code>. Así podrás compararlas en paralelo o retomar el trabajo desde una versión anterior.</p></div>
-<section><h2>Construya dos versiones de un temporizador.</h2>
-<p>Se necesita un contador regresivo para una charla de cinco minutos. El contador debe detenerse en cero. ¿Debería mostrar solo números o también una barra que se va reduciendo a medida que pasa el tiempo? Pruebe ambas opciones antes de tomar una decisión.</p>
-<p>Invoca <a href="installation.html#skills">Kimjang Skill</a> e indica dónde guardar cada versión.</p>
-<div class="agent-prompt"><blockquote>Crea dos temporizadores para el navegador. Empieza en 05:00 y para en 00:00. Guarda A solo con números en outputs/001-digits/ y B con una barra de tiempo restante debajo en outputs/002-bar/. Cada uno se abre con app/index.html.</blockquote></div>
-<p>La raíz contiene las reglas comunes a los dos temporizadores. En cada carpeta, junto a <code>app/</code>, el archivo <code>project.yml</code> describe toda la versión. Compara las reglas de visualización.</p>
+<div class="intro"><h1>Versión principal y alternativas</h1>
+<p>Si le dices a la IA «Aumenta la letra», ¿qué carpeta editará? Si no indicas otra, siempre trabajará en la versión principal, independientemente de qué versión abriste o creaste por última vez.</p></div>
+<section id="main-project">
+<h2>Empieza con una sola aplicación</h2>
+<p>Estamos creando un temporizador para presentaciones. Muestra una cuenta atrás en cifras desde 5 minutos. Si con eso basta, solo tendrás que mantener estos dos archivos.</p>
 <div class="pair">
-<div class="code"><div>001-digits/project.yml</div><pre>features:
-  - name: Display
+<div class="code"><div>timer/</div><pre>├── project.yml
+└── app/
+    └── index.html</pre></div>
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Timer
+features:
+  - name: Countdown
     rules:
-      - Mostrar el tiempo restante en dígitos.</pre></div>
-<div class="code"><div>002-bar/project.yml</div><pre>features:
-  - name: Display
-    rules:
-      - Mostrar el tiempo restante en dígitos.
-      - Añada una barra debajo de los dígitos.</pre></div>
+      - Al iniciar, muestra el tiempo restante desde 5 minutos hasta 0 segundos.</pre></div>
+</div><p><code>project.yml</code> recoge los requisitos de la versión principal. La primera implementación se guarda por defecto en <code>app/</code>. En un proyecto existente se conserva la estructura del equipo, por ejemplo <code>src/</code>.</p>
+</section>
+<section id="branches">
+<h2>Crea alternativas cuando quieras comparar</h2>
+<p>Nos gustaría que quien presenta sepa de un vistazo cuánto tiempo le queda. Para decidir entre una barra debajo de los números y un anillo a su alrededor, probaremos ambas opciones.</p>
+<div class="agent-prompt"><blockquote>Conserva el temporizador actual y crea dos alternativas. En una, pon una barra debajo de los números. En la otra, dibuja un anillo alrededor. Haz que ambos indicadores se reduzcan en proporción al tiempo restante.</blockquote></div>
+<div class="branch-showcase">
+<div class="branch-tiles">
+<div><small>Principal · app/</small><b>03:00</b><span>Solo números</span></div>
+<div><small>001-bar</small><b>03:00</b><i></i><span>Números y barra</span></div>
+<div><small>002-ring</small><b>03:00</b><span>Números y anillo</span></div>
 </div>
-<p>Abra cada archivo <code>app/index.html</code> en una ventana separada. Ambos temporizadores deben funcionar durante la misma duración. Todavía no hemos decidido si la barra de progreso es necesaria o no.</p>
+<div class="branch-foot">Tras 2 minutos · quedan 3 minutos (60%)</div></div>
+<div class="code"><div>timer/</div><pre>├── project.yml
+├── app/index.html
+└── <b>outputs/</b>
+    ├── 001-bar/
+    │   ├── project.yml
+    │   └── app/index.html
+    └── 002-ring/
+        ├── project.yml
+        └── app/index.html</pre></div>
+<p>Llamamos <b>Output</b> a cada implementación creada por separado. Su carpeta contiene los archivos necesarios para ejecutarla y un <code>project.yml</code> con sus requisitos. Los cambios en la especificación principal no se propagan automáticamente a las alternativas.</p>
+<p>Si pides comparar también una barra más grande, se crea otra carpeta al mismo nivel, por ejemplo <code>outputs/003-large-bar/</code>. Si solo pides ampliar la barra existente, se edita <code>001-bar</code>.</p>
 </section>
-<section id="branches"><h2>Crea variantes a partir de tu versión favorita.</h2>
-<p>Al modificar una versión, su especificación también se actualiza. Si quieres conservar el original, pide primero una copia independiente.</p>
-<p>La barra de B es fácil de observar durante una conversación, pero los dígitos son difíciles de leer desde cierta distancia. Se recomienda utilizar dígitos más grandes y un contraste más alto para mejorar la legibilidad.</p>
-<div class="agent-prompt"><blockquote>Parte de outputs/002-bar/. En 003-bar-large agranda solo los números y en 004-bar-dark oscurece solo el fondo. Guarda ambos en outputs/ y conserva 001 y 002.</blockquote></div>
-<p>Ahora tenemos cuatro versiones. También podemos probar algo diferente a la versión 001. Repitamos este proceso, y la carpeta podrá crecer hasta alcanzar docenas de versiones.</p>
-<figure class="output-tree">
-<figcaption><strong>timer/</strong><span>Ejemplo de espacio de trabajo para el temporizador de presentación</span></figcaption>
-<ul>
-<li class="file"><code>project.yml</code><span>Requisitos acordados</span></li>
-<li class="directory"><code>outputs/</code><span>Cada carpeta contiene un temporizador independiente.</span>
-<ul>
-<li><code>001-digits/</code><span><b>A</b> Mostrar el tiempo restante en dígitos.</span>
-<ul>
-<li class="file"><code>project.yml</code><span>Especificación actual de esta versión</span></li>
-<li><code>app/</code><span>Aplicación ejecutable y pruebas</span></li>
-</ul></li>
-<li><code>002-bar/</code><span><b>B</b> Añada una barra debajo de los dígitos.</span></li>
-<li><code>003-bar-large/</code><span><b>De 002</b> Solo amplíe los dígitos.</span></li>
-<li><code>004-bar-dark/</code><span><b>De 002</b> Solo hay que oscurecer el fondo del área.</span></li>
-<li><code>005-digits-keys/</code><span><b>De 001</b> Añada atajos de teclas.</span></li>
-<li><code>006-digits-bell/</code><span><b>De 001</b> Añada un sonido de finalización.</span></li>
-<li class="omitted"><code>⋮</code><span>Los puntos del 007 al 039 se han omitido.</span></li>
-<li><code>040-bar-keys/</code><span><b>De 003</b> Conserva los números grandes y añade atajos de teclado.</span></li>
-</ul></li></ul>
-</figure>
-<p>Aquí utilizamos <code>sequence-display-change</code> para los nombres de las carpetas. Creamos <code>040-bar-keys</code>, pero esta carpeta se ramifica desde <code>003-bar-large</code>. <strong>Elija nombres y números de versiones que se adapten a su proyecto.</strong></p>
+<section id="workflow"><h2>¿Qué cambia con cada pedido?</h2><p>Cada ejemplo parte de los tres temporizadores anteriores y se ejecuta por separado.</p>
+<table class="reference-grid scope-grid"><thead><tr><th>Pedido a la IA</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>«Aumenta el tamaño de los números».</td><td>Solo se amplían los números de la versión principal.</td></tr>
+<tr><td>«Aumenta los números solo en 001-bar».</td><td>Solo cambia la versión con barra.</td></tr>
+<tr><td>«Compara las dos opciones. Me gusta el anillo».</td><td>Solo se explican las diferencias. Los archivos no cambian.</td></tr>
+<tr><td>«Crea tres variantes más cambiando solo el color del anillo».</td><td>Se conservan las carpetas existentes y se añaden tres alternativas.</td></tr>
+<tr><td>«Aplica la forma de mostrar el tiempo de la versión con barra».</td><td>Se añade la barra a la versión principal. Las dos alternativas siguen intactas.</td></tr>
+</tbody></table>
+<p>Ninguno de estos pedidos cambia la ubicación predeterminada para el siguiente. Si quieres seguir probando una alternativa, indica su carpeta.</p>
 </section>
-<section><h2>¿Qué se incluye en la especificación después de elegir una versión?</h2>
-<p>Supongamos que quieres continuar desde la versión 003. Quieres conservar la barra en las próximas versiones y seguir probando distintos tamaños de letra.</p>
-<div class="agent-prompt"><blockquote>Trabaja en outputs/003-bar-large/. Mantén la barra debajo de los números en el futuro. Ajustaré el tamaño solo en esta versión.</blockquote></div>
-<p>La IA registra la regla de la barra en el <code>project.yml</code> de la raíz. Como la versión 003 ya tiene barra, solo ajusta el tamaño de los dígitos sin volver a preguntar.</p>
-<p>Antes de editar, el agente compara ambas especificaciones. Si pides ampliar los dígitos de 001, solo actualiza esa aplicación y su regla de visualización, sin añadir una barra.</p>
-<a class="link" href="concepts.html#workflow">Evolucione una versión o capture una regla compartida →</a></section>
-<section id="stack">
-<h2>¿Y si quiero probar distintas tecnologías para el mismo juego?</h2>
-<p>Imagina que te gustan las reglas del juego, pero aún no sabes con qué motor seguir desarrollándolo. Aunque la especificación compartida indique Phaser, puedes comparar esa versión con otras creadas con distintos motores.</p>
-<div class="agent-prompt"><blockquote>Crea tres versiones del mismo juego, una con Phaser, otra con Godot y otra con Unity. Mantén las mismas reglas de puntuación y el mismo recorrido. Esta vez solo quiero compararlas, así que deja la especificación compartida como está.</blockquote></div>
+<section id="merge"><h2>Aplica solo lo que quieres a la versión principal</h2>
+<div class="agent-prompt"><blockquote>Incorpora a la versión principal solo la barra de 001-bar. Mantén la duración de la presentación y el tamaño de los números.</blockquote></div>
+<p>Elegir qué incorporar de una alternativa se llama <b>Selective Merge</b>. La IA añade la barra a la aplicación principal, comprueba que el temporizador empiece en 5 minutos y que tras 2 minutos quede el 60% de la barra.</p>
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Timer
+styles:
+  - Muestra debajo de los números una barra proporcional al tiempo restante.
+features:
+  - name: Countdown
+    rules:
+      - Al iniciar, muestra el tiempo restante desde 5 minutos hasta 0 segundos.
+history:
+  - Se añadió una barra para que quien presenta pueda estimar el tiempo restante.</pre></div>
+<p><code>styles</code> define la presentación que queremos conservar. <code>history</code> resume el trabajo ya realizado. No se copia el historial de la versión con barra. <a href="spec.html#history">Cómo gestionar el historial →</a></p>
+</section>
+<section id="stack"><h2>¿Y si quiero probar distintas tecnologías para el mismo juego?</h2>
+<p>También puedes comparar tecnologías. Si piensas migrar un juego de navegador a otro motor, prueba primero cómo responden los controles en las mismas condiciones.</p><div class="agent-prompt"><blockquote>Conserva el juego original y crea una versión de prueba con cada motor, Phaser, Godot y Unity. Mantén las mismas reglas de puntuación y los mismos controles.</blockquote></div>
 <p>El campo <code>stack</code> de cada versión recoge las tecnologías que utiliza. Aquí tienes las tres listas.</p>
-<div class="stack-builds">
-<div class="code"><div>001-phaser/project.yml</div><pre>stack:
-  - Phaser
-  - TypeScript</pre></div>
-<div class="code"><div>002-godot/project.yml</div><pre>stack:
-  - Godot
-  - GDScript</pre></div>
-<div class="code"><div>003-unity/project.yml</div><pre>stack:
-  - Unity
-  - C#</pre></div>
-</div>
-<p>Al aumentar la distancia entre obstáculos en la versión de Godot, también cambia su regla. Se mantiene Godot aunque la especificación común indique Phaser.</p>
-<p>Si decides «A partir de ahora, usemos Godot también en las nuevas versiones», la IA actualizará el campo <code>stack</code> de la especificación compartida. Si solo quieres conservar la respuesta de los controles de la versión de Godot, la IA no añadirá el motor a la especificación compartida.</p>
-<a class="link" href="guides.html#checkpoint">Capture Checkpoint →</a>
+<div class="engine-list"><div class="code"><div>001-phaser/project.yml</div><pre>kimjang: "0.5"
+project: Game
+stack:
+  - Phaser</pre></div>
+<div class="code"><div>002-godot/project.yml</div><pre>kimjang: "0.5"
+project: Game
+stack:
+  - Godot</pre></div>
+<div class="code"><div>003-unity/project.yml</div><pre>kimjang: "0.5"
+project: Game
+stack:
+  - Unity</pre></div></div>
+<p>El campo <code>stack</code> de cada alternativa indica las tecnologías utilizadas. Si te gusta el salto de Godot, puedes pedir «Aplica solo el salto a la versión principal». La IA lo implementará con la tecnología actual. Para cambiar de motor, primero se estudian el alcance y el impacto de la migración.</p>
+<a class="link" href="guides.html#checkpoint">Cuándo pregunta la IA qué conservar →</a>
 </section>
 </article>
 <!-- pager -->

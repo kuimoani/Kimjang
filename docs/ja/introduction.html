@@ -25,7 +25,7 @@
 <body>
 <a href="#article" class="skip">本文に移動</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/introduction.html">English</option><option value="ko" lang="ko" data-page="../ko/introduction.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/introduction.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/introduction.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/introduction.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/introduction.html">Español</option><option value="ru" lang="ru" data-page="../ru/introduction.html">Русский</option><option value="fr" lang="fr" data-page="../fr/introduction.html">Français</option><option value="de" lang="de" data-page="../de/introduction.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/introduction.html">English</option><option value="ko" lang="ko" data-page="../ko/introduction.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/introduction.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/introduction.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/introduction.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/introduction.html">Español</option><option value="ru" lang="ru" data-page="../ru/introduction.html">Русский</option><option value="fr" lang="fr" data-page="../fr/introduction.html">Français</option><option value="de" lang="de" data-page="../de/introduction.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -39,7 +39,7 @@
 <a href="concepts.html#context">AI コーディングと仕様の役割</a>
 <a href="concepts.html#iteration">段階的な開発とフィードバック</a>
 <a href="concepts.html#markdown-and-yaml">Markdown と YAML</a>
-<a href="concepts.html#maturity">仕様の成熟度と実装の検証</a>
+<a href="concepts.html#checks">仕様のチェックと実装の検証</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">すべての例</a>
@@ -51,16 +51,17 @@
 <a href="grove.html">新芽のサバイバル</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">outputs/ でのバージョン管理</a>
-<a href="guides.html#compare">AI が作った2つの画面を比べる</a>
+<a href="outputs.html">メイン版と比較用のバージョン</a>
+<a href="guides.html#compare">2つの画面を比べて取り入れる</a>
 <a href="guides.html#existing">既存のプロジェクトに導入する</a>
 <a href="guides.html#handoff">新しいチャットで作業を続ける</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">project.yml の構成</a>
-<a href="spec.html#maturity">機能ごとの仕様の成熟度</a>
+<a href="spec.html#structure">プロジェクトと仕様ファイル</a>
+<a href="spec.html#requirements">機能、ルール、テスト</a>
 <a href="spec.html#yaml-fields">YAML フィールド一覧</a>
 <a href="spec.html#files">機能ごとにファイルを分ける</a>
+<a href="spec.html#history">変更履歴を残す</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -75,33 +76,34 @@
 <div id="article" class="doc-body">
 <article class="focus essay introduction">
 <div class="intro">
-<h1>機能は一つずつ追加するものでしょうか？</h1>
-<p>AI で実装のコストが下がるなら、完成形に近いものを先に使い、必要な機能だけを残す方法もあります。</p>
+<h1>必要な機能を最初からすべて決められるでしょうか？</h1>
+<p>AI のおかげで、最初の実装にかかるコストが下がりました。まずは完成形に近いアプリを使い、余分な部分を削りながら理想の形に近づけてみてはどうでしょう。</p>
 <figure class="house-comparison">
 <img src="../assets/intro/development-approaches.png" width="800" height="735" alt="ウォーターフォールは建材と基礎から、アジャイルはテントから、AI は城から始まり、最後はどれも同じ青い家になります。">
 <figcaption>図の出典 · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7538631887972401153/" target="_blank" rel="noopener noreferrer">LinkedIn の投稿</a></figcaption>
 </figure>
-<p>Kimjang は、<strong>使って初めて分かった要件を仕様に残す</strong>、AI を活用した漸進的な開発手法です。</p>
+<p>使ってみると、何を変えたいかが見えてきます。では、会話が長くなり、コードを何度も書き換えた後、これまでの決定はどこで確認できるでしょうか？</p>
 </div>
 
 <section id="compiler">
 <h2>AI がコンパイラなら、私たちのソースコードは何でしょうか？</h2>
-<p>欲しい機能を伝えると、AI は依頼を解釈してコードを書きます。これをコンパイルに例えるなら、<strong>プロンプトと YAML 仕様書がソースコード</strong>に当たります。</p>
-<img class="compiler-sketch" src="../assets/intro/compiler.webp" width="1764" height="721" alt="プロンプトと YAML 仕様書を受け取った AI がコンパイラの役割を果たし、複数の実装を outputs/ に保存します。">
-<p id="prompt">最初は一言で十分です。<strong>プロンプト</strong>で今回の依頼を伝え、<strong>YAML 仕様書</strong>には今後も維持したい動作を機能ごとに記録します。</p>
-<p id="structure">新しく参加した開発者も AI も、会話をすべて読み直さずに <a href="spec.html#structure"><code>project.yml</code></a> でルールと検証方法を確認できます。</p>
+<p>今変えたいことはプロンプトに、これからも守るべき挙動は YAML 仕様に書きます。AI が両方を読み、実行できるプログラムを作る過程は、コンパイルにたとえられます。</p>
+<img class="compiler-sketch" src="../assets/intro/compiler.webp" width="1764" height="721" alt="AI がプロンプトと YAML 仕様を読み、異なる実装を作る流れ">
+<p id="prompt">最初は欲しい機能を一言で伝えるだけでも十分です。Kimjang Skill を使う AI がアプリを作り、合意した要件をプロジェクトのルートにある <code>project.yml</code> に記録します。</p>
+<p id="structure">新しい会話で作業を再開するときも、このファイルが基準です。AI は現在のコードと仕様を照らし合わせて残すべき挙動を把握し、変更後にその動作を確かめます。</p>
 </section>
 
 <section id="alternatives">
-<h2>同じ仕様から複数のバージョンを作るのはなぜですか？</h2>
+<h2>どちらの案もよさそうなときは？</h2>
 <div class="review-sketch">
 <div>
-<p>決めていない部分の実装は AI によって変わります。Kimjang では、<a href="outputs.html">各バージョンを <code>outputs/</code> に分けて保存</a>し、比較できるようにします。</p>
-<p id="test">各バージョンに同じ入力を与え、期待どおりの結果になるか確かめます。どちらもテストに通ったら、実際に使い比べてみましょう。</p>
+<p>普段はメインのアプリを改良していきます。どちらが使いやすいか迷ったときだけ、AI に比較用のバージョンを頼みましょう。AI はメイン版を残し、<code>outputs/</code> に別案を作ります。</p>
+<p id="test">同じ要件を満たす2つのバージョンでも、使い心地は違うことがあります。実際に試して、どの違いを取り入れたいか選びましょう。</p>
 </div>
 <img src="../assets/intro/review.webp" width="840" height="560" alt="開発者は、2つのバージョンを比較し、どの機能を維持するかを記録しています。">
 </div>
-<p>気に入った版から開発を続けます。残す動作が決まれば、AI が <a href="installation.html#skills">Kimjang Skill</a> を使って仕様に反映し、次の実装に生かします。</p>
+<p>気に入った部分をメイン版に取り入れるよう頼むと、AI がコードと仕様を一緒に更新します。その後も同じプロジェクトで開発を続けられます。</p>
+<a class="link" href="outputs.html">メイン版と比較用のバージョン →</a>
 </section>
 <div class="inspiration" role="note" id="inspiration-title">
 <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21 3.5 12.4A5.7 5.7 0 0 1 12 4.8a5.7 5.7 0 0 1 8.5 7.6Z"/></svg>

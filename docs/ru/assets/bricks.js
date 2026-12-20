@@ -179,12 +179,13 @@ if(typeof document!=='undefined'){
       '      - '+(shared?'Share one streak across both balls. Reset it on any paddle return.':
         'Track a separate streak for each ball. Reset only the returning ball.'),
       '      - Award 10 times the hit number in the streak for each broken brick.',
-      '    examples:',
-      '      - input: {events: [hit1, hit2, hit1, paddle1, hit2]}',
+      '    tests:',
+      '      - name: Score after a paddle return',
+      '        input: {events: [hit1, hit2, hit1, paddle1, hit2]}',
       '        expected: {awards: ['+[...result.hits,result.next].join(', ')+']}'
     ];
-    el('updated').textContent=source+(keep?'\n'+rules.join('\n'):'');
-    el('decision').textContent=(shared?'Общая серия':'У каждого своя')+' · '+result.total+' · '+(keep?'Выбранное правило серий и пример подсчёта очков для двух мячей записаны в спецификацию. A, B и C не изменились.':'Подсчёт очков изменился только в D. В общей спецификации правило серий пока не задано.');
+    el('updated').textContent=keep?source.replace('  - Combo','  - name: Combo')+'\n'+rules.join('\n'):source;
+    el('decision').textContent=(shared?'Общая серия':'У каждого своя')+' · '+result.total+' · '+(keep?'В основной игре теперь два мяча. Правило комбо и тест подсчёта очков записаны. Остальные варианты не изменились.':'Пока пробуем только в D. В основной спецификации ниже ещё нет правила комбо.');
     el('keep').setAttribute('aria-pressed',String(keep));
     el('local').setAttribute('aria-pressed',String(!keep));
   }

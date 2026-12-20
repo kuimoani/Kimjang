@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 488" role="img" aria-labelledby="title desc" lang="de">
-<title id="title">Eine Spezifikation, mehrere Versionen und Feedback</title>
-<desc id="desc">Der Agent baut mehrere Versionen. Test sie, versuche sie und notiere, was zu behalten ist. Wiederholen Sie, wie Sie lernen.</desc>
+<title id="title">Anforderungen entdecken und die Umsetzung verfeinern</title>
+<desc id="desc">Die App folgt der Spezifikation. Varianten entstehen nur bei Bedarf. Nach dem Ausprobieren und Prüfen halten Sie vereinbartes Verhalten fest.</desc>
 <defs>
   <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M1 1 8 5 1 9" fill="none" stroke="#477b61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
   <pattern id="paper" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#639064" opacity=".15"/></pattern>
@@ -75,7 +75,7 @@
 <g class="body">
   <text x="212" y="233">Anforderungen bündeln und</text><text x="212" y="258">nach der Spezifikation entwickeln.</text>
   <text x="590" y="233">Die KI liest die Spezifikation</text><text x="590" y="258">und erstellt lauffähige Software.</text>
-  <text x="968" y="233">Mehrere Varianten derselben</text><text x="968" y="258">Spezifikation ausprobieren.</text>
+  <text x="968" y="233">Bei Unsicherheit</text><text x="968" y="258">Varianten vergleichen.</text>
 </g>
 <!-- Verify each implementation and capture only decisions that carry forward. -->
 <g transform="translate(968 340)" class="ink">
@@ -101,6 +101,6 @@
 <g class="body">
   <text x="212" y="441">Festhalten, welches Verhalten</text><text x="212" y="466">künftig erhalten bleiben soll.</text>
   <text x="590" y="441">Anforderungen nach jedem</text><text x="590" y="466">Probelauf weiter präzisieren.</text>
-  <text x="968" y="441">Lint prüft die Spezifikation.</text><text x="968" y="466">Tests prüfen jede Umsetzung.</text>
+  <text x="968" y="441">Lint prüft die Struktur,</text><text x="968" y="466">Tests prüfen jede Umsetzung.</text>
 </g>
 </svg>

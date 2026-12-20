@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Quickstart · 先来做一个记事本吧 · Kimjang</title>
-<meta name="description" content="试试记事本的不同界面设计和保存方式，把喜欢的组合写进规格。">
+<meta name="description" content="从一个记事本开始，比较界面和保存方式，把喜欢的组合用到主版本上，再加上字数显示。">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -29,7 +29,7 @@
 <body>
 <a href="#article" class="skip">跳到正文</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/quickstart.html">English</option><option value="ko" lang="ko" data-page="../ko/quickstart.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/quickstart.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/quickstart.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/quickstart.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/quickstart.html">Español</option><option value="ru" lang="ru" data-page="../ru/quickstart.html">Русский</option><option value="fr" lang="fr" data-page="../fr/quickstart.html">Français</option><option value="de" lang="de" data-page="../de/quickstart.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="主菜单"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="选择语言"><option value="en" lang="en" data-page="../en/quickstart.html">English</option><option value="ko" lang="ko" data-page="../ko/quickstart.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/quickstart.html" selected>简体中文</option><option value="ja" lang="ja" data-page="../ja/quickstart.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/quickstart.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/quickstart.html">Español</option><option value="ru" lang="ru" data-page="../ru/quickstart.html">Русский</option><option value="fr" lang="fr" data-page="../fr/quickstart.html">Français</option><option value="de" lang="de" data-page="../de/quickstart.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -43,7 +43,7 @@
 <a href="concepts.html#context">AI 编程与规范的作用</a>
 <a href="concepts.html#iteration">增量开发与反馈</a>
 <a href="concepts.html#markdown-and-yaml">Markdown 与 YAML</a>
-<a href="concepts.html#maturity">规范成熟度与实现验证</a>
+<a href="concepts.html#checks">规范检查与实现验证</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">全部示例</a>
@@ -55,16 +55,17 @@
 <a href="grove.html">幼苗生存战</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">在 outputs/ 中管理版本</a>
-<a href="guides.html#compare">比较 AI 做的两个界面</a>
+<a href="outputs.html">主版本与对比版本</a>
+<a href="guides.html#compare">对比两个界面，选取所需部分</a>
 <a href="guides.html#existing">在现有项目中使用 Kimjang</a>
 <a href="guides.html#handoff">在新对话中继续开发</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">project.yml 的结构</a>
-<a href="spec.html#maturity">各功能的规范成熟度</a>
+<a href="spec.html#structure">项目与规范文件</a>
+<a href="spec.html#requirements">功能、规则和测试</a>
 <a href="spec.html#yaml-fields">YAML 字段说明</a>
 <a href="spec.html#files">按功能拆分文件</a>
+<a href="spec.html#history">记录变更历史</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -80,7 +81,7 @@
 <article class="focus essay notepad-guide">
 <div class="intro">
 <h1>先来做一个记事本吧</h1>
-<p>开会时，你需要一个记事本，好随手记下接下来的安排。哪种界面读起来更轻松？每次都要点“保存”合适吗？亲自试试再决定吧。</p>
+<p>我们来做个记事本，开会时记下下次的安排，过后还能打开查看。先不用考虑自动保存或夜间模式，试着存一条笔记吧。</p>
 <img class="notepad-vision" src="../assets/notepad/vision.webp" width="1740" height="696" alt="一个人坐在电脑前，想象着一个像横线纸一样的记事本。">
 </div>
 
@@ -91,14 +92,43 @@
 
 <section id="generate">
 <div class="sketch-step">
-  <div><div class="tag">01　/　styles</div>
-    <h2>哪边的文字读起来更轻松？</h2>
-    <p>先用两种界面设计展示同一条笔记。保存方式保持一致，这样就能只比较界面。</p>
+  <div><div class="tag">01　/　Generate</div>
+    <h2>保存笔记，再重新打开</h2>
+    <p>打开一个空的项目目录，按下面的方式提要求。我们把第一个记事本叫作 Paper。</p>
   </div>
   <img src="../assets/notepad/generate.webp" width="600" height="400" alt="一支铅笔正在书写笔记的第一行文字。">
 </div>
-<div class="agent-prompt"><blockquote>做两个网页版记事本。Paper 用黄色横线纸，Night 用深蓝色背景和浅色文字。两个版本都只在我点击保存按钮时保存。</blockquote></div>
-<p>在一边输入文字，另一边也会显示相同的内容。两个记事本都要点“保存”才会保存。</p>
+<div class="agent-prompt"><blockquote>做个能在浏览器里用的记事本，样子像黄色横线纸。点保存按钮后，再打开还能看到写过的内容。用一个 HTML 文件就能运行。</blockquote></div>
+<p>第一次请求只要一个记事本就够了。AI 会创建主版本的规范 <code>project.yml</code> 和可运行的 <code>app/index.html</code>。</p>
+<div class="pair output-specs" id="first-files">
+  <div class="code note-tree"><div>notepad/</div><pre>├── project.yml
+└── app/
+    └── index.html</pre></div>
+  <div class="code"><div>project.yml</div><pre id="initial-spec"></pre></div>
+</div>
+<p>规范首行的 <code>kimjang: "0.5"</code> 是文件采用的语法版本。<code>project: Notepad</code> 是 AI 取的项目名称。只有这两个字段必填，其余按请求填写。</p>
+<p>写一条笔记并保存，稍微改几个字再重新打开。留下的是上次点保存按钮时的文字。</p>
+<div class="pad-demo" id="main-first" data-theme="Paper">
+<div class="pad-head"><label for="first-note">Paper</label><button class="button" type="button" data-save>保存</button></div>
+<textarea id="first-note" rows="2">周五下午 3 点开会</textarea>
+<div class="pad-bar"><output></output><button class="capture" data-open>重新打开</button></div></div>
+<p class="demo-note">本页可以体验保存和重新打开。刷新页面后会恢复初始状态。</p>
+</section>
+<section id="design"><div class="tag">02　/　styles</div><h2>深色背景也容易看清吗？</h2>
+<p>晚上读笔记时，像纸一样明亮的背景有些刺眼。保留现在的记事本，再做个深色界面比较一下。</p>
+<div class="agent-prompt"><blockquote>保留现在的记事本，另做一个藏蓝色背景配浅色文字的 Night 版本。去掉横线，保存方式不变。</blockquote></div>
+<p>第一次要求备选方案后，就有了 <code>outputs/</code>。里面的 <code>001-night/</code> 是对比版本。主版本和 Night 各自有独立的规范和可运行文件。</p>
+<div class="code note-tree"><div>notepad/</div><pre>├── project.yml
+├── app/index.html
+└── <b>outputs/001-night/</b>
+    ├── project.yml
+    └── app/index.html</pre></div>
+<p>两个文件的项目名称和规范版本相同。Night 只改了 <code>styles</code>。决定保存方式的 <code>features</code> 一样。</p>
+<div class="pair output-specs" id="design-specs">
+  <div class="code"><div id="Paper-path">project.yml</div><pre id="Paper-spec"></pre></div>
+  <div class="code"><div id="Night-path">outputs/001-night/project.yml</div><pre id="Night-spec"></pre></div>
+</div>
+<p>两个界面显示同一段文字。为了方便比较哪个看得更清楚，本页只在两边同步输入的文字。</p>
 <div id="designs" class="pair">
 <div class="pad-demo" data-theme="Paper">
   <div class="pad-head"><label for="Paper-text">Paper</label><button class="button" type="button" data-save>保存</button></div>
@@ -111,8 +141,7 @@
   <div class="pad-bar"><output></output></div>
 </div>
 </div>
-<p class="demo-note">刷新页面会重置示例。</p>
-<p>选一个下一步想试的设计。AI 生成的每个版本（Output）都有自己的 <code>project.yml</code>，其中的 <a href="spec.html#styles"><code>styles</code></a> 用来指定这样的界面设计。</p>
+<p>选择下一步比较保存方式时用的界面。这项选择只影响对比界面。</p>
 <div class="pad-choices" role="group" aria-label="记事本设计">
 <button class="capture" type="button" data-design="Paper" aria-pressed="true">Paper</button>
 <button class="capture" type="button" data-design="Night" aria-pressed="false">Night</button>
@@ -120,14 +149,14 @@
 
 <section id="compare">
 <div class="sketch-step">
-  <div><div class="tag">02　/　features</div>
-    <h2>忘了保存会怎样？</h2>
-    <p>周五的会议从下午 3 点推迟到了 4 点。这次保留你选的设计，比较一下要写进 <code>features</code> 的两种保存方式。</p>
+  <div><div class="tag">03　/　features</div>
+    <h2>开会时间改了，却忘了保存呢？</h2>
+    <p>周五的会议从下午 3 点推迟到 4 点。改完笔记就关掉窗口，新时间还在吗？这次保留相同的设计，只改保存方式。</p>
   </div>
   <img src="../assets/notepad/compare.webp" width="600" height="400" alt="一个记事本有保存按钮，另一个会在输入时自动保存。">
 </div>
 <div class="agent-prompt"><blockquote id="compare-request"></blockquote></div>
-<p>两个记事本里都已保存了“周五下午 3 点开会”。点击<strong>都改为下午 4 点</strong>后，先别点“保存”，直接点击<strong>重新打开两个记事本</strong>。</p>
+<p>先点<b>都改为下午 4 点</b>。不要点保存，直接点<b>重新打开两个记事本</b>。</p>
 <div class="pad-comparison" id="pair-notes">
   <div class="pair">
     <div class="pad-demo" id="manual-note">
@@ -144,18 +173,18 @@
   <div class="pad-tools"><button class="capture" type="button" id="reschedule">都改为下午 4 点</button><button class="button" type="button" id="reopen-pair">重新打开两个记事本</button><button class="clear" type="button" data-reset>↺ 重置</button></div>
   <output role="status">两个版本都保存了相同的会议记录。</output>
 </div>
-<p>A 恢复到上次保存的 3 点，B 显示刚改好的 4 点。下面是两个 Output 的完整规格。两者的 <code>styles</code> 相同，但 <code>features</code> 里的保存规则不同。</p>
+<p>手动保存回到下午 3 点，自动保存保留下午 4 点。创建第二个备选版本 <code>002-auto</code> 时，<code>styles</code> 保持不变，只改了 <code>features</code> 中的保存规则。</p>
 <div class="pair output-specs">
   <div class="code"><div id="manual-path"></div><pre id="manual-spec"></pre></div>
-  <div class="code"><div>outputs/003-auto/project.yml</div><pre id="auto-spec"></pre></div>
+  <div class="code"><div>outputs/002-auto/project.yml</div><pre id="auto-spec"></pre></div>
 </div>
 </section>
 
 <section id="capture">
 <div class="sketch-step">
-  <div><div class="tag">03　/　Capture</div>
-    <h2>下次还想做什么样的记事本？</h2>
-    <p>选出以后还想用的界面设计和保存方式。把这个组合告诉 AI，它就会把你的选择作为共用需求写进根目录的 <code>project.yml</code>。</p>
+  <div><div class="tag">04　/　Selective Merge · Capture</div>
+    <h2>你想继续用哪个记事本？</h2>
+    <p>无论刚才试过哪个界面，现在都可以为主版本分别选择外观和保存方式。比如，在 Night 里试过自动保存后，主版本可以保留 Paper 的外观，只引入自动保存。这种按需合并的方式叫作 <b>Selective Merge</b>。</p>
   </div>
   <img src="../assets/notepad/capture.webp" width="600" height="400" alt="开发者试用记事本后，记下决定保留的行为。">
 </div>
@@ -172,8 +201,9 @@
 </div>
 </div>
 <div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
-<div class="code"><div>project.yml · 记事本</div><pre id="chosen"></pre></div>
-<div id="verify"><h3>改成下午 4 点后不点保存就重新打开</h3>
+<p>只读保存规则，差异似乎很小。修改时间后不保存就关闭，再重新打开，区别就很明显了。选定保存方式后，会把这个情形记在相应规则的 <code>tests</code> 里。</p>
+<div class="code"><div>project.yml · 应用更改后的主版本规范</div><pre id="chosen"></pre></div>
+<div id="verify"><h3>用新的保存规则检查两种方式</h3>
 <div id="checks" aria-live="polite">
   <table class="reference-grid">
     <thead><tr><th scope="col">检查项</th><th scope="col">预期结果</th><th scope="col">A · 手动保存</th><th scope="col">B · 自动保存</th></tr></thead>
@@ -182,7 +212,16 @@
   <p id="note-verdict"></p>
 </div>
 </div>
-<p>只想改界面设计，就修改 <code>styles</code>。想换保存方式，就修改 <code>features</code>。<a href="pomodoro.html#timer-styles">也可以看看 Pomodoro Timer 示例中如何只修改其中一个 Output。</a></p>
+</section>
+<section id="continue">
+<div class="tag">05　/　Evolve</div>
+<h2>给主版本加上字数显示</h2><p>这次不指定工作目录。虽然 AI 最后创建的目录是 <code>002-auto</code>，下一次请求仍会用于主版本。</p>
+<div class="agent-prompt"><blockquote>在输入框下方显示当前字数。保留设计和保存方式，检查重新打开保存的文字时字数是否仍然正确。</blockquote></div>
+<div class="pad-demo" id="main-result" data-theme="Paper">
+<div class="pad-head"><label for="final-note">主版本</label><button class="button" data-save>保存</button><span data-auto>自动保存</span></div>
+<textarea id="final-note" rows="2"></textarea>
+<div class="pad-bar"><output></output><button class="capture" data-open>重新打开</button></div></div>
+<p>修改笔记再重新打开。字数变了，选定的设计和保存方式仍然不变。可以这样继续给主版本加功能。以后想再比较，随时能打开那两个备选版本。</p><p><a href="outputs.html">查看工作目录的选择方法和变更记录 →</a></p>
 </section>
 </article>
 <!-- pager -->

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Quickstart · Vamos começar com um bloco de notas · Kimjang</title>
-<meta name="description" content="Compare os visuais e as opções de salvamento do bloco de notas. Registre na especificação a combinação que preferir.">
+<meta name="description" content="Comece com um bloco de notas, compare visuais e formas de salvar, aplique sua combinação preferida à versão principal e adicione um contador de caracteres.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -29,7 +29,7 @@
 <body>
 <a href="#article" class="skip">Ir para o conteúdo</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Escolher idioma"><option value="en" lang="en" data-page="../en/quickstart.html">English</option><option value="ko" lang="ko" data-page="../ko/quickstart.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/quickstart.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/quickstart.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/quickstart.html" selected>Português (Brasil)</option><option value="es" lang="es" data-page="../es/quickstart.html">Español</option><option value="ru" lang="ru" data-page="../ru/quickstart.html">Русский</option><option value="fr" lang="fr" data-page="../fr/quickstart.html">Français</option><option value="de" lang="de" data-page="../de/quickstart.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Escolher idioma"><option value="en" lang="en" data-page="../en/quickstart.html">English</option><option value="ko" lang="ko" data-page="../ko/quickstart.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/quickstart.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/quickstart.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/quickstart.html" selected>Português (Brasil)</option><option value="es" lang="es" data-page="../es/quickstart.html">Español</option><option value="ru" lang="ru" data-page="../ru/quickstart.html">Русский</option><option value="fr" lang="fr" data-page="../fr/quickstart.html">Français</option><option value="de" lang="de" data-page="../de/quickstart.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -43,7 +43,7 @@
 <a href="concepts.html#context">IA e especificações</a>
 <a href="concepts.html#iteration">Desenvolvimento incremental</a>
 <a href="concepts.html#markdown-and-yaml">Markdown e YAML</a>
-<a href="concepts.html#maturity">Maturidade e verificação</a>
+<a href="concepts.html#checks">Validação da especificação e verificação da implementação</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Todos os exemplos</a>
@@ -55,16 +55,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Versões em outputs/</a>
-<a href="guides.html#compare">Comparar duas telas criadas pela IA</a>
+<a href="outputs.html">Versão principal e alternativas</a>
+<a href="guides.html#compare">Compare duas interfaces e aplique as mudanças</a>
 <a href="guides.html#existing">Usar em um projeto existente</a>
 <a href="guides.html#handoff">Continuar em outro chat</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Estrutura do project.yml</a>
-<a href="spec.html#maturity">Maturidade por recurso</a>
+<a href="spec.html#structure">Projeto e arquivos de especificação</a>
+<a href="spec.html#requirements">Recursos, regras e testes</a>
 <a href="spec.html#yaml-fields">Campos YAML</a>
 <a href="spec.html#files">Separar funcionalidades em arquivos</a>
+<a href="spec.html#history">Registrar o histórico de mudanças</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -80,7 +81,7 @@
 <article class="focus essay notepad-guide">
 <div class="intro">
 <h1>Vamos começar com um bloco de notas</h1>
-<p>Durante uma reunião, você precisa de um bloco de notas para anotar rapidamente o horário da próxima. Experimente as opções para decidir em qual tela é mais fácil ler e se vale a pena clicar em “Salvar” toda vez.</p>
+<p>Vamos criar um bloco para anotar a data da próxima reunião e consultá-la depois. O salvamento automático e o modo noturno podem esperar. Primeiro, vamos salvar uma nota.</p>
 <img class="notepad-vision" src="../assets/notepad/vision.webp" width="1740" height="696" alt="Uma pessoa em frente ao notebook imagina um bloco de notas com folhas pautadas.">
 </div>
 
@@ -91,14 +92,43 @@
 
 <section id="generate">
 <div class="sketch-step">
-  <div><div class="tag">01　/　styles</div>
-    <h2>Em qual tela é mais fácil ler?</h2>
-    <p>Vamos começar com a mesma nota em dois visuais. As duas versões salvam a nota da mesma forma, então vamos comparar apenas a aparência das telas.</p>
+  <div><div class="tag">01　/　Generate</div>
+    <h2>Salve uma nota e abra de novo</h2>
+    <p>Abra uma pasta de projeto vazia e envie o pedido abaixo. Neste exemplo, vamos chamar o primeiro bloco de Paper.</p>
   </div>
   <img src="../assets/notepad/generate.webp" width="600" height="400" alt="Uma caneta escreve a primeira linha de uma nota.">
 </div>
-<div class="agent-prompt"><blockquote>Crie dois blocos de notas para o navegador. Use papel amarelo pautado no Paper e texto claro sobre fundo azul-marinho no Night. Os dois só devem salvar quando eu clicar em Salvar.</blockquote></div>
-<p>O que você escreve em um bloco de notas também aparece no outro. Nos dois, é preciso clicar em “Salvar” para guardar a nota.</p>
+<div class="agent-prompt"><blockquote>Crie um bloco de notas para o navegador com aparência de papel amarelo pautado. Quando eu clicar em Salvar e abrir o bloco de novo, o texto deve continuar lá. Quero executar tudo em um único arquivo HTML.</blockquote></div>
+<p>Para o primeiro pedido, basta um bloco. A IA cria a especificação principal <code>project.yml</code> e o arquivo <code>app/index.html</code> para executar o aplicativo.</p>
+<div class="pair output-specs" id="first-files">
+  <div class="code note-tree"><div>notepad/</div><pre>├── project.yml
+└── app/
+    └── index.html</pre></div>
+  <div class="code"><div>project.yml</div><pre id="initial-spec"></pre></div>
+</div>
+<p>Na primeira linha, <code>kimjang: "0.5"</code> indica a versão da sintaxe do arquivo. <code>project: Notepad</code> mostra o nome que a IA deu ao projeto. Só esses dois campos são obrigatórios. Os demais dependem do pedido.</p>
+<p>Escreva e salve uma nota. Altere um trecho e abra a nota outra vez. Você verá o texto da última vez que clicou em Salvar.</p>
+<div class="pad-demo" id="main-first" data-theme="Paper">
+<div class="pad-head"><label for="first-note">Paper</label><button class="button" type="button" data-save>Salvar</button></div>
+<textarea id="first-note" rows="2">Reunião de sexta às 15h</textarea>
+<div class="pad-bar"><output></output><button class="capture" data-open>Reabrir</button></div></div>
+<p class="demo-note">Nesta página, você pode salvar notas e reabri-las. Recarregar a página restaura o estado inicial.</p>
+</section>
+<section id="design"><div class="tag">02　/　styles</div><h2>Será fácil ler com o fundo escuro?</h2>
+<p>À noite, o fundo claro como papel parece muito brilhante. Vamos manter o bloco atual e experimentar outro com fundo escuro.</p>
+<div class="agent-prompt"><blockquote>Preserve o bloco atual e crie outra versão chamada Night com texto claro sobre fundo azul-marinho. Tire as linhas e mantenha a forma de salvar.</blockquote></div>
+<p>O primeiro pedido de alternativa cria a pasta <code>outputs/</code>. Dentro dela fica <code>001-night/</code>, a versão para comparação. Tanto a principal quanto Night têm especificação e arquivo de execução próprios.</p>
+<div class="code note-tree"><div>notepad/</div><pre>├── project.yml
+├── app/index.html
+└── <b>outputs/001-night/</b>
+    ├── project.yml
+    └── app/index.html</pre></div>
+<p>Os dois arquivos usam o mesmo nome de projeto e a mesma versão da especificação. Em Night só muda <code>styles</code>. A forma de salvar definida em <code>features</code> continua igual.</p>
+<div class="pair output-specs" id="design-specs">
+  <div class="code"><div id="Paper-path">project.yml</div><pre id="Paper-spec"></pre></div>
+  <div class="code"><div id="Night-path">outputs/001-night/project.yml</div><pre id="Night-spec"></pre></div>
+</div>
+<p>Para facilitar a comparação da legibilidade, os dois visuais mostram o mesmo texto. Nesta página, só o que você digita aparece nos dois ao mesmo tempo.</p>
 <div id="designs" class="pair">
 <div class="pad-demo" data-theme="Paper">
   <div class="pad-head"><label for="Paper-text">Paper</label><button class="button" type="button" data-save>Salvar</button></div>
@@ -111,8 +141,7 @@
   <div class="pad-bar"><output></output></div>
 </div>
 </div>
-<p class="demo-note">Recarregar a página reinicia as demonstrações.</p>
-<p>Escolha o visual que quer testar na próxima etapa. No arquivo <code>project.yml</code> de cada versão (Output) criada pela IA, a seção <a href="spec.html#styles"><code>styles</code></a> define a aparência da tela.</p>
+<p>Escolha o visual para comparar as formas de salvar na próxima etapa. A escolha vale só para a comparação.</p>
 <div class="pad-choices" role="group" aria-label="Visual do bloco de notas">
 <button class="capture" type="button" data-design="Paper" aria-pressed="true">Paper</button>
 <button class="capture" type="button" data-design="Night" aria-pressed="false">Night</button>
@@ -120,14 +149,14 @@
 
 <section id="compare">
 <div class="sketch-step">
-  <div><div class="tag">02　/　features</div>
-    <h2>E se você esquecer de salvar?</h2>
-    <p>A reunião de sexta passou das 15h para as 16h. Vamos manter o visual que você escolheu e comparar as opções de salvamento para decidir qual registrar em <code>features</code>.</p>
+  <div><div class="tag">03　/　features</div>
+    <h2>E se o horário da reunião mudar e você esquecer de salvar?</h2>
+    <p>A reunião de sexta passou das 15h para as 16h. Se você editar a nota e fechar a janela logo em seguida, o novo horário vai ficar salvo? Vamos manter o visual e mudar só a forma de salvar.</p>
   </div>
   <img src="../assets/notepad/compare.webp" width="600" height="400" alt="Um bloco de notas tem um botão Salvar. O outro salva enquanto você digita.">
 </div>
 <div class="agent-prompt"><blockquote id="compare-request"></blockquote></div>
-<p>Nos dois blocos de notas, a reunião está salva para as 15h. Clique em <strong>Mudar para 16h</strong> e depois, sem clicar em “Salvar”, selecione <strong>Reabrir ambos</strong>.</p>
+<p>Clique em <b>Mudar para 16h</b>. Sem clicar em Salvar, selecione <b>Reabrir ambos</b>.</p>
 <div class="pad-comparison" id="pair-notes">
   <div class="pair">
     <div class="pad-demo" id="manual-note">
@@ -144,18 +173,18 @@
   <div class="pad-tools"><button class="capture" type="button" id="reschedule">Mudar para 16h</button><button class="button" type="button" id="reopen-pair">Reabrir ambos</button><button class="clear" type="button" data-reset>↺ Reiniciar</button></div>
   <output role="status">As duas versões salvaram a mesma reunião.</output>
 </div>
-<p>A volta a mostrar 15h, o último horário salvo. B mostra 16h, o horário que você acabou de alterar. Veja abaixo as especificações completas das duas versões. A seção <code>styles</code> é igual nas duas, mas a regra de salvamento em <code>features</code> é diferente.</p>
+<p>O salvamento manual volta às 15h e o automático mantém as 16h. Na segunda alternativa, <code>002-auto</code>, mantivemos <code>styles</code> e alteramos apenas a regra de salvamento em <code>features</code>.</p>
 <div class="pair output-specs">
   <div class="code"><div id="manual-path"></div><pre id="manual-spec"></pre></div>
-  <div class="code"><div>outputs/003-auto/project.yml</div><pre id="auto-spec"></pre></div>
+  <div class="code"><div>outputs/002-auto/project.yml</div><pre id="auto-spec"></pre></div>
 </div>
 </section>
 
 <section id="capture">
 <div class="sketch-step">
-  <div><div class="tag">03　/　Capture</div>
-    <h2>Como você quer que seja o próximo bloco de notas?</h2>
-    <p>Escolha o visual e a forma de salvar que você quer manter nas próximas versões. Diga à IA qual combinação escolheu e ela vai registrá-la como requisito comum no arquivo <code>project.yml</code> da raiz.</p>
+  <div><div class="tag">04　/　Selective Merge · Capture</div>
+    <h2>Qual bloco de notas você quer continuar usando?</h2>
+    <p>Independentemente do visual que testou, agora você escolhe separadamente o visual e a forma de salvar da versão principal. Por exemplo, depois de testar o salvamento automático no Night, você pode manter o visual do Paper e trazer só o salvamento automático. Chamamos essa combinação de partes específicas de <b>Selective Merge</b>.</p>
   </div>
   <img src="../assets/notepad/capture.webp" width="600" height="400" alt="O desenvolvedor registra uma decisão após testar o bloco de notas.">
 </div>
@@ -172,8 +201,9 @@
 </div>
 </div>
 <div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
-<div class="code"><div>project.yml · Bloco de notas</div><pre id="chosen"></pre></div>
-<div id="verify"><h3>Ao mudar o horário para 16h e reabrir sem salvar</h3>
+<p>As regras de salvamento parecem semelhantes até você mudar o horário, fechar sem salvar e abrir a nota de novo. Quando escolher como salvar, registraremos essa situação em <code>tests</code> dentro da regra.</p>
+<div class="code"><div>project.yml · Especificação principal após as mudanças</div><pre id="chosen"></pre></div>
+<div id="verify"><h3>Aplicamos a nova regra às duas formas de salvar</h3>
 <div id="checks" aria-live="polite">
   <table class="reference-grid">
     <thead><tr><th scope="col">Verificação</th><th scope="col">Esperado</th><th scope="col">A · Manual</th><th scope="col">B · Automático</th></tr></thead>
@@ -182,7 +212,16 @@
   <p id="note-verdict"></p>
 </div>
 </div>
-<p>Para mudar só o visual, edite <code>styles</code>. Para mudar a forma de salvar, edite <code>features</code>. <a href="pomodoro.html#timer-styles">Veja também como alterar apenas uma versão no Pomodoro Timer.</a></p>
+</section>
+<section id="continue">
+<div class="tag">05　/　Evolve</div>
+<h2>Adicione um contador de caracteres à versão principal</h2><p>Desta vez, não vamos indicar onde trabalhar. A última pasta que a IA criou foi <code>002-auto</code>, mas o pedido será aplicado à versão principal.</p>
+<div class="agent-prompt"><blockquote>Mostre abaixo do campo de texto quantos caracteres já digitei. Mantenha o visual e a forma de salvar. Confira se a contagem também está correta ao reabrir a nota salva.</blockquote></div>
+<div class="pad-demo" id="main-result" data-theme="Paper">
+<div class="pad-head"><label for="final-note">Principal</label><button class="button" data-save>Salvar</button><span data-auto>Salvamento automático</span></div>
+<textarea id="final-note" rows="2"></textarea>
+<div class="pad-bar"><output></output><button class="capture" data-open>Reabrir</button></div></div>
+<p>Edite a nota e abra de novo. A contagem muda, mas o visual e a forma de salvar escolhidos permanecem. Continue adicionando recursos à versão principal e abra as duas alternativas quando quiser compará-las.</p><p><a href="outputs.html">Como escolher a pasta de trabalho e consultar o histórico →</a></p>
 </section>
 </article>
 <!-- pager -->

@@ -200,23 +200,21 @@ function startEditor(){
     showResult('paint-now',pick?side:'',side);
     const each=pick==='cell';
     el('decision-request').textContent=pick
-      ? 'Quero que Undo restaure as cores de {unit}. Se eu pintar outra célula depois de desfazer, limpa o histórico de Redo.'.replace('{unit}',each?'apenas a última célula alterada':'toda a última pincelada')
-      : 'Vou testar as duas versões por mais um tempo. Ainda não inclua regras ou cenários para o histórico de edição.';
+      ? 'No editor principal, ao clicar em Desfazer uma vez, restaure a cor original em {unit}. Se eu pintar outra célula após desfazer, não permita recuperar a edição anterior com Refazer.'.replace('{unit}',each?'apenas a última célula alterada':'toda a última pincelada')
+      : 'Vou testar as duas opções mais um pouco. Por enquanto, não inclua regras nem testes sobre a unidade de Desfazer.';
     const expected=[each?1:5,true,true];
     const rule=each?'Undo the last changed cell.':'Undo all cells changed in one pointer stroke.';
     const spec=[
       '    rules:','      - '+rule,
       '      - Redo restores the last edit undone.',
       '      - Discard redo history when a new edit changes the picture.',
-      '    cases:',
+      '    tests:',
       '      - name: Restore previous colors',
-      '        given: Five red cells in a row.',
-      '        when: Paint all five blue in one stroke and undo once.',
-      '        then: '+(each?'Only the last cell is red.':'All five cells are red.'),
+      '        input: Paint five red cells blue in one stroke and undo once.',
+      '        expected: '+(each?'Only the last cell is red.':'All five cells are red.'),
       '      - name: Branch after undo',
-      '        given: An edit was undone.',
-      '        when: Paint a different cell and try to redo.',
-      '        then: The new picture stays unchanged.'
+      '        input: Undo an edit, paint a different cell and try to redo.',
+      '        expected: The new picture stays unchanged.'
     ];
     el('updated').textContent=el('base').textContent.trimEnd()+(pick?'\n'+spec.join('\n'):'');
     document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pick===pick)));

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>실행 예제 · Kimjang</title>
-<meta name="description" content="앱과 게임을 직접 써 보면서 Kimjang으로 요구사항을 정하고 이전 버전에서 작업을 이어 가는 방법을 익혀 보세요.">
+<meta name="description" content="앱을 하나 만들어 개선하는 방법부터 기존 코드에서 명세를 만들고 여러 대안의 기능을 합치는 과정까지 여섯 가지 예제로 익혀 보세요.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">본문으로 건너뛰기</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/examples.html">English</option><option value="ko" lang="ko" data-page="../ko/examples.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/examples.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/examples.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/examples.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/examples.html">Español</option><option value="ru" lang="ru" data-page="../ru/examples.html">Русский</option><option value="fr" lang="fr" data-page="../fr/examples.html">Français</option><option value="de" lang="de" data-page="../de/examples.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/examples.html">English</option><option value="ko" lang="ko" data-page="../ko/examples.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/examples.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/examples.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/examples.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/examples.html">Español</option><option value="ru" lang="ru" data-page="../ru/examples.html">Русский</option><option value="fr" lang="fr" data-page="../fr/examples.html">Français</option><option value="de" lang="de" data-page="../de/examples.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="concepts.html#context">AI 코딩과 명세의 역할</a>
 <a href="concepts.html#iteration">점진적 개발과 피드백</a>
 <a href="concepts.html#markdown-and-yaml">Markdown과 YAML</a>
-<a href="concepts.html#maturity">명세 성숙도와 구현 검증</a>
+<a href="concepts.html#checks">명세 검사와 구현 검증</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html" aria-current="page">전체 예제</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">새싹 서바이벌</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">outputs 폴더와 버전 관리</a>
-<a href="guides.html#compare">AI가 만든 두 화면 비교하기</a>
+<a href="outputs.html">메인과 비교용 버전</a>
+<a href="guides.html#compare">두 화면을 비교해 반영하기</a>
 <a href="guides.html#existing">기존 프로젝트에 적용하기</a>
 <a href="guides.html#handoff">새 대화에서 이어서 개발하기</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">project.yml 구조</a>
-<a href="spec.html#maturity">기능별 명세 성숙도</a>
+<a href="spec.html#structure">프로젝트와 명세 파일</a>
+<a href="spec.html#requirements">기능, 규칙, 테스트</a>
 <a href="spec.html#yaml-fields">YAML 필드별 작성 방법</a>
 <a href="spec.html#files">기능별로 파일 나누기</a>
+<a href="spec.html#history">변경 이력 남기기</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -76,23 +77,23 @@
 <div id="article" class="doc-body">
 <div class="examples-hub">
 <div class="intro overview"><div><h1>예제로 익히는 Kimjang</h1>
-<p>처음에는 만들고 싶은 기능만 이야기해도 됩니다. 직접 쓸 수 있는 첫 버전이 나오면 무엇을 바꾸고, 다음 버전까지 지킬 동작은 무엇인지 판단하기가 쉬워집니다. 여섯 프로젝트에서 개발이 진행될수록 달라지는 질문을 하나씩 다룹니다.</p>
-<p class="note">처음이라면 01부터 순서대로, 이미 개발 중이라면 지금 겪는 문제부터 골라 보세요. 번호는 학습 순서입니다. 각 기능의 명세 성숙도를 나타내는 Level과는 별개입니다.</p></div><img src="../assets/iteration.png" width="360" height="240" alt="하나의 명세에서 두 버전을 만들고, 선택한 버전을 개선한 뒤 결정한 동작을 명세에 남깁니다."></div>
+<p>어떤 기능을 만들지는 정했는데, 실제로 어떻게 동작해야 편할지는 아직 모르겠다면 작은 앱부터 만들어 보세요. 여섯 예제는 각각 하나의 개발 문제를 다룹니다. 직접 조작하고, AI에게 보낼 요청과 그 결과를 확인할 수 있습니다.</p>
+<p class="note">처음이라면 오늘 할 일부터 시작하세요. 이미 만든 앱에 김장을 도입하려면 네 번째 예제인 Flappy Cat부터 읽어도 됩니다.</p></div><img src="../assets/iteration.png" width="360" height="240" alt="같은 아이디어에서 출발한 여러 구현을 직접 써 보고 비교하는 과정"></div>
 <table class="course-map">
 <thead><tr><th>프로젝트</th><th>개발하다 마주치는 질문</th><th>이번에 익힐 내용</th></tr></thead>
 <tbody>
 <tr><th scope="row"><a href="tasks.html"><small>01</small>오늘 할 일</a></th><td>결과를 보기 전까지 뭘 원하는지 모르겠다면요?</td><td>Generate · Capture</td></tr>
-<tr><th scope="row"><a href="pomodoro.html"><small>02</small>Pomodoro Timer</a></th><td>새 대화에서 예전 버전을 고치려면요?</td><td>styles · Evolve · Spec Diff</td></tr>
+<tr><th scope="row"><a href="pomodoro.html"><small>02</small>Pomodoro Timer</a></th><td>한쪽 타이머만 고치려면 어떻게 요청할까요?</td><td>styles · Evolve · Spec Diff</td></tr>
 <tr><th scope="row"><a href="pixel.html"><small>03</small>픽셀 그림판</a></th><td>명세는 통과했는데 Undo가 잘못된다면요?</td><td>Case · Test</td></tr>
 <tr><th scope="row"><a href="sky.html"><small>04</small>Flappy Cat</a></th><td>기존 게임의 조작감을 다음 버전에서도 유지하려면요?</td><td>Reverse Capture</td></tr>
 <tr><th scope="row"><a href="bricks.html"><small>05</small>벽돌 깨기</a></th><td>세 버전에서 한 가지씩 가져오려면요?</td><td>Selective Merge</td></tr>
 <tr><th scope="row"><a href="grove.html"><small>06</small>새싹 서바이벌</a></th><td>보석에 점수를 추가할 때 어떤 규칙까지 바꿔야 할까요?</td><td>Specification Refactoring</td></tr>
-</tbody></table>
+</tbody></table><p class="note">이 예제의 YAML은 공개 샘플 파일과 같은 영어로 표시합니다. 새 프로젝트에서는 기본적으로 대화에 사용한 언어로 명세를 작성합니다.</p>
 <div class="pair discover course">
 <a class="card" href="tasks.html"><div class="art list-art"><img src="../assets/choices.svg" alt="체크한 항목의 위치가 다른 두 목록"></div><div class="copy"><div class="tag">01　입문</div><h2>오늘 할 일</h2><p>처음부터 요구사항을 다 정해야 하나요?</p><span class="link">목록 순서 선택하기 →</span></div></a>
 <a class="card pomo-card" href="pomodoro.html">
 <div class="art" aria-hidden="true"><span>25:00</span>→<span>50:00</span></div>
-<div class="copy"><div class="tag">02　기초</div><h2>Pomodoro Timer</h2><p>기존 버전은 그대로 두고 한 버전만 개선하려면 어떻게 해야 할까요?</p><span class="link">두 타이머 비교하기 →</span></div></a>
+<div class="copy"><div class="tag">02　기초</div><h2>Pomodoro Timer</h2><p>메인에서 집중 시간을 늘려도 짧은 일에 쓰는 타이머는 25분으로 남겨 두고 싶습니다.</p><span class="link">두 타이머 비교하기 →</span></div></a>
 <a class="card" href="pixel.html"><div class="art pixel-art"><img src="../assets/pixel.svg" alt="격자 위의 픽셀 딸기와 연필"></div><div class="copy"><div class="tag">03　중급</div><h2>픽셀 그림판</h2><p>AI가 내가 기대한 대로 구현했는지 어떻게 확인할까요?</p><span class="link">픽셀로 그려 보기 →</span></div></a>
 <a class="card" href="sky.html"><div class="art"><img src="../assets/flappy-cat.png" alt="날개 달린 고양이"></div><div class="copy"><div class="tag">04　응용</div><h2>Flappy Cat</h2><p>이미 개발한 프로젝트에도 Kimjang을 도입할 수 있을까요?</p><span class="link">기존 게임에서 명세 만들기 →</span></div></a>
 <a class="card" href="bricks.html"><div class="art bricks-art"><img src="../assets/bricks.svg" alt=""></div><div class="copy"><div class="tag">05　심화</div><h2>벽돌 깨기</h2><p>여러 버전에서 마음에 드는 기능만 골라 합칠 수 있을까요?</p><span class="link">세 버전 합치기 →</span></div></a>

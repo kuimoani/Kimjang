@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Se a IA é o compilador, qual é o nosso código-fonte? · Kimjang</title>
-<meta name="description" content="Kimjang é um método de desenvolvimento incremental com IA. Registre em YAML os requisitos descobertos na prática e teste as próximas versões.">
+<meta name="description" content="Kimjang é um método de desenvolvimento incremental com IA. Você registra em YAML os requisitos que descobre ao criar o software e verifica se o comportamento se mantém quando o código muda.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -26,22 +26,22 @@
 <body class="home">
 <a href="#main" class="skip">Ir para o conteúdo</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Menu principal"><a href="index.html" aria-current="page">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Escolher idioma"><option value="en" lang="en" data-page="../en/index.html">English</option><option value="ko" lang="ko" data-page="../ko/index.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/index.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/index.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/index.html" selected>Português (Brasil)</option><option value="es" lang="es" data-page="../es/index.html">Español</option><option value="ru" lang="ru" data-page="../ru/index.html">Русский</option><option value="fr" lang="fr" data-page="../fr/index.html">Français</option><option value="de" lang="de" data-page="../de/index.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Menu principal"><a href="index.html" aria-current="page">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Escolher idioma"><option value="en" lang="en" data-page="../en/index.html">English</option><option value="ko" lang="ko" data-page="../ko/index.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/index.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/index.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/index.html" selected>Português (Brasil)</option><option value="es" lang="es" data-page="../es/index.html">Español</option><option value="ru" lang="ru" data-page="../ru/index.html">Русский</option><option value="fr" lang="fr" data-page="../fr/index.html">Français</option><option value="de" lang="de" data-page="../de/index.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main">
 <div class="jacket"><div class="frame jacket-grid">
 <div>
 <h1>Se a IA é o compilador,<br>qual é o nosso<br><em>código-fonte</em>?</h1>
 <p>No Kimjang, são <strong>seus prompts e a especificação em YAML</strong>.</p>
-<p>Descreva o recurso que deseja e experimente as versões criadas pela IA. Decida quais comportamentos manter. O agente registra essas escolhas em YAML e testa as próximas versões com os mesmos critérios.</p>
+<p>Explique à IA o que você quer e experimente o aplicativo que ela criou. Registre na especificação os requisitos que descobrir para continuar com os mesmos critérios em outra conversa.</p>
 </div>
 <figure><img src="../assets/harvest.svg" width="570" height="470" alt="Um pote de kimchi com acelga e rabanete."><figcaption><strong>Kimjang, 김장</strong> é a tradição coreana de preparar e compartilhar kimchi em grupo. O nome vem dessa colaboração e do tempo que o kimchi leva para fermentar.</figcaption></figure>
 </div></div>
 <section class="home-loop frame" aria-labelledby="loop-title">
-<h2 id="loop-title">Da especificação à implementação e de volta</h2>
-<p>É difícil prever todos os requisitos. O Kimjang propõe uma <a href="concepts.html#iteration"><strong>abordagem incremental com IA</strong></a> que incorpora à próxima versão o que você aprende ao usar o software.</p>
+<h2 id="loop-title">Como um pedido orienta os próximos passos do desenvolvimento</h2>
+<p>Muitas vezes, só descobrimos o que faz falta ao usar o aplicativo. Kimjang é um método de desenvolvimento incremental com IA que ajuda a definir os requisitos a cada rodada de implementação e verificação.</p>
 <figure>
-<img src="assets/kimjang-loop.svg" width="1180" height="488" alt="A especificação compartilhada orienta o desenvolvimento (SDD) e estabelece os requisitos acordados (SSOT). A IA escreve o código (AI Coding). É necessário executar e comparar as versões (Múltiplos Resultados), verificar a especificação e o comportamento do sistema (Lint &amp; Test), e registrar as decisões tomadas (Capture). Cada ciclo de desenvolvimento aprimora os requisitos.">
+<img src="assets/kimjang-loop.svg" width="1180" height="488" alt="Você e a IA definem uma especificação para criar e verificar o aplicativo. Se tiver dúvidas, compare alternativas. Inclua na especificação os requisitos que descobrir ao usar o aplicativo.">
 <figcaption><a href="introduction.html">Que papel têm os prompts e a especificação? →</a></figcaption>
 </figure>
 </section>

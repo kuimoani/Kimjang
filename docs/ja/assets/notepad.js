@@ -39,12 +39,27 @@ function runCase(policy, before = meeting, after = changed) {
 }
 
 const designs = {Paper: '薄い黄色の紙に罫線を引き、濃い色で文字を表示する。', Night: '紺色の背景に明るい色で文字を表示し、罫線は引かない。'};
+const manualRule = 'ユーザーが「保存」を押したときだけ保存する。';
+
+function specLines(rule, design) {
+  return [
+    'kimjang: "0.5"',
+    'project: Notepad',
+    'stack: [HTML, CSS, JavaScript]',
+    ...(design ? ['styles:', '  - ' + designs[design]] : []),
+    'features:',
+    '  - name: Save',
+    '    rules:',
+    '      - '+'ノートパッドを再開すると、保存されたメモが表示されます。',
+    ...(rule ? ['      - ' + rule] : []),
+  ];
+}
 
 function configure(policy, design = 'Paper', local = false) {
   const options = {
     manual: {
       request: '保存ボタンを押したときだけ保存して。保存せずに閉じて開き直したら、最後に保存した内容を表示して。',
-      rule: 'ユーザーが「保存」を押したときだけ保存する。',
+      rule: manualRule,
       expected: meeting,
     },
     auto: {
@@ -53,30 +68,29 @@ function configure(policy, design = 'Paper', local = false) {
       expected: changed,
     },
     open: {
-      request: '保存したメモを開き直せるという条件だけ残して。いつ保存するかは、もう少し使ってから決めるよ。',
+      request: '保存方法はもう少し使ってから決めるよ。メイン版の手動保存はそのままにして。',
       expected: null,
     },
   };
   const {request, rule, expected} = options[policy];
-  const yaml = [
-    'project: Notepad',
-    ...(local ? ['stack: [HTML, CSS, JavaScript]'] : []),
-    'styles:',
-    '  - ' + designs[design],
-    'features:',
-    '  - name: Save',
-    '    rules:',
-    '      - '+'ノートパッドを再開すると、保存されたメモが表示されます。',
-  ];
-  if (rule) yaml.push('      - ' + rule);
-  if (rule && !local) yaml.push(
-    '    cases:',
-    '      - name: '+'会議時刻を変更して開き直す',
-    '        given: '+'「{note}」が保存済み。'.replace('{note}',meeting),
-    '        when: '+'「{note}」に変更し、保存せず開き直す。'.replace('{note}',changed),
-    '        then: '+'「{note}」が表示される。'.replace('{note}',expected),
-  );
-  return {request: ['これからは {design} のデザインを使って。'.replace('{design}',design), request, '2つのアプリはそのままにして、共通仕様だけを変更して。'].join(' '), expected, yaml: yaml.join('\n')};
+  const yaml = specLines(rule || manualRule, design);
+  if (rule && !local) {
+    // Expand only the rule that owns the regression test.
+    yaml[yaml.length - 1] = '      - name: ' + rule;
+    yaml.push(
+      '        tests:',
+      '          - name: 保存を押さずに開き直す',
+      '            input: ' + '「{note}」を保存済み。'.replace('{note}',meeting) + ' ' +
+                              '「{note}」に変更し、保存せず開き直す。'.replace('{note}',changed),
+      '            expected: ' + '「{note}」が表示される。'.replace('{note}',expected),
+    );
+  }
+  if (!local && (design === 'Night' || policy === 'auto')) {
+    yaml.push('history:');
+    if (design === 'Night') yaml.push('  - メイン画面を Night のデザインに変更した。');
+    if (policy === 'auto') yaml.push('  - 編集時に自動保存するように変更した。');
+  }
+  return {request: ['メインのメモ帳は {design} のデザインにして。'.replace('{design}',design), request, 'メイン版のコードと仕様を両方確認して。比較用のフォルダーには触らないで。'].join(' '), expected, yaml: yaml.join('\n')};
 }
 
 function verify(policy) {
@@ -95,6 +109,45 @@ if (typeof module !== 'undefined') module.exports = {Notepad, runCase, configure
 
 if (typeof document !== 'undefined') {
   const find = selector => document.querySelector(selector);
+
+  // Preserve the first generation when the reader changes later choices.
+  find('#initial-spec').textContent = specLines(manualRule,'Paper').join('\n');
+  for (const [name, style] of Object.entries(designs)) {
+    const spec = find('#' + name + '-spec');
+    for (const line of specLines(manualRule, name)) {
+      if (spec.hasChildNodes()) spec.append('\n');
+      if (line === '  - ' + style) {
+        const highlight = document.createElement('mark');
+        highlight.textContent = style;
+        spec.append('  - ', highlight);
+      } else spec.append(line);
+    }
+  }
+
+  function interactivePad(root, initial, count) {
+    const input = root.querySelector('textarea');
+    const save = root.querySelector('[data-save]');
+    const pad = new Notepad('manual', initial);
+    function render() {
+      if (input.value !== pad.text) input.value = pad.text;
+      root.querySelector('output').textContent = (count ? '{n}文字'.replace('{n}',Array.from(pad.text).length) + ' · ' : '') + '保存済み ' + (pad.saved || '（空）');
+    }
+    input.oninput = () => { pad.edit(input.value); render(); };
+    save.onclick = () => { pad.save(); render(); };
+    root.querySelector('[data-open]').onclick = () => { pad.reopen(); render(); };
+    render();
+    return (theme, mode) => {
+      root.dataset.theme = theme;
+      pad.policy = mode === 'auto' ? 'auto' : 'manual';
+      if (mode === 'auto') pad.save();
+      save.hidden = mode === 'auto';
+      root.querySelector('[data-auto]').hidden = mode !== 'auto';
+      root.querySelector('label').textContent = 'メイン版 · ' + theme;
+      render();
+    };
+  }
+  interactivePad(find('#main-first'), meeting, false);
+  const finish = interactivePad(find('#main-result'), changed, true);
 
   const previews = [...document.querySelectorAll('#designs .pad-demo')].map(root => {
     const input = root.querySelector('textarea');
@@ -160,23 +213,24 @@ if (typeof document !== 'undefined') {
   let design = 'Paper';
   let selectedPolicy = 'auto';
 
-  function selectDesign(name) {
-    design = name;
-    for (const button of document.querySelectorAll('[data-design]')) {
-      button.setAttribute('aria-pressed', String(button.dataset.design === name));
+  function selectTrial(design) {
+    for (const button of document.querySelectorAll('#design [data-design]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.design === design));
     }
     find('#pair-notes').dataset.theme = design;
-    find('#compare-request').textContent = '{design} のデザインで、自動保存できるメモ帳も作って。メモを編集するたびに保存してね。今ある手動保存のメモ帳はそのまま残して。'.replace('{design}', design);
-    find('#manual-path').textContent = design === 'Paper'
-      ? 'outputs/001-paper/project.yml' : 'outputs/002-night/project.yml';
+    find('#compare-request').textContent = '{design} のデザインで、自動保存するバージョンをもう1つ作って。編集するたびに保存してね。既存のメモ帳はそのまま残して。'.replace('{design}', design);
+    find('#manual-path').textContent = find('#' + design + '-path').textContent;
     for (const mode of ['manual', 'auto']) {
       find('#' + mode + '-spec').textContent = configure(mode, design, true).yaml;
     }
-    capture(selectedPolicy);
   }
 
   function capture(policy) {
     selectedPolicy = policy;
+    for (const button of document.querySelectorAll('#capture [data-design]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.design === design));
+    }
+    finish(design, policy);
     const {request, expected, yaml} = configure(policy, design);
     for (const button of choices) {
       button.setAttribute('aria-pressed', String(button.dataset.policy === policy));
@@ -205,13 +259,20 @@ if (typeof document !== 'undefined') {
       }
     }
     find('#note-verdict').textContent = expected === null
-      ? '保存方法を決めるまでは、2つの結果を比べるだけです。'
-      : '今選んだルールでは、開き直すと「{note}」が表示されるはずです。'.replace('{note}',expected);
+      ? '保存方法の決定は保留です。メイン版ではこれまでどおり手動で保存します。'
+      : '選んだルールでは「{note}」が表示されるはずです。ここではメイン版に適用する条件で比較しただけで、別案のコードは変えていません。'.replace('{note}',expected);
   }
 
   for (const button of choices) button.onclick = () => capture(button.dataset.policy);
-  for (const button of document.querySelectorAll('[data-design]')) {
-    button.onclick = () => selectDesign(button.dataset.design);
+  for (const button of document.querySelectorAll('#design [data-design]')) {
+    button.onclick = () => selectTrial(button.dataset.design);
   }
-  selectDesign(design);
+  for (const button of document.querySelectorAll('#capture [data-design]')) {
+    button.onclick = () => {
+      design = button.dataset.design;
+      capture(selectedPolicy);
+    };
+  }
+  selectTrial('Paper');
+  capture(selectedPolicy);
 }

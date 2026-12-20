@@ -30,7 +30,7 @@
 <body>
 <a href="#article" class="skip">本文に移動</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/sky.html">English</option><option value="ko" lang="ko" data-page="../ko/sky.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/sky.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/sky.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/sky.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/sky.html">Español</option><option value="ru" lang="ru" data-page="../ru/sky.html">Русский</option><option value="fr" lang="fr" data-page="../fr/sky.html">Français</option><option value="de" lang="de" data-page="../de/sky.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/sky.html">English</option><option value="ko" lang="ko" data-page="../ko/sky.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/sky.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/sky.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/sky.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/sky.html">Español</option><option value="ru" lang="ru" data-page="../ru/sky.html">Русский</option><option value="fr" lang="fr" data-page="../fr/sky.html">Français</option><option value="de" lang="de" data-page="../de/sky.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -44,7 +44,7 @@
 <a href="concepts.html#context">AI コーディングと仕様の役割</a>
 <a href="concepts.html#iteration">段階的な開発とフィードバック</a>
 <a href="concepts.html#markdown-and-yaml">Markdown と YAML</a>
-<a href="concepts.html#maturity">仕様の成熟度と実装の検証</a>
+<a href="concepts.html#checks">仕様のチェックと実装の検証</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">すべての例</a>
@@ -56,16 +56,17 @@
 <a href="grove.html">新芽のサバイバル</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">outputs/ でのバージョン管理</a>
-<a href="guides.html#compare">AI が作った2つの画面を比べる</a>
+<a href="outputs.html">メイン版と比較用のバージョン</a>
+<a href="guides.html#compare">2つの画面を比べて取り入れる</a>
 <a href="guides.html#existing">既存のプロジェクトに導入する</a>
 <a href="guides.html#handoff">新しいチャットで作業を続ける</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">project.yml の構成</a>
-<a href="spec.html#maturity">機能ごとの仕様の成熟度</a>
+<a href="spec.html#structure">プロジェクトと仕様ファイル</a>
+<a href="spec.html#requirements">機能、ルール、テスト</a>
 <a href="spec.html#yaml-fields">YAML フィールド一覧</a>
 <a href="spec.html#files">機能ごとにファイルを分ける</a>
+<a href="spec.html#history">変更履歴を残す</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -90,14 +91,15 @@
 <section data-index="0"><div class="tag">01　/　Reverse Capture</div>
 <h2>既存のソースコードから最初の仕様を作りましょう</h2><p>まずは AI にゲームの目的と主な機能を整理してもらいます。過去の会話を探し出して、一から説明し直す必要はありません。</p>
 <div class="agent-prompt"><blockquote>このゲームに Kimjang を導入したい。既存のコードを読んで、プロジェクトのルートに project.yml を作って。まずはゲームの目的と主な機能だけを書いて、得点やリトライ、飛び方についてわかったことは別に教えて。ゲームのコードはそのままにしてね。</blockquote></div>
-<div class="code"><div>project.yml · Draft</div><pre data-yaml id="sky-draft">project: Flappy Cat
+<div class="code"><div>project.yml · Draft</div><pre data-yaml id="sky-draft">kimjang: "0.5"
+project: Flappy Cat
 desc: >
   A single-player game for short sessions in a desktop
   browser. Guide a flying cat through gaps and pass
   as many gates as possible before crashing.
 features:
-  - name: Score
-  - name: Lift</pre></div>
+  - Score
+  - Lift</pre></div>
 <p>最初の <code>project.yml</code> には得点と飛行の機能が載っています。次のバージョンでもどの挙動を残すかは、これから決めます。</p></section>
 
 <section data-index="1"><div class="tag">02　/　Capture Review</div>
@@ -111,7 +113,8 @@ features:
 <tr><td>背景は青空です。</td><td>バージョンごとに変えられるようにします。</td></tr>
 </tbody></table>
 <div class="agent-prompt"><blockquote>インストールもログインもせずにすぐ遊べることと、得点、衝突、リトライのルールを project.yml に追加して。隙間を3つ通過したら3点になる例も入れてね。上昇速度と背景色はまだ書かないで。</blockquote></div>
-<div class="code" id="first-spec"><div>project.yml · 初期仕様<button data-copy>コピー</button></div><pre id="base">project: Flappy Cat
+<div class="code" id="first-spec"><div>project.yml · 初期仕様<button data-copy>コピー</button></div><pre id="base">kimjang: "0.5"
+project: Flappy Cat
 desc: &gt;
   A single-player game for short sessions in a desktop
   browser. Guide a flying cat through gaps and pass
@@ -124,18 +127,19 @@ features:
     rules:
       - Award one point for each gate cleared.
       - Reset the score to zero on retry.
-    examples:
-      - input: {gates: 3}
+    tests:
+      - name: Score three gates
+        input: {gates: 3}
         expected: 3
   - name: Lift
     desc: Click the game or press Space to lift the cat.</pre></div>
 <p>元のゲームを遊んで、仕様どおりに動くか確かめましょう。画面をクリックするか、スペースキーを押すと猫が飛び上がります。</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。クリックかスペースキーで飛びます。"></canvas><div class="controls between"><button data-part="start" class="button">スタート</button><button data-part="pause" class="clear">一時停止</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>私たちが学んだこと</b><br>隙間を3つ通り抜けると3点、衝突してやり直すと0点です。新しいバージョンでも、この2つの結果は同じになるはずです。</div></div>
-<p>ここからは AI が <code>project.yml</code> に沿って新しいバージョンを作ります。得点のルールはそのままに、まだ決めていない上昇速度だけを変えて試せます。</p></section>
+<p>既存のゲームがそのままメイン版になります。元のソースフォルダーを移す必要はありません。得点とリトライは仕様どおりに保ち、まだ決めていない飛び方だけ別案を作って比較します。</p></section>
 <section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>元の操作感と別の案を比べましょう</h2><p>一度に高く飛べるとクリックの回数は減りますが、低い位置の隙間に合わせるのが難しくなりそうです。元のゲームと同じコースで、2通りの上昇速度を比べましょう。</p><div class="agent-prompt">
 <blockquote>元のゲームはそのまま残して、project.yml をもとに outputs/ に2つのバージョンを作って。コースは同じで、クリック直後の上昇速度だけ変えてね。A は毎秒165単位、B は元と同じ毎秒224単位にして。両方で得点とリトライのルールも確認して。</blockquote>
 </div>
 
-<p>どちらも画面の高さは380単位です。高い通り道まで何回クリックしましたか？ 低いところではどちらが操作しやすいでしょうか。片方を始めると、もう片方は一時停止します。</p><div class="studio pair"><div class="build surface" data-variant="0"><h4>A · 165 単位/秒</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。クリックかスペースキーで飛びます。"></canvas><div class="controls between"><button data-part="start" class="button">スタート</button><button data-part="pause" class="clear">一時停止</button><b data-part="score" aria-live="polite"></b></div></div><div class="build surface" data-variant="1"><h4>B · 224 単位/秒</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。クリックかスペースキーで飛びます。"></canvas><div class="controls between"><button data-part="start" class="button">スタート</button><button data-part="pause" class="clear">一時停止</button><b data-part="score" aria-live="polite"></b></div></div></div><div class="review"><b>私たちが学んだこと</b><br>どちらのバージョンにおいても、急激な落下がタップによって即座に逆転することがあります。そのような現象を再現するのに、単一の数字だけで十分でしょうか？</div></section><section data-index="3"><div class="tag">04　/　Capture · 仕様を更新</div><h2>タップが行われた直後に、その速度を記録してください。</h2>
+<p>どちらも画面の高さは380単位です。高い通り道まで何回クリックしましたか？ 低いところではどちらが操作しやすいでしょうか。片方を始めると、もう片方は一時停止します。</p><div class="studio pair"><div class="build surface" data-variant="0"><h4>A · 165 単位/秒</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。クリックかスペースキーで飛びます。"></canvas><div class="controls between"><button data-part="start" class="button">スタート</button><button data-part="pause" class="clear">一時停止</button><b data-part="score" aria-live="polite"></b></div></div><div class="build surface" data-variant="1"><h4>B · 224 単位/秒</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。クリックかスペースキーで飛びます。"></canvas><div class="controls between"><button data-part="start" class="button">スタート</button><button data-part="pause" class="clear">一時停止</button><b data-part="score" aria-live="polite"></b></div></div></div><div class="review"><b>私たちが学んだこと</b><br>どちらのバージョンにおいても、急激な落下がタップによって即座に逆転することがあります。そのような現象を再現するのに、単一の数字だけで十分でしょうか？</div></section><section data-index="3"><div class="tag">04　/　Capture · 仕様を更新</div><h2>使い比べてメイン版に残す操作感を選びましょう</h2>
 <p>静止中なら速度を224に<strong>設定</strong>しても224を<strong>加算</strong>しても同じです。移動中にクリックすると差が出ます。</p>
 <p>Bでは、秒速100単位で落下する際にタップします。224を足すと、<code>−100 + 224 = 124</code>になります。このように速度を設定することで、キャットは秒速224単位で上昇するようになります。落下の速度に関係なくです。</p>
 <div class="actions"><button class="capture" data-choice="0">A · 165 単位/秒</button><button class="capture" data-choice="1">B · 224 単位/秒</button><button class="clear" data-choice="-1">保留</button></div>
@@ -161,19 +165,19 @@ features:
 <circle data-part="setMarker" r="6" fill="#157050" stroke="#fff" stroke-width="1.5"/>
 <circle data-part="addMarker" r="4.5" fill="#fff9f3" stroke="#bd4d22" stroke-width="2.5"/>
 </svg></figure></div>
-<p>クリック前後の速度を記録すれば、次の版でも操作感を再現できます。AI が速度を加算する実装に変えても、落下中のテストで気づけます。保留ならルールもシナリオも追加しません。</p>
+<p>クリックした瞬間に速度を設定する方法と加算する方法では、猫の落下中に違いが出ます。上昇の強さを選ぶと、この状況がテストに残ります。保留にすると上昇速度のルールもテストも追加しません。</p>
 <div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>コピー</button></div><pre id="updated"></pre></div></section>
 <section class="finish" id="result">
 <div class="tag">05　/　完成版</div>
 <h2>今度は仕様に沿って背景を変えてみましょう</h2>
-<div class="agent-prompt"><blockquote>元のゲームを残し、夕焼けを背景にした新しいバージョンを作って。仕様に書いた得点とリスタートのルール、選んだ飛行ルールをもう一度テストして。</blockquote></div>
+<div class="agent-prompt"><blockquote>メイン版は残して、夕焼けを背景にした別案をもう1つ作って。得点とリトライのルールを確認し、飛ぶ速さも決まっていればそのルールも確認して。</blockquote></div>
 <div class="result-app cat-console" id="final-flight">
 <div class="result-bar"><strong>Flappy Cat</strong><output class="result-setting" id="result-setting" data-a="A · 165 単位/秒" data-b="B · 224 単位/秒" data-trial="お試し設定"></output></div>
 <canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat。クリックかスペースキーで飛びます。"></canvas><div class="controls between"><button data-part="start" class="button">スタート</button><button data-part="pause" class="clear">一時停止</button><b data-part="score" aria-live="polite"></b></div></div>
 
 <dl class="recap">
 <div><dt>最初の依頼</dt><dd>このゲームに Kimjang を導入したい。既存のコードを読んで、プロジェクトのルートに project.yml を作って。まずはゲームの目的と主な機能だけを書いて、得点やリトライ、飛び方についてわかったことは別に教えて。ゲームのコードはそのままにしてね。</dd></div>
-<div><dt>現在の動作</dt><dd><span id="flight-now" data-done="通路の高さは変わります。どれほど速く落下していても、クリック直後の上昇速度は毎秒{speed}単位です。" data-later="まだ決めていないので、この設定でもう少し試せます。仕様には両方に共通する要件だけが残っています。"></span></dd></div>
+<div><dt>現在の動作</dt><dd><span id="flight-now" data-done="通路の高さは変わります。どれほど速く落下していても、クリック直後の上昇速度は毎秒{speed}単位です。" data-later="まだ保留中です。表示中の設定を引き続き試せますが、この選択はメイン版の仕様に加えていません。"></span></dd></div>
 </dl>
 <p class="takeaway">元のゲームで今後も残したい挙動を <code>project.yml</code> に記録しました。これで、新しい会話を始めても同じ仕様をもとに開発を続けられます。夕焼けの背景は今回のバージョンだけに使いました。</p>
 </section>

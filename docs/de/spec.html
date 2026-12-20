@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Specification · Kimjang</title>
-<meta name="description" content="Erfahren Sie, wie project.yml aufgebaut ist, wie sich der Reifegrad einer Funktion ergibt und wie Sie die Spezifikation in specs/ aufteilen.">
+<meta name="description" content="Von den zwei Pflichtfeldern in Kimjang v0.5 über Funktionen, Regeln und Tests bis zur Aufteilung auf mehrere Dateien.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">Zum Inhalt</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/spec.html">English</option><option value="ko" lang="ko" data-page="../ko/spec.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html">Français</option><option value="de" lang="de" data-page="../de/spec.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/spec.html">English</option><option value="ko" lang="ko" data-page="../ko/spec.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html">Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html">Français</option><option value="de" lang="de" data-page="../de/spec.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="concepts.html#context">KI und Spezifikation</a>
 <a href="concepts.html#iteration">Inkrementelle Entwicklung</a>
 <a href="concepts.html#markdown-and-yaml">Markdown und YAML</a>
-<a href="concepts.html#maturity">Reifegrad und Prüfung</a>
+<a href="concepts.html#checks">Spezifikation und Implementierung prüfen</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Alle Beispiele</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Versionen in outputs/</a>
-<a href="guides.html#compare">Zwei von der KI erstellte Ansichten vergleichen</a>
+<a href="outputs.html">Hauptversion und Varianten</a>
+<a href="guides.html#compare">Zwei Ansichten vergleichen und kombinieren</a>
 <a href="guides.html#existing">In bestehenden Projekten</a>
 <a href="guides.html#handoff">Im neuen Chat fortfahren</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="#structure">Aufbau von project.yml</a>
-<a href="#maturity">Reifegrad pro Funktion</a>
+<a href="#structure">Projekt und Spezifikationsdateien</a>
+<a href="#requirements">Funktionen, Regeln und Tests</a>
 <a href="#yaml-fields">YAML-Felder</a>
 <a href="#files">Funktionen auf Dateien verteilen</a>
+<a href="#history">Änderungen dokumentieren</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -75,80 +76,238 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="focus essay">
-<div id="structure" class="intro"><h1>Aufbau von project.yml</h1>
-<p>Menschen und Agenten bearbeiten die Anforderungen gemeinsam in der Datei <code>project.yml</code>. Lassen Sie uns einen Charakterzähler für eine kurze Biografie erstellen und folgen wir einem Request, wie er sich zu Regeln und Testfällen entwickelt.</p>
-<p>Ohne andere Vorgaben nutzt der Agent für neue Spezifikationen die Sprache des Gesprächs. Vorhandene Texte behalten ihre Sprache. YAML-Schlüssel bleiben englisch.</p></div>
-<section><h2>Brauchen wir alle Felder bereits im Voraus?</h2>
-<p>Führen Sie die <a href="installation.html#skills">Kimjang-Fähigkeit</a> aus und beschreiben Sie die Funktion. Falls Sie noch nicht entschieden haben, wie Sie die Anzahl der Zeichen berechnen sollen, beginnen Sie einfach mit einem Ziel in <code>desc</code>.</p>
-<div class="agent-prompt"><blockquote>Erstellen Sie eine Webapp, die die Zeichen zählt, während ich meine Biografie eingebe.</blockquote></div>
-<div class="code"><div>project.yml<button data-copy>Kopieren</button></div><pre>desc: Count characters as I type my bio.</pre></div></section>
-<section id="maturity"><h2>Die Reifegrad variiert je nach Funktion.</h2>
-<p><strong>Spezifikationsreife</strong> zeigt an, wie genau eine Funktion beschrieben wurde. Man mag zwar wissen, wie man Zeichenzahl berechnet, aber man versucht immer noch, Nutzern Warnungen vor einem Limit zu geben.</p>
-<p>Ein <strong>Level</strong> beschreibt die Reifegradierung. Der <a href="concepts.html#maturity">kjlint-Spezifikationsprüfer</a> bewertet die Regeln und Fälle jeder Funktion. Sie können zu jedem Reifegrad beginnen, um weiterzuarbeiten.</p>
-<h3>Level 0 · Funktion benennen</h3>
-<p>Die Beschreibung allein definiert noch keine Funktion. Mit Count characters unter <code>features</code> beginnt sie auf Level 0.</p>
-<div class="code"><div>project.yml</div><pre>project: Character counter
-desc: Count characters as I type my bio.
+<div id="structure" class="intro"><h1>Projekt und Spezifikationsdateien</h1>
+<p>Beschreiben Sie die gewünschte Software. Die KI erstellt mit dem Kimjang Skill eine <code>project.yml</code> im Arbeitsordner. Hier erfahren Sie, wie Sie die Datei lesen und bearbeiten.</p><p>Wir entwickeln einen Zeichenzähler für den Browser. So sehen die Dateien nach der ersten Umsetzung aus. In bestehenden Projekten müssen Sie keine Quelldateien verschieben.</p><div class="code"><div>counter/</div><pre>├── project.yml
+└── app/index.html</pre></div>
+<p>Neue Spezifikationen folgen der Sprache des Chats. Feldnamen wie <code>project</code> und <code>features</code> bleiben gleich.</p></div>
+<section><h2>Zwei Zeilen reichen für den Anfang</h2>
+<p>Die genaue Zählweise kann noch offenbleiben. Beschreiben Sie der KI zuerst die gewünschte Funktion.</p>
+<a class="link" href="installation.html#skills">Kimjang Skill · Installation →</a>
+<div class="agent-prompt"><blockquote>Erstelle eine Web-App, die beim Schreiben meines Profiltexts die Zeichen zählt.</blockquote></div>
+<div class="code"><div>project.yml<button data-copy>Kopieren</button></div><pre>kimjang: "0.5"
+project: Zeichenzähler</pre></div><p>Die beiden Zeilen oben bilden die kürzeste Spezifikation. <code>kimjang</code> gibt die beim Lesen verwendete Spezifikationsversion an. Sie ist unabhängig von der App-Version und der Patchversion des Skills. Anführungszeichen verhindern die Deutung als Zahl.</p><p>Fehlt ein Projektname, trägt die KI unter <code>project</code> einen passenden Arbeitstitel ein. Sie können ihn später ändern. Die Reihenfolge beider Felder ist frei.</p><p>Die Hauptversion und jede <a href="outputs.html">Variante</a> brauchen beide Felder in ihrer <code>project.yml</code>. Behalten Sie für dasselbe Projekt den Namen bei. Unterschiede können Sie in <code>desc</code> beschreiben.</p></section>
+<section id="requirements"><h2>Regeln und Tests für jede Funktion ergänzen</h2>
+<p>Tragen Sie unter <code>features</code> zunächst nur Funktionsnamen ein. Sobald ein Verhalten wichtig wird, erweitern Sie den betreffenden Eintrag und ergänzen es dort.</p>
+<h3>Mit Funktionsnamen beginnen</h3><div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Zeichenzähler
 features:
-  - name: Count characters</pre></div>
-<p>Die erste Version zählt in „A B“ zwei Zeichen. Die Zielseite zählt auch das Leerzeichen und zeigt daher 3 an.</p>
-<h3>Level 1 · Regel ergänzen</h3>
-<p>„Jeden Raum als einen einzigen Zeichen zu zählen.“ Die Anfrage ist klar, daher fügt der Agent eine Regel zur Funktion hinzu und bereitet die Implementierung vor.</p>
-<div class="code"><div>Zählen Sie die Zeichen in der Liste der Funktionen.</div><pre>  - name: Count characters
-    rules:
-      - Count each space as one character.</pre></div>
-<h3>Level 2 · Fall oder Beispiel ergänzen</h3>
-<p>Bitten Sie die KI, „A B“ stets auf 3 Zeichen zu prüfen. So fällt der Fehler später wieder auf. Der Fall steht unter <code>cases</code> auf derselben Ebene wie <code>rules</code>.</p>
-<div class="code"><div>Fügen Sie die Anzahl der Zeichen hinzu.</div><pre>    cases:
-      - name: Space between two letters
-        given: The field is empty.
-        when: Type “A B”.
-        then: The count is 3.</pre></div>
-<p>Regeln und mindestens ein vollständiger Fall oder ein Beispiel ergeben Level 2. Zeilenumbrüche und Emojis bleiben offen.</p>
-<p>Die KI prüft die Struktur mit <code>kjlint</code> und testet in der App, ob „A B“ den Wert 3 ergibt.</p>
-</section>
-<section><h2>Mehrere Funktionen in einem einzigen Dateien verwalten</h2>
-<p>Die Zählung erreicht Level 2. Zurücksetzen hat nur eine Regel (Level 1), die Warnung nur einen Namen (Level 0). Das Feld <code>level</code> entfällt.</p>
-<div class="code"><div>Vollständige project.yml <button data-copy>Kopieren</button></div><pre id="full">project: Character counter
-desc: Count characters as I type my bio.
+  - Zeichen zählen
+  - Eingabe zurücksetzen
+  - Vor Zeichenlimit warnen</pre></div>
+<p>Bei „A B“ zeigt die App nur 2 Zeichen an. Da die Profilseite auch Leerzeichen zählt, stimmt die Restanzeige nicht.</p>
+<h3>Dauerhaftes Verhalten unter rules festhalten</h3><p>Auf „Zähle Leerzeichen mit“ ersetzt die KI <code>Zeichen zählen</code> durch <code>name: Zeichen zählen</code> und ergänzt darunter die Regel. Alle anderen Funktionen bleiben gleich.</p>
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Zeichenzähler
 features:
-  - name: Count characters
+  - name: Zeichen zählen
     rules:
-      - Count each space as one character.
-    cases:
-      - name: Space between two letters
-        given: The field is empty.
-        when: Type “A B”.
-        then: The count is 3.
-  - name: Reset input
+      - Jedes Leerzeichen zählt als ein Zeichen.
+  - Eingabe zurücksetzen
+  - Vor Zeichenlimit warnen</pre></div>
+<h3>Rückfälle mit tests verhindern</h3><p>Auch nach einer Änderung der Zählweise muss „A B“ 3 Zeichen ergeben. Erweitern Sie die Regel mit <code>name</code> und notieren Sie direkt darunter die fragliche Eingabe und das erwartete Ergebnis. So ist der Test eindeutig zugeordnet.</p>
+<div class="code"><div>project.yml<button data-copy>Kopieren</button></div><pre id="full">kimjang: "0.5"
+project: Zeichenzähler
+features:
+  - name: Zeichen zählen
     rules:
-      - Reset clears the field and sets the count to zero.
-  - name: Character limit warning</pre></div>
-<p>Verwenden Sie die <code>cases</code>-Elemente, um zu beschreiben, was die Benutzer tun. Für die Eingabewerte und Rückgabewerte einer Funktion können die <code>examples</code>-Elemente einfacher sein. Sie müssen jeden Bedingungsfall nur einmal aufzeichnen.</p>
-<div class="code"><div>Das gleiche Verhalten wie in einem Eingabe/Ausgabe-Beispiel.</div><pre>    examples:
-      - input: "A B"
-        expected: 3</pre></div>
-<p>Ein benannter Fall ist gültig. Vollständig wird er mit <code>given</code>, <code>when</code> und <code>then</code>. Ohne eigene Regeln bleibt die Funktion trotz Fällen und gemeinsamen Regeln auf Level 0.</p>
-</section>
+      - name: Jedes Leerzeichen zählt als ein Zeichen.
+        tests:
+          - name: Leerzeichen zwischen zwei Buchstaben
+            desc: Die Profilseite zählt genauso.
+            input: "A B"
+            expected: 3
+  - Eingabe zurücksetzen
+  - Vor Zeichenlimit warnen</pre></div>
+<p>Bei Funktionen und Regeln entspricht eine Zeichenkette einem Objekt mit nur <code>name</code>. Ergänzen Sie Erläuterungen unter <code>desc</code> und genauere Bedingungen unter <code>rules</code> der jeweiligen Regel. Tests sind optional.</p></section>
+<section id="test-scope"><h2>Gehört der Test zur Regel oder zur Funktion?</h2><p>Der Test mit „A B“ prüft nur die Leerzeichenregel. Nach dem Löschen des gesamten Texts prüfen wir dagegen das leere Eingabefeld, den Zähler und die sofortige Eingabebereitschaft zusammen. Dieser Test gehört zur Funktion.</p>
+<div class="code"><div>project.yml · Eingabe zurücksetzen</div><pre>kimjang: "0.5"
+project: Zeichenzähler
+features:
+  - name: Eingabe zurücksetzen
+    rules:
+      - name: Zurücksetzen stellt den Anfangszustand wieder her.
+        rules:
+          - Das Eingabefeld wird geleert.
+          - Der Zähler zeigt 0.
+      - Der Cursor bleibt nach dem Zurücksetzen im Eingabefeld.
+    tests:
+      - name: Gesamten Text löschen
+        input: „A B“ eingeben und auf Zurücksetzen klicken.
+        expected: Das Feld ist leer, der Zähler zeigt 0 und der Cursor steht im Feld.</pre></div><p>Unter <code>input</code> können Sie Situation und Aktion in Worten beschreiben oder mehrere Werte als Array oder Objekt bündeln. Unter <code>expected</code> steht ein beobachtbares oder vergleichbares Ergebnis.</p></section>
+<section><h2>Zwei Prüfungen am Grenzwert</h2><p>Der Profiltext darf höchstens 100 Zeichen haben. Prüfen wir nur, ob 101 abgelehnt werden, übersehen wir womöglich, dass schon 100 scheitern.</p>
+<table class="reference-grid boundary-example">
+<thead><tr><th>Eingegebene Zeichen</th><th>Erwartet</th><th>Fehler ab 100 Zeichen</th></tr></thead>
+<tbody><tr><td>101 Zeichen</td><td>Abgelehnt</td><td class="pass">PASS · Abgelehnt</td></tr>
+<tr><td>100 Zeichen</td><td>Akzeptiert</td><td class="fail">FAIL · Abgelehnt</td></tr></tbody>
+</table>
+<p>Die KI testet den letzten zulässigen und den ersten unzulässigen Wert in der App. Im Beispiel lehnt sie schon 100 Zeichen ab. Die Regel ist klar. Daher korrigiert die KI die App und prüft erneut.</p></section>
 <section id="yaml-fields"><h2>YAML-Felder</h2>
-<p>Beim Überprüfen einer Änderung sollte darauf geachtet werden, dass das Verhalten in den <code>rules</code> konstant bleibt. Würde eine Überprüfung in den <code>cases</code> oder <code>examples</code> fehlschlagen, wenn diese Funktionen nicht mehr vorhanden wären?</p>
-<p>Verwenden Sie die untenstehenden englischen Schlüssel und schreiben Sie Beschreibungen sowie Regeln in der Sprache Ihres Teams. Speichern Sie die Datei im UTF-8-Format. Vergessen Sie leere Listen und zitieren Sie Zeichen, die als Zahlen oder Daten interpretiert werden könnten.</p>
-<dl class="lines">
-<dt>project</dt><dd>Projektname. Bitte enthalten Sie mindestens einen Oberbereich aus den Feldern <code>project</code>, <code>desc</code>, <code>rules</code> und <code>features</code>.</dd>
-<dt>desc</dt><dd>Zweck oder Kontext eines Projekts, einer Funktion, einer Regel oder eines Falles. Formeln und Pseudocode sind willkommen. Der Code in der Spezifikation läuft niemals automatisch ab.</dd>
-<dt>features</dt><dd>Liste der Funktionen. Verwenden Sie die Schlagzeile <code>features</code> zur Gruppierung kleinerer Funktionen.</dd>
-<dt>name · id</dt><dd>Funktionen und Fälle benötigen einen <code>name</code>. Verwenden Sie einen <code>id</code> nur dann, wenn Sie eine Funktion über einen Neuanfang oder eine Verschiebung hinweg verfolgen müssen.</dd>
-<dt>stack</dt><dd>Listen Sie die gewünschten Technologien auf. Tragen Sie projektweite Technologien einmal im Projektstamm ein. Technologien für einzelne Funktionen gehören zur jeweiligen Funktion.</dd>
-<dt>styles</dt><dd>Optionale Liste visueller Vorgaben für das Projekt oder einzelne Funktionen. Sie ändert den Reifegrad nicht. <a href="#styles">Visual Verification →</a></dd>
-<dt>rules</dt><dd>Geeignete Verhaltensweisen oder Einschränkungen werden als Zeichenketten angegeben. Um eine Regel zu erklären, trennen Sie <code>text</code> und <code>desc</code> separat. Die gemeinsamen Regeln sollten einmal auf Projektebene festgelegt werden.</dd>
-<dt>cases</dt><dd>Beschreiben Sie die Anfangsbedingungen (gegeben), Aktion (wenn) und beobachtbares Ergebnis (danach). <a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">Gherkin</a> Die Szenarien.</dd>
-<dt>examples</dt><dd>Paaren Sie eine Eingabe (<code>input</code>) mit ihrem erwarteten Ergebnis (<code>expected</code>). Die tatsächlichen Ergebnisse sollten in dem Testbericht für diese Builds erhalten bleiben.</dd>
-</dl>
+<p>Neben jedem Feld stehen Pflichtstatus, Wertform und Beispiel. Eingerückte Felder gehören zum Objekt im darüberstehenden Array. <code>features</code> und <code>rules</code> lassen sich wie unten beliebig verschachteln.</p>
+<ul class="field-tree">
+  <li>
+    <div><code>kimjang</code> <span class="required">Pflicht</span> · Zeichenkette <small>Beispiel <code>"0.5"</code></small></div>
+    Version der Kimjang Specification für diese Datei als Zeichenkette.
+  </li>
+  <li>
+    <div><code>project</code> <span class="required">Pflicht</span> · Zeichenkette <small>Beispiel <code>Zeichenzähler</code></small></div>
+    Projektname. Steht er noch nicht fest, wählen Sie einen verständlichen Arbeitstitel.
+  </li>
+  <li>
+    <div><code>desc</code> <span>Optional</span> · Zeichenkette <small>Beispiel <code>Beim Schreiben des Profiltexts die Zeichen zählen.</code></small></div>
+    Beschreiben Sie Zielgruppe und Zweck in einem Satz.
+  </li>
+  <li>
+    <div><code>stack</code> <span>Optional</span> · Array aus Zeichenketten <small>Beispiel <code>[TypeScript, Lit]</code></small></div>
+    Technologien für das gesamte Projekt. Geben Sie bei Bedarf den Zweck an.
+  </li>
+  <li>
+    <div><code>styles</code> <span>Optional</span> · Array aus Zeichenketten <small>Beispiel <code>[Dunkle Schrift auf hellem Hintergrund.]</code></small></div>
+    Formen und Farben für die gesamte Oberfläche. <a href="#styles">Darstellung prüfen</a>
+  </li>
+  <li>
+    <div><code>rules</code> <span>Optional</span> · Array aus Zeichenketten oder Objekten <small>Beispiel <code>[Der eingegebene Text wird nicht an den Server gesendet.]</code></small></div>
+    Projektweite Regeln. Beginnen Sie mit einem kurzen Satz. Für Erläuterungen, Unterregeln oder Tests erweitern Sie ihn zum Objekt.
+    <ul>
+      <li>
+        <div><code>name</code> <span class="required">Bei Objekten Pflicht</span> · Zeichenkette <small>Beispiel <code>Der eingegebene Text wird nicht an den Server gesendet.</code></small></div>
+        Formulieren Sie das gewünschte Verhalten in einem eigenständigen Satz.
+      </li>
+      <li>
+        <div><code>desc</code> <span>Bei Objekten optional</span> · Zeichenkette <small>Beispiel <code>Auch unveröffentlichte Entwürfe sind möglich.</code></small></div>
+        Begründen Sie die Regel.
+      </li>
+      <li>
+        <div><code>rules</code> <span>Optional</span> · Array aus Zeichenketten oder Objekten <small>Beispiel <code>[Auch automatisch nur auf dem Gerät speichern.]</code></small></div>
+        Unterregeln zur übergeordneten Regel. Sie verwenden <a href="#rule-fields">dieselbe Struktur</a>.
+      </li>
+      <li>
+        <div><code>tests</code> <span>Optional</span> · Array aus Objekten <small>Beispiel <code>[{name: Offline speichern, input: Offline speichern, expected: Auf dem Gerät gespeichert}]</code></small></div>
+        Konkrete Eingabe und erwartetes Ergebnis, bei denen die fehlende Regel auffallen würde.
+        <ul>
+          <li>
+            <div><code>name</code> <span class="required">Pflicht</span> · Zeichenkette <small>Beispiel <code>Offline speichern</code></small></div>
+            Benennen Sie den Test so, dass klar ist, was im Fehlerfall nachzuprüfen ist.
+          </li>
+          <li>
+            <div><code>desc</code> <span>Optional</span> · Zeichenkette <small>Beispiel <code>Der Entwurf darf das Gerät nicht verlassen.</code></small></div>
+            Begründen Sie die separate Prüfung.
+          </li>
+          <li>
+            <div><code>input</code> <span class="required">Pflicht</span> · Wert · Array · Objekt <small>Beispiel <code>Verbindung trennen und speichern.</code></small></div>
+            Prüfwert. Mehrere Werte können Sie als Array oder Objekt bündeln.
+          </li>
+          <li>
+            <div><code>expected</code> <span class="required">Pflicht</span> · Wert · Array · Objekt <small>Beispiel <code>Der Text lässt sich auf dem Gerät erneut öffnen.</code></small></div>
+            Erwartetes Ergebnis für die Eingabe im tatsächlichen Vergleichstyp, etwa Zahl, Zeichenkette, Array oder Objekt.
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li id="feature-fields">
+    <div><code>features</code> <span>Optional</span> · Array aus Zeichenketten oder Objekten <small>Beispiel <code>[Zeichen zählen, Eingabe zurücksetzen]</code></small></div>
+    Listen Sie Funktionsnamen als Zeichenketten auf. Nur für Erklärungen und Regeln benötigen Sie Objekte.
+    <ul>
+      <li>
+        <div><code>name</code> <span class="required">Bei Objekten Pflicht</span> · Zeichenkette <small>Beispiel <code>Zeichen zählen</code></small></div>
+        Wählen Sie unter demselben Elternelement eindeutige Namen.
+      </li>
+      <li>
+        <div><code>id</code> <span>Optional</span> · Zeichenkette <small>Beispiel <code>character-count</code></small></div>
+        Eine feste Kennung ist nur nötig, wenn eine Funktion nach Umbenennen oder Verschieben erkennbar bleiben soll.
+      </li>
+      <li>
+        <div><code>desc</code> <span>Optional</span> · Zeichenkette <small>Beispiel <code>Die aktuelle Zeichenzahl beim Schreiben sehen.</code></small></div>
+        Beschreiben Sie die Funktion. Für Berechnungen eignen sich Formeln oder Pseudocode.
+      </li>
+      <li>
+        <div><code>stack</code> <span>Optional</span> · Array aus Zeichenketten <small>Beispiel <code>[Intl.Segmenter für die Zeichentrennung verwenden.]</code></small></div>
+        Technologien nur für diese Funktion.
+      </li>
+      <li>
+        <div><code>styles</code> <span>Optional</span> · Array aus Zeichenketten <small>Beispiel <code>[Zeichenzahl unten rechts im Eingabefeld anzeigen.]</code></small></div>
+        Sichtbare Merkmale dieser Funktion.
+      </li>
+      <li id="rule-fields">
+        <div><code>rules</code> <span>Optional</span> · Array aus Zeichenketten oder Objekten <small>Beispiel <code>[Jedes Leerzeichen zählt als ein Zeichen.]</code></small></div>
+        Regeln dieser Funktion. Ordnen Sie Einzelbedingungen der zugehörigen Regel unter.
+        <ul>
+          <li>
+            <div><code>name</code> <span class="required">Bei Objekten Pflicht</span> · Zeichenkette <small>Beispiel <code>Jedes Leerzeichen zählt als ein Zeichen.</code></small></div>
+            Formulieren Sie das gewünschte Verhalten in einem eigenständigen Satz.
+          </li>
+          <li>
+            <div><code>desc</code> <span>Bei Objekten optional</span> · Zeichenkette <small>Beispiel <code>Auch die Profilseite zählt Leerzeichen.</code></small></div>
+            Begründen Sie die Regel.
+          </li>
+          <li>
+            <div><code>rules</code> <span>Optional</span> · Array aus Zeichenketten oder Objekten <small>Beispiel <code>[Auch aufeinanderfolgende Leerzeichen einzeln zählen.]</code></small></div>
+            Unterregeln zur übergeordneten Regel. Sie verwenden <a href="#rule-fields">dieselbe Struktur</a>.
+          </li>
+          <li>
+            <div><code>tests</code> <span>Optional</span> · Array aus Objekten <small>Beispiel <code>[{name: Leerzeichen mitzählen, input: "A B", expected: 3}]</code></small></div>
+            Konkrete Eingabe und erwartetes Ergebnis, bei denen die fehlende Regel auffallen würde.
+            <ul>
+              <li>
+                <div><code>name</code> <span class="required">Pflicht</span> · Zeichenkette <small>Beispiel <code>Leerzeichen mitzählen</code></small></div>
+                Benennen Sie den Test so, dass klar ist, was im Fehlerfall nachzuprüfen ist.
+              </li>
+              <li>
+                <div><code>desc</code> <span>Optional</span> · Zeichenkette <small>Beispiel <code>Die Profilseite zählt genauso.</code></small></div>
+                Begründen Sie die separate Prüfung.
+              </li>
+              <li>
+                <div><code>input</code> <span class="required">Pflicht</span> · Wert · Array · Objekt <small>Beispiel <code>"A B"</code></small></div>
+                Prüfwert. Mehrere Werte können Sie als Array oder Objekt bündeln.
+              </li>
+              <li>
+                <div><code>expected</code> <span class="required">Pflicht</span> · Wert · Array · Objekt <small>Beispiel <code>3</code></small></div>
+                Erwartetes Ergebnis für die Eingabe im tatsächlichen Vergleichstyp, etwa Zahl, Zeichenkette, Array oder Objekt.
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <div><code>tests</code> <span>Optional</span> · Array aus Objekten <small>Beispiel <code>[{name: Alles löschen, input: Gesamten Text löschen, expected: 0}]</code></small></div>
+        Für mehrere Regeln derselben Funktion. <a href="#test-scope">Testpositionen vergleichen</a>
+        <ul>
+          <li>
+            <div><code>name</code> <span class="required">Pflicht</span> · Zeichenkette <small>Beispiel <code>Alles löschen</code></small></div>
+            Benennen Sie den Test so, dass klar ist, was im Fehlerfall nachzuprüfen ist.
+          </li>
+          <li>
+            <div><code>desc</code> <span>Optional</span> · Zeichenkette <small>Beispiel <code>Prüfen, ob nach dem Löschen noch die alte Zeichenzahl erscheint.</code></small></div>
+            Begründen Sie die separate Prüfung.
+          </li>
+          <li>
+            <div><code>input</code> <span class="required">Pflicht</span> · Wert · Array · Objekt <small>Beispiel <code>Gesamten Text löschen.</code></small></div>
+            Prüfwert. Mehrere Werte können Sie als Array oder Objekt bündeln.
+          </li>
+          <li>
+            <div><code>expected</code> <span class="required">Pflicht</span> · Wert · Array · Objekt <small>Beispiel <code>0</code></small></div>
+            Erwartetes Ergebnis für die Eingabe im tatsächlichen Vergleichstyp, etwa Zahl, Zeichenkette, Array oder Objekt.
+          </li>
+        </ul>
+      </li>
+      <li>
+        <div><code>features</code> <span>Optional</span> · Array aus Zeichenketten oder Objekten <small>Beispiel <code>[{name: Zeichen pro Zeile zählen}]</code></small></div>
+        Für Teilfunktionen. Wiederholen Sie für jeden Eintrag <a href="#feature-fields">dieselbe Funktionsstruktur</a>.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <div><code>history</code> <span>Optional</span> · Array aus Zeichenketten <small>Beispiel <code>[Leerzeichen werden jetzt mitgezählt.]</code></small></div>
+    Wichtige abgeschlossene Änderungen, älteste zuerst. Beim <a href="#history">Auslagern</a> gehört nur dieses Feld in <code>history.yml</code> und entfällt hier.
+  </li>
+</ul>
+<p>Speichern Sie Dateien in UTF-8. Feldnamen bleiben englisch, Inhalte folgen der Teamsprache. Lassen Sie ungenutzte Arrays weg. Für <code>input</code> und <code>expected</code> sind auch leere Arrays, <code>false</code>, <code>0</code> und <code>null</code> gültig.</p>
 </section>
 <section id="stack">
 <h2>Muss die Wahl der Technologien schon zu Beginn feststehen?</h2>
 <p>Wenn Sie sich bereits für bestimmte Technologien entschieden haben, tragen Sie diese unter <code>stack</code> ein. Bei einem Browserspiel können Sie etwa die Technologien für Server und Benutzeroberfläche auf Projektebene angeben. Phaser brauchen Sie nur bei der Funktion einzutragen, die das Spiel zeichnet.</p>
-<div class="code"><div>project.yml</div><pre>project: Arcade
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Arcade
 stack:
   - Deno
   - Hono
@@ -159,13 +318,14 @@ features:
     stack:
       - Phaser</pre></div>
 <p>Ist der Zweck offensichtlich, genügt der Name der Technologie. Hängt die Architektur vom Einsatzzweck ab, etwa bei SQLite, geben Sie ihn dazu an. Wenn eine wichtige Entscheidung unklar ist oder Technologien nicht zusammenpassen, fragt die KI zuerst nach.</p>
-<p>Wenn Sie noch keine Technologien festgelegt haben, lassen Sie <code>stack</code> weg. Die KI wählt dann die benötigten Technologien aus. Verbindliche Vorgaben stehen unter <code>rules</code>. Die Technologieliste hat keinen Einfluss auf das Level einer Funktion.</p>
+<p>Ist die Technik offen, lassen Sie <code>stack</code> weg. Die KI wählt passende Technologien. Verbindliche technische Vorgaben gehören in <code>rules</code>.</p>
 <a class="link" href="outputs.html#stack">Dasselbe Spiel mit verschiedenen Technologien umsetzen und vergleichen →</a>
 </section>
 <section id="styles">
 <h2>Was soll aus dem Referenzbild übernommen werden?</h2>
 <p>Eine Garten-App kennzeichnet gegossene Pflanzen mit einem grünen Rechteck. Wenn nur die Blattfarbe des Logos gefragt ist, gib das in <code>styles</code> an.</p>
-<div class="code"><div>project.yml</div><pre>project: Garden
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Garden
 styles:
   - Eine dunkelgrüne Kontur verwenden.
 features:
@@ -185,32 +345,44 @@ features:
 <p><a href="pomodoro.html#timer-styles">Zwei Darstellungen desselben Countdowns im Pomodoro Timer vergleichen →</a></p>
 </section>
 <section id="files"><h2>Funktionen auf Dateien verteilen</h2>
-<p>Je mehr Fälle zur Zeichenzählung hinzukommen, desto schwerer finden Sie die anderen Funktionen. Verschieben Sie die gesamte Zeichenzählung aus dem Beispiel oben in eine eigene Datei. Die übrigen zwei Funktionen bleiben an ihrem Platz.</p>
-<div class="code"><div>project.yml</div><pre>project: Character counter
-desc: Count characters as I type my bio.
+<p>Mit jeder Funktion wird es schwerer, die richtige Stelle zu finden. Ändern Sie häufig nur die Zeichenzählung, lagern Sie diese Funktion mit Regeln und Tests aus.</p>
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Zeichenzähler
 features:
-  - name: Reset input
-    rules:
-      - Reset clears the field and sets the count to zero.
-  - name: Character limit warning</pre></div>
-<div class="code"><div>specs/count.yml</div><pre>name: Count characters
+  - Eingabe zurücksetzen
+  - Vor Zeichenlimit warnen</pre></div>
+<div class="code"><div>features/count.yml</div><pre>name: Zeichen zählen
 rules:
-  - Count each space as one character.
-cases:
-  - name: Space between two letters
-    given: The field is empty.
-    when: Type “A B”.
-    then: The count is 3.</pre></div>
-<p>Jede <code>.yml</code>-Datei in <code>specs/</code> definiert eine Funktion. Die Dateien werden automatisch erkannt. Bleibt der Eintrag auf derselben Ebene stehen, meldet kjlint einen doppelten Namen.</p>
-<p>Funktionen in <code>specs/count/</code> sind der Funktion in <code>specs/count.yml</code> untergeordnet. Jeder Ordner braucht eine gleichnamige Datei für die übergeordnete Funktion.</p>
+  - name: Jedes Leerzeichen zählt als ein Zeichen.
+    tests:
+      - name: Leerzeichen zwischen zwei Buchstaben
+        desc: Die Profilseite zählt genauso.
+        input: "A B"
+        expected: 3</pre></div>
+<p>In <code>features/count.yml</code> steht genau eine Funktion, beginnend mit <code>name</code>. Version und Projektname kommen aus <code>project.yml</code>. Ein doppelter Eintrag in der ursprünglichen Liste führt zum Fehler.</p>
+<p>Funktionen im später angelegten Ordner <code>features/count/</code> werden Teilfunktionen von <code>features/count.yml</code>. Zum Ordner muss eine gleichnamige übergeordnete Datei existieren.</p>
 <div class="code"><pre>project.yml
-specs/
+features/
 ├── count.yml
 └── count/
     └── spaces.yml</pre></div>
 <p>Bitten Sie den Skill „Verschiebe die Zeichenzählung in eine eigene Datei und behalte das Verhalten bei.“ Der Agent vergleicht beide Spezifikationen. Bei einem reinen Dateiumzug erscheint <code>Spec Diff: 0 changes</code>.</p>
-<p>Die Eigenschaften der Kinderkategorien erben nicht automatisch die Regeln der Elterskategorie. Nur der Inhalt der jeweiligen Kategorie bestimmt deren Reifegrad.</p>
-<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang-Spezifikation v0.3 ↗</a>
+<p>Legen Sie in Teilfunktionen nur deren eigene Regeln ab. Möchten Sie eine Regel präzisieren, ergänzen Sie darunter <code>rules</code>.</p><p class="note">Bestehende Projekte mit <code>specs/</code> bleiben lesbar. Verwenden Sie für neue Aufteilungen <code>features/</code>. Sind beide Ordner vorhanden, meldet <code>kjlint</code> einen Fehler, da die Quelle unklar ist.</p>
+</section>
+<section id="history"><h2>Änderungen dokumentieren</h2><p>„Leerzeichen mitzählen“ ist eine dauerhafte Regel. „Zählweise geändert, die Leerzeichen ausschloss“ beschreibt erledigte Arbeit. Das erste gehört in <code>rules</code>, das zweite bei Bedarf in <code>history</code>.</p><p>Wächst die Liste, verschieben Sie sie vollständig aus <code>project.yml</code> in die benachbarte <code>history.yml</code>. Wählen Sie genau eine der beiden Formen.</p>
+<div class="pair"><div class="code"><div>project.yml · Eine Datei</div><pre>kimjang: "0.5"
+project: Zeichenzähler
+features:
+  - name: Zeichen zählen
+    rules:
+      - Zeichen einschließlich Leerzeichen zählen.
+history:
+  - Zählweise angepasst, damit jedes Leerzeichen mitzählt.
+  - Verbleibende Zeichenzahl unter dem Eingabefeld ergänzt.</pre></div>
+<div class="code"><div>history.yml · Separate Datei</div><pre>history:
+  - Zählweise angepasst, damit jedes Leerzeichen mitzählt.
+  - Verbleibende Zeichenzahl unter dem Eingabefeld ergänzt.</pre></div></div><p>Die Historie steht nur an einer Stelle. In die separate Datei gehört ausschließlich <code>history</code>. <code>kjlint</code> prüft die Form, lässt die Historie aber bei <code>Spec Diff</code> aus.</p>
+<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Kimjang-Spezifikation v0.5 ↗</a>
 </section>
 
 </article>

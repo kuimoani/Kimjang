@@ -171,7 +171,7 @@ function runCheck(el,chosen){
   const speed=liftSpeeds[chosen];
   document.getElementById('decision-request').textContent=chosen<0
     ? 'Voy a comparar un poco más las velocidades. Conserva las reglas de puntuación y deja pendiente la velocidad de ascenso.'
-    : 'Conserva los controles de {version}. Por rápido que caiga el gato, haz que suba a {speed} unidades por segundo en cuanto haga clic o pulse la barra espaciadora. No cambies la puntuación.'.replace('{version}',chosen?'B':'A').replace('{speed}',speed);
+    : 'Aplica a la versión principal solo el vuelo de {version}. Al hacer clic o pulsar Espacio, el gato debe subir de inmediato a {speed} unidades por segundo, sin importar a qué velocidad caía. Mantén las reglas de puntuación.'.replace('{version}',chosen?'B':'A').replace('{speed}',speed);
   el('plot').hidden=chosen<0;
   if(chosen<0){
     el('testResult').textContent='Elija una velocidad de elevación para ver los resultados del test.';
@@ -191,6 +191,6 @@ function runCheck(el,chosen){
 
 walkthrough('sky',liftSpeeds.map((speed,i)=>({
   hint:i?'Aumente la velocidad a 224 unidades por segundo. Intente utilizar intervalos más largos entre los toques.':'Se eleva a 165 unidades por segundo. Toque con más frecuencia para un control más preciso.',
-  rule:'    rules:\n      - Each click or Space press sets upward speed to '+speed+' units per second.\n    cases:\n      - name: Reverse a descent\n        given: The cat is descending.\n        when: Click once during flight.\n        then: Upward speed immediately becomes '+speed+' units per second.'
+  rule:'    rules:\n      - Each click or Space press sets upward speed to '+speed+' units per second.\n    tests:\n      - name: Reverse a descent\n        input: Click once while the cat is descending.\n        expected: Upward speed immediately becomes '+speed+' units per second.'
 })),1,mount,runCheck);
 }

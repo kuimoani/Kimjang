@@ -25,7 +25,7 @@
 <body>
 <a href="#article" class="skip">Saltar al contenido</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Menú principal"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Elegir idioma"><option value="en" lang="en" data-page="../en/introduction.html">English</option><option value="ko" lang="ko" data-page="../ko/introduction.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/introduction.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/introduction.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/introduction.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/introduction.html" selected>Español</option><option value="ru" lang="ru" data-page="../ru/introduction.html">Русский</option><option value="fr" lang="fr" data-page="../fr/introduction.html">Français</option><option value="de" lang="de" data-page="../de/introduction.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Menú principal"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Elegir idioma"><option value="en" lang="en" data-page="../en/introduction.html">English</option><option value="ko" lang="ko" data-page="../ko/introduction.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/introduction.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/introduction.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/introduction.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/introduction.html" selected>Español</option><option value="ru" lang="ru" data-page="../ru/introduction.html">Русский</option><option value="fr" lang="fr" data-page="../fr/introduction.html">Français</option><option value="de" lang="de" data-page="../de/introduction.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -39,7 +39,7 @@
 <a href="concepts.html#context">IA y especificaciones</a>
 <a href="concepts.html#iteration">Desarrollo incremental</a>
 <a href="concepts.html#markdown-and-yaml">Markdown y YAML</a>
-<a href="concepts.html#maturity">Madurez y verificación</a>
+<a href="concepts.html#checks">Validar la especificación y verificar la implementación</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Todos los ejemplos</a>
@@ -51,16 +51,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Versiones en outputs/</a>
-<a href="guides.html#compare">Comparar dos pantallas creadas por la IA</a>
+<a href="outputs.html">Versión principal y alternativas</a>
+<a href="guides.html#compare">Comparar dos interfaces y aplicar los cambios</a>
 <a href="guides.html#existing">Usar en un proyecto existente</a>
 <a href="guides.html#handoff">Continuar en otro chat</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Estructura de project.yml</a>
-<a href="spec.html#maturity">Madurez por función</a>
+<a href="spec.html#structure">Proyecto y archivos de especificación</a>
+<a href="spec.html#requirements">Funciones, reglas y pruebas</a>
 <a href="spec.html#yaml-fields">Campos de YAML</a>
 <a href="spec.html#files">Separar funciones en archivos</a>
+<a href="spec.html#history">Registrar el historial de cambios</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -75,33 +76,34 @@
 <div id="article" class="doc-body">
 <article class="focus essay introduction">
 <div class="intro">
-<h1>¿Hay que añadir las funciones una por una?</h1>
-<p>Con la IA cuesta menos escribir código. Podemos probar un producto casi terminado y quedarnos con lo que necesitamos.</p>
+<h1>¿Podemos decidir desde el principio qué funciones necesitamos?</h1>
+<p>Con la IA cuesta menos crear una primera versión. ¿Y si empezáramos por probar una aplicación casi completa y fuéramos quitando lo que sobra hasta llegar a lo que queremos?</p>
 <figure class="house-comparison">
 <img src="../assets/intro/development-approaches.png" width="800" height="735" alt="Waterfall comienza con materiales de construcción y una base sólida; Agile, con una tienda; y AI, con un castillo. Las tres terminan con la misma “casa azul”.">
 <figcaption>Ilustración · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7538631887972401153/" target="_blank" rel="noopener noreferrer">Publicación en LinkedIn</a></figcaption>
 </figure>
-<p>Kimjang propone un desarrollo incremental con IA que <strong>registra en la especificación lo que descubres al usar el programa</strong>.</p>
+<p>Al probar la aplicación vemos qué cambiar. Pero cuando la conversación se alarga y el código ya ha cambiado varias veces, ¿dónde consultamos lo que habíamos decidido?</p>
 </div>
 
 <section id="compiler">
 <h2>Si la IA es el compilador, ¿cuál es nuestro código fuente?</h2>
-<p>Describe la función que necesitas. La IA interpreta la petición y escribe el código. En esta analogía, <strong>los prompts y la especificación YAML son el código fuente</strong>.</p>
-<img class="compiler-sketch" src="../assets/intro/compiler.webp" width="1764" height="721" alt="La IA actúa como compilador. Toma los prompts y la especificación YAML y guarda las versiones en outputs/.">
-<p id="prompt">Puedes empezar con una frase. El <strong>prompt</strong> indica qué cambiar ahora. La <strong>especificación YAML</strong> recoge el comportamiento que hay que conservar en cada función.</p>
-<p id="structure">Los nuevos colaboradores y agentes pueden consultar las reglas y sus pruebas en <a href="spec.html#structure"><code>project.yml</code></a> sin leer todo el chat.</p>
+<p>En el prompt describes lo que quieres cambiar ahora. En la especificación YAML anotas qué debe seguir funcionando igual. Cuando la IA lee ambos y genera un programa ejecutable, el proceso se parece a la compilación.</p>
+<img class="compiler-sketch" src="../assets/intro/compiler.webp" width="1764" height="721" alt="La IA lee el prompt y la especificación YAML y genera distintas implementaciones.">
+<p id="prompt">Para empezar basta una frase sobre la función que quieres. Con la Skill de Kimjang, la IA crea la aplicación y registra los requisitos acordados en <code>project.yml</code>, en la raíz del proyecto.</p>
+<p id="structure">Este archivo sigue siendo la referencia al abrir otra conversación. La IA compara el código con la especificación para saber qué conservar y comprueba ese comportamiento después de los cambios.</p>
 </section>
 
 <section id="alternatives">
-<h2>¿Por qué crear varias versiones con la misma especificación?</h2>
+<h2>¿Y si las dos opciones parecen buenas?</h2>
 <div class="review-sketch">
 <div>
-<p>La IA puede resolver de distintas formas lo que aún no se ha decidido. Kimjang <a href="outputs.html">guarda cada versión por separado en <code>outputs/</code></a> para que puedas compararlas.</p>
-<p id="test">Usa los mismos datos en cada versión y comprueba si los resultados son los esperados. Si ambas pasan la prueba, compáralas en la práctica para decidir cuál prefieres.</p>
+<p>Lo habitual es mejorar una sola aplicación principal. Si te cuesta decidir qué opción es más cómoda, pide a la IA versiones para comparar. La IA conserva la principal y crea las alternativas en <code>outputs/</code>.</p>
+<p id="test">Dos versiones pueden cumplir los mismos requisitos y ofrecer experiencias distintas. Prueba ambas y decide qué te gusta de cada una.</p>
 </div>
 <img src="../assets/intro/review.webp" width="840" height="560" alt="Un desarrollador compara dos versiones y anota qué comportamientos deben mantenerse.">
 </div>
-<p>Continúa desde tu versión favorita. Cuando decidas qué conservar, el agente usará <a href="installation.html#skills">Kimjang Skill</a> para actualizar la especificación de la próxima versión.</p>
+<p>Pide a la IA que aplique lo que te gusta a la versión principal. Actualizará el código y la especificación para que puedas seguir trabajando en el mismo proyecto.</p>
+<a class="link" href="outputs.html">Versión principal y alternativas →</a>
 </section>
 <div class="inspiration" role="note" id="inspiration-title">
 <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21 3.5 12.4A5.7 5.7 0 0 1 12 4.8a5.7 5.7 0 0 1 8.5 7.6Z"/></svg>

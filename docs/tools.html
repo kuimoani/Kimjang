@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">Skip to content</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="en/tools.html" selected>English</option><option value="ko" lang="ko" data-page="ko/tools.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="zh-CN/tools.html">简体中文</option><option value="ja" lang="ja" data-page="ja/tools.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="pt-BR/tools.html">Português (Brasil)</option><option value="es" lang="es" data-page="es/tools.html">Español</option><option value="ru" lang="ru" data-page="ru/tools.html">Русский</option><option value="fr" lang="fr" data-page="fr/tools.html">Français</option><option value="de" lang="de" data-page="de/tools.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="en/tools.html" selected>English</option><option value="ko" lang="ko" data-page="ko/tools.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="zh-CN/tools.html">简体中文</option><option value="ja" lang="ja" data-page="ja/tools.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="pt-BR/tools.html">Português (Brasil)</option><option value="es" lang="es" data-page="es/tools.html">Español</option><option value="ru" lang="ru" data-page="ru/tools.html">Русский</option><option value="fr" lang="fr" data-page="fr/tools.html">Français</option><option value="de" lang="de" data-page="de/tools.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="concepts.html#context">AI coding and specifications</a>
 <a href="concepts.html#iteration">Incremental development and feedback</a>
 <a href="concepts.html#markdown-and-yaml">Markdown and YAML</a>
-<a href="concepts.html#maturity">Maturity and verification</a>
+<a href="concepts.html#checks">Checking the spec and testing the app</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">All examples</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Managing versions in outputs/</a>
-<a href="guides.html#compare">Compare two UI designs</a>
+<a href="outputs.html">Main app and alternatives</a>
+<a href="guides.html#compare">Compare two designs and apply your choice</a>
 <a href="guides.html#existing">Adopt Kimjang in an existing project</a>
 <a href="guides.html#handoff">Continue in a new chat</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Structure of project.yml</a>
-<a href="spec.html#maturity">Maturity by feature</a>
+<a href="spec.html#structure">Projects and specifications</a>
+<a href="spec.html#requirements">Features, rules and tests</a>
 <a href="spec.html#yaml-fields">YAML field reference</a>
 <a href="spec.html#files">Split features into files</a>
+<a href="spec.html#history">Record change history</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="#lint">kjlint</a>
@@ -76,19 +77,19 @@
 <div id="article" class="doc-body">
 <article class="focus essay">
 <div class="intro" id="lint"><h1>Specification tools</h1>
-<p>Connect the JSON Schema to spot misspelled fields as you type. Use <code>kjlint</code> to find features missing test cases. Both ship with the <a href="installation.html#skills">Kimjang Skill</a>.</p></div>
+<p>The Kimjang Skill includes <code>kjlint</code> to check the specification and a JSON Schema to flag field errors in your editor. Both come with the <a href="installation.html#skills">Skill installation</a>.</p></div>
 <section>
-<h2>Check each feature with kjlint</h2>
-<p>After editing a specification, the agent runs <code>kjlint</code> to check the YAML structure. The <a href="spec.html#maturity">Level</a> shows how precisely each feature is specified.</p>
+<h2>Validate the specification with kjlint</h2>
+<p>AI runs <code>kjlint</code> after editing the specification. The Python and Node.js versions both read <code>project.yml</code>, separate files in <code>features/</code> and the optional <code>history.yml</code>. Check other projects and alternatives in <code>outputs/</code> separately.</p><p>Find the checked files in the <code>files</code> field of the <code>--json</code> report. A history-only change produces zero differences.</p>
 <p>For verification alone, invoke the Skill and ask “Check <code>project.yml</code> and just report the results.”</p>
-<p>How precisely does <a href="sky.html#first-spec">the first Flappy Cat specification</a> define scoring and lift? Run this <a href="installation.html#runtime">Node.js</a> command to compare them.</p>
+<p>Here are the results for <a href="sky.html#first-spec">Flappy Cat’s first specification</a>. If you installed the Codex Skill in this project, run the commands from its root.</p>
 <div class="code"><div>From project root · Project installation for Codex<button data-copy>Copy</button></div><pre>node .agents/skills/kimjang/scripts/kjlint.mjs project.yml</pre>
 <div class="out">Sample output · Flappy Cat</div>
-<!-- lint-preview --><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
-<span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
-<span class="ansi-32">PASS</span> (2 features)</pre><!-- /lint-preview -->
+<!-- lint-preview --><pre class="out"><span class="ansi-36">Score</span>  rules=2 tests=1
+<span class="ansi-36">Lift</span>  rules=0 tests=0
+<span class="ansi-32">PASS</span> (2 features, 4 rules, 1 test)</pre><!-- /lint-preview -->
 </div>
-<p><code>Score</code> has two rules and one example. <code>Lift</code> has no rules. The result is <strong>PASS</strong> because this command checks structure only. Combine <code>--target case</code> with <code>--feature</code> to require a case for a specific feature.</p>
+<p><code>Score</code> has two rules and one test. <code>Lift</code> has no rules yet. The total includes two project-wide rules. <code>PASS</code> means the file structure is valid.</p>
 <a class="link" href="kjlint.html">Python and Node.js commands with results →</a>
 </section>
 <section id="schema">

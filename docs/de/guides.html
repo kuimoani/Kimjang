@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Guides · Kimjang</title>
-<meta name="description" content="Anleitungen zum Vergleich von Versionen, zum Einstieg in Kimjang und zum Wechsel des Agenten.">
+<meta name="description" content="Vergleichen Sie zwei Ansichten zur Fotoauswahl und übernehmen Sie nur das gewünschte Verhalten in die Hauptversion. Erfahren Sie auch, wie Sie mit einer bestehenden App oder in einem neuen Chat beginnen.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -29,7 +29,7 @@
 <body>
 <a href="#article" class="skip">Zum Inhalt</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/guides.html">English</option><option value="ko" lang="ko" data-page="../ko/guides.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/guides.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/guides.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/guides.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/guides.html">Español</option><option value="ru" lang="ru" data-page="../ru/guides.html">Русский</option><option value="fr" lang="fr" data-page="../fr/guides.html">Français</option><option value="de" lang="de" data-page="../de/guides.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/guides.html">English</option><option value="ko" lang="ko" data-page="../ko/guides.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/guides.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/guides.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/guides.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/guides.html">Español</option><option value="ru" lang="ru" data-page="../ru/guides.html">Русский</option><option value="fr" lang="fr" data-page="../fr/guides.html">Français</option><option value="de" lang="de" data-page="../de/guides.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -43,7 +43,7 @@
 <a href="concepts.html#context">KI und Spezifikation</a>
 <a href="concepts.html#iteration">Inkrementelle Entwicklung</a>
 <a href="concepts.html#markdown-and-yaml">Markdown und YAML</a>
-<a href="concepts.html#maturity">Reifegrad und Prüfung</a>
+<a href="concepts.html#checks">Spezifikation und Implementierung prüfen</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Alle Beispiele</a>
@@ -55,16 +55,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Versionen in outputs/</a>
-<a href="#compare">Zwei von der KI erstellte Ansichten vergleichen</a>
+<a href="outputs.html">Hauptversion und Varianten</a>
+<a href="#compare">Zwei Ansichten vergleichen und kombinieren</a>
 <a href="#existing">In bestehenden Projekten</a>
 <a href="#handoff">Im neuen Chat fortfahren</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Aufbau von project.yml</a>
-<a href="spec.html#maturity">Reifegrad pro Funktion</a>
+<a href="spec.html#structure">Projekt und Spezifikationsdateien</a>
+<a href="spec.html#requirements">Funktionen, Regeln und Tests</a>
 <a href="spec.html#yaml-fields">YAML-Felder</a>
 <a href="spec.html#files">Funktionen auf Dateien verteilen</a>
+<a href="spec.html#history">Änderungen dokumentieren</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -78,11 +79,11 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="focus essay">
-<div class="intro" id="compare"><h1>Zwei von der KI erstellte Ansichten vergleichen</h1>
-<p>Sie entwickeln eine Funktion, mit der man in einer Foto-App mehrere Bilder zum Teilen auswählen kann. Muss man dafür das Kontrollkästchen in der Ecke jedes Fotos anklicken? Wäre es einfacher, wenn ein Klick an einer beliebigen Stelle des Fotos genügt?</p></div>
+<div class="intro" id="compare"><h1>Zwei Ansichten vergleichen und kombinieren</h1>
+<p>Sie möchten mehrere Fotos zum Teilen auswählen. Kleine Kontrollkästchen sind schwer zu treffen. Wenn ein Klick aufs Foto es auswählt, wo bleibt dann Platz für die Vorschau?</p></div>
 <section><h2>Bitten Sie die KI, nur die Art der Auswahl zu ändern</h2>
-<p>Wenn Sie gleichzeitig die Größe der Fotos ändern, lässt sich kaum sagen, was die Auswahl erleichtert hat. Erstellen Sie mit dem <a href="installation.html#skills">Kimjang Skill</a> zwei Ansichten, die dieselben Fotos in derselben Reihenfolge zeigen.</p>
-<div class="agent-prompt"><blockquote>Erstelle zwei Ansichten, in denen ich mehrere Fotos auswählen kann. Lass Größe und Reihenfolge der Fotos gleich. In A soll ich nur das Kontrollkästchen anklicken können, in B eine beliebige Stelle auf dem Foto. Ein weiterer Klick soll die Auswahl des Fotos aufheben.</blockquote></div>
+<p>Vergleichen wir zunächst nur die Auswahl. Ändern wir auch Größe oder Reihenfolge der Fotos, lässt sich kaum sagen, was die Bedienung erleichtert hat.</p>
+<div class="agent-prompt"><blockquote>Lass die App intakt und erstelle zwei zusätzliche Fotoauswahlen. In A wählt nur das Kontrollkästchen das Foto aus, in B ein Klick irgendwo aufs Foto. Erneut klicken hebt die Auswahl auf. Behalte Größe und Reihenfolge bei.</blockquote></div>
 <p>Vergleichen Sie unten die beiden Ansichten, die die KI in <code>outputs/</code> erstellt hat. Wählen Sie in jeder Ansicht drei Fotos aus und heben Sie dann nur die Auswahl des mittleren Fotos auf.</p>
 <div class="picker-pair">
 <fieldset class="photo-picker">
@@ -105,40 +106,40 @@
 </fieldset>
 </div>
 <p>In beiden Ansichten bleiben das erste und das dritte Foto ausgewählt. In B müssen Sie das kleine Kontrollkästchen nicht genau treffen. Allerdings wählen Sie ein Foto auch dann aus, wenn Sie es nur anklicken, um es zu vergrößern.</p>
-<h3 id="capture-review">Wie können Sie die Auswahlmethode aus B auch künftig verwenden?</h3>
-<div class="agent-prompt"><blockquote>Ab jetzt soll ein Klick an einer beliebigen Stelle das Foto auswählen. Probiere größere Vorschaubilder nur in B aus. Wie viele Fotos man auf einmal auswählen darf, entscheide ich später.</blockquote></div>
+<h3 id="capture-review">Was übernehmen wir in die Hauptversion?</h3>
+<div class="agent-prompt"><blockquote>Mach in der Hauptversion wie in B das ganze Foto anklickbar. Größere Fotos testen wir nur in B. Das Auswahllimit lege ich später fest.</blockquote></div>
 <div class="capture-reply">
 <strong>Capture Review</strong>
-<p><strong>Gemeinsame Spezifikation</strong> Ein Klick an einer beliebigen Stelle auf einem Foto wählt es aus.</p>
-<p><strong>Spezifikation und App von B</strong> Ich habe die Vorschaubilder nur in B vergrößert.</p>
+<p><strong>Hauptversion</strong> Code und Spezifikation berücksichtigen jetzt die gesamte Bildfläche zur Auswahl und den zweiten Klick zum Abwählen.</p>
+<p><strong>Nur in B getestet</strong> Die Fotos sind größer. In der Hauptversion und in A bleibt ihre Größe gleich.</p>
 <p><strong>Noch offen</strong> Wie viele Fotos sich gleichzeitig auswählen lassen, steht noch nicht fest.</p>
 </div>
 </section>
 <section id="selective-merge">
-<h2>Selective Merge</h2>
-<p>Seit Sie die Fotos in B vergrößert haben, passen zu wenige auf den Bildschirm. Kombinieren Sie für eine neue Ansicht die kleinen Fotos aus A mit der Auswahlmethode aus B.</p>
-<div class="agent-prompt"><blockquote>Kombiniere das kompakte Raster von A mit der Auswahl aus B, bei der ein Klick irgendwo auf dem Foto genügt.</blockquote></div>
+<h2>Selective Merge · Zunächst nur den Umfang der Änderung klären</h2>
+<p>Sie können zuerst den Umfang klären. Selbst wenn die Fotos in B größer sind, lässt sich nur die Auswahlmethode übernehmen.</p>
+<div class="agent-prompt"><blockquote>Welche Dateien ändern sich, wenn wir nur die Auswahlmethode aus B in die Hauptversion übernehmen? Behalte die Fotogröße bei. Zeig erst den Plan, ohne etwas zu ändern.</blockquote></div>
 <div class="capture-reply">
-<p><strong>Ergebnis</strong> Die KI behält A und B bei und erstellt C in <code>outputs/</code>. Beide Entscheidungen hält sie in der <code>project.yml</code> von C fest.</p>
-<p><strong>Test</strong> Klicken Sie in C zweimal auf den Rand eines kleinen Fotos. Der erste Klick sollte nur dieses Foto auswählen, der zweite die Auswahl wieder aufheben.</p>
+<p><strong>Änderung</strong> Auswahlfläche der Hauptversion und Auswahlregel in <code>project.yml</code>. Fotogröße und Änderungshistorie aus B bleiben außen vor.</p>
+<p><strong>Prüfung</strong> Zwei Klicks am Bildrand sollen nur dieses Foto auswählen und wieder abwählen. Wir vergleichen auch die Größe mit dem Ausgangszustand.</p>
 </div>
-<h3>Merge Preview</h3>
-<div class="agent-prompt"><blockquote>Ein Klick auf ein Foto wählt es aus. Ich möchte auch eine Vorschau anbieten. Schlag mir vor, wie sich beides kombinieren lässt, ohne Dateien zu ändern.</blockquote></div>
-<p>Zum Beispiel könnte ein Klick auf das Foto es auswählen und eine eigene Schaltfläche die Vorschau öffnen. Da Sie nur um einen Vorschlag gebeten haben, bleiben die Dateien unverändert.</p>
+<h3>Was tun, wenn zwei Aktionen dieselbe Geste verwenden?</h3>
+<div class="agent-prompt"><blockquote>Ich möchte Fotos weiter per Klick auswählen und zusätzlich eine Vorschau öffnen können. Wie geht beides ohne Konflikt?</blockquote></div>
+<p>Ein Klick aufs Foto könnte es auswählen, eine Lupentaste die Vorschau öffnen. Eine reine Anfrage nach Ideen lässt App und Spezifikation intakt.</p>
 </section>
 <section id="checkpoint"><h2>Capture Checkpoint</h2>
-<p>Wenn Sie nur sagen „Mir gefällt B“, bleibt offen, ob Sie die Auswahlmethode oder die Fotogröße beibehalten möchten. Dann fragt die KI nach, was künftig gelten soll.</p>
+<p>„B gefällt mir besser“ lässt offen, welche Unterschiede bleiben sollen. Die KI benennt die Unterschiede und klärt, was sie übernehmen soll.</p>
 <div class="capture-reply"><p>„Soll weiterhin ein Klick an einer beliebigen Stelle auf dem Foto genügen, um es auszuwählen? Möchten Sie auch die größeren Fotos beibehalten?“</p></div>
 <h3 id="task-report">Task Report</h3>
-<p>Nach längeren Aufgaben fasst der Agent Auftrag und Ergebnis im Chat zusammen. Er trennt Änderungen an der Spezifikation von Versuchen, nennt die Prüfergebnisse und kennzeichnet nächste Schritte als erforderlich, empfohlen oder optional.</p>
+<p>Zum Abschluss fasst die KI im Chat Auftrag, Änderungen und Prüfergebnisse zusammen. Für die Fotoauswahl könnte das so aussehen.</p>
 <div class="capture-reply">
-<p><strong>Änderungen</strong> Die gemeinsame Spezifikation hält fest, dass ein Klick an beliebiger Stelle im Foto es auswählt. Nur in B habe ich die Vorschaubilder vergrößert.</p>
-<p><strong>Prüfung</strong> In B habe ich drei Fotos ausgewählt und erneut auf das mittlere geklickt. Nur das erste und das dritte blieben ausgewählt.</p>
+<p><strong>Änderung</strong> In der Hauptversion ist das ganze Foto anklickbar. Nur in B wurden die Fotos vergrößert.</p>
+<p><strong>Prüfung</strong> In der Hauptversion und B haben wir drei Fotos ausgewählt und das mittlere erneut angeklickt. In beiden blieben nur das erste und das dritte ausgewählt.</p>
 <p><strong>Empfehlung</strong> Vergleichen Sie A und B in einem Album mit ähnlichen Fotos. Größere Vorschaubilder erleichtern die Unterscheidung, aber es passen weniger Fotos auf den Bildschirm.</p>
 </div>
 <h3 id="decision-review">Decision Review</h3>
 <p>Hängt ein Schritt von deiner Antwort ab, fragt der Agent vorher. Die übrigen Fragen bündelt er am Ende und erklärt die Vor- und Nachteile sowie seine Empfehlungen. Er übernimmt nur deine Entscheidungen.</p>
-<div class="capture-reply"><p>Auch eine Teilantwort genügt. „Bei Frage 1 entscheide ich mich für die Auswahl per Klick an einer beliebigen Stelle auf dem Foto. Die Fotogröße aus Frage 2 möchte ich erst noch eine Weile ausprobieren.“</p></div>
+<div class="capture-reply"><p>Auch eine Teilantwort genügt. „Übernimm in der Hauptversion die Auswahl per Klick auf die gesamte Bildfläche. Die Größe teste ich noch.“</p></div>
 </section>
 <section id="existing"><h2>In bestehenden Projekten</h2>
 <p>Du gestaltest die Auswahlansicht einer Foto-App neu. Welche Bedienabläufe sollen erhalten bleiben?</p>
@@ -148,24 +149,26 @@
 <p>Die KI listet die Funktionen in der <code>project.yml</code> im Projektstamm auf. Prüfen wir einen Ablauf, der sich beim Umbau leicht ändern könnte.</p>
 <div class="agent-prompt"><blockquote>Beginne mit einer leeren Auswahl. Klicke auf A, B, C und dann erneut auf B. Welche Fotos bleiben ausgewählt? Vergleiche das Ergebnis mit vorhandenen Regeln. Ändere keine Dateien.</blockquote></div>
 <p>Angenommen, A und C bleiben ausgewählt. So verhält sich die App heute. Halte das fest, wenn es so bleiben soll. Wird die gesamte Auswahl aufgehoben, prüfe zuerst, ob das ein Fehler ist.</p>
-<div class="agent-prompt"><blockquote>Beim erneuten Klick soll nur das angeklickte Foto aus der Auswahl fallen. Halte das Beispiel in der Spezifikation fest. Über eine Obergrenze entscheide ich später.</blockquote></div>
-<div class="code"><div>project.yml<button data-copy>Kopieren</button></div><pre id="base">project: Photo Library
+<div class="agent-prompt"><blockquote>Auch künftig soll nur das erneut angeklickte Foto abgewählt werden. Halte das beobachtete Verhalten als Test in der Spezifikation fest. Das Auswahllimit entscheide ich später.</blockquote></div>
+<div class="code"><div>project.yml<button data-copy>Kopieren</button></div><pre id="base">kimjang: "0.5"
+project: Photo Library
 features:
   - name: Selection
     rules:
       - Clicking a selected photo deselects only that photo.
-    examples:
-      - input: [A, B, C, B]
+    tests:
+      - name: Toggle the middle photo
+        input: [A, B, C, B]
         expected: [A, C]</pre></div>
 <p>Nach dem Umbau kannst du dieselbe Klickfolge wiederholen und prüfen, ob nur A und C ausgewählt bleiben. Für den Test reichen drei Fotos. Die Obergrenze ist noch offen.</p></section>
 <section id="handoff"><h2>Im neuen Chat fortfahren</h2>
-<p>Geben Sie dem Agenten im neuen Chat die Spezifikation und <a href="outputs.html">den Pfad der zu ändernden Version</a>. Mehrere Versionen können dieselbe Spezifikation erfüllen. Aus den Dateien allein geht nicht hervor, welche Sie ändern möchten.</p>
-<p>Um die Anzahl der Auswahlmöglichkeiten anzuzeigen, versuchen Sie bitte den folgenden Prompt. Setzen Sie dabei den gewünschten Ordner ein.</p>
-<div class="agent-prompt"><blockquote>Lies project.yml und arbeite in outputs/photo-grid/. Zeige oben an, wie viele Fotos ausgewählt sind. Führe das Auswahlbeispiel vor und nach der Änderung aus und vergleiche die Ergebnisse.</blockquote></div>
-<p>Nach dem Abwählen des mittleren Fotos sollten das erste und das dritte ausgewählt bleiben. Der Zähler sollte 2 anzeigen. Prüfen Sie die bisherige Auswahlfunktion und den neuen Zähler.</p></section>
+<p>Gestern haben Sie die Größe der Fotos in B angepasst. Heute soll die tatsächlich genutzte App die Anzahl ausgewählter Fotos anzeigen. Öffnen Sie in einem neuen Chat den Hauptprojektordner und bitten Sie die KI darum.</p>
+<div class="agent-prompt"><blockquote>Zeig oben an, wie viele Fotos ausgewählt sind. Behalte die Auswahlmethode bei. Wähle drei Fotos, klicke erneut nur das mittlere an und prüfe das Ergebnis.</blockquote></div>
+<p>Ohne Zielangabe liest die KI Spezifikation und Code der Hauptversion. B bleibt unverändert, obwohl Sie zuletzt daran gearbeitet haben.</p>
+<p>Nur das erste und dritte Foto bleiben ausgewählt. Die Anzeige muss 2 ergeben. Für einen Versuch nur in B beginnen Sie Ihre Anfrage mit „Nur in <code>outputs/002-b/</code>“.</p></section>
 </article>
 <!-- pager -->
-<div class="next"><a href="outputs.html">← Versionen in outputs/</a><a href="spec.html">Specification →</a></div>
+<div class="next"><a href="outputs.html">← Hauptversion und Varianten</a><a href="spec.html">Specification →</a></div>
 <!-- /pager -->
 </div>
 </main>

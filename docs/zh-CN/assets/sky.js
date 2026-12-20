@@ -171,7 +171,7 @@ function runCheck(el,chosen){
   const speed=liftSpeeds[chosen];
   document.getElementById('decision-request').textContent=chosen<0
     ? '上升速度我再比较一下。先保留计分规则，别把上升速度写进规范。'
-    : '以后也保留 {version} 的手感。不管下降有多快，点击或按空格键后都要立刻以每秒 {speed} 单位上升。计分规则不变。'.replace('{version}',chosen?'B':'A').replace('{speed}',speed);
+    : '只把 {version} 的飞行方式用到主版本上。不管下降有多快，点击或按空格键后都要立刻以每秒 {speed} 单位上升。计分规则不变。'.replace('{version}',chosen?'B':'A').replace('{speed}',speed);
   el('plot').hidden=chosen<0;
   if(chosen<0){
     el('testResult').textContent='選擇一個提升速度以查看測試結果。';
@@ -191,6 +191,6 @@ function runCheck(el,chosen){
 
 walkthrough('sky',liftSpeeds.map((speed,i)=>({
   hint:i?'以每秒 224 个单位的速度上升。尝试在每次敲击之间保持更长的间隔。':'每秒上升 165 单位。频繁点击可微调高度。',
-  rule:'    rules:\n      - Each click or Space press sets upward speed to '+speed+' units per second.\n    cases:\n      - name: Reverse a descent\n        given: The cat is descending.\n        when: Click once during flight.\n        then: Upward speed immediately becomes '+speed+' units per second.'
+  rule:'    rules:\n      - Each click or Space press sets upward speed to '+speed+' units per second.\n    tests:\n      - name: Reverse a descent\n        input: Click once while the cat is descending.\n        expected: Upward speed immediately becomes '+speed+' units per second.'
 })),1,mount,runCheck);
 }

@@ -30,7 +30,7 @@
 <body>
 <a href="#article" class="skip">Skip to content</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="en/sky.html" selected>English</option><option value="ko" lang="ko" data-page="ko/sky.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="zh-CN/sky.html">简体中文</option><option value="ja" lang="ja" data-page="ja/sky.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="pt-BR/sky.html">Português (Brasil)</option><option value="es" lang="es" data-page="es/sky.html">Español</option><option value="ru" lang="ru" data-page="ru/sky.html">Русский</option><option value="fr" lang="fr" data-page="fr/sky.html">Français</option><option value="de" lang="de" data-page="de/sky.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="en/sky.html" selected>English</option><option value="ko" lang="ko" data-page="ko/sky.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="zh-CN/sky.html">简体中文</option><option value="ja" lang="ja" data-page="ja/sky.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="pt-BR/sky.html">Português (Brasil)</option><option value="es" lang="es" data-page="es/sky.html">Español</option><option value="ru" lang="ru" data-page="ru/sky.html">Русский</option><option value="fr" lang="fr" data-page="fr/sky.html">Français</option><option value="de" lang="de" data-page="de/sky.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -44,7 +44,7 @@
 <a href="concepts.html#context">AI coding and specifications</a>
 <a href="concepts.html#iteration">Incremental development and feedback</a>
 <a href="concepts.html#markdown-and-yaml">Markdown and YAML</a>
-<a href="concepts.html#maturity">Maturity and verification</a>
+<a href="concepts.html#checks">Checking the spec and testing the app</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">All examples</a>
@@ -56,16 +56,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Managing versions in outputs/</a>
-<a href="guides.html#compare">Compare two UI designs</a>
+<a href="outputs.html">Main app and alternatives</a>
+<a href="guides.html#compare">Compare two designs and apply your choice</a>
 <a href="guides.html#existing">Adopt Kimjang in an existing project</a>
 <a href="guides.html#handoff">Continue in a new chat</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Structure of project.yml</a>
-<a href="spec.html#maturity">Maturity by feature</a>
+<a href="spec.html#structure">Projects and specifications</a>
+<a href="spec.html#requirements">Features, rules and tests</a>
 <a href="spec.html#yaml-fields">YAML field reference</a>
 <a href="spec.html#files">Split features into files</a>
+<a href="spec.html#history">Record change history</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -90,14 +91,15 @@
 <section data-index="0"><div class="tag">01　/　Reverse Capture</div>
 <h2>Create a first draft from the existing code</h2><p>Ask the AI to identify the game’s purpose and main features. You can get started without reconstructing earlier conversations.</p>
 <div class="agent-prompt"><blockquote>I want to adopt Kimjang for this game. Read the code and create project.yml at the project root. Start with the goal and main features. Report what you find about scoring, retries and flight separately. Leave the game code untouched.</blockquote></div>
-<div class="code"><div>project.yml · Draft</div><pre data-yaml id="sky-draft">project: Flappy Cat
+<div class="code"><div>project.yml · Draft</div><pre data-yaml id="sky-draft">kimjang: "0.5"
+project: Flappy Cat
 desc: >
   A single-player game for short sessions in a desktop
   browser. Guide a flying cat through gaps and pass
   as many gates as possible before crashing.
 features:
-  - name: Score
-  - name: Lift</pre></div>
+  - Score
+  - Lift</pre></div>
 <p>The draft <code>project.yml</code> lists Score and Lift. Next, decide which behaviors future versions should share.</p></section>
 
 <section data-index="1"><div class="tag">02　/　Capture Review</div>
@@ -111,7 +113,8 @@ features:
 <tr><td>The sky is blue.</td><td>Let each version choose.</td></tr>
 </tbody></table>
 <div class="agent-prompt"><blockquote>Add the rules for playing without installation or sign-in, scoring, collisions and retries to project.yml. Include an example where three gates earn three points. Leave lift speed and background color open.</blockquote></div>
-<div class="code" id="first-spec"><div>project.yml · Initial specification<button data-copy>Copy</button></div><pre id="base">project: Flappy Cat
+<div class="code" id="first-spec"><div>project.yml · Initial specification<button data-copy>Copy</button></div><pre id="base">kimjang: "0.5"
+project: Flappy Cat
 desc: &gt;
   A single-player game for short sessions in a desktop
   browser. Guide a flying cat through gaps and pass
@@ -124,18 +127,19 @@ features:
     rules:
       - Award one point for each gate cleared.
       - Reset the score to zero on retry.
-    examples:
-      - input: {gates: 3}
+    tests:
+      - name: Score three gates
+        input: {gates: 3}
         expected: 3
   - name: Lift
     desc: Click the game or press Space to lift the cat.</pre></div>
 <p>Now try the original game and compare it with the spec. Click or press Space to lift the cat.</p><div class="studio"><div class="build surface" data-variant="1"><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Click or press Space to fly."></canvas><div class="controls between"><button data-part="start" class="button">Play</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="review"><b>What we learned</b><br>Three gates earn three points. A retry after a collision starts at zero. Both results should hold in future builds.</div></div>
-<p>From here on, the AI uses <code>project.yml</code> to build new versions. We can vary the lift speed while keeping the scoring rules fixed.</p></section>
+<p>Your existing game is now the main app. Keep its source files where they are. Preserve scoring and restart as specified, and compare alternatives for flight controls.</p></section>
 <section data-index="2"><div class="tag">03　/　Generate · A/B</div><h2>Compare the original with one alternative</h2><p>A stronger lift takes fewer clicks but can make low gates harder to reach. Compare two speeds on the original course.</p><div class="agent-prompt">
 <blockquote>Use project.yml to build two versions in outputs/ and preserve the original. Use the same course and vary only the upward speed after a tap. Set A to 165 units per second and keep B at the original 224. Check scoring and retries in both.</blockquote>
 </div>
 
-<p>Both games use a height of 380 units. How many taps does a high gap take? Which version is easier to steer through a low one? Starting one game pauses the other.</p><div class="studio pair"><div class="build surface" data-variant="0"><h4>A · 165 units/s</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Click or press Space to fly."></canvas><div class="controls between"><button data-part="start" class="button">Play</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="build surface" data-variant="1"><h4>B · 224 units/s</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Click or press Space to fly."></canvas><div class="controls between"><button data-part="start" class="button">Play</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div></div><div class="review"><b>What we learned</b><br>In both versions, even a steep fall reverses instantly on a tap. Is a single number enough to reproduce that?</div></section><section data-index="3"><div class="tag">04　/　Capture · Update the specification</div><h2>Record the speed immediately after a tap</h2>
+<p>Both games use a height of 380 units. How many taps does a high gap take? Which version is easier to steer through a low one? Starting one game pauses the other.</p><div class="studio pair"><div class="build surface" data-variant="0"><h4>A · 165 units/s</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Click or press Space to fly."></canvas><div class="controls between"><button data-part="start" class="button">Play</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div><div class="build surface" data-variant="1"><h4>B · 224 units/s</h4><canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Click or press Space to fly."></canvas><div class="controls between"><button data-part="start" class="button">Play</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div></div><div class="review"><b>What we learned</b><br>In both versions, even a steep fall reverses instantly on a tap. Is a single number enough to reproduce that?</div></section><section data-index="3"><div class="tag">04　/　Capture · Update the specification</div><h2>Choose the controls to keep in the main game</h2>
 <p>When the cat is stationary, <strong>setting</strong> its speed to 224 and <strong>adding</strong> 224 give the same result. Tap while the cat is moving and the difference becomes clear.</p>
 <p>In B, tap while falling at 100 units per second. Adding 224 gives <code>−100 + 224 = 124</code>. Setting the speed makes the cat rise at 224 units per second regardless of the fall.</p>
 <div class="actions"><button class="capture" data-choice="0">A · 165 units/s</button><button class="capture" data-choice="1">B · 224 units/s</button><button class="clear" data-choice="-1">Decide later</button></div>
@@ -161,19 +165,19 @@ features:
 <circle data-part="setMarker" r="6" fill="#157050" stroke="#fff" stroke-width="1.5"/>
 <circle data-part="addMarker" r="4.5" fill="#fff9f3" stroke="#bd4d22" stroke-width="2.5"/>
 </svg></figure></div>
-<p>Record the velocities before and after a tap so the next version feels the same. If an agent switches to adding velocity, the falling case will catch it. Choosing to decide later adds no lift rule or case.</p>
+<p>Setting a fixed velocity and adding to the current velocity feel different when the cat is falling. Choose a lift strength to record a test for that situation. Defer the decision to leave the lift speed without a rule or test.</p>
 <div class="code"><div>project.yml<span id="state" aria-live="polite"></span><button data-copy>Copy</button></div><pre id="updated"></pre></div></section>
 <section class="finish" id="result">
 <div class="tag">05　/　Finished build</div>
 <h2>Use the spec to change the scenery</h2>
-<div class="agent-prompt"><blockquote>Keep the original and build a new version with a sunset background. Retest scoring, retries and any flight rule I chose.</blockquote></div>
+<div class="agent-prompt"><blockquote>Keep the main game and make another version with a sunset background. Check scoring and restart, plus the flight speed rule if we’ve settled it.</blockquote></div>
 <div class="result-app cat-console" id="final-flight">
 <div class="result-bar"><strong>Flappy Cat</strong><output class="result-setting" id="result-setting" data-a="A · 165 units/s" data-b="B · 224 units/s" data-trial="Trial setting"></output></div>
 <canvas data-part="flight" tabindex="0" width="1100" height="760" aria-label="Flappy Cat. Click or press Space to fly."></canvas><div class="controls between"><button data-part="start" class="button">Play</button><button data-part="pause" class="clear">Pause</button><b data-part="score" aria-live="polite"></b></div></div>
 
 <dl class="recap">
 <div><dt>First request</dt><dd>I want to adopt Kimjang for this game. Read the code and create project.yml at the project root. Start with the goal and main features. Report what you find about scoring, retries and flight separately. Leave the game code untouched.</dd></div>
-<div><dt>What changed</dt><dd><span id="flight-now" data-done="The gates vary in height. However fast the cat is falling, a tap sets its upward speed to {speed} units per second." data-later="The choice is still open. Keep using this setting for now. Only shared requirements are in the spec."></span></dd></div>
+<div><dt>What changed</dt><dd><span id="flight-now" data-done="The gates vary in height. However fast the cat is falling, a tap sets its upward speed to {speed} units per second." data-later="Decision deferred. You can keep trying these settings. They haven’t been added to the main specification."></span></dd></div>
 </dl>
 <p class="takeaway">You started with a working game and recorded the behaviors you want to preserve in <code>project.yml</code>. You can now pick up development in a new conversation using the spec. The sunset belongs only to this build.</p>
 </section>

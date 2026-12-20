@@ -92,13 +92,13 @@ function choose(key){
   document.querySelectorAll('[data-rule]').forEach(b=>b.setAttribute('aria-pressed',String(key===b.dataset.rule)));
   const selected=decisions[key];
   el('decision-request').textContent=key==='A'
-    ? '完了したタスクは、そのまま残しておきます。そうすれば、再びそれらを見つけることができます。テキストのサイズは後で決めます。'
+    ? 'メイン版では完了したタスクを元の位置に残して。文字の大きさはそのままで。'
     : key==='B'
-      ? '完了したタスクを、まだ完了していないタスクの下に移動させておきます。そうすれば、すぐに次のタスクを開始できます。テキストのサイズは後で決めます。'
+      ? 'B のように完了したタスクを下に移す機能だけメイン版に取り入れて。文字の大きさはそのままで。'
       : 'もう少し両方を試すよ。並び順のルールはまだ仕様に追加しないで。';
   const base=el('base').textContent.trimEnd();
-  el('stage').textContent=selected?'ルールと例が追加されました。':'未決定';
-  el('chosen').textContent=base+(selected?'\n    rules:\n      - '+selected.rule+'\n    examples:\n      - input:\n          items: ['+tasks.join(', ')+']\n          done: ['+tasks[0]+']\n        expected: ['+selected.expected.join(', ')+']':'');
+  el('stage').textContent=selected?'ルールとテストを追加しました。':'未決定';
+  el('chosen').textContent=selected?base.replace('  - Completed task order','  - name: Completed task order')+'\n    rules:\n      - '+selected.rule+'\n    tests:\n      - name: Complete the first task\n        input:\n          items: ['+tasks.join(', ')+']\n          done: ['+tasks[0]+']\n        expected: ['+selected.expected.join(', ')+']':base;
   el('reports').replaceChildren();
   for(const [label,fn] of Object.entries(versions)){
     const row=document.createElement('div'), status=document.createElement('b');

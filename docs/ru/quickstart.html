@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Quickstart · Начнём с простого блокнота · Kimjang</title>
-<meta name="description" content="Сравните варианты оформления блокнота и способы сохранения заметок. Запишите в спецификации сочетание, которое вам понравится.">
+<meta name="description" content="Сначала создадим блокнот. Сравним оформление и способы сохранения, перенесём выбранное в основное приложение и добавим счётчик символов.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -29,7 +29,7 @@
 <body>
 <a href="#article" class="skip">Перейти к содержанию</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/quickstart.html">English</option><option value="ko" lang="ko" data-page="../ko/quickstart.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/quickstart.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/quickstart.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/quickstart.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/quickstart.html">Español</option><option value="ru" lang="ru" data-page="../ru/quickstart.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/quickstart.html">Français</option><option value="de" lang="de" data-page="../de/quickstart.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/quickstart.html">English</option><option value="ko" lang="ko" data-page="../ko/quickstart.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/quickstart.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/quickstart.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/quickstart.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/quickstart.html">Español</option><option value="ru" lang="ru" data-page="../ru/quickstart.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/quickstart.html">Français</option><option value="de" lang="de" data-page="../de/quickstart.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -43,7 +43,7 @@
 <a href="concepts.html#context">ИИ и роль спецификации</a>
 <a href="concepts.html#iteration">Разработка и обратная связь</a>
 <a href="concepts.html#markdown-and-yaml">Markdown и YAML</a>
-<a href="concepts.html#maturity">Зрелость и проверка</a>
+<a href="concepts.html#checks">Проверка спецификации и приложения</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Все примеры</a>
@@ -55,16 +55,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Версии в outputs/</a>
-<a href="guides.html#compare">Сравнение двух экранов, созданных ИИ</a>
+<a href="outputs.html">Основное приложение и варианты</a>
+<a href="guides.html#compare">Сравнение и выбор дизайна</a>
 <a href="guides.html#existing">В существующем проекте</a>
 <a href="guides.html#handoff">Продолжить в новом чате</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Структура project.yml</a>
-<a href="spec.html#maturity">Зрелость по функциям</a>
+<a href="spec.html#structure">Проект и спецификация</a>
+<a href="spec.html#requirements">Функции, правила и тесты</a>
 <a href="spec.html#yaml-fields">Поля YAML</a>
 <a href="spec.html#files">Разделение по файлам</a>
+<a href="spec.html#history">Ведение истории изменений</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -80,7 +81,7 @@
 <article class="focus essay notepad-guide">
 <div class="intro">
 <h1>Начнём с простого блокнота</h1>
-<p>Во время встречи вам нужен блокнот, чтобы быстро записать время следующей встречи. Попробуйте разные варианты и решите, какой текст легче читать и удобно ли каждый раз нажимать «Сохранить».</p>
+<p>Сделаем блокнот, в котором можно записать время следующей встречи и позже свериться с записью. Автосохранение и тёмная тема подождут. Для начала сохраним одну запись.</p>
 <img class="notepad-vision" src="../assets/notepad/vision.webp" width="1740" height="696" alt="Человек за ноутбуком представляет себе блокнот с разлинованными страницами.">
 </div>
 
@@ -91,14 +92,43 @@
 
 <section id="generate">
 <div class="sketch-step">
-  <div><div class="tag">01　/　styles</div>
-    <h2>В каком блокноте легче читать заметку?</h2>
-    <p>Сначала оформим одну и ту же заметку двумя способами. Оставим способ сохранения одинаковым, чтобы сравнить только оформление.</p>
+  <div><div class="tag">01　/　Generate</div>
+    <h2>Сохраним и снова откроем запись</h2>
+    <p>Откройте пустую папку проекта и отправьте этот запрос. Первый блокнот назовём Paper.</p>
   </div>
   <img src="../assets/notepad/generate.webp" width="600" height="400" alt="Отточенный карандаш пишет первую строку записи.">
 </div>
-<div class="agent-prompt"><blockquote>Сделай два блокнота для браузера. В Paper нужна жёлтая бумага в линейку, в Night — светлый текст на тёмно-синем фоне. Оба должны сохранять текст только по нажатию кнопки сохранения.</blockquote></div>
-<p>Что бы вы ни написали в одном блокноте, тот же текст появится и в другом. В обоих блокнотах для сохранения заметки нужно нажать «Сохранить».</p>
+<div class="agent-prompt"><blockquote>Сделай блокнот для браузера в виде жёлтого листа в линейку. Когда я нажимаю «Сохранить», запоминай запись, чтобы я мог открыть её позже. Пусть всё работает в одном HTML-файле.</blockquote></div>
+<p>Для первого запроса достаточно одного блокнота. ИИ создаст основную спецификацию <code>project.yml</code> и работающее приложение <code>app/index.html</code>.</p>
+<div class="pair output-specs" id="first-files">
+  <div class="code note-tree"><div>notepad/</div><pre>├── project.yml
+└── app/
+    └── index.html</pre></div>
+  <div class="code"><div>project.yml</div><pre id="initial-spec"></pre></div>
+</div>
+<p>Первая строка <code>kimjang: "0.5"</code> указывает версию формата. В <code>project: Notepad</code> записано выбранное ИИ название проекта. Только эти два поля обязательны. Остальные зависят от запроса.</p>
+<p>Напишите и сохраните текст, немного измените его и снова откройте блокнот. Вы увидите запись на момент последнего сохранения.</p>
+<div class="pad-demo" id="main-first" data-theme="Paper">
+<div class="pad-head"><label for="first-note">Paper</label><button class="button" type="button" data-save>Сохранить</button></div>
+<textarea id="first-note" rows="2">Встреча в пятницу в 15:00</textarea>
+<div class="pad-bar"><output></output><button class="capture" data-open>Открыть снова</button></div></div>
+<p class="demo-note">Попробуйте сохранить и снова открыть запись. При обновлении страницы пример вернётся в исходное состояние.</p>
+</section>
+<section id="design"><div class="tag">02　/　styles</div><h2>На тёмном фоне читать удобнее?</h2>
+<p>Вечером светлая бумага бросается в глаза. Сохраним текущий блокнот и сделаем для сравнения тёмный вариант.</p>
+<div class="agent-prompt"><blockquote>Сохрани текущий блокнот. Создай ещё один вариант Night со светлым текстом на тёмно-синем фоне. Убери линейки, способ сохранения не меняй.</blockquote></div>
+<p>При первом запросе варианта появится <code>outputs/</code>. Внутри будет папка <code>001-night/</code>. У основного блокнота и Night свои спецификации и файлы для запуска.</p>
+<div class="code note-tree"><div>notepad/</div><pre>├── project.yml
+├── app/index.html
+└── <b>outputs/001-night/</b>
+    ├── project.yml
+    └── app/index.html</pre></div>
+<p>Имя проекта и версия спецификации в обоих файлах одинаковы. В Night меняется только <code>styles</code>. Способ сохранения в <code>features</code> тот же.</p>
+<div class="pair output-specs" id="design-specs">
+  <div class="code"><div id="Paper-path">project.yml</div><pre id="Paper-spec"></pre></div>
+  <div class="code"><div id="Night-path">outputs/001-night/project.yml</div><pre id="Night-spec"></pre></div>
+</div>
+<p>Чтобы было проще сравнить читаемость, в обоих блокнотах показана одна запись. В этом примере между ними синхронизируется только вводимый текст.</p>
 <div id="designs" class="pair">
 <div class="pad-demo" data-theme="Paper">
   <div class="pad-head"><label for="Paper-text">Paper</label><button class="button" type="button" data-save>Сохранить</button></div>
@@ -111,8 +141,7 @@
   <div class="pad-bar"><output></output></div>
 </div>
 </div>
-<p class="demo-note">При обновлении страницы примеры возвращаются в исходное состояние.</p>
-<p>Выберите оформление для следующего шага. У каждой версии (Output), которую создаёт ИИ, есть свой файл <code>project.yml</code>. За оформление в нём отвечает поле <a href="spec.html#styles"><code>styles</code></a>.</p>
+<p>Выберите оформление для сравнения способов сохранения на следующем шаге. Выбор действует только для сравнения.</p>
 <div class="pad-choices" role="group" aria-label="Оформление блокнота">
 <button class="capture" type="button" data-design="Paper" aria-pressed="true">Paper</button>
 <button class="capture" type="button" data-design="Night" aria-pressed="false">Night</button>
@@ -120,14 +149,14 @@
 
 <section id="compare">
 <div class="sketch-step">
-  <div><div class="tag">02　/　features</div>
-    <h2>Что будет, если забыть сохранить заметку?</h2>
-    <p>Встречу в пятницу перенесли с 15:00 на 16:00. Оставим выбранное оформление и сравним способы сохранения, которые можно описать в разделе <code>features</code>.</p>
+  <div><div class="tag">03　/　features</div>
+    <h2>Что, если встречу перенесли, а вы забыли сохранить запись?</h2>
+    <p>Встречу в пятницу перенесли с 15:00 на 16:00. Какое время вы увидите, если исправите запись и сразу закроете окно, а потом откроете снова? Оставим оформление прежним и изменим только способ сохранения.</p>
   </div>
   <img src="../assets/notepad/compare.webp" width="600" height="400" alt="В одном блокноте есть кнопка сохранения. В другом текст сохраняется при вводе.">
 </div>
 <div class="agent-prompt"><blockquote id="compare-request"></blockquote></div>
-<p>В обоих блокнотах сохранена заметка о встрече в 15:00. Нажмите <strong>Изменить на 16:00</strong>, а затем сразу <strong>Открыть оба</strong>, не нажимая «Сохранить».</p>
+<p>Нажмите <b>Изменить на 16:00</b>. Не сохраняя изменения, нажмите <b>Открыть оба</b>.</p>
 <div class="pad-comparison" id="pair-notes">
   <div class="pair">
     <div class="pad-demo" id="manual-note">
@@ -144,18 +173,18 @@
   <div class="pad-tools"><button class="capture" type="button" id="reschedule">Изменить на 16:00</button><button class="button" type="button" id="reopen-pair">Открыть оба</button><button class="clear" type="button" data-reset>↺ Сбросить</button></div>
   <output role="status">Обе версии сохранили одну и ту же встречу.</output>
 </div>
-<p>В A снова видно последнее сохранённое время встречи, 15:00. В B отображается новое время, 16:00. Ниже приведены полные спецификации обеих версий. Раздел <code>styles</code> у них одинаковый, а правила сохранения в разделе <code>features</code> различаются.</p>
+<p>При ручном сохранении остаётся 15:00, при автоматическом — 16:00. Во втором варианте <code>002-auto</code> мы сохранили <code>styles</code> и изменили только правило сохранения в <code>features</code>.</p>
 <div class="pair output-specs">
   <div class="code"><div id="manual-path"></div><pre id="manual-spec"></pre></div>
-  <div class="code"><div>outputs/003-auto/project.yml</div><pre id="auto-spec"></pre></div>
+  <div class="code"><div>outputs/002-auto/project.yml</div><pre id="auto-spec"></pre></div>
 </div>
 </section>
 
 <section id="capture">
 <div class="sketch-step">
-  <div><div class="tag">03　/　Capture</div>
-    <h2>Какой блокнот сделаем в следующий раз?</h2>
-    <p>Выберите оформление и способ сохранения для будущих версий. Сообщите ИИ, какое сочетание вы выбрали, и он добавит его в общие требования в файле <code>project.yml</code> в корне проекта.</p>
+  <div><div class="tag">04　/　Selective Merge · Capture</div>
+    <h2>Каким блокнотом вы хотите пользоваться дальше?</h2>
+    <p>Оформление и способ сохранения можно выбрать независимо. Даже если вы опробовали автосохранение в Night, в основном блокноте можно оставить Paper и перенести только автосохранение. Такой выборочный перенос называется <b>Selective Merge</b>.</p>
   </div>
   <img src="../assets/notepad/capture.webp" width="600" height="400" alt="Разработчик записывает решение после того, как попробовал блокнот в работе.">
 </div>
@@ -172,8 +201,9 @@
 </div>
 </div>
 <div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
-<div class="code"><div>project.yml · Блокнот</div><pre id="chosen"></pre></div>
-<div id="verify"><h3>Изменить время на 16:00 и снова открыть без сохранения</h3>
+<p>Разница видна, если исправить время, закрыть без сохранения и открыть снова. После выбора способа сохранения этот случай попадёт в <code>tests</code> под соответствующим правилом.</p>
+<div class="code"><div>project.yml · Основная спецификация после переноса</div><pre id="chosen"></pre></div>
+<div id="verify"><h3>Как оба варианта выполняют новое правило</h3>
 <div id="checks" aria-live="polite">
   <table class="reference-grid">
     <thead><tr><th scope="col">Проверка</th><th scope="col">Ожидание</th><th scope="col">A · Вручную</th><th scope="col">B · Автоматически</th></tr></thead>
@@ -182,7 +212,16 @@
   <p id="note-verdict"></p>
 </div>
 </div>
-<p>Чтобы изменить только оформление, отредактируйте <code>styles</code>. Чтобы изменить способ сохранения, отредактируйте <code>features</code>. <a href="pomodoro.html#timer-styles">Посмотрите на примере Pomodoro Timer, как изменить только одну из двух версий.</a></p>
+</section>
+<section id="continue">
+<div class="tag">05　/　Evolve</div>
+<h2>Добавим в основной блокнот счётчик символов</h2><p>На этот раз не будем уточнять, где работать. Последней ИИ создал папку <code>002-auto</code>, но следующий запрос относится к основному блокноту.</p>
+<div class="agent-prompt"><blockquote>Покажи число символов под полем ввода. Сохрани оформление и способ сохранения. Проверь счётчик после повторного открытия записи.</blockquote></div>
+<div class="pad-demo" id="main-result" data-theme="Paper">
+<div class="pad-head"><label for="final-note">Основной</label><button class="button" data-save>Сохранить</button><span data-auto>Автосохранение</span></div>
+<textarea id="final-note" rows="2"></textarea>
+<div class="pad-bar"><output></output><button class="capture" data-open>Открыть снова</button></div></div>
+<p>Измените запись и откройте её снова. Счётчик обновляется, оформление и сохранение работают как вы выбрали. Добавляйте функции в основной блокнот, а к двум вариантам можно вернуться для сравнения.</p><p><a href="outputs.html">Как ИИ выбирает папку и записывает изменения →</a></p>
 </section>
 </article>
 <!-- pager -->

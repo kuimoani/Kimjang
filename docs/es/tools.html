@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">Saltar al contenido</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Menú principal"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Elegir idioma"><option value="en" lang="en" data-page="../en/tools.html">English</option><option value="ko" lang="ko" data-page="../ko/tools.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/tools.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/tools.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/tools.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/tools.html" selected>Español</option><option value="ru" lang="ru" data-page="../ru/tools.html">Русский</option><option value="fr" lang="fr" data-page="../fr/tools.html">Français</option><option value="de" lang="de" data-page="../de/tools.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Menú principal"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Elegir idioma"><option value="en" lang="en" data-page="../en/tools.html">English</option><option value="ko" lang="ko" data-page="../ko/tools.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/tools.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/tools.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/tools.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/tools.html" selected>Español</option><option value="ru" lang="ru" data-page="../ru/tools.html">Русский</option><option value="fr" lang="fr" data-page="../fr/tools.html">Français</option><option value="de" lang="de" data-page="../de/tools.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="concepts.html#context">IA y especificaciones</a>
 <a href="concepts.html#iteration">Desarrollo incremental</a>
 <a href="concepts.html#markdown-and-yaml">Markdown y YAML</a>
-<a href="concepts.html#maturity">Madurez y verificación</a>
+<a href="concepts.html#checks">Validar la especificación y verificar la implementación</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Todos los ejemplos</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Versiones en outputs/</a>
-<a href="guides.html#compare">Comparar dos pantallas creadas por la IA</a>
+<a href="outputs.html">Versión principal y alternativas</a>
+<a href="guides.html#compare">Comparar dos interfaces y aplicar los cambios</a>
 <a href="guides.html#existing">Usar en un proyecto existente</a>
 <a href="guides.html#handoff">Continuar en otro chat</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Estructura de project.yml</a>
-<a href="spec.html#maturity">Madurez por función</a>
+<a href="spec.html#structure">Proyecto y archivos de especificación</a>
+<a href="spec.html#requirements">Funciones, reglas y pruebas</a>
 <a href="spec.html#yaml-fields">Campos de YAML</a>
 <a href="spec.html#files">Separar funciones en archivos</a>
+<a href="spec.html#history">Registrar el historial de cambios</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="#lint">kjlint</a>
@@ -76,19 +77,19 @@
 <div id="article" class="doc-body">
 <article class="focus essay">
 <div class="intro" id="lint"><h1>Herramientas de especificación</h1>
-<p>Conecte el esquema JSON para detectar campos que contengan errores de escritura mientras se escribe el código. Utilice <code>kjlint</code> para identificar características que carecen de casos de prueba. Ambos herramientas vienen incluidas con la <a href="installation.html#skills">habilidad Kimjang</a>.</p></div>
+<p>La Skill de Kimjang incluye <code>kjlint</code> para validar la especificación y un JSON Schema para detectar errores de campo en el editor. Ambos se <a href="installation.html#skills">instalan con la Skill</a>.</p></div>
 <section>
-<h2>Verifique cada función utilizando kjlint.</h2>
-<p>Después de editar una especificación, el agente ejecuta <code>kjlint</code> para verificar la estructura YAML. El <a href="spec.html#maturity">Level</a> indica con qué precisión se especifican cada característica.</p>
+<h2>Valida la estructura con kjlint</h2>
+<p>La IA ejecuta <code>kjlint</code> tras editar la especificación. Las versiones de Python y Node.js leen <code>project.yml</code>, los archivos separados de <code>features/</code> y, si existe, <code>history.yml</code>. Los demás proyectos y las alternativas de <code>outputs/</code> se validan por separado.</p><p>La lista de archivos validados está en la salida de <code>--json</code>, en <code>files</code>. Si solo cambió el historial, la comparación devuelve 0 diferencias.</p>
 <p>Solo para su verificación, ejecute la función Skill y pregunte: “Verifique <code>project.yml</code> y reporte los resultados”.</p>
-<p>¿De qué manera exactamente define <a href="sky.html#first-spec">la primera especificación de Flappy Cat</a> los aspectos relacionados con el puntuaje y el levantamiento? Ejecute este comando de <a href="installation.html#runtime">Node.js</a> para compararlos.</p>
+<p>Este es el resultado de validar la <a href="sky.html#first-spec">primera especificación de Flappy Cat</a>. Si instalaste la Skill de Codex en este proyecto, ejecuta el comando desde la raíz.</p>
 <div class="code"><div>Desde la raíz del proyecto · Instalación del proyecto para Codex<button data-copy>Copiar</button></div><pre>node .agents/skills/kimjang/scripts/kjlint.mjs project.yml</pre>
 <div class="out">Ejemplo de salida · Flappy Cat</div>
-<!-- lint-preview --><pre class="out"><span class="ansi-35">Level 2 case</span>    Score  rules=2 examples+cases=1 incomplete=0
-<span class="ansi-36">Level 0 feature</span> Lift  rules=0 examples+cases=0 incomplete=0
-<span class="ansi-32">PASS</span> (2 features)</pre><!-- /lint-preview -->
+<!-- lint-preview --><pre class="out"><span class="ansi-36">Score</span>  rules=2 tests=1
+<span class="ansi-36">Lift</span>  rules=0 tests=0
+<span class="ansi-32">PASS</span> (2 features, 4 rules, 1 test)</pre><!-- /lint-preview -->
 </div>
-<p><code>Score</code> tiene dos reglas y un ejemplo. <code>Lift</code> no tiene reglas. El resultado es <strong>PASS</strong>, ya que esta orden solo verifica la estructura del código. Se recomienda combinar <code>--target case</code> con <code>--feature</code> para exigir que se especifique un caso para una característica específica.</p>
+<p>La puntuación (<code>Score</code>) tiene dos reglas y una prueba. El ascenso (<code>Lift</code>) aún no tiene reglas. El total incluye dos reglas generales del proyecto. <code>PASS</code> confirma que la estructura es válida.</p>
 <a class="link" href="kjlint.html">Comandos en Python y Node.js, con los resultados correspondientes →</a>
 </section>
 <section id="schema">

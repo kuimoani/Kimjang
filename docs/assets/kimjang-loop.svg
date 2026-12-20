@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 488" role="img" aria-labelledby="title desc" lang="en">
-<title id="title">From one spec to many builds and back</title>
-<desc id="desc">The agent builds several versions. Test them, try them and record what to keep. Repeat as you learn.</desc>
+<title id="title">Discover requirements and refine the app</title>
+<desc id="desc">Build from the spec and create alternatives only when needed. Try the app, verify its behavior and record what you agree to keep.</desc>
 <defs>
   <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M1 1 8 5 1 9" fill="none" stroke="#477b61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
   <pattern id="paper" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#639064" opacity=".15"/></pattern>
@@ -75,7 +75,7 @@
 <g class="body">
   <text x="212" y="233">Keep agreed requirements together.</text><text x="212" y="258">Build from one shared specification.</text>
   <text x="590" y="233">The agent reads the specification</text><text x="590" y="258">and produces working software.</text>
-  <text x="968" y="233">Try several implementations</text><text x="968" y="258">of the same specification.</text>
+  <text x="968" y="233">When a choice is hard,</text><text x="968" y="258">try several alternatives.</text>
 </g>
 <!-- Verify each implementation and capture only decisions that carry forward. -->
 <g transform="translate(968 340)" class="ink">
@@ -101,6 +101,6 @@
 <g class="body">
   <text x="212" y="441">Record the behavior you want</text><text x="212" y="466">future versions to preserve.</text>
   <text x="590" y="441">Build, try and refine</text><text x="590" y="466">until the requirements are clear.</text>
-  <text x="968" y="441">Lint checks specification maturity.</text><text x="968" y="466">Tests check each implementation.</text>
+  <text x="968" y="441">Lint checks the structure.</text><text x="968" y="466">Tests check each implementation.</text>
 </g>
 </svg>

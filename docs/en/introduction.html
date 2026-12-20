@@ -25,7 +25,7 @@
 <body>
 <a href="#article" class="skip">Skip to content</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="../en/introduction.html" selected>English</option><option value="ko" lang="ko" data-page="../ko/introduction.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/introduction.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/introduction.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/introduction.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/introduction.html">Español</option><option value="ru" lang="ru" data-page="../ru/introduction.html">Русский</option><option value="fr" lang="fr" data-page="../fr/introduction.html">Français</option><option value="de" lang="de" data-page="../de/introduction.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choose a language"><option value="en" lang="en" data-page="../en/introduction.html" selected>English</option><option value="ko" lang="ko" data-page="../ko/introduction.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/introduction.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/introduction.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/introduction.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/introduction.html">Español</option><option value="ru" lang="ru" data-page="../ru/introduction.html">Русский</option><option value="fr" lang="fr" data-page="../fr/introduction.html">Français</option><option value="de" lang="de" data-page="../de/introduction.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -39,7 +39,7 @@
 <a href="concepts.html#context">AI coding and specifications</a>
 <a href="concepts.html#iteration">Incremental development and feedback</a>
 <a href="concepts.html#markdown-and-yaml">Markdown and YAML</a>
-<a href="concepts.html#maturity">Maturity and verification</a>
+<a href="concepts.html#checks">Checking the spec and testing the app</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">All examples</a>
@@ -51,16 +51,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Managing versions in outputs/</a>
-<a href="guides.html#compare">Compare two UI designs</a>
+<a href="outputs.html">Main app and alternatives</a>
+<a href="guides.html#compare">Compare two designs and apply your choice</a>
 <a href="guides.html#existing">Adopt Kimjang in an existing project</a>
 <a href="guides.html#handoff">Continue in a new chat</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Structure of project.yml</a>
-<a href="spec.html#maturity">Maturity by feature</a>
+<a href="spec.html#structure">Projects and specifications</a>
+<a href="spec.html#requirements">Features, rules and tests</a>
 <a href="spec.html#yaml-fields">YAML field reference</a>
 <a href="spec.html#files">Split features into files</a>
+<a href="spec.html#history">Record change history</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -75,33 +76,34 @@
 <div id="article" class="doc-body">
 <article class="focus essay introduction">
 <div class="intro">
-<h1>Do we have to build one feature at a time?</h1>
-<p>As AI brings down the cost of writing code, we can try a nearly complete product first and keep the parts we need.</p>
+<h1>Can you decide on every feature up front?</h1>
+<p>AI has made it cheaper to build a first version. What if you could start with a nearly complete app, try it out and trim away what you don’t need?</p>
 <figure class="house-comparison">
 <img src="../assets/intro/development-approaches.png" width="800" height="735" alt="Waterfall starts with building materials and a foundation, Agile with a tent, and AI with a castle. All three end with the same blue house.">
 <figcaption>Illustration from <a href="https://www.linkedin.com/feed/update/urn:li:activity:7538631887972401153/" target="_blank" rel="noopener noreferrer">a post on LinkedIn</a></figcaption>
 </figure>
-<p>Kimjang is an incremental approach to developing with AI. You <strong>record requirements as you discover them by using the software</strong>.</p>
+<p>Once you’ve tried the app, it’s easier to see what to change. But after a long chat and several rewrites, where can you find the decisions you made?</p>
 </div>
 
 <section id="compiler">
 <h2>If AI is the compiler, what’s the source code?</h2>
-<p>Tell your agent which feature you want. It interprets the request and writes code. In this analogy, <strong>your prompts and YAML specification serve as source code</strong>.</p>
-<img class="compiler-sketch" src="../assets/intro/compiler.webp" width="1764" height="721" alt="AI acts as a compiler, taking prompts and a YAML specification as input and saving several implementations in outputs/.">
-<p id="prompt">You can start with a single sentence. The <strong>prompt</strong> says what to build or change now. The <strong>YAML specification</strong> records the behavior future versions must preserve, feature by feature.</p>
-<p id="structure">New teammates and agents can find the current rules and how to verify them in <a href="spec.html#structure"><code>project.yml</code></a> without reading the entire conversation.</p>
+<p>Use the prompt to describe the change you want now. Keep the behavior you want to preserve in the YAML specification. AI acts much like a compiler, turning those two inputs into a working program.</p>
+<img class="compiler-sketch" src="../assets/intro/compiler.webp" width="1764" height="721" alt="AI reads a prompt and a YAML specification to produce different implementations.">
+<p id="prompt">Start with a single sentence describing a feature. With the Kimjang Skill, AI builds the app and records agreed requirements in <code>project.yml</code> at the project root.</p>
+<p id="structure">In a new chat, AI compares the code with that file to see what needs to stay the same. After editing, it checks that behavior in the app.</p>
 </section>
 
 <section id="alternatives">
-<h2>Why build several versions from one specification?</h2>
+<h2>What if both approaches look promising?</h2>
 <div class="review-sketch">
 <div>
-<p>Different implementations can fill in the gaps differently. Kimjang <a href="outputs.html">stores each version separately under <code>outputs/</code></a> so you can compare them.</p>
-<p id="test">Give each version the same inputs and compare the results with your expectations. If both pass, try them side by side to decide which feels better.</p>
+<p>Usually you keep improving one main app. When you’re unsure which approach feels better, ask AI for an alternative. It builds one in <code>outputs/</code> and leaves the main app intact.</p>
+<p id="test">Two versions can meet the same requirements and feel quite different. Try both and decide which details you prefer.</p>
 </div>
 <img src="../assets/intro/review.webp" width="840" height="560" alt="A developer compares two versions and notes which behaviors to keep.">
 </div>
-<p>Keep developing the version you like. Once you decide what to keep, your agent uses the <a href="installation.html#skills">Kimjang Skill</a> to update the specification. The next build starts there.</p>
+<p>Ask AI to bring those details into the main app. It updates both the code and the specification, so you can keep working in the same project.</p>
+<a class="link" href="outputs.html">Main app and alternatives →</a>
 </section>
 <div class="inspiration" role="note" id="inspiration-title">
 <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21 3.5 12.4A5.7 5.7 0 0 1 12 4.8a5.7 5.7 0 0 1 8.5 7.6Z"/></svg>

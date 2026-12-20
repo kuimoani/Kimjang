@@ -171,7 +171,7 @@ function runCheck(el,chosen){
   const speed=liftSpeeds[chosen];
   document.getElementById('decision-request').textContent=chosen<0
     ? 'I’ll compare speeds a bit longer. Keep the scoring rules and leave lift speed open.'
-    : 'Keep the controls from {version}. However fast the cat is falling, make it rise at {speed} units per second immediately after a click or Space press. Keep scoring unchanged.'.replace('{version}',chosen?'B':'A').replace('{speed}',speed);
+    : 'Bring only the flight controls from {version} into the main game. Immediately after a click or Space, the cat should rise at {speed} units per second regardless of how fast it was falling. Keep scoring unchanged.'.replace('{version}',chosen?'B':'A').replace('{speed}',speed);
   el('plot').hidden=chosen<0;
   if(chosen<0){
     el('testResult').textContent='Choose a lift speed to see the test results.';
@@ -191,6 +191,6 @@ function runCheck(el,chosen){
 
 walkthrough('sky',liftSpeeds.map((speed,i)=>({
   hint:i?'Rise at 224 units per second. Try longer intervals between taps.':'Rise at 165 units per second. Tap more often for finer control.',
-  rule:'    rules:\n      - Each click or Space press sets upward speed to '+speed+' units per second.\n    cases:\n      - name: Reverse a descent\n        given: The cat is descending.\n        when: Click once during flight.\n        then: Upward speed immediately becomes '+speed+' units per second.'
+  rule:'    rules:\n      - Each click or Space press sets upward speed to '+speed+' units per second.\n    tests:\n      - name: Reverse a descent\n        input: Click once while the cat is descending.\n        expected: Upward speed immediately becomes '+speed+' units per second.'
 })),1,mount,runCheck);
 }

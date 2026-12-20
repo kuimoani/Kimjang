@@ -26,7 +26,7 @@ def inventory(folder):
     return files
 
 
-def generate(site, refresh=False):
+def generate(site, refresh=False, *, preview=None):
     """Build into an empty scratch directory. Keep translations and source assets separate."""
     if refresh:
         from package_kits import build
@@ -34,7 +34,7 @@ def generate(site, refresh=False):
         build()
         record()
 
-    render(site)
+    render(site, preview=preview)
     (site / ".nojekyll").touch()
     sources = {
         "SPEC.md": ROOT / "SPEC.md",
@@ -51,7 +51,8 @@ def generate(site, refresh=False):
     for agent in agents:
         if agent["kind"] == "Skill":
             name = f"kimjang-{agent['id']}.zip"
-            sources["assets/" + name] = ROOT / "kits" / name
+            if not preview:
+                sources["assets/" + name] = ROOT / "kits" / name
     for name, src in sources.items():
         dest = site / name
         if dest.exists() or not src.resolve().is_relative_to(ROOT) or not dest.resolve().is_relative_to(site):

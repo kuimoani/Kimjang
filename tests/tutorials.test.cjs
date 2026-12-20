@@ -76,8 +76,8 @@ test('Capture changes expectations without changing either notepad', () => {
   const newNote = '금요일 오후 4시 회의';
   for (const [policy, target] of [['auto', newNote], ['manual', oldNote], ['open', null]]) {
     const {yaml} = configure(policy);
-    if (target) assert.ok(yaml.includes('then: ‘' + target + '’'));
-    else assert.ok(!yaml.includes('cases:'));
+    if (target) assert.ok(yaml.includes('expected: ‘' + target + '’'));
+    else assert.ok(!yaml.includes('tests:'));
     const rows = verify(policy);
     assert.deepEqual(rows.map(row => row.slice(1)), [
       [oldNote, oldNote, oldNote], [newNote, newNote, newNote],

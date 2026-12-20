@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Pomodoro Timer · Kimjang</title>
-<meta name="description" content="기존 버전은 그대로 두고 한 버전만 개선하려면 어떻게 해야 할까요?">
+<meta name="description" content="메인에서 집중 시간을 늘려도 짧은 일에 쓰는 타이머는 25분으로 남겨 두고 싶습니다.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -31,7 +31,7 @@
 <body>
 <a href="#article" class="skip">본문으로 건너뛰기</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/pomodoro.html">English</option><option value="ko" lang="ko" data-page="../ko/pomodoro.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pomodoro.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pomodoro.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pomodoro.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pomodoro.html">Español</option><option value="ru" lang="ru" data-page="../ru/pomodoro.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pomodoro.html">Français</option><option value="de" lang="de" data-page="../de/pomodoro.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="주요 메뉴"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html">Install</a><a href="examples.html" aria-current="page">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="언어 선택"><option value="en" lang="en" data-page="../en/pomodoro.html">English</option><option value="ko" lang="ko" data-page="../ko/pomodoro.html" selected>한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/pomodoro.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/pomodoro.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/pomodoro.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/pomodoro.html">Español</option><option value="ru" lang="ru" data-page="../ru/pomodoro.html">Русский</option><option value="fr" lang="fr" data-page="../fr/pomodoro.html">Français</option><option value="de" lang="de" data-page="../de/pomodoro.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -45,7 +45,7 @@
 <a href="concepts.html#context">AI 코딩과 명세의 역할</a>
 <a href="concepts.html#iteration">점진적 개발과 피드백</a>
 <a href="concepts.html#markdown-and-yaml">Markdown과 YAML</a>
-<a href="concepts.html#maturity">명세 성숙도와 구현 검증</a>
+<a href="concepts.html#checks">명세 검사와 구현 검증</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">전체 예제</a>
@@ -57,16 +57,17 @@
 <a href="grove.html">새싹 서바이벌</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">outputs 폴더와 버전 관리</a>
-<a href="guides.html#compare">AI가 만든 두 화면 비교하기</a>
+<a href="outputs.html">메인과 비교용 버전</a>
+<a href="guides.html#compare">두 화면을 비교해 반영하기</a>
 <a href="guides.html#existing">기존 프로젝트에 적용하기</a>
 <a href="guides.html#handoff">새 대화에서 이어서 개발하기</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">project.yml 구조</a>
-<a href="spec.html#maturity">기능별 명세 성숙도</a>
+<a href="spec.html#structure">프로젝트와 명세 파일</a>
+<a href="spec.html#requirements">기능, 규칙, 테스트</a>
 <a href="spec.html#yaml-fields">YAML 필드별 작성 방법</a>
 <a href="spec.html#files">기능별로 파일 나누기</a>
+<a href="spec.html#history">변경 이력 남기기</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -80,7 +81,7 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="essay focus"><div class="intro"><div class="tag">02　기초</div><h1>Pomodoro Timer</h1>
-<p>뽀모도로 타이머를 쓰면 정해 둔 시간 동안 집중해서 일하고 잠깐씩 쉴 수 있습니다. 타이머를 두 가지 디자인으로 만들어 쓰다가 한쪽만 수정했다고 해 보겠습니다. 며칠 뒤 새 대화에서 다른 쪽을 고치려면 AI에게 어디서부터 설명해야 할까요?</p>
+<p>집중해서 일하고 잠깐 쉬는 시간을 번갈아 알려 주는 타이머를 만듭니다. 주로 쓰는 타이머는 50분으로 늘리되, 짧은 일에 쓰던 25분 타이머는 남겨 두고 싶습니다. 어느 파일을 바꿔야 할까요?</p>
 </div>
 <section id="requirements" class="requirements">
 <div class="tag" lang="en">Requirements</div>
@@ -90,29 +91,19 @@
 </section>
 <section id="generate">
 <div class="tag">01　Generate</div>
-<h2>같은 타이머를 두 가지 디자인으로 만들어 봅시다</h2>
-<div class="agent-prompt"><blockquote>브라우저에서 쓸 뽀모도로 타이머를 만들어 줘. 집중 시간은 25분으로 하고, 휴식은 일단 5분으로 해 보자. 남은 시간을 원으로 보여 주는 Orbit이랑 막대로 보여 주는 Bar, 두 버전으로 만들어 줘. 초기화하면 집중 시간을 처음부터 다시 표시해 줘.</blockquote></div>
-<p>루트의 <code>project.yml</code>에는 두 타이머가 함께 지킬 규칙을 적습니다. 집중 시간은 25분이고, 초기화하면 다시 25분을 표시합니다.</p>
-<div class="code"><div>project.yml</div><pre id="initial-root" data-yaml>project: Pomodoro Timer
-desc: Alternate focus sessions and breaks in a browser.
-features:
-  - name: Focus
-    rules:
-      - A new focus session lasts 25 minutes.
-      - Reset restores the full focus duration.
-    examples:
-      - input: Reset
-        expected: "25:00"</pre></div>
+<h2>같은 25분을 두 가지로 표시합니다</h2>
+<div class="agent-prompt"><blockquote>브라우저에서 집중 25분과 휴식 5분을 반복하는 타이머를 만들어 줘. 메인 Orbit에는 남은 시간을 주황색 고리로 표시해 줘. 비교할 수 있게 초록색 막대로 표시한 Bar도 별도 폴더에 만들어 줘.</blockquote></div>
+<p>메인은 Orbit입니다. Bar는 비교하려고 만든 대안이고 <code>outputs/001-bar/</code>에 있습니다. 두 타이머의 시간과 초기화 동작은 같습니다.</p>
 <h3 id="timer-styles">남은 시간을 어떻게 보여 줄까요?</h3>
-<p>아래는 각 Output의 <code>project.yml</code> 전체 내용입니다. 두 파일 모두 공통 규칙과 사용 기술, 시험 중인 5분 휴식 규칙을 담고 있습니다. 화면 모양을 지정하는 <a href="spec.html#styles"><code>styles</code></a>만 다릅니다.</p>
+<p>왼쪽은 메인 명세, 오른쪽은 Bar의 명세입니다. 처음에는 <code>styles</code>만 다릅니다. 아래는 각 파일의 전체 내용입니다.</p>
 <div class="pomo-clock pomo-preview" id="Prototype" data-minutes="25">
 <div class="pomo-pair">
 <div class="pomo-preview-card">
-<strong>Orbit</strong>
+<strong>Orbit · 메인</strong>
 <div class="pomo-dial"><span data-phase>집중</span><span role="timer">25:00</span></div>
 </div>
 <div class="pomo-preview-card pomo-bar">
-<strong>Bar</strong>
+<strong>Bar · 대안</strong>
 <div class="pomo-dial"><span data-phase>집중</span><span role="timer">25:00</span></div>
 </div>
 </div>
@@ -125,15 +116,17 @@ features:
 </div>
 <p>‘10분 뒤 보기’를 누르면 두 타이머 모두 15분이 남습니다. 고리와 막대가 각각 60%만큼 차 있는지 확인해 보세요.</p>
 <div class="pomo-pair pomo-specs">
-<div class="code"><div>outputs/001-orbit/project.yml</div><pre id="initial-orbit">project: Pomodoro Timer
+<div class="code"><div>project.yml</div><pre id="initial-orbit">kimjang: "0.5"
+project: Pomodoro Timer
 desc: Alternate focus sessions and breaks in a browser.
 features:
   - name: Focus
     rules:
       - A new focus session lasts 25 minutes.
       - Reset restores the full focus duration.
-    examples:
-      - input: Reset
+    tests:
+      - name: Reset after starting focus
+        input: Reset
         expected: "25:00"
   - name: Break
     rules:
@@ -141,15 +134,17 @@ features:
 stack: [HTML, CSS, JavaScript]
 styles:
   - Show time left as an orange ring.</pre></div>
-<div class="code"><div>outputs/002-bar/project.yml</div><pre id="initial-bar">project: Pomodoro Timer
+<div class="code"><div>outputs/001-bar/project.yml</div><pre id="initial-bar">kimjang: "0.5"
+project: Pomodoro Timer
 desc: Alternate focus sessions and breaks in a browser.
 features:
   - name: Focus
     rules:
       - A new focus session lasts 25 minutes.
       - Reset restores the full focus duration.
-    examples:
-      - input: Reset
+    tests:
+      - name: Reset after starting focus
+        input: Reset
         expected: "25:00"
   - name: Break
     rules:
@@ -158,64 +153,57 @@ stack: [HTML, CSS, JavaScript]
 styles:
   - Show time left as a green horizontal bar.</pre></div>
 </div>
-<p><code>styles</code>만 적어도 문법 검사는 통과합니다. 하지만 그것만으로는 타이머가 몇 분 동안 작동하고 초기화하면 어떻게 되는지 알 수 없습니다.</p>
+<p>어느 쪽이 읽기 편한지는 시간 계산이 정확하다는 사실만으로 알 수 없습니다. 평소에는 Orbit을 쓰고, Bar는 짧은 작업에 따로 써 보겠습니다.</p>
 </section>
 <section id="evolve">
 <div class="tag">02　Capture · Evolve</div>
-<h2>집중 시간이 짧아서 한쪽만 늘려 봤습니다</h2>
-<div class="agent-prompt"><blockquote>이제 막 집중했는데 벌써 쉴 시간이네. 앞으로 집중 시간은 50분으로 정하자. 지금은 Orbit만 수정해 줘.</blockquote></div>
-<p>루트와 Orbit의 집중 시간을 50분으로 바꿨습니다. 고리와 막대는 각자 쓰는 디자인이므로 <code>styles</code>는 각 Output에 그대로 남습니다. Bar의 명세와 앱은 아직 25분입니다.</p>
-<div class="pomo-pair pomo-specs">
-<div class="code"><div>project.yml</div><pre id="updated-root">project: Pomodoro Timer
+<h2>메인의 집중 시간만 늘립니다</h2>
+<div class="agent-prompt"><blockquote>집중하는 데 시간이 좀 걸리네. 집중 시간을 50분으로 바꿔 줘. 휴식은 5분 그대로 두고, 초기화했을 때도 50분으로 돌아가는지 확인해 줘.</blockquote></div>
+<p>작업할 버전을 지정하지 않았으므로 AI는 메인인 Orbit을 수정합니다. 초기화했을 때의 기대값도 50:00으로 바꿉니다. Bar의 명세와 앱은 모두 25분으로 남습니다.</p>
+<div class="code"><div>project.yml</div><pre id="updated-orbit">kimjang: "0.5"
+project: Pomodoro Timer
 desc: Alternate focus sessions and breaks in a browser.
 features:
   - name: Focus
     rules:
       - A new focus session lasts 50 minutes.
       - Reset restores the full focus duration.
-    examples:
-      - input: Reset
-        expected: "50:00"</pre></div>
-<div class="code"><div>outputs/001-orbit/project.yml</div><pre id="updated-orbit">project: Pomodoro Timer
-desc: Alternate focus sessions and breaks in a browser.
-features:
-  - name: Focus
-    rules:
-      - A new focus session lasts 50 minutes.
-      - Reset restores the full focus duration.
-    examples:
-      - input: Reset
+    tests:
+      - name: Reset after starting focus
+        input: Reset
         expected: "50:00"
   - name: Break
     rules:
       - A break lasts 5 minutes.
 stack: [HTML, CSS, JavaScript]
 styles:
-  - Show time left as an orange ring.</pre></div>
-</div>
+  - Show time left as an orange ring.
+history:
+  - Extended focus sessions to 50 minutes.</pre></div>
 </section>
 <section id="compare">
 <div class="tag">03　Spec Diff</div>
-<h2>새 대화에서 지난 작업을 어떻게 확인할까요?</h2>
-<p>같은 프로젝트에서 새 대화를 열고, 이번에는 파일을 수정하기 전에 두 버전을 점검해 달라고 해 보세요.</p>
-<div class="agent-prompt"><blockquote>Orbit이랑 Bar의 명세를 공통 명세와 비교해 줘. 각각 초기화하면 몇 분이 되는지도 확인해 줘. 아직 수정하지 마.</blockquote></div>
-<p>두 타이머를 초기화한 결과를 명세와 대조했습니다. 표에서 집중 시간과 화면 모양을 함께 확인해 보세요.</p>
+<h2>오랜만에 돌아와 보니 두 타이머의 시간이 다릅니다</h2>
+<p>어느 쪽이 잘못됐을까요? 각 앱을 자기 명세와 대조한 다음, 두 명세가 어떻게 다른지 확인해 봅시다.</p>
+<div class="agent-prompt"><blockquote>메인과 outputs/001-bar의 명세를 비교해 줘. 두 타이머를 각각 초기화해 보고 자기 명세대로 작동하는지도 알려 줘. 파일은 수정하지 마.</blockquote></div>
+<p>두 타이머의 집중 시간과 초기화 결과를 비교한 표입니다.</p>
 <table class="pomo-diff">
-<thead><tr><th>Output</th><th>Output / project.yml</th><th>Root / project.yml</th><th>초기화 결과</th><th>표시 방식</th></tr></thead>
-<tbody><tr><th>Orbit</th><td>50:00</td><td>50:00</td><td>50:00</td><td>주황색 고리</td></tr>
-<tr><th>Bar</th><td>25:00</td><td>50:00</td><td><b>25:00</b></td><td>초록색 막대</td></tr></tbody>
+<thead><tr><th>타이머</th><th>집중 시간 규칙</th><th>초기화 결과</th><th>표시 방식</th></tr></thead>
+<tbody><tr><th>Orbit · 메인</th><td>50:00</td><td>50:00</td><td>주황색 고리</td></tr>
+<tr><th>Bar · 대안</th><td>25:00</td><td><b>25:00</b></td><td>초록색 막대</td></tr></tbody>
 </table>
-<p>Orbit은 명세와 앱 모두 50분입니다. Bar는 둘 다 25분입니다. 공통 명세와 다르다는 사실만으로 Bar에 오류가 있다고 판단할 수는 없습니다.</p>
+<p>둘 다 각자의 명세대로 동작합니다. <b>Spec Diff</b>는 어느 부분이 다른지 알려 줍니다. 어느 쪽을 고쳐야 하는지는 무엇을 만들고 싶은지에 달려 있습니다.</p>
 </section>
 <section id="scope" class="finish">
 <div class="tag">04　/　Evolve · 완성된 버전</div>
-<h2>Bar를 초기화하면 몇 분부터 다시 셀까요?</h2>
-<div class="agent-prompt"><blockquote>Bar에서 초기화를 누르면 시작 버튼을 또 누르지 않아도 바로 다음 집중 시간이 시작되게 해 줘.</blockquote></div>
-<p>AI가 묻습니다. “Bar는 아직 25분이고 현재 명세는 50분입니다. 초기화하면 몇 분부터 시작할까요?” 아래에서 시간을 고른 뒤 두 타이머를 각각 초기화해 보세요.</p>
-<div class="pomo-options"><button data-choice="25" aria-pressed="false">기존 25분 유지</button><button data-choice="50" aria-pressed="false">현재 명세대로 50분 적용</button></div>
+<h2>이번에는 Bar만 고쳐 봅시다</h2>
+<p>Bar에서 매번 초기화한 뒤 다시 시작을 누르는 게 번거롭습니다. 한 번만 눌러도 집중 시간이 시작되도록 바꿔 봅시다. 아래에서 시간을 선택하면 그에 맞는 요청과 실행 결과를 확인할 수 있습니다.</p>
+<div class="pomo-options"><button data-choice="25" aria-pressed="false">Bar는 25분 유지</button><button data-choice="50" aria-pressed="false">Bar도 50분으로</button></div>
+<div class="agent-prompt"><blockquote id="timer-request" data-25="Bar에서만 초기화 버튼을 누르면 바로 25분 집중을 시작하게 해 줘. Orbit은 그대로 둬." data-50="Bar도 집중 시간을 50분으로 늘리고 초기화 버튼을 누르자마자 집중을 시작하게 해 줘. Orbit의 초기화 동작은 그대로 둬.">Bar에서만 초기화 버튼을 누르면 바로 25분 집중을 시작하게 해 줘. Orbit은 그대로 둬.</blockquote></div>
+<p>시간을 고른 뒤 두 타이머에서 초기화를 눌러 보세요. Bar에서만 바로 시간이 줄어들어야 합니다.</p>
 <div class="pomo-pair">
 <div class="pomo-clock" id="Orbit" data-minutes="50">
-<strong>Orbit</strong>
+<strong>Orbit · 메인</strong>
 <div class="pomo-dial"><span data-phase>집중</span><span role="timer">50:00</span></div>
 <div class="pomo-buttons">
 <button data-toggle data-start="시작" data-pause="일시 정지">시작</button>
@@ -224,7 +212,7 @@ styles:
 <button data-skip data-rest="휴식" data-focus="집중">휴식</button>
 </div>
 <div class="pomo-clock pomo-bar" id="Bar" data-minutes="25">
-<strong>Bar</strong>
+<strong>Bar · 대안</strong>
 <div class="pomo-dial"><span data-phase>집중</span><span role="timer">25:00</span></div>
 <div class="pomo-buttons">
 <button data-toggle data-start="시작" data-pause="일시 정지">시작</button>
@@ -235,33 +223,39 @@ styles:
 </div>
 
 
-<p>아래는 현재 두 Output의 전체 명세입니다. 위에서 시간을 고르면 Bar의 집중 시간과 초기화 규칙, 기대 결과만 바뀝니다. 두 타이머의 <code>styles</code>는 그대로입니다.</p>
+<p>아래는 현재 두 파일의 전체 내용입니다. Bar의 초기화 규칙과 기대값, 변경 이력을 살펴보세요. Orbit의 파일은 그대로입니다.</p>
 <div class="pomo-pair pomo-specs">
-<div class="code"><div>outputs/001-orbit/project.yml</div><pre id="orbit-spec">project: Pomodoro Timer
+<div class="code"><div>project.yml</div><pre id="orbit-spec">kimjang: "0.5"
+project: Pomodoro Timer
 desc: Alternate focus sessions and breaks in a browser.
 features:
   - name: Focus
     rules:
       - A new focus session lasts 50 minutes.
       - Reset restores the full focus duration.
-    examples:
-      - input: Reset
+    tests:
+      - name: Reset after starting focus
+        input: Reset
         expected: "50:00"
   - name: Break
     rules:
       - A break lasts 5 minutes.
 stack: [HTML, CSS, JavaScript]
 styles:
-  - Show time left as an orange ring.</pre></div>
-<div class="code"><div>outputs/002-bar/project.yml</div><pre id="bar-spec" aria-live="polite">project: Pomodoro Timer
+  - Show time left as an orange ring.
+history:
+  - Extended focus sessions to 50 minutes.</pre></div>
+<div class="code"><div>outputs/001-bar/project.yml</div><pre id="bar-spec" aria-live="polite">kimjang: "0.5"
+project: Pomodoro Timer
 desc: Alternate focus sessions and breaks in a browser.
 features:
   - name: Focus
     rules:
       - A new focus session lasts 25 minutes.
       - Reset restores the full focus duration.
-    examples:
-      - input: Reset
+    tests:
+      - name: Reset after starting focus
+        input: Reset
         expected: "25:00"
   - name: Break
     rules:
@@ -271,10 +265,10 @@ styles:
   - Show time left as a green horizontal bar.</pre></div>
 </div>
 <dl class="recap">
-<div><dt>처음 요청</dt><dd>브라우저에서 쓸 뽀모도로 타이머를 만들어 줘. 집중 시간은 25분으로 하고, 휴식은 일단 5분으로 해 보자. 남은 시간을 원으로 보여 주는 Orbit이랑 막대로 보여 주는 Bar, 두 버전으로 만들어 줘. 초기화하면 집중 시간을 처음부터 다시 표시해 줘.</dd></div>
-<div><dt>지금은</dt><dd><span id="timer-now" data-25="Bar에서 초기화 버튼을 누르면 바로 25분부터 다시 시작합니다." data-50="Bar에서 초기화 버튼을 누르면 바로 50분부터 다시 시작합니다.">시간을 고르기 전에는 초기화 버튼을 누르면 Orbit은 50분, Bar는 25분에서 멈춥니다.</span> Orbit과 공통 명세는 50분으로 유지됩니다.</dd></div>
+<div><dt>처음 요청</dt><dd>브라우저에서 집중 25분과 휴식 5분을 반복하는 타이머를 만들어 줘. 메인 Orbit에는 남은 시간을 주황색 고리로 표시해 줘. 비교할 수 있게 초록색 막대로 표시한 Bar도 별도 폴더에 만들어 줘.</dd></div>
+<div><dt>지금은</dt><dd><span id="timer-now" data-25="Bar에서 초기화 버튼을 누르면 바로 25분부터 다시 시작합니다." data-50="Bar에서 초기화 버튼을 누르면 바로 50분부터 다시 시작합니다.">시간을 고르기 전에는 초기화 버튼을 누르면 Orbit은 50분, Bar는 25분에서 멈춥니다.</span> 메인 Orbit은 50분으로 돌아간 뒤 시작 버튼을 누를 때까지 기다립니다.</dd></div>
 </dl>
-<p class="takeaway">시간을 바꿔도 화면 디자인은 유지됩니다. 다음에 작업을 이어 갈 때는 바꾸려는 Output을 지정하면 됩니다.</p>
+<p class="takeaway">다음에 “종료음을 넣어 줘”라고만 하면 메인 Orbit에 적용됩니다. 마지막에 Bar를 수정했더라도 작업 대상이 바뀌지는 않습니다.</p>
 </section>
 </article>
 <!-- pager -->

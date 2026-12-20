@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Guides · Kimjang</title>
-<meta name="description" content="Guides pratiques pour comparer des versions, adopter Kimjang et changer d’agent.">
+<meta name="description" content="Comparez deux interfaces de sélection de photos et intégrez le comportement retenu à la version principale. Voyez aussi comment démarrer avec une application existante ou dans une nouvelle conversation.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -29,7 +29,7 @@
 <body>
 <a href="#article" class="skip">Aller au contenu</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choisir la langue"><option value="en" lang="en" data-page="../en/guides.html">English</option><option value="ko" lang="ko" data-page="../ko/guides.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/guides.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/guides.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/guides.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/guides.html">Español</option><option value="ru" lang="ru" data-page="../ru/guides.html">Русский</option><option value="fr" lang="fr" data-page="../fr/guides.html" selected>Français</option><option value="de" lang="de" data-page="../de/guides.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choisir la langue"><option value="en" lang="en" data-page="../en/guides.html">English</option><option value="ko" lang="ko" data-page="../ko/guides.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/guides.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/guides.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/guides.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/guides.html">Español</option><option value="ru" lang="ru" data-page="../ru/guides.html">Русский</option><option value="fr" lang="fr" data-page="../fr/guides.html" selected>Français</option><option value="de" lang="de" data-page="../de/guides.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -43,7 +43,7 @@
 <a href="concepts.html#context">IA et rôle de la spécification</a>
 <a href="concepts.html#iteration">Développement incrémental</a>
 <a href="concepts.html#markdown-and-yaml">Markdown et YAML</a>
-<a href="concepts.html#maturity">Maturité et vérification</a>
+<a href="concepts.html#checks">Vérifier la spécification et la réalisation</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Tous les exemples</a>
@@ -55,16 +55,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Versions dans outputs/</a>
-<a href="#compare">Comparer deux écrans créés par l’IA</a>
+<a href="outputs.html">Version principale et variantes</a>
+<a href="#compare">Comparer deux interfaces et retenir les changements</a>
 <a href="#existing">Sur un projet existant</a>
 <a href="#handoff">Reprendre dans un autre chat</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Structure de project.yml</a>
-<a href="spec.html#maturity">Maturité par fonctionnalité</a>
+<a href="spec.html#structure">Projet et fichiers de spécification</a>
+<a href="spec.html#requirements">Fonctionnalités, règles et tests</a>
 <a href="spec.html#yaml-fields">Champs YAML</a>
 <a href="spec.html#files">Répartir les fonctionnalités par fichier</a>
+<a href="spec.html#history">Consigner les changements</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -78,11 +79,11 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="focus essay">
-<div class="intro" id="compare"><h1>Comparer deux écrans créés par l’IA</h1>
-<p>Dans une application de gestion de photos, vous ajoutez la possibilité de sélectionner plusieurs clichés pour les partager. Faut-il cliquer sur la case dans le coin de chaque photo ? Serait-il plus pratique de pouvoir cliquer n’importe où sur la photo pour la sélectionner ?</p></div>
+<div class="intro" id="compare"><h1>Comparer deux interfaces et retenir les changements</h1>
+<p>Vous souhaitez sélectionner plusieurs photos à partager. Les petites cases sont peu pratiques. Mais si un clic sur la photo la sélectionne, comment ouvrira-t-on l’aperçu ?</p></div>
 <section><h2>Demandez à l’IA de faire varier uniquement le mode de sélection</h2>
-<p>Si vous modifiez aussi la taille des photos, il sera difficile de savoir ce qui a facilité la sélection. Avec le <a href="installation.html#skills">Skill Kimjang</a>, créons deux écrans qui affichent les mêmes photos dans le même ordre.</p>
-<div class="agent-prompt"><blockquote>Crée deux écrans où je peux sélectionner plusieurs photos. Garde la même taille et le même ordre pour les photos. Dans A, je dois cliquer sur la case à cocher. Dans B, je peux cliquer n’importe où sur la photo. Un deuxième clic doit désélectionner la photo.</blockquote></div>
+<p>Comparons d’abord la sélection seule. En changeant aussi la taille ou l’ordre des photos, on saurait difficilement ce qui facilite la tâche.</p>
+<div class="agent-prompt"><blockquote>Garde l’application intacte et crée deux variantes de la sélection de photos. Dans A, seule la case sélectionne une photo. Dans B, un clic n’importe où sur la photo suffit. Un second clic la désélectionne. Conserve la taille et l’ordre des photos.</blockquote></div>
 <p>Comparez ci-dessous les deux écrans que l’IA a créés dans <code>outputs/</code>. Sur chacun, sélectionnez trois photos puis désélectionnez uniquement celle du milieu.</p>
 <div class="picker-pair">
 <fieldset class="photo-picker">
@@ -105,40 +106,40 @@
 </fieldset>
 </div>
 <p>Sur les deux écrans, la première et la troisième photo restent sélectionnées. Dans B, plus besoin de viser la petite case à cocher. En revanche, vous sélectionnez aussi la photo quand vous cliquez dessus pour l’agrandir.</p>
-<h3 id="capture-review">Comment conserver le mode de sélection de B dans les prochaines versions ?</h3>
-<div class="agent-prompt"><blockquote>Désormais, je veux pouvoir sélectionner une photo en cliquant n’importe où dessus. Essaie des vignettes plus grandes uniquement dans B. Je déciderai plus tard combien de photos on peut sélectionner à la fois.</blockquote></div>
+<h3 id="capture-review">Que retenir pour la version principale ?</h3>
+<div class="agent-prompt"><blockquote>Dans la version principale, rends toute la photo cliquable comme dans B. Essaie des photos plus grandes uniquement dans B. Je fixerai la limite de sélection plus tard.</blockquote></div>
 <div class="capture-reply">
 <strong>Capture Review</strong>
-<p><strong>Spécification commune</strong> Un clic n’importe où sur une photo la sélectionne.</p>
-<p><strong>Spécification et application de B</strong> J’ai agrandi les vignettes uniquement dans B.</p>
+<p><strong>Version principale</strong> Le code et la spécification prévoient désormais qu’un clic sur toute la surface de la photo la sélectionne et qu’un second clic la désélectionne.</p>
+<p><strong>Essai limité à B</strong> Les photos ont été agrandies. Leur taille reste identique dans A et dans la version principale.</p>
 <p><strong>En suspens</strong> Le nombre de photos qu’on peut sélectionner à la fois reste à définir.</p>
 </div>
 </section>
 <section id="selective-merge">
-<h2>Selective Merge</h2>
-<p>Depuis que vous avez agrandi les photos dans B, trop peu de photos tiennent à l’écran. Créons un nouvel écran qui associe les petites photos de A au mode de sélection de B.</p>
-<div class="agent-prompt"><blockquote>Combine la grille compacte de A et la sélection de B, où je peux cliquer n’importe où sur une photo pour la sélectionner.</blockquote></div>
+<h2>Selective Merge · Vérifier d’abord la portée du changement</h2>
+<p>Si vous hésitez, vérifiez d’abord la portée de la demande. Même si les photos de B sont plus grandes, vous pouvez reprendre seulement le mode de sélection.</p>
+<div class="agent-prompt"><blockquote>Quels fichiers changeraient si on intégrait seulement la sélection de B à la version principale ? Conserve la taille des photos. Montre-moi le plan sans rien modifier.</blockquote></div>
 <div class="capture-reply">
-<p><strong>Résultat</strong> L’IA conserve A et B et crée C dans <code>outputs/</code>. Elle consigne les deux choix dans le fichier <code>project.yml</code> de C.</p>
-<p><strong>Vérification</strong> Dans C, cliquez deux fois sur le bord d’une petite photo. Le premier clic doit sélectionner cette photo uniquement et le second la désélectionner.</p>
+<p><strong>Changements</strong> Zone de sélection de la version principale et règle de sélection dans <code>project.yml</code>. La taille des photos et l’historique de B restent à part.</p>
+<p><strong>Vérification</strong> Deux clics sur le bord doivent sélectionner puis désélectionner uniquement cette photo. Comparons aussi sa taille avant et après.</p>
 </div>
-<h3>Merge Preview</h3>
-<div class="agent-prompt"><blockquote>Quand je clique sur une photo, elle est sélectionnée. Je voudrais aussi pouvoir afficher un aperçu. Propose-moi une façon de combiner les deux fonctions sans modifier les fichiers.</blockquote></div>
-<p>Par exemple, un clic sur la photo pourrait la sélectionner et un bouton distinct ouvrir l’aperçu. Comme vous avez seulement demandé une proposition, les fichiers restent inchangés.</p>
+<h3>Et si deux actions utilisent le même geste ?</h3>
+<div class="agent-prompt"><blockquote>Je veux garder la sélection au clic et ajouter un aperçu. Propose une solution sans conflit entre les deux actions.</blockquote></div>
+<p>Un clic pourrait sélectionner la photo et une loupe ouvrir l’aperçu. Une simple demande de proposition laisse l’application et la spécification intactes.</p>
 </section>
 <section id="checkpoint"><h2>Capture Checkpoint</h2>
-<p>Si vous dites simplement « Je préfère B », difficile de savoir si vous souhaitez conserver le mode de sélection ou la taille des photos. L’IA vous demande alors de préciser ce qui doit s’appliquer aux prochaines versions.</p>
+<p>« Je préfère B » ne précise pas quels écarts conserver. L’IA relève les différences entre les versions et demande quoi reprendre.</p>
 <div class="capture-reply"><p>« Souhaitez-vous seulement garder la possibilité de sélectionner une photo en cliquant n’importe où dessus ? Voulez-vous aussi conserver les grandes vignettes dans les prochaines versions ? »</p></div>
 <h3 id="task-report">Task Report</h3>
-<p>Après une tâche longue, l’agent résume votre demande et le résultat dans la conversation. Il distingue les décisions inscrites dans la spécification des essais, indique ce qu’il a vérifié et classe les prochaines étapes comme nécessaires, recommandées ou facultatives.</p>
+<p>Pour finir, l’IA résume dans la conversation la demande, les changements effectués et les résultats des vérifications. Voici un exemple pour la sélection de photos.</p>
 <div class="capture-reply">
-<p><strong>Modifications</strong> J’ai inscrit dans la spécification commune qu’un clic n’importe où sur une photo la sélectionne. Seule la version B a des vignettes agrandies.</p>
-<p><strong>Vérification</strong> Dans B, j’ai sélectionné trois photos, puis cliqué à nouveau sur celle du milieu. Seules la première et la troisième sont restées sélectionnées.</p>
+<p><strong>Changement</strong> Toute la photo est cliquable dans la version principale. Seule B affiche des photos plus grandes.</p>
+<p><strong>Vérification</strong> Dans la version principale et B, nous avons sélectionné trois photos puis recliqué sur celle du milieu. Seules la première et la troisième sont restées sélectionnées dans les deux cas.</p>
 <p><strong>Recommandation</strong> Comparez A et B dans un album de photos similaires. Les grandes vignettes facilitent la distinction, mais moins de photos tiennent à l’écran.</p>
 </div>
 <h3 id="decision-review">Decision Review</h3>
 <p>Si une étape dépend de votre réponse, l’agent vous interroge avant de la lancer. Il regroupe les autres questions à la fin, présente les avantages et les inconvénients de chaque option et justifie ses recommandations. Il applique uniquement vos décisions.</p>
-<div class="capture-reply"><p>Vous pouvez répondre à une partie des questions seulement. « Pour la question 1, gardons la sélection par clic n’importe où sur la photo. Pour la question 2, je préfère essayer encore un peu avant de décider de la taille des photos. »</p></div>
+<div class="capture-reply"><p>Vous pouvez répondre en partie. « Rends toute la photo cliquable dans la version principale. J’essaierai encore plusieurs tailles avant de choisir. »</p></div>
 </section>
 <section id="existing"><h2>Sur un projet existant</h2>
 <p>Vous allez refaire l’écran de sélection d’une application photo. Quelles interactions souhaitez-vous conserver ?</p>
@@ -148,24 +149,26 @@
 <p>L’IA dresse la liste des fonctionnalités dans le fichier <code>project.yml</code> à la racine. Vérifions un geste qu’on pourrait oublier lors de la refonte.</p>
 <div class="agent-prompt"><blockquote>Pars d’une sélection vide. Clique sur A, B, C, puis de nouveau sur B. Quelles photos restent sélectionnées ? Compare le résultat aux règles existantes. Ne modifie aucun fichier.</blockquote></div>
 <p>Supposons que seules A et C restent sélectionnées. C’est le comportement actuel. Consignez-le si vous voulez le conserver. Si les trois photos sont désélectionnées, vérifiez d’abord s’il s’agit d’un bug.</p>
-<div class="agent-prompt"><blockquote>Je veux que seul un nouveau clic sur une photo la désélectionne, sans toucher aux autres. Ajoute cet exemple à la spécification. Je déciderai plus tard de la limite de sélection.</blockquote></div>
-<div class="code"><div>project.yml<button data-copy>Copier</button></div><pre id="base">project: Photo Library
+<div class="agent-prompt"><blockquote>Continue à désélectionner seulement la photo sur laquelle je reclique. Consigne ce comportement dans la spécification sous forme de test. Je déciderai de la limite de sélection plus tard.</blockquote></div>
+<div class="code"><div>project.yml<button data-copy>Copier</button></div><pre id="base">kimjang: "0.5"
+project: Photo Library
 features:
   - name: Selection
     rules:
       - Clicking a selected photo deselects only that photo.
-    examples:
-      - input: [A, B, C, B]
+    tests:
+      - name: Toggle the middle photo
+        input: [A, B, C, B]
         expected: [A, C]</pre></div>
 <p>Après la refonte, répétez les clics et vérifiez que seules A et C restent sélectionnées. Nous avons testé trois photos. La limite de sélection reste à définir.</p></section>
 <section id="handoff"><h2>Reprendre dans un autre chat</h2>
-<p>Dans une nouvelle conversation, donnez à l’agent la spécification et <a href="outputs.html">le chemin de la version à modifier</a>. Plusieurs versions peuvent respecter la même spécification. Les fichiers seuls ne permettent pas de savoir laquelle modifier.</p>
-<p>Pour afficher le nombre de sélections, essayez le prompt suivant. Remplacez le chemin du dossier par la version que vous avez choisie.</p>
-<div class="agent-prompt"><blockquote>Lis project.yml et travaille dans outputs/photo-grid/. Affiche le nombre de photos sélectionnées en haut de l’écran. Exécute le scénario de sélection avant et après la modification, puis compare les résultats.</blockquote></div>
-<p>Après désélection de la photo du milieu, la première et la troisième doivent rester sélectionnées et le compteur doit afficher 2. Vérifiez à la fois la sélection et le nouveau compteur.</p></section>
+<p>Hier, vous avez ajusté la taille des photos dans B. Aujourd’hui, vous voulez afficher le nombre de photos sélectionnées dans l’application que vous utilisez. Ouvrez le dossier principal dans une nouvelle conversation et faites la demande suivante.</p>
+<div class="agent-prompt"><blockquote>Affiche en haut le nombre de photos sélectionnées. Garde le mode de sélection actuel. Sélectionne trois photos, clique à nouveau sur celle du milieu uniquement et vérifie le résultat.</blockquote></div>
+<p>Sans cible explicite, l’IA lit la spécification et le code de la version principale. B, la dernière variante modifiée hier, reste intacte.</p>
+<p>Seules la première et la troisième photo restent sélectionnées. Le compteur doit afficher 2. Pour limiter l’essai à B, commencez par « Uniquement dans <code>outputs/002-b/</code> ».</p></section>
 </article>
 <!-- pager -->
-<div class="next"><a href="outputs.html">← Versions dans outputs/</a><a href="spec.html">Specification →</a></div>
+<div class="next"><a href="outputs.html">← Version principale et variantes</a><a href="spec.html">Specification →</a></div>
 <!-- /pager -->
 </div>
 </main>

@@ -3,10 +3,11 @@ rules:
   - Let readers switch kjlint commands between Python and Node.js using tabs.
   - Use Installation for Skill downloads, installation paths and runtime requirements. Use Tools for kjlint and editor integration. Omit implementation details, internal verification procedures and repeated workflow explanations.
   - Recommend GPT 6 Sol (low) or higher for Codex and Sonnet 5.5 (low) or higher for Claude Code in the Skill section.
-  - Keep detailed kjlint usage in a linked reference with actual output for full checks, feature selection, maturity targets and combined flags.
+  - Keep detailed kjlint usage in a linked reference with actual output for full checks, feature selection, Spec Diff and combined flags.
   - Keep Skill downloads limited to what users need to apply Kimjang. Exclude the development workspace, alternate sites and contributor files.
-cases:
+tests:
   - name: Install from the documentation
-    given: A developer wants to use Kimjang in one project or across all projects.
-    when: They choose Codex or Claude Code in Installation.
-    then: Show the user-wide and project-relative skills directories for that agent. One extraction installs the Skill in the chosen scope.
+    input:
+      state: A developer wants to use Kimjang in one project or across all projects.
+      action: They choose Codex or Claude Code in Installation.
+    expected: Show the user-wide and project-relative skills directories for that agent. One extraction installs the Skill in the chosen scope.

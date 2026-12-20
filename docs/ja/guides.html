@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Guides · Kimjang</title>
-<meta name="description" content="実装の比較、Kimjang の導入、エージェントの切り替えに役立つガイドです。">
+<meta name="description" content="写真選択画面の2つの実装を比べ、必要な挙動だけをメインのアプリに取り入れます。既存のアプリや新しい会話で作業を始める方法も紹介します。">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -29,7 +29,7 @@
 <body>
 <a href="#article" class="skip">本文に移動</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/guides.html">English</option><option value="ko" lang="ko" data-page="../ko/guides.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/guides.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/guides.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/guides.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/guides.html">Español</option><option value="ru" lang="ru" data-page="../ru/guides.html">Русский</option><option value="fr" lang="fr" data-page="../fr/guides.html">Français</option><option value="de" lang="de" data-page="../de/guides.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="メインメニュー"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="言語を選択"><option value="en" lang="en" data-page="../en/guides.html">English</option><option value="ko" lang="ko" data-page="../ko/guides.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/guides.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/guides.html" selected>日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/guides.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/guides.html">Español</option><option value="ru" lang="ru" data-page="../ru/guides.html">Русский</option><option value="fr" lang="fr" data-page="../fr/guides.html">Français</option><option value="de" lang="de" data-page="../de/guides.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -43,7 +43,7 @@
 <a href="concepts.html#context">AI コーディングと仕様の役割</a>
 <a href="concepts.html#iteration">段階的な開発とフィードバック</a>
 <a href="concepts.html#markdown-and-yaml">Markdown と YAML</a>
-<a href="concepts.html#maturity">仕様の成熟度と実装の検証</a>
+<a href="concepts.html#checks">仕様のチェックと実装の検証</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">すべての例</a>
@@ -55,16 +55,17 @@
 <a href="grove.html">新芽のサバイバル</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">outputs/ でのバージョン管理</a>
-<a href="#compare">AI が作った2つの画面を比べる</a>
+<a href="outputs.html">メイン版と比較用のバージョン</a>
+<a href="#compare">2つの画面を比べて取り入れる</a>
 <a href="#existing">既存のプロジェクトに導入する</a>
 <a href="#handoff">新しいチャットで作業を続ける</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">project.yml の構成</a>
-<a href="spec.html#maturity">機能ごとの仕様の成熟度</a>
+<a href="spec.html#structure">プロジェクトと仕様ファイル</a>
+<a href="spec.html#requirements">機能、ルール、テスト</a>
 <a href="spec.html#yaml-fields">YAML フィールド一覧</a>
 <a href="spec.html#files">機能ごとにファイルを分ける</a>
+<a href="spec.html#history">変更履歴を残す</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -78,11 +79,11 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="focus essay">
-<div class="intro" id="compare"><h1>AI が作った2つの画面を比べる</h1>
-<p>写真管理アプリで、複数の写真を選んで共有できる機能を開発しています。写真の隅にあるチェックボックスを押して選ぶのがよいでしょうか？ それとも、写真のどこを押しても選べるほうが便利でしょうか？</p></div>
+<div class="intro" id="compare"><h1>2つの画面を比べて取り入れる</h1>
+<p>写真管理アプリで数枚の写真を選んで共有したいとします。小さなチェックボックスでしか選べないのは不便ですが、写真を押して選ぶなら、プレビューをどこに置くか迷います。</p></div>
 <section><h2>選び方だけが違う画面を作ってもらいましょう</h2>
-<p>写真のサイズまで変えると、何が使いやすさにつながったのか分かりにくくなります。<a href="installation.html#skills">Kimjang Skill</a> を使って、同じ写真を同じ順番で表示する画面を2つ作ってみましょう。</p>
-<div class="agent-prompt"><blockquote>写真を複数選べる画面を2通り作って。写真のサイズと並び順は同じにしてね。A はチェックボックスを押したときだけ、B は写真のどこを押しても選べるようにして。どちらも、もう一度押したら選択を解除して。</blockquote></div>
+<p>まず選びやすさを比べましょう。写真の大きさや順番まで変えると、何が使いやすくなったのかわかりづらくなります。</p>
+<div class="agent-prompt"><blockquote>今のアプリを残して、写真選択画面を別に2つ作って。A はチェックボックスでだけ選べるように、B は写真のどこを押しても選べるようにして。もう一度押したら選択を解除してね。写真の大きさと順番はそろえて。</blockquote></div>
 <p>AI が <code>outputs/</code> に作った2つの画面を下で比べてみましょう。どちらの画面でも写真を3枚選んでから、真ん中の1枚だけ選択を解除してみてください。</p>
 <div class="picker-pair">
 <fieldset class="photo-picker">
@@ -105,40 +106,40 @@
 </fieldset>
 </div>
 <p>どちらの画面でも、1枚目と3枚目の写真が選択されたままです。B では小さなチェックボックスを狙う必要はありません。ただし、写真を大きく見ようと思って押したときも選択されます。</p>
-<h3 id="capture-review">今後も B の選び方を使うにはどうすればよいでしょうか？</h3>
-<div class="agent-prompt"><blockquote>これからは写真のどこを押しても選択できるようにして。プレビューを大きくするのは B だけで試そう。一度に何枚まで選べるかは後で決めるよ。</blockquote></div>
+<h3 id="capture-review">メイン版には何を取り入れますか？</h3>
+<div class="agent-prompt"><blockquote>B みたいに写真のどこを押しても選べるようにメイン版を変えて。写真を大きくするのは B だけで試そう。選べる枚数は後で決めるよ。</blockquote></div>
 <div class="capture-reply">
 <strong>Capture Review</strong>
-<p><strong>共通仕様</strong> 写真のどこを押しても選択できます。</p>
-<p><strong>B の仕様とアプリ</strong> B だけプレビュー画像を大きくしました。</p>
+<p><strong>メイン版</strong> 写真全体を選択範囲にし、同じ写真をもう一度押すと選択が解除されるルールをコードと仕様に反映しました。</p>
+<p><strong>B だけで試す</strong> 写真を大きくしました。メイン版と A の写真の大きさは変えていません。</p>
 <p><strong>保留</strong> 一度に何枚まで選べるかはまだ決めていません。</p>
 </div>
 </section>
 <section id="selective-merge">
-<h2>Selective Merge</h2>
-<p>B で写真を大きくしてみると、1画面に表示できる枚数が少なすぎました。A の小さな写真と B の選び方を組み合わせて、新しい画面を作ってみましょう。</p>
-<div class="agent-prompt"><blockquote>A のコンパクトな配置と、写真のどこを押しても選択できる B の操作を組み合わせて。</blockquote></div>
+<h2>Selective Merge · 先に変更範囲だけを確認するには</h2>
+<p>一度に変更するのが不安なら、適用範囲だけ先に確認できます。B で写真を大きくしていても、選び方だけを取り込めます。</p>
+<div class="agent-prompt"><blockquote>B の選び方だけをメイン版に取り入れると、どのファイルが変わる？ 写真の大きさはそのままにして。まだ変更せず、計画だけ見せて。</blockquote></div>
 <div class="capture-reply">
-<p><strong>結果</strong> AI は A と B を残したまま、<code>outputs/</code> に C を作ります。C の <code>project.yml</code> に、選んだ写真のサイズと選択方法を記録します。</p>
-<p><strong>確認</strong> C で小さな写真の端を2回押してみてください。1回目でその写真だけが選択され、2回目で選択が解除されるはずです。</p>
+<p><strong>変更箇所</strong> メイン画面の選択範囲と <code>project.yml</code> の選択ルールです。B の写真の大きさと変更履歴は取り込みません。</p>
+<p><strong>検証方法</strong> 写真の端を2回押すと、その写真だけが選択され、次に解除されるはずです。写真の大きさも変更前と比べます。</p>
 </div>
-<h3>Merge Preview</h3>
-<div class="agent-prompt"><blockquote>今は写真を押すと選択されるけど、プレビュー機能も追加したい。ファイルは変更せずに、両方の機能を使えるようにする方法を提案して。</blockquote></div>
-<p>例えば、写真を押すと選択でき、別のボタンでプレビューを開けるようにする方法があります。今回は提案だけを依頼したので、ファイルは変更されません。</p>
+<h3>2つの動作に同じ操作を使うときは？</h3>
+<div class="agent-prompt"><blockquote>写真を押して選ぶ機能を残しつつ、プレビューも追加したい。2つの操作がぶつからない方法を提案して。</blockquote></div>
+<p>たとえば、写真を押して選び、拡大ボタンでプレビューを開けます。提案だけを頼んだ場合はアプリも仕様も変わりません。</p>
 </section>
 <section id="checkpoint"><h2>Capture Checkpoint</h2>
-<p>「B がいい」とだけ伝えても、写真の選び方とサイズのどちらを残したいのか分かりません。そんなときは、AI がどこまで適用するかを確認します。</p>
+<p>一方、「B のほうがいい」だけでは、どの違いを残すかは決まりません。AI が2つのバージョンの違いを示し、適用範囲を確認します。</p>
 <div class="capture-reply"><p>「写真のどこを押しても選べるようにするだけでよいですか？ 今後も写真を大きく表示しますか？」</p></div>
 <h3 id="task-report">Task Report</h3>
-<p>長い作業が終わると、依頼内容と結果がチャットにまとまります。仕様に反映した内容と今回だけの試行を分け、検証結果と次の作業の優先度（必須・推奨・任意）を示します。</p>
+<p>作業を終えると、AI は依頼内容、実際の変更点、検証結果を会話にまとめます。先ほどの写真選択の例なら、次のようになります。</p>
 <div class="capture-reply">
-<p><strong>変更</strong> 写真のどこを押しても選択できるように共通仕様に記録しました。サムネイルを大きくしたのは B だけです。</p>
-<p><strong>検証</strong> B で写真を3枚選び、真ん中の写真をもう一度押しました。1枚目と3枚目だけが選択されたままでした。</p>
+<p><strong>変更</strong> メイン版では写真のどこを押しても選べます。写真を大きくしたのは B だけです。</p>
+<p><strong>検証</strong> メイン版と B で写真を3枚選び、真ん中をもう一度押しました。どちらも1枚目と3枚目だけが選択状態で残りました。</p>
 <p><strong>おすすめ</strong> 似た写真の多いアルバムで A と B を比べてみてください。サムネイルが大きいと見分けやすくなりますが、一度に表示できる枚数は減ります。</p>
 </div>
 <h3 id="decision-review">Decision Review</h3>
 <p>先に決める必要があることは、その作業の前に確認します。後で決められることは最後にまとめて、各案の長所と短所、推奨理由を示します。回答した内容だけを反映します。</p>
-<div class="capture-reply"><p>「1つ目は、写真のどこを押しても選べるようにしよう。2つ目の質問だけど、写真のサイズはもう少し使ってから決めるよ」こんなふうに、一部の質問にだけ答えてもかまいません。</p></div>
+<div class="capture-reply"><p>「写真のどこを押しても選べる操作はメイン版に入れて。写真の大きさはもう少し試してから決めるよ」と、一部だけ答えてもかまいません。</p></div>
 </section>
 <section id="existing"><h2>既存のプロジェクトに導入する</h2>
 <p>写真管理アプリの選択画面を作り直すとします。新しい画面でも残したい操作はどれでしょうか？</p>
@@ -148,24 +149,26 @@
 <p>AI がルートの <code>project.yml</code> に機能を並べます。画面の変更で見落としやすい操作を一つ確認しましょう。</p>
 <div class="agent-prompt"><blockquote>何も選んでいない状態で写真 A、B、C を押して、もう一度 B を押してみて。どの写真が残る？ 関連する仕様があれば比較して。ファイルは変更しないで。</blockquote></div>
 <p>A と C だけが残ったとします。これが現在の動作です。今後も残したいなら仕様に記録します。3枚とも選択が解除された場合は、不具合でないか先に確認しましょう。</p>
-<div class="agent-prompt"><blockquote>これからも押し直した写真だけ選択を解除して。今の例を仕様に残して。選べる枚数の上限は後で決めるよ。</blockquote></div>
-<div class="code"><div>project.yml<button data-copy>コピー</button></div><pre id="base">project: Photo Library
+<div class="agent-prompt"><blockquote>今後も、もう一度押した写真だけ選択を解除して。さっき確認した動作をテストとして仕様に残してね。選択できる枚数は後で決めるよ。</blockquote></div>
+<div class="code"><div>project.yml<button data-copy>コピー</button></div><pre id="base">kimjang: "0.5"
+project: Photo Library
 features:
   - name: Selection
     rules:
       - Clicking a selected photo deselects only that photo.
-    examples:
-      - input: [A, B, C, B]
+    tests:
+      - name: Toggle the middle photo
+        input: [A, B, C, B]
         expected: [A, C]</pre></div>
 <p>画面を作り直した後も同じ順番で押し、A と C だけが残るか確認できます。テストには3枚を使いましたが、選べる枚数の上限はまだ決めていません。</p></section>
 <section id="handoff"><h2>新しいチャットで作業を続ける</h2>
-<p>新しいチャットでは、仕様と<a href="outputs.html">変更する実装のパス</a>をエージェントに伝えます。同じ仕様を満たす実装が複数ある場合、ファイルだけではどれを変更すべきか分かりません。</p>
-<p>選択肢の数を表示するには、以下のようなプロンプトを使用してください。選択したバージョンに合わせて、フォルダーを適宜変更してください。</p>
-<div class="agent-prompt"><blockquote>project.yml を読んで outputs/photo-grid/ から作業を続けて。選択した写真の枚数を画面の上に表示して。変更の前後で同じ選択シナリオを実行して結果を比べて。</blockquote></div>
-<p>中央の写真を選択肢から外した後、最初の写真と第三の写真は引き続き選択されている状態になります。そして、その数は2になります。既存の動作と新しい数値の両方を確認してください。</p></section>
+<p>昨日は B の写真の大きさを調整しました。今日は普段使うアプリに選択枚数を表示したいとします。新しい会話でメインのプロジェクトフォルダーを開き、次のように依頼しましょう。</p>
+<div class="agent-prompt"><blockquote>選んだ写真の枚数を画面上部に表示して。選び方は今のままにしてね。写真を3枚選んでから真ん中だけもう一度押して、結果を確認して。</blockquote></div>
+<p>対象を指定していないので、AI はメイン版の仕様とコードを読みます。昨日最後に編集した B に変更はありません。</p>
+<p>1枚目と3枚目だけが選択され、表示は2枚になるはずです。B だけで試すなら、依頼の冒頭に「<code>outputs/002-b/</code> だけで」と付けてください。</p></section>
 </article>
 <!-- pager -->
-<div class="next"><a href="outputs.html">← outputs/ でのバージョン管理</a><a href="spec.html">Specification →</a></div>
+<div class="next"><a href="outputs.html">← メイン版と比較用のバージョン</a><a href="spec.html">Specification →</a></div>
 <!-- /pager -->
 </div>
 </main>

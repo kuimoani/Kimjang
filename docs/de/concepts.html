@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">Zum Inhalt</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/concepts.html">English</option><option value="ko" lang="ko" data-page="../ko/concepts.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/concepts.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/concepts.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/concepts.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/concepts.html">Español</option><option value="ru" lang="ru" data-page="../ru/concepts.html">Русский</option><option value="fr" lang="fr" data-page="../fr/concepts.html">Français</option><option value="de" lang="de" data-page="../de/concepts.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Hauptmenü"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Sprache auswählen"><option value="en" lang="en" data-page="../en/concepts.html">English</option><option value="ko" lang="ko" data-page="../ko/concepts.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/concepts.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/concepts.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/concepts.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/concepts.html">Español</option><option value="ru" lang="ru" data-page="../ru/concepts.html">Русский</option><option value="fr" lang="fr" data-page="../fr/concepts.html">Français</option><option value="de" lang="de" data-page="../de/concepts.html" selected>Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="#context">KI und Spezifikation</a>
 <a href="#iteration">Inkrementelle Entwicklung</a>
 <a href="#markdown-and-yaml">Markdown und YAML</a>
-<a href="#maturity">Reifegrad und Prüfung</a>
+<a href="#checks">Spezifikation und Implementierung prüfen</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Alle Beispiele</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Versionen in outputs/</a>
-<a href="guides.html#compare">Zwei von der KI erstellte Ansichten vergleichen</a>
+<a href="outputs.html">Hauptversion und Varianten</a>
+<a href="guides.html#compare">Zwei Ansichten vergleichen und kombinieren</a>
 <a href="guides.html#existing">In bestehenden Projekten</a>
 <a href="guides.html#handoff">Im neuen Chat fortfahren</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Aufbau von project.yml</a>
-<a href="spec.html#maturity">Reifegrad pro Funktion</a>
+<a href="spec.html#structure">Projekt und Spezifikationsdateien</a>
+<a href="spec.html#requirements">Funktionen, Regeln und Tests</a>
 <a href="spec.html#yaml-fields">YAML-Felder</a>
 <a href="spec.html#files">Funktionen auf Dateien verteilen</a>
+<a href="spec.html#history">Änderungen dokumentieren</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -84,8 +85,9 @@
 <p>Selbst bei <a target="_blank" rel="noopener noreferrer" href="https://github.com/github/spec-kit/blob/main/spec-driven.md">spezifikationsgetriebener Entwicklung (SDD)</a> fehlt Orientierung, wenn Dokumente einander widersprechen und der letzte Beschluss nur im Chat steht.</p>
 <p id="source">Kimjang hält das vereinbarte Verhalten je Funktion in <code>project.yml</code> fest. Diese YAML-Spezifikation ist die <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Single_source_of_truth">verbindliche Quelle für Anforderungen (SSOT)</a>.</p>
 <figure><img src="assets/requirements.svg" width="800" height="270" alt="Entscheidungen aus Chats und Planungsunterlagen stehen in project.yml. Für A und B gelten dieselben Tests."></figure>
+<a class="link" href="outputs.html">Hauptversion und Varianten →</a>
 <h3>Code ist austauschbar</h3>
-<p>Mit dokumentiertem Verhalten und Prüfkriterien greifen dieselben Tests auch nach einer Neuentwicklung. <a href="outputs.html">Speichern Sie die Versionen getrennt unter <code>outputs/</code></a>, um mit jeder weiterarbeiten zu können.</p>
+<p>Halten Sie vereinbartes Verhalten und Prüfkriterien fest, lässt sich die Implementierung austauschen. Sie erkennen dann, was zufällig so funktioniert und was auch bei einer Neuentwicklung erhalten bleiben muss.</p>
 </div></section>
 
 <section class="unit" id="iteration" data-toc="Inkrementelle Entwicklung">
@@ -96,15 +98,17 @@
 <blockquote>Beim Entwickeln entdecken wir neue Anforderungen.</blockquote>
 <p>Deshalb setzt Kimjang auf <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Iterative_and_incremental_development">inkrementelle Entwicklung</a>. Bauen Sie die Funktion, testen Sie sie und verbessern Sie sie nach Bedarf. Die erste Version kann bereits genügen.</p>
 <figure><img src="assets/cycle.svg" width="680" height="336" alt="Erstellen Sie Varianten (Generate), probieren Sie sie aus und verbessern Sie Ihren Favoriten (Evolve). Halten Sie fest, welches Verhalten bleiben soll (Capture)."></figure>
-<h3 id="workflow">Gilt die Änderung nur für diese Version oder auch für alle künftigen?</h3>
+<h3 id="workflow">Wann ändern wir die Spezifikation?</h3>
 <table><thead><tr><th scope="col">Aktion</th><th scope="col">Das Eingabefeld im Chat verbessern</th></tr></thead><tbody>
-<tr><td>Generate</td><td>Vergleichen Sie A und B. In A sendet die Eingabetaste die Nachricht, in B fügt sie einen Zeilenumbruch ein.</td></tr>
-<tr><td>Evolve</td><td>Bitte um eine separate Variante B.1 mit größerer Senden-Schaltfläche, damit du sie mit B vergleichen kannst.</td></tr>
-<tr><td>Capture</td><td>Wenn Sie sich nur für den Zeilenumbruch entscheiden, halten Sie nur diese Regel fest. Die größere Schaltfläche bleibt auf B.1 beschränkt.</td></tr>
+<tr><td>Generate</td><td>Im ersten Chatfenster sendet Enter die Nachricht.</td></tr>
+<tr><td>Output</td><td>Eine Variante mit Zeilenumbruch per Enter ermöglicht den Vergleich der Eingabemethoden.</td></tr>
+<tr><td>Selective Merge</td><td>Nur den Zeilenumbruch übernehmen. Die Größe des Sendebuttons bleibt gleich.</td></tr>
+<tr><td>Capture</td><td>Soll Enter eine neue Zeile beginnen, halten wir die Regel und das erwartete Ergebnis in der Hauptspezifikation fest.</td></tr>
+<tr><td>Evolve</td><td>Wir erweitern das Eingabefeld im Hauptfenster auf mehrere Zeilen.</td></tr>
 </tbody></table>
-<p id="decisions">Mit dem <a href="installation.html#skills">Kimjang Skill</a> kann die KI vorläufige Werte in der ersten Version ausprobieren, ohne sie in die Spezifikation zu übernehmen. Nach dem Ausprobieren fragt sie nur nach, wenn noch unklar ist, welches wichtige Verhalten künftig erhalten bleiben soll.</p>
-<blockquote class="talk"><p><strong>Sie</strong>　B.1 gefällt mir besser.</p><p><strong>KI</strong>　Soll ich sowohl den Zeilenumbruch per Eingabetaste als auch die größere Schaltfläche „Senden“ übernehmen?</p><p><strong>Sie</strong>　Mit der Eingabetaste will ich eine neue Zeile beginnen. Schick die Nachricht nur ab, wenn ich auf „Senden“ klicke. Über die Größe der Schaltfläche entscheide ich später.</p></blockquote>
-<p>Wenn Ihr Wunsch eindeutig ist, hält der Agent ihn direkt fest.</p>
+<p id="decisions">„Die zweite gefällt mir besser“ lässt offen, ob der Zeilenumbruch oder der größere Sendebutton gemeint ist. Wenn das für die Umsetzung einen Unterschied macht, fragt die KI nach.</p>
+<blockquote class="talk"><p><b>Nutzer</b> Die zweite ist praktischer.</p><p><b>KI</b> Soll ich den Zeilenumbruch mit Enter und den großen Sendebutton in die Hauptversion übernehmen?</p><p><b>Nutzer</b> Nur den Zeilenumbruch. Sende Nachrichten ausschließlich über den Sendebutton und behalte seine Größe bei.</p></blockquote>
+<p>Die KI ändert nun die Eingabe im Hauptfenster und prüft sie anhand der Spezifikation. Bei einer eindeutigen Anfrage muss sie nicht nachfragen.</p>
 </div></section>
 
 <section class="unit" id="markdown-and-yaml" data-toc="Markdown und YAML">
@@ -113,52 +117,50 @@
 <div class="prose">
 <p>„Die Eingabetaste fügt einen Zeilenumbruch ein“ ist eindeutig. Doch wie finden Agenten und Werkzeuge bei Dutzenden Funktionen die zugehörigen Regeln und Testbedingungen?</p>
 <div class="pair samples">
-<div class="code"><div>Markdown</div><pre>## Compose a message
+<div class="code"><div>Markdown</div><pre>## Nachricht verfassen
 
-Enter starts a new line.
-Only the Send button sends a message.
+Die Eingabetaste fügt einen Zeilenumbruch ein.
+Nur die Schaltfläche „Senden“ sendet die Nachricht.
 
-Type “Hi” and press Enter.
+Geben Sie „Hi“ ein und drücken Sie die Eingabetaste.
 
-- The field has two lines.
-- No messages are sent.</pre></div>
-<div class="code"><div>YAML · project.yml<button data-copy>Kopieren</button></div><pre>features:
-  - name: Compose a message
+- Das Feld enthält zwei Zeilen.
+- Es wurde keine Nachricht gesendet.</pre></div>
+<div class="code"><div>YAML · project.yml<button data-copy>Kopieren</button></div><pre>kimjang: "0.5"
+project: Messenger
+features:
+  - name: Nachricht verfassen
     rules:
-      - Enter starts a new line.
-      - Only the Send button sends a message.
-    examples:
-      - input:
-          text: Hi
-          key: Enter
-        expected:
-          lines: 2
-          sent: 0</pre></div>
+      - Enter beginnt eine neue Zeile.
+      - Nur der Sendebutton sendet die Nachricht.
+    tests:
+      - name: Zeilenumbruch beim Schreiben
+        input: Hi eingeben und Enter drücken.
+        expected: Zwei Zeilen und 0 gesendete Nachrichten.</pre></div>
 </div>
-<p>In Markdown erkennen Menschen Regeln und Beispiele am Kontext. Kimjang nutzt die YAML-Felder <code>rules</code> und <code>examples</code>. KI und Werkzeuge finden sie auch bei geänderter Formulierung und Reihenfolge.</p>
+<p>In Markdown müssen Sie aus dem Text herauslesen, welches Verhalten vereinbart ist. In YAML finden Sie es unter <code>rules</code> und die Prüfbedingungen unter <code>tests</code>. Beim Verschieben einer Funktion bleiben Regeln und Tests zusammen.</p>
 <a class="link" href="spec.html#yaml-fields">Siehe die Referenz zu den YAML-Feldern →</a>
 </div></section>
 
-<section class="unit" id="maturity" data-toc="Reifegrad und Prüfung">
-<div class="locator"><span>04</span> Reifegrad und Prüfung</div>
-<h2>Garantiert eine präzise Spezifikation eine korrekte Umsetzung?</h2>
+<section class="unit" id="checks" data-toc="Spezifikation und Implementierung prüfen">
+<div class="locator"><span>04</span> Spezifikation und Implementierung prüfen</div>
+<h2>Funktioniert die App, wenn die Spezifikation gültig ist?</h2>
 <div class="prose">
-<p>Vielleicht steht bereits fest, wie Zeilenumbrüche funktionieren, während Sie noch über den Zeitpunkt von Benachrichtigungen diskutieren. Der <strong>Reifegrad der Spezifikation</strong> gibt an, wie genau jede Funktion beschrieben ist.</p>
-<p>Der Kimjang Skill enthält <a href="tools.html#lint"><code>kjlint</code></a>. Das Werkzeug prüft die YAML-Struktur und ermittelt anhand von Regeln, Testfällen und Beispielen einen von drei Reifegraden.</p>
-<table><thead><tr><th scope="col">Level</th><th scope="col">Kriterien</th><th scope="col">Nachricht verfassen</th></tr></thead><tbody>
-<tr><td>Level 0</td><td>Noch keine Regeln vorhanden.</td><td>Eine Nachricht ins Chatfeld eingeben.</td></tr>
-<tr><td>Level 1</td><td>Regeln, aber kein vollständiger Fall oder Beispiel.</td><td>Die Eingabetaste beginnt eine neue Zeile. Nur ein Klick auf „Senden“ schickt die Nachricht ab.</td></tr>
-<tr><td>Level 2</td><td>Regeln und mindestens ein vollständiger Fall oder ein Beispiel.</td><td>Tippen Sie „Hi“ und drücken Sie die Enter-Taste. Eine neue Zeile erscheint, aber keine Nachricht wird gesendet.</td></tr>
+<p>Für einen neuen Messenger gleich alle Tastenkürzel festzulegen, fällt schwer. Probieren Sie zuerst das Eingabefeld aus und entscheiden Sie dann, welches Verhalten bleiben soll.</p>
+<p>Nach einer Änderung prüft die KI, ob sich die Spezifikation korrekt lesen lässt und ob sich der Messenger wie vereinbart verhält.</p>
+<table><thead><tr><th scope="col">Prüfgegenstand</th><th scope="col">Methode</th><th scope="col">Aussage</th></tr></thead><tbody>
+<tr><td>Struktur der Spezifikation</td><td>YAML mit kjlint prüfen</td><td>Sind alle Pflichtfelder vorhanden und die Werte richtig zugeordnet?</td></tr>
+<tr><td>Verhalten der App</td><td>Nachricht eingeben und Enter drücken</td><td>Beginnt eine neue Zeile, ohne dass die Nachricht gesendet wird?</td></tr>
 </tbody></table>
-<p><strong>Sie können jederzeit mit der Umsetzung beginnen.</strong> Bei gültiger Struktur besteht auch Level 0 die Standardprüfung. Legen Sie bei Bedarf ein <a href="kjlint.html">Ziel pro Funktion</a> fest.</p>
-<h3 id="verification">Testen Sie das Verhalten jeder Version.</h3>
-<p>Um die Regel für Zeilenumbruch zu überprüfen, geben Sie in beide Chat-Felder „Hi“ ein und drücken Sie die Enter-Taste.</p>
+<p>Die Zahl der Regeln und Tests zeigt den Prüfumfang. Bereits klare Aussagen müssen Sie nicht wiederholen, um diese Zahlen zu erhöhen.</p>
+<h3 id="verification">Erst beim Ausführen zeigt sich, ob die Regeln eingehalten werden</h3>
+<p>Wenn Enter einen Zeilenumbruch einfügen soll, können wir beide Versionen gleich prüfen. Geben Sie „Hi“ ein und drücken Sie einmal Enter. Hier sehen Sie beide Ansichten vor der Umsetzung der neuen Regel.</p>
 <table><thead><tr><th scope="col">Erwartetes Verhalten</th><th scope="col">A · Enter sendet</th><th scope="col">B · Enter fügt Umbruch ein</th></tr></thead><tbody>
 <tr><td>Der Cursor bewegt sich zur zweiten Zeile.</td><td><b class="fail">FAIL</b> · Leeres Feld</td><td><b class="pass">PASS</b> · Zweite Zeile</td></tr>
 <tr><td>Keine Nachricht wurde gesendet.</td><td><b class="fail">FAIL</b> · 1 versandt</td><td><b class="pass">PASS</b> · 0 versandt</td></tr>
 </tbody></table>
-<p>Bei der Umsetzung korrigiert der Agent die Verstöße gegen die Regeln und startet die Tests erneut. Wenn es nur darum geht, die Ergebnisse zu überprüfen, lässt der Agent den Code und die Spezifikationen unangetastet. Die Tests, die er nicht durchführen konnte, werden als „<code>NOT TESTED</code>“ markiert, und er erklärt, warum das so ist.</p>
-<p>In einem neuen Chat kann der Agent dieselbe Spezifikation lesen. Sie müssen nicht erneut erklären, was die Eingabetaste tun soll.</p>
+<p>Prüfen Sie nach der Übernahme in die Hauptversion sowohl den Zeilenumbruch als auch den Versand. Die alte Vergleichsversion bleibt unverändert. Dieselbe Spezifikation kann je nach Implementierung zu unterschiedlichen Testergebnissen führen.</p>
+<p>Was wichtig ist, zeigt sich oft erst im Gebrauch. Halten Sie nur fest, was bleiben soll. Sobald die App Ihren Bedürfnissen entspricht, können Sie die Entwicklung beenden.</p>
 </div></section>
 </article>
 <!-- pager -->

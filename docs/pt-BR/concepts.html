@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">Ir para o conteúdo</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Escolher idioma"><option value="en" lang="en" data-page="../en/concepts.html">English</option><option value="ko" lang="ko" data-page="../ko/concepts.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/concepts.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/concepts.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/concepts.html" selected>Português (Brasil)</option><option value="es" lang="es" data-page="../es/concepts.html">Español</option><option value="ru" lang="ru" data-page="../ru/concepts.html">Русский</option><option value="fr" lang="fr" data-page="../fr/concepts.html">Français</option><option value="de" lang="de" data-page="../de/concepts.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Escolher idioma"><option value="en" lang="en" data-page="../en/concepts.html">English</option><option value="ko" lang="ko" data-page="../ko/concepts.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/concepts.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/concepts.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/concepts.html" selected>Português (Brasil)</option><option value="es" lang="es" data-page="../es/concepts.html">Español</option><option value="ru" lang="ru" data-page="../ru/concepts.html">Русский</option><option value="fr" lang="fr" data-page="../fr/concepts.html">Français</option><option value="de" lang="de" data-page="../de/concepts.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="#context">IA e especificações</a>
 <a href="#iteration">Desenvolvimento incremental</a>
 <a href="#markdown-and-yaml">Markdown e YAML</a>
-<a href="#maturity">Maturidade e verificação</a>
+<a href="#checks">Validação da especificação e verificação da implementação</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Todos os exemplos</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Versões em outputs/</a>
-<a href="guides.html#compare">Comparar duas telas criadas pela IA</a>
+<a href="outputs.html">Versão principal e alternativas</a>
+<a href="guides.html#compare">Compare duas interfaces e aplique as mudanças</a>
 <a href="guides.html#existing">Usar em um projeto existente</a>
 <a href="guides.html#handoff">Continuar em outro chat</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Estrutura do project.yml</a>
-<a href="spec.html#maturity">Maturidade por recurso</a>
+<a href="spec.html#structure">Projeto e arquivos de especificação</a>
+<a href="spec.html#requirements">Recursos, regras e testes</a>
 <a href="spec.html#yaml-fields">Campos YAML</a>
 <a href="spec.html#files">Separar funcionalidades em arquivos</a>
+<a href="spec.html#history">Registrar o histórico de mudanças</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -84,8 +85,9 @@
 <p>Mesmo com <a target="_blank" rel="noopener noreferrer" href="https://github.com/github/spec-kit/blob/main/spec-driven.md">desenvolvimento orientado por especificações (SDD)</a>, é difícil seguir os requisitos quando os documentos divergem e a decisão final fica no chat.</p>
 <p id="source">O Kimjang registra o comportamento acordado por recurso em <code>project.yml</code>. Essa especificação YAML é a <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Single_source_of_truth">fonte única de verdade (SSOT)</a> dos requisitos.</p>
 <figure><img src="assets/requirements.svg" width="800" height="270" alt="As decisões das conversas e dos documentos de planejamento entram em project.yml. As versões A e B passam pelos mesmos testes."></figure>
+<a class="link" href="outputs.html">Versão principal e alternativas →</a>
 <h3>O código é descartável</h3>
-<p>Com o comportamento e os testes definidos, é possível verificar até uma reescrita completa. <a href="outputs.html">Guarde cada versão em <code>outputs/</code></a> para retomar o trabalho a partir de qualquer uma.</p>
+<p>Ao registrar o comportamento combinado e como verificá-lo, você pode substituir a implementação. Assim fica claro o que é apenas um detalhe do código atual e o que precisa ser mantido se ele for reescrito.</p>
 </div></section>
 
 <section class="unit" id="iteration" data-toc="Desenvolvimento incremental">
@@ -96,15 +98,17 @@
 <blockquote>Implementar um recurso nos ajuda a descobrir seus requisitos.</blockquote>
 <p>Por isso o Kimjang adota o <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Iterative_and_incremental_development">desenvolvimento incremental</a>. Crie, experimente e refine o necessário. Se a primeira versão bastar, pode parar por aí.</p>
 <figure><img src="assets/cycle.svg" width="680" height="336" alt="Crie versões com Generate e experimente cada uma. Refine a versão escolhida com Evolve e registre com Capture o comportamento que quiser manter."></figure>
-<h3 id="workflow">A mudança vale só para esta versão ou para todas as próximas?</h3>
+<h3 id="workflow">Quando atualizar a especificação?</h3>
 <table><thead><tr><th scope="col">Ação</th><th scope="col">Refinando a caixa de chat</th></tr></thead><tbody>
-<tr><td>Generate</td><td>Compare A, em que Enter envia a mensagem, com B, em que Enter insere uma quebra de linha.</td></tr>
-<tr><td>Evolve</td><td>Para comparar com B, peça uma versão B.1 separada em que apenas o botão Enviar seja maior.</td></tr>
-<tr><td>Capture</td><td>Se quiser manter apenas a quebra de linha, registre essa regra. O botão maior fica só em B.1.</td></tr>
+<tr><td>Generate</td><td>Primeiro, criamos um chat em que Enter envia a mensagem.</td></tr>
+<tr><td>Output</td><td>Criamos uma alternativa em que Enter inicia outra linha e comparamos as duas formas de digitar.</td></tr>
+<tr><td>Selective Merge</td><td>Aplicamos à versão principal só a quebra de linha e mantemos o tamanho do botão de envio.</td></tr>
+<tr><td>Capture</td><td>Se decidirmos que Enter inicia uma nova linha, registramos a regra e o resultado esperado na especificação principal.</td></tr>
+<tr><td>Evolve</td><td>Ampliamos o campo de texto do chat principal para aceitar várias linhas.</td></tr>
 </tbody></table>
-<p id="decisions">Com a <a href="installation.html#skills">Kimjang Skill</a>, a IA pode usar valores provisórios na primeira versão sem registrá-los na especificação. Depois que você experimenta o resultado, ela só pergunta quais comportamentos importantes manter se ainda houver dúvidas.</p>
-<blockquote class="talk"><p><strong>Você</strong> Gostei mais da B.1.</p><p><strong>IA</strong> Devo manter a quebra de linha com Enter e o botão “Enviar” maior?</p><p><strong>Você</strong> Mantenha a quebra de linha ao pressionar Enter. Só envie a mensagem quando eu clicar em “Enviar”. Vou decidir o tamanho do botão depois.</p></blockquote>
-<p>Se você já tem uma ideia clara do que deseja, o agente irá registrar isso diretamente.</p>
+<p id="decisions">“Prefiro a segunda” não deixa claro se você gostou da quebra de linha ou do botão de envio maior. Se a escolha mudar o comportamento, a IA pergunta o que manter.</p>
+<blockquote class="talk"><p><b>Usuário</b> A segunda é mais prática.</p><p><b>IA</b> Quer levar para a versão principal a quebra de linha com Enter e o botão de envio maior?</p><p><b>Usuário</b> Só a quebra de linha. Envie mensagens apenas pelo botão de envio e mantenha o tamanho atual do botão.</p></blockquote>
+<p>A IA ajusta a entrada de texto do chat principal e verifica se funciona conforme a especificação. Se o pedido já estiver claro, não precisa perguntar de novo.</p>
 </div></section>
 
 <section class="unit" id="markdown-and-yaml" data-toc="Markdown e YAML">
@@ -113,52 +117,50 @@
 <div class="prose">
 <p>“Faça Enter inserir uma quebra de linha” é um pedido claro. Mas, com dezenas de recursos, como os agentes e as ferramentas encontram as regras e os testes de cada um?</p>
 <div class="pair samples">
-<div class="code"><div>Markdown</div><pre>## Compose a message
+<div class="code"><div>Markdown</div><pre>## Escrever uma mensagem
 
-Enter starts a new line.
-Only the Send button sends a message.
+Enter inicia uma nova linha.
+Só o botão Enviar envia a mensagem.
 
-Type “Hi” and press Enter.
+Digite “Oi” e pressione Enter.
 
-- The field has two lines.
-- No messages are sent.</pre></div>
-<div class="code"><div>YAML · project.yml<button data-copy>Copiar</button></div><pre>features:
-  - name: Compose a message
+- O campo tem duas linhas.
+- Foram enviadas 0 mensagens.</pre></div>
+<div class="code"><div>YAML · project.yml<button data-copy>Copiar</button></div><pre>kimjang: "0.5"
+project: Mensageiro
+features:
+  - name: Escrever uma mensagem
     rules:
-      - Enter starts a new line.
-      - Only the Send button sends a message.
-    examples:
-      - input:
-          text: Hi
-          key: Enter
-        expected:
-          lines: 2
-          sent: 0</pre></div>
+      - Enter inicia uma nova linha.
+      - Só o botão Enviar envia a mensagem.
+    tests:
+      - name: Quebra de linha durante a digitação
+        input: Digite “Oi” e pressione Enter.
+        expected: Há duas linhas e 0 mensagens enviadas.</pre></div>
 </div>
-<p>As pessoas usam o contexto do Markdown para distinguir regras de exemplos. No YAML do Kimjang, <code>rules</code> e <code>examples</code> permitem que agentes e ferramentas os encontrem mesmo se a ordem ou o texto mudar.</p>
+<p>Em Markdown, é preciso ler o texto para identificar o comportamento combinado. Em YAML, <code>rules</code> traz o comportamento e <code>tests</code> mostra como verificá-lo. Quando o recurso muda de arquivo, as regras e os testes vão junto.</p>
 <a class="link" href="spec.html#yaml-fields">Consulte os campos YAML →</a>
 </div></section>
 
-<section class="unit" id="maturity" data-toc="Maturidade e verificação">
-<div class="locator"><span>04</span> Maturidade e verificação</div>
-<h2>Uma especificação precisa garante uma implementação correta?</h2>
+<section class="unit" id="checks" data-toc="Validação da especificação e verificação da implementação">
+<div class="locator"><span>04</span> Validação da especificação e verificação da implementação</div>
+<h2>Uma especificação válida garante que o aplicativo funcione?</h2>
 <div class="prose">
-<p>Talvez você já tenha definido como funcionam as quebras de linha e ainda esteja decidindo quando enviar notificações. <strong>A maturidade da especificação</strong> indica o grau de precisão com que cada recurso foi definido.</p>
-<p>O Kimjang Skill inclui o <a href="tools.html#lint"><code>kjlint</code></a>, que verifica a estrutura do YAML e atribui a cada recurso um dos três níveis de maturidade com base em regras, casos e exemplos.</p>
-<table><thead><tr><th scope="col">Level</th><th scope="col">Critérios</th><th scope="col">Componha a mensagem.</th></tr></thead><tbody>
-<tr><td>Level 0</td><td>Ainda não existem regras definidas.</td><td>Escreva uma mensagem em uma caixa de chat.</td></tr>
-<tr><td>Level 1</td><td>Há regras, mas nenhum caso completo ou exemplo.</td><td>Enter insere uma quebra de linha. Só o botão “Enviar” envia a mensagem.</td></tr>
-<tr><td>Level 2</td><td>Regras e pelo menos um caso completo ou exemplo.</td><td>Digite “Hi” e pressione Enter. Uma nova linha aparece, mas nenhuma mensagem é enviada.</td></tr>
+<p>Ao criar um chat, é difícil prever todos os atalhos de teclado. Experimente primeiro o campo de texto e decida o que manter nas próximas versões.</p>
+<p>Depois de editar a especificação, a IA verifica se o arquivo pode ser lido e se o chat funciona como combinamos.</p>
+<table><thead><tr><th scope="col">O que verificar</th><th scope="col">Como verificar</th><th scope="col">O que descobrimos</th></tr></thead><tbody>
+<tr><td>Estrutura da especificação</td><td>Validar o YAML com kjlint</td><td>Se os campos obrigatórios estão presentes e os valores estão no lugar certo</td></tr>
+<tr><td>Comportamento da implementação</td><td>Digitar uma mensagem e pressionar Enter</td><td>Se o texto passa para a próxima linha sem enviar a mensagem</td></tr>
 </tbody></table>
-<p><strong>É possível implementar em qualquer etapa.</strong> Uma especificação válida passa na verificação padrão até no Level 0. Defina uma <a href="kjlint.html">meta por recurso</a> quando precisar.</p>
-<h3 id="verification">Teste o comportamento de cada versão.</h3>
-<p>Para verificar a regra da quebra de linha, digite “Hi” nos dois campos de texto e pressione Enter.</p>
+<p>A quantidade de regras e testes ajuda a dimensionar o que verificar. Não é preciso repetir o que já está claro para aumentar a contagem.</p>
+<h3 id="verification">É preciso executar o aplicativo para conferir se ele segue as regras</h3>
+<p>Se Enter deve iniciar uma nova linha, podemos fazer o mesmo teste nas duas implementações. Digite “Oi” e pressione Enter uma vez. Os resultados abaixo comparam as duas telas antes da aplicação da nova regra.</p>
 <table><thead><tr><th scope="col">Comportamento esperado</th><th scope="col">A · Enter envia</th><th scope="col">B · Enter quebra a linha</th></tr></thead><tbody>
 <tr><td>O cursor se move para a segunda linha.</td><td><b class="fail">FAIL</b> · Campo vazio</td><td><b class="pass">PASS</b> · Segunda linha</td></tr>
 <tr><td>Nenhuma mensagem é enviada.</td><td><b class="fail">FAIL</b> · 1 enviada</td><td><b class="pass">PASS</b> · 0 enviadas</td></tr>
 </tbody></table>
-<p>Durante a implementação, o agente corrige as violações das regras e repete os testes. Se você pedir apenas uma verificação, o código e a especificação ficam intactos. O agente marca como <code>NOT TESTED</code> o que não conseguiu testar e explica o motivo.</p>
-<p>Em um novo chat, o agente pode ler a mesma especificação. Você não precisará explicar novamente o comando “Enter”.</p>
+<p>Ao aplicar a regra à versão principal, verifique a quebra de linha e o envio. Mantenha intacta a versão antiga guardada para comparação. Mesmo com a mesma especificação, duas implementações podem dar resultados diferentes.</p>
+<p>Ao usar o aplicativo, você pode mudar de ideia sobre o que importa. Registre apenas o que quer manter e pare de desenvolver quando estiver satisfeito com o resultado.</p>
 </div></section>
 </article>
 <!-- pager -->

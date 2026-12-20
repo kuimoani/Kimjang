@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">Aller au contenu</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html" aria-current="page">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choisir la langue"><option value="en" lang="en" data-page="../en/installation.html">English</option><option value="ko" lang="ko" data-page="../ko/installation.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/installation.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/installation.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/installation.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/installation.html">Español</option><option value="ru" lang="ru" data-page="../ru/installation.html">Русский</option><option value="fr" lang="fr" data-page="../fr/installation.html" selected>Français</option><option value="de" lang="de" data-page="../de/installation.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Menu principal"><a href="index.html">Home</a><a href="introduction.html">Documentation</a><a href="installation.html" aria-current="page">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Choisir la langue"><option value="en" lang="en" data-page="../en/installation.html">English</option><option value="ko" lang="ko" data-page="../ko/installation.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/installation.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/installation.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/installation.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/installation.html">Español</option><option value="ru" lang="ru" data-page="../ru/installation.html">Русский</option><option value="fr" lang="fr" data-page="../fr/installation.html" selected>Français</option><option value="de" lang="de" data-page="../de/installation.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="concepts.html#context">IA et rôle de la spécification</a>
 <a href="concepts.html#iteration">Développement incrémental</a>
 <a href="concepts.html#markdown-and-yaml">Markdown et YAML</a>
-<a href="concepts.html#maturity">Maturité et vérification</a>
+<a href="concepts.html#checks">Vérifier la spécification et la réalisation</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Tous les exemples</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Versions dans outputs/</a>
-<a href="guides.html#compare">Comparer deux écrans créés par l’IA</a>
+<a href="outputs.html">Version principale et variantes</a>
+<a href="guides.html#compare">Comparer deux interfaces et retenir les changements</a>
 <a href="guides.html#existing">Sur un projet existant</a>
 <a href="guides.html#handoff">Reprendre dans un autre chat</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Structure de project.yml</a>
-<a href="spec.html#maturity">Maturité par fonctionnalité</a>
+<a href="spec.html#structure">Projet et fichiers de spécification</a>
+<a href="spec.html#requirements">Fonctionnalités, règles et tests</a>
 <a href="spec.html#yaml-fields">Champs YAML</a>
 <a href="spec.html#files">Répartir les fonctionnalités par fichier</a>
+<a href="spec.html#history">Consigner les changements</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -76,8 +77,8 @@
 <div id="article" class="doc-body">
 <article class="focus essay">
 <div class="intro"><h1>Installer le Skill Kimjang</h1>
-<p>Le Skill Kimjang regroupe les consignes de rédaction et de vérification des spécifications et fournit un linter. Installez-le une fois pour éviter de répéter ces consignes à chaque conversation. Ensuite, décrivez la fonctionnalité souhaitée comme d’habitude.</p>
-<p><a href="guides.html#capture-review">Kimjang Skill v0.4.0 · Capture Review →</a> · <a href="guides.html#reverse-capture">Reverse Capture →</a></p></div>
+<p>Le Skill Kimjang indique à l’IA comment lire la spécification, réaliser l’application et la vérifier. Il inclut <code>kjlint</code> pour contrôler la spécification.</p>
+<p><a href="guides.html#capture-review">Kimjang Skill v0.5.0 · Capture Review →</a> · <a href="guides.html#reverse-capture">Reverse Capture →</a></p></div>
 <section id="skills">
 <h2>1. Choisissez l’agent et le dossier d’installation</h2>
 <p>Choisissez le dossier personnel (<code>~</code>) pour tous les projets ou la racine du projet (<code>./</code>) pour partager une version avec l’équipe. Décompressez le ZIP de votre agent dans le dossier choisi.</p>
@@ -107,11 +108,12 @@
 <div class="code"><div>Python · Exécutez la commande dans le dossier kimjang/ décompressé<button data-copy>Copier</button></div><pre>python -m pip install -r scripts/requirements.txt</pre></div>
 </section>
 <section><h2>3. Appelez le Skill dans une nouvelle conversation</h2>
-<p>Ouvrez une discussion dans le dossier du projet et envoyez cette demande. Écrivez dans le bloc-notes et vérifiez la présence de <code>project.yml</code> à la racine. <a href="quickstart.html#generate">Suivez le même parcours dans Quickstart</a>.</p>
-<div class="agent-prompt"><blockquote>Crée deux blocs-notes pour le navigateur. Pour Paper, utilise du papier jaune ligné. Pour Night, du texte clair sur fond bleu marine. Les deux doivent enregistrer uniquement quand je clique sur Enregistrer.</blockquote></div>
-<h3 id="project-activation">Project Activation</h3>
-<p>La première fois que vous demandez à Kimjang de développer votre projet, l’agent ajoute une ligne aux consignes du projet, généralement dans <code>AGENTS.md</code> ou <code>CLAUDE.md</code>. Elle lui rappelle d’utiliser Kimjang avec les autres compétences dans les prochaines conversations.</p>
-<p>Une simple revue laisse les fichiers intacts. Pour un usage ponctuel, précisez-le dès la première demande. <a href="guides.html#task-report">Consulter les résultats et les décisions en attente</a></p>
+<p>Ouvrez un nouveau dossier de projet et formulez la demande suivante. Vous partez des mêmes conditions que pour le <a href="quickstart.html#generate">bloc-notes du Quickstart</a>.</p>
+<div class="agent-prompt"><blockquote>Crée un bloc-notes pour navigateur avec du papier jaune ligné. Quand je clique sur Enregistrer, je veux retrouver mon texte à la réouverture. Tout doit tenir dans un seul fichier HTML.</blockquote></div>
+<p>Le dossier contient <code>project.yml</code> et <code>app/index.html</code>. Enregistrez une note puis rouvrez le fichier. Sans demande de variante, il est normal que <code>outputs/</code> soit absent.</p>
+<h3 id="project-activation">Poursuivre de la même façon dans une nouvelle conversation</h3>
+<p>À la première demande de développement avec Kimjang, l’IA ajoute aux instructions du projet (<code>AGENTS.md</code> ou <code>CLAUDE.md</code>) une ligne pour utiliser Kimjang, sauf si elle y figure déjà.</p>
+<p>Les règles de l’équipe et les autres Skills restent intacts. Un simple examen n’ajoute aucune instruction. Pour un usage ponctuel, précisez-le dès la première demande.</p>
 <p>Si le Skill n’apparaît pas, <a href="faq.html#setup">vérifiez le dossier d’installation et celui du chat</a>.</p></section>
 </article>
 <!-- pager -->

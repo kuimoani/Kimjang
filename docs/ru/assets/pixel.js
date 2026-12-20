@@ -200,23 +200,21 @@ function startEditor(){
     showResult('paint-now',pick?side:'',side);
     const each=pick==='cell';
     el('decision-request').textContent=pick
-      ? 'Пусть Undo вернёт исходные цвета. Область отмены — {unit}. Если после Undo закрашу новую ячейку, очисти историю Redo.'.replace('{unit}',each?'только последняя изменённая ячейка':'весь последний штрих')
-      : 'Я ещё попробую обе версии. Пока не добавляй правила и сценарии для истории правок.';
+      ? 'В основном редакторе по одному нажатию Undo восстанавливай исходный цвет {unit}. Если после отмены закрасить другую клетку, Redo не должен возвращать отменённую правку.'.replace('{unit}',each?'только последняя изменённая ячейка':'весь последний штрих')
+      : 'Я ещё попробую оба способа. Пока не добавляй правила и тесты для шага отмены.';
     const expected=[each?1:5,true,true];
     const rule=each?'Undo the last changed cell.':'Undo all cells changed in one pointer stroke.';
     const spec=[
       '    rules:','      - '+rule,
       '      - Redo restores the last edit undone.',
       '      - Discard redo history when a new edit changes the picture.',
-      '    cases:',
+      '    tests:',
       '      - name: Restore previous colors',
-      '        given: Five red cells in a row.',
-      '        when: Paint all five blue in one stroke and undo once.',
-      '        then: '+(each?'Only the last cell is red.':'All five cells are red.'),
+      '        input: Paint five red cells blue in one stroke and undo once.',
+      '        expected: '+(each?'Only the last cell is red.':'All five cells are red.'),
       '      - name: Branch after undo',
-      '        given: An edit was undone.',
-      '        when: Paint a different cell and try to redo.',
-      '        then: The new picture stays unchanged.'
+      '        input: Undo an edit, paint a different cell and try to redo.',
+      '        expected: The new picture stays unchanged.'
     ];
     el('updated').textContent=el('base').textContent.trimEnd()+(pick?'\n'+spec.join('\n'):'');
     document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pick===pick)));

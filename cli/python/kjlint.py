@@ -1,8 +1,9 @@
-"""Read-only validator for Kimjang Specification v0.3 and feature maturity report."""
+"""Read-only validator and structural overview for Kimjang Specification v0.5."""
 import argparse
 from copy import deepcopy
 import json
 import os
+import re
 from pathlib import Path
 import stat
 import sys
@@ -11,14 +12,19 @@ import yaml
 from jsonschema import Draft202012Validator
 
 VERSION = "0.5.0"
-SPEC = "0.3"
-LEVELS = ("feature", "rule", "case")
+SPEC = "0.5"
 HERE = Path(__file__).resolve().parent
 SCHEMA = (HERE if (HERE / "schema").is_dir() else HERE.parents[1]) / "schema" / "kimjang.schema.json"
 
 
 class Loader(yaml.SafeLoader):
     """Keep source positions and reject ambiguous YAML before conversion."""
+
+    def construct_object(self, node, deep=False):
+        value = super().construct_object(node, deep=deep)
+        if isinstance(value, (int, float)) and abs(value) > 2**53 - 1:
+            raise yaml.constructor.ConstructorError(None, None, "Quote numbers outside the safe integer range.", node.start_mark)
+        return value
 
     def compose_node(self, parent, index):
         if self.check_event(yaml.AliasEvent):
@@ -34,6 +40,12 @@ class Loader(yaml.SafeLoader):
                 raise yaml.constructor.ConstructorError(None, None, reason, key_node.start_mark)
             result[key] = self.construct_object(value, deep=deep)
         return result
+
+
+# The Node YAML parser also treats plain scientific notation as numeric.
+Loader.add_implicit_resolver("tag:yaml.org,2002:float",
+                             re.compile(r"^[-+]?(?:\d+(?:\.\d*)?|\.\d+)[eE][-+]?\d+$"),
+                             list("-+0123456789."))
 
 
 def index_nodes(node, path, marks):
@@ -52,7 +64,7 @@ def parse(text):
     try:
         node = loader.get_single_node()
         if node is None:
-            raise yaml.YAMLError("Empty document. Start with a desc field.")
+            raise yaml.YAMLError("Empty document. Add kimjang and project.")
         index_nodes(node, (), marks)
         data = loader.construct_document(node)
         json.dumps(data, allow_nan=False)
@@ -106,19 +118,39 @@ def changes(before, after, path=(), old_path=()):
         yield dict(kind="change", path=pointer(path), before=before, after=after)
 
 
+def expand(body):
+    """Normalize only specification lists. Test payloads belong to the application."""
+    for key in ("features", "rules"):
+        if key in body:
+            body[key] = [expand({"name": item} if isinstance(item, str) else item)
+                         for item in body[key]]
+    return body
+
+
+def counts(body):
+    rules, tests = 0, len(body.get("tests", []))
+    for child in body.get("rules", []):
+        nested, checks = counts(child)
+        rules += 1 + nested
+        tests += checks
+    return rules, tests
+
+
 def advice_for(body):
     seen = {}
     for i, rule in enumerate(body.get("rules", [])):
-        text = rule if isinstance(rule, str) else rule["text"]
-        if text in seen:
-            yield ("rules", i), "DUPLICATE_RULE", f"Same rule text as rules/{seen[text]}. Review both."
+        name = rule["name"]
+        if name in seen:
+            yield ("rules", i), "DUPLICATE_RULE", f"Same rule as rules/{seen[name]}. Review both."
         else:
-            seen[text] = i
-    examples = body.get("examples", [])
-    for i, row in enumerate(examples):
-        for j, other in enumerate(examples[:i]):
+            seen[name] = i
+        for path, code, message in advice_for(rule):
+            yield ("rules", i, *path), code, message
+    tests = body.get("tests", [])
+    for i, row in enumerate(tests):
+        for j, other in enumerate(tests[:i]):
             if equal(row["input"], other["input"]) and not equal(row["expected"], other["expected"]):
-                yield ("examples", i), "CONFLICTING_EXAMPLE", f"Same input as examples/{j} with a different expected result."
+                yield ("tests", i), "CONFLICTING_TEST", f"Same input as tests/{j} with a different expected result."
                 break
 
 
@@ -136,7 +168,7 @@ class Lint:
             # Only --compare may load the previous format. Keep it out of the authoring schema.
             defs = schema["$defs"] = deepcopy(defs)
             feature = defs["feature"]
-            content = {k: feature["properties"][k] for k in ("features", "rules", "cases", "examples")}
+            content = {k: feature["properties"][k] for k in ("features", "rules", "tests")}
             feature["properties"]["file"] = {"type": "string", "pattern": r"^(?!/)(?!.*[:\\])[^\r\n]+\.yml$"}
             feature["if"] = {"required": ["file"]}
             feature["then"] = {"properties": dict.fromkeys(content, False)}
@@ -151,7 +183,7 @@ class Lint:
         self.advice = []
 
     def location(self, file, path):
-        mark = self.marks.get(file, {}).get(path)
+        mark = self.marks.get(file, {}).get(path) or self.marks.get(file, {}).get(path[:-1])
         return dict(file=file.relative_to(self.root).as_posix(), path=pointer(path),
                     line=mark.line + 1 if mark else 1, column=mark.column + 1 if mark else 1)
 
@@ -174,7 +206,18 @@ class Lint:
             self.error("YAML", str(getattr(e, "problem", None) or e), file,
                        mark=getattr(e, "problem_mark", None))
             return None
-        problems = list(validator.iter_errors(data))
+        # Recursive JSON Schema references consume several frames per YAML node.
+        limit = sys.getrecursionlimit()
+        try:
+            if limit < 4096 and any(len(key) > 100 for key in self.marks[file]):
+                sys.setrecursionlimit(4096)
+            problems = list(validator.iter_errors(data))
+        except RecursionError:
+            self.error("SCHEMA", "Nesting is too deep. Split the feature or rule tree.", file)
+            return None
+        finally:
+            if sys.getrecursionlimit() != limit:
+                sys.setrecursionlimit(limit)
         for e in problems:
             path = tuple(e.absolute_path)
             message = e.message
@@ -184,8 +227,11 @@ class Lint:
                 message = "Unknown key " + ", ".join(unknown)
                 if unknown == ["file"]:
                     message = "Move the complete named feature into features/ and remove file."
-            elif e.validator == "minProperties" and validator is self.project and "history" in data:
-                message = "Add project information or requirements alongside history."
+            elif path == ("kimjang",) and e.validator == "const":
+                message = 'Expected kimjang: "0.5". Check the format before changing the version.'
+            elif e.validator == "required" and not path and validator is self.project:
+                message = ('Missing kimjang. Use kimjang: "0.5" for a v0.5 specification.'
+                           if e.message.startswith("'kimjang'") else 'Missing project. Add a nonblank project name.')
             elif path == ("history",) and e.validator in ("type", "minItems"):
                 message = "Use a nonempty list of changes or omit history."
             elif path[:-1] == ("history",) and e.validator in ("type", "pattern"):
@@ -205,7 +251,7 @@ class Lint:
             self.error("SCHEMA", message, file, path)
         if problems:
             return None
-        self.cache[file] = data
+        self.cache[file] = expand(data)
         return data
 
     def sibling(self, name):
@@ -311,15 +357,10 @@ class Lint:
                 if body is None:
                     continue
                 key = ()
-            rules = len(body.get("rules", []))
-            cases = body.get("cases", [])
-            complete = sum(all(k in c for k in ("given", "when", "then")) for c in cases)
-            evidence = complete + len(body.get("examples", []))
-            level = 0 if not rules else (2 if evidence else 1)
+            rules, tests = counts(body)
             self.features.append(dict(
                 name=feature["name"], id=feature.get("id"), hierarchy=list(label),
-                level=level, stage=LEVELS[level], rules=rules, evidence=evidence,
-                incomplete=len(cases) - complete, **self.location(file, p),
+                rules=rules, tests=tests, **self.location(file, p),
                 definition=self.location(src, key)))
             child = self.walk(src, body, key, label, stack + (file,), advise, subdir)
             if "file" in feature:
@@ -327,7 +368,7 @@ class Lint:
             resolved.setdefault("features", []).append(child)
         return resolved
 
-    def run(self, target=None, selector=None, compare=None, advise=False):
+    def run(self, selector=None, compare=None, advise=False):
         doc = self.read(self.entry, self.project)
         if doc is not None:
             def has_links(node):
@@ -346,27 +387,17 @@ class Lint:
             rows = [f for f in rows if selector in (f["id"], f["name"], "/".join(f["hierarchy"]))]
             if len(rows) != 1:
                 self.error("SELECT", "Select one feature by name, parent/child path or id.", self.entry)
-        if not self.errors and target is not None:
-            goal = LEVELS.index(target)
-            if not rows:
-                self.error("TARGET", "Add a named feature to features.", self.entry)
-            for f in rows:
-                if f["level"] >= goal:
-                    continue
-                tips = []
-                if not f["rules"]:
-                    tips.append("Add an agreed behavior to rules.")
-                if goal == 2 and not f["evidence"]:
-                    tips.append("Complete given, when and then or add an input/expected pair to examples.")
-                self.errors.append(dict(code="TARGET", message="/".join(f["hierarchy"]) + " — " + " ".join(tips),
-                                        **f["definition"]))
+        root_rules, root_tests = counts(self.resolved) if selector is None else (0, 0)
+        extra["summary"] = dict(features=len(rows),
+                                rules=root_rules + sum(row["rules"] for row in rows),
+                                tests=root_tests + sum(row["tests"] for row in rows))
         if compare is not None:
             old = Lint(compare, baseline=True)
             previous = old.run()
             for problem in previous["diagnostics"]:
                 self.errors.append(dict(problem, source="baseline", message="Baseline: " + problem["message"]))
             extra["changes"] = list(changes(old.resolved, self.resolved)) if valid and previous["ok"] else None
-        return dict(version=VERSION, spec=SPEC, ok=not self.errors, target=target,
+        return dict(version=VERSION, spec=SPEC, ok=not self.errors,
                     features=rows, diagnostics=self.errors,
                     files=[f.relative_to(self.root).as_posix() for f in self.cache], **extra)
 
@@ -379,11 +410,7 @@ def print_report(report, mode):
         return f"\033[1;{code}m{text}\033[0m" if color else text
 
     for f in report["features"]:
-        level = f["level"]
-        label = paint(f"Level {level} {f['stage']}", (36, 33, 35)[level])
-        padding = " " * (7 - len(f["stage"]))
-        print(f"{label}{padding} {' / '.join(f['hierarchy'])}"
-              f"  rules={f['rules']} examples+cases={f['evidence']} incomplete={f['incomplete']}")
+        print(paint(" / ".join(f["hierarchy"]), 36), f" rules={f['rules']} tests={f['tests']}")
     for d in report.get("advice", []):
         print(f"{d['file']}:{d['line']}:{d['column']} {paint(d['code'], 33)} {d['path']} {d['message']}")
     if report.get("changes") is not None:
@@ -396,22 +423,22 @@ def print_report(report, mode):
     for d in report["diagnostics"]:
         print(f"{d['file']}:{d['line']}:{d['column']} {paint(d['code'], 31)} {d['path']} {d['message']}")
     result = paint("PASS", 32) if report["ok"] else paint("FAIL", 31)
-    print(result, f"({len(report['features'])} features)")
+    counts = [f"{n} {key[:-1] if n == 1 else key}" for key, n in report["summary"].items()]
+    print(result, "(" + ", ".join(counts) + ")")
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Validate Kimjang YAML and report feature maturity.")
+    parser = argparse.ArgumentParser(description="Validate Kimjang YAML and count features, rules and tests.")
     parser.add_argument("file", nargs="?", default="project.yml")
-    parser.add_argument("--target", choices=LEVELS)
     parser.add_argument("--feature", help="Name, parent/child path or id")
     parser.add_argument("--json", action="store_true", help="Print a JSON report")
     parser.add_argument("--compare", metavar="SNAPSHOT", help="Compare the complete snapshot to the current specification")
-    parser.add_argument("--advice", action="store_true", help="Report repeated rules and conflicting examples without failing")
+    parser.add_argument("--advice", action="store_true", help="Report repeated rules and conflicting tests without failing")
     parser.add_argument("--color", choices=("auto", "always", "never"), default="auto",
                         help="Color text reports (default: auto on terminals)")
     parser.add_argument("--version", action="version", version=f"kjlint {VERSION}")
     args = parser.parse_args()
-    report = Lint(args.file).run(args.target, args.feature, args.compare, args.advice)
+    report = Lint(args.file).run(args.feature, args.compare, args.advice)
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 488" role="img" aria-labelledby="title desc" lang="fr">
-<title id="title">Une spécification, plusieurs versions et des retours</title>
-<desc id="desc">L'agent construit plusieurs versions. Testez-les, essayez-les et enregistrez ce que vous devez garder.</desc>
+<title id="title">Découvrir les exigences et affiner la réalisation</title>
+<desc id="desc">Réalisez l’application selon la spécification et créez des variantes au besoin. Essayez et vérifiez le résultat, puis consignez les comportements convenus.</desc>
 <defs>
   <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M1 1 8 5 1 9" fill="none" stroke="#477b61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
   <pattern id="paper" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#639064" opacity=".15"/></pattern>
@@ -75,7 +75,7 @@
 <g class="body">
   <text x="212" y="233">Regroupez les exigences retenues</text><text x="212" y="258">dans une même spécification.</text>
   <text x="590" y="233">L’IA lit la spécification</text><text x="590" y="258">et produit un logiciel fonctionnel.</text>
-  <text x="968" y="233">Essayez plusieurs versions issues</text><text x="968" y="258">du même texte et comparez-les.</text>
+  <text x="968" y="233">En cas de doute,</text><text x="968" y="258">comparez des variantes.</text>
 </g>
 <!-- Verify each implementation and capture only decisions that carry forward. -->
 <g transform="translate(968 340)" class="ink">
@@ -101,6 +101,6 @@
 <g class="body">
   <text x="212" y="441">Consignez le comportement</text><text x="212" y="466">à conserver dans les versions à venir.</text>
   <text x="590" y="441">Affinez les exigences à chaque</text><text x="590" y="466">cycle de création et d’essai.</text>
-  <text x="968" y="441">Lint vérifie la spécification.</text><text x="968" y="466">Les tests vérifient chaque version.</text>
+  <text x="968" y="441">Lint vérifie la structure.</text><text x="968" y="466">Les tests vérifient chaque version.</text>
 </g>
 </svg>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Guides · Kimjang</title>
-<meta name="description" content="Практические руководства по сравнению версий, внедрению Kimjang и смене агента.">
+<meta name="description" content="Сравните два способа выбора фотографий и перенесите в основное приложение только нужное поведение. Узнайте, как начать с готовым приложением и продолжить работу в новом чате.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -29,7 +29,7 @@
 <body>
 <a href="#article" class="skip">Перейти к содержанию</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/guides.html">English</option><option value="ko" lang="ko" data-page="../ko/guides.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/guides.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/guides.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/guides.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/guides.html">Español</option><option value="ru" lang="ru" data-page="../ru/guides.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/guides.html">Français</option><option value="de" lang="de" data-page="../de/guides.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/guides.html">English</option><option value="ko" lang="ko" data-page="../ko/guides.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/guides.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/guides.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/guides.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/guides.html">Español</option><option value="ru" lang="ru" data-page="../ru/guides.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/guides.html">Français</option><option value="de" lang="de" data-page="../de/guides.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -43,7 +43,7 @@
 <a href="concepts.html#context">ИИ и роль спецификации</a>
 <a href="concepts.html#iteration">Разработка и обратная связь</a>
 <a href="concepts.html#markdown-and-yaml">Markdown и YAML</a>
-<a href="concepts.html#maturity">Зрелость и проверка</a>
+<a href="concepts.html#checks">Проверка спецификации и приложения</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Все примеры</a>
@@ -55,16 +55,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Версии в outputs/</a>
-<a href="#compare">Сравнение двух экранов, созданных ИИ</a>
+<a href="outputs.html">Основное приложение и варианты</a>
+<a href="#compare">Сравнение и выбор дизайна</a>
 <a href="#existing">В существующем проекте</a>
 <a href="#handoff">Продолжить в новом чате</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="spec.html#structure">Структура project.yml</a>
-<a href="spec.html#maturity">Зрелость по функциям</a>
+<a href="spec.html#structure">Проект и спецификация</a>
+<a href="spec.html#requirements">Функции, правила и тесты</a>
 <a href="spec.html#yaml-fields">Поля YAML</a>
 <a href="spec.html#files">Разделение по файлам</a>
+<a href="spec.html#history">Ведение истории изменений</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -78,11 +79,11 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="focus essay">
-<div class="intro" id="compare"><h1>Сравнение двух экранов, созданных ИИ</h1>
-<p>Вы добавляете в приложение для управления фотографиями возможность выбрать сразу несколько снимков и поделиться ими. Нужно ли для выбора нажимать на флажок в углу каждого снимка? Или удобнее нажать в любом месте фотографии?</p></div>
+<div class="intro" id="compare"><h1>Сравнение и выбор дизайна</h1>
+<p>В галерее нужно выбрать несколько фотографий, чтобы ими поделиться. Попадать в маленький флажок неудобно. Но если нажатие на снимок будет выбирать его, как потом открыть предпросмотр?</p></div>
 <section><h2>Попросите ИИ изменить только способ выбора фотографий</h2>
-<p>Если заодно изменить размер фотографий, будет трудно понять, что именно упростило выбор. Создадим с помощью <a href="installation.html#skills">Kimjang Skill</a> два экрана с одними и теми же фотографиями в одинаковом порядке.</p>
-<div class="agent-prompt"><blockquote>Сделай два варианта экрана, на котором можно выбрать несколько фотографий. Оставь размер и порядок фотографий одинаковыми. В A для выбора нужно нажать на флажок, а в B можно нажать в любом месте фотографии. Повторное нажатие должно снимать выделение.</blockquote></div>
+<p>Сначала сравним только способы выбора. Если заодно изменить размер или порядок фотографий, будет трудно понять, что именно помогло.</p>
+<div class="agent-prompt"><blockquote>Оставь приложение как есть и сделай ещё два варианта выбора фото. В A выбирай снимок только по флажку, в B — по нажатию в любом месте снимка. Повторное нажатие снимает выбор. Размер и порядок фотографий оставь одинаковыми.</blockquote></div>
 <p>Сравните ниже два экрана, которые ИИ создал в <code>outputs/</code>. На каждом выберите по три фотографии, а затем снимите выделение только со средней.</p>
 <div class="picker-pair">
 <fieldset class="photo-picker">
@@ -105,40 +106,40 @@
 </fieldset>
 </div>
 <p>На обоих экранах остаются выделенными первая и третья фотографии. В B не нужно целиться в маленький флажок. Но фотография выделится и в том случае, если вы нажмёте на неё, чтобы рассмотреть поближе.</p>
-<h3 id="capture-review">Как сохранить способ выбора из B для следующих версий?</h3>
-<div class="agent-prompt"><blockquote>Теперь фотография должна выбираться по клику в любом месте снимка. Попробуй увеличить миниатюры только в версии B. Сколько снимков можно выбрать за раз, решу позже.</blockquote></div>
+<h3 id="capture-review">Что перенести в основное приложение?</h3>
+<div class="agent-prompt"><blockquote>Сделай в основном приложении выбор по нажатию на любую часть фото, как в B. Увеличь снимки только в B для пробы. Лимит выбора решим позже.</blockquote></div>
 <div class="capture-reply">
 <strong>Capture Review</strong>
-<p><strong>Общая спецификация</strong> Фотографию можно выбрать нажатием в любой её точке.</p>
-<p><strong>Спецификация и приложение B</strong> Я увеличил миниатюры только в B.</p>
+<p><strong>Основное приложение</strong> В коде и спецификации теперь предусмотрен выбор по всей площади фото. Повторное нажатие снимает выбор.</p>
+<p><strong>Только в B</strong> Фотографии стали крупнее. В A и в основном приложении размер не изменился.</p>
 <p><strong>Отложено</strong> Пока не решили, сколько фотографий можно выбрать за раз.</p>
 </div>
 </section>
 <section id="selective-merge">
-<h2>Selective Merge</h2>
-<p>После увеличения миниатюр в B на экране помещается слишком мало фотографий. Сделаем новый экран с небольшими фотографиями из A и способом выбора из B.</p>
-<div class="agent-prompt"><blockquote>Объедини компактную сетку A с возможностью выбирать фото нажатием в любой его части, как в B.</blockquote></div>
+<h2>Selective Merge · Как заранее уточнить объём изменений</h2>
+<p>Если сомневаетесь, сначала уточните объём изменений. Даже если в B фотографии увеличены, можно перенести только способ выбора.</p>
+<div class="agent-prompt"><blockquote>Какие файлы изменятся, если перенести в основное приложение только способ выбора из B? Размер фото сохрани. Пока ничего не меняй, покажи план.</blockquote></div>
 <div class="capture-reply">
-<p><strong>Результат</strong> ИИ сохраняет A и B и создаёт версию C в <code>outputs/</code>. Оба решения он записывает в файл <code>project.yml</code> версии C.</p>
-<p><strong>Проверка</strong> В версии C дважды нажмите на край маленькой фотографии. Первое нажатие должно выделить только эту фотографию, а второе — снять выделение.</p>
+<p><strong>Изменения</strong> Область нажатия на основном экране и правило выбора в <code>project.yml</code>. Размер фото и история из B не переносятся.</p>
+<p><strong>Проверка</strong> Дважды нажмите на край фотографии. Только она должна выделиться, а затем потерять выделение. Сравните размеры снимков до и после.</p>
 </div>
-<h3>Merge Preview</h3>
-<div class="agent-prompt"><blockquote>Сейчас нажатие на фотографию выделяет её. Хочу добавить ещё и предпросмотр. Предложи, как совместить эти две функции. Файлы не меняй.</blockquote></div>
-<p>Например, можно по нажатию на фотографию выделять её, а для предпросмотра добавить отдельную кнопку. Вы попросили только предложить решение, поэтому файлы останутся без изменений.</p>
+<h3>А если у двух действий один жест?</h3>
+<div class="agent-prompt"><blockquote>Хочу оставить выбор фото по нажатию и добавить предпросмотр. Предложи, как совместить эти действия.</blockquote></div>
+<p>Например, нажатие на снимок выбирает его, а кнопка увеличения открывает предпросмотр. Если вы просите только предложить решение, приложение и спецификация не меняются.</p>
 </section>
 <section id="checkpoint"><h2>Capture Checkpoint</h2>
-<p>Из фразы «Мне нравится B» непонятно, что именно вы хотите сохранить — способ выбора или размер фотографий. Тогда ИИ уточнит, что должно остаться в следующих версиях.</p>
+<p>По фразе «Мне больше нравится B» неясно, какие отличия сохранить. ИИ перечислит различия и уточнит, что перенести.</p>
 <div class="capture-reply"><p>«Сохранить только возможность выбирать фотографию нажатием в любой её точке? Или оставить в следующих версиях и крупные миниатюры?»</p></div>
 <h3 id="task-report">Task Report</h3>
-<p>После долгой работы агент напомнит в чате, о чём вы просили и что получилось. Он отделит изменения в спецификации от экспериментов, перечислит результаты проверок и отметит обязательные, рекомендуемые и необязательные шаги.</p>
+<p>В конце ИИ кратко описывает в чате запрос, изменения и результаты проверки. Вот пример для выбора фотографий.</p>
 <div class="capture-reply">
-<p><strong>Изменения</strong> В общей спецификации теперь указано, что фотографию можно выбрать нажатием в любой её части. Миниатюры увеличены только в B.</p>
-<p><strong>Проверка</strong> В B выбрали три фотографии и снова нажали на среднюю. Выделенными остались только первая и третья.</p>
+<p><strong>Изменения</strong> В основном приложении снимок выбирается нажатием в любом месте. Фотографии увеличены только в B.</p>
+<p><strong>Проверка</strong> В основном приложении и B выбрали три снимка и снова нажали на средний. В обоих случаях остались выбраны первый и третий.</p>
 <p><strong>Рекомендация</strong> Сравните A и B в альбоме с похожими фотографиями. Крупные миниатюры проще различать, но на экране помещается меньше снимков.</p>
 </div>
 <h3 id="decision-review">Decision Review</h3>
 <p>Если следующий шаг зависит от вашего решения, агент сначала задаст вопрос. Остальные вопросы он соберёт в конце, сравнит плюсы и минусы вариантов и объяснит свои рекомендации. Он применит только принятые вами решения.</p>
-<div class="capture-reply"><p>Можно ответить лишь на часть вопросов. «По пункту 1 давай оставим выбор нажатием в любом месте фотографии. А по пункту 2 я ещё немного поэкспериментирую с размером фотографий и решу позже».</p></div>
+<div class="capture-reply"><p>Можно ответить частично. «В основном приложении выбирай фото по нажатию в любом месте снимка. Размер решим позже».</p></div>
 </section>
 <section id="existing"><h2>В существующем проекте</h2>
 <p>Вы переделываете экран выбора фотографий в существующем приложении. Какие действия должны работать по-прежнему?</p>
@@ -148,24 +149,26 @@
 <p>ИИ перечислит функции в корневом <code>project.yml</code>. Проверим одно действие, которое легко упустить при переделке экрана.</p>
 <div class="agent-prompt"><blockquote>Начни с пустого выбора. Нажми на A, B, C, а потом ещё раз на B. Какие фотографии остались выбранными? Сравни результат с существующими правилами. Файлы не меняй.</blockquote></div>
 <p>Допустим, остались только A и C. Так приложение работает сейчас. Запишите это в спецификацию, если хотите сохранить такое поведение. Если выбор снят со всех трёх фотографий, сначала проверьте, нет ли ошибки.</p>
-<div class="agent-prompt"><blockquote>При повторном нажатии снимай выбор только с этой фотографии. Добавь этот пример в спецификацию. Ограничение на количество фотографий я определю позже.</blockquote></div>
-<div class="code"><div>project.yml<button data-copy>Копировать</button></div><pre id="base">project: Photo Library
+<div class="agent-prompt"><blockquote>При повторном нажатии снимай выбор только с этой фотографии. Запиши только что выполненную проверку в спецификацию как тест. Лимит выбора решим позже.</blockquote></div>
+<div class="code"><div>project.yml<button data-copy>Копировать</button></div><pre id="base">kimjang: "0.5"
+project: Photo Library
 features:
   - name: Selection
     rules:
       - Clicking a selected photo deselects only that photo.
-    examples:
-      - input: [A, B, C, B]
+    tests:
+      - name: Toggle the middle photo
+        input: [A, B, C, B]
         expected: [A, C]</pre></div>
 <p>После переделки повторите действия и проверьте, что выбраны только A и C. Для теста мы взяли три фотографии. Сколько фотографий можно будет выбрать, пока не решено.</p></section>
 <section id="handoff"><h2>Продолжить в новом чате</h2>
-<p>В новом чате передайте агенту спецификацию и <a href="outputs.html">путь к версии, которую хотите изменить</a>. Одной спецификации могут соответствовать несколько версий. По файлам нельзя определить, какую из них нужно править.</p>
-<p>Чтобы показать количество выбранных элементов, попробуйте использовать следующий пример: замените указанную папку на нужную версию.</p>
-<div class="agent-prompt"><blockquote>Прочитай project.yml и работай в outputs/photo-grid/. Покажи вверху число выбранных фотографий. Выполни сценарий выбора до и после изменения и сравни результаты.</blockquote></div>
-<p>После отключения выбора средней фотографии, первую и третью фотографии следует оставить выбранными, а их количество должно составлять 2. Проверьте как существующее поведение, так и новое количество выбранных фотографий.</p></section>
+<p>Вчера вы меняли размер фото в B. Сегодня хотите видеть число выбранных снимков в приложении, которым пользуетесь каждый день. Откройте основную папку проекта в новом чате и отправьте такой запрос.</p>
+<div class="agent-prompt"><blockquote>Покажи вверху число выбранных фотографий. Сохрани способ выбора. Для проверки выбери три снимка и нажми ещё раз на средний.</blockquote></div>
+<p>Вы не указали другой вариант, поэтому ИИ читает основную спецификацию и код. Вчерашний вариант B останется без изменений.</p>
+<p>Должны остаться первая и третья фотографии, а счётчик должен показать 2. Чтобы проверить идею только в B, начните запрос со слов «Работай только в <code>outputs/002-b/</code>».</p></section>
 </article>
 <!-- pager -->
-<div class="next"><a href="outputs.html">← Версии в outputs/</a><a href="spec.html">Specification →</a></div>
+<div class="next"><a href="outputs.html">← Основное приложение и варианты</a><a href="spec.html">Specification →</a></div>
 <!-- /pager -->
 </div>
 </main>

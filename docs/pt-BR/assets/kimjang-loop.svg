@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 488" role="img" aria-labelledby="title desc" lang="pt-BR">
-<title id="title">Uma especificação, várias versões e novas decisões</title>
-<desc id="desc">O agente cria várias versões. Teste-as, tente usá-las e anote o que deve ser mantido. Repita o processo à medida que você aprende.</desc>
+<title id="title">Descobrir requisitos e melhorar a implementação</title>
+<desc id="desc">Crie o aplicativo conforme a especificação e gere alternativas só se precisar. Experimente e verifique o resultado antes de registrar o que foi combinado.</desc>
 <defs>
   <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M1 1 8 5 1 9" fill="none" stroke="#477b61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
   <pattern id="paper" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#639064" opacity=".15"/></pattern>
@@ -75,7 +75,7 @@
 <g class="body">
   <text x="212" y="233">Reúna os requisitos acordados</text><text x="212" y="258">e use a especificação como base.</text>
   <text x="590" y="233">A IA lê a especificação</text><text x="590" y="258">e gera um programa executável.</text>
-  <text x="968" y="233">Experimente e compare versões</text><text x="968" y="258">da mesma especificação.</text>
+  <text x="968" y="233">Se for difícil decidir,</text><text x="968" y="258">crie e compare alternativas.</text>
 </g>
 <!-- Verify each implementation and capture only decisions that carry forward. -->
 <g transform="translate(968 340)" class="ink">
@@ -101,6 +101,6 @@
 <g class="body">
   <text x="212" y="441">Registre o comportamento</text><text x="212" y="466">que deseja manter.</text>
   <text x="590" y="441">Crie, teste e refine</text><text x="590" y="466">os requisitos a cada ciclo.</text>
-  <text x="968" y="441">Lint verifica a especificação.</text><text x="968" y="466">Test verifica cada implementação.</text>
+  <text x="968" y="441">Lint valida a estrutura,</text><text x="968" y="466">Test verifica cada implementação.</text>
 </g>
 </svg>

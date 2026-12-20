@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 488" role="img" aria-labelledby="title desc" lang="ko">
-<title id="title">한 명세에서 여러 구현으로, 다시 명세로</title>
-<desc id="desc">AI가 명세를 읽고 여러 버전을 만듭니다. 각 버전을 검증하고 써 본 뒤 유지할 동작을 명세에 반영합니다. 이 과정이 점진적 개발입니다.</desc>
+<title id="title">요구사항을 발견하고 구현을 다듬는 과정</title>
+<desc id="desc">명세에 따라 앱을 구현하고, 필요한 경우에만 대안을 만듭니다. 직접 사용하고 검증한 뒤 합의한 동작을 명세에 남깁니다.</desc>
 <defs>
   <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M1 1 8 5 1 9" fill="none" stroke="#477b61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
   <pattern id="paper" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#639064" opacity=".15"/></pattern>
@@ -75,7 +75,7 @@
 <g class="body">
   <text x="212" y="233">합의한 요구사항을 한곳에 모으고</text><text x="212" y="258">이 명세를 기준으로 개발합니다.</text>
   <text x="590" y="233">AI가 명세를 읽고 실행할 수 있는</text><text x="590" y="258">프로그램을 만듭니다.</text>
-  <text x="968" y="233">같은 명세로 만든 여러 버전을</text><text x="968" y="258">직접 써 보고 비교합니다.</text>
+  <text x="968" y="233">결정하기 어려운 부분은</text><text x="968" y="258">여러 안을 만들어 비교합니다.</text>
 </g>
 <!-- Verify each implementation and capture only decisions that carry forward. -->
 <g transform="translate(968 340)" class="ink">
@@ -101,6 +101,6 @@
 <g class="body">
   <text x="212" y="441">다음에도 유지하기로 한 동작을</text><text x="212" y="466">명세에 반영합니다.</text>
   <text x="590" y="441">구현과 사용을 반복하면서</text><text x="590" y="466">필요한 동작을 구체화합니다.</text>
-  <text x="968" y="441">Lint로 명세의 구조와 성숙도를,</text><text x="968" y="466">Test로 각 구현의 동작을 확인합니다.</text>
+  <text x="968" y="441">Lint로 명세의 구조를,</text><text x="968" y="466">Test로 각 구현의 동작을 확인합니다.</text>
 </g>
 </svg>

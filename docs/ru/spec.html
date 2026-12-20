@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>Specification · Kimjang</title>
-<meta name="description" content="Структура project.yml, зрелость спецификации каждой функции и распределение функций по файлам в specs/.">
+<meta name="description" content="Начните с двух обязательных полей Kimjang v0.5, добавьте функции, правила и тесты и разнесите их по файлам.">
 <link rel="icon" href="../assets/mark.svg">
 
 <link rel="stylesheet" href="../assets/book.css">
@@ -26,7 +26,7 @@
 <body>
 <a href="#article" class="skip">Перейти к содержанию</a>
 <!-- header -->
-<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.4 · Changelog">v0.4</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/spec.html">English</option><option value="ko" lang="ko" data-page="../ko/spec.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html">Français</option><option value="de" lang="de" data-page="../de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
+<header><div class="frame bar"><div class="wordmark"><a class="brand" href="index.html"><img src="../assets/mark.svg" width="36" height="36" alt="">Kimjang</a><a class="edition" href="https://github.com/kuimoani/Kimjang/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Kimjang v0.5 · Changelog">v0.5</a></div><nav aria-label="Главное меню"><a href="index.html">Home</a><a href="introduction.html" aria-current="page">Documentation</a><a href="installation.html">Install</a><a href="examples.html">Examples</a></nav><label class="locale"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="locale" aria-label="Выбрать язык"><option value="en" lang="en" data-page="../en/spec.html">English</option><option value="ko" lang="ko" data-page="../ko/spec.html">한국어</option><option value="zh-CN" lang="zh-CN" data-page="../zh-CN/spec.html">简体中文</option><option value="ja" lang="ja" data-page="../ja/spec.html">日本語</option><option value="pt-BR" lang="pt-BR" data-page="../pt-BR/spec.html">Português (Brasil)</option><option value="es" lang="es" data-page="../es/spec.html">Español</option><option value="ru" lang="ru" data-page="../ru/spec.html" selected>Русский</option><option value="fr" lang="fr" data-page="../fr/spec.html">Français</option><option value="de" lang="de" data-page="../de/spec.html">Deutsch</option></select></label></div><div id="meter"></div></header>
 <!-- /header -->
 <main id="main" class="frame docs-layout">
 <!-- menu -->
@@ -40,7 +40,7 @@
 <a href="concepts.html#context">ИИ и роль спецификации</a>
 <a href="concepts.html#iteration">Разработка и обратная связь</a>
 <a href="concepts.html#markdown-and-yaml">Markdown и YAML</a>
-<a href="concepts.html#maturity">Зрелость и проверка</a>
+<a href="concepts.html#checks">Проверка спецификации и приложения</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Examples</summary><div>
 <a href="examples.html">Все примеры</a>
@@ -52,16 +52,17 @@
 <a href="grove.html">Sprout Guard</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5-4-2 6-6 2 2-6Z"/></svg>Guides</summary><div>
-<a href="outputs.html">Версии в outputs/</a>
-<a href="guides.html#compare">Сравнение двух экранов, созданных ИИ</a>
+<a href="outputs.html">Основное приложение и варианты</a>
+<a href="guides.html#compare">Сравнение и выбор дизайна</a>
 <a href="guides.html#existing">В существующем проекте</a>
 <a href="guides.html#handoff">Продолжить в новом чате</a>
 </div></details>
 <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4"/></svg>Specification</summary><div>
-<a href="#structure">Структура project.yml</a>
-<a href="#maturity">Зрелость по функциям</a>
+<a href="#structure">Проект и спецификация</a>
+<a href="#requirements">Функции, правила и тесты</a>
 <a href="#yaml-fields">Поля YAML</a>
 <a href="#files">Разделение по файлам</a>
+<a href="#history">Ведение истории изменений</a>
 </div></details>
 <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Tools</summary><div>
 <a href="tools.html#lint">kjlint</a>
@@ -75,80 +76,238 @@
 <!-- /menu -->
 <div id="article" class="doc-body">
 <article class="focus essay">
-<div id="structure" class="intro"><h1>Структура project.yml</h1>
-<p>Люди и агенты совместно разрабатывают требования, изложенные в файле <code>project.yml</code>. Давайте создадим счетчик персонажей для краткой биографии и последуем за одним запросом, пока он не превратится в правила и тестовые ситуации.</p>
-<p>Если нет других указаний, новые спецификации пишутся на языке беседы, а существующие сохраняют исходный язык. Ключи YAML остаются на английском.</p></div>
-<section><h2>Нужно ли указывать все поля заранее?</h2>
-<p>Выполните операцию <a href="installation.html#skills">Kimjang Skill</a> и опишите этот функционал. Если вы еще не решили, как считать количество символов, начните с простого описания цели в поле <code>desc</code>.</p>
-<div class="agent-prompt"><blockquote>Создайте веб-приложение, которое считает количество символов, написанных мной при записи моей биографии.</blockquote></div>
-<div class="code"><div>project.yml<button data-copy>Копировать</button></div><pre>desc: Count characters as I type my bio.</pre></div></section>
-<section id="maturity"><h2>Зрелость варьируется по характеристикам</h2>
-<p><strong>Стабильность спецификации</strong> отражает степень точности описания функциональности. Возможно, вы умеете подсчитывать количество символов, но все еще пытаетесь определить, как предупредить пользователей о возможных ограничениях.</p>
-<p><strong>Уровень</strong> описывает степень зрелости проекта. <a href="concepts.html#maturity">Программа проверки соответствия стандартам kjlint</a> оценивает правила и условия, связанные с каждой функцией проекта. Вы можете начать работу на любом уровне зрелости проекта.</p>
-<h3>Level 0 · Назовите функцию</h3>
-<p>Одного описания проекта недостаточно для оценки функции. Добавьте Count characters в <code>features</code>. Получится Level 0.</p>
-<div class="code"><div>project.yml</div><pre>project: Character counter
-desc: Count characters as I type my bio.
+<div id="structure" class="intro"><h1>Проект и спецификация</h1>
+<p>Опишите, что хотите создать. С помощью Kimjang Skill ИИ создаст <code>project.yml</code> в рабочей папке. Разберёмся, как читать и редактировать этот файл.</p><p>Представьте браузерный счётчик символов. Вот файлы после первой реализации. Если вы уже ведёте проект, переносить исходники не нужно.</p><div class="code"><div>counter/</div><pre>├── project.yml
+└── app/index.html</pre></div>
+<p>Новые спецификации создаются на языке разговора. Имена полей, например <code>project</code> и <code>features</code>, одинаковы во всех языках.</p></div>
+<section><h2>Для начала достаточно двух строк</h2>
+<p>Даже если способ подсчёта символов пока не ясен, расскажите ИИ, что хотите сделать.</p>
+<a class="link" href="installation.html#skills">Kimjang Skill · Installation →</a>
+<div class="agent-prompt"><blockquote>Сделай веб-приложение, которое считает символы, пока я пишу текст о себе.</blockquote></div>
+<div class="code"><div>project.yml<button data-copy>Копировать</button></div><pre>kimjang: "0.5"
+project: Счётчик символов</pre></div><p>Эти две строки — минимальная спецификация. <code>kimjang</code> задаёт версию формата файла независимо от выпуска приложения и версии исправлений Skill. Кавычки нужны, чтобы YAML прочитал значение как строку.</p><p>Если вы не назвали проект, ИИ подберёт рабочее название для <code>project</code> по запросу. Его можно изменить позже. Порядок двух полей свободный.</p><p>Для основного приложения и каждого <a href="outputs.html">варианта</a> укажите оба поля в <code>project.yml</code>. У вариантов одного проекта сохраняйте название, отличия можно указать в <code>desc</code>.</p></section>
+<section id="requirements"><h2>Добавим правила и тесты к функции</h2>
+<p>Для начала перечислите в <code>features</code> названия функций. Когда появится важная деталь, разверните нужный пункт и опишите под ним поведение.</p>
+<h3>Начнём с названий функций</h3><div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Счётчик символов
 features:
-  - name: Count characters</pre></div>
-<p>Первая версия насчитала 2 символа в строке «A B». Сайт учитывает и пробел, поэтому показывает 3.</p>
-<h3>Level 1 · Добавьте правило</h3>
-<p>“Каждый пробел считается одним символом”. Запрос понятен, поэтому агент добавляет правило к функции и исправляет соответствующую реализацию.</p>
-<div class="code"><div>Подсчитайте количество символов в списке функций.</div><pre>  - name: Count characters
-    rules:
-      - Count each space as one character.</pre></div>
-<h3>Level 2 · Добавьте сценарий или пример</h3>
-<p>Чтобы заметить повторную ошибку, попросите ИИ проверять, что «A B» даёт 3. Он добавит сценарий в <code>cases</code> с тем же отступом, что и <code>rules</code>.</p>
-<div class="code"><div>Включите счетчик символов.</div><pre>    cases:
-      - name: Space between two letters
-        given: The field is empty.
-        when: Type “A B”.
-        then: The count is 3.</pre></div>
-<p>Правила и хотя бы один полный сценарий или пример дают Level 2. Как считать переносы строк и эмодзи, ещё не решено.</p>
-<p>ИИ проверяет структуру с помощью <code>kjlint</code>, а затем вводит «A B» в приложении и проверяет результат 3.</p>
-</section>
-<section><h2>Управлять несколькими функциями в одном файле</h2>
-<p>Подсчёт — Level 2, сброс с одним правилом — Level 1, предупреждение только с именем — Level 0. Не добавляйте <code>level</code> в файл.</p>
-<div class="code"><div>Полный файл project.yml <button data-copy>Копировать</button></div><pre id="full">project: Character counter
-desc: Count characters as I type my bio.
+  - Подсчёт символов
+  - Очистка поля
+  - Предупреждение о лимите</pre></div>
+<p>Вы вводите «A B», а счётчик показывает 2. Сайт, на котором вы разместите текст, учитывает пробелы, поэтому остаток получается неверным.</p>
+<h3>Запишите в rules, что нужно сохранить</h3><p>«Считай каждый пробел за один символ». ИИ заменит <code>Подсчёт символов</code> на <code>name: Подсчёт символов</code> и добавит правило ниже. Остальные функции останутся прежними.</p>
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Счётчик символов
 features:
-  - name: Count characters
+  - name: Подсчёт символов
     rules:
-      - Count each space as one character.
-    cases:
-      - name: Space between two letters
-        given: The field is empty.
-        when: Type “A B”.
-        then: The count is 3.
-  - name: Reset input
+      - Каждый пробел считается одним символом.
+  - Очистка поля
+  - Предупреждение о лимите</pre></div>
+<h3>Добавьте в tests проверку на повторение ошибки</h3><p>Даже после смены алгоритма «A B» должно давать 3 символа. Перенесите правило в <code>name</code> и запишите под ним проблемный ввод и верный результат. Так видно, что именно проверяет тест.</p>
+<div class="code"><div>project.yml<button data-copy>Копировать</button></div><pre id="full">kimjang: "0.5"
+project: Счётчик символов
+features:
+  - name: Подсчёт символов
     rules:
-      - Reset clears the field and sets the count to zero.
-  - name: Character limit warning</pre></div>
-<p>Используйте <code>cases</code> для описания того, что делают пользователи. Для ввода и возвращения значений функции, <code>examples</code> Это может быть проще. Вам нужно записывать каждое условие только один раз.</p>
-<div class="code"><div>При этом сохраняется то же самое поведение, что и в примере ввода/вывода данных.</div><pre>    examples:
-      - input: "A B"
-        expected: 3</pre></div>
-<p>Сценарий с именем допустим. Для полноты нужны <code>given</code>, <code>when</code> и <code>then</code>. Без собственных правил функция остаётся на Level 0, даже при наличии сценариев или общих правил.</p>
-</section>
+      - name: Каждый пробел считается одним символом.
+        tests:
+          - name: Пробел между буквами
+            desc: Считаем так же, как сайт для публикации текста.
+            input: "A B"
+            expected: 3
+  - Очистка поля
+  - Предупреждение о лимите</pre></div>
+<p>Для функций и правил строка равнозначна объекту с одним полем <code>name</code>. Пояснения пишите в <code>desc</code>, частные условия — во вложенных <code>rules</code>. Тесты добавляйте по необходимости.</p></section>
+<section id="test-scope"><h2>Куда добавить тест — к правилу или к функции?</h2><p>Подсчёт символов в «A B» проверяет только правило пробела. После очистки нужно проверить поле, счётчик и возможность сразу продолжить ввод. Такой тест относится ко всей функции.</p>
+<div class="code"><div>project.yml · Очистка поля</div><pre>kimjang: "0.5"
+project: Счётчик символов
+features:
+  - name: Очистка поля
+    rules:
+      - name: Кнопка сброса возвращает исходное состояние.
+        rules:
+          - Очистить поле.
+          - Показать 0 символов.
+      - После сброса оставить курсор в поле.
+    tests:
+      - name: Удаление всего текста
+        input: Введите «A B» и нажмите кнопку сброса.
+        expected: Поле пустое, счётчик показывает 0, курсор в поле.</pre></div><p>В <code>input</code> можно описать ситуацию и действия словами. Несколько значений объедините в массив или объект. В <code>expected</code> запишите результат, который можно увидеть или сравнить.</p></section>
+<section><h2>Проверьте обе стороны границы</h2><p>Допустимая длина текста — до 100 символов. Проверив только отказ при 101 символе, можно пропустить ошибку, при которой отклоняются уже 100.</p>
+<table class="reference-grid boundary-example">
+<thead><tr><th>Длина текста</th><th>Ожидаемый результат</th><th>Отказ начиная со 100</th></tr></thead>
+<tbody><tr><td>101 символ</td><td>Отклонить</td><td class="pass">PASS · Отклонено</td></tr>
+<tr><td>100 символов</td><td>Принять</td><td class="fail">FAIL · Отклонено</td></tr></tbody>
+</table>
+<p>ИИ проверяет в приложении последнее допустимое значение и первое недопустимое. Исправить нужно реализацию, отклонившую 100 символов. Правило ясно, поэтому ИИ меняет код и повторяет проверку.</p></section>
 <section id="yaml-fields"><h2>Поля YAML</h2>
-<p>При рассмотрении изменений обратите внимание на то, как будет выполняться функционал в разделе <code>rules</code>. Будет ли проверка, предусмотренная в разделе <code>cases</code> или <code>examples</code>, неэффективной, если этот элемент исчезнет?</p>
-<p>Используйте следующие ключевые слова и описания: Сохраните файл в формате UTF-8. Исключируйте пустые списки и цитирование строк, которые могут интерпретироваться как числа или даты.</p>
-<dl class="lines">
-<dt>project</dt><dd>Название проекта. Необходимо включить хотя бы один поле верхнего уровня из разделов <code>project</code>, <code>desc</code>, <code>rules</code> и <code>features</code>.</dd>
-<dt>desc</dt><dd>Цель или контекст проекта, функции, правил или случаев. Будут приветствоваться формулы и псевдокоды. Код, указанный в спецификации, не будет выполняться автоматически.</dd>
-<dt>features</dt><dd>Список функций. Разделите мелкие функции внутри раздела <code>features</code>.</dd>
-<dt>name · id</dt><dd>Для описания функциональных возможностей и случаев необходимо использовать атрибут <code>name</code>. Используйте атрибут <code>id</code> только в случаях, когда необходимо отслеживать определенную функциональность при ее переименовании или перемещении.</dd>
-<dt>stack</dt><dd>Перечислите технологии, которые хотите использовать. Общие для проекта укажите один раз в корне, а нужные только для конкретной функции добавьте в её описание.</dd>
-<dt>styles</dt><dd>Необязательный список требований к оформлению проекта или функции. На зрелость не влияет. <a href="#styles">Visual Verification →</a></dd>
-<dt>rules</dt><dd>Установленные правила или ограничения представляются в виде строк. Для объяснения правил используйте разделение <code>text</code> и <code>desc</code>. Общие правила следует указывать только один раз на уровне проекта.</dd>
-<dt>cases</dt><dd>Опишите начальные условия, действие, которое будет выполнено, и наблюдаемый результат. Формат описания основан на сценариях типа <a target="_blank" rel="noopener noreferrer" href="https://cucumber.io/docs/gherkin/reference/">Gherkin</a>.</dd>
-<dt>examples</dt><dd>Соедините входное значение (<code>input</code>) с ожидаемым результатом (<code>expected</code>). Фактические результаты должны быть указаны в отчете о тестировании для данной версии проекта.</dd>
-</dl>
+<p>Для каждого поля указаны тип, обязательность и пример. Поля с отступом входят в объект из массива выше. Уровней вложенности <code>features</code> и <code>rules</code> может быть сколько угодно.</p>
+<ul class="field-tree">
+  <li>
+    <div><code>kimjang</code> <span class="required">Обязательно</span> · Строка <small>Пример <code>"0.5"</code></small></div>
+    Версия Kimjang Specification для файла. Указывается строкой.
+  </li>
+  <li>
+    <div><code>project</code> <span class="required">Обязательно</span> · Строка <small>Пример <code>Счётчик символов</code></small></div>
+    Название проекта. Пока оно не выбрано, используйте понятное рабочее название.
+  </li>
+  <li>
+    <div><code>desc</code> <span>Необязательно</span> · Строка <small>Пример <code>Проверяем длину текста о себе во время ввода.</code></small></div>
+    Одним предложением укажите, кто пользуется проектом и зачем.
+  </li>
+  <li>
+    <div><code>stack</code> <span>Необязательно</span> · Массив строк <small>Пример <code>[TypeScript, Lit]</code></small></div>
+    Укажите технологии для всего проекта. Если назначение неоднозначно, поясните его.
+  </li>
+  <li>
+    <div><code>styles</code> <span>Необязательно</span> · Массив строк <small>Пример <code>[Использовать тёмный текст на светлом фоне.]</code></small></div>
+    Опишите общий вид и цвета. <a href="#styles">Как проверить оформление</a>
+  </li>
+  <li>
+    <div><code>rules</code> <span>Необязательно</span> · Массив строк или объектов <small>Пример <code>[Не отправлять введённый текст на сервер.]</code></small></div>
+    Правила для всего проекта. Начните с предложения. Если нужны пояснения, вложенные правила или тесты, разверните его в объект.
+    <ul>
+      <li>
+        <div><code>name</code> <span class="required">Обязательно в объекте</span> · Строка <small>Пример <code>Не отправлять введённый текст на сервер.</code></small></div>
+        Опишите поведение одним понятным без контекста предложением.
+      </li>
+      <li>
+        <div><code>desc</code> <span>Необязательно в объекте</span> · Строка <small>Пример <code>Текст может быть неопубликованным черновиком.</code></small></div>
+        Объясните, зачем нужно правило.
+      </li>
+      <li>
+        <div><code>rules</code> <span>Необязательно</span> · Массив строк или объектов <small>Пример <code>[При автосохранении тоже хранить записи только на устройстве.]</code></small></div>
+        Уточнения родительского правила. Повторяют <a href="#rule-fields">ту же структуру</a>.
+      </li>
+      <li>
+        <div><code>tests</code> <span>Необязательно</span> · Массив объектов <small>Пример <code>[{name: Сохранение без сети, input: Сохранить без сети, expected: Сохранено на устройстве}]</code></small></div>
+        Укажите конкретный ввод и результат, которые выявят отсутствие правила.
+        <ul>
+          <li>
+            <div><code>name</code> <span class="required">Обязательно</span> · Строка <small>Пример <code>Сохранение без сети</code></small></div>
+            Назовите ситуацию, которую нужно воспроизвести при ошибке.
+          </li>
+          <li>
+            <div><code>desc</code> <span>Необязательно</span> · Строка <small>Пример <code>Черновики не должны покидать устройство.</code></small></div>
+            Объясните, зачем проверять это поведение отдельно.
+          </li>
+          <li>
+            <div><code>input</code> <span class="required">Обязательно</span> · Скаляр, массив или объект <small>Пример <code>Отключитесь от интернета и сохраните запись.</code></small></div>
+            Входные данные для проверки. Несколько значений можно объединить в массив или объект.
+          </li>
+          <li>
+            <div><code>expected</code> <span class="required">Обязательно</span> · Скаляр, массив или объект <small>Пример <code>Запись можно открыть на этом устройстве.</code></small></div>
+            Укажите результат, который предписывает правило для этого ввода. Выберите тип для сравнения — число, строку, массив или объект.
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li id="feature-fields">
+    <div><code>features</code> <span>Необязательно</span> · Массив строк или объектов <small>Пример <code>[Подсчёт символов, Очистка поля]</code></small></div>
+    Перечислите функции строками. Разворачивайте в объекты только те, которым нужны пояснения или правила.
+    <ul>
+      <li>
+        <div><code>name</code> <span class="required">Обязательно в объекте</span> · Строка <small>Пример <code>Подсчёт символов</code></small></div>
+        Выберите уникальное имя в пределах одного родителя.
+      </li>
+      <li>
+        <div><code>id</code> <span>Необязательно</span> · Строка <small>Пример <code>character-count</code></small></div>
+        Задайте постоянный идентификатор, если нужно узнавать функцию после переименования или переноса.
+      </li>
+      <li>
+        <div><code>desc</code> <span>Необязательно</span> · Строка <small>Пример <code>Видеть число символов во время ввода.</code></small></div>
+        Опишите возможности функции. Для расчётов подойдёт формула или псевдокод.
+      </li>
+      <li>
+        <div><code>stack</code> <span>Необязательно</span> · Массив строк <small>Пример <code>[Использовать Intl.Segmenter для разделения текста на символы.]</code></small></div>
+        Укажите технологии только для этой функции.
+      </li>
+      <li>
+        <div><code>styles</code> <span>Необязательно</span> · Массив строк <small>Пример <code>[Показывать счётчик в правом нижнем углу поля.]</code></small></div>
+        Опишите видимые особенности функции.
+      </li>
+      <li id="rule-fields">
+        <div><code>rules</code> <span>Необязательно</span> · Массив строк или объектов <small>Пример <code>[Каждый пробел считается одним символом.]</code></small></div>
+        Правила только для этой функции. Частные условия группируйте под соответствующим правилом.
+        <ul>
+          <li>
+            <div><code>name</code> <span class="required">Обязательно в объекте</span> · Строка <small>Пример <code>Каждый пробел считается одним символом.</code></small></div>
+            Опишите поведение одним понятным без контекста предложением.
+          </li>
+          <li>
+            <div><code>desc</code> <span>Необязательно в объекте</span> · Строка <small>Пример <code>Сайт для публикации тоже учитывает пробелы.</code></small></div>
+            Объясните, зачем нужно правило.
+          </li>
+          <li>
+            <div><code>rules</code> <span>Необязательно</span> · Массив строк или объектов <small>Пример <code>[Считать подряд идущие пробелы по отдельности.]</code></small></div>
+            Уточнения родительского правила. Повторяют <a href="#rule-fields">ту же структуру</a>.
+          </li>
+          <li>
+            <div><code>tests</code> <span>Необязательно</span> · Массив объектов <small>Пример <code>[{name: Учёт пробелов, input: "A B", expected: 3}]</code></small></div>
+            Укажите конкретный ввод и результат, которые выявят отсутствие правила.
+            <ul>
+              <li>
+                <div><code>name</code> <span class="required">Обязательно</span> · Строка <small>Пример <code>Учёт пробелов</code></small></div>
+                Назовите ситуацию, которую нужно воспроизвести при ошибке.
+              </li>
+              <li>
+                <div><code>desc</code> <span>Необязательно</span> · Строка <small>Пример <code>Считаем так же, как сайт для публикации текста.</code></small></div>
+                Объясните, зачем проверять это поведение отдельно.
+              </li>
+              <li>
+                <div><code>input</code> <span class="required">Обязательно</span> · Скаляр, массив или объект <small>Пример <code>"A B"</code></small></div>
+                Входные данные для проверки. Несколько значений можно объединить в массив или объект.
+              </li>
+              <li>
+                <div><code>expected</code> <span class="required">Обязательно</span> · Скаляр, массив или объект <small>Пример <code>3</code></small></div>
+                Укажите результат, который предписывает правило для этого ввода. Выберите тип для сравнения — число, строку, массив или объект.
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <div><code>tests</code> <span>Необязательно</span> · Массив объектов <small>Пример <code>[{name: Очистка, input: Удалить весь текст, expected: 0}]</code></small></div>
+        Используйте для совместной проверки нескольких правил функции. <a href="#test-scope">Где разместить тест</a>
+        <ul>
+          <li>
+            <div><code>name</code> <span class="required">Обязательно</span> · Строка <small>Пример <code>Очистка</code></small></div>
+            Назовите ситуацию, которую нужно воспроизвести при ошибке.
+          </li>
+          <li>
+            <div><code>desc</code> <span>Необязательно</span> · Строка <small>Пример <code>Проверяем случай, когда после очистки оставался старый счётчик.</code></small></div>
+            Объясните, зачем проверять это поведение отдельно.
+          </li>
+          <li>
+            <div><code>input</code> <span class="required">Обязательно</span> · Скаляр, массив или объект <small>Пример <code>Удалите весь текст.</code></small></div>
+            Входные данные для проверки. Несколько значений можно объединить в массив или объект.
+          </li>
+          <li>
+            <div><code>expected</code> <span class="required">Обязательно</span> · Скаляр, массив или объект <small>Пример <code>0</code></small></div>
+            Укажите результат, который предписывает правило для этого ввода. Выберите тип для сравнения — число, строку, массив или объект.
+          </li>
+        </ul>
+      </li>
+      <li>
+        <div><code>features</code> <span>Необязательно</span> · Массив строк или объектов <small>Пример <code>[{name: Подсчёт символов по строкам}]</code></small></div>
+        Используйте для деления функции на части. Каждый пункт повторяет <a href="#feature-fields">структуру функции</a>.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <div><code>history</code> <span>Необязательно</span> · Массив строк <small>Пример <code>[Исправили подсчёт с учётом пробелов.]</code></small></div>
+    Перечислите важные изменения, начиная с самого раннего. Чтобы <a href="#history">вынести историю в отдельный файл</a>, поместите только это поле в <code>history.yml</code> и уберите его отсюда.
+  </li>
+</ul>
+<p>Сохраняйте файл в UTF-8. Ключи пишите по-английски, значения — на языке команды. Неиспользуемые массивы пропускайте. В <code>input</code> и <code>expected</code> допустимы пустой массив, <code>false</code>, <code>0</code> и <code>null</code>.</p>
 </section>
 <section id="stack">
 <h2>Нужно ли сразу выбирать технологии для разработки?</h2>
 <p>Если вы уже выбрали технологии, перечислите их в <code>stack</code>. Например, для браузерной игры технологии сервера и интерфейса можно указать на уровне проекта, а Phaser — только в описании функции отрисовки игры.</p>
-<div class="code"><div>project.yml</div><pre>project: Arcade
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Arcade
 stack:
   - Deno
   - Hono
@@ -159,13 +318,14 @@ features:
     stack:
       - Phaser</pre></div>
 <p>Если назначение технологии очевидно, достаточно её названия. Если от способа применения зависит архитектура, как в случае с SQLite, уточните, для чего нужна технология. Когда важное решение неоднозначно или технологии несовместимы, ИИ сначала задаст вопрос.</p>
-<p>Если вы ещё не выбрали технологии, пропустите <code>stack</code>. ИИ сам подберёт всё необходимое для реализации. Обязательные ограничения укажите в <code>rules</code>. Список технологий не влияет на Level функции.</p>
+<p>Если оставите выбор технологий ИИ, пропустите <code>stack</code>. Обязательные технические ограничения запишите в <code>rules</code>.</p>
 <a class="link" href="outputs.html#stack">Сравнить версии одной игры на разных технологиях →</a>
 </section>
 <section id="styles">
 <h2>Что взять из образца?</h2>
 <p>Приложение для ухода за растениями отмечает политые горшки зелёным значком. Если нужен только цвет листьев на логотипе, укажите это в <code>styles</code>.</p>
-<div class="code"><div>project.yml</div><pre>project: Garden
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Garden
 styles:
   - Использовать тёмно-зелёную рамку.
 features:
@@ -185,32 +345,44 @@ features:
 <p><a href="pomodoro.html#timer-styles">Сравнить два способа отображения одного отсчёта в Pomodoro Timer →</a></p>
 </section>
 <section id="files"><h2>Разделение по файлам</h2>
-<p>Когда примеров подсчёта символов становится много, за ними трудно найти остальные функции. Вынесите подсчёт символов из примера выше целиком в отдельный файл. Остальные две функции оставьте на месте.</p>
-<div class="code"><div>project.yml</div><pre>project: Character counter
-desc: Count characters as I type my bio.
+<p>Когда функций много, сложнее найти место для правки. Если вы часто меняете подсчёт символов, вынесите всю функцию с правилами и тестами в файл.</p>
+<div class="code"><div>project.yml</div><pre>kimjang: "0.5"
+project: Счётчик символов
 features:
-  - name: Reset input
-    rules:
-      - Reset clears the field and sets the count to zero.
-  - name: Character limit warning</pre></div>
-<div class="code"><div>specs/count.yml</div><pre>name: Count characters
+  - Очистка поля
+  - Предупреждение о лимите</pre></div>
+<div class="code"><div>features/count.yml</div><pre>name: Подсчёт символов
 rules:
-  - Count each space as one character.
-cases:
-  - name: Space between two letters
-    given: The field is empty.
-    when: Type “A B”.
-    then: The count is 3.</pre></div>
-<p>Каждый файл <code>.yml</code> в <code>specs/</code> определяет одну функцию. Файлы обнаруживаются автоматически. Если оставить на том же уровне функцию с таким же именем, kjlint сообщит о дубликате.</p>
-<p>Функции в <code>specs/count/</code> становятся дочерними для функции из <code>specs/count.yml</code>. Для каждой папки нужен одноимённый файл родительской функции.</p>
+  - name: Каждый пробел считается одним символом.
+    tests:
+      - name: Пробел между буквами
+        desc: Считаем так же, как сайт для публикации текста.
+        input: "A B"
+        expected: 3</pre></div>
+<p>В <code>features/count.yml</code> опишите одну функцию, начиная с <code>name</code>. Версия и название проекта берутся из <code>project.yml</code>. Если оставить ту же функцию в исходном списке, возникнет ошибка дублирования.</p>
+<p>Функции в папке <code>features/count/</code> станут дочерними для <code>features/count.yml</code>. Имя родительского файла без расширения должно совпадать с именем папки.</p>
 <div class="code"><pre>project.yml
-specs/
+features/
 ├── count.yml
 └── count/
     └── spaces.yml</pre></div>
 <p>Попросите Skill «Вынеси подсчёт символов в отдельный файл, сохранив поведение». Агент сравнит обе спецификации. Если изменилось только расположение, вы увидите <code>Spec Diff: 0 changes</code>.</p>
-<p>Детальные характеристики не наследуют правила родительской характеристики автоматически. Только содержимое самой детальной характеристики определяет её уровень зрелости.</p>
-<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Спецификация Kimjang v0.3 ↗</a>
+<p>В дочерней функции записывайте только её правила. Для уточнения существующего правила добавьте под ним <code>rules</code>.</p><p class="note">В старых проектах можно оставить <code>specs/</code>. Для нового разделения используйте <code>features/</code>. Если присутствуют обе папки, <code>kjlint</code> сообщит об ошибке из-за неоднозначности.</p>
+</section>
+<section id="history"><h2>Ведение истории изменений</h2><p>«Учитывать пробелы» — требование на будущее в <code>rules</code>. «Исправили подсчёт пробелов» — уже сделанная работа, которую при желании можно записать в <code>history</code>.</p><p>Когда список вырастет, перенесите его из <code>project.yml</code> в соседний <code>history.yml</code>. Выберите один из двух вариантов ниже и храните историю в одном месте.</p>
+<div class="pair"><div class="code"><div>project.yml · История в том же файле</div><pre>kimjang: "0.5"
+project: Счётчик символов
+features:
+  - name: Подсчёт символов
+    rules:
+      - Учитывать пробелы при подсчёте символов.
+history:
+  - Изменили подсчёт, чтобы учитывать каждый пробел.
+  - Под полем ввода добавили число оставшихся символов.</pre></div>
+<div class="code"><div>history.yml · История в отдельном файле</div><pre>history:
+  - Изменили подсчёт, чтобы учитывать каждый пробел.
+  - Под полем ввода добавили число оставшихся символов.</pre></div></div><p>Храните историю в одном месте. В отдельном файле укажите только <code>history</code>. <code>kjlint</code> проверяет формат и исключает историю из <code>Spec Diff</code>.</p>
+<a class="link" href="https://github.com/kuimoani/Kimjang/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Спецификация Kimjang v0.5 ↗</a>
 </section>
 
 </article>
