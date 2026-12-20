@@ -9,6 +9,12 @@ The website is a set of static HTML pages. Readers need no translation API, netw
 - Each target JSON stores text and a short SHA-256 fingerprint of its Korean source. The source language is independent of the default display language. Changes to the layout do not invalidate unchanged messages.
 - Keep the top navigation, example project identifiers, terminal transcripts, command names, paths and YAML keys stable. For each translation, preserve the source's inline markup, links, placeholders and field names. Keep examples consistent with the code, including times, numerical inputs and expected values.
 
+## Social previews
+
+The renderer uses each page's title and description for Open Graph and X Cards. Keep the public base URL in `scripts/render_navigation.py` in sync with the Pages domain and repository path.
+
+To refresh the shared artwork, open [share-card.html](share-card.html) and capture its `main` element at 1280 × 640 CSS pixels with a device scale factor of 1. Save the PNG as `assets/kimjang.png` under 1 MB, then rebuild the site. GitHub repository links use a separate image upload under **Settings → General → Social preview**.
+
 ## Release labels
 
 The header shows the first dated release in `CHANGELOG.md` (for example, `## v0.2 · 2026-12-18 (KST)`). Keep the README badge in sync with that heading. The installation page takes its Skill version from `skills/kimjang/SKILL.md`. The Specification page fills `{specversion}` from `SPEC.md`. Changing the Kimjang release requires no translation edits.

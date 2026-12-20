@@ -1,5 +1,7 @@
 """Exercise the static editions and incremental translation workflow offline."""
 import json
+from html import unescape
+from struct import unpack
 from functools import lru_cache
 from pathlib import Path
 import re
@@ -45,6 +47,29 @@ class TranslationTests(unittest.TestCase):
         self.assertTrue(tr.problems('<code>project.yml</code>', '<code>project.yaml</code>'))
         self.assertTrue(tr.problems('Level 1', 'L1'))
         self.assertTrue(tr.problems('<a href="url">링크</a>', '<a href="other">Link</a>'))
+
+    def test_social_previews(self):
+        site = ROOT / "docs"
+        base = "https://kuimoani.github.io/Kimjang/"
+        image = (site / "assets/kimjang.png").read_bytes()
+        self.assertTrue(image.startswith(b"\x89PNG\r\n\x1a\n"))
+        self.assertLess(len(image), 1_000_000)
+        self.assertEqual(unpack(">II", image[16:24]), (1280, 640))
+        for path in site.rglob("*.html"):
+            with self.subTest(page=path):
+                page = path.read_text(encoding="utf8")
+                pairs = re.findall(r'<meta (?:name|property)="([^"]+)" content="([^"]*)">', page)
+                tags = {key: unescape(value) for key, value in pairs}
+                self.assertEqual(len(pairs), len(tags))
+                self.assertEqual(tags["og:url"], base + path.relative_to(site).as_posix().removesuffix("index.html"))
+                self.assertEqual(tags["og:title"], unescape(re.search(r"<title>(.*?)</title>", page)[1]))
+                self.assertEqual(tags["og:description"], tags["description"])
+                self.assertEqual(tags["og:image"], base + "assets/kimjang.png")
+                self.assertEqual((tags["og:image:width"], tags["og:image:height"]), ("1280", "640"))
+                self.assertTrue(tags["og:image:alt"])
+                self.assertEqual(tags["twitter:card"], "summary_large_image")
+                for key in ("title", "description", "image", "image:alt"):
+                    self.assertEqual(tags["twitter:" + key], tags["og:" + key])
 
     def test_localized_site(self):
         site = ROOT / "docs"

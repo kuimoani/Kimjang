@@ -1,11 +1,16 @@
 """Render every static language edition from one set of templates and catalogs."""
 import json
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 import re
 from translations import LANGUAGES, TOKEN, catalog
 
 ROOT = Path(__file__).resolve().parents[1]
+PUBLIC_SITE = "https://kuimoani.github.io/Kimjang/"
+SOCIAL_LOCALES = {
+    "en": "en_US", "ko": "ko_KR", "zh-CN": "zh_CN", "ja": "ja_JP",
+    "pt-BR": "pt_BR", "es": "es_ES", "ru": "ru_RU", "fr": "fr_FR", "de": "de_DE",
+}
 SPEC_VERSION = (ROOT / "SPEC.md").read_text(encoding="utf-8").splitlines()[0].split()[-1]
 
 
@@ -204,6 +209,27 @@ def split_example(templates):
         + "\n".join(blocks))
 
 
+def social_tags(page, folder, name, lang, illustration):
+    """Expose the localized page to crawlers that do not run JavaScript."""
+    title = unescape(re.search(r'<title>(.*?)</title>', page)[1])
+    description = unescape(re.search(r'<meta name="description" content="([^"]+)">', page)[1])
+    url = PUBLIC_SITE + (folder + "/" if folder else "") + ("" if name == "index" else name + ".html")
+    shared = {
+        "title": title,
+        "description": description,
+        "image": PUBLIC_SITE + "assets/kimjang.png",
+        "image:alt": f"Kimjang — If AI is the compiler, what’s our source code? · {illustration}",
+    }
+    og = {
+        "type": "website", "site_name": "Kimjang", "url": url, "locale": SOCIAL_LOCALES[lang],
+        **shared, "image:type": "image/png", "image:width": "1280", "image:height": "640",
+    }
+    card = {"card": "summary_large_image", **shared}
+    return [f'<meta property="og:{key}" content="{escape(value)}">' for key, value in og.items()] + [
+        f'<meta name="twitter:{key}" content="{escape(value)}">' for key, value in card.items()
+    ]
+
+
 def render(site, check=False, *, preview=None):
     # A source-language review must never publish stale translations.
     languages = ['ko'] if preview else LANGUAGES
@@ -261,6 +287,8 @@ def render(site, check=False, *, preview=None):
                               f'<span class="edition">{escape(preview)}</span>', text, count=1)
                 text = re.sub(r'<label class="locale">.*?</label>',
                               '<span class="preview-label">한국어 미리보기</span>', text, count=1)
+            else:
+                links.extend(social_tags(text, folder, name, lang, messages["index02"]))
             if name == 'index' and not folder and not preview:
                 links.append('<script src="assets/return-language.js"></script>')
             text = text.replace('</head>', '\n'.join(links) + '\n</head>')
