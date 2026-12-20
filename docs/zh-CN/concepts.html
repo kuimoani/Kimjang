@@ -87,7 +87,7 @@
 <figure><img src="assets/requirements.svg" width="800" height="270" alt="将对话和设计文档中确定的需求写入 project.yml。A 和 B 都要通过相同的测试。"></figure>
 <a class="link" href="outputs.html">主版本与对比版本 →</a>
 <h3>代码是消耗品</h3>
-<p>把确认过的行为和验证标准写进规范后，就可以替换实现。这样能分清哪些只是当前代码碰巧如此，哪些是重写后也必须保留的行为。</p>
+<p>即使重写代码，之前做过的决定也应该保留下来。实现和测试交给 AI 的部分越多，人选定的行为和验证标准就越重要。把这些标准写进规范，等更强的模型推出后，就能用相同的需求尝试新的实现，比较两者的效果。</p>
 </div></section>
 
 <section class="unit" id="iteration" data-toc="增量开发与反馈">
@@ -96,19 +96,19 @@
 <div class="prose">
 <p>假设你让 AI 为团队聊天工具做一个输入框。快速回复时，按 Enter 发送很方便。可写会议记录时，第一行就被误发出去了。这时你可能更希望按 Enter 能换行。</p>
 <blockquote>实现本身也是发现需求的手段。</blockquote>
-<p>因此 Kimjang 采用<a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Iterative_and_incremental_development">增量开发</a>。先把想要的功能做出来，试用后再按需改进。初版够用就可以停下来。</p>
+<p>因此，Kimjang 采用<a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Iterative_and_incremental_development">迭代式增量开发</a>。先做出想要的功能，再逐一实现使用中发现的新需求。如果第一版已经够用，就可以直接用下去。</p>
 <figure><img src="assets/cycle.svg" width="680" height="336" alt="用 Generate 生成多个版本，试用并测试。用 Evolve 改进其中一个版本，用 Capture 记录要保留的行为。"></figure>
-<h3 id="workflow">什么时候更新规范？</h3>
+<h3 id="workflow">哪些反馈值得写进规范？</h3>
+<p id="decisions">我们让 AI 再做一个按 Enter 换行的聊天窗口，结果它顺手把发送按钮也放大了。如果只说“第二个更好用”，AI 该保留哪些改动？</p>
+<blockquote class="talk"><p><b>用户</b> 第二个更好用。</p><p><b>AI</b> 要把 Enter 换行和大号发送按钮都用到主版本上吗？</p><p><b>用户</b> 只加换行。消息只能点发送按钮发出去，按钮大小保持不变。</p></blockquote>
+<p>用户选定了换行和发送消息的方式。放大按钮只是 AI 尝试的一种设计。多项改动混在一起，难以判断该保留哪些时，AI 会向用户确认。</p>
 <table><thead><tr><th scope="col">操作</th><th scope="col">改进聊天输入框</th></tr></thead><tbody>
 <tr><td>Generate</td><td>先做一个按 Enter 发送消息的聊天窗口。</td></tr>
-<tr><td>Output</td><td>另做一个按 Enter 换行的版本，比较两种输入方式。</td></tr>
-<tr><td>Selective Merge</td><td>主版本只引入备选版本的换行方式，发送按钮大小不变。</td></tr>
-<tr><td>Capture</td><td>决定用 Enter 换行后，把输入规则和预期结果写进主版本的规范。</td></tr>
-<tr><td>Evolve</td><td>把主版本的聊天输入框改成多行，方便换行。</td></tr>
+<tr><td>Output</td><td>另做一个按 Enter 换行、发送按钮更大的聊天窗口。</td></tr>
+<tr><td>Selective Merge</td><td>主版本只采用 Enter 换行和点击按钮发送的方式，按钮大小不变。</td></tr>
+<tr><td>Capture</td><td>把输入规则和验证条件写进主版本的规范。</td></tr>
+<tr><td>Evolve</td><td>以后给输入框加上字数统计时，再检查一次 Enter 的行为。</td></tr>
 </tbody></table>
-<p id="decisions">只说“第二个好用”，还不清楚是换行方便，还是新界面的大号发送按钮好用。如果不同选择会改变行为，AI 就会问清楚。</p>
-<blockquote class="talk"><p><b>用户</b> 第二个更好用。</p><p><b>AI</b> 要把 Enter 换行和大号发送按钮都用到主版本上吗？</p><p><b>用户</b> 只加换行。消息只能点发送按钮发出去，按钮大小保持不变。</p></blockquote>
-<p>AI 会修改主版本聊天框的输入行为，检查是否符合规范。请求足够明确时，就不用再问了。</p>
 </div></section>
 
 <section class="unit" id="markdown-and-yaml" data-toc="Markdown 与 YAML">
@@ -144,23 +144,23 @@ features:
 
 <section class="unit" id="checks" data-toc="规范检查与实现验证">
 <div class="locator"><span>04</span> 规范检查与实现验证</div>
-<h2>规范检查通过，应用就能正常工作吗？</h2>
+<h2>检查规范就能知道应用会怎么运行吗？</h2>
 <div class="prose">
-<p>刚开始做聊天应用时，很难定下所有快捷键的行为。先做个输入框试用一下，再决定下次实现也要保留哪些行为。</p>
-<p>AI 修改规范后，要检查两件事。文件能否正确读取，实际的聊天应用能否按约定运行。</p>
+<p>即使 YAML 写得完全正确，在聊天窗口按 Enter 仍有可能把消息发出去。</p>
+<p>因此，AI 会分别检查规范的结构和程序的实际行为。</p>
 <table><thead><tr><th scope="col">检查项</th><th scope="col">检查方法</th><th scope="col">能确认什么</th></tr></thead><tbody>
 <tr><td>规范结构</td><td>用 kjlint 检查 YAML</td><td>必填字段是否齐全，各个值的位置是否正确</td></tr>
 <tr><td>实现的实际行为</td><td>输入消息并按 Enter</td><td>是否换行且不发送消息</td></tr>
 </tbody></table>
-<p>规则和测试的数量有助于估计检查范围。已经写清楚的内容，不必为了凑数再写一遍。</p>
-<h3 id="verification">要确认规则是否得到落实，还得实际运行</h3>
-<p>决定用 Enter 换行后，可以对两种实现做同一个测试。在输入框里写“你好”，再按一次 Enter。下面比较的是应用新规则前两个界面的表现。</p>
+<p>规范的 <code>tests</code> 中写明了输入和预期结果。要验证这些条件，AI 需要实际操作应用，或编写并运行测试代码。</p>
+<h3 id="verification">在两个聊天窗口运行同一项测试</h3>
+<p>在最初做出的两个聊天窗口里分别输入“你好”，按一次 Enter。现在可以根据用户选定的换行规则来比较两个结果了。</p>
 <table><thead><tr><th scope="col">预期的行为</th><th scope="col">A · Enter 发送</th><th scope="col">B · Enter 换行</th></tr></thead><tbody>
 <tr><td>光标移动到第二行。</td><td><b class="fail">FAIL</b> · 输入框为空</td><td><b class="pass">PASS</b> · 第二行</td></tr>
 <tr><td>没有发送任何消息。</td><td><b class="fail">FAIL</b> · 发送 1 条</td><td><b class="pass">PASS</b> · 发送 0 条</td></tr>
 </tbody></table>
-<p>主版本采用这条规则后，既要看是否换了行，也要看消息有没有发出去。保留作对比的旧版本不动。即便规范相同，不同实现的测试结果也可能不同。</p>
-<p>亲手用过之后，你看重的行为可能会变。把今后要保留的行为写进规范就好。对现在的应用满意了，随时可以停下来。</p>
+<p>起初两个聊天窗口都能用。直到用户决定按 Enter 应该做什么，才有了判断哪个版本符合需求的依据。</p>
+<p>AI 会将选定的行为应用到主版本，再按相同条件检查一次。报告中，没能执行的检查和已通过的检查会分开列出。</p>
 </div></section>
 </article>
 <!-- pager -->

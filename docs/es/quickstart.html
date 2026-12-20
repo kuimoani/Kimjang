@@ -81,7 +81,7 @@
 <article class="focus essay notepad-guide">
 <div class="intro">
 <h1>Empecemos con un bloc de notas</h1>
-<p>Vamos a crear un bloc para anotar la fecha de la próxima reunión y consultarla después. El guardado automático y el modo nocturno pueden esperar. Empecemos por guardar una nota.</p>
+<p>Queremos anotar la fecha de la próxima reunión. Pidámosle a la IA un bloc de notas que permita guardar un texto y volver a abrirlo. Después de probarlo decidiremos cómo queremos que se vea y cómo debe guardar las notas.</p>
 <img class="notepad-vision" src="../assets/notepad/vision.webp" width="1740" height="696" alt="Una persona frente a un portátil imagina un bloc de notas con hojas rayadas.">
 </div>
 
@@ -201,9 +201,9 @@
 </div>
 </div>
 <div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
-<p>Las reglas de guardado parecen similares hasta que cambias la hora, cierras sin guardar y vuelves a abrir la nota. Cuando elijas cómo guardar, registraremos esta situación en <code>tests</code> dentro de la regla.</p>
+<p>Si cambiaste la hora de la reunión, seguramente querrás que la nota diga «16 h». En cambio, si borraste el texto por error, tal vez prefieras recuperar la última versión guardada. Cuando decidas qué esperas que ocurra, la IA registrará esa condición en <code>tests</code>.</p>
 <div class="code"><div>project.yml · Especificación principal tras los cambios</div><pre id="chosen"></pre></div>
-<div id="verify"><h3>Aplicamos la nueva regla a ambas formas de guardar</h3>
+<div id="verify"><h3>¿Qué ocurre al reabrir la nota en cada versión?</h3>
 <div id="checks" aria-live="polite">
   <table class="reference-grid">
     <thead><tr><th scope="col">Comprobación</th><th scope="col">Esperado</th><th scope="col">A · Manual</th><th scope="col">B · Automático</th></tr></thead>
@@ -221,7 +221,7 @@
 <div class="pad-head"><label for="final-note">Principal</label><button class="button" data-save>Guardar</button><span data-auto>Guardado automático</span></div>
 <textarea id="final-note" rows="2"></textarea>
 <div class="pad-bar"><output></output><button class="capture" data-open>Reabrir</button></div></div>
-<p>Edita la nota y vuelve a abrirla. El contador cambia, pero se conservan el diseño y la forma de guardar elegidos. Puedes seguir añadiendo funciones a la versión principal y abrir las dos alternativas cuando quieras compararlas.</p><p><a href="outputs.html">Cómo elegir la carpeta de trabajo y consultar el historial →</a></p>
+<p>Vuelve a abrir la nota. ¿Se guarda igual después de añadir el contador de caracteres? Si elegiste cómo guardarla, la IA podrá repetir la prueba en las mismas condiciones la próxima vez que modifique el código. Si aplazaste la decisión, puedes seguir guardando a mano y decidir más adelante.</p><p><a href="outputs.html">Cómo elegir la carpeta de trabajo y consultar el historial →</a></p>
 </section>
 </article>
 <!-- pager -->

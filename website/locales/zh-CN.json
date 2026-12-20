@@ -72,8 +72,8 @@
     "text": "返回顶部 ↑"
   },
   "index01": {
-    "source": "9f711ba8364a7d15",
-    "text": "Kimjang 是一种增量开发方法。你和 AI 一起开发软件，把过程中发现的需求记入 YAML，代码改动后也能据此验证功能。"
+    "source": "491a743bed4fb1c9",
+    "text": "Kimjang 是一种开发方法。你和 AI 一起把软件做出来，边用边发现需求，逐步明确软件该如何工作。"
   },
   "index02": {
     "source": "d844d97830ae05ea",
@@ -88,24 +88,24 @@
     "text": "如果 AI 是编译器，<br>我们的<em>源代码</em>是什么？"
   },
   "index05": {
-    "source": "6a5fe7a87dc7e547",
-    "text": "在 Kimjang 中，<strong>提示词和 YAML 规范</strong>共同承担这个角色。"
+    "source": "2eb26a3ee09da3a1",
+    "text": "是<strong>提示词和 YAML 规范</strong>。"
   },
   "index06": {
-    "source": "9348b15316a2a7cc",
-    "text": "告诉 AI 你想要什么功能，然后亲手试试做出来的应用。把试用时发现的需求写进规范，下次对话就能按同一套标准继续开发。"
+    "source": "491a743bed4fb1c9",
+    "text": "Kimjang 是一种开发方法。你和 AI 一起把软件做出来，边用边发现需求，逐步明确软件该如何工作。"
   },
   "index07": {
     "source": "0997e09168c4a773",
     "text": "<strong>Kimjang, 김장</strong> 是韩国人一起制作和分享泡菜的传统。大家各展所长，让泡菜随着时间慢慢发酵。项目由此得名。"
   },
   "index08": {
-    "source": "f0709f53c7675c3c",
-    "text": "一次请求如何成为后续开发的依据"
+    "source": "6c94de9d7b30e611",
+    "text": "一开始很难把需求说清楚"
   },
   "index09": {
-    "source": "4d5800f49b660d58",
-    "text": "很多时候，亲手试过才知道需要什么功能。Kimjang 是一种借助 AI 的增量开发方法，通过反复实现和验证，逐步明确需求。"
+    "source": "37959834c916e97c",
+    "text": "和 AI 一起做出想要的功能，亲手试一试。把下次改版也要保留的行为告诉 AI，它会记在规范里。以后即使重写代码，也能对照规范检查这些行为是否保持不变。"
   },
   "index10": {
     "source": "da759bda3a5140db",
@@ -144,40 +144,40 @@
     "text": "图片来源 · <a href=\"https://www.linkedin.com/feed/update/urn:li:activity:7538631887972401153/\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn 帖子</a>"
   },
   "introduction08": {
-    "source": "a45154a4a4ba259d",
-    "text": "试过以后，你就知道哪里需要改了。可是聊了很久，代码也改了好几轮，该去哪里查之前的决定？"
+    "source": "03fa8febac3aa803",
+    "text": "Kimjang 提倡和 AI 一起开发软件，在试用中发现需求，逐步把需求说清楚。实际用过之后，哪些地方想改、哪些地方想保留，就清楚多了。那下个版本也要遵守的约定，记在哪里好呢？"
   },
   "introduction09": {
     "source": "0861a0947e6aa3ff",
     "text": "如果 AI 是编译器，我们的源代码是什么？"
   },
   "introduction10": {
-    "source": "35f54a13ae37fd49",
-    "text": "把这次想改的内容写在提示词里，把今后也要保留的行为写进 YAML 规范。AI 读取两者，生成可运行的程序，这个过程很像编译。"
+    "source": "276720ae82e94537",
+    "text": "提示词里写现在想做的功能，YAML 规范里写今后也要保留的行为。如果把两者看作源代码，那么将它们转换成可运行程序的 AI 就扮演了编译器的角色。"
   },
   "introduction11": {
-    "source": "7484973c440e0987",
-    "text": "刚开始，用一句话描述想要的功能就够了。AI 会借助 Kimjang Skill 开发应用，把确认过的需求记在项目根目录的 <code>project.yml</code> 里。"
+    "source": "1c930016ba98c114",
+    "text": "一开始只说一句话也可以。AI 会借助 Kimjang Skill 选择实现方式，做出第一版。试用后，把想保留的行为告诉 AI，它会记在项目根目录的 <code>project.yml</code> 里。"
   },
   "introduction12": {
-    "source": "9161758d2c9c8493",
-    "text": "开新对话接着做时，仍然以这份文件为准。AI 会对照现有代码和规范，找出要保留的行为，修改后再实际验证。"
+    "source": "376d60547d62407e",
+    "text": "选择实现方式、编写测试代码都可以交给 AI。哪些行为有必要保留，由实际用过软件的人决定。即使另开一个对话，换一个 AI 继续开发，规范里记下的决定依然是下一次实现的依据。"
   },
   "introduction13": {
     "source": "af36eb682b7ad415",
     "text": "两种方案看起来都不错，怎么办？"
   },
   "introduction14": {
-    "source": "ef43177c0d205d8e",
-    "text": "平时只要继续改进主应用。拿不准哪种方式更顺手时，再让 AI 做个版本来比较。AI 会保留主版本，在 <code>outputs/</code> 中创建备选版本。"
+    "source": "7b225b89e4741e27",
+    "text": "平时只需不断改进主版本。光听描述很难比较时，可以让 AI 分别实现两种方案。"
   },
   "introduction15": {
-    "source": "a24733ab3fcd9001",
-    "text": "即使两个版本都满足同样的需求，用起来也可能不一样。亲手试试，挑出想保留的部分。"
+    "source": "76b6fa76a0751e9c",
+    "text": "AI 会保留主版本，在 <code>outputs/</code> 下创建用于对比的版本。来回试用这两个版本，看看哪些差异对你最重要。"
   },
   "introduction16": {
-    "source": "b866737d1c00dd95",
-    "text": "让 AI 把喜欢的部分用到主版本上，它会同时更新代码和规范。下一步仍在同一个项目里继续。"
+    "source": "077a0c3951d43f4e",
+    "text": "不必整套照搬其中一个版本。告诉 AI 你分别喜欢哪些部分，它会把这些改动合入主版本，并检查规范和实际行为。"
   },
   "introduction17": {
     "source": "734d8ac7340f43be",
@@ -304,8 +304,8 @@
     "text": "先来做一个记事本吧"
   },
   "quickstart12": {
-    "source": "b67c1f8ee1cf9e8d",
-    "text": "我们来做个记事本，开会时记下下次的安排，过后还能打开查看。先不用考虑自动保存或夜间模式，试着存一条笔记吧。"
+    "source": "f5ba4ecdcccc5ea9",
+    "text": "开会时定下了下次会议的时间，想随手记下来。先让 AI 做一个能保存文字、重新打开查看的记事本吧。界面怎么设计、用哪种方式保存，试过再决定。"
   },
   "quickstart13": {
     "source": "86c717a8031509ab",
@@ -472,8 +472,8 @@
     "text": "代码是消耗品"
   },
   "concepts14": {
-    "source": "518b49a8a03d3c1d",
-    "text": "把确认过的行为和验证标准写进规范后，就可以替换实现。这样能分清哪些只是当前代码碰巧如此，哪些是重写后也必须保留的行为。"
+    "source": "8ad9ed8ff85b3a31",
+    "text": "即使重写代码，之前做过的决定也应该保留下来。实现和测试交给 AI 的部分越多，人选定的行为和验证标准就越重要。把这些标准写进规范，等更强的模型推出后，就能用相同的需求尝试新的实现，比较两者的效果。"
   },
   "concepts15": {
     "source": "9694992631cdc0bf",
@@ -488,12 +488,12 @@
     "text": "实现本身也是发现需求的手段。"
   },
   "concepts18": {
-    "source": "d068c9b5c0286b3a",
-    "text": "因此 Kimjang 采用<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://en.wikipedia.org/wiki/Iterative_and_incremental_development\">增量开发</a>。先把想要的功能做出来，试用后再按需改进。初版够用就可以停下来。"
+    "source": "3fc472da7e6fe3b2",
+    "text": "因此，Kimjang 采用<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://en.wikipedia.org/wiki/Iterative_and_incremental_development\">迭代式增量开发</a>。先做出想要的功能，再逐一实现使用中发现的新需求。如果第一版已经够用，就可以直接用下去。"
   },
   "concepts19": {
-    "source": "c67345fa36e90e5f",
-    "text": "什么时候更新规范？"
+    "source": "34ee52e0fdf64c80",
+    "text": "哪些反馈值得写进规范？"
   },
   "concepts20": {
     "source": "01dfd369cfa718dd",
@@ -504,20 +504,20 @@
     "text": "改进聊天输入框"
   },
   "concepts22": {
-    "source": "32f4fa0f6920b867",
+    "source": "6273ca311c6e7e7e",
     "text": "先做一个按 Enter 发送消息的聊天窗口。"
   },
   "concepts23": {
-    "source": "68c04c56e407a75f",
-    "text": "把主版本的聊天输入框改成多行，方便换行。"
+    "source": "91d79f88bf954fbb",
+    "text": "以后给输入框加上字数统计时，再检查一次 Enter 的行为。"
   },
   "concepts24": {
-    "source": "411f230d8cece477",
-    "text": "决定用 Enter 换行后，把输入规则和预期结果写进主版本的规范。"
+    "source": "f470917d8d329e16",
+    "text": "把输入规则和验证条件写进主版本的规范。"
   },
   "concepts25": {
-    "source": "ffe85de5e1aaf024",
-    "text": "只说“第二个好用”，还不清楚是换行方便，还是新界面的大号发送按钮好用。如果不同选择会改变行为，AI 就会问清楚。"
+    "source": "00f011dbe12c2b77",
+    "text": "我们让 AI 再做一个按 Enter 换行的聊天窗口，结果它顺手把发送按钮也放大了。如果只说“第二个更好用”，AI 该保留哪些改动？"
   },
   "concepts26": {
     "source": "12b16fab2b56f71e",
@@ -532,8 +532,8 @@
     "text": "<b>用户</b> 只加换行。消息只能点发送按钮发出去，按钮大小保持不变。"
   },
   "concepts29": {
-    "source": "c664d3dbeed44d22",
-    "text": "AI 会修改主版本聊天框的输入行为，检查是否符合规范。请求足够明确时，就不用再问了。"
+    "source": "531b02f27e256b24",
+    "text": "用户选定了换行和发送消息的方式。放大按钮只是 AI 尝试的一种设计。多项改动混在一起，难以判断该保留哪些时，AI 会向用户确认。"
   },
   "concepts30": {
     "source": "97648238df5a96d2",
@@ -556,16 +556,16 @@
     "text": "读 Markdown 时，要从段落里找出确认过的行为。用 YAML，可以直接在 <code>rules</code> 里找行为，在 <code>tests</code> 里找验证条件。把功能移到另一个文件时，规则和测试也会一起移过去。"
   },
   "concepts35": {
-    "source": "4dd27610306ba44c",
-    "text": "规范检查通过，应用就能正常工作吗？"
+    "source": "4479d3f59e1f26dd",
+    "text": "检查规范就能知道应用会怎么运行吗？"
   },
   "concepts36": {
-    "source": "883785b8ac815b57",
-    "text": "刚开始做聊天应用时，很难定下所有快捷键的行为。先做个输入框试用一下，再决定下次实现也要保留哪些行为。"
+    "source": "028149c9e5aeb241",
+    "text": "即使 YAML 写得完全正确，在聊天窗口按 Enter 仍有可能把消息发出去。"
   },
   "concepts37": {
-    "source": "9ba783c244226fa5",
-    "text": "AI 修改规范后，要检查两件事。文件能否正确读取，实际的聊天应用能否按约定运行。"
+    "source": "f59717ac4a3b07d3",
+    "text": "因此，AI 会分别检查规范的结构和程序的实际行为。"
   },
   "concepts38": {
     "source": "a27cb9a67d3402f0",
@@ -604,16 +604,16 @@
     "text": "是否换行且不发送消息"
   },
   "concepts47": {
-    "source": "de48184c38337f1f",
-    "text": "规则和测试的数量有助于估计检查范围。已经写清楚的内容，不必为了凑数再写一遍。"
+    "source": "7bd6167da3905004",
+    "text": "规范的 <code>tests</code> 中写明了输入和预期结果。要验证这些条件，AI 需要实际操作应用，或编写并运行测试代码。"
   },
   "concepts48": {
-    "source": "5f6b2de77d74c1d1",
-    "text": "要确认规则是否得到落实，还得实际运行"
+    "source": "c1e18156ab65b505",
+    "text": "在两个聊天窗口运行同一项测试"
   },
   "concepts49": {
-    "source": "63cae50fdc2762be",
-    "text": "决定用 Enter 换行后，可以对两种实现做同一个测试。在输入框里写“你好”，再按一次 Enter。下面比较的是应用新规则前两个界面的表现。"
+    "source": "00b55c00461cb835",
+    "text": "在最初做出的两个聊天窗口里分别输入“你好”，按一次 Enter。现在可以根据用户选定的换行规则来比较两个结果了。"
   },
   "concepts50": {
     "source": "846b2e3eff675ac2",
@@ -652,12 +652,12 @@
     "text": "<b class=\"pass\">PASS</b> · 发送 0 条"
   },
   "concepts59": {
-    "source": "aa36d81aa0867099",
-    "text": "主版本采用这条规则后，既要看是否换了行，也要看消息有没有发出去。保留作对比的旧版本不动。即便规范相同，不同实现的测试结果也可能不同。"
+    "source": "e7c1e9dfe04d68b0",
+    "text": "起初两个聊天窗口都能用。直到用户决定按 Enter 应该做什么，才有了判断哪个版本符合需求的依据。"
   },
   "concepts60": {
-    "source": "7fcfd0b0812e9777",
-    "text": "亲手用过之后，你看重的行为可能会变。把今后要保留的行为写进规范就好。对现在的应用满意了，随时可以停下来。"
+    "source": "b50750c6b953f265",
+    "text": "AI 会将选定的行为应用到主版本，再按相同条件检查一次。报告中，没能执行的检查和已通过的检查会分开列出。"
   },
   "concepts61": {
     "source": "48c62a11c569ea07",
@@ -692,12 +692,12 @@
     "text": "通过示例了解 Kimjang"
   },
   "examples08": {
-    "source": "84ef76e48c0f7337",
-    "text": "知道想做什么功能，却拿不准怎么用才顺手？不妨先做个小应用。六个示例各自解决一个开发中的问题。你可以亲手操作，对照发给 AI 的请求和实际结果。"
+    "source": "c6844e0e4b19d34b",
+    "text": "在待办应用里，勾选一项后就把它移到列表底部，会更方便吗？要是勾错了，想把它找回来呢？亲手试一试，就会发现最初提需求时没想到的情况。"
   },
   "examples09": {
-    "source": "0b96c94039872960",
-    "text": "第一次用，可以从“今日待办”开始。想在现有应用里引入 Kimjang，也可以直接看第四个示例 Flappy Cat。"
+    "source": "05155c8e714f2098",
+    "text": "这六个示例都可以亲手操作。看看你选定的行为会如何写进规范，又如何体现在下一次实现中。想了解怎样在现有项目中引入 Kimjang，也可以从 Flappy Cat 开始。"
   },
   "examples10": {
     "source": "56d63a9c94407850",
@@ -2048,43 +2048,43 @@
     "text": "按规范开发应用，只在需要时创建备选版本。亲手试用并验证后，把确认的行为写进规范。"
   },
   "svgkimjangloop03": {
-    "source": "0cb572ca5ca748ee",
-    "text": "把已确认的需求集中记录，"
+    "source": "fc6a2a976d612a87",
+    "text": "汇总已确认的需求，"
   },
   "svgkimjangloop04": {
-    "source": "8f26364b135a36af",
-    "text": "以此为依据开发。"
+    "source": "6b431bdbf812c08f",
+    "text": "作为下次实现的依据。"
   },
   "svgkimjangloop05": {
-    "source": "8d091bbfcfef6333",
-    "text": "AI 阅读规范，"
+    "source": "0347e2e81128bac5",
+    "text": "AI 读取请求和规范，"
   },
   "svgkimjangloop06": {
-    "source": "851d9521276e3274",
-    "text": "生成可运行的程序。"
+    "source": "2dbd4f1de3f30a87",
+    "text": "做出能运行的应用。"
   },
   "svgkimjangloop07": {
-    "source": "9570af08319b81b1",
-    "text": "遇到拿不准的地方，"
+    "source": "1ca8200f82b2739a",
+    "text": "拿不准哪种方案更好时，"
   },
   "svgkimjangloop08": {
-    "source": "7c1ec4a861744866",
-    "text": "就做几个方案来比较。"
+    "source": "22e4f09b6db06492",
+    "text": "亲手试用并比较多个版本。"
   },
   "svgkimjangloop09": {
-    "source": "b06eeffed8c2074d",
-    "text": "把今后要保留的行为"
+    "source": "9b49615b1a3412b5",
+    "text": "试用后选定的行为，"
   },
   "svgkimjangloop10": {
-    "source": "a742c8e1262299cf",
-    "text": "写回规范。"
+    "source": "a89323a0343f0c89",
+    "text": "由 AI 写进规范。"
   },
   "svgkimjangloop11": {
-    "source": "876be427f1396714",
-    "text": "反复构建和试用，"
+    "source": "c266d5e77abd107c",
+    "text": "反复开发和试用，"
   },
   "svgkimjangloop12": {
-    "source": "2e8c907b154791a9",
+    "source": "1ca8117a14d68d55",
     "text": "逐步明确需求。"
   },
   "svgkimjangloop13": {
@@ -2696,8 +2696,8 @@
     "text": "已完成的事项移到底部，下一项排在最上面。规格已记录这一排序规则，供后续版本沿用。"
   },
   "endTask": {
-    "source": "908dcb185a5d2672",
-    "text": "如果这份清单已经好用，开发就可以先告一段落。以后需要截止日期时再继续，AI 可以从规格中了解之前定下的规则。"
+    "source": "d5f953dacd5f282f",
+    "text": "最初只想给完成的待办打个勾。用过才发现，勾选后这一项留在什么位置也很重要。如果定好了排序规则，日后添加截止日期时，AI 还会检查这条规则。暂时拿不准的话，可以把两种方式都多用几次再决定。"
   },
   "endSkyTitle": {
     "source": "38abe0f6548e5034",
@@ -2708,8 +2708,8 @@
     "text": "通道高度会变化。无论猫咪下落有多快，点击后都会立刻以每秒 {speed} 个单位的速度上升。"
   },
   "endSky": {
-    "source": "01e73e404e46a654",
-    "text": "我们从原版游戏中挑出今后要保留的行为，写进了 <code>project.yml</code>。即使换个新对话，也能按这份规范继续开发。晚霞背景只用在这次的版本里。"
+    "source": "f96ada527edbf474",
+    "text": "我们和 AI 一起从现有代码中找出了飞行和计分规则，全程无需重做游戏。下个版本也要遵守的规则已经写进了 <code>project.yml</code>。这次试用的晚霞背景，下一版可以不保留。"
   },
   "endPaintTitle": {
     "source": "963f2de8ce273b7d",
@@ -2728,8 +2728,8 @@
     "text": "一笔涂满五格后按 Undo，整笔的五格都恢复原色。"
   },
   "endPaint": {
-    "source": "f66fadcbc15e54f4",
-    "text": "图片保存了画好的图标。把操作顺序和应恢复的颜色写进规格，以后重写 Undo 时也能检查操作效果是否一致。"
+    "source": "f42751e298402e18",
+    "text": "只看成品，分不出是逐格点上去的，还是一笔画出来的。试过 Undo 才发现，绘制过程也是需求的一部分。现在即使改动保存编辑历史的代码，也可以按相同的步骤画一遍，比较结果。"
   },
   "endGroveTitle": {
     "source": "633e052badbafd1a",
@@ -2740,8 +2740,8 @@
     "text": "幼苗每捡到一颗宝石就得 1 分。选择强化时游戏暂停，花掉宝石也不会扣分。"
   },
   "endGrove": {
-    "source": "2c1d8c3f326ba11a",
-    "text": "我们一开始把规范写在一个文件里，内容多了才按功能拆开。后来加计分功能时，只改了宝石相关的规范，原有的游戏规则都保留了下来。"
+    "source": "81bae16cb65a483c",
+    "text": "给宝石加上计分功能时，拆分规范的好处就显现出来了。只需修改宝石这一处规范，还可以用已有测试确认选择强化时游戏依然会暂停。"
   },
   "endTimeBefore": {
     "source": "b34fc05c93020310",
@@ -2756,8 +2756,8 @@
     "text": "现在重置 Bar 就会按当前规格立即从 50 分钟开始倒计时。"
   },
   "endTime": {
-    "source": "f49a55a50063b45a",
-    "text": "下次只说“加个结束提示音”，就会改主版本 Orbit。即使上一次改的是 Bar，默认操作对象也不会变。"
+    "source": "40ebd32284220bfe",
+    "text": "起初两个版本只有剩余时间的显示方式不同。用过才发现，重置后是否立即开始倒计时也是个重要区别。即使上一次改的是 Bar，下次只说“加个结束提示音”，改的也会是主版本 Orbit。"
   },
   "reverseStart": {
     "source": "696b07579aeed374",
@@ -2812,28 +2812,28 @@
     "text": "练习内容"
   },
   "cq1": {
-    "source": "93cc9bc1aa79891d",
-    "text": "试过才知道自己想要什么，怎么办？"
+    "source": "d628c24e7056fe2e",
+    "text": "勾选后，待办项该移到别处还是留在原位？"
   },
   "cq2": {
     "source": "64719fccb1a9efed",
     "text": "想只改一个计时器，该怎么提要求？"
   },
   "cq3": {
-    "source": "f8dfdefb47c65db0",
-    "text": "规范检查通过了，为什么 Undo 还是出错？"
+    "source": "90e419ede755c674",
+    "text": "按一次 Undo，撤销一格还是整条线？"
   },
   "cq4": {
     "source": "07aa3414737c4e6b",
     "text": "新版本怎么保留原来的游戏手感？"
   },
   "cq5": {
-    "source": "6bd84f26b2d6e208",
-    "text": "怎么从三个版本里各选一个功能合在一起？"
+    "source": "9084518cd81c6884",
+    "text": "把多球玩法和连击合在一起，分数怎么算？"
   },
   "cq6": {
-    "source": "94e2184e7b0b65c2",
-    "text": "给宝石加上分值，需要改哪些规则？"
+    "source": "fe009b4140805134",
+    "text": "规范太长，一个文件管不过来怎么办？"
   },
   "skySetup": {
     "source": "1d97ad001453a3e6",
@@ -2936,20 +2936,20 @@
     "text": "趁球还没回来，多打掉几块砖。"
   },
   "brickMerge": {
-    "source": "d9235500e9977ed5",
-    "text": "合并三个功能后，出现了新问题"
+    "source": "af38dec84db514f6",
+    "text": "有两个球时，连击也要分开计算吗？"
   },
   "brickCombine": {
     "source": "6fcb579d10a824d0",
     "text": "我想把 A 的反弹角度、B 的多球玩法和 C 的连击合成 D。保留三个原版，先只给我看方案。"
   },
   "brickPreview": {
-    "source": "879cccdefe064dad",
-    "text": "计划保留 A、B、C，再做第四个方案 D。C 只有一个球，所以两个球交替打碎砖块时如何计分还没定。"
+    "source": "f099dfd77ce6185b",
+    "text": "我们打算把 A 的反弹角度控制、B 的多球玩法和 C 的连击合成 D。C 里只有一个球。现在两个球轮流打掉砖块，该怎么计分？"
   },
   "brickQuestion": {
-    "source": "b205f0bf7b6bf739",
-    "text": "第一个球、第二个球、再到第一个球，依次各打掉一块砖。期间两个球都没碰到挡板。共享连击得 60 分，分开算得 40 分。哪种更好玩？"
+    "source": "1dfdd9e9bd08b975",
+    "text": "在碰到挡板之前，1 号球、2 号球、再到 1 号球依次打掉一块砖。2 号球打掉的第一块砖算 10 分，还是按连续打掉的第二块算 20 分？切换两种方式试试看。"
   },
   "brickShared": {
     "source": "9dbc747e48119fc8",
@@ -3012,8 +3012,8 @@
     "text": "只在 D 中试用。下方主版本规范里还没有连击规则。"
   },
   "brickLesson": {
-    "source": "5f4fe092f9d6f9aa",
-    "text": "做 D 是为了试试组合效果。决定用到主版本后，AI 会把需要的功能和规则引入主版本并一起验证，不会拿 D 的文件整体覆盖。"
+    "source": "6e85c38bd7119b2f",
+    "text": "起初以为把三个功能合在一起就行了。合并后才发现，还得决定一个球碰到挡板时，另一个球的连击是否也要中断。在 D 里充分试过，决定应用到主版本后，AI 会把规则和验证条件一起记下来。"
   },
   "brickClear": {
     "source": "92792cb16ac4ae5b",
@@ -3352,8 +3352,8 @@
     "text": "主记事本用 {design} 的设计。"
   },
   "qsResult": {
-    "source": "7a6bf89b7c7e4ae7",
-    "text": "用新的保存规则检查两种方式"
+    "source": "0fd6c284dee54232",
+    "text": "用两种保存方式重新打开同一条笔记"
   },
   "qsStylesHint": {
     "source": "858e70c235ee39fe",
@@ -3372,12 +3372,12 @@
     "text": "目录里会出现 <code>project.yml</code> 和 <code>app/index.html</code>。保存笔记，再次打开文件检查内容。这时没要求创建对比版本，没有 <code>outputs/</code> 也正常。"
   },
   "conceptTrial": {
-    "source": "8cd512ed13eeaf5e",
-    "text": "另做一个按 Enter 换行的版本，比较两种输入方式。"
+    "source": "be61508430e3ff40",
+    "text": "另做一个按 Enter 换行、发送按钮更大的聊天窗口。"
   },
   "conceptMerge": {
-    "source": "03ec9b963c22c9f5",
-    "text": "主版本只引入备选版本的换行方式，发送按钮大小不变。"
+    "source": "7bbfd412d04d2380",
+    "text": "主版本只采用 Enter 换行和点击按钮发送的方式，按钮大小不变。"
   },
   "activateTitle": {
     "source": "caf4ffd41506e611",
@@ -3412,8 +3412,8 @@
     "text": "在输入框下方显示当前字数。保留设计和保存方式，检查重新打开保存的文字时字数是否仍然正确。"
   },
   "qsFinish": {
-    "source": "3dcbfce96d0f08bc",
-    "text": "修改笔记再重新打开。字数变了，选定的设计和保存方式仍然不变。可以这样继续给主版本加功能。以后想再比较，随时能打开那两个备选版本。"
+    "source": "4c04a2064db9f438",
+    "text": "重新打开笔记看看。加上字数统计后，保存方式还和原来一样吗？如果已经选好保存方式，下次改代码时，AI 就可以按相同的条件再检查一次。如果暂时没定，也可以继续手动保存，等以后再决定。"
   },
   "qsReopen": {
     "source": "b8fca4992bf2c91c",
@@ -3876,11 +3876,63 @@
     "text": "规范首行的 <code>kimjang: \"0.5\"</code> 是文件采用的语法版本。<code>project: Notepad</code> 是 AI 取的项目名称。只有这两个字段必填，其余按请求填写。"
   },
   "qsTestWhy": {
-    "source": "86e39c2f18e7574e",
-    "text": "只读保存规则，差异似乎很小。修改时间后不保存就关闭，再重新打开，区别就很明显了。选定保存方式后，会把这个情形记在相应规则的 <code>tests</code> 里。"
+    "source": "435c0f48a6167e9a",
+    "text": "如果刚改了会议时间，你大概希望保留改后的下午 4 点。可要是不小心删了内容，你可能更想重新打开上次保存的文字。确定希望看到哪种结果后，AI 会把相应条件记在 <code>tests</code> 里。"
   },
   "hintKimjang": {
     "source": "cee48ebfb28eee8a",
     "text": "用于该文件的规范版本"
+  },
+  "fitHeading": {
+    "source": "9ece1ecaa3029bd3",
+    "text": "怎样配合现有的开发工具使用？"
+  },
+  "fitIntro": {
+    "source": "1becf76dc7d56fa3",
+    "text": "团队成员对同一个功能有不同设想时，不妨用 Kimjang 把各自的方案做出来，一起试用。通过实际对比逐步明确需求，正是 Kimjang 的长处。配合团队已有的工具时，可以这样分工。"
+  },
+  "fitProduct": {
+    "source": "36c416ead2ce5d03",
+    "text": "工具"
+  },
+  "fitRole": {
+    "source": "d23767d8505156fa",
+    "text": "主要用途"
+  },
+  "fitTogether": {
+    "source": "7850538c1327c8bb",
+    "text": "如何配合 Kimjang 使用"
+  },
+  "fitSpecRole": {
+    "source": "ba210121b9af63d1",
+    "text": "根据规范制订实现计划、拆分任务。"
+  },
+  "fitSpecUse": {
+    "source": "bc6240d364044dab",
+    "text": "用 Kimjang 试过不同方案，再把团队选定的行为写进 Spec Kit 规范。"
+  },
+  "fitOpenRole": {
+    "source": "10935efcded40633",
+    "text": "按提案管理相对于现行规范的变更。"
+  },
+  "fitOpenUse": {
+    "source": "e6fa8343c820439e",
+    "text": "只把试用后采纳的行为写进变更提案，暂未决定的方案留作对比。"
+  },
+  "fitCucumberRole": {
+    "source": "468487aaf091620e",
+    "text": "将场景中的每个步骤与测试代码关联起来并执行。"
+  },
+  "fitCucumberUse": {
+    "source": "5fa6e311d30417b4",
+    "text": "将试用中发现的重要条件写成场景，在 CI 中反复验证。"
+  },
+  "fitLimit": {
+    "source": "f9261b7676e8d578",
+    "text": "在 Kimjang v0.5 中，AI 会阅读规范并决定如何验证。可验证的范围取决于模型和运行环境，因此建议用自动化测试检查部署前必须满足的条件。"
+  },
+  "brickDiagram": {
+    "source": "9c836a71f631fe18",
+    "text": "D 结合了 A 的反弹角度控制、B 的双球和 C 的连续得分，需要为第二个球确定计分规则。"
   }
 }

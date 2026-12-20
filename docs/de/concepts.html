@@ -87,7 +87,7 @@
 <figure><img src="assets/requirements.svg" width="800" height="270" alt="Entscheidungen aus Chats und Planungsunterlagen stehen in project.yml. Für A und B gelten dieselben Tests."></figure>
 <a class="link" href="outputs.html">Hauptversion und Varianten →</a>
 <h3>Code ist austauschbar</h3>
-<p>Halten Sie vereinbartes Verhalten und Prüfkriterien fest, lässt sich die Implementierung austauschen. Sie erkennen dann, was zufällig so funktioniert und was auch bei einer Neuentwicklung erhalten bleiben muss.</p>
+<p>Auch wenn Sie den Code neu schreiben, sollen Ihre Entscheidungen erhalten bleiben. Je mehr Sie der KI bei der Entwicklung und beim Testen überlassen, desto wichtiger ist es, das gewählte Verhalten und die Prüfkriterien festzuhalten. Stehen beide in der Spezifikation, können Sie mit einem besseren Modell später eine neue Umsetzung derselben Anforderungen ausprobieren und vergleichen.</p>
 </div></section>
 
 <section class="unit" id="iteration" data-toc="Inkrementelle Entwicklung">
@@ -96,19 +96,19 @@
 <div class="prose">
 <p>Sie bitten den Agenten um ein Eingabefeld für den Teamchat. Für kurze Antworten ist es praktisch, mit der Eingabetaste zu senden. Doch sobald Sie versehentlich die erste Zeile Ihrer Besprechungsnotizen abschicken, wünschen Sie sich dafür vielleicht einen Zeilenumbruch.</p>
 <blockquote>Beim Entwickeln entdecken wir neue Anforderungen.</blockquote>
-<p>Deshalb setzt Kimjang auf <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Iterative_and_incremental_development">inkrementelle Entwicklung</a>. Bauen Sie die Funktion, testen Sie sie und verbessern Sie sie nach Bedarf. Die erste Version kann bereits genügen.</p>
+<p>Deshalb setzt Kimjang auf <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Iterative_and_incremental_development">schrittweise Entwicklung</a>. Erstellen Sie zuerst die gewünschte Funktion. Beim Ausprobieren entdecken Sie weitere Anforderungen, die Sie nach und nach umsetzen. Reicht die erste Version aus, können Sie sie einfach weiterverwenden.</p>
 <figure><img src="assets/cycle.svg" width="680" height="336" alt="Erstellen Sie Varianten (Generate), probieren Sie sie aus und verbessern Sie Ihren Favoriten (Evolve). Halten Sie fest, welches Verhalten bleiben soll (Capture)."></figure>
-<h3 id="workflow">Wann ändern wir die Spezifikation?</h3>
-<table><thead><tr><th scope="col">Aktion</th><th scope="col">Das Eingabefeld im Chat verbessern</th></tr></thead><tbody>
-<tr><td>Generate</td><td>Im ersten Chatfenster sendet Enter die Nachricht.</td></tr>
-<tr><td>Output</td><td>Eine Variante mit Zeilenumbruch per Enter ermöglicht den Vergleich der Eingabemethoden.</td></tr>
-<tr><td>Selective Merge</td><td>Nur den Zeilenumbruch übernehmen. Die Größe des Sendebuttons bleibt gleich.</td></tr>
-<tr><td>Capture</td><td>Soll Enter eine neue Zeile beginnen, halten wir die Regel und das erwartete Ergebnis in der Hauptspezifikation fest.</td></tr>
-<tr><td>Evolve</td><td>Wir erweitern das Eingabefeld im Hauptfenster auf mehrere Zeilen.</td></tr>
-</tbody></table>
-<p id="decisions">„Die zweite gefällt mir besser“ lässt offen, ob der Zeilenumbruch oder der größere Sendebutton gemeint ist. Wenn das für die Umsetzung einen Unterschied macht, fragt die KI nach.</p>
+<h3 id="workflow">Welche Rückmeldungen gehören in die Spezifikation?</h3>
+<p id="decisions">Sie bitten die KI um eine zweite Ansicht, in der Enter eine neue Zeile beginnt. Die KI vergrößert dabei auch den Sendebutton. Wenn Sie nun sagen, die zweite Ansicht sei praktischer, was soll die KI übernehmen?</p>
 <blockquote class="talk"><p><b>Nutzer</b> Die zweite ist praktischer.</p><p><b>KI</b> Soll ich den Zeilenumbruch mit Enter und den großen Sendebutton in die Hauptversion übernehmen?</p><p><b>Nutzer</b> Nur den Zeilenumbruch. Sende Nachrichten ausschließlich über den Sendebutton und behalte seine Größe bei.</p></blockquote>
-<p>Die KI ändert nun die Eingabe im Hauptfenster und prüft sie anhand der Spezifikation. Bei einer eindeutigen Anfrage muss sie nicht nachfragen.</p>
+<p>Sie haben sich für den Zeilenumbruch und die Art des Versands entschieden. Den größeren Button hat die KI probeweise eingebaut. Wenn mehrere Dinge zugleich geändert wurden und unklar ist, was bleiben soll, fragt die KI nach.</p>
+<table><thead><tr><th scope="col">Aktion</th><th scope="col">Das Eingabefeld im Chat verbessern</th></tr></thead><tbody>
+<tr><td>Generate</td><td>Wir erstellen ein Chatfenster, in dem Enter die Nachricht sendet.</td></tr>
+<tr><td>Output</td><td>In einer zweiten Ansicht fügt Enter einen Zeilenumbruch ein. Auch der Sendebutton ist größer.</td></tr>
+<tr><td>Selective Merge</td><td>Die Hauptversion übernimmt nur den Zeilenumbruch und den Versand per Button. Dessen Größe bleibt gleich.</td></tr>
+<tr><td>Capture</td><td>Wir halten die Eingaberegeln und Prüfkriterien in der Hauptspezifikation fest.</td></tr>
+<tr><td>Evolve</td><td>Wenn wir später einen Zeichenzähler ergänzen, prüfen wir erneut, was Enter bewirkt.</td></tr>
+</tbody></table>
 </div></section>
 
 <section class="unit" id="markdown-and-yaml" data-toc="Markdown und YAML">
@@ -144,23 +144,23 @@ features:
 
 <section class="unit" id="checks" data-toc="Spezifikation und Implementierung prüfen">
 <div class="locator"><span>04</span> Spezifikation und Implementierung prüfen</div>
-<h2>Funktioniert die App, wenn die Spezifikation gültig ist?</h2>
+<h2>Verrät die Prüfung der Spezifikation, wie sich die App verhält?</h2>
 <div class="prose">
-<p>Für einen neuen Messenger gleich alle Tastenkürzel festzulegen, fällt schwer. Probieren Sie zuerst das Eingabefeld aus und entscheiden Sie dann, welches Verhalten bleiben soll.</p>
-<p>Nach einer Änderung prüft die KI, ob sich die Spezifikation korrekt lesen lässt und ob sich der Messenger wie vereinbart verhält.</p>
+<p>Selbst bei korrektem YAML kann Enter im Chat noch immer die Nachricht senden.</p>
+<p>Darum prüft die KI die Struktur der Spezifikation und das Verhalten der laufenden App getrennt.</p>
 <table><thead><tr><th scope="col">Prüfgegenstand</th><th scope="col">Methode</th><th scope="col">Aussage</th></tr></thead><tbody>
 <tr><td>Struktur der Spezifikation</td><td>YAML mit kjlint prüfen</td><td>Sind alle Pflichtfelder vorhanden und die Werte richtig zugeordnet?</td></tr>
 <tr><td>Verhalten der App</td><td>Nachricht eingeben und Enter drücken</td><td>Beginnt eine neue Zeile, ohne dass die Nachricht gesendet wird?</td></tr>
 </tbody></table>
-<p>Die Zahl der Regeln und Tests zeigt den Prüfumfang. Bereits klare Aussagen müssen Sie nicht wiederholen, um diese Zahlen zu erhöhen.</p>
-<h3 id="verification">Erst beim Ausführen zeigt sich, ob die Regeln eingehalten werden</h3>
-<p>Wenn Enter einen Zeilenumbruch einfügen soll, können wir beide Versionen gleich prüfen. Geben Sie „Hi“ ein und drücken Sie einmal Enter. Hier sehen Sie beide Ansichten vor der Umsetzung der neuen Regel.</p>
+<p>Unter <code>tests</code> stehen Eingaben und erwartete Ergebnisse. Um sie zu prüfen, muss die KI die App bedienen oder Testcode schreiben und ausführen.</p>
+<h3 id="verification">Derselbe Test in beiden Chatfenstern</h3>
+<p>Geben Sie in beide ursprünglichen Chatfenster „Hi“ ein und drücken Sie jeweils einmal Enter. Jetzt können wir die Ergebnisse anhand der gewählten Regel für den Zeilenumbruch vergleichen.</p>
 <table><thead><tr><th scope="col">Erwartetes Verhalten</th><th scope="col">A · Enter sendet</th><th scope="col">B · Enter fügt Umbruch ein</th></tr></thead><tbody>
 <tr><td>Der Cursor bewegt sich zur zweiten Zeile.</td><td><b class="fail">FAIL</b> · Leeres Feld</td><td><b class="pass">PASS</b> · Zweite Zeile</td></tr>
 <tr><td>Keine Nachricht wurde gesendet.</td><td><b class="fail">FAIL</b> · 1 versandt</td><td><b class="pass">PASS</b> · 0 versandt</td></tr>
 </tbody></table>
-<p>Prüfen Sie nach der Übernahme in die Hauptversion sowohl den Zeilenumbruch als auch den Versand. Die alte Vergleichsversion bleibt unverändert. Dieselbe Spezifikation kann je nach Implementierung zu unterschiedlichen Testergebnissen führen.</p>
-<p>Was wichtig ist, zeigt sich oft erst im Gebrauch. Halten Sie nur fest, was bleiben soll. Sobald die App Ihren Bedürfnissen entspricht, können Sie die Entwicklung beenden.</p>
+<p>Anfangs waren beide Chatfenster brauchbar. Erst nachdem Sie die Funktion von Enter festgelegt hatten, ließ sich beurteilen, welche Version die Anforderung erfüllt.</p>
+<p>Die KI übernimmt das gewählte Verhalten in die Hauptversion und prüft es unter denselben Bedingungen erneut. Sie weist nicht ausgeführte Prüfungen getrennt von bestandenen aus.</p>
 </div></section>
 </article>
 <!-- pager -->

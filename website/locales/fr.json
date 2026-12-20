@@ -72,8 +72,8 @@
     "text": "Haut de page ↑"
   },
   "index01": {
-    "source": "9f711ba8364a7d15",
-    "text": "Kimjang propose de développer par étapes avec l’IA, de consigner dans un fichier YAML les exigences découvertes en chemin et de vérifier le comportement de l’application à chaque évolution du code."
+    "source": "491a743bed4fb1c9",
+    "text": "Avec la méthode Kimjang, vous découvrez et précisez vos besoins en développant avec l’IA une application que vous pouvez essayer."
   },
   "index02": {
     "source": "d844d97830ae05ea",
@@ -88,24 +88,24 @@
     "text": "Si l’IA est le compilateur,<br>où se trouve notre<br><em>code source</em> ?"
   },
   "index05": {
-    "source": "6a5fe7a87dc7e547",
-    "text": "Avec Kimjang, ce sont <strong>vos prompts et la spécification YAML</strong>."
+    "source": "2eb26a3ee09da3a1",
+    "text": "<strong>Vos prompts et la spécification YAML</strong>."
   },
   "index06": {
-    "source": "9348b15316a2a7cc",
-    "text": "Décrivez à l’IA la fonction souhaitée, puis essayez l’application. Consignez vos découvertes dans la spécification pour poursuivre le développement sur les mêmes bases dans la prochaine conversation."
+    "source": "491a743bed4fb1c9",
+    "text": "Avec la méthode Kimjang, vous découvrez et précisez vos besoins en développant avec l’IA une application que vous pouvez essayer."
   },
   "index07": {
     "source": "0997e09168c4a773",
     "text": "<strong>Kimjang, 김장</strong> désigne la tradition coréenne de préparer et de partager le kimchi ensemble. Chacun apporte son savoir-faire, puis on laisse le temps au kimchi de fermenter."
   },
   "index08": {
-    "source": "f0709f53c7675c3c",
-    "text": "De la première demande aux exigences pour la suite"
+    "source": "6c94de9d7b30e611",
+    "text": "Difficile de tout préciser dès le départ"
   },
   "index09": {
-    "source": "4d5800f49b660d58",
-    "text": "C’est souvent à l’usage qu’on découvre ce dont on a besoin. Avec Kimjang, vous alternez réalisation et vérification avec l’IA pour préciser vos exigences au fil du développement."
+    "source": "37959834c916e97c",
+    "text": "Créez la fonction souhaitée avec l’IA et essayez-la. Dites-lui ce que vous tenez à conserver. Elle le consignera dans la spécification pour que vous puissiez le vérifier même après une réécriture du code."
   },
   "index10": {
     "source": "da759bda3a5140db",
@@ -144,40 +144,40 @@
     "text": "Illustration · <a href=\"https://www.linkedin.com/feed/update/urn:li:activity:7538631887972401153/\" target=\"_blank\" rel=\"noopener noreferrer\">Publication LinkedIn</a>"
   },
   "introduction08": {
-    "source": "a45154a4a4ba259d",
-    "text": "Après un essai, on sait quoi changer. Mais à mesure que la conversation s’allonge et que le code évolue, où retrouver les décisions prises en chemin ?"
+    "source": "03fa8febac3aa803",
+    "text": "Avec la méthode Kimjang, vous découvrez et précisez vos besoins en développant le logiciel avec l’IA. À l’usage, vous voyez ce que vous souhaitez modifier ou conserver. Où consigner les décisions qui devront encore s’appliquer aux prochaines versions ?"
   },
   "introduction09": {
     "source": "0861a0947e6aa3ff",
     "text": "Si l’IA est le compilateur, où se trouve notre code source ?"
   },
   "introduction10": {
-    "source": "35f54a13ae37fd49",
-    "text": "Le prompt décrit ce que vous voulez changer maintenant. La spécification YAML précise ce qui doit rester vrai par la suite. On peut comparer l’IA à un compilateur qui lit ces deux entrées pour produire un programme exécutable."
+    "source": "276720ae82e94537",
+    "text": "Le prompt décrit la fonctionnalité à créer et la spécification YAML indique les comportements à conserver. Si l’on considère ces deux éléments comme le code source, l’IA joue le rôle du compilateur en les transformant en programme exécutable."
   },
   "introduction11": {
-    "source": "7484973c440e0987",
-    "text": "Au départ, une phrase peut suffire pour décrire la fonction souhaitée. Avec le Skill Kimjang, l’IA crée l’application et inscrit les exigences convenues dans <code>project.yml</code> à la racine du projet."
+    "source": "1c930016ba98c114",
+    "text": "Une phrase peut suffire pour commencer. Avec le Skill Kimjang, l’IA choisit comment réaliser la première version et la crée. Essayez-la et dites-lui quels comportements conserver. Elle les consigne dans <code>project.yml</code> à la racine du projet."
   },
   "introduction12": {
-    "source": "9161758d2c9c8493",
-    "text": "Ce fichier sert aussi de référence dans une nouvelle conversation. L’IA compare le code à la spécification pour repérer ce qu’il faut préserver, puis vérifie le comportement après modification."
+    "source": "376d60547d62407e",
+    "text": "Vous pouvez confier à l’IA la réalisation et l’écriture des tests. C’est à vous de décider, après essai, des comportements nécessaires. Même si vous changez d’IA dans une nouvelle conversation, vos décisions restent dans la spécification et guident la suite du développement."
   },
   "introduction13": {
     "source": "af36eb682b7ad415",
     "text": "Et si les deux solutions semblent convenir ?"
   },
   "introduction14": {
-    "source": "ef43177c0d205d8e",
-    "text": "En général, vous améliorez une seule application. Si vous hésitez entre deux approches, demandez à l’IA de créer des variantes dans <code>outputs/</code>. Elle préserve la version principale."
+    "source": "7b225b89e4741e27",
+    "text": "En général, vous améliorez une seule application. Si une description ne suffit pas pour départager deux solutions, demandez à l’IA de réaliser les deux."
   },
   "introduction15": {
-    "source": "a24733ab3fcd9001",
-    "text": "Deux versions qui répondent aux mêmes exigences peuvent offrir des expériences différentes. Essayez-les et choisissez ce qui vous convient."
+    "source": "76b6fa76a0751e9c",
+    "text": "L’IA conserve la version principale et crée les variantes dans <code>outputs/</code>. Passez de l’une à l’autre pour repérer les différences qui comptent pour vous."
   },
   "introduction16": {
-    "source": "b866737d1c00dd95",
-    "text": "Demandez à l’IA d’intégrer votre sélection à la version principale. Elle met à jour le code et la spécification. Vous poursuivez dans le même projet."
+    "source": "077a0c3951d43f4e",
+    "text": "Inutile de retenir une version en bloc. Dites à l’IA ce qui vous plaît dans chacune. Elle intègre votre sélection à la version principale et vérifie le résultat au regard de la spécification."
   },
   "introduction17": {
     "source": "734d8ac7340f43be",
@@ -304,8 +304,8 @@
     "text": "Créons un bloc-notes pour commencer"
   },
   "quickstart12": {
-    "source": "b67c1f8ee1cf9e8d",
-    "text": "Créons un bloc-notes pour noter la date de la prochaine réunion et la retrouver plus tard. La sauvegarde automatique et le mode nuit peuvent attendre. Commençons par enregistrer une note."
+    "source": "f5ba4ecdcccc5ea9",
+    "text": "Pendant une réunion, on aimerait noter la date de la prochaine. Demandons d’abord à l’IA un bloc-notes où enregistrer et rouvrir un texte. Nous choisirons l’interface et le mode d’enregistrement après un premier essai."
   },
   "quickstart13": {
     "source": "86c717a8031509ab",
@@ -472,8 +472,8 @@
     "text": "Le code est remplaçable"
   },
   "concepts14": {
-    "source": "518b49a8a03d3c1d",
-    "text": "En consignant les comportements convenus et les critères de vérification, vous pouvez remplacer l’implémentation. Vous savez ce qui tient au code actuel et ce qu’il faudra préserver dans la prochaine version."
+    "source": "8ad9ed8ff85b3a31",
+    "text": "Vos décisions doivent survivre à une réécriture du code. Plus vous confiez à l’IA la réalisation et les tests, plus il importe de préciser les comportements que vous avez choisis et les critères pour les vérifier. Une fois ces critères consignés, vous pourrez essayer un modèle plus performant et comparer les deux réalisations sur la base des mêmes exigences."
   },
   "concepts15": {
     "source": "9694992631cdc0bf",
@@ -488,12 +488,12 @@
     "text": "C’est en développant le logiciel qu’on découvre les besoins."
   },
   "concepts18": {
-    "source": "d068c9b5c0286b3a",
-    "text": "C’est pourquoi Kimjang adopte le <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://en.wikipedia.org/wiki/Iterative_and_incremental_development\">développement incrémental</a>. Créez, essayez et ajustez selon vos besoins. Si la première version suffit, vous pouvez vous arrêter là."
+    "source": "3fc472da7e6fe3b2",
+    "text": "C’est pourquoi Kimjang privilégie le <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://en.wikipedia.org/wiki/Iterative_and_incremental_development\">développement incrémental</a>. Créez d’abord la fonctionnalité souhaitée, puis intégrez une à une les exigences découvertes à l’usage. Si la première version vous convient, vous pouvez vous en tenir là."
   },
   "concepts19": {
-    "source": "c67345fa36e90e5f",
-    "text": "Quand mettre à jour la spécification ?"
+    "source": "34ee52e0fdf64c80",
+    "text": "Quels retours faut-il consigner dans la spécification ?"
   },
   "concepts20": {
     "source": "01dfd369cfa718dd",
@@ -504,20 +504,20 @@
     "text": "Amélioration du champ de saisie"
   },
   "concepts22": {
-    "source": "32f4fa0f6920b867",
-    "text": "Dans la première fenêtre de chat, Entrée envoie le message."
+    "source": "6273ca311c6e7e7e",
+    "text": "Créons un chat où la touche Entrée envoie le message."
   },
   "concepts23": {
-    "source": "68c04c56e407a75f",
-    "text": "Nous agrandissons le champ de saisie de la version principale pour permettre les retours à la ligne."
+    "source": "91d79f88bf954fbb",
+    "text": "En ajoutant plus tard un compteur de caractères, nous vérifions de nouveau l’effet de la touche Entrée."
   },
   "concepts24": {
-    "source": "411f230d8cece477",
-    "text": "Si Entrée doit insérer un saut de ligne, consignons cette règle et le résultat attendu dans la spécification principale."
+    "source": "f470917d8d329e16",
+    "text": "Consignons les règles de saisie et les critères de vérification dans la spécification principale."
   },
   "concepts25": {
-    "source": "ffe85de5e1aaf024",
-    "text": "« Je préfère la deuxième » ne dit pas si vous appréciez le saut de ligne ou le grand bouton d’envoi. L’IA précise la question si la réponse change le comportement à conserver."
+    "source": "00f011dbe12c2b77",
+    "text": "Vous demandez à l’IA une autre fenêtre de chat où Entrée insère un saut de ligne. Elle agrandit aussi le bouton d’envoi. Si vous lui dites que cette deuxième fenêtre est plus pratique, que doit-elle en retenir ?"
   },
   "concepts26": {
     "source": "12b16fab2b56f71e",
@@ -532,8 +532,8 @@
     "text": "<b>Utilisateur</b> Seulement le saut de ligne. Garde la taille actuelle du bouton et fais en sorte que seul ce bouton envoie le message."
   },
   "concepts29": {
-    "source": "c664d3dbeed44d22",
-    "text": "L’IA modifie alors la saisie dans le chat principal et vérifie sa conformité à la spécification. Si la demande est déjà claire, elle n’a pas à reposer la question."
+    "source": "531b02f27e256b24",
+    "text": "Vous avez choisi le saut de ligne et le mode d’envoi. L’IA avait agrandi le bouton à titre d’essai. Quand plusieurs changements se mêlent et que votre préférence reste ambiguë, l’IA vous demande ce qu’il faut garder."
   },
   "concepts30": {
     "source": "97648238df5a96d2",
@@ -556,16 +556,16 @@
     "text": "Avec Markdown, il faut lire le texte pour repérer les comportements convenus. En YAML, <code>rules</code> les regroupe et <code>tests</code> précise comment les vérifier. Déplacez une fonctionnalité dans un autre fichier et ses règles et tests suivent."
   },
   "concepts35": {
-    "source": "4dd27610306ba44c",
-    "text": "Une spécification valide garantit-elle le bon fonctionnement de l’application ?"
+    "source": "4479d3f59e1f26dd",
+    "text": "Vérifier la spécification suffit-il pour savoir comment fonctionne l’application ?"
   },
   "concepts36": {
-    "source": "883785b8ac815b57",
-    "text": "Difficile de définir tous les raccourcis clavier dès le début. Essayez le champ de saisie avant de décider du comportement à conserver."
+    "source": "028149c9e5aeb241",
+    "text": "Même si le YAML est correct, la touche Entrée peut encore envoyer le message dans le chat."
   },
   "concepts37": {
-    "source": "9ba783c244226fa5",
-    "text": "Après une modification, l’IA vérifie que le fichier est lisible et que la messagerie se comporte comme prévu."
+    "source": "f59717ac4a3b07d3",
+    "text": "L’IA vérifie donc séparément la structure de la spécification et le comportement réel du programme."
   },
   "concepts38": {
     "source": "a27cb9a67d3402f0",
@@ -604,16 +604,16 @@
     "text": "Passe-t-on à la ligne sans envoyer le message ?"
   },
   "concepts47": {
-    "source": "de48184c38337f1f",
-    "text": "Le nombre de règles et de tests donne une idée de l’étendue des vérifications. Inutile de répéter des consignes claires pour gonfler ces chiffres."
+    "source": "7bd6167da3905004",
+    "text": "La section <code>tests</code> de la spécification décrit les entrées et les résultats attendus. Pour les vérifier, l’IA doit utiliser l’application ou écrire et exécuter des tests."
   },
   "concepts48": {
-    "source": "5f6b2de77d74c1d1",
-    "text": "Il faut exécuter l’application pour vérifier les règles"
+    "source": "c1e18156ab65b505",
+    "text": "Exécutons le même test dans les deux fenêtres"
   },
   "concepts49": {
-    "source": "63cae50fdc2762be",
-    "text": "Si Entrée doit insérer un saut de ligne, appliquons le même test aux deux versions. Saisissez « Hi » et appuyez une fois sur Entrée. Voici les deux interfaces avant l’application de la nouvelle règle."
+    "source": "00b55c00461cb835",
+    "text": "Dans les deux fenêtres de départ, saisissez « Hi » et appuyez une fois sur Entrée. Nous pouvons maintenant comparer les résultats selon la règle de saut de ligne que vous avez choisie."
   },
   "concepts50": {
     "source": "846b2e3eff675ac2",
@@ -652,12 +652,12 @@
     "text": "<b class=\"pass\">PASS</b> · 0 envoyé"
   },
   "concepts59": {
-    "source": "aa36d81aa0867099",
-    "text": "Après intégration dans la version principale, vérifiez le saut de ligne et l’absence d’envoi. L’ancienne version reste disponible pour comparaison. À spécification identique, les résultats peuvent varier selon l’implémentation."
+    "source": "e7c1e9dfe04d68b0",
+    "text": "Au départ, les deux fenêtres étaient utilisables. C’est seulement après avoir défini le rôle de la touche Entrée que vous pouviez dire laquelle répondait à votre besoin."
   },
   "concepts60": {
-    "source": "7fcfd0b0812e9777",
-    "text": "L’usage peut changer vos priorités. Consignez uniquement ce que vous souhaitez conserver. Vous pouvez arrêter le développement dès que l’application vous convient."
+    "source": "b50750c6b953f265",
+    "text": "L’IA intègre le comportement choisi à la version principale et le vérifie à nouveau dans les mêmes conditions. Elle distingue les tests qu’elle n’a pas pu exécuter de ceux qui ont réussi."
   },
   "concepts61": {
     "source": "48c62a11c569ea07",
@@ -692,12 +692,12 @@
     "text": "Apprendre Kimjang par l’exemple"
   },
   "examples08": {
-    "source": "84ef76e48c0f7337",
-    "text": "Vous savez quelle fonction créer mais hésitez sur le comportement le plus pratique ? Commencez par une petite application. Chacun des six exemples aborde un problème de développement. Essayez la démo et comparez les demandes adressées à l’IA avec les résultats."
+    "source": "c6844e0e4b19d34b",
+    "text": "Est-ce pratique qu’une tâche cochée passe en bas de la liste ? Et s’il faut retrouver une tâche cochée par erreur ? C’est à l’usage que l’on découvre des situations auxquelles on n’avait pas pensé lors de la première demande."
   },
   "examples09": {
-    "source": "0b96c94039872960",
-    "text": "Commencez par Tâches du jour. Pour adopter Kimjang dans une application existante, passez directement au quatrième exemple, Flappy Cat."
+    "source": "05155c8e714f2098",
+    "text": "Essayez les six exemples pour voir comment vos choix se traduisent dans la spécification et la version suivante. Pour adopter Kimjang dans un projet existant, vous pouvez commencer par Flappy Cat."
   },
   "examples10": {
     "source": "56d63a9c94407850",
@@ -2048,44 +2048,44 @@
     "text": "Réalisez l’application selon la spécification et créez des variantes au besoin. Essayez et vérifiez le résultat, puis consignez les comportements convenus."
   },
   "svgkimjangloop03": {
-    "source": "0cb572ca5ca748ee",
-    "text": "Regroupez les exigences retenues"
+    "source": "fc6a2a976d612a87",
+    "text": "Les exigences convenues"
   },
   "svgkimjangloop04": {
-    "source": "8f26364b135a36af",
-    "text": "dans une même spécification."
+    "source": "6b431bdbf812c08f",
+    "text": "guident la prochaine version."
   },
   "svgkimjangloop05": {
-    "source": "8d091bbfcfef6333",
-    "text": "L’IA lit la spécification"
+    "source": "0347e2e81128bac5",
+    "text": "L’IA lit la demande et la spécification"
   },
   "svgkimjangloop06": {
-    "source": "851d9521276e3274",
-    "text": "et produit un logiciel fonctionnel."
+    "source": "2dbd4f1de3f30a87",
+    "text": "et crée une appli exécutable."
   },
   "svgkimjangloop07": {
-    "source": "9570af08319b81b1",
+    "source": "1ca8200f82b2739a",
     "text": "En cas de doute,"
   },
   "svgkimjangloop08": {
-    "source": "7c1ec4a861744866",
-    "text": "comparez des variantes."
+    "source": "22e4f09b6db06492",
+    "text": "essayez plusieurs versions."
   },
   "svgkimjangloop09": {
-    "source": "b06eeffed8c2074d",
-    "text": "Consignez le comportement"
+    "source": "9b49615b1a3412b5",
+    "text": "Après essai, l’IA consigne"
   },
   "svgkimjangloop10": {
-    "source": "a742c8e1262299cf",
-    "text": "à conserver dans les versions à venir."
+    "source": "a89323a0343f0c89",
+    "text": "vos choix dans la spécification."
   },
   "svgkimjangloop11": {
-    "source": "876be427f1396714",
-    "text": "Affinez les exigences à chaque"
+    "source": "c266d5e77abd107c",
+    "text": "À chaque nouvel essai,"
   },
   "svgkimjangloop12": {
-    "source": "2e8c907b154791a9",
-    "text": "cycle de création et d’essai."
+    "source": "1ca8117a14d68d55",
+    "text": "les besoins se précisent."
   },
   "svgkimjangloop13": {
     "source": "799ab5fb5bde23a4",
@@ -2696,8 +2696,8 @@
     "text": "Les tâches terminées descendent et la prochaine apparaît en tête. La spécification conserve cet ordre pour les prochaines versions."
   },
   "endTask": {
-    "source": "908dcb185a5d2672",
-    "text": "Si cette liste vous convient, vous pouvez vous arrêter ici. Reprenez le projet quand vous aurez besoin de dates limites. L’IA retrouvera vos décisions dans la spécification."
+    "source": "d5f953dacd5f282f",
+    "text": "Au départ, cocher les tâches suffisait. À l’usage, leur position dans la liste s’est aussi révélée importante. Si vous avez choisi un ordre, l’IA vérifiera cette règle même lorsque vous ajouterez des échéances. Si vous hésitez encore, prenez le temps d’essayer les deux variantes."
   },
   "endSkyTitle": {
     "source": "38abe0f6548e5034",
@@ -2708,8 +2708,8 @@
     "text": "La hauteur des passages varie. Quelle que soit la vitesse de chute, un clic fait remonter le chat à {speed} unités par seconde."
   },
   "endSky": {
-    "source": "01e73e404e46a654",
-    "text": "Nous avons consigné dans <code>project.yml</code> les comportements à conserver du jeu d’origine. Vous pouvez maintenant poursuivre le développement dans une nouvelle conversation à partir de ce fichier. Le coucher de soleil reste propre à cette version."
+    "source": "f96ada527edbf474",
+    "text": "Avec l’IA, vous avez retrouvé dans le code les règles du vol et du score sans recréer le jeu. Les règles à conserver figurent dans <code>project.yml</code>. Le coucher de soleil essayé ici n’est pas imposé aux prochaines versions."
   },
   "endPaintTitle": {
     "source": "963f2de8ce273b7d",
@@ -2728,8 +2728,8 @@
     "text": "Coloriez cinq cases d’un trait et appuyez sur Undo. Les cinq retrouvent leur couleur initiale."
   },
   "endPaint": {
-    "source": "f66fadcbc15e54f4",
-    "text": "L’image conserve l’icône terminée. Inscrire les gestes et les couleurs attendues dans la spécification permet de vérifier que la commande Undo fonctionne toujours de la même façon après une réécriture."
+    "source": "f42751e298402e18",
+    "text": "Le dessin fini ne dit pas si vous avez colorié les cases une par une ou tracé un seul trait. En essayant Undo, vous avez découvert que la façon de dessiner fait partie des exigences. Même si le code de l’historique change, vous pouvez reproduire les mêmes gestes et comparer le résultat."
   },
   "endGroveTitle": {
     "source": "633e052badbafd1a",
@@ -2740,8 +2740,8 @@
     "text": "Chaque gemme ramassée rapporte un point. Le jeu se met en pause pendant le choix d’une amélioration. Dépenser des gemmes ne fait pas baisser le score."
   },
   "endGrove": {
-    "source": "2c1d8c3f326ba11a",
-    "text": "Nous avons commencé par un seul fichier. Quand la spécification s’est allongée, nous l’avons divisée par fonctionnalité. Pour ajouter le score, il a suffi de modifier la partie consacrée aux gemmes. Les règles existantes du jeu restent les mêmes."
+    "source": "81bae16cb65a483c",
+    "text": "L’ajout de points pour les gemmes a montré l’intérêt de scinder la spécification. Seul le fichier des gemmes a changé. Le test existant a permis de vérifier que le jeu se met toujours en pause pendant le choix d’une amélioration."
   },
   "endTimeBefore": {
     "source": "b34fc05c93020310",
@@ -2756,8 +2756,8 @@
     "text": "Après réinitialisation, Bar démarre aussitôt avec les 50 minutes actuelles."
   },
   "endTime": {
-    "source": "f49a55a50063b45a",
-    "text": "La prochaine demande « Ajoute un signal sonore à la fin » s’appliquera à Orbit. Avoir modifié Bar en dernier ne change pas la cible par défaut."
+    "source": "40ebd32284220bfe",
+    "text": "Au départ, seul l’affichage du temps restant différait. À l’usage, le démarrage immédiat après réinitialisation s’est aussi révélé important. Si vous demandez ensuite « Ajoute un signal sonore à la fin », l’IA modifiera la version principale Orbit, même si elle a travaillé sur Bar en dernier."
   },
   "reverseStart": {
     "source": "696b07579aeed374",
@@ -2812,28 +2812,28 @@
     "text": "Ce que vous allez pratiquer"
   },
   "cq1": {
-    "source": "93cc9bc1aa79891d",
-    "text": "Et si je devais essayer avant de choisir ?"
+    "source": "d628c24e7056fe2e",
+    "text": "Faut-il déplacer les tâches cochées ou les laisser en place ?"
   },
   "cq2": {
     "source": "64719fccb1a9efed",
     "text": "Comment demander de modifier un seul minuteur ?"
   },
   "cq3": {
-    "source": "f8dfdefb47c65db0",
-    "text": "Pourquoi la commande Annuler échoue-t-elle alors que la spécification passe le contrôle ?"
+    "source": "90e419ede755c674",
+    "text": "Un Undo doit-il effacer une case ou tout le trait ?"
   },
   "cq4": {
     "source": "07aa3414737c4e6b",
     "text": "Comment garder les mêmes sensations de jeu dans la prochaine version ?"
   },
   "cq5": {
-    "source": "6bd84f26b2d6e208",
-    "text": "Puis-je retenir une fonctionnalité de chacune des trois versions ?"
+    "source": "9084518cd81c6884",
+    "text": "Comment compter les points des combos avec deux balles ?"
   },
   "cq6": {
-    "source": "94e2184e7b0b65c2",
-    "text": "Quelles règles faut-il modifier pour que les gemmes rapportent des points ?"
+    "source": "fe009b4140805134",
+    "text": "Et si la spécification devient trop longue pour un seul fichier ?"
   },
   "skySetup": {
     "source": "1d97ad001453a3e6",
@@ -2936,20 +2936,20 @@
     "text": "Cassez plusieurs briques avant le retour de la balle."
   },
   "brickMerge": {
-    "source": "d9235500e9977ed5",
-    "text": "Une question surgit au moment de la fusion"
+    "source": "af38dec84db514f6",
+    "text": "Faut-il un combo par balle ?"
   },
   "brickCombine": {
     "source": "6fcb579d10a824d0",
     "text": "Je veux réunir dans D l’angle de rebond de A, le mode multiballe de B et les combos de C. Garde les originaux intacts et montre-moi d’abord seulement le plan."
   },
   "brickPreview": {
-    "source": "879cccdefe064dad",
-    "text": "Créons une quatrième variante D en conservant A, B et C. C n’a qu’une balle. Le calcul des points quand deux balles cassent des briques à tour de rôle reste à décider."
+    "source": "f099dfd77ce6185b",
+    "text": "D réunira le réglage de l’angle de rebond de A, les deux balles de B et le combo de C. Dans C, il n’y avait qu’une balle. Comment compter les points quand les deux balles cassent des briques à tour de rôle ?"
   },
   "brickQuestion": {
-    "source": "b205f0bf7b6bf739",
-    "text": "La balle 1 casse une brique, puis la balle 2 en casse une, puis la balle 1 en casse une autre. Aucune n’a touché la raquette entre-temps. Un combo partagé rapporte 60 points, des combos séparés en rapportent 40. Que préférez-vous ?"
+    "source": "1dfdd9e9bd08b975",
+    "text": "La balle 1, la balle 2, puis la balle 1 cassent chacune une brique sans toucher la raquette. Le premier coup de la balle 2 rapporte-t-il 10 points, ou 20 parce que c’est le deuxième de la série ? Alternez entre les deux modes."
   },
   "brickShared": {
     "source": "9dbc747e48119fc8",
@@ -3012,8 +3012,8 @@
     "text": "L’essai se limite à D. La spécification principale ci-dessous ne contient pas encore de règle de combo."
   },
   "brickLesson": {
-    "source": "5f4fe092f9d6f9aa",
-    "text": "D sert à tester la combinaison. Sur demande, l’IA intègre les fonctions et règles retenues à la version principale et les vérifie ensemble. Elle ne remplace pas tous les fichiers par ceux de D."
+    "source": "6e85c38bd7119b2f",
+    "text": "On pensait qu’il suffirait de réunir les trois fonctions. En les combinant, on découvre un choix à faire. Quand une balle touche la raquette, le combo de l’autre doit-il aussi s’arrêter ? Essayez les deux options dans D. Si vous retenez la règle pour la version principale, l’IA la consigne avec ses critères de vérification."
   },
   "brickClear": {
     "source": "92792cb16ac4ae5b",
@@ -3352,8 +3352,8 @@
     "text": "Utilise le design {design} pour le bloc-notes principal."
   },
   "qsResult": {
-    "source": "7a6bf89b7c7e4ae7",
-    "text": "Vérifier les deux modes selon la nouvelle règle"
+    "source": "0fd6c284dee54232",
+    "text": "Rouvrons la même note avec les deux modes d’enregistrement"
   },
   "qsStylesHint": {
     "source": "858e70c235ee39fe",
@@ -3372,12 +3372,12 @@
     "text": "Le dossier contient <code>project.yml</code> et <code>app/index.html</code>. Enregistrez une note puis rouvrez le fichier. Sans demande de variante, il est normal que <code>outputs/</code> soit absent."
   },
   "conceptTrial": {
-    "source": "8cd512ed13eeaf5e",
-    "text": "Comparons les deux modes de saisie en créant une variante où Entrée insère un saut de ligne."
+    "source": "be61508430e3ff40",
+    "text": "Créons une autre fenêtre où Entrée insère un saut de ligne et où le bouton d’envoi est plus grand."
   },
   "conceptMerge": {
-    "source": "03ec9b963c22c9f5",
-    "text": "Intégrer uniquement le saut de ligne à la version principale et conserver la taille du bouton d’envoi."
+    "source": "7bbfd412d04d2380",
+    "text": "La version principale reprend seulement le saut de ligne et l’envoi par bouton. Le bouton garde sa taille."
   },
   "activateTitle": {
     "source": "caf4ffd41506e611",
@@ -3412,8 +3412,8 @@
     "text": "Affiche le nombre de caractères sous le champ. Garde le design et le mode d’enregistrement et vérifie le compteur à la réouverture du texte enregistré."
   },
   "qsFinish": {
-    "source": "3dcbfce96d0f08bc",
-    "text": "Modifiez la note et rouvrez-la. Le compteur évolue sans changer le design ni l’enregistrement. Continuez ainsi à enrichir la version principale. Les deux variantes restent disponibles pour comparaison."
+    "source": "4c04a2064db9f438",
+    "text": "Rouvrez la note. L’enregistrement fonctionne-t-il toujours de la même façon après l’ajout du compteur ? Si vous avez choisi un mode, l’IA pourra refaire le même test à la prochaine modification du code. Si vous hésitez, continuez à enregistrer manuellement et décidez plus tard."
   },
   "qsReopen": {
     "source": "b8fca4992bf2c91c",
@@ -3876,11 +3876,63 @@
     "text": "En première ligne, <code>kimjang: \"0.5\"</code> indique la version de la syntaxe. <code>project: Notepad</code> donne le nom choisi par l’IA. Seuls ces deux champs sont obligatoires. La suite dépend de votre demande."
   },
   "qsTestWhy": {
-    "source": "86e39c2f18e7574e",
-    "text": "Les deux règles semblent proches. Modifiez l’heure, fermez sans enregistrer puis rouvrez pour voir la différence. Une fois le mode choisi, on inscrit cette situation dans <code>tests</code> sous la règle."
+    "source": "435c0f48a6167e9a",
+    "text": "Après le changement d’horaire, vous voudrez sans doute retrouver 16 h. Mais si vous effacez le texte par erreur, vous préférerez peut-être rouvrir la dernière note enregistrée. L’IA consigne le comportement attendu dans <code>tests</code> dès que vous l’avez choisi."
   },
   "hintKimjang": {
     "source": "cee48ebfb28eee8a",
     "text": "Version de la spécification pour ce fichier"
+  },
+  "fitHeading": {
+    "source": "9ece1ecaa3029bd3",
+    "text": "Comment utiliser Kimjang avec vos outils de développement ?"
+  },
+  "fitIntro": {
+    "source": "1becf76dc7d56fa3",
+    "text": "Si les membres de votre équipe imaginent différemment une même fonctionnalité, réalisez ces variantes avec Kimjang et essayez-les ensemble. C’est en les comparant directement que vous pourrez préciser vos besoins. Voici comment répartir le travail avec les outils que vous utilisez déjà."
+  },
+  "fitProduct": {
+    "source": "36c416ead2ce5d03",
+    "text": "Outil"
+  },
+  "fitRole": {
+    "source": "d23767d8505156fa",
+    "text": "Rôle principal"
+  },
+  "fitTogether": {
+    "source": "7850538c1327c8bb",
+    "text": "Avec Kimjang"
+  },
+  "fitSpecRole": {
+    "source": "ba210121b9af63d1",
+    "text": "Planifier la réalisation à partir de la spécification et répartir les tâches."
+  },
+  "fitSpecUse": {
+    "source": "bc6240d364044dab",
+    "text": "Testez les variantes avec Kimjang, puis inscrivez le comportement retenu par l’équipe dans la spécification de Spec Kit."
+  },
+  "fitOpenRole": {
+    "source": "10935efcded40633",
+    "text": "Suivre, pour chaque proposition, ce qui change par rapport à la spécification actuelle."
+  },
+  "fitOpenUse": {
+    "source": "e6fa8343c820439e",
+    "text": "Ne consignez dans la proposition que le comportement retenu après essai. Gardez les variantes en suspens pour comparaison."
+  },
+  "fitCucumberRole": {
+    "source": "468487aaf091620e",
+    "text": "Relier chaque étape d’un scénario au code de test et l’exécuter."
+  },
+  "fitCucumberUse": {
+    "source": "5fa6e311d30417b4",
+    "text": "Traduisez les conditions importantes découvertes à l’usage en scénarios à vérifier à chaque passage en CI."
+  },
+  "fitLimit": {
+    "source": "f9261b7676e8d578",
+    "text": "Avec Kimjang v0.5, l’IA lit la spécification et choisit comment vérifier la réalisation. La portée des contrôles dépend du modèle et de l’environnement d’exécution. Pour les critères à satisfaire impérativement avant le déploiement, prévoyez des tests automatisés."
+  },
+  "brickDiagram": {
+    "source": "9c836a71f631fe18",
+    "text": "D combine le contrôle du rebond de A, les deux balles de B et les points consécutifs de C. Reste à définir le score de la deuxième balle."
   }
 }

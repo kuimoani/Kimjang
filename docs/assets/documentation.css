@@ -78,6 +78,25 @@ header .edition {font-family:var(--mono)}
 .review-sketch img {width:100%}
 .review-sketch p:first-child {margin-top:0}
 .review-sketch p:last-child {margin-bottom:0}
+.tool-fit table {
+  margin:24px 0;
+  width:100%;
+  table-layout:fixed;
+  border-collapse:collapse;
+  font-size:16px;
+  line-height:1.65;
+}
+.tool-fit th,.tool-fit td {
+  text-align:left;
+  padding:14px 16px;
+  border-bottom:1px solid #d2dfd7;
+  vertical-align:top;
+}
+.tool-fit thead th {background:#e6ecdd}
+.tool-fit tbody th {vertical-align:middle}
+.tool-fit th:first-child {width:22%}
+.tool-fit th:nth-child(2) {width:34%}
+.tool-fit tbody a {font-weight:650}
 .introduction .inspiration {
   display:flex;
   align-items:center;

@@ -81,7 +81,7 @@
 <article class="focus essay notepad-guide">
 <div class="intro">
 <h1>先来做一个记事本吧</h1>
-<p>我们来做个记事本，开会时记下下次的安排，过后还能打开查看。先不用考虑自动保存或夜间模式，试着存一条笔记吧。</p>
+<p>开会时定下了下次会议的时间，想随手记下来。先让 AI 做一个能保存文字、重新打开查看的记事本吧。界面怎么设计、用哪种方式保存，试过再决定。</p>
 <img class="notepad-vision" src="../assets/notepad/vision.webp" width="1740" height="696" alt="一个人坐在电脑前，想象着一个像横线纸一样的记事本。">
 </div>
 
@@ -201,9 +201,9 @@
 </div>
 </div>
 <div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
-<p>只读保存规则，差异似乎很小。修改时间后不保存就关闭，再重新打开，区别就很明显了。选定保存方式后，会把这个情形记在相应规则的 <code>tests</code> 里。</p>
+<p>如果刚改了会议时间，你大概希望保留改后的下午 4 点。可要是不小心删了内容，你可能更想重新打开上次保存的文字。确定希望看到哪种结果后，AI 会把相应条件记在 <code>tests</code> 里。</p>
 <div class="code"><div>project.yml · 应用更改后的主版本规范</div><pre id="chosen"></pre></div>
-<div id="verify"><h3>用新的保存规则检查两种方式</h3>
+<div id="verify"><h3>用两种保存方式重新打开同一条笔记</h3>
 <div id="checks" aria-live="polite">
   <table class="reference-grid">
     <thead><tr><th scope="col">检查项</th><th scope="col">预期结果</th><th scope="col">A · 手动保存</th><th scope="col">B · 自动保存</th></tr></thead>
@@ -221,7 +221,7 @@
 <div class="pad-head"><label for="final-note">主版本</label><button class="button" data-save>保存</button><span data-auto>自动保存</span></div>
 <textarea id="final-note" rows="2"></textarea>
 <div class="pad-bar"><output></output><button class="capture" data-open>重新打开</button></div></div>
-<p>修改笔记再重新打开。字数变了，选定的设计和保存方式仍然不变。可以这样继续给主版本加功能。以后想再比较，随时能打开那两个备选版本。</p><p><a href="outputs.html">查看工作目录的选择方法和变更记录 →</a></p>
+<p>重新打开笔记看看。加上字数统计后，保存方式还和原来一样吗？如果已经选好保存方式，下次改代码时，AI 就可以按相同的条件再检查一次。如果暂时没定，也可以继续手动保存，等以后再决定。</p><p><a href="outputs.html">查看工作目录的选择方法和变更记录 →</a></p>
 </section>
 </article>
 <!-- pager -->

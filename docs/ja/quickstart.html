@@ -81,7 +81,7 @@
 <article class="focus essay notepad-guide">
 <div class="intro">
 <h1>最初のプロジェクトはメモ帳にしましょう</h1>
-<p>会議中に次の予定を書き留め、後で読み返せるメモ帳を作ってみましょう。自動保存やダークモードは後で考えるとして、まずはメモを1件保存してみます。</p>
+<p>会議で決まった次回の日程をメモしておきたいとします。まずは文章を保存して開き直せるメモ帳を AI に作ってもらいましょう。画面のデザインや保存方法は、使ってみてから決めます。</p>
 <img class="notepad-vision" src="../assets/notepad/vision.webp" width="1740" height="696" alt="ノートパソコンの前で、罫線の入った紙のようなメモ帳を思い描く人。">
 </div>
 
@@ -201,9 +201,9 @@
 </div>
 </div>
 <div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
-<p>保存ルールの違いは小さく見えますが、時刻を書き換え、保存せずに閉じて開き直すと違いがはっきりします。保存方法を選ぶと、この状況を該当ルールの <code>tests</code> に記録します。</p>
+<p>会議の時間を変更したなら、16時のまま残ってほしいでしょう。一方、誤って文章を消してしまったら、最後に保存した内容を開き直したいはずです。どの動作を期待するか決めると、AI がその条件を <code>tests</code> に記録します。</p>
 <div class="code"><div>project.yml · 反映後のメイン版の仕様</div><pre id="chosen"></pre></div>
-<div id="verify"><h3>新しい保存ルールで両方を確かめると</h3>
+<div id="verify"><h3>保存方法を変えて同じメモを開き直すと</h3>
 <div id="checks" aria-live="polite">
   <table class="reference-grid">
     <thead><tr><th scope="col">確認項目</th><th scope="col">期待結果</th><th scope="col">A · 手動保存</th><th scope="col">B · 自動保存</th></tr></thead>
@@ -221,7 +221,7 @@
 <div class="pad-head"><label for="final-note">メイン版</label><button class="button" data-save>保存</button><span data-auto>自動保存</span></div>
 <textarea id="final-note" rows="2"></textarea>
 <div class="pad-bar"><output></output><button class="capture" data-open>開き直す</button></div></div>
-<p>メモを直して開き直しましょう。文字数が変わっても、選んだデザインと保存方法はそのままです。こうしてメイン版に機能を追加し続けられます。また比べたくなったら、2つの別案を開いてみてください。</p><p><a href="outputs.html">作業フォルダーの選び方と変更履歴を見る →</a></p>
+<p>メモを開き直してみてください。文字数の表示を追加しても、保存方法は変わっていませんか？ 保存方法を決めておけば、次にコードを修正するときも AI が同じ条件で確認できます。保留した場合は、手動保存を使い続けながら後で決めても構いません。</p><p><a href="outputs.html">作業フォルダーの選び方と変更履歴を見る →</a></p>
 </section>
 </article>
 <!-- pager -->

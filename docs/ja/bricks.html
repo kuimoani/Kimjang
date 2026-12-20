@@ -119,13 +119,13 @@ features:
   - Combo</pre></div>
 </section>
 <section><div class="tag">02　/　Selective Merge</div>
-<h2>3つの機能を合わせると、新たな疑問が生まれます</h2>
+<h2>ボールが2個なら、コンボも別々に数えますか？</h2>
 <div class="agent-prompt"><blockquote>A の反射角、B のマルチボール、C のコンボを合わせた D を作りたい。元の3つはそのまま残して、まずは計画だけ見せて。</blockquote></div>
-<div class="merge-preview">
+<div class="merge-preview" id="merge-preview">
 <strong>Merge Preview</strong>
-<div class="merge-source"><span>A　↗</span><span>B　● ●</span><span>C　×3</span><b>→　D</b></div>
-<p>A、B、C を残して4つ目の案 D を作る計画です。C ではボールが1個だけだったため、2個のボールが交互にブロックを壊したときの得点は未定です。</p></div>
-<p>1個目、2個目、また1個目の順に、ボールがブロックを一つずつ壊しました。どちらもまだパドルに触れていません。コンボを共有すると60点、別々に数えると40点です。どちらが楽しそうですか？</p>
+<img src="../assets/merge-bricks.svg" width="780" height="206" alt="A の反射角の調整、B の2個のボール、C の連続得点を合わせた D では、2個目のボールの得点ルールを決める必要があります。">
+<p>A の反射角の調整、B のマルチボール、C のコンボを合わせて D を作る予定です。C ではボールは1個でした。今度は2個のボールが交互にブロックを壊します。得点はどう計算すればよいでしょうか？</p></div>
+<p>パドルに触れる前に、ボール1、ボール2、再びボール1の順でブロックを1つずつ壊しました。ボール2の最初の得点は10点でしょうか？ それとも連続で2つ目とみなして20点でしょうか？ 2つの方式を切り替えてみてください。</p>
 <div class="actions">
 <button class="capture" data-policy="shared" aria-pressed="true">コンボを共有</button>
 <button class="capture" data-policy="separate" aria-pressed="false">ボールごとに集計</button>
@@ -155,7 +155,7 @@ features:
 <div><dt>最初の依頼</dt><dd>ブラウザで遊べるブロック崩しを3通り作って。A はボールがパドルに当たる位置で反射角を調整できるようにして。B はアイテムを取るとボールが2個になるようにして。C はパドルに当たるまでに連続で壊したブロックに10点、20点、30点と加点して。</dd></div>
 <div><dt>現在の動作</dt><dd id="decision" aria-live="polite"></dd></div>
 </dl>
-<p class="takeaway">D は組み合わせを試すために作りました。メイン版への反映を決めると、AI が必要な機能とルールを取り込み、まとめて検証します。D のファイルで丸ごと上書きすることはありません。</p>
+<p class="takeaway">最初は3つの機能を取り込むだけで済むと思っていました。ところが組み合わせてみると、片方がパドルに触れたとき、もう片方のコンボも途切れるかどうかを決める必要がありました。D で十分に試してメイン版に取り込むと決めたら、AI がルールと検証条件を一緒に記録します。</p>
 </section>
 </article>
 <!-- pager -->

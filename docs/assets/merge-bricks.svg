@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="206" viewBox="0 0 780 206">
+  <defs>
+    <g id="panel">
+      <rect width="148" height="180" y="6" rx="16" fill="#142544"/>
+      <path d="M16 45h116" stroke="#364566"/>
+    </g>
+    <g id="paddle">
+      <rect width="74" height="11" x="-37" y="-5" rx="5" fill="#81ddc4"/>
+      <path d="M-30-2h60" stroke="#d4ffea" stroke-linecap="round" stroke-width="3"/>
+    </g>
+    <g id="ball">
+      <circle r="8" fill="#fff6dc"/>
+      <circle r="3" cx="-2" cy="-2" fill="white"/>
+    </g>
+    <g id="row">
+      <rect width="33" height="13" rx="3"/>
+      <rect x="38" width="33" height="13" rx="3"/>
+      <rect x="76" width="33" height="13" rx="3"/>
+    </g>
+  </defs>
+  <g transform="translate(2 5)" font-family="ui-monospace,monospace" font-weight="bold" font-size="20" fill="#fff6dc" text-anchor="middle">
+    <use href="#panel"/><text x="74" y="33">A</text>
+    <use href="#panel" x="175"/><text x="249" y="33">B</text>
+    <use href="#panel" x="350"/><text x="424" y="33">C</text>
+    <g stroke="#30664b" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M156 96h11m-5.5-5.5v11m169.5-5.5h11m-5.5-5.5v11M511 96h35l-10-10m10 10-10 10"/>
+    </g>
+    <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M48 68 99 151 127 69" stroke="#f7c461" stroke-width="3" stroke-dasharray="4 7"/>
+      <path d="m116 76 12-11 3 16" stroke="#f7c461" stroke-width="3"/>
+      <path d="M99 151 25 100" stroke="#7684a8" stroke-width="2" stroke-dasharray="4 6"/>
+    </g>
+    <use href="#ball" x="99" y="148"/>
+    <use href="#paddle" x="74" y="162"/>
+    <g transform="translate(249 117)">
+      <path d="M0 38V0L-42-40M0 0 42-40" stroke="#81ddc4" stroke-width="3" stroke-dasharray="4 5" fill="none"/>
+      <circle r="16" fill="#51c992"/><path d="M-8 0H8M0-8V8" stroke="#142544" stroke-width="4" stroke-linecap="round"/>
+      <use href="#ball" x="-42" y="-40"/><use href="#ball" x="42" y="-40"/>
+      <use href="#paddle" y="45"/>
+    </g>
+    <g transform="translate(373 66)">
+      <rect width="41" height="16" rx="4" fill="#ffca65"/>
+      <rect y="34" width="41" height="16" rx="4" fill="#fc866e"/>
+      <rect y="68" width="41" height="16" rx="4" fill="#bbadff"/>
+      <text x="80" y="15">+10</text><text x="80" y="49">+20</text><text x="80" y="83">+30</text>
+    </g>
+    <rect x="559" y="1" width="216" height="190" rx="17" fill="#142544" stroke="#478168" stroke-width="3"/>
+    <text x="667" y="31" fill="#99eed0">D</text>
+    <g transform="translate(593 46)">
+      <use href="#row" fill="#fc866e"/><rect x="114" width="33" height="13" fill="#fc866e" rx="3"/>
+      <rect x="38" y="18" width="33" height="13" fill="#ffca65" rx="3"/>
+      <rect x="76" y="18" width="33" height="13" fill="#ffca65" rx="3"/>
+      <path d="M14 42 85 114 132 42" stroke="#92adcf" stroke-width="2.5" stroke-dasharray="4 6" fill="none"/>
+      <use href="#ball" x="14" y="42"/><use href="#ball" x="132" y="42"/>
+      <text x="20" y="84" fill="#ffca65">+10</text><text x="135" y="84" fill="#ffca65" font-size="25">+?</text>
+      <use href="#paddle" x="70" y="121"/>
+    </g>
+  </g>
+</svg>

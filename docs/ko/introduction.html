@@ -82,28 +82,41 @@
 <img src="../assets/intro/development-approaches.png" width="800" height="735" alt="Waterfall은 자재와 기초 공사부터, Agile은 텐트와 작은 집부터, AI는 화려한 성에서 시작해 모두 같은 파란 집으로 끝나는 그림">
 <figcaption>그림 출처 · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7538631887972401153/" target="_blank" rel="noopener noreferrer">LinkedIn 게시물</a></figcaption>
 </figure>
-<p>직접 써 보니 무엇을 바꿔야 할지 알겠습니다. 그런데 대화가 길어지고 코드가 여러 번 바뀌면 그동안 내린 결정을 어디서 다시 확인할 수 있을까요?</p>
+<p>Kimjang은 AI와 함께 소프트웨어를 만들어 보면서 요구사항을 발견하고 구체화하는 개발 방법론입니다. 직접 써 보고 나면 바꾸고 싶은 부분과 그대로 두고 싶은 부분이 보입니다. 다음에도 꼭 지켜야 할 결정은 어디에 남겨 두면 좋을까요?</p>
 </div>
 
 <section id="compiler">
 <h2>AI가 Compiler라면, Source Code는 무엇일까요?</h2>
-<p>프롬프트에는 지금 바꾸고 싶은 내용을, YAML 명세에는 앞으로도 지켜야 할 동작을 적습니다. AI가 이 둘을 읽고 실행할 수 있는 프로그램을 만드는 과정을 컴파일에 비유할 수 있습니다.</p>
+<p>프롬프트에는 지금 만들고 싶은 기능을, YAML 명세에는 앞으로도 지켜야 할 동작을 적습니다. 이 둘을 Source Code로 보면, 실행할 수 있는 프로그램으로 바꿔 주는 AI가 Compiler 역할을 합니다.</p>
 <img class="compiler-sketch" src="../assets/intro/compiler.webp" width="1764" height="721" alt="프롬프트와 YAML 명세를 읽은 AI가 서로 다른 구현을 만들어 내는 과정">
-<p id="prompt">처음에는 원하는 기능을 한 문장으로 설명해도 됩니다. Kimjang Skill을 쓰는 AI는 앱을 만들고, 합의한 요구사항을 프로젝트 루트의 <code>project.yml</code>에 기록합니다.</p>
-<p id="structure">새 대화에서 이어서 작업할 때도 이 파일이 기준입니다. AI는 현재 코드를 명세와 대조해 무엇을 유지해야 하는지 파악하고, 수정한 뒤에는 그 동작을 직접 검사합니다.</p>
+<p id="prompt">처음에는 한 문장으로 시작해도 됩니다. Kimjang Skill을 사용하는 AI가 구현 방법을 정하고 첫 버전을 만듭니다. 직접 써 보고 어떤 동작을 유지할지 알려 주면 AI가 프로젝트 루트의 <code>project.yml</code>에 기록합니다.</p>
+<p id="structure">구현 방법과 테스트 코드 작성은 AI에게 맡길 수 있습니다. 어떤 동작이 필요한지는 직접 써 본 사람이 결정합니다. 새 대화에서 다른 AI와 작업하더라도 그 결정은 명세에 남아 다음 구현의 기준이 됩니다.</p>
 </section>
 
 <section id="alternatives">
 <h2>두 가지 방법이 모두 괜찮아 보인다면요?</h2>
 <div class="review-sketch">
 <div>
-<p>평소에는 메인 앱 하나를 계속 개선합니다. 어떤 방식이 더 편한지 판단하기 어려울 때만 AI에게 비교할 버전을 요청하세요. AI는 메인을 보존하고 <code>outputs/</code>에 대안을 만듭니다.</p>
-<p id="test">두 버전이 같은 요구사항을 만족하더라도 사용감은 다를 수 있습니다. 직접 써 보고 원하는 차이를 골라 보세요.</p>
+<p>평소에는 메인 앱 하나를 계속 개선합니다. 말로만 비교하기 어렵다면 AI에게 두 가지 방식으로 만들어 달라고 해 보세요.</p>
+<p id="test">AI는 메인을 그대로 두고 <code>outputs/</code>에 비교용 버전을 만듭니다. 두 버전을 번갈아 써 보면서 어떤 차이가 중요한지 확인하세요.</p>
 </div>
 <img src="../assets/intro/review.webp" width="840" height="560" alt="두 구현을 나란히 써 보면서 다음 버전에도 유지할 동작을 기록하는 개발자">
 </div>
-<p>마음에 든 부분을 메인에 적용해 달라고 하면 AI가 코드와 명세를 함께 갱신합니다. 다음 작업도 같은 프로젝트에서 이어집니다.</p>
+<p>하나를 통째로 고를 필요는 없습니다. 각 버전에서 마음에 든 부분을 알려 주면 AI가 메인에 반영하고 명세와 함께 검증합니다.</p>
 <a class="link" href="outputs.html">메인과 비교용 버전 →</a>
+</section>
+<section id="fit" class="tool-fit">
+<h2 id="fit-tools">이미 쓰고 있는 개발 도구와 어떻게 함께 쓸까요?</h2>
+<p>팀에서 같은 기능을 두고 서로 다른 모습을 떠올린다면, Kimjang으로 각자 생각한 방식을 구현해 함께 써 보세요. Kimjang의 강점은 이렇게 직접 비교하며 요구사항을 구체화하는 데 있습니다. 팀에서 이미 쓰는 도구가 있다면 다음과 같이 역할을 나눌 수 있습니다.</p>
+<table aria-labelledby="fit-tools">
+<thead><tr><th scope="col">도구</th><th scope="col">주요 역할</th><th scope="col">Kimjang과 함께 쓸 때</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://github.github.com/spec-kit/workflows/overview.html" target="_blank" rel="noopener noreferrer">GitHub Spec Kit</a></th><td>명세를 바탕으로 구현 계획을 세우고 작업을 나눕니다.</td><td>Kimjang으로 대안을 시험한 뒤 팀이 선택한 동작을 Spec Kit 명세에 담습니다.</td></tr>
+<tr><th scope="row"><a href="https://github.com/Fission-AI/OpenSpec/blob/main/docs/concepts.md" target="_blank" rel="noopener noreferrer">OpenSpec</a></th><td>현재 명세에서 무엇이 달라지는지 변경안별로 관리합니다.</td><td>실험에서 채택한 동작만 변경안에 적고, 보류한 대안은 비교용으로 남깁니다.</td></tr>
+<tr><th scope="row"><a href="https://cucumber.io/docs/cucumber/step-definitions/" target="_blank" rel="noopener noreferrer">Cucumber</a></th><td>시나리오의 각 단계를 테스트 코드에 연결해 실행합니다.</td><td>직접 써 보며 찾은 중요한 조건을 시나리오로 옮겨 CI에서 반복 검증합니다.</td></tr>
+</tbody>
+</table>
+<p>Kimjang v0.5에서는 AI가 명세를 읽고 검증 방법을 정합니다. 모델과 실행 환경에 따라 검증 범위가 달라지므로, 배포 전에 반드시 통과해야 할 조건은 자동화 테스트로 관리하는 편이 좋습니다.</p>
 </section>
 <div class="inspiration" role="note" id="inspiration-title">
 <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21 3.5 12.4A5.7 5.7 0 0 1 12 4.8a5.7 5.7 0 0 1 8.5 7.6Z"/></svg>

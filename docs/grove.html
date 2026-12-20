@@ -379,7 +379,7 @@ tests:
 <div><dt>First request</dt><dd>Build a browser game where I move a sprout to dodge shadows for 30 seconds. I’ll just steer. Have the sprout attack the nearest enemy automatically.</dd></div>
 <div><dt>What changed</dt><dd>Each gem earns one point. The game pauses while you choose an upgrade, and spending gems leaves your score intact.</dd></div>
 </dl>
-<p class="takeaway">We started with a single file and split it by feature as the spec grew. When we added scoring, we only had to update the Gems spec. The existing game rules still hold.</p>
+<p class="takeaway">Adding points for gems showed why splitting the spec helped. You only needed to edit the Gems spec, and the existing test still checked that the game paused while you chose an upgrade.</p>
 </section>
 </article>
 <!-- pager -->

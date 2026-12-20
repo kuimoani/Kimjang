@@ -82,28 +82,41 @@
 <img src="../assets/intro/development-approaches.png" width="800" height="735" alt="Waterfall comienza con materiales de construcción y una base sólida; Agile, con una tienda; y AI, con un castillo. Las tres terminan con la misma “casa azul”.">
 <figcaption>Ilustración · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7538631887972401153/" target="_blank" rel="noopener noreferrer">Publicación en LinkedIn</a></figcaption>
 </figure>
-<p>Al probar la aplicación vemos qué cambiar. Pero cuando la conversación se alarga y el código ya ha cambiado varias veces, ¿dónde consultamos lo que habíamos decidido?</p>
+<p>Con Kimjang descubres y concretas los requisitos mientras desarrollas software con la IA. Al probarlo, ves qué te gustaría cambiar y qué prefieres conservar. ¿Dónde puedes anotar las decisiones que deben respetarse en las próximas versiones?</p>
 </div>
 
 <section id="compiler">
 <h2>Si la IA es el compilador, ¿cuál es nuestro código fuente?</h2>
-<p>En el prompt describes lo que quieres cambiar ahora. En la especificación YAML anotas qué debe seguir funcionando igual. Cuando la IA lee ambos y genera un programa ejecutable, el proceso se parece a la compilación.</p>
+<p>En el prompt describes la función que quieres crear ahora. En la especificación YAML anotas qué debe seguir funcionando igual en el futuro. Si ambos son el código fuente, la IA hace de compilador al convertirlos en un programa ejecutable.</p>
 <img class="compiler-sketch" src="../assets/intro/compiler.webp" width="1764" height="721" alt="La IA lee el prompt y la especificación YAML y genera distintas implementaciones.">
-<p id="prompt">Para empezar basta una frase sobre la función que quieres. Con la Skill de Kimjang, la IA crea la aplicación y registra los requisitos acordados en <code>project.yml</code>, en la raíz del proyecto.</p>
-<p id="structure">Este archivo sigue siendo la referencia al abrir otra conversación. La IA compara el código con la especificación para saber qué conservar y comprueba ese comportamiento después de los cambios.</p>
+<p id="prompt">Puedes empezar con una sola frase. Con la Skill de Kimjang, la IA decide cómo implementar la función y crea la primera versión. Pruébala y dile qué comportamiento quieres conservar. La IA lo registrará en <code>project.yml</code>, en la raíz del proyecto.</p>
+<p id="structure">Puedes dejar que la IA elija cómo implementar la función y escriba las pruebas. Quien usa el programa decide cómo debe funcionar. Aunque abras otra conversación con una IA distinta, las decisiones quedan en la especificación y orientan la siguiente implementación.</p>
 </section>
 
 <section id="alternatives">
 <h2>¿Y si las dos opciones parecen buenas?</h2>
 <div class="review-sketch">
 <div>
-<p>Lo habitual es mejorar una sola aplicación principal. Si te cuesta decidir qué opción es más cómoda, pide a la IA versiones para comparar. La IA conserva la principal y crea las alternativas en <code>outputs/</code>.</p>
-<p id="test">Dos versiones pueden cumplir los mismos requisitos y ofrecer experiencias distintas. Prueba ambas y decide qué te gusta de cada una.</p>
+<p>Lo habitual es seguir mejorando una sola aplicación. Si cuesta comparar dos ideas solo con palabras, pídele a la IA que implemente ambas.</p>
+<p id="test">La IA conserva la versión principal y crea alternativas en <code>outputs/</code>. Prueba ambas versiones por turnos para ver qué diferencias te importan.</p>
 </div>
 <img src="../assets/intro/review.webp" width="840" height="560" alt="Un desarrollador compara dos versiones y anota qué comportamientos deben mantenerse.">
 </div>
-<p>Pide a la IA que aplique lo que te gusta a la versión principal. Actualizará el código y la especificación para que puedas seguir trabajando en el mismo proyecto.</p>
+<p>No tienes que elegir una versión entera. Dile a la IA qué te gustó de cada una. Incorporará esas partes a la versión principal y verificará tanto la implementación como la especificación.</p>
 <a class="link" href="outputs.html">Versión principal y alternativas →</a>
+</section>
+<section id="fit" class="tool-fit">
+<h2 id="fit-tools">¿Cómo encaja Kimjang con las herramientas que ya usas?</h2>
+<p>Si en tu equipo hay distintas ideas sobre cómo debería funcionar algo, usa Kimjang para implementarlas y probarlas en grupo. El punto fuerte de Kimjang es que permite concretar los requisitos al comparar las alternativas en la práctica. Así puedes combinarlo con las herramientas que ya usas.</p>
+<table aria-labelledby="fit-tools">
+<thead><tr><th scope="col">Herramienta</th><th scope="col">Función principal</th><th scope="col">Cómo combinarla con Kimjang</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://github.github.com/spec-kit/workflows/overview.html" target="_blank" rel="noopener noreferrer">GitHub Spec Kit</a></th><td>Permite planificar la implementación y dividirla en tareas a partir de la especificación.</td><td>Prueba alternativas con Kimjang e incluye en la especificación de Spec Kit el comportamiento que eligió el equipo.</td></tr>
+<tr><th scope="row"><a href="https://github.com/Fission-AI/OpenSpec/blob/main/docs/concepts.md" target="_blank" rel="noopener noreferrer">OpenSpec</a></th><td>Registra qué cambia en la especificación actual con cada propuesta.</td><td>Incluye en la propuesta solo los comportamientos que el equipo haya adoptado tras las pruebas. Conserva las demás alternativas para compararlas más adelante.</td></tr>
+<tr><th scope="row"><a href="https://cucumber.io/docs/cucumber/step-definitions/" target="_blank" rel="noopener noreferrer">Cucumber</a></th><td>Vincula cada paso de un escenario con código de prueba y lo ejecuta.</td><td>Convierte las condiciones importantes que descubriste al usar la aplicación en escenarios y ejecútalos en cada ciclo de CI.</td></tr>
+</tbody>
+</table>
+<p>En Kimjang v0.5, la IA lee la especificación y decide cómo verificarla. El alcance de la verificación depende del modelo y del entorno de ejecución. Conviene automatizar las pruebas que deban superarse antes de cada despliegue.</p>
 </section>
 <div class="inspiration" role="note" id="inspiration-title">
 <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21 3.5 12.4A5.7 5.7 0 0 1 12 4.8a5.7 5.7 0 0 1 8.5 7.6Z"/></svg>

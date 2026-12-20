@@ -82,28 +82,41 @@
 <img src="../assets/intro/development-approaches.png" width="800" height="735" alt="ウォーターフォールは建材と基礎から、アジャイルはテントから、AI は城から始まり、最後はどれも同じ青い家になります。">
 <figcaption>図の出典 · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7538631887972401153/" target="_blank" rel="noopener noreferrer">LinkedIn の投稿</a></figcaption>
 </figure>
-<p>使ってみると、何を変えたいかが見えてきます。では、会話が長くなり、コードを何度も書き換えた後、これまでの決定はどこで確認できるでしょうか？</p>
+<p>Kimjang は、AI と一緒にソフトウェアを作りながら、要件を見つけて具体化していく開発手法です。実際に使ってみると、変えたいところと残したいところが見えてきます。次のバージョンでも守りたい取り決めは、どこに残すのがよいでしょうか？</p>
 </div>
 
 <section id="compiler">
 <h2>AI がコンパイラなら、私たちのソースコードは何でしょうか？</h2>
-<p>今変えたいことはプロンプトに、これからも守るべき挙動は YAML 仕様に書きます。AI が両方を読み、実行できるプログラムを作る過程は、コンパイルにたとえられます。</p>
+<p>今作りたい機能はプロンプトに、今後も守りたい動作は YAML 仕様書に書きます。この2つをソースコードと考えると、実行可能なプログラムに変換する AI がコンパイラに当たります。</p>
 <img class="compiler-sketch" src="../assets/intro/compiler.webp" width="1764" height="721" alt="AI がプロンプトと YAML 仕様を読み、異なる実装を作る流れ">
-<p id="prompt">最初は欲しい機能を一言で伝えるだけでも十分です。Kimjang Skill を使う AI がアプリを作り、合意した要件をプロジェクトのルートにある <code>project.yml</code> に記録します。</p>
-<p id="structure">新しい会話で作業を再開するときも、このファイルが基準です。AI は現在のコードと仕様を照らし合わせて残すべき挙動を把握し、変更後にその動作を確かめます。</p>
+<p id="prompt">最初は一言で十分です。Kimjang Skill を使う AI が実装方法を選び、最初のバージョンを作ります。実際に使ってみて、残したい動作を伝えると、AI がプロジェクトのルートにある <code>project.yml</code> に記録します。</p>
+<p id="structure">実装方法の選択やテストコードの作成は AI に任せられます。どんな動作が必要かを決めるのは、実際に使った人です。新しい会話で別の AI と作業するときも、仕様書に残した決定が次の実装の基準になります。</p>
 </section>
 
 <section id="alternatives">
 <h2>どちらの案もよさそうなときは？</h2>
 <div class="review-sketch">
 <div>
-<p>普段はメインのアプリを改良していきます。どちらが使いやすいか迷ったときだけ、AI に比較用のバージョンを頼みましょう。AI はメイン版を残し、<code>outputs/</code> に別案を作ります。</p>
-<p id="test">同じ要件を満たす2つのバージョンでも、使い心地は違うことがあります。実際に試して、どの違いを取り入れたいか選びましょう。</p>
+<p>普段はメイン版を少しずつ改良していきます。言葉だけでは比べにくいときは、AI に2通り作ってもらいましょう。</p>
+<p id="test">AI はメイン版をそのままにして、<code>outputs/</code> に比較用のバージョンを作ります。2つを交互に使って、どの違いが大切かを確かめてください。</p>
 </div>
 <img src="../assets/intro/review.webp" width="840" height="560" alt="開発者は、2つのバージョンを比較し、どの機能を維持するかを記録しています。">
 </div>
-<p>気に入った部分をメイン版に取り入れるよう頼むと、AI がコードと仕様を一緒に更新します。その後も同じプロジェクトで開発を続けられます。</p>
+<p>どちらか一方を丸ごと選ぶ必要はありません。それぞれの気に入った部分を伝えると、AI がメイン版に取り込み、仕様と実際の動作を確かめます。</p>
 <a class="link" href="outputs.html">メイン版と比較用のバージョン →</a>
+</section>
+<section id="fit" class="tool-fit">
+<h2 id="fit-tools">今使っている開発ツールとどう組み合わせますか？</h2>
+<p>同じ機能でも、チームのメンバーが思い描くものは違うかもしれません。そんなときは Kimjang でそれぞれの案を実装し、全員で使い比べてみましょう。実際に比較しながら要件を具体化できるのが Kimjang の強みです。チームで使い慣れたツールがあれば、次のように役割を分けられます。</p>
+<table aria-labelledby="fit-tools">
+<thead><tr><th scope="col">ツール</th><th scope="col">主な役割</th><th scope="col">Kimjang と組み合わせる場合</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://github.github.com/spec-kit/workflows/overview.html" target="_blank" rel="noopener noreferrer">GitHub Spec Kit</a></th><td>仕様をもとに実装計画を立て、タスクに分けます。</td><td>Kimjang で複数の案を試し、チームが選んだ動作を Spec Kit の仕様書に記録します。</td></tr>
+<tr><th scope="row"><a href="https://github.com/Fission-AI/OpenSpec/blob/main/docs/concepts.md" target="_blank" rel="noopener noreferrer">OpenSpec</a></th><td>現行の仕様から何が変わるかを変更案ごとに管理します。</td><td>試した中で採用する動作だけを変更案に書き、保留した案は比較用に残します。</td></tr>
+<tr><th scope="row"><a href="https://cucumber.io/docs/cucumber/step-definitions/" target="_blank" rel="noopener noreferrer">Cucumber</a></th><td>シナリオの各ステップをテストコードに結び付けて実行します。</td><td>使ってみてわかった重要な条件をシナリオにまとめ、CI で繰り返し検証します。</td></tr>
+</tbody>
+</table>
+<p>Kimjang v0.5 では、AI が仕様書を読んで検証方法を決めます。検証できる範囲はモデルや実行環境によって変わるため、デプロイ前に必ず満たすべき条件は自動テストで確認することをお勧めします。</p>
 </section>
 <div class="inspiration" role="note" id="inspiration-title">
 <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21 3.5 12.4A5.7 5.7 0 0 1 12 4.8a5.7 5.7 0 0 1 8.5 7.6Z"/></svg>

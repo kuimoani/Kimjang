@@ -73,9 +73,9 @@
 </g>
 <g class="name"><text x="212" y="203">SDD · SSOT</text><text x="590" y="203">AI Coding</text><text x="968" y="203">Multiple Outputs</text></g>
 <g class="body">
-  <text x="212" y="233">把已确认的需求集中记录，</text><text x="212" y="258">以此为依据开发。</text>
-  <text x="590" y="233">AI 阅读规范，</text><text x="590" y="258">生成可运行的程序。</text>
-  <text x="968" y="233">遇到拿不准的地方，</text><text x="968" y="258">就做几个方案来比较。</text>
+  <text x="212" y="233">汇总已确认的需求，</text><text x="212" y="258">作为下次实现的依据。</text>
+  <text x="590" y="233">AI 读取请求和规范，</text><text x="590" y="258">做出能运行的应用。</text>
+  <text x="968" y="233">拿不准哪种方案更好时，</text><text x="968" y="258">亲手试用并比较多个版本。</text>
 </g>
 <!-- Verify each implementation and capture only decisions that carry forward. -->
 <g transform="translate(968 340)" class="ink">
@@ -99,8 +99,8 @@
 </g>
 <g class="name"><text x="212" y="411">Capture</text><text x="590" y="411">Incremental Development</text><text x="968" y="411">Lint &amp; Test</text></g>
 <g class="body">
-  <text x="212" y="441">把今后要保留的行为</text><text x="212" y="466">写回规范。</text>
-  <text x="590" y="441">反复构建和试用，</text><text x="590" y="466">逐步明确需求。</text>
+  <text x="212" y="441">试用后选定的行为，</text><text x="212" y="466">由 AI 写进规范。</text>
+  <text x="590" y="441">反复开发和试用，</text><text x="590" y="466">逐步明确需求。</text>
   <text x="968" y="441">用 Lint 检查规范结构，</text><text x="968" y="466">Test 验证各版本的实际行为。</text>
 </g>
 </svg>

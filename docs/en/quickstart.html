@@ -81,7 +81,7 @@
 <article class="focus essay notepad-guide">
 <div class="intro">
 <h1>Let’s build a notepad as our first project.</h1>
-<p>Let’s build a notepad where you can jot down the next meeting time and look it up later. Autosave and a dark theme can wait. First, let’s save one note.</p>
+<p>Let’s build a notepad to keep track of our next meeting. First, ask AI for a way to save a note and reopen it. We’ll decide how the app should look and when it should save after we’ve tried it.</p>
 <img class="notepad-vision" src="../assets/notepad/vision.webp" width="1740" height="696" alt="Someone at a laptop imagines a notepad that looks like lined paper.">
 </div>
 
@@ -201,9 +201,9 @@
 </div>
 </div>
 <div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
-<p>The difference becomes clear when you edit the time, close without saving and reopen. Choosing a save policy records that situation in <code>tests</code> under the relevant rule.</p>
+<p>If you changed the meeting time, you’d want to see 4 PM. If you deleted the text by mistake, you might want the last saved copy back. Once you decide what to expect, the agent records that condition in <code>tests</code>.</p>
 <div class="code"><div>project.yml · Main specification after the merge</div><pre id="chosen"></pre></div>
-<div id="verify"><h3>How the two implementations handle the new rule</h3>
+<div id="verify"><h3>Reopen the same note with each save policy</h3>
 <div id="checks" aria-live="polite">
   <table class="reference-grid">
     <thead><tr><th scope="col">Check</th><th scope="col">Expected</th><th scope="col">A · Manual</th><th scope="col">B · Autosave</th></tr></thead>
@@ -221,7 +221,7 @@
 <div class="pad-head"><label for="final-note">Main</label><button class="button" data-save>Save</button><span data-auto>Autosave</span></div>
 <textarea id="final-note" rows="2"></textarea>
 <div class="pad-bar"><output></output><button class="capture" data-open>Reopen</button></div></div>
-<p>Edit the note and reopen it. The count changes while the design and save behavior stay as you chose them. Keep adding features to the main app and revisit the alternatives whenever you want to compare them.</p><p><a href="outputs.html">How AI chooses a folder and records changes →</a></p>
+<p>Reopen your note. Does saving still work the same way after adding the character count? If you chose a save policy, the agent can check it again after the next change. If you deferred the choice, keep saving manually until you decide.</p><p><a href="outputs.html">How AI chooses a folder and records changes →</a></p>
 </section>
 </article>
 <!-- pager -->

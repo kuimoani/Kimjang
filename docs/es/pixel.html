@@ -163,7 +163,7 @@ features:
 <div><dt>Petición inicial</dt><dd>Crea un editor de 12×12 píxeles para dibujar iconos con el ratón en el navegador. Permíteme elegir un color, dibujar líneas y borrarlas. Incluye también un tomate sobre el que pueda pintar.</dd></div>
 <div><dt>Resultado actual</dt><dd><span id="paint-now" data-a="Pinta cinco celdas de un trazo y pulsa Undo. Solo la última recupera su color." data-b="Pinta cinco celdas de un trazo y pulsa Undo. Las cinco recuperan su color." data-later="Decisión pendiente. Puedes seguir probando estos ajustes. No se han añadido a la especificación principal."></span></dd></div>
 </dl>
-<p class="takeaway">La imagen conserva el icono terminado. Guardar los pasos y los colores esperados en la especificación permite comprobar que Undo sigue funcionando igual tras reescribirlo.</p>
+<p class="takeaway">Al mirar el dibujo terminado no se distingue si trazaste una línea de una vez o si pintaste celda por celda. Al probar Undo descubrimos que la forma de dibujar también es parte del requisito. Aunque cambie el código que guarda el historial de edición, podemos repetir los mismos pasos y comparar los resultados.</p>
 </section>
 </article>
 <!-- pager -->

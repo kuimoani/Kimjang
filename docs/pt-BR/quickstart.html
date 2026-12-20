@@ -81,7 +81,7 @@
 <article class="focus essay notepad-guide">
 <div class="intro">
 <h1>Vamos começar com um bloco de notas</h1>
-<p>Vamos criar um bloco para anotar a data da próxima reunião e consultá-la depois. O salvamento automático e o modo noturno podem esperar. Primeiro, vamos salvar uma nota.</p>
+<p>Vamos anotar a data da próxima reunião. Primeiro, vamos pedir à IA um bloco de notas que permita salvar um texto e abri-lo de novo. Depois de experimentar, vamos escolher o visual e a forma de salvar.</p>
 <img class="notepad-vision" src="../assets/notepad/vision.webp" width="1740" height="696" alt="Uma pessoa em frente ao notebook imagina um bloco de notas com folhas pautadas.">
 </div>
 
@@ -201,9 +201,9 @@
 </div>
 </div>
 <div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
-<p>As regras de salvamento parecem semelhantes até você mudar o horário, fechar sem salvar e abrir a nota de novo. Quando escolher como salvar, registraremos essa situação em <code>tests</code> dentro da regra.</p>
+<p>Se você mudou o horário da reunião, é provável que queira manter as 16h na nota. Se apagou o texto sem querer, talvez prefira recuperar a última versão salva. Quando você decidir o que espera que aconteça, a IA vai registrar essa condição em <code>tests</code>.</p>
 <div class="code"><div>project.yml · Especificação principal após as mudanças</div><pre id="chosen"></pre></div>
-<div id="verify"><h3>Aplicamos a nova regra às duas formas de salvar</h3>
+<div id="verify"><h3>O que acontece ao reabrir a nota em cada versão?</h3>
 <div id="checks" aria-live="polite">
   <table class="reference-grid">
     <thead><tr><th scope="col">Verificação</th><th scope="col">Esperado</th><th scope="col">A · Manual</th><th scope="col">B · Automático</th></tr></thead>
@@ -221,7 +221,7 @@
 <div class="pad-head"><label for="final-note">Principal</label><button class="button" data-save>Salvar</button><span data-auto>Salvamento automático</span></div>
 <textarea id="final-note" rows="2"></textarea>
 <div class="pad-bar"><output></output><button class="capture" data-open>Reabrir</button></div></div>
-<p>Edite a nota e abra de novo. A contagem muda, mas o visual e a forma de salvar escolhidos permanecem. Continue adicionando recursos à versão principal e abra as duas alternativas quando quiser compará-las.</p><p><a href="outputs.html">Como escolher a pasta de trabalho e consultar o histórico →</a></p>
+<p>Abra a nota de novo. Ela continua sendo salva do mesmo jeito depois de incluir o contador de caracteres? Se você escolheu como salvar, a IA poderá repetir o teste nas mesmas condições na próxima vez que alterar o código. Se adiou a decisão, pode continuar salvando manualmente e decidir depois.</p><p><a href="outputs.html">Como escolher a pasta de trabalho e consultar o histórico →</a></p>
 </section>
 </article>
 <!-- pager -->

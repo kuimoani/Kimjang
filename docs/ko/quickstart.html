@@ -81,7 +81,7 @@
 <article class="focus essay notepad-guide">
 <div class="intro">
 <h1>메모장을 첫 프로젝트로 만들어 봅시다.</h1>
-<p>회의 중에 다음 일정을 적어 두고 나중에 다시 열어 보는 메모장을 만들어 보겠습니다. 처음부터 자동 저장이나 야간 모드까지 고민할 필요는 없습니다. 우선 메모 하나를 저장해 보죠.</p>
+<p>회의에서 정한 다음 일정을 메모해 두고 싶습니다. 우선 AI에게 글을 저장하고 다시 열 수 있는 메모장을 부탁해 봅시다. 화면과 저장 방식은 직접 써 본 뒤에 정하겠습니다.</p>
 <img class="notepad-vision" src="../assets/notepad/vision.webp" width="1740" height="696" alt="노트북 앞에 앉은 사람이 줄이 그어진 종이처럼 생긴 메모장을 상상하는 모습">
 </div>
 
@@ -201,9 +201,9 @@
 </div>
 </div>
 <div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
-<p>저장 규칙만 읽으면 차이가 작아 보이지만, 시간을 고친 뒤 저장하지 않고 닫았다가 열면 두 방식의 차이가 드러납니다. 저장 방식을 고르면 이 상황을 해당 규칙의 <code>tests</code>에 남깁니다.</p>
+<p>회의 시간을 바꿨다면 4시로 남는 편이 좋겠죠. 반대로 실수로 내용을 지웠다면 마지막으로 저장한 글을 다시 열고 싶을 겁니다. 어떤 동작을 기대하는지 정하면 AI가 그 조건을 <code>tests</code>에 남깁니다.</p>
 <div class="code"><div>project.yml · 적용 후 메인 명세</div><pre id="chosen"></pre></div>
-<div id="verify"><h3>새 저장 규칙을 두 방식에 적용해 보면</h3>
+<div id="verify"><h3>같은 메모를 두 방식으로 다시 열어 보면</h3>
 <div id="checks" aria-live="polite">
   <table class="reference-grid">
     <thead><tr><th scope="col">검사 항목</th><th scope="col">기대 결과</th><th scope="col">A · 수동 저장</th><th scope="col">B · 자동 저장</th></tr></thead>
@@ -221,7 +221,7 @@
 <div class="pad-head"><label for="final-note">메인</label><button class="button" data-save>저장</button><span data-auto>자동 저장</span></div>
 <textarea id="final-note" rows="2"></textarea>
 <div class="pad-bar"><output></output><button class="capture" data-open>다시 열기</button></div></div>
-<p>메모를 고치고 다시 열어 보세요. 글자 수가 달라져도 고른 디자인과 저장 방식은 그대로입니다. 메인에는 이렇게 기능을 계속 추가할 수 있습니다. 두 대안은 다시 비교하고 싶을 때 열어 보세요.</p><p><a href="outputs.html">작업할 폴더를 정하는 방법과 변경 이력 보기 →</a></p>
+<p>메모를 다시 열어 보세요. 글자 수 표시를 추가한 뒤에도 저장 방식이 그대로인가요? 저장 방식을 정했다면 AI가 다음에 코드를 고칠 때도 같은 조건으로 확인할 수 있습니다. 결정을 보류했다면 수동 저장을 그대로 쓰면서 나중에 정해도 됩니다.</p><p><a href="outputs.html">작업할 폴더를 정하는 방법과 변경 이력 보기 →</a></p>
 </section>
 </article>
 <!-- pager -->

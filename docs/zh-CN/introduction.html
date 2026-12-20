@@ -82,28 +82,41 @@
 <img src="../assets/intro/development-approaches.png" width="800" height="735" alt="Waterfall 从建材和地基开始，Agile 从帐篷开始，AI 则从一座城堡开始。三种方式最终都建成了同一栋蓝色房子。">
 <figcaption>图片来源 · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7538631887972401153/" target="_blank" rel="noopener noreferrer">LinkedIn 帖子</a></figcaption>
 </figure>
-<p>试过以后，你就知道哪里需要改了。可是聊了很久，代码也改了好几轮，该去哪里查之前的决定？</p>
+<p>Kimjang 提倡和 AI 一起开发软件，在试用中发现需求，逐步把需求说清楚。实际用过之后，哪些地方想改、哪些地方想保留，就清楚多了。那下个版本也要遵守的约定，记在哪里好呢？</p>
 </div>
 
 <section id="compiler">
 <h2>如果 AI 是编译器，我们的源代码是什么？</h2>
-<p>把这次想改的内容写在提示词里，把今后也要保留的行为写进 YAML 规范。AI 读取两者，生成可运行的程序，这个过程很像编译。</p>
+<p>提示词里写现在想做的功能，YAML 规范里写今后也要保留的行为。如果把两者看作源代码，那么将它们转换成可运行程序的 AI 就扮演了编译器的角色。</p>
 <img class="compiler-sketch" src="../assets/intro/compiler.webp" width="1764" height="721" alt="AI 读取提示词和 YAML 规范，生成不同实现的过程">
-<p id="prompt">刚开始，用一句话描述想要的功能就够了。AI 会借助 Kimjang Skill 开发应用，把确认过的需求记在项目根目录的 <code>project.yml</code> 里。</p>
-<p id="structure">开新对话接着做时，仍然以这份文件为准。AI 会对照现有代码和规范，找出要保留的行为，修改后再实际验证。</p>
+<p id="prompt">一开始只说一句话也可以。AI 会借助 Kimjang Skill 选择实现方式，做出第一版。试用后，把想保留的行为告诉 AI，它会记在项目根目录的 <code>project.yml</code> 里。</p>
+<p id="structure">选择实现方式、编写测试代码都可以交给 AI。哪些行为有必要保留，由实际用过软件的人决定。即使另开一个对话，换一个 AI 继续开发，规范里记下的决定依然是下一次实现的依据。</p>
 </section>
 
 <section id="alternatives">
 <h2>两种方案看起来都不错，怎么办？</h2>
 <div class="review-sketch">
 <div>
-<p>平时只要继续改进主应用。拿不准哪种方式更顺手时，再让 AI 做个版本来比较。AI 会保留主版本，在 <code>outputs/</code> 中创建备选版本。</p>
-<p id="test">即使两个版本都满足同样的需求，用起来也可能不一样。亲手试试，挑出想保留的部分。</p>
+<p>平时只需不断改进主版本。光听描述很难比较时，可以让 AI 分别实现两种方案。</p>
+<p id="test">AI 会保留主版本，在 <code>outputs/</code> 下创建用于对比的版本。来回试用这两个版本，看看哪些差异对你最重要。</p>
 </div>
 <img src="../assets/intro/review.webp" width="840" height="560" alt="开发人员比较了两个版本，并记录了需要保留的特性。">
 </div>
-<p>让 AI 把喜欢的部分用到主版本上，它会同时更新代码和规范。下一步仍在同一个项目里继续。</p>
+<p>不必整套照搬其中一个版本。告诉 AI 你分别喜欢哪些部分，它会把这些改动合入主版本，并检查规范和实际行为。</p>
 <a class="link" href="outputs.html">主版本与对比版本 →</a>
+</section>
+<section id="fit" class="tool-fit">
+<h2 id="fit-tools">怎样配合现有的开发工具使用？</h2>
+<p>团队成员对同一个功能有不同设想时，不妨用 Kimjang 把各自的方案做出来，一起试用。通过实际对比逐步明确需求，正是 Kimjang 的长处。配合团队已有的工具时，可以这样分工。</p>
+<table aria-labelledby="fit-tools">
+<thead><tr><th scope="col">工具</th><th scope="col">主要用途</th><th scope="col">如何配合 Kimjang 使用</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://github.github.com/spec-kit/workflows/overview.html" target="_blank" rel="noopener noreferrer">GitHub Spec Kit</a></th><td>根据规范制订实现计划、拆分任务。</td><td>用 Kimjang 试过不同方案，再把团队选定的行为写进 Spec Kit 规范。</td></tr>
+<tr><th scope="row"><a href="https://github.com/Fission-AI/OpenSpec/blob/main/docs/concepts.md" target="_blank" rel="noopener noreferrer">OpenSpec</a></th><td>按提案管理相对于现行规范的变更。</td><td>只把试用后采纳的行为写进变更提案，暂未决定的方案留作对比。</td></tr>
+<tr><th scope="row"><a href="https://cucumber.io/docs/cucumber/step-definitions/" target="_blank" rel="noopener noreferrer">Cucumber</a></th><td>将场景中的每个步骤与测试代码关联起来并执行。</td><td>将试用中发现的重要条件写成场景，在 CI 中反复验证。</td></tr>
+</tbody>
+</table>
+<p>在 Kimjang v0.5 中，AI 会阅读规范并决定如何验证。可验证的范围取决于模型和运行环境，因此建议用自动化测试检查部署前必须满足的条件。</p>
 </section>
 <div class="inspiration" role="note" id="inspiration-title">
 <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21 3.5 12.4A5.7 5.7 0 0 1 12 4.8a5.7 5.7 0 0 1 8.5 7.6Z"/></svg>

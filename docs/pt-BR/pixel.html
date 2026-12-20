@@ -163,7 +163,7 @@ features:
 <div><dt>Pedido inicial</dt><dd>Crie um editor de 12×12 pixels para desenhar ícones usando o mouse no navegador. Permita-me escolher uma cor, desenhar linhas e apagar elas. Inclua também um botão de morango que eu possa pintar.</dd></div>
 <div><dt>Resultado atual</dt><dd><span id="paint-now" data-a="Pinte cinco células em um traço e use Undo. Só a última volta à cor original." data-b="Pinte cinco células em um traço e use Undo. Todas as cinco voltam às cores originais." data-later="Decisão adiada. Você pode continuar testando estes ajustes. A escolha ainda não entrou na especificação principal."></span></dd></div>
 </dl>
-<p class="takeaway">A imagem guarda o ícone pronto. Ao registrar os passos e as cores esperadas na especificação, você pode conferir se Undo continua funcionando do mesmo jeito depois de reescrevê-lo.</p>
+<p class="takeaway">O desenho pronto não revela se você fez uma linha de uma só vez ou se pintou célula por célula. Ao testar o Undo, descobrimos que o jeito de desenhar também faz parte do requisito. Mesmo que o código que salva o histórico de edição mude, podemos repetir os mesmos passos e comparar os resultados.</p>
 </section>
 </article>
 <!-- pager -->

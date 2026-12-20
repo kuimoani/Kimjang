@@ -87,7 +87,7 @@
 <figure><img src="assets/requirements.svg" width="800" height="270" alt="Les décisions prises dans les échanges et les documents de conception sont consignées dans project.yml. A et B passent les mêmes tests."></figure>
 <a class="link" href="outputs.html">Version principale et variantes →</a>
 <h3>Le code est remplaçable</h3>
-<p>En consignant les comportements convenus et les critères de vérification, vous pouvez remplacer l’implémentation. Vous savez ce qui tient au code actuel et ce qu’il faudra préserver dans la prochaine version.</p>
+<p>Vos décisions doivent survivre à une réécriture du code. Plus vous confiez à l’IA la réalisation et les tests, plus il importe de préciser les comportements que vous avez choisis et les critères pour les vérifier. Une fois ces critères consignés, vous pourrez essayer un modèle plus performant et comparer les deux réalisations sur la base des mêmes exigences.</p>
 </div></section>
 
 <section class="unit" id="iteration" data-toc="Développement incrémental">
@@ -96,19 +96,19 @@
 <div class="prose">
 <p>Vous demandez à un agent de créer un champ de saisie pour la messagerie de votre équipe. Envoyer avec Entrée est pratique pour les réponses rapides. Mais après avoir envoyé par erreur la première ligne de votre compte rendu, vous préféreriez peut-être qu’Entrée insère un saut de ligne.</p>
 <blockquote>C’est en développant le logiciel qu’on découvre les besoins.</blockquote>
-<p>C’est pourquoi Kimjang adopte le <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Iterative_and_incremental_development">développement incrémental</a>. Créez, essayez et ajustez selon vos besoins. Si la première version suffit, vous pouvez vous arrêter là.</p>
+<p>C’est pourquoi Kimjang privilégie le <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Iterative_and_incremental_development">développement incrémental</a>. Créez d’abord la fonctionnalité souhaitée, puis intégrez une à une les exigences découvertes à l’usage. Si la première version vous convient, vous pouvez vous en tenir là.</p>
 <figure><img src="assets/cycle.svg" width="680" height="336" alt="Créez des versions (Generate), essayez-les et améliorez celle que vous préférez (Evolve). Consignez les comportements à conserver (Capture)."></figure>
-<h3 id="workflow">Quand mettre à jour la spécification ?</h3>
-<table><thead><tr><th scope="col">Action</th><th scope="col">Amélioration du champ de saisie</th></tr></thead><tbody>
-<tr><td>Generate</td><td>Dans la première fenêtre de chat, Entrée envoie le message.</td></tr>
-<tr><td>Output</td><td>Comparons les deux modes de saisie en créant une variante où Entrée insère un saut de ligne.</td></tr>
-<tr><td>Selective Merge</td><td>Intégrer uniquement le saut de ligne à la version principale et conserver la taille du bouton d’envoi.</td></tr>
-<tr><td>Capture</td><td>Si Entrée doit insérer un saut de ligne, consignons cette règle et le résultat attendu dans la spécification principale.</td></tr>
-<tr><td>Evolve</td><td>Nous agrandissons le champ de saisie de la version principale pour permettre les retours à la ligne.</td></tr>
-</tbody></table>
-<p id="decisions">« Je préfère la deuxième » ne dit pas si vous appréciez le saut de ligne ou le grand bouton d’envoi. L’IA précise la question si la réponse change le comportement à conserver.</p>
+<h3 id="workflow">Quels retours faut-il consigner dans la spécification ?</h3>
+<p id="decisions">Vous demandez à l’IA une autre fenêtre de chat où Entrée insère un saut de ligne. Elle agrandit aussi le bouton d’envoi. Si vous lui dites que cette deuxième fenêtre est plus pratique, que doit-elle en retenir ?</p>
 <blockquote class="talk"><p><b>Utilisateur</b> La deuxième est plus pratique.</p><p><b>IA</b> Dois-je intégrer à la version principale le saut de ligne avec Entrée et le grand bouton d’envoi ?</p><p><b>Utilisateur</b> Seulement le saut de ligne. Garde la taille actuelle du bouton et fais en sorte que seul ce bouton envoie le message.</p></blockquote>
-<p>L’IA modifie alors la saisie dans le chat principal et vérifie sa conformité à la spécification. Si la demande est déjà claire, elle n’a pas à reposer la question.</p>
+<p>Vous avez choisi le saut de ligne et le mode d’envoi. L’IA avait agrandi le bouton à titre d’essai. Quand plusieurs changements se mêlent et que votre préférence reste ambiguë, l’IA vous demande ce qu’il faut garder.</p>
+<table><thead><tr><th scope="col">Action</th><th scope="col">Amélioration du champ de saisie</th></tr></thead><tbody>
+<tr><td>Generate</td><td>Créons un chat où la touche Entrée envoie le message.</td></tr>
+<tr><td>Output</td><td>Créons une autre fenêtre où Entrée insère un saut de ligne et où le bouton d’envoi est plus grand.</td></tr>
+<tr><td>Selective Merge</td><td>La version principale reprend seulement le saut de ligne et l’envoi par bouton. Le bouton garde sa taille.</td></tr>
+<tr><td>Capture</td><td>Consignons les règles de saisie et les critères de vérification dans la spécification principale.</td></tr>
+<tr><td>Evolve</td><td>En ajoutant plus tard un compteur de caractères, nous vérifions de nouveau l’effet de la touche Entrée.</td></tr>
+</tbody></table>
 </div></section>
 
 <section class="unit" id="markdown-and-yaml" data-toc="Markdown et YAML">
@@ -144,23 +144,23 @@ features:
 
 <section class="unit" id="checks" data-toc="Vérifier la spécification et la réalisation">
 <div class="locator"><span>04</span> Vérifier la spécification et la réalisation</div>
-<h2>Une spécification valide garantit-elle le bon fonctionnement de l’application ?</h2>
+<h2>Vérifier la spécification suffit-il pour savoir comment fonctionne l’application ?</h2>
 <div class="prose">
-<p>Difficile de définir tous les raccourcis clavier dès le début. Essayez le champ de saisie avant de décider du comportement à conserver.</p>
-<p>Après une modification, l’IA vérifie que le fichier est lisible et que la messagerie se comporte comme prévu.</p>
+<p>Même si le YAML est correct, la touche Entrée peut encore envoyer le message dans le chat.</p>
+<p>L’IA vérifie donc séparément la structure de la spécification et le comportement réel du programme.</p>
 <table><thead><tr><th scope="col">Élément à vérifier</th><th scope="col">Méthode</th><th scope="col">Ce que l’on apprend</th></tr></thead><tbody>
 <tr><td>Structure de la spécification</td><td>Vérifier le YAML avec kjlint</td><td>Les champs requis sont-ils présents et les valeurs à leur place ?</td></tr>
 <tr><td>Comportement de l’application</td><td>Saisir un message et appuyer sur Entrée</td><td>Passe-t-on à la ligne sans envoyer le message ?</td></tr>
 </tbody></table>
-<p>Le nombre de règles et de tests donne une idée de l’étendue des vérifications. Inutile de répéter des consignes claires pour gonfler ces chiffres.</p>
-<h3 id="verification">Il faut exécuter l’application pour vérifier les règles</h3>
-<p>Si Entrée doit insérer un saut de ligne, appliquons le même test aux deux versions. Saisissez « Hi » et appuyez une fois sur Entrée. Voici les deux interfaces avant l’application de la nouvelle règle.</p>
+<p>La section <code>tests</code> de la spécification décrit les entrées et les résultats attendus. Pour les vérifier, l’IA doit utiliser l’application ou écrire et exécuter des tests.</p>
+<h3 id="verification">Exécutons le même test dans les deux fenêtres</h3>
+<p>Dans les deux fenêtres de départ, saisissez « Hi » et appuyez une fois sur Entrée. Nous pouvons maintenant comparer les résultats selon la règle de saut de ligne que vous avez choisie.</p>
 <table><thead><tr><th scope="col">Comportement attendu</th><th scope="col">A · Entrée envoie</th><th scope="col">B · Entrée crée une ligne</th></tr></thead><tbody>
 <tr><td>Le curseur se déplace vers la deuxième ligne.</td><td><b class="fail">FAIL</b> · Champ vide</td><td><b class="pass">PASS</b> · Deuxième ligne</td></tr>
 <tr><td>Aucun message n’a été envoyé.</td><td><b class="fail">FAIL</b> · 1 envoyé</td><td><b class="pass">PASS</b> · 0 envoyé</td></tr>
 </tbody></table>
-<p>Après intégration dans la version principale, vérifiez le saut de ligne et l’absence d’envoi. L’ancienne version reste disponible pour comparaison. À spécification identique, les résultats peuvent varier selon l’implémentation.</p>
-<p>L’usage peut changer vos priorités. Consignez uniquement ce que vous souhaitez conserver. Vous pouvez arrêter le développement dès que l’application vous convient.</p>
+<p>Au départ, les deux fenêtres étaient utilisables. C’est seulement après avoir défini le rôle de la touche Entrée que vous pouviez dire laquelle répondait à votre besoin.</p>
+<p>L’IA intègre le comportement choisi à la version principale et le vérifie à nouveau dans les mêmes conditions. Elle distingue les tests qu’elle n’a pas pu exécuter de ceux qui ont réussi.</p>
 </div></section>
 </article>
 <!-- pager -->

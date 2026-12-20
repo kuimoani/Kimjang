@@ -87,7 +87,7 @@
 <figure><img src="assets/requirements.svg" width="800" height="270" alt="As decisões das conversas e dos documentos de planejamento entram em project.yml. As versões A e B passam pelos mesmos testes."></figure>
 <a class="link" href="outputs.html">Versão principal e alternativas →</a>
 <h3>O código é descartável</h3>
-<p>Ao registrar o comportamento combinado e como verificá-lo, você pode substituir a implementação. Assim fica claro o que é apenas um detalhe do código atual e o que precisa ser mantido se ele for reescrito.</p>
+<p>Mesmo que o código seja reescrito, as decisões precisam ficar registradas. Quanto mais delegamos a implementação e os testes à IA, mais importante é definir qual comportamento escolhemos e como verificá-lo. Com esses critérios na especificação, quando surgir um modelo melhor, poderemos testar outra implementação com os mesmos requisitos e comparar os resultados.</p>
 </div></section>
 
 <section class="unit" id="iteration" data-toc="Desenvolvimento incremental">
@@ -96,19 +96,19 @@
 <div class="prose">
 <p>Imagine que você peça ao agente um campo de texto para o chat da equipe. Enviar com Enter é prático para respostas rápidas. Mas, depois de enviar sem querer só a primeira linha das anotações de uma reunião, talvez você prefira que Enter insira uma quebra de linha.</p>
 <blockquote>Implementar um recurso nos ajuda a descobrir seus requisitos.</blockquote>
-<p>Por isso o Kimjang adota o <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Iterative_and_incremental_development">desenvolvimento incremental</a>. Crie, experimente e refine o necessário. Se a primeira versão bastar, pode parar por aí.</p>
+<p>Por isso, o Kimjang adota o <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Iterative_and_incremental_development">desenvolvimento incremental</a>. Comece pelo recurso que você quer criar. Conforme usa o recurso, incorpore aos poucos os requisitos que descobrir. Se a primeira versão já atender às suas necessidades, pode continuar usando essa versão.</p>
 <figure><img src="assets/cycle.svg" width="680" height="336" alt="Crie versões com Generate e experimente cada uma. Refine a versão escolhida com Evolve e registre com Capture o comportamento que quiser manter."></figure>
-<h3 id="workflow">Quando atualizar a especificação?</h3>
-<table><thead><tr><th scope="col">Ação</th><th scope="col">Refinando a caixa de chat</th></tr></thead><tbody>
-<tr><td>Generate</td><td>Primeiro, criamos um chat em que Enter envia a mensagem.</td></tr>
-<tr><td>Output</td><td>Criamos uma alternativa em que Enter inicia outra linha e comparamos as duas formas de digitar.</td></tr>
-<tr><td>Selective Merge</td><td>Aplicamos à versão principal só a quebra de linha e mantemos o tamanho do botão de envio.</td></tr>
-<tr><td>Capture</td><td>Se decidirmos que Enter inicia uma nova linha, registramos a regra e o resultado esperado na especificação principal.</td></tr>
-<tr><td>Evolve</td><td>Ampliamos o campo de texto do chat principal para aceitar várias linhas.</td></tr>
-</tbody></table>
-<p id="decisions">“Prefiro a segunda” não deixa claro se você gostou da quebra de linha ou do botão de envio maior. Se a escolha mudar o comportamento, a IA pergunta o que manter.</p>
+<h3 id="workflow">Que parte do feedback vale a pena registrar na especificação?</h3>
+<p id="decisions">Pedimos à IA outra versão do chat em que Enter insere uma quebra de linha. Ela também aumentou o botão de envio. Se dissermos que a segunda versão é mais prática, o que a IA deve manter?</p>
 <blockquote class="talk"><p><b>Usuário</b> A segunda é mais prática.</p><p><b>IA</b> Quer levar para a versão principal a quebra de linha com Enter e o botão de envio maior?</p><p><b>Usuário</b> Só a quebra de linha. Envie mensagens apenas pelo botão de envio e mantenha o tamanho atual do botão.</p></blockquote>
-<p>A IA ajusta a entrada de texto do chat principal e verifica se funciona conforme a especificação. Se o pedido já estiver claro, não precisa perguntar de novo.</p>
+<p>O usuário escolheu como quebrar a linha e enviar mensagens. O botão maior foi uma ideia que a IA resolveu testar. Quando há várias mudanças e não fica claro quais manter, a IA pergunta.</p>
+<table><thead><tr><th scope="col">Ação</th><th scope="col">Refinando a caixa de chat</th></tr></thead><tbody>
+<tr><td>Generate</td><td>Criamos um chat em que Enter envia a mensagem.</td></tr>
+<tr><td>Output</td><td>Criamos outra versão do chat em que Enter insere uma quebra de linha e o botão de envio é maior.</td></tr>
+<tr><td>Selective Merge</td><td>Na versão principal, adotamos a quebra de linha com Enter e o envio só pelo botão. Mantemos o tamanho do botão.</td></tr>
+<tr><td>Capture</td><td>Registramos na especificação principal as regras de digitação e as condições a verificar.</td></tr>
+<tr><td>Evolve</td><td>Mais tarde, ao incluir um contador de caracteres no campo de texto, verificamos de novo o que acontece ao pressionar Enter.</td></tr>
+</tbody></table>
 </div></section>
 
 <section class="unit" id="markdown-and-yaml" data-toc="Markdown e YAML">
@@ -144,23 +144,23 @@ features:
 
 <section class="unit" id="checks" data-toc="Validação da especificação e verificação da implementação">
 <div class="locator"><span>04</span> Validação da especificação e verificação da implementação</div>
-<h2>Uma especificação válida garante que o aplicativo funcione?</h2>
+<h2>Verificar a especificação basta para saber como o aplicativo se comporta?</h2>
 <div class="prose">
-<p>Ao criar um chat, é difícil prever todos os atalhos de teclado. Experimente primeiro o campo de texto e decida o que manter nas próximas versões.</p>
-<p>Depois de editar a especificação, a IA verifica se o arquivo pode ser lido e se o chat funciona como combinamos.</p>
+<p>Mesmo com o YAML correto, o chat pode continuar enviando a mensagem quando você pressiona Enter.</p>
+<p>Por isso, a IA verifica separadamente a estrutura da especificação e o comportamento real do programa.</p>
 <table><thead><tr><th scope="col">O que verificar</th><th scope="col">Como verificar</th><th scope="col">O que descobrimos</th></tr></thead><tbody>
 <tr><td>Estrutura da especificação</td><td>Validar o YAML com kjlint</td><td>Se os campos obrigatórios estão presentes e os valores estão no lugar certo</td></tr>
 <tr><td>Comportamento da implementação</td><td>Digitar uma mensagem e pressionar Enter</td><td>Se o texto passa para a próxima linha sem enviar a mensagem</td></tr>
 </tbody></table>
-<p>A quantidade de regras e testes ajuda a dimensionar o que verificar. Não é preciso repetir o que já está claro para aumentar a contagem.</p>
-<h3 id="verification">É preciso executar o aplicativo para conferir se ele segue as regras</h3>
-<p>Se Enter deve iniciar uma nova linha, podemos fazer o mesmo teste nas duas implementações. Digite “Oi” e pressione Enter uma vez. Os resultados abaixo comparam as duas telas antes da aplicação da nova regra.</p>
+<p>O campo <code>tests</code> da especificação indica as entradas e os resultados esperados. Para verificá-los, a IA precisa usar o aplicativo ou escrever e executar testes.</p>
+<h3 id="verification">Vamos executar o mesmo teste nos dois chats</h3>
+<p>Digite “Oi” em cada um dos dois chats originais e pressione Enter uma vez. Agora você pode comparar os resultados com base na regra de quebra de linha que o usuário escolheu.</p>
 <table><thead><tr><th scope="col">Comportamento esperado</th><th scope="col">A · Enter envia</th><th scope="col">B · Enter quebra a linha</th></tr></thead><tbody>
 <tr><td>O cursor se move para a segunda linha.</td><td><b class="fail">FAIL</b> · Campo vazio</td><td><b class="pass">PASS</b> · Segunda linha</td></tr>
 <tr><td>Nenhuma mensagem é enviada.</td><td><b class="fail">FAIL</b> · 1 enviada</td><td><b class="pass">PASS</b> · 0 enviadas</td></tr>
 </tbody></table>
-<p>Ao aplicar a regra à versão principal, verifique a quebra de linha e o envio. Mantenha intacta a versão antiga guardada para comparação. Mesmo com a mesma especificação, duas implementações podem dar resultados diferentes.</p>
-<p>Ao usar o aplicativo, você pode mudar de ideia sobre o que importa. Registre apenas o que quer manter e pare de desenvolver quando estiver satisfeito com o resultado.</p>
+<p>No início, os dois chats serviam. Só depois que o usuário decidiu o que Enter deveria fazer foi possível determinar qual versão atendia ao requisito.</p>
+<p>A IA aplica o comportamento escolhido à versão principal e repete o teste nas mesmas condições. No relatório, separa os testes que passaram daqueles que não conseguiu executar.</p>
 </div></section>
 </article>
 <!-- pager -->

@@ -119,13 +119,13 @@ features:
   - Combo</pre></div>
 </section>
 <section><div class="tag">02　/　Selective Merge</div>
-<h2>A question that only comes up in the merge</h2>
+<h2>Should each ball have its own combo?</h2>
 <div class="agent-prompt"><blockquote>I’d like D to combine A’s aim, B’s multiball and C’s combos. Keep the originals intact. Show me the plan first.</blockquote></div>
-<div class="merge-preview">
+<div class="merge-preview" id="merge-preview">
 <strong>Merge Preview</strong>
-<div class="merge-source"><span>A　↗</span><span>B　● ●</span><span>C　×3</span><b>→　D</b></div>
-<p>Keep A, B and C and build a fourth alternative, D. C had only one ball, so we haven’t decided how to score when two balls break bricks in turns.</p></div>
-<p>Ball 1 hits a brick, then ball 2 hits one, then ball 1 hits another. Neither has returned to the paddle. Sharing a streak earns 60 points. Counting separately earns 40. Which feels more fun?</p>
+<img src="assets/merge-bricks.svg" width="780" height="206" alt="D combines paddle angles from A, two balls from B and combo scoring from C. The score for the second ball’s hit is still undecided.">
+<p>The plan for D combines paddle angles from A, multiball from B and combos from C. C had only one ball. How should we score hits when two balls take turns breaking bricks?</p></div>
+<p>Ball 1 breaks a brick, then ball 2, then ball 1 again. Neither has touched the paddle. Is ball 2’s first hit worth 10 points, or does it earn 20 as the second hit in a row? Try both options.</p>
 <div class="actions">
 <button class="capture" data-policy="shared" aria-pressed="true">Shared streak</button>
 <button class="capture" data-policy="separate" aria-pressed="false">Per ball</button>
@@ -155,7 +155,7 @@ features:
 <div><dt>First request</dt><dd>Make three browser versions of Brick Breaker. In A, aim by hitting different parts of the paddle. In B, catch a power-up to get two balls. In C, award 10, 20, 30 points and so on for consecutive bricks until the ball touches the paddle.</dd></div>
 <div><dt>What changed</dt><dd id="decision" aria-live="polite"></dd></div>
 </dl>
-<p class="takeaway">D lets us try a combination. If you adopt it, AI brings the selected features and rules into the main game and checks them together, keeping unrelated files and behavior intact.</p>
+<p class="takeaway">We thought we could just combine three features. Once we did, we had to decide whether one ball touching the paddle should break the other ball’s combo too. Try it in D first. If you adopt it in the main game, the agent records both the rule and how to test it.</p>
 </section>
 </article>
 <!-- pager -->

@@ -119,13 +119,13 @@ features:
   - Combo</pre></div>
 </section>
 <section><div class="tag">02　/　Selective Merge</div>
-<h2>Une question surgit au moment de la fusion</h2>
+<h2>Faut-il un combo par balle ?</h2>
 <div class="agent-prompt"><blockquote>Je veux réunir dans D l’angle de rebond de A, le mode multiballe de B et les combos de C. Garde les originaux intacts et montre-moi d’abord seulement le plan.</blockquote></div>
-<div class="merge-preview">
+<div class="merge-preview" id="merge-preview">
 <strong>Merge Preview</strong>
-<div class="merge-source"><span>A　↗</span><span>B　● ●</span><span>C　×3</span><b>→　D</b></div>
-<p>Créons une quatrième variante D en conservant A, B et C. C n’a qu’une balle. Le calcul des points quand deux balles cassent des briques à tour de rôle reste à décider.</p></div>
-<p>La balle 1 casse une brique, puis la balle 2 en casse une, puis la balle 1 en casse une autre. Aucune n’a touché la raquette entre-temps. Un combo partagé rapporte 60 points, des combos séparés en rapportent 40. Que préférez-vous ?</p>
+<img src="../assets/merge-bricks.svg" width="780" height="206" alt="D combine le contrôle du rebond de A, les deux balles de B et les points consécutifs de C. Reste à définir le score de la deuxième balle.">
+<p>D réunira le réglage de l’angle de rebond de A, les deux balles de B et le combo de C. Dans C, il n’y avait qu’une balle. Comment compter les points quand les deux balles cassent des briques à tour de rôle ?</p></div>
+<p>La balle 1, la balle 2, puis la balle 1 cassent chacune une brique sans toucher la raquette. Le premier coup de la balle 2 rapporte-t-il 10 points, ou 20 parce que c’est le deuxième de la série ? Alternez entre les deux modes.</p>
 <div class="actions">
 <button class="capture" data-policy="shared" aria-pressed="true">Combo partagé</button>
 <button class="capture" data-policy="separate" aria-pressed="false">Par balle</button>
@@ -155,7 +155,7 @@ features:
 <div><dt>Demande initiale</dt><dd>Crée trois versions du casse-briques pour navigateur. Dans A, fais varier l’angle de rebond selon le point d’impact sur la raquette. Dans B, donne-moi deux balles quand j’attrape un bonus. Dans C, accorde 10, 20, 30 points et ainsi de suite pour les briques cassées à la suite, jusqu’à ce que la balle touche la raquette.</dd></div>
 <div><dt>Résultat</dt><dd id="decision" aria-live="polite"></dd></div>
 </dl>
-<p class="takeaway">D sert à tester la combinaison. Sur demande, l’IA intègre les fonctions et règles retenues à la version principale et les vérifie ensemble. Elle ne remplace pas tous les fichiers par ceux de D.</p>
+<p class="takeaway">On pensait qu’il suffirait de réunir les trois fonctions. En les combinant, on découvre un choix à faire. Quand une balle touche la raquette, le combo de l’autre doit-il aussi s’arrêter ? Essayez les deux options dans D. Si vous retenez la règle pour la version principale, l’IA la consigne avec ses critères de vérification.</p>
 </section>
 </article>
 <!-- pager -->

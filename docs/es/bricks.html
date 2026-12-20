@@ -119,13 +119,13 @@ features:
   - Combo</pre></div>
 </section>
 <section><div class="tag">02　/　Selective Merge</div>
-<h2>Una pregunta que solo surge al combinar las versiones</h2>
+<h2>Con dos bolas, ¿cada una lleva su propio combo?</h2>
 <div class="agent-prompt"><blockquote>Quiero que D combine la puntería de A, las dos bolas de B y los combos de C. Mantén los originales intactos. Muéstrame primero el plan.</blockquote></div>
-<div class="merge-preview">
+<div class="merge-preview" id="merge-preview">
 <strong>Merge Preview</strong>
-<div class="merge-source"><span>A　↗</span><span>B　● ●</span><span>C　×3</span><b>→　D</b></div>
-<p>El plan es conservar A, B y C y crear una cuarta alternativa, D. Como C solo tenía una pelota, aún no decidimos cómo puntuar cuando dos pelotas rompen ladrillos por turnos.</p></div>
-<p>La bola 1 rompe un bloque, la bola 2 rompe otro y la bola 1 rompe un tercero. Ninguna ha vuelto a la paleta. Con un combo compartido ganas 60 puntos. Con combos separados ganas 40. ¿Qué te parece más divertido?</p>
+<img src="../assets/merge-bricks.svg" width="780" height="206" alt="D combina el control del ángulo de rebote de A, las dos bolas de B y los combos de C. Falta decidir cómo puntúa la segunda bola.">
+<p>Queremos crear D con el control del ángulo de rebote de A, las dos bolas de B y los combos de C. En C solo había una bola. ¿Cómo calculamos los puntos si ahora las dos bolas se turnan para romper bloques?</p></div>
+<p>Antes de tocar la paleta, la bola 1 rompe un bloque, la bola 2 rompe otro y la bola 1 rompe un tercero. ¿El primer bloque de la bola 2 vale 10 puntos o cuenta como el segundo del combo y vale 20? Alterna entre las dos opciones.</p>
 <div class="actions">
 <button class="capture" data-policy="shared" aria-pressed="true">Combo compartido</button>
 <button class="capture" data-policy="separate" aria-pressed="false">Uno por bola</button>
@@ -155,7 +155,7 @@ features:
 <div><dt>Petición inicial</dt><dd>Crea tres versiones de Rompebloques para el navegador. En A, quiero controlar el ángulo de rebote según dónde toque la bola la paleta. En B, quiero atrapar un potenciador para tener dos bolas. En C, cada bloque consecutivo debe dar 10, 20, 30 puntos y así sucesivamente hasta que la bola toque la paleta.</dd></div>
 <div><dt>Resultado actual</dt><dd id="decision" aria-live="polite"></dd></div>
 </dl>
-<p class="takeaway">Creamos D para probar la combinación. Si decides aplicarla a la versión principal, la IA incorpora las funciones y reglas necesarias y las verifica juntas. No sobrescribe los archivos con una copia completa de D.</p>
+<p class="takeaway">Parecía que bastaba con juntar las tres funciones. Al hacerlo tuvimos que decidir si, cuando una bola toca la paleta, también se corta el combo de la otra. Si después de probar D decides llevar el cambio a la versión principal, la IA registrará la regla y las condiciones para comprobarla.</p>
 </section>
 </article>
 <!-- pager -->

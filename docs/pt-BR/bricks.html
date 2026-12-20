@@ -119,13 +119,13 @@ features:
   - Combo</pre></div>
 </section>
 <section><div class="tag">02　/　Selective Merge</div>
-<h2>Uma pergunta que só surge ao combinar as versões</h2>
+<h2>Com duas bolas, cada uma tem seu próprio combo?</h2>
 <div class="agent-prompt"><blockquote>Quero que D combine a mira de A, as duas bolas de B e os combos de C. Preserve os originais. Mostre primeiro só o plano.</blockquote></div>
-<div class="merge-preview">
+<div class="merge-preview" id="merge-preview">
 <strong>Merge Preview</strong>
-<div class="merge-source"><span>A　↗</span><span>B　● ●</span><span>C　×3</span><b>→　D</b></div>
-<p>O plano é preservar A, B e C e criar uma quarta alternativa, D. Como C só tinha uma bola, ainda não definimos como pontuar quando duas bolas quebram tijolos alternadamente.</p></div>
-<p>A bola 1 quebra um bloco, a bola 2 quebra outro e a bola 1 quebra mais um. Nenhuma voltou à raquete. Com um combo compartilhado, você ganha 60 pontos. Com combos separados, ganha 40. Qual opção parece mais divertida?</p>
+<img src="../assets/merge-bricks.svg" width="780" height="206" alt="D combina o controle do ângulo de rebatida de A, as duas bolas de B e os combos de C. Falta decidir como contar os pontos da segunda bola.">
+<p>Vamos criar D com o controle do ângulo de rebatida de A, as duas bolas de B e os combos de C. Em C só havia uma bola. Como calcular os pontos quando as duas bolas quebram blocos alternadamente?</p></div>
+<p>Antes de tocar na raquete, a bola 1 quebra um bloco, a bola 2 quebra outro e a bola 1 quebra mais um. O primeiro bloco da bola 2 vale 10 pontos ou conta como o segundo do combo e vale 20? Alterne entre as duas opções.</p>
 <div class="actions">
 <button class="capture" data-policy="shared" aria-pressed="true">Combo compartilhado</button>
 <button class="capture" data-policy="separate" aria-pressed="false">Um por bola</button>
@@ -155,7 +155,7 @@ features:
 <div><dt>Pedido inicial</dt><dd>Crie três versões de Quebra-blocos para o navegador. Em A, quero controlar o ângulo da bola conforme o ponto em que ela bate na raquete. Em B, quero pegar um item para ficar com duas bolas. Em C, cada bloco quebrado em sequência deve valer 10, 20, 30 pontos e assim por diante até a bola tocar na raquete.</dd></div>
 <div><dt>Resultado atual</dt><dd id="decision" aria-live="polite"></dd></div>
 </dl>
-<p class="takeaway">Criamos D para testar a combinação. Se você decidir aplicá-la à versão principal, a IA traz os recursos e as regras necessários e verifica tudo em conjunto. Ela não sobrescreve os arquivos com uma cópia integral de D.</p>
+<p class="takeaway">Parecia que bastava juntar os três recursos. Ao combiná-los, tivemos que decidir se o toque de uma bola na raquete também interrompe o combo da outra. Se depois de testar D você decidir levar a mudança para a versão principal, a IA vai registrar a regra e as condições para verificá-la.</p>
 </section>
 </article>
 <!-- pager -->

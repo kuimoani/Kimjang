@@ -87,7 +87,7 @@
 <figure><img src="assets/requirements.svg" width="800" height="270" alt="Decisions from chats and planning documents go into project.yml. Both A and B face the same tests."></figure>
 <a class="link" href="outputs.html">Main app and alternatives →</a>
 <h3>Code is disposable</h3>
-<p>Recording agreed behavior and how to test it lets you replace the implementation. You can tell which details are incidental and which must survive a rewrite.</p>
+<p>Rewriting code shouldn’t erase the decisions behind it. The more implementation and testing we delegate to AI, the more important it is to record the behavior we chose and how to check it. When a better model arrives, we can use the same requirements to try a new implementation and compare the results.</p>
 </div></section>
 
 <section class="unit" id="iteration" data-toc="Incremental development and feedback">
@@ -96,19 +96,19 @@
 <div class="prose">
 <p>Suppose you ask an agent to build a chat box for your team messenger. Pressing Enter to send is handy for quick replies. But when you send the first line of your meeting notes by accident, you might wish Enter started a new line.</p>
 <blockquote>Building software helps us discover requirements.</blockquote>
-<p>That’s why Kimjang uses <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Iterative_and_incremental_development">incremental development</a>. Build the feature, try it, then refine it as needed. You can stop at the first version if it already works for you.</p>
+<p>That’s why Kimjang uses <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Iterative_and_incremental_development">incremental development</a>. Build the feature you want, try it and incorporate new requirements as you discover them. If the first version meets your needs, you can stop there.</p>
 <figure><img src="assets/cycle.svg" width="680" height="336" alt="Generate builds and tests a feature. Try it, improve it with Evolve, and use Capture to record the behavior worth keeping."></figure>
-<h3 id="workflow">When should you update the specification?</h3>
-<table><thead><tr><th scope="col">Action</th><th scope="col">Refining the chat box</th></tr></thead><tbody>
-<tr><td>Generate</td><td>Start with a chat window where Enter sends a message.</td></tr>
-<tr><td>Output</td><td>Create an alternative where Enter inserts a line break and compare the two input methods.</td></tr>
-<tr><td>Selective Merge</td><td>Bring only the line break into the main app. Keep the current Send button size.</td></tr>
-<tr><td>Capture</td><td>Once you decide that Enter should insert a line break, record the rule and expected result in the main specification.</td></tr>
-<tr><td>Evolve</td><td>Expand the main chat’s input box to support multiple lines.</td></tr>
-</tbody></table>
-<p id="decisions">“I prefer the second one” could refer to the line break or the larger Send button. When the distinction affects behavior, AI asks what you want to keep.</p>
+<h3 id="workflow">Which feedback belongs in the spec?</h3>
+<p id="decisions">You ask for another chat box where Enter starts a new line. The agent also makes the Send button bigger. If you say the second version feels better, how can the agent tell which changes to keep?</p>
 <blockquote class="talk"><p><b>You</b> The second one feels better.</p><p><b>AI</b> Should I bring both the Enter shortcut for a new line and the larger Send button into the main app?</p><p><b>You</b> Just the line break. Send messages only with the Send button and keep its current size.</p></blockquote>
-<p>AI now updates the main chat and tests it against the specification. When the request is already clear, there’s no need to ask again.</p>
+<p>You chose how to insert a line break and send a message. The agent tried a larger button on its own. When several changes make your preference unclear, the agent asks which ones to keep.</p>
+<table><thead><tr><th scope="col">Action</th><th scope="col">Refining the chat box</th></tr></thead><tbody>
+<tr><td>Generate</td><td>Build a chat box where Enter sends the message.</td></tr>
+<tr><td>Output</td><td>Build a separate version where Enter starts a new line and the Send button is larger.</td></tr>
+<tr><td>Selective Merge</td><td>Bring the line break and button-only sending into the main app. Keep the original button size.</td></tr>
+<tr><td>Capture</td><td>Record the input rules and how to check them in the main spec.</td></tr>
+<tr><td>Evolve</td><td>Later, when you add a character count, check that Enter still works as agreed.</td></tr>
+</tbody></table>
 </div></section>
 
 <section class="unit" id="markdown-and-yaml" data-toc="Markdown and YAML">
@@ -144,23 +144,23 @@ features:
 
 <section class="unit" id="checks" data-toc="Checking the spec and testing the app">
 <div class="locator"><span>04</span> Checking the spec and testing the app</div>
-<h2>Does a valid specification mean the app works?</h2>
+<h2>Can a spec check tell you how the app behaves?</h2>
 <div class="prose">
-<p>It’s hard to settle every keyboard shortcut before you’ve tried the messenger. Build the input box first, try it and decide what the next implementation should preserve.</p>
-<p>After updating the spec, AI checks two things. Can it read the file correctly? Does the messenger behave as agreed?</p>
+<p>The YAML can be perfectly valid while Enter still sends your message.</p>
+<p>That’s why the agent checks the structure of the spec and the behavior of the running app separately.</p>
 <table><thead><tr><th scope="col">What to check</th><th scope="col">How to check</th><th scope="col">What you learn</th></tr></thead><tbody>
 <tr><td>Specification structure</td><td>Run kjlint on the YAML</td><td>Whether required fields are present and values are in the right places</td></tr>
 <tr><td>App behavior</td><td>Type a message and press Enter</td><td>Whether the cursor moves to a new line without sending the message</td></tr>
 </tbody></table>
-<p>Rule and test counts help you estimate what to check. Repeating a clear requirement just to raise the count adds no value.</p>
-<h3 id="verification">Run the app to check the rule</h3>
-<p>Once you decide that Enter inserts a line break, you can run the same check on both implementations. Type “Hi” and press Enter once. The results below compare the two versions before we apply the new rule.</p>
+<p>The <code>tests</code> field lists inputs and expected results. To check them, the agent needs to use the app or write and run test code.</p>
+<h3 id="verification">Run the same test in both chat boxes</h3>
+<p>Type “Hi” in each of the original chat boxes and press Enter once. Now you can judge both results against the line break rule you chose.</p>
 <table><thead><tr><th scope="col">Expected behavior</th><th scope="col">A · Enter sends</th><th scope="col">B · Enter adds a line</th></tr></thead><tbody>
 <tr><td>The cursor moves to the second line.</td><td><b class="fail">FAIL</b> · Empty field</td><td><b class="pass">PASS</b> · Second line</td></tr>
 <tr><td>No message is sent.</td><td><b class="fail">FAIL</b> · 1 sent</td><td><b class="pass">PASS</b> · 0 sent</td></tr>
 </tbody></table>
-<p>After applying the rule to the main app, check both the line break and whether anything was sent. Keep the old version for comparison. The same test can produce different results across implementations of one specification.</p>
-<p>What matters may change as you use the app. Record just the behavior you need to preserve, and stop when the app does what you need.</p>
+<p>At first, either chat box could have worked. Once you decided what Enter should do, you had a way to tell which one met the requirement.</p>
+<p>The agent applies the chosen behavior to the main app and checks it under the same conditions. It reports any checks it couldn’t run separately from those that passed.</p>
 </div></section>
 </article>
 <!-- pager -->

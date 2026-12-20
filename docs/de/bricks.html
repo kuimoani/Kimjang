@@ -119,13 +119,13 @@ features:
   - Combo</pre></div>
 </section>
 <section><div class="tag">02　/　Selective Merge</div>
-<h2>Beim Kombinieren entsteht eine neue Frage</h2>
+<h2>Bekommt jeder Ball seine eigene Kombo?</h2>
 <div class="agent-prompt"><blockquote>Ich möchte in D den Abprallwinkel aus A, den Multiball aus B und die Kombos aus C kombinieren. Lass die Originale unverändert und zeig mir zunächst nur den Plan.</blockquote></div>
-<div class="merge-preview">
+<div class="merge-preview" id="merge-preview">
 <strong>Merge Preview</strong>
-<div class="merge-source"><span>A　↗</span><span>B　● ●</span><span>C　×3</span><b>→　D</b></div>
-<p>Wir behalten A, B und C und erstellen als vierte Variante D. In C gibt es nur einen Ball. Wie abwechselnde Treffer zweier Bälle zählen, ist noch offen.</p></div>
-<p>Erst zerstört Ball 1 einen Stein, dann Ball 2 und dann wieder Ball 1. Keiner hat inzwischen den Schläger berührt. Eine gemeinsame Kombo bringt 60 Punkte, getrennte Kombos bringen 40. Was macht mehr Spaß?</p>
+<img src="../assets/merge-bricks.svg" width="780" height="206" alt="D kombiniert den Abprallwinkel aus A, zwei Bälle aus B und die Trefferfolge aus C. Die Punkteregel für Ball 2 ist noch offen.">
+<p>D soll die Steuerung des Abprallwinkels aus A, die zwei Bälle aus B und die Kombo aus C vereinen. In C gab es nur einen Ball. Wie zählen nun Treffer, wenn zwei Bälle abwechselnd Steine zerstören?</p></div>
+<p>Ball 1, Ball 2 und wieder Ball 1 zerstören je einen Stein, ohne dass ein Ball den Schläger berührt. Bringt der erste Treffer von Ball 2 nun 10 Punkte oder als zweiter Treffer der Serie 20? Probieren Sie beide Varianten aus.</p>
 <div class="actions">
 <button class="capture" data-policy="shared" aria-pressed="true">Gemeinsame Kombo</button>
 <button class="capture" data-policy="separate" aria-pressed="false">Pro Ball</button>
@@ -155,7 +155,7 @@ features:
 <div><dt>Erste Anfrage</dt><dd>Erstelle drei Browserversionen von Brick Breaker. In A soll die Trefferposition auf dem Schläger den Abprallwinkel bestimmen. In B soll ein aufgefangenes Extra den Ball verdoppeln. In C soll es für nacheinander zerstörte Steine 10, 20, 30 Punkte und so weiter geben, bis der Ball den Schläger berührt.</dd></div>
 <div><dt>Ergebnis</dt><dd id="decision" aria-live="polite"></dd></div>
 </dl>
-<p class="takeaway">Mit D testen Sie die Kombination. Auf Wunsch übernimmt die KI die ausgewählten Funktionen und Regeln in die Hauptversion und prüft sie gemeinsam. Sie überschreibt die Hauptversion nicht mit sämtlichen Dateien von D.</p>
+<p class="takeaway">Zunächst schien es zu genügen, die drei Funktionen zusammenzuführen. Erst dann stellte sich die Frage, ob ein Ball beim Kontakt mit dem Schläger auch die Kombo des anderen unterbricht. Testen Sie das in D. Sobald Sie sich für die Übernahme in die Hauptversion entscheiden, hält die KI Regel und Prüfkriterien zusammen fest.</p>
 </section>
 </article>
 <!-- pager -->

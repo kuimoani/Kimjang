@@ -119,13 +119,13 @@ features:
   - Combo</pre></div>
 </section>
 <section><div class="tag">02　/　Selective Merge</div>
-<h2>合并三个功能后，出现了新问题</h2>
+<h2>有两个球时，连击也要分开计算吗？</h2>
 <div class="agent-prompt"><blockquote>我想把 A 的反弹角度、B 的多球玩法和 C 的连击合成 D。保留三个原版，先只给我看方案。</blockquote></div>
-<div class="merge-preview">
+<div class="merge-preview" id="merge-preview">
 <strong>Merge Preview</strong>
-<div class="merge-source"><span>A　↗</span><span>B　● ●</span><span>C　×3</span><b>→　D</b></div>
-<p>计划保留 A、B、C，再做第四个方案 D。C 只有一个球，所以两个球交替打碎砖块时如何计分还没定。</p></div>
-<p>第一个球、第二个球、再到第一个球，依次各打掉一块砖。期间两个球都没碰到挡板。共享连击得 60 分，分开算得 40 分。哪种更好玩？</p>
+<img src="../assets/merge-bricks.svg" width="780" height="206" alt="D 结合了 A 的反弹角度控制、B 的双球和 C 的连续得分，需要为第二个球确定计分规则。">
+<p>我们打算把 A 的反弹角度控制、B 的多球玩法和 C 的连击合成 D。C 里只有一个球。现在两个球轮流打掉砖块，该怎么计分？</p></div>
+<p>在碰到挡板之前，1 号球、2 号球、再到 1 号球依次打掉一块砖。2 号球打掉的第一块砖算 10 分，还是按连续打掉的第二块算 20 分？切换两种方式试试看。</p>
 <div class="actions">
 <button class="capture" data-policy="shared" aria-pressed="true">共享连击</button>
 <button class="capture" data-policy="separate" aria-pressed="false">每球单独算</button>
@@ -155,7 +155,7 @@ features:
 <div><dt>最初的请求</dt><dd>做三个能在浏览器里玩的打砖块版本。A 根据球击中挡板的位置调整反弹角度。B 接到道具后变成两个球。C 在球碰到挡板前，连续打掉的砖块依次得 10 分、20 分、30 分，以此类推。</dd></div>
 <div><dt>现在的效果</dt><dd id="decision" aria-live="polite"></dd></div>
 </dl>
-<p class="takeaway">做 D 是为了试试组合效果。决定用到主版本后，AI 会把需要的功能和规则引入主版本并一起验证，不会拿 D 的文件整体覆盖。</p>
+<p class="takeaway">起初以为把三个功能合在一起就行了。合并后才发现，还得决定一个球碰到挡板时，另一个球的连击是否也要中断。在 D 里充分试过，决定应用到主版本后，AI 会把规则和验证条件一起记下来。</p>
 </section>
 </article>
 <!-- pager -->

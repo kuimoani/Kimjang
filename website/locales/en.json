@@ -72,8 +72,8 @@
     "text": "Back to top ↑"
   },
   "index01": {
-    "source": "9f711ba8364a7d15",
-    "text": "Kimjang is an incremental approach to developing software with AI. Record requirements in YAML as you discover them and check that the app still meets them as the code changes."
+    "source": "491a743bed4fb1c9",
+    "text": "Kimjang is a way to develop software with AI. You discover and refine requirements by building and trying real software together."
   },
   "index02": {
     "source": "d844d97830ae05ea",
@@ -88,24 +88,24 @@
     "text": "If AI is the compiler,<br>what’s our<br><em>source code</em>?"
   },
   "index05": {
-    "source": "6a5fe7a87dc7e547",
-    "text": "In Kimjang, it’s <strong>your prompts and the YAML specification</strong>."
+    "source": "2eb26a3ee09da3a1",
+    "text": "<strong>Your prompts and the YAML specification</strong>."
   },
   "index06": {
-    "source": "9348b15316a2a7cc",
-    "text": "Describe a feature to AI and try the app it builds. Record the requirements you discover so you can pick up where you left off in the next chat."
+    "source": "491a743bed4fb1c9",
+    "text": "Kimjang is a way to develop software with AI. You discover and refine requirements as you build and try the software."
   },
   "index07": {
     "source": "0997e09168c4a773",
     "text": "<strong>Kimjang, 김장</strong> is the Korean tradition of making and sharing kimchi together. The name reflects how people bring different skills to the work and give the result time to mature."
   },
   "index08": {
-    "source": "f0709f53c7675c3c",
-    "text": "How a request becomes a lasting requirement"
+    "source": "6c94de9d7b30e611",
+    "text": "You can’t describe everything you want up front"
   },
   "index09": {
-    "source": "4d5800f49b660d58",
-    "text": "Often you only know what you need once you’ve tried it. Kimjang helps you develop software incrementally with AI, refining requirements as you build and test."
+    "source": "37959834c916e97c",
+    "text": "Build a feature with AI and try it out. Tell the agent which behaviors you want to keep. It records them in the spec so you can check that they still work even after a rewrite."
   },
   "index10": {
     "source": "da759bda3a5140db",
@@ -144,40 +144,40 @@
     "text": "Illustration from <a href=\"https://www.linkedin.com/feed/update/urn:li:activity:7538631887972401153/\" target=\"_blank\" rel=\"noopener noreferrer\">a post on LinkedIn</a>"
   },
   "introduction08": {
-    "source": "a45154a4a4ba259d",
-    "text": "Once you’ve tried the app, it’s easier to see what to change. But after a long chat and several rewrites, where can you find the decisions you made?"
+    "source": "03fa8febac3aa803",
+    "text": "With Kimjang, you discover and refine requirements by building software with AI and trying it yourself. Once you’ve used it, you can tell what you’d change and what you’d keep. Where should those decisions live so they carry over to the next version?"
   },
   "introduction09": {
     "source": "0861a0947e6aa3ff",
     "text": "If AI is the compiler, what’s the source code?"
   },
   "introduction10": {
-    "source": "35f54a13ae37fd49",
-    "text": "Use the prompt to describe the change you want now. Keep the behavior you want to preserve in the YAML specification. AI acts much like a compiler, turning those two inputs into a working program."
+    "source": "276720ae82e94537",
+    "text": "Your prompt describes what you want to build now. The YAML spec describes how it should keep working. Think of the two as source code and the AI as the compiler that turns them into a working program."
   },
   "introduction11": {
-    "source": "7484973c440e0987",
-    "text": "Start with a single sentence describing a feature. With the Kimjang Skill, AI builds the app and records agreed requirements in <code>project.yml</code> at the project root."
+    "source": "1c930016ba98c114",
+    "text": "A single sentence is enough to start. An agent using the Kimjang Skill chooses how to implement the feature and builds the first version. Try it out and tell the agent what to keep. It records those decisions in <code>project.yml</code> at the project root."
   },
   "introduction12": {
-    "source": "9161758d2c9c8493",
-    "text": "In a new chat, AI compares the code with that file to see what needs to stay the same. After editing, it checks that behavior in the app."
+    "source": "376d60547d62407e",
+    "text": "You can leave implementation and test code to AI. The people who use the software decide how it should behave. Even if you switch agents and start a new conversation, those decisions stay in the spec to guide the next change."
   },
   "introduction13": {
     "source": "af36eb682b7ad415",
     "text": "What if both approaches look promising?"
   },
   "introduction14": {
-    "source": "ef43177c0d205d8e",
-    "text": "Usually you keep improving one main app. When you’re unsure which approach feels better, ask AI for an alternative. It builds one in <code>outputs/</code> and leaves the main app intact."
+    "source": "7b225b89e4741e27",
+    "text": "Most of the time you’ll keep improving the main app. If two approaches are hard to compare in words, ask the agent to build both."
   },
   "introduction15": {
-    "source": "a24733ab3fcd9001",
-    "text": "Two versions can meet the same requirements and feel quite different. Try both and decide which details you prefer."
+    "source": "76b6fa76a0751e9c",
+    "text": "The agent leaves the main app intact and creates alternatives in <code>outputs/</code>. Try them side by side to see which differences matter."
   },
   "introduction16": {
-    "source": "b866737d1c00dd95",
-    "text": "Ask AI to bring those details into the main app. It updates both the code and the specification, so you can keep working in the same project."
+    "source": "077a0c3951d43f4e",
+    "text": "You can pick individual parts from each version. Tell the agent what you like and it will bring those parts into the main app, update the spec and check the result."
   },
   "introduction17": {
     "source": "734d8ac7340f43be",
@@ -304,8 +304,8 @@
     "text": "Let’s build a notepad as our first project."
   },
   "quickstart12": {
-    "source": "b67c1f8ee1cf9e8d",
-    "text": "Let’s build a notepad where you can jot down the next meeting time and look it up later. Autosave and a dark theme can wait. First, let’s save one note."
+    "source": "f5ba4ecdcccc5ea9",
+    "text": "Let’s build a notepad to keep track of our next meeting. First, ask AI for a way to save a note and reopen it. We’ll decide how the app should look and when it should save after we’ve tried it."
   },
   "quickstart13": {
     "source": "86c717a8031509ab",
@@ -472,8 +472,8 @@
     "text": "Code is disposable"
   },
   "concepts14": {
-    "source": "518b49a8a03d3c1d",
-    "text": "Recording agreed behavior and how to test it lets you replace the implementation. You can tell which details are incidental and which must survive a rewrite."
+    "source": "8ad9ed8ff85b3a31",
+    "text": "Rewriting code shouldn’t erase the decisions behind it. The more implementation and testing we delegate to AI, the more important it is to record the behavior we chose and how to check it. When a better model arrives, we can use the same requirements to try a new implementation and compare the results."
   },
   "concepts15": {
     "source": "9694992631cdc0bf",
@@ -488,12 +488,12 @@
     "text": "Building software helps us discover requirements."
   },
   "concepts18": {
-    "source": "d068c9b5c0286b3a",
-    "text": "That’s why Kimjang uses <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://en.wikipedia.org/wiki/Iterative_and_incremental_development\">incremental development</a>. Build the feature, try it, then refine it as needed. You can stop at the first version if it already works for you."
+    "source": "3fc472da7e6fe3b2",
+    "text": "That’s why Kimjang uses <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://en.wikipedia.org/wiki/Iterative_and_incremental_development\">incremental development</a>. Build the feature you want, try it and incorporate new requirements as you discover them. If the first version meets your needs, you can stop there."
   },
   "concepts19": {
-    "source": "c67345fa36e90e5f",
-    "text": "When should you update the specification?"
+    "source": "34ee52e0fdf64c80",
+    "text": "Which feedback belongs in the spec?"
   },
   "concepts20": {
     "source": "01dfd369cfa718dd",
@@ -504,20 +504,20 @@
     "text": "Refining the chat box"
   },
   "concepts22": {
-    "source": "32f4fa0f6920b867",
-    "text": "Start with a chat window where Enter sends a message."
+    "source": "6273ca311c6e7e7e",
+    "text": "Build a chat box where Enter sends the message."
   },
   "concepts23": {
-    "source": "68c04c56e407a75f",
-    "text": "Expand the main chat’s input box to support multiple lines."
+    "source": "91d79f88bf954fbb",
+    "text": "Later, when you add a character count, check that Enter still works as agreed."
   },
   "concepts24": {
-    "source": "411f230d8cece477",
-    "text": "Once you decide that Enter should insert a line break, record the rule and expected result in the main specification."
+    "source": "f470917d8d329e16",
+    "text": "Record the input rules and how to check them in the main spec."
   },
   "concepts25": {
-    "source": "ffe85de5e1aaf024",
-    "text": "“I prefer the second one” could refer to the line break or the larger Send button. When the distinction affects behavior, AI asks what you want to keep."
+    "source": "00f011dbe12c2b77",
+    "text": "You ask for another chat box where Enter starts a new line. The agent also makes the Send button bigger. If you say the second version feels better, how can the agent tell which changes to keep?"
   },
   "concepts26": {
     "source": "12b16fab2b56f71e",
@@ -532,8 +532,8 @@
     "text": "<b>You</b> Just the line break. Send messages only with the Send button and keep its current size."
   },
   "concepts29": {
-    "source": "c664d3dbeed44d22",
-    "text": "AI now updates the main chat and tests it against the specification. When the request is already clear, there’s no need to ask again."
+    "source": "531b02f27e256b24",
+    "text": "You chose how to insert a line break and send a message. The agent tried a larger button on its own. When several changes make your preference unclear, the agent asks which ones to keep."
   },
   "concepts30": {
     "source": "97648238df5a96d2",
@@ -556,16 +556,16 @@
     "text": "With Markdown you scan the prose to find the agreed behavior. In YAML, look under <code>rules</code> for that behavior and <code>tests</code> for the conditions to check. When a feature moves to another file, its rules and tests go with it."
   },
   "concepts35": {
-    "source": "4dd27610306ba44c",
-    "text": "Does a valid specification mean the app works?"
+    "source": "4479d3f59e1f26dd",
+    "text": "Can a spec check tell you how the app behaves?"
   },
   "concepts36": {
-    "source": "883785b8ac815b57",
-    "text": "It’s hard to settle every keyboard shortcut before you’ve tried the messenger. Build the input box first, try it and decide what the next implementation should preserve."
+    "source": "028149c9e5aeb241",
+    "text": "The YAML can be perfectly valid while Enter still sends your message."
   },
   "concepts37": {
-    "source": "9ba783c244226fa5",
-    "text": "After updating the spec, AI checks two things. Can it read the file correctly? Does the messenger behave as agreed?"
+    "source": "f59717ac4a3b07d3",
+    "text": "That’s why the agent checks the structure of the spec and the behavior of the running app separately."
   },
   "concepts38": {
     "source": "a27cb9a67d3402f0",
@@ -604,16 +604,16 @@
     "text": "Whether the cursor moves to a new line without sending the message"
   },
   "concepts47": {
-    "source": "de48184c38337f1f",
-    "text": "Rule and test counts help you estimate what to check. Repeating a clear requirement just to raise the count adds no value."
+    "source": "7bd6167da3905004",
+    "text": "The <code>tests</code> field lists inputs and expected results. To check them, the agent needs to use the app or write and run test code."
   },
   "concepts48": {
-    "source": "5f6b2de77d74c1d1",
-    "text": "Run the app to check the rule"
+    "source": "c1e18156ab65b505",
+    "text": "Run the same test in both chat boxes"
   },
   "concepts49": {
-    "source": "63cae50fdc2762be",
-    "text": "Once you decide that Enter inserts a line break, you can run the same check on both implementations. Type “Hi” and press Enter once. The results below compare the two versions before we apply the new rule."
+    "source": "00b55c00461cb835",
+    "text": "Type “Hi” in each of the original chat boxes and press Enter once. Now you can judge both results against the line break rule you chose."
   },
   "concepts50": {
     "source": "846b2e3eff675ac2",
@@ -652,12 +652,12 @@
     "text": "<b class=\"pass\">PASS</b> · 0 sent"
   },
   "concepts59": {
-    "source": "aa36d81aa0867099",
-    "text": "After applying the rule to the main app, check both the line break and whether anything was sent. Keep the old version for comparison. The same test can produce different results across implementations of one specification."
+    "source": "e7c1e9dfe04d68b0",
+    "text": "At first, either chat box could have worked. Once you decided what Enter should do, you had a way to tell which one met the requirement."
   },
   "concepts60": {
-    "source": "7fcfd0b0812e9777",
-    "text": "What matters may change as you use the app. Record just the behavior you need to preserve, and stop when the app does what you need."
+    "source": "b50750c6b953f265",
+    "text": "The agent applies the chosen behavior to the main app and checks it under the same conditions. It reports any checks it couldn’t run separately from those that passed."
   },
   "concepts61": {
     "source": "48c62a11c569ea07",
@@ -692,12 +692,12 @@
     "text": "Learn Kimjang by example"
   },
   "examples08": {
-    "source": "84ef76e48c0f7337",
-    "text": "Know what you want to build but unsure how it should work? Start small. Each example tackles one development decision. Try the controls and see the prompt and its result."
+    "source": "c6844e0e4b19d34b",
+    "text": "In a to-do app, should checked items move to the bottom? What if you checked one by mistake and need to find it again? Trying an app often reveals requirements you didn’t think to ask for."
   },
   "examples09": {
-    "source": "0b96c94039872960",
-    "text": "New to Kimjang? Start with Today’s tasks. To adopt Kimjang in an existing app, jump to the fourth example, Flappy Cat."
+    "source": "05155c8e714f2098",
+    "text": "Explore six working examples and see how your choices shape the spec and the next implementation. To try Kimjang on an existing project, start with Flappy Cat."
   },
   "examples10": {
     "source": "56d63a9c94407850",
@@ -2048,44 +2048,44 @@
     "text": "Build from the spec and create alternatives only when needed. Try the app, verify its behavior and record what you agree to keep."
   },
   "svgkimjangloop03": {
-    "source": "0cb572ca5ca748ee",
-    "text": "Keep agreed requirements together."
+    "source": "fc6a2a976d612a87",
+    "text": "The requirements you agree on"
   },
   "svgkimjangloop04": {
-    "source": "8f26364b135a36af",
-    "text": "Build from one shared specification."
+    "source": "6b431bdbf812c08f",
+    "text": "guide the next implementation."
   },
   "svgkimjangloop05": {
-    "source": "8d091bbfcfef6333",
-    "text": "The agent reads the specification"
+    "source": "0347e2e81128bac5",
+    "text": "AI reads the prompt and spec"
   },
   "svgkimjangloop06": {
-    "source": "851d9521276e3274",
-    "text": "and produces working software."
+    "source": "2dbd4f1de3f30a87",
+    "text": "and builds a working app."
   },
   "svgkimjangloop07": {
-    "source": "9570af08319b81b1",
-    "text": "When a choice is hard,"
+    "source": "1ca8200f82b2739a",
+    "text": "When the choice is unclear,"
   },
   "svgkimjangloop08": {
-    "source": "7c1ec4a861744866",
-    "text": "try several alternatives."
+    "source": "22e4f09b6db06492",
+    "text": "try alternatives side by side."
   },
   "svgkimjangloop09": {
-    "source": "b06eeffed8c2074d",
-    "text": "Record the behavior you want"
+    "source": "9b49615b1a3412b5",
+    "text": "AI records the behavior"
   },
   "svgkimjangloop10": {
-    "source": "a742c8e1262299cf",
-    "text": "future versions to preserve."
+    "source": "a89323a0343f0c89",
+    "text": "you chose in the spec."
   },
   "svgkimjangloop11": {
-    "source": "876be427f1396714",
-    "text": "Build, try and refine"
+    "source": "c266d5e77abd107c",
+    "text": "Refine your requirements"
   },
   "svgkimjangloop12": {
-    "source": "2e8c907b154791a9",
-    "text": "until the requirements are clear."
+    "source": "1ca8117a14d68d55",
+    "text": "as you build and try the app."
   },
   "svgkimjangloop13": {
     "source": "799ab5fb5bde23a4",
@@ -2696,8 +2696,8 @@
     "text": "Completed tasks move down so the next task is at the top. The spec keeps this order for future versions."
   },
   "endTask": {
-    "source": "908dcb185a5d2672",
-    "text": "If this list works for you, you can stop here. Come back when you need due dates. The AI can read the decisions you’ve already made in the spec."
+    "source": "d5f953dacd5f282f",
+    "text": "At first, you just wanted to check off tasks. Using the app revealed that their position matters too. If you chose an order, the agent can check that rule when you add due dates. If you’re undecided, keep trying both versions."
   },
   "endSkyTitle": {
     "source": "38abe0f6548e5034",
@@ -2708,8 +2708,8 @@
     "text": "The gates vary in height. However fast the cat is falling, a tap sets its upward speed to {speed} units per second."
   },
   "endSky": {
-    "source": "01e73e404e46a654",
-    "text": "You started with a working game and recorded the behaviors you want to preserve in <code>project.yml</code>. You can now pick up development in a new conversation using the spec. The sunset belongs only to this build."
+    "source": "f96ada527edbf474",
+    "text": "You and the agent identified the rules for flight and scoring in the existing game without rebuilding it. The rules you chose to keep live in <code>project.yml</code>. Trying a sunset background in this version doesn’t make it a requirement for the next one."
   },
   "endPaintTitle": {
     "source": "963f2de8ce273b7d",
@@ -2728,8 +2728,8 @@
     "text": "Paint five cells in one stroke and Undo restores the original colors of all five."
   },
   "endPaint": {
-    "source": "f66fadcbc15e54f4",
-    "text": "The image preserves the finished icon. Recording the editing steps and expected colors in the spec lets you check that a new Undo implementation still works the same way."
+    "source": "f42751e298402e18",
+    "text": "A finished drawing can’t tell you whether someone painted each pixel separately or drew one stroke. Trying Undo revealed that the sequence of actions matters too. After changing how edit history is stored, you can repeat those actions and compare the results."
   },
   "endGroveTitle": {
     "source": "633e052badbafd1a",
@@ -2740,8 +2740,8 @@
     "text": "Each gem earns one point. The game pauses while you choose an upgrade, and spending gems leaves your score intact."
   },
   "endGrove": {
-    "source": "2c1d8c3f326ba11a",
-    "text": "We started with a single file and split it by feature as the spec grew. When we added scoring, we only had to update the Gems spec. The existing game rules still hold."
+    "source": "81bae16cb65a483c",
+    "text": "Adding points for gems showed why splitting the spec helped. You only needed to edit the Gems spec, and the existing test still checked that the game paused while you chose an upgrade."
   },
   "endTimeBefore": {
     "source": "b34fc05c93020310",
@@ -2756,8 +2756,8 @@
     "text": "Reset now starts Bar immediately at the current 50 minutes."
   },
   "endTime": {
-    "source": "f49a55a50063b45a",
-    "text": "If you ask to add a chime next, AI will add it to Orbit by default, even though you last edited Bar."
+    "source": "40ebd32284220bfe",
+    "text": "At first, the timers differed only in how they displayed time. Using them revealed another choice. Should the timer start running as soon as you reset it? If you simply ask for an end chime next, the agent will add it to the main timer, Orbit, even if you last edited Bar."
   },
   "reverseStart": {
     "source": "696b07579aeed374",
@@ -2812,28 +2812,28 @@
     "text": "What you’ll practice"
   },
   "cq1": {
-    "source": "93cc9bc1aa79891d",
-    "text": "What if I need to try it before I can decide?"
+    "source": "d628c24e7056fe2e",
+    "text": "Should completed tasks move or stay in place?"
   },
   "cq2": {
     "source": "64719fccb1a9efed",
     "text": "How do you ask for a change to just one timer?"
   },
   "cq3": {
-    "source": "f8dfdefb47c65db0",
-    "text": "Why does Undo fail when the spec passes lint?"
+    "source": "90e419ede755c674",
+    "text": "Should Undo remove a single pixel or a whole stroke?"
   },
   "cq4": {
     "source": "07aa3414737c4e6b",
     "text": "How can I preserve the feel of the controls in the next build?"
   },
   "cq5": {
-    "source": "6bd84f26b2d6e208",
-    "text": "Can I keep one feature from each build?"
+    "source": "9084518cd81c6884",
+    "text": "How should combos score when two balls are in play?"
   },
   "cq6": {
-    "source": "94e2184e7b0b65c2",
-    "text": "Which rules change when collecting gems earns points?"
+    "source": "fe009b4140805134",
+    "text": "What if the spec gets too long for one file?"
   },
   "skySetup": {
     "source": "1d97ad001453a3e6",
@@ -2936,20 +2936,20 @@
     "text": "Break several bricks before the ball returns."
   },
   "brickMerge": {
-    "source": "d9235500e9977ed5",
-    "text": "A question that only comes up in the merge"
+    "source": "af38dec84db514f6",
+    "text": "Should each ball have its own combo?"
   },
   "brickCombine": {
     "source": "6fcb579d10a824d0",
     "text": "I’d like D to combine A’s aim, B’s multiball and C’s combos. Keep the originals intact. Show me the plan first."
   },
   "brickPreview": {
-    "source": "879cccdefe064dad",
-    "text": "Keep A, B and C and build a fourth alternative, D. C had only one ball, so we haven’t decided how to score when two balls break bricks in turns."
+    "source": "f099dfd77ce6185b",
+    "text": "The plan for D combines paddle angles from A, multiball from B and combos from C. C had only one ball. How should we score hits when two balls take turns breaking bricks?"
   },
   "brickQuestion": {
-    "source": "b205f0bf7b6bf739",
-    "text": "Ball 1 hits a brick, then ball 2 hits one, then ball 1 hits another. Neither has returned to the paddle. Sharing a streak earns 60 points. Counting separately earns 40. Which feels more fun?"
+    "source": "1dfdd9e9bd08b975",
+    "text": "Ball 1 breaks a brick, then ball 2, then ball 1 again. Neither has touched the paddle. Is ball 2’s first hit worth 10 points, or does it earn 20 as the second hit in a row? Try both options."
   },
   "brickShared": {
     "source": "9dbc747e48119fc8",
@@ -3012,8 +3012,8 @@
     "text": "Trying this only in D. The main specification below still has no combo rule."
   },
   "brickLesson": {
-    "source": "5f4fe092f9d6f9aa",
-    "text": "D lets us try a combination. If you adopt it, AI brings the selected features and rules into the main game and checks them together, keeping unrelated files and behavior intact."
+    "source": "6e85c38bd7119b2f",
+    "text": "We thought we could just combine three features. Once we did, we had to decide whether one ball touching the paddle should break the other ball’s combo too. Try it in D first. If you adopt it in the main game, the agent records both the rule and how to test it."
   },
   "brickClear": {
     "source": "92792cb16ac4ae5b",
@@ -3352,8 +3352,8 @@
     "text": "Use the {design} design for the main notepad."
   },
   "qsResult": {
-    "source": "7a6bf89b7c7e4ae7",
-    "text": "How the two implementations handle the new rule"
+    "source": "0fd6c284dee54232",
+    "text": "Reopen the same note with each save policy"
   },
   "qsStylesHint": {
     "source": "858e70c235ee39fe",
@@ -3372,12 +3372,12 @@
     "text": "You’ll find <code>project.yml</code> and <code>app/index.html</code> in the folder. Save a note and reopen the file to check it. You haven’t asked for an alternative yet, so it’s normal to see no <code>outputs/</code> folder."
   },
   "conceptTrial": {
-    "source": "8cd512ed13eeaf5e",
-    "text": "Create an alternative where Enter inserts a line break and compare the two input methods."
+    "source": "be61508430e3ff40",
+    "text": "Build a separate version where Enter starts a new line and the Send button is larger."
   },
   "conceptMerge": {
-    "source": "03ec9b963c22c9f5",
-    "text": "Bring only the line break into the main app. Keep the current Send button size."
+    "source": "7bbfd412d04d2380",
+    "text": "Bring the line break and button-only sending into the main app. Keep the original button size."
   },
   "activateTitle": {
     "source": "caf4ffd41506e611",
@@ -3412,8 +3412,8 @@
     "text": "Show the character count below the input. Keep the design and save behavior. Check that the count is still correct when I reopen a saved note."
   },
   "qsFinish": {
-    "source": "3dcbfce96d0f08bc",
-    "text": "Edit the note and reopen it. The count changes while the design and save behavior stay as you chose them. Keep adding features to the main app and revisit the alternatives whenever you want to compare them."
+    "source": "4c04a2064db9f438",
+    "text": "Reopen your note. Does saving still work the same way after adding the character count? If you chose a save policy, the agent can check it again after the next change. If you deferred the choice, keep saving manually until you decide."
   },
   "qsReopen": {
     "source": "b8fca4992bf2c91c",
@@ -3876,11 +3876,63 @@
     "text": "The first line, <code>kimjang: \"0.5\"</code>, identifies the specification format. <code>project: Notepad</code> is the project name AI chose. Only these two fields are required. The rest follow from your request."
   },
   "qsTestWhy": {
-    "source": "86e39c2f18e7574e",
-    "text": "The difference becomes clear when you edit the time, close without saving and reopen. Choosing a save policy records that situation in <code>tests</code> under the relevant rule."
+    "source": "435c0f48a6167e9a",
+    "text": "If you changed the meeting time, you’d want to see 4 PM. If you deleted the text by mistake, you might want the last saved copy back. Once you decide what to expect, the agent records that condition in <code>tests</code>."
   },
   "hintKimjang": {
     "source": "cee48ebfb28eee8a",
     "text": "Specification version for this file"
+  },
+  "fitHeading": {
+    "source": "9ece1ecaa3029bd3",
+    "text": "How does Kimjang fit with the tools you already use?"
+  },
+  "fitIntro": {
+    "source": "1becf76dc7d56fa3",
+    "text": "Two people can picture the same feature quite differently. With Kimjang, you can build both versions and try them together. Its strength is helping you pin down requirements through hands-on comparison. Here’s how that can fit into your team’s workflow."
+  },
+  "fitProduct": {
+    "source": "36c416ead2ce5d03",
+    "text": "Tool"
+  },
+  "fitRole": {
+    "source": "d23767d8505156fa",
+    "text": "Primary role"
+  },
+  "fitTogether": {
+    "source": "7850538c1327c8bb",
+    "text": "How to use it with Kimjang"
+  },
+  "fitSpecRole": {
+    "source": "ba210121b9af63d1",
+    "text": "Plan implementation and break a spec down into tasks."
+  },
+  "fitSpecUse": {
+    "source": "bc6240d364044dab",
+    "text": "Try alternatives with Kimjang, then describe the behavior your team chose in the Spec Kit specification."
+  },
+  "fitOpenRole": {
+    "source": "10935efcded40633",
+    "text": "Track proposed changes to the current spec."
+  },
+  "fitOpenUse": {
+    "source": "e6fa8343c820439e",
+    "text": "Include only the behaviors you adopted in the proposal. Keep the other versions for comparison."
+  },
+  "fitCucumberRole": {
+    "source": "468487aaf091620e",
+    "text": "Connect each scenario step to executable test code."
+  },
+  "fitCucumberUse": {
+    "source": "5fa6e311d30417b4",
+    "text": "Turn the conditions you discovered into scenarios and run them in CI."
+  },
+  "fitLimit": {
+    "source": "f9261b7676e8d578",
+    "text": "In Kimjang v0.5, the agent reads the spec and decides how to verify the implementation. Coverage depends on the model and its execution environment. Use automated tests for any checks that must pass before release."
+  },
+  "brickDiagram": {
+    "source": "9c836a71f631fe18",
+    "text": "D combines paddle angles from A, two balls from B and combo scoring from C. The score for the second ball’s hit is still undecided."
   }
 }

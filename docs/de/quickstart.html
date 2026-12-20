@@ -81,7 +81,7 @@
 <article class="focus essay notepad-guide">
 <div class="intro">
 <h1>Bauen wir als Erstes einen Notizblock</h1>
-<p>Wir möchten in einer Besprechung den nächsten Termin notieren und später nachlesen. Automatisches Speichern und Nachtmodus können warten. Speichern wir erst einmal eine Notiz.</p>
+<p>Wir möchten in einer Besprechung den nächsten Termin notieren. Bitten wir die KI zunächst um einen Notizblock, in dem wir Text speichern und wieder öffnen können. Über die Oberfläche und die Art der Speicherung entscheiden wir nach dem ersten Versuch.</p>
 <img class="notepad-vision" src="../assets/notepad/vision.webp" width="1740" height="696" alt="Eine Person am Laptop stellt sich einen Notizblock mit liniertem Papier vor.">
 </div>
 
@@ -201,9 +201,9 @@
 </div>
 </div>
 <div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
-<p>Der Unterschied der Speicherregeln zeigt sich, wenn Sie nach einer Zeitänderung ohne Speichern schließen und erneut öffnen. Nach Ihrer Wahl halten wir diesen Fall unter <code>tests</code> der Regel fest.</p>
+<p>Nach einer Terminänderung möchten Sie wohl 16 Uhr wiederfinden. Haben Sie aber versehentlich Text gelöscht, wäre die zuletzt gespeicherte Fassung hilfreich. Sobald Sie sich entscheiden, hält die KI die Bedingung in <code>tests</code> fest.</p>
 <div class="code"><div>project.yml · Hauptversion nach der Übernahme</div><pre id="chosen"></pre></div>
-<div id="verify"><h3>Beide Speicherarten nach der neuen Regel prüfen</h3>
+<div id="verify"><h3>Dieselbe Notiz nach beiden Speicherarten wieder öffnen</h3>
 <div id="checks" aria-live="polite">
   <table class="reference-grid">
     <thead><tr><th scope="col">Prüfung</th><th scope="col">Erwartung</th><th scope="col">A · Manuell</th><th scope="col">B · Automatisch</th></tr></thead>
@@ -221,7 +221,7 @@
 <div class="pad-head"><label for="final-note">Hauptversion</label><button class="button" data-save>Speichern</button><span data-auto>Automatisch speichern</span></div>
 <textarea id="final-note" rows="2"></textarea>
 <div class="pad-bar"><output></output><button class="capture" data-open>Erneut öffnen</button></div></div>
-<p>Ändern Sie die Notiz und öffnen Sie sie erneut. Die Zeichenzahl passt sich an. Design und Speicherart bleiben erhalten. So erweitern Sie die Hauptversion jederzeit. Beide Varianten stehen für weitere Vergleiche bereit.</p><p><a href="outputs.html">Arbeitsordner wählen und Änderungen nachverfolgen →</a></p>
+<p>Öffnen Sie die Notiz erneut. Funktioniert das Speichern auch mit dem neuen Zeichenzähler wie zuvor? Wenn Sie sich für eine Speicherart entschieden haben, kann die KI sie nach der nächsten Codeänderung genauso prüfen. Sonst können Sie vorerst weiter manuell speichern.</p><p><a href="outputs.html">Arbeitsordner wählen und Änderungen nachverfolgen →</a></p>
 </section>
 </article>
 <!-- pager -->

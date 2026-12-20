@@ -163,7 +163,7 @@ features:
 <div><dt>First request</dt><dd>Make a 12×12 pixel editor for drawing icons with the mouse in a browser. Let me choose a color, draw lines and erase them. Include a strawberry I can paint over.</dd></div>
 <div><dt>What changed</dt><dd><span id="paint-now" data-a="Paint five cells in one stroke and Undo restores only the last cell’s original color." data-b="Paint five cells in one stroke and Undo restores the original colors of all five." data-later="Decision deferred. You can keep trying these settings. They haven’t been added to the main specification."></span></dd></div>
 </dl>
-<p class="takeaway">The image preserves the finished icon. Recording the editing steps and expected colors in the spec lets you check that a new Undo implementation still works the same way.</p>
+<p class="takeaway">A finished drawing can’t tell you whether someone painted each pixel separately or drew one stroke. Trying Undo revealed that the sequence of actions matters too. After changing how edit history is stored, you can repeat those actions and compare the results.</p>
 </section>
 </article>
 <!-- pager -->

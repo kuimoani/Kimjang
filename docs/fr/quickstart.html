@@ -81,7 +81,7 @@
 <article class="focus essay notepad-guide">
 <div class="intro">
 <h1>Créons un bloc-notes pour commencer</h1>
-<p>Créons un bloc-notes pour noter la date de la prochaine réunion et la retrouver plus tard. La sauvegarde automatique et le mode nuit peuvent attendre. Commençons par enregistrer une note.</p>
+<p>Pendant une réunion, on aimerait noter la date de la prochaine. Demandons d’abord à l’IA un bloc-notes où enregistrer et rouvrir un texte. Nous choisirons l’interface et le mode d’enregistrement après un premier essai.</p>
 <img class="notepad-vision" src="../assets/notepad/vision.webp" width="1740" height="696" alt="Une personne devant son ordinateur portable imagine un bloc-notes qui ressemble à une feuille de papier ligné.">
 </div>
 
@@ -201,9 +201,9 @@
 </div>
 </div>
 <div class="agent-prompt"><blockquote id="policy-request"></blockquote></div>
-<p>Les deux règles semblent proches. Modifiez l’heure, fermez sans enregistrer puis rouvrez pour voir la différence. Une fois le mode choisi, on inscrit cette situation dans <code>tests</code> sous la règle.</p>
+<p>Après le changement d’horaire, vous voudrez sans doute retrouver 16 h. Mais si vous effacez le texte par erreur, vous préférerez peut-être rouvrir la dernière note enregistrée. L’IA consigne le comportement attendu dans <code>tests</code> dès que vous l’avez choisi.</p>
 <div class="code"><div>project.yml · Spécification principale après intégration</div><pre id="chosen"></pre></div>
-<div id="verify"><h3>Vérifier les deux modes selon la nouvelle règle</h3>
+<div id="verify"><h3>Rouvrons la même note avec les deux modes d’enregistrement</h3>
 <div id="checks" aria-live="polite">
   <table class="reference-grid">
     <thead><tr><th scope="col">Vérification</th><th scope="col">Résultat attendu</th><th scope="col">A · Manuel</th><th scope="col">B · Automatique</th></tr></thead>
@@ -221,7 +221,7 @@
 <div class="pad-head"><label for="final-note">Version principale</label><button class="button" data-save>Enregistrer</button><span data-auto>Enregistrement automatique</span></div>
 <textarea id="final-note" rows="2"></textarea>
 <div class="pad-bar"><output></output><button class="capture" data-open>Rouvrir</button></div></div>
-<p>Modifiez la note et rouvrez-la. Le compteur évolue sans changer le design ni l’enregistrement. Continuez ainsi à enrichir la version principale. Les deux variantes restent disponibles pour comparaison.</p><p><a href="outputs.html">Choisir le dossier de travail et consulter l’historique →</a></p>
+<p>Rouvrez la note. L’enregistrement fonctionne-t-il toujours de la même façon après l’ajout du compteur ? Si vous avez choisi un mode, l’IA pourra refaire le même test à la prochaine modification du code. Si vous hésitez, continuez à enregistrer manuellement et décidez plus tard.</p><p><a href="outputs.html">Choisir le dossier de travail et consulter l’historique →</a></p>
 </section>
 </article>
 <!-- pager -->

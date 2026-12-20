@@ -119,13 +119,13 @@ features:
   - Combo</pre></div>
 </section>
 <section><div class="tag">02　/　Selective Merge</div>
-<h2>세 기능이 만나면 새 질문이 생깁니다</h2>
+<h2>공이 두 개라면 콤보도 따로 셀까요?</h2>
 <div class="agent-prompt"><blockquote>A의 반사각, B의 멀티볼, C의 콤보를 합쳐서 D를 만들고 싶어. 원본은 그대로 두고 먼저 계획만 보여 줘.</blockquote></div>
-<div class="merge-preview">
+<div class="merge-preview" id="merge-preview">
 <strong>Merge Preview</strong>
-<div class="merge-source"><span>A　↗</span><span>B　● ●</span><span>C　×3</span><b>→　D</b></div>
-<p>계획은 A, B, C를 보존하고 네 번째 대안 D를 만드는 것입니다. C에는 공이 하나뿐이어서 두 공이 번갈아 벽돌을 깼을 때의 점수는 아직 정하지 않았습니다.</p></div>
-<p>첫 번째 공, 두 번째 공, 다시 첫 번째 공 순으로 벽돌을 하나씩 깼습니다. 그동안 패들에 닿은 공은 없습니다. 콤보를 공유하면 60점, 따로 세면 40점입니다. 어느 쪽이 더 재미있을까요?</p>
+<img src="../assets/merge-bricks.svg" width="780" height="206" alt="A의 반사각 조절, B의 공 두 개, C의 연속 득점을 합친 D에서 두 번째 공의 득점 규칙을 정해야 합니다.">
+<p>A의 반사각 조절, B의 멀티볼, C의 콤보를 합쳐 D를 만들 계획입니다. C에서는 공이 하나였습니다. 이제 두 공이 번갈아 벽돌을 깨면 점수를 어떻게 계산해야 할까요?</p></div>
+<p>패들에 닿기 전에 1번, 2번, 다시 1번 공이 벽돌을 하나씩 깼습니다. 2번 공이 처음 깬 벽돌에 10점을 줄까요, 두 번째 연속 득점으로 보고 20점을 줄까요? 두 방식을 번갈아 눌러 보세요.</p>
 <div class="actions">
 <button class="capture" data-policy="shared" aria-pressed="true">콤보 공유</button>
 <button class="capture" data-policy="separate" aria-pressed="false">공마다 따로</button>
@@ -155,7 +155,7 @@ features:
 <div><dt>처음 요청</dt><dd>브라우저에서 할 수 있는 벽돌 깨기 게임을 세 가지로 만들어 줘. A는 공이 패들에 닿는 위치로 반사각을 조절하고, B는 아이템을 받으면 공이 두 개가 되게 해 줘. C는 패들에 닿기 전까지 연속으로 깬 벽돌에 10점, 20점, 30점씩 줘.</dd></div>
 <div><dt>지금은</dt><dd id="decision" aria-live="polite"></dd></div>
 </dl>
-<p class="takeaway">D를 만든 것은 조합을 시험하기 위해서입니다. 메인에 반영하겠다고 정하면 AI는 필요한 기능과 규칙을 메인에 가져와 함께 검증합니다. D의 파일을 통째로 덮어쓰지는 않습니다.</p>
+<p class="takeaway">처음에는 세 기능을 가져오기만 하면 될 줄 알았습니다. 막상 합쳐 보니 한 공이 패들에 닿을 때 다른 공의 콤보까지 끊을지도 정해야 했습니다. D에서 충분히 시험한 뒤 메인에 적용하기로 하면 AI가 이 규칙과 검증 조건을 함께 남깁니다.</p>
 </section>
 </article>
 <!-- pager -->
